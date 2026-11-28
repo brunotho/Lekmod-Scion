@@ -293765,6 +293765,7 @@
 		<Delete BuildingType="BUILDING_STATUE_OF_LIBERTY" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_KREMLIN" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_PENTAGON" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_LEKMOD_EIFFEL_TOWER_FRANCE" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_GOLD"/>
 		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_FAITH"/>
 		<Delete BuildingType="BUILDING_REFINERY" YieldType="YIELD_GOLD"/>

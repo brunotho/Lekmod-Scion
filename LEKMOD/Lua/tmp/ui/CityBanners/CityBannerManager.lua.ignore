@@ -685,7 +685,7 @@ function LekmodForeignCityInfo( city, player )
 			if player:HasPolicy( policy.ID ) then n = n + 1; end
 		end
 		if n > 0 then
-			table.insert( parts, n .. " " .. Locale.ConvertTextKey( branch.Description ) );
+			table.insert( parts, Locale.ConvertTextKey( branch.Description ) .. " " .. n );	-- "Honor 2" (user, 2026-11-28)
 		end
 	end
 	table.insert( lines, table.concat( parts, ", " ) );

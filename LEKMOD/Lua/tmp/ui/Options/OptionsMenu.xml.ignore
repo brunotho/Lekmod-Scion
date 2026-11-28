@@ -7,7 +7,7 @@
 
   <!-- Listing Button Instance -->
 
-  <Grid Size="960,658" Anchor="C,C" Offset="0,36" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1">
+  <Grid Size="960,658" Anchor="C,C" Offset="0,36" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1" ID="LekmodOptionsFrame">
 
 
 
@@ -304,7 +304,7 @@
     <Container Size="971,500" Offset="0,44" ID="LekmodPanel" Hidden="1" >
       <!-- LEKMOD (2026-11-28): the interface column scrolls when it is taller than the panel; chat moved to the right column -->
       <ScrollPanel Anchor="C,T" Offset="-235,70" Size="400,440" Vertical="1" AutoScrollBar="1" ID="LekmodInterfaceScroll" >
-        <ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O.I" Length="404" />
+        <ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O.I" Length="404" ID="LekmodInterfaceScrollBar" />
         <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O.I" />
         <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O.I" />
       <Stack Anchor="L,T" Offset="0,0" Padding="10" StackGrowth="Bottom" ID="LekmodInterfaceStack" >

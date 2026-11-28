@@ -449,6 +449,22 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
+-- LEKMOD (2026-11-28): the window grows with the screen (up to 200 px), so the Lek Options interface column only
+-- needs its scroll bar on small screens
+function LekmodSizeOptionsWindow()
+    if Controls.LekmodOptionsFrame == nil then
+        return;
+    end
+    local _, screenY = UIManager:GetScreenSizeVal();
+    local extra = math.max( 0, math.min( 200, screenY - 100 - 658 ) );
+    Controls.LekmodOptionsFrame:SetSizeY( 658 + extra );
+    if Controls.LekmodInterfaceScroll ~= nil then
+        Controls.LekmodInterfaceScroll:SetSizeY( 440 + extra );
+        Controls.LekmodInterfaceScrollBar:SetSizeY( 404 + extra );
+    end
+end
+LekmodSizeOptionsWindow();
+
 function OnCategory( which )
     Controls.GamePanel:SetHide(  which ~= 1 );
     Controls.IFacePanel:SetHide( which ~= 2 );
