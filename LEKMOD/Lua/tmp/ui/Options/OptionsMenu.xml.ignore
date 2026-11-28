@@ -302,7 +302,12 @@
 
     <!-- LEKMOD: Lek Options (2026-10-21): every Lekmod setting in one tab; 2026-11-27: two columns of headed groups -->
     <Container Size="971,500" Offset="0,44" ID="LekmodPanel" Hidden="1" >
-      <Stack Anchor="C,T" Offset="-235,70" Padding="10" StackGrowth="Bottom" >
+      <!-- LEKMOD (2026-11-28): the interface column scrolls when it is taller than the panel; chat moved to the right column -->
+      <ScrollPanel Anchor="C,T" Offset="-235,70" Size="400,440" Vertical="1" AutoScrollBar="1" ID="LekmodInterfaceScroll" >
+        <ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O.I" Length="404" />
+        <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O.I" />
+        <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O.I" />
+      <Stack Anchor="L,T" Offset="0,0" Padding="10" StackGrowth="Bottom" ID="LekmodInterfaceStack" >
         <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_INTERFACE" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannerNumbersCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS_TT" />
@@ -317,11 +322,8 @@
         <GridButton Anchor="L,C" Size="220,30" Style="SmallButton" ID="LekmodBaseUIButton" ToolTip="TXT_KEY_LEKMOD_OPT_BASE_UI_TT" >
           <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_LEKMOD_OPT_BASE_UI" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
         </GridButton>
-        <Box Size="380,14" Color="0,0,0,0" />
-        <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_CHAT" />
-        <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_MUTE_CHAT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodMuteChatCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_MUTE_CHAT_TT" />
       </Stack>
+      </ScrollPanel>
       <Stack Anchor="C,T" Offset="235,70" Padding="10" StackGrowth="Bottom" >
         <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_HOTKEYS" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
@@ -332,6 +334,10 @@
             <Label Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_KEYBOARD" ToolTip="TXT_KEY_LEKMOD_OPT_KEYBOARD_TT"/>
             <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_KEYBOARD_TT" ID="LekmodKeyboardPullDown"/>
           </Container>
+        <Box Size="380,14" Color="0,0,0,0" />
+        <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_CHAT" />
+        <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_MUTE_CHAT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodMuteChatCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_MUTE_CHAT_TT" />
       </Stack>
     </Container>
 

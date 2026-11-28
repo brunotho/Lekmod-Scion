@@ -30,7 +30,27 @@ local function LookupOrFallback(key, fallback)
 	return text;
 end
 
+-- LEKMOD (2026-11-28): the version button fits its text, so the Changelog link sits right next to it
+local LEKMOD_CHANGELOG_URL = "http://brunotho.github.io/Lekmod-Scion/index.html";
+function LekmodFitVersionRow()
+	if Controls.LekmodVersionRow == nil then
+		return;
+	end
+	Controls.LekmodVersionButton:SetSizeX( Controls.LekmodVersionLabel:GetSizeX() + 10 );
+	Controls.LekmodVersionRow:CalculateSize();
+	Controls.LekmodVersionRow:ReprocessAnchoring();
+end
+if Controls.LekmodChangelogLink ~= nil then
+	Controls.LekmodChangelogLink:RegisterCallback( Mouse.eLClick, function()
+		LekmodVersion.OpenDownload( LEKMOD_CHANGELOG_URL );
+	end );
+end
+
 local function ApplyLekmodVersionInfo(info)
+	LekmodApplyVersionInfoText(info);
+	LekmodFitVersionRow();
+end
+function LekmodApplyVersionInfoText(info)
 	if Controls.LekmodVersionLabel == nil then
 		return;
 	end
@@ -142,6 +162,7 @@ local function UpdateLekmodVersionLabel()
 	if Controls.LekmodVersionLabel:GetText() == "TXT_KEY_LEKMOD_MENU_VERSION_CHECKING" then
 		Controls.LekmodVersionLabel:SetText("Running Lekmod Scion " .. localVersion .. " - Checking for updates...");
 	end
+	LekmodFitVersionRow();
 
 	g_LekmodVersionCheckActive = true;
 

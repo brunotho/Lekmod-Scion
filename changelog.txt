@@ -338,6 +338,7 @@ Tags: ui
 - Changed: the map options next to the minimap show each option's hotkey; tile recommendations are off by default (the game's own option, Options > Game)
 - Dev: 2026-11-27: the separate Lek Options switch (LEK_ShowTileRecommendations) was removed again (user: it duplicated the base option); the main menu ticks the base "No tile recommendations" once per player (LEK_TileRecsDefaultDone), keeping it off for who had switched them on; the tab is named LEK OPTIONS like the others
 - Added: Lek Options has a setting for each interface piece taken from EUI (all on by default): city banner growth and production numbers, the summary on other civilizations' city banners, Great People turns, the city screen's specialists, aircraft around their base; "Set all to base UI" unticks them together with the top bar buttons and the promotion icons on flags
+- Dev: 2026-11-28: the interface column of Lek Options scrolls when it is taller than the panel (the chat mute had grown out at the bottom); the chat group moved to the right column, under the hotkeys
 - Changed: Lek Options shows its settings in two columns with headings (Interface, Chat, Hotkeys)
 - Dev: (user, 2026-11-27) LEK_EuiStyleUI in EUI's options store; CityBannerManager, CityView and UnitFlagManager read it (LekmodEuiStyle); LuaEvents.LekmodEuiStyleChanged hides AirCraftFlags and resets aircraft offsets at once
 - Dev: (user, 2026-11-28) split into LEK_UiBannerNumbers / LEK_UiForeignCityInfo / LEK_UiGreatPersonTurns / LEK_UiAircraftArc (LekmodUiOption in each screen; a setting never saved falls back to LEK_EuiStyleUI); g_LekmodUiPieces and LekmodBaseUIButton in OptionsMenu
@@ -789,6 +790,13 @@ Tags: ui
 - Added: a starving city's banner shows the turns until it loses a citizen (it happens once the stored Food is at -1 or less, so a deficit below 1 Food takes a few turns; a size 1 city never starves)
 - Dev: LekmodTurnStepText in Lua/tmp/ui/CityBanners/CityBannerManager.lua (standard UI; EUI support is being dropped, user 2026-11-26); stored Production counted as in EUI's banner (with the overflow part); texts TXT_KEY_LEKMOD_BANNER_STOCK / _STEP_NOW / _STEP_FASTER
 - Dev: 2026-11-28 (user): the "+N per turn: one turn sooner / -N per turn: one turn later" lines became "left/rate = turns; excess" and "left/needed rate = turns - 1; missing"
+
+CITY SCREEN: FOCUS BUTTONS
+--------------------------
+Tags: ui
+Weight: minor
+- Removed: the Great Person and Golden Age focus buttons in the city screen (cities already set to them keep that focus until you pick another)
+- Dev: user 2026-11-28 (no setting); GPFocusButton / GoldenAgePointsFocusButton hidden in both CityView layouts
 
 CITY SCREEN: GREAT PEOPLE TURNS
 -------------------------------
@@ -4238,6 +4246,6 @@ Tags: ui
 - Note: the map is Lekmap Scion's Fractal Pangaea, found by its file name (LekmapScion_FractalPangaea.lua); without it the game's default map stays
 - Dev: Lua/tmp/ui/FrontEnd/MultiplayerSelect.lua/.xml (copies of the base files, both UIs via ui_check.bat): LekmodShowSimpleMenu, LekmodFindDefaultMapScript, LekmodNewGameClick (Matchmaking.HostInternetGame like the setup screen's Host button), LoadMenu child context LekmodLoadGameScreen (DeferLoad, so it starts as a network game); Lekmod's own OtherMenu.lua/.xml (both UIs) fires LuaEvents.LekmodOpenMultiplayerOtherModes
 - Dev: 2026-11-26: Load Game in the streamlined menu never loaded a multiplayer save (back to the menu). The load screen is a child of the Multiplayer menu, so closing it after starting the host showed that menu again, whose show handler (copied from the base game) runs Modding.ActivateDLC() and PreGame.Reset() and wiped the load. The reset is now skipped while a load file is set (found with LEKLOAD prints; the base path under Other has the setup screen as parent and worked)
-- Changed: the main menu is one row of buttons along the bottom of the screen, with the logo at the top (layout from the Snowve mod): Single Player, New Multiplayer, Load Multiplayer, Options, Mods, Other, Exit; New Multiplayer and Load Multiplayer open the online lobby or the save list in one click; DLC, Discord and GitHub moved under Other
+- Changed: the main menu is one row of buttons along the bottom of the screen, with the logo at the top (layout from the Snowve mod): Single Player, New Multiplayer, Load Multiplayer, Options, Mods, Other, Exit; New Multiplayer and Load Multiplayer open the online lobby or the save list in one click; a Changelog link next to the version line at the bottom opens the website's changelog; DLC, Discord and GitHub moved under Other
 - Dev: 2026-11-28 (New Specs 21): MainMenu.xml rebuilt after Snowve's (permission collected), own gradient LekmodMainMenuDarken.dds (art_sources/tools/build_menu_darken.py); the buttons fire LuaEvents.LekmodMainMenuMultiplayer, MultiplayerSelect opens itself and runs LekmodNewGameClick / LekmodLoadGameClick after its show handler's reset; MultiplayerButton is kept hidden
 - Dev: Other lost Latest News and Leaderboard (dead online services) to make room; its buttons are 42 px tall like the main menu's

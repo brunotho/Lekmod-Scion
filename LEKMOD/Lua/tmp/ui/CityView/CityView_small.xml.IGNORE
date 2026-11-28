@@ -432,13 +432,13 @@
           <Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
           <RadioButton ID="CultureFocusButton" String="TXT_KEY_CITYVIEW_FOCUS_CULTURE_TEXT" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" RadioGroup="FocusGroup" ToolTip="TXT_KEY_CITYVIEW_FOCUS_CULTURE_TT"/>
           <Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
-          <RadioButton ID="GPFocusButton" String="TXT_KEY_CITYVIEW_FOCUS_GREAT_PERSON_TEXT" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" RadioGroup="FocusGroup" ToolTip="TXT_KEY_CITYVIEW_FOCUS_GREAT_PERSON_TT"/>
-          <Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
+          <RadioButton Hidden="1" ID="GPFocusButton" String="TXT_KEY_CITYVIEW_FOCUS_GREAT_PERSON_TEXT" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" RadioGroup="FocusGroup" ToolTip="TXT_KEY_CITYVIEW_FOCUS_GREAT_PERSON_TT"/>
+          <Box Hidden="1" Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
           <RadioButton ID="FaithFocusButton" String="TXT_KEY_CITYVIEW_FOCUS_FAITH_TEXT" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" RadioGroup="FocusGroup" ToolTip="TXT_KEY_CITYVIEW_FOCUS_FAITH_TT"/>
           <Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
           <!-- Golden Age Points v34 -->
-          <RadioButton ID="GoldenAgePointsFocusButton" String="TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TEXT" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" RadioGroup="FocusGroup" ToolTip="TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TT" />
-          <Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
+          <RadioButton Hidden="1" ID="GoldenAgePointsFocusButton" String="TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TEXT" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" RadioGroup="FocusGroup" ToolTip="TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TT" />
+          <Box Hidden="1" Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
           <CheckBox Style="SquareCheck" ID="AvoidGrowthButton" String="TXT_KEY_CITYVIEW_FOCUS_AVOID_GROWTH_TEXT" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" IsChecked="0" ToolTip="TXT_KEY_CITYVIEW_FOCUS_AVOID_GROWTH_TT"/>
           <Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
           <Button Size="254,32" Anchor="L,C" ID="ResetButton" ToolTip="TXT_KEY_CITYVIEW_UNEMPLOYED_TOOLTIP">

@@ -458,7 +458,13 @@ function OnCategory( which )
     -- NEW
     Controls.HotkeysPanel:SetHide( which ~= 6 );
     Controls.LekmodPanel:SetHide( which ~= 7 );
-    
+    if which == 7 and Controls.LekmodInterfaceScroll ~= nil then
+        -- LEKMOD: the interface column scrolls when its settings don't fit the panel
+        Controls.LekmodInterfaceStack:CalculateSize();
+        Controls.LekmodInterfaceScroll:CalculateInternalSize();
+        Controls.LekmodInterfaceScroll:ReprocessAnchoring();
+    end
+
     Controls.GameHighlight:SetHide(  which ~= 1 );
     Controls.IFaceHighlight:SetHide( which ~= 2 );
     Controls.VideoHighlight:SetHide( which ~= 3 );

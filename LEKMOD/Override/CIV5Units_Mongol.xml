@@ -101286,6 +101286,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_MAINMENU_MP_LOAD">
 			<Text>Load Multiplayer</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_MAINMENU_CHANGELOG">
+			<Text>Changelog</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_MAINMENU_CHANGELOG_TT">
+			<Text>Opens the Lekmod Scion changelog on the website (Steam overlay).</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MP_OTHER_MODES">
 			<Text>Multiplayer: Other Modes</Text>
 		</Row>
