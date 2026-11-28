@@ -796,6 +796,7 @@ CITY SCREEN: FOCUS BUTTONS
 --------------------------
 Tags: ui
 Weight: minor
+- Removed: the Golden Age points box in the production window's yield row (it stuck out past the panel)
 - Removed: the Great Person and Golden Age focus buttons in the city screen (cities already set to them keep that focus until you pick another)
 - Dev: user 2026-11-28 (no setting); GPFocusButton / GoldenAgePointsFocusButton hidden in both CityView layouts
 

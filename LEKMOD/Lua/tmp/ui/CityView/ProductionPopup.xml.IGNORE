@@ -180,8 +180,9 @@
 				<Grid Anchor="L,T" Size="70,24" Color="White.0" Offset="0,0" Style="GridSquare8">
 					<Label Anchor="C,C" Offset="0,-2" String="+2" Color0="255.255.255.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT22" FontStyle="Shadow" ID="Faith"/>
 				</Grid>
-				<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5.26"/> <!-- v34 -->
-				<Grid Anchor="L,T" Size="70,24" Color="White.0" Offset="0,0" Style="GridSquare8">
+				<!-- LEKMOD (2026-11-29, user): the v34 Golden Age box stuck out past the panel's edge; hidden (the Lua still fills it) -->
+				<Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5.26" Hidden="1"/> <!-- v34 -->
+				<Grid Anchor="L,T" Size="70,24" Color="White.0" Offset="0,0" Style="GridSquare8" Hidden="1">
 					<Label Anchor="C,C" Offset="0,-2" String="+2" Color0="255.255.255.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT22" FontStyle="Shadow" ID="GoldenAgePoints"/>
 				</Grid>
 			</Stack>
