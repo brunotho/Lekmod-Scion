@@ -56,7 +56,7 @@
     <!-- LEKMOD (2026-11-28): Options straight from the top bar (also still in the menu) -->
     <TextButton Anchor="C,C"  String="TXT_KEY_LEKMOD_TOPPANEL_OPTIONS"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="LekmodOptionsButton" ToolTip="TXT_KEY_LEKMOD_TOPPANEL_OPTIONS_TT" />
     <Image Anchor="C,C" TextureOffset="5,0" Texture="assets\UI\Art\WorldView\Divider.dds" Size="5.16"  />
-    <TextButton Anchor="C,C"  String="TXT_KEY_HELP_CAPS"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="CivilopediaButton" ToolTip="TXT_KEY_CIVILOPEDIA_TOOLTIP" />
+    <TextButton Anchor="C,C"  String="{TXT_KEY_LEKMOD_TOPPANEL_CIVILOPEDIA:upper}"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="CivilopediaButton" ToolTip="TXT_KEY_CIVILOPEDIA_TOOLTIP" />
     <Image Anchor="C,C" TextureOffset="5,0" Texture="assets\UI\Art\WorldView\Divider.dds" Size="5.16"  />
 		<Label Anchor="C,C" String="Date: 2100 AD"  ID="CurrentDate"/>
 		<Label Anchor="C,C" String="Turn: 1"  ID="CurrentTurn"/>

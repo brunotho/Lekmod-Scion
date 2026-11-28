@@ -2012,7 +2012,10 @@ end );
 CivilopediaCategory[CategoryBeliefs].DisplayHomePage = function()
 	ClearArticle();
 	Controls.ArticleID:SetText( Locale.ConvertTextKey( "TXT_KEY_PEDIA_BELIEFS_PAGE_LABEL" ));
-	-- LEKMOD: the search replaces the page's picture and introduction texts
+	-- LEKMOD: the search replaces the page's picture and introduction texts; it starts right below the title
+	-- (the picture's 260 px were an empty gap) and the previous page's text blocks go (user, 2026-11-29)
+	g_BBTextManager:ResetInstances();
+	Controls.SuperWideStack:SetOffsetVal( 320, 76 );
 	Controls.LekmodBeliefSearchFrame:SetHide( false );
 	LekmodRefreshBeliefSearch();
 	Controls.LekmodPediaBeliefSearch:TakeFocus();
@@ -7255,6 +7258,10 @@ function ClearArticle()
 	end
 	if g_LekmodBeliefResultManager ~= nil then
 		g_LekmodBeliefResultManager:ResetInstances();
+	end
+	-- articles keep the usual layout (the belief search page moves the wide stack up)
+	if selectedCategory ~= nil then
+		LekmodSetFullWidth( selectedCategory == CategoryLekmodNQ or selectedCategory == CategoryHomePage, selectedCategory == CategoryHomePage );
 	end
 	g_LekmodFullTextManager:ResetInstances();
 	g_LekmodEssentialsManager:ResetInstances();

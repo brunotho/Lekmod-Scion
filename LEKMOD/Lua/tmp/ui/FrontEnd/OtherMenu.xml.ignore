@@ -3,7 +3,7 @@
 
 	<!-- Overall Screen Container -->
 	<Container Anchor="C,C" Size="Full,Full" ID="MainMenuScreenUI" >
-		<Image Anchor="R,T" Offset="0,0"  Size="630,200" Texture="CivilzationV_Logo.dds" ID="Civ5Logo" Hidden="0" />
+		<Image Anchor="C,T" Offset="0,0" Size="630,160" Texture="CivilzationV_Logo.dds" ID="Civ5Logo" Hidden="0" /><!-- LEKMOD (2026-11-29): logo at the top centre as on the main menu, so it doesn't jump between menus -->
 
 		<Grid Size="480,480" Anchor="C,C" Offset="0.32" Padding="0,0" Style="Grid9Detail140" >
 

@@ -60,6 +60,12 @@ copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\OtherMenu.lua.ignore" "%patchfolder%\
 copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\OtherMenu.xml.ignore" "%patchfolder%\Lua\UI\OtherMenu.xml" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\LoadScreen.lua.ignore" "%patchfolder%\Lua\UI\LoadScreen.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\LoadScreen.xml.ignore" "%patchfolder%\Lua\UI\LoadScreen.xml" > nul
+REM LEKMOD (2026-11-29): base menu layouts with the logo at the top centre, as on the main menu
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\SinglePlayer.xml.ignore" "%patchfolder%\Lua\UI\SinglePlayer.xml" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\EULA.xml.ignore" "%patchfolder%\Lua\UI\EULA.xml" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\ModsMenu.xml.ignore" "%patchfolder%\Lua\UI\ModsMenu.xml" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\ModsMultiplayer.xml.ignore" "%patchfolder%\Lua\UI\ModsMultiplayer.xml" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\FrontEnd\ModsSinglePlayer.xml.ignore" "%patchfolder%\Lua\UI\ModsSinglePlayer.xml" > nul
 REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\GameSetup\UniqueBonuses.lua.ignore" "%patchfolder%\Lua\UI\UniqueBonuses.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\GameSetup\GameSetupScreen.lua.ignore" "%patchfolder%\Lua\UI\GameSetupScreen.lua" > nul
