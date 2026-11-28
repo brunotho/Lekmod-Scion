@@ -1855,6 +1855,10 @@ function OnCityViewUpdate()
 		if(UI.IsCityScreenViewingMode()) then
 			Controls.EditButton:SetHide(true);
 		end
+		-- LEKMOD: EUI-style production column (defined further down, so checked by name)
+		if LekmodUpdateProdColumn ~= nil then
+			LekmodUpdateProdColumn(pCity);
+		end
 	end
 end
 Events.SerialEventCityScreenDirty.Add(OnCityViewUpdate);
@@ -2851,18 +2855,415 @@ end
 
 ---------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------
+-- LEKMOD (2026-11-28, New Specs 21): EUI-style production column, Lek Options "City screen: production list"
+-- (LEK_UiCityProdList, on unless switched off). With it the bottom-left production panel is replaced by one column
+-- under the city info, after EUI's city screen: a list of everything the city can make (click = add behind the
+-- current production, Shift+click = replace the queue, right click = Civilopedia) with one-click Gold and Faith
+-- prices, the production line, the current item and the queue, whose entries can be dragged to a new place.
+---------------------------------------------------------------------------------------
+g_LekmodColumnActive = false;
+local g_LekmodSelIM = {
+	units = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelUnitsStack ),
+	buildings = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelBuildingsStack ),
+	wonders = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelWondersStack ),
+	other = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelOtherStack ),
+};
+local g_LekmodSelStacks = { units = Controls.LekmodSelUnitsStack, buildings = Controls.LekmodSelBuildingsStack,
+	wonders = Controls.LekmodSelWondersStack, other = Controls.LekmodSelOtherStack };
+local g_LekmodSelHeaders = { units = Controls.LekmodSelUnitsHeader, buildings = Controls.LekmodSelBuildingsHeader,
+	wonders = Controls.LekmodSelWondersHeader, other = Controls.LekmodSelOtherHeader };
+local g_LekmodSelCollapsed = {};
+local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Controls.LekmodQueueStack );
+local g_LekmodDragFrom = nil;
+local LEKMOD_ROW_HEIGHT = 38;
+
+function LekmodProdColumnOn()
+	return LekmodUiOption( "LEK_UiCityProdList" );
+end
+
+local function LekmodManageableCity()
+	local pCity = UI.GetHeadSelectedCity();
+	if pCity == nil or pCity:GetOwner() ~= Game.GetActivePlayer() or UI.IsCityScreenViewingMode() then
+		return nil;
+	end
+	if pCity:IsPuppet() then
+		local pPlayer = Players[pCity:GetOwner()];
+		if not (pPlayer.MayNotAnnex and pPlayer:MayNotAnnex()) then
+			return nil;
+		end
+	end
+	return pCity;
+end
+
+local function LekmodTurnsText( iTurns )
+	if iTurns == nil or iTurns < 0 or iTurns > 999 then
+		return Locale.ConvertTextKey( "TXT_KEY_PRODUCTION_HELP_INFINITE_TURNS" );
+	end
+	return Locale.ConvertTextKey( "TXT_KEY_STR_TURNS", iTurns );
+end
+
+local function LekmodOrderInfo( pCity, orderID, itemID, queueIndex )
+	-- returns the item's row, portrait index and atlas, turns left (nil for processes)
+	if orderID == OrderTypes.ORDER_TRAIN then
+		local item = GameInfo.Units[itemID];
+		local iIndex, strAtlas = UI.GetUnitPortraitIcon( itemID, pCity:GetOwner() );
+		return item, iIndex, strAtlas, pCity:GetUnitProductionTurnsLeft( itemID, queueIndex );
+	elseif orderID == OrderTypes.ORDER_CONSTRUCT then
+		local item = GameInfo.Buildings[itemID];
+		return item, item.PortraitIndex, item.IconAtlas, pCity:GetBuildingProductionTurnsLeft( itemID, queueIndex );
+	elseif orderID == OrderTypes.ORDER_CREATE then
+		local item = GameInfo.Projects[itemID];
+		return item, item.PortraitIndex, item.IconAtlas, pCity:GetProjectProductionTurnsLeft( itemID, queueIndex );
+	elseif orderID == OrderTypes.ORDER_MAINTAIN then
+		local item = GameInfo.Processes[itemID];
+		return item, item.PortraitIndex, item.IconAtlas, nil;
+	end
+	return nil;
+end
+
+local function LekmodOrderTooltip( pCity, orderID, itemID )
+	if orderID == OrderTypes.ORDER_TRAIN then
+		return Locale.ConvertTextKey( GetHelpTextForUnit( itemID, true, pCity ) );
+	elseif orderID == OrderTypes.ORDER_CONSTRUCT then
+		return GetHelpTextForBuilding( itemID, false, false, false, pCity );
+	elseif orderID == OrderTypes.ORDER_CREATE then
+		return GetHelpTextForProject( itemID, true );
+	elseif orderID == OrderTypes.ORDER_MAINTAIN then
+		return Locale.ConvertTextKey( GetHelpTextForProcess( itemID, true ) );
+	end
+	return "";
+end
+
+local function LekmodOrderPedia( orderID, itemID )
+	local item = LekmodOrderInfo( UI.GetHeadSelectedCity(), orderID, itemID, -1 );
+	if item ~= nil then
+		Events.SearchForPediaEntry( Locale.ConvertTextKey( item.Description ) );
+	end
+end
+
+local function LekmodRefreshCity( pCity )
+	Events.SpecificCityInfoDirty( pCity:GetOwner(), pCity:GetID(), CityUpdateTypes.CITY_UPDATE_TYPE_BANNER );
+	Events.SpecificCityInfoDirty( pCity:GetOwner(), pCity:GetID(), CityUpdateTypes.CITY_UPDATE_TYPE_PRODUCTION );
+end
+
+-- click = add behind what is in production (the base screen's queue rule; EUI put it in front), Shift = replace the queue
+function LekmodSelectClick( orderID, itemID )
+	local pCity = LekmodManageableCity();
+	if pCity == nil then
+		return;
+	end
+	local bRepeat = UI.AltKeyDown() and orderID == OrderTypes.ORDER_TRAIN;
+	Game.CityPushOrder( pCity, orderID, itemID, bRepeat, UI.ShiftKeyDown(), true );
+	LekmodRefreshCity( pCity );
+end
+
+local function LekmodPurchase( orderID, itemID, eYield )
+	local pCity = LekmodManageableCity();
+	if pCity == nil then
+		return;
+	end
+	local u, b, p = -1, -1, -1;
+	if orderID == OrderTypes.ORDER_TRAIN then u = itemID;
+	elseif orderID == OrderTypes.ORDER_CONSTRUCT then b = itemID;
+	elseif orderID == OrderTypes.ORDER_CREATE then p = itemID;
+	else return; end
+	if not pCity:IsCanPurchase( true, true, u, b, p, eYield ) then
+		return;
+	end
+	if u ~= -1 then
+		Game.CityPurchaseUnit( pCity, u, eYield );
+	elseif b ~= -1 then
+		Game.CityPurchaseBuilding( pCity, b, eYield );
+		Network.SendUpdateCityCitizens( pCity:GetID() );
+	else
+		Game.CityPurchaseProject( pCity, p, eYield );
+	end
+	Events.AudioPlay2DSound( eYield == YieldTypes.YIELD_FAITH and "AS2D_INTERFACE_FAITH_PURCHASE" or "AS2D_INTERFACE_CITY_SCREEN_PURCHASE" );
+	LekmodRefreshCity( pCity );
+end
+function LekmodGoldClick( orderID, itemID ) LekmodPurchase( orderID, itemID, YieldTypes.YIELD_GOLD ); end
+function LekmodFaithClick( orderID, itemID ) LekmodPurchase( orderID, itemID, YieldTypes.YIELD_FAITH ); end
+
+-- tooltips are built when the mouse enters a row (building them all on every refresh would be slow)
+local function LekmodSetRowTooltip( control )
+	local pCity = UI.GetHeadSelectedCity();
+	if pCity ~= nil then
+		control:SetToolTipString( LekmodOrderTooltip( pCity, control:GetVoid1(), control:GetVoid2() ) );
+	end
+end
+
+local function LekmodAddSelection( list, pCity, item, orderID, canFn, goldFn, faithFn, u, b, p )
+	local itemID = item.ID;
+	local bVisible = canFn( pCity, itemID, 0, 1 );
+	local bCan = canFn( pCity, itemID );
+	local iGold, bGold, iFaith, bFaith = nil, false, nil, false;
+	if goldFn ~= nil and pCity:IsCanPurchase( false, false, u, b, p, YieldTypes.YIELD_GOLD ) then
+		iGold = goldFn( pCity, itemID );
+		bGold = pCity:IsCanPurchase( true, true, u, b, p, YieldTypes.YIELD_GOLD );
+	end
+	if faithFn ~= nil and pCity:IsCanPurchase( false, false, u, b, p, YieldTypes.YIELD_FAITH ) then
+		iFaith = faithFn( pCity, itemID );
+		if iFaith ~= nil and iFaith <= 0 then
+			iFaith = nil;
+		else
+			bFaith = pCity:IsCanPurchase( true, true, u, b, p, YieldTypes.YIELD_FAITH );
+		end
+	end
+	if bVisible or iGold ~= nil or iFaith ~= nil then
+		table.insert( list, { item = item, order = orderID, name = Locale.ConvertTextKey( item.Description ), visible = bVisible,
+			can = bCan, gold = iGold, canGold = bGold, faith = iFaith, canFaith = bFaith } );
+	end
+end
+
+local function LekmodShowSelection( key, list, pCity )
+	table.sort( list, function( a, x ) return a.name < x.name; end );
+	local im = g_LekmodSelIM[key];
+	im:ResetInstances();
+	local pPlayer = Players[pCity:GetOwner()];
+	local iCash = pPlayer:GetGold();
+	local iFaithHave = pPlayer:GetFaith();
+	for _, e in ipairs( list ) do
+		local inst = im:GetInstance();
+		local itemID = e.item.ID;
+		if e.order == OrderTypes.ORDER_TRAIN then
+			local iIndex, strAtlas = UI.GetUnitPortraitIcon( itemID, pCity:GetOwner() );
+			IconHookup( iIndex, 45, strAtlas, inst.Portrait );
+		else
+			IconHookup( e.item.PortraitIndex, 45, e.item.IconAtlas, inst.Portrait );
+		end
+		inst.Name:SetText( e.name );
+		local iTurns = nil;
+		if e.visible and e.order ~= OrderTypes.ORDER_MAINTAIN then
+			local _, _, _, t = LekmodOrderInfo( pCity, e.order, itemID, -1 );
+			iTurns = t;
+			inst.Turns:SetText( LekmodTurnsText( iTurns ) );
+		end
+		inst.Turns:SetHide( iTurns == nil );
+		inst.Disabled:SetHide( e.can or e.canGold or e.canFaith );
+		inst.Button:SetVoids( e.order, itemID );
+		inst.Button:RegisterCallback( Mouse.eLClick, LekmodSelectClick );
+		inst.Button:RegisterCallback( Mouse.eRClick, LekmodOrderPedia );
+		inst.Button:RegisterCallback( Mouse.eMouseEnter, function() LekmodSetRowTooltip( inst.Button ); end );
+		inst.GoldButton:SetHide( e.gold == nil );
+		if e.gold ~= nil then
+			inst.GoldButton:SetDisabled( not e.canGold );
+			inst.GoldButton:SetAlpha( e.canGold and 1 or 0.5 );
+			inst.GoldButton:SetVoids( e.order, itemID );
+			inst.GoldButton:RegisterCallback( Mouse.eLClick, LekmodGoldClick );
+			-- what is still missing when you can't afford it, as EUI
+			inst.GoldButton:SetText( ( iCash >= e.gold and tostring( e.gold ) or ( "[COLOR_WARNING_TEXT]" .. ( e.gold - iCash ) .. "[ENDCOLOR]" ) ) .. "[ICON_GOLD]" );
+		end
+		inst.FaithButton:SetHide( e.faith == nil );
+		if e.faith ~= nil then
+			inst.FaithButton:SetDisabled( not e.canFaith );
+			inst.FaithButton:SetAlpha( e.canFaith and 1 or 0.5 );
+			inst.FaithButton:SetVoids( e.order, itemID );
+			inst.FaithButton:RegisterCallback( Mouse.eLClick, LekmodFaithClick );
+			inst.FaithButton:SetText( ( iFaithHave >= e.faith and tostring( e.faith ) or ( "[COLOR_WARNING_TEXT]" .. ( e.faith - iFaithHave ) .. "[ENDCOLOR]" ) ) .. "[ICON_PEACE]" );
+		end
+	end
+	g_LekmodSelHeaders[key]:SetHide( #list == 0 );
+	g_LekmodSelStacks[key]:SetHide( #list == 0 or g_LekmodSelCollapsed[key] == true );
+	g_LekmodSelStacks[key]:CalculateSize();
+end
+
+local function LekmodUpdateSelection( pCity, queued )
+	local lists = { units = {}, buildings = {}, wonders = {}, other = {} };
+	local o = OrderTypes.ORDER_CONSTRUCT;
+	for item in GameInfo.Buildings() do
+		if not queued[o .. ":" .. item.ID] then
+			local cls = GameInfo.BuildingClasses[item.BuildingClass];
+			local bWonder = cls ~= nil and ( cls.MaxGlobalInstances > 0 or cls.MaxPlayerInstances == 1 or cls.MaxTeamInstances > 0 );
+			LekmodAddSelection( bWonder and lists.wonders or lists.buildings, pCity, item, o, pCity.CanConstruct,
+				pCity.GetBuildingPurchaseCost, pCity.GetBuildingFaithPurchaseCost, -1, item.ID, -1 );
+		end
+	end
+	o = OrderTypes.ORDER_TRAIN;
+	for item in GameInfo.Units() do
+		LekmodAddSelection( lists.units, pCity, item, o, pCity.CanTrain,
+			pCity.GetUnitPurchaseCost, function( c, id ) return c:GetUnitFaithPurchaseCost( id, true ); end, item.ID, -1, -1 );
+	end
+	o = OrderTypes.ORDER_CREATE;
+	for item in GameInfo.Projects() do
+		if not queued[o .. ":" .. item.ID] then
+			LekmodAddSelection( lists.wonders, pCity, item, o, pCity.CanCreate, pCity.GetProjectPurchaseCost, nil, -1, -1, item.ID );
+		end
+	end
+	o = OrderTypes.ORDER_MAINTAIN;
+	for item in GameInfo.Processes() do
+		if not queued[o .. ":" .. item.ID] then
+			LekmodAddSelection( lists.other, pCity, item, o, pCity.CanMaintain, nil, nil, -1, -1, -1 );
+		end
+	end
+	for _, key in ipairs( { "units", "buildings", "wonders", "other" } ) do
+		LekmodShowSelection( key, lists[key], pCity );
+	end
+end
+
+function LekmodToggleSelHeader( key )
+	g_LekmodSelCollapsed[key] = not g_LekmodSelCollapsed[key];
+	OnCityViewUpdate();
+end
+Controls.LekmodSelUnitsHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "units" ); end );
+Controls.LekmodSelBuildingsHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "buildings" ); end );
+Controls.LekmodSelWondersHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "wonders" ); end );
+Controls.LekmodSelOtherHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "other" ); end );
+
+-- queue: remove, and drag an entry onto another to move it there (EUI's QueueSlider tracks the held mouse button)
+function LekmodQueueRemove( n )
+	local pCity = LekmodManageableCity();
+	if pCity ~= nil and pCity:GetOrderQueueLength() > n then
+		Game.SelectedCitiesGameNetMessage( GameMessageTypes.GAMEMESSAGE_POP_ORDER, n );
+	end
+end
+function LekmodQueueEnter( n )
+	if g_LekmodDragFrom ~= nil and g_LekmodDragFrom ~= n and Controls.LekmodQueueSlider:IsTrackingLeftMouseButton() and LekmodManageableCity() ~= nil then
+		local a, b = g_LekmodDragFrom, n;
+		if a > b then a, b = b, a; end
+		for i = a, b - 1 do
+			Game.SelectedCitiesGameNetMessage( GameMessageTypes.GAMEMESSAGE_SWAP_ORDER, i );
+		end
+		for i = b - 2, a, -1 do
+			Game.SelectedCitiesGameNetMessage( GameMessageTypes.GAMEMESSAGE_SWAP_ORDER, i );
+		end
+	end
+	g_LekmodDragFrom = n;
+end
+Controls.LekmodPQremove:SetVoid1( 0 );
+Controls.LekmodPQremove:RegisterCallback( Mouse.eLClick, LekmodQueueRemove );
+Controls.LekmodPQbox:SetVoid1( 0 );
+Controls.LekmodPQbox:RegisterCallback( Mouse.eMouseEnter, LekmodQueueEnter );
+Controls.LekmodPQbox:RegisterCallback( Mouse.eRClick, function()
+	local pCity = UI.GetHeadSelectedCity();
+	if pCity ~= nil and pCity:GetOrderQueueLength() > 0 then
+		local orderID, itemID = pCity:GetOrderFromQueue( 0 );
+		LekmodOrderPedia( orderID, itemID );
+	end
+end );
+
+local function LekmodSetQueueRow( pCity, ctl, i, qLength, bManage )
+	-- ctl: { box, rank, portrait, name, turns, remove }
+	local orderID, itemID, _, bRepeat = pCity:GetOrderFromQueue( i );
+	local item, iIndex, strAtlas, iTurns = LekmodOrderInfo( pCity, orderID, itemID, i );
+	if item == nil then
+		return;
+	end
+	IconHookup( iIndex, 45, strAtlas, ctl.portrait );
+	ctl.portrait:SetHide( false );
+	ctl.name:SetText( Locale.ConvertTextKey( item.Description ) );
+	if orderID == OrderTypes.ORDER_MAINTAIN or bRepeat then
+		ctl.turns:SetText( "[ICON_TURNS_REMAINING]" );
+	else
+		ctl.turns:SetText( LekmodTurnsText( iTurns ) );
+	end
+	if ctl.rank ~= nil then
+		ctl.rank:SetText( ( i + 1 ) .. "." );
+	end
+	ctl.remove:SetHide( not bManage );
+	ctl.box:SetToolTipString( LekmodOrderTooltip( pCity, orderID, itemID ) );
+end
+
+local function LekmodLayoutProdColumn( qLength )
+	local top;
+	if OptionsManager.GetSmallUIAssets() then
+		top = Controls.TopLeft:GetOffsetY() + Controls.TopLeft:GetSizeY();
+	else
+		top = Controls.InfoBG:GetOffsetY() + Controls.InfoBG:GetSizeY();
+	end
+	-- the column grid sits 39 px below the screen edge; its content starts 43 px above its bottom and its frame takes ~42 px on top
+	local avail = screenSizeY - top + 39 - 43 - 42;
+	local queuePart = Controls.LekmodProdHeader:GetSizeY() + LEKMOD_ROW_HEIGHT * math.max( qLength, 1 );
+	Controls.LekmodSelectStacks:CalculateSize();
+	local selH = math.max( 64, math.min( avail - queuePart, Controls.LekmodSelectStacks:GetSizeY() ) );
+	Controls.LekmodSelectScroll:SetSizeY( selH );
+	Controls.LekmodSelectScroll:CalculateInternalSize();
+	Controls.LekmodSelectScroll:ReprocessAnchoring();
+	Controls.LekmodQueueStack:CalculateSize();
+	Controls.LekmodProdStack:CalculateSize();
+	Controls.LekmodProdStack:ReprocessAnchoring();
+	Controls.LekmodProdColumn:SetSizeY( Controls.LekmodProdStack:GetSizeY() + 85 );
+	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
+end
+
+function LekmodUpdateProdColumn( pCity )
+	local bOn = pCity ~= nil and LekmodProdColumnOn() and pCity:GetOwner() == Game.GetActivePlayer();
+	if bOn ~= g_LekmodColumnActive then
+		-- the base panel comes back when the setting is switched off (or for a city that isn't yours)
+		Controls.ProdQueueBackground:SetHide( bOn );
+		Controls.LeftTrim:SetHide( bOn );
+	end
+	g_LekmodColumnActive = bOn;
+	Controls.LekmodProdColumn:SetHide( not bOn );
+	if not bOn then
+		return;
+	end
+	Controls.ProdQueueBackground:SetHide( true );
+	Controls.LeftTrim:SetHide( true );
+	local bManage = LekmodManageableCity() ~= nil;
+	local qLength = pCity:GetOrderQueueLength();
+
+	-- production line: per turn and stored / needed
+	local iPerTurn100 = pCity:GetCurrentProductionDifferenceTimes100( false, false );
+	local strHeader = Locale.ToUpper( Locale.ConvertTextKey( "TXT_KEY_CITYVIEW_PROD_TEXT" ) ) .. "  +" .. LekmodFmtYield( iPerTurn100 / 100 ) .. "[ICON_PRODUCTION]";
+	if qLength > 0 and not pCity:IsProductionProcess() then
+		strHeader = strHeader .. "   " .. LekmodFmtYield( pCity:GetProductionTimes100() / 100 ) .. " / " .. pCity:GetProductionNeeded();
+	end
+	Controls.LekmodProdHeaderLabel:SetText( strHeader );
+
+	-- current item and queue
+	local queued = {};
+	g_LekmodQueueIM:ResetInstances();
+	if qLength == 0 then
+		Controls.LekmodPQportrait:SetHide( true );
+		Controls.LekmodPQname:LocalizeAndSetText( "TXT_KEY_PRODUCTION_NO_PRODUCTION" );
+		Controls.LekmodPQturns:SetText( "" );
+		Controls.LekmodPQremove:SetHide( true );
+		Controls.LekmodPQbox:SetToolTipString( "" );
+	end
+	for i = 0, qLength - 1 do
+		local orderID, itemID = pCity:GetOrderFromQueue( i );
+		queued[orderID .. ":" .. itemID] = true;
+		if i == 0 then
+			LekmodSetQueueRow( pCity, { box = Controls.LekmodPQbox, portrait = Controls.LekmodPQportrait, name = Controls.LekmodPQname,
+				turns = Controls.LekmodPQturns, remove = Controls.LekmodPQremove }, 0, qLength, bManage );
+		else
+			local inst = g_LekmodQueueIM:GetInstance();
+			inst.PQbox:SetVoid1( i );
+			inst.PQbox:RegisterCallback( Mouse.eMouseEnter, LekmodQueueEnter );
+			inst.PQbox:RegisterCallback( Mouse.eRClick, function() LekmodOrderPedia( orderID, itemID ); end );
+			inst.PQremove:SetVoid1( i );
+			inst.PQremove:RegisterCallback( Mouse.eLClick, LekmodQueueRemove );
+			LekmodSetQueueRow( pCity, { box = inst.PQbox, rank = inst.PQrank, portrait = inst.PQportrait, name = inst.PQname,
+				turns = inst.PQturns, remove = inst.PQremove }, i, qLength, bManage );
+		end
+	end
+	Controls.LekmodQueueSlider:SetHide( not bManage or qLength < 2 );
+
+	-- the list (only for a city you can manage)
+	Controls.LekmodSelectScroll:SetHide( not bManage );
+	if bManage then
+		LekmodUpdateSelection( pCity, queued );
+	end
+	LekmodLayoutProdColumn( qLength );
+end
+Events.SerialEventExitCityScreen.Add( function() g_LekmodDragFrom = nil; end );
+
 function OnProductionPopup( bIsHide )
+	-- LEKMOD: with the production column on, the base production panel stays hidden and the column hides with it
+	local bBase = bIsHide and not g_LekmodColumnActive;
+	Controls.LekmodProdColumn:SetHide( not (bIsHide and g_LekmodColumnActive) );
 	if OptionsManager.GetSmallUIAssets() then
 		Controls.TopLeft:SetHide( not bIsHide );
 		Controls.CivIconFrame:SetHide( not bIsHide );
-		Controls.ProdQueueBackground:SetHide( not bIsHide );
-		Controls.LeftTrim:SetHide( not bIsHide );
+		Controls.ProdQueueBackground:SetHide( not bBase );
+		Controls.LeftTrim:SetHide( not bBase );
     else
 		Controls.TopLeft:SetHide( not bIsHide );
 		Controls.InfoBG:SetHide( not bIsHide );
 		Controls.CityInfo:SetHide( not bIsHide );
-		Controls.ProdQueueBackground:SetHide( not bIsHide );
-		Controls.LeftTrim:SetHide( not bIsHide );
+		Controls.ProdQueueBackground:SetHide( not bBase );
+		Controls.LeftTrim:SetHide( not bBase );
     end
 end
 LuaEvents.ProductionPopup.Add( OnProductionPopup );

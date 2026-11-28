@@ -147833,6 +147833,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS_TT">
 			<Text>Each Great Person meter on the city screen shows the turns until the Great Person.[NEWLINE][NEWLINE]Off: the base game's meters.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD">
+			<Text>City screen: production list</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT">
+			<Text>The city screen lists everything the city can make on the left, with turns and Gold and Faith prices.[NEWLINE]Click an item to add it behind the current production; Shift+click replaces the queue; click a price to buy.[NEWLINE]Drag a queue entry to move it.[NEWLINE][NEWLINE]Off: the base game's production panel and production window.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN">
 			<Text>City screen: specialists</Text>
 		</Row>

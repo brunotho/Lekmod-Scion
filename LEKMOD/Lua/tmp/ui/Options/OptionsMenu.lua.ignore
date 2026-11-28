@@ -131,6 +131,7 @@ g_LekmodUiPieces = {
     { "LEK_UiGreatPersonTurns", "LekmodUiGreatPersonCheckbox" },
     { "LEK_UiAircraftArc", "LekmodUiAircraftCheckbox" },
     { "LEK_UiCityScreen", "LekmodUiCityScreenCheckbox" },
+    { "LEK_UiCityProdList", "LekmodUiCityProdCheckbox" },
 }
 Controls.LekmodBaseUIButton:RegisterCallback( Mouse.eLClick, function()
     for _, entry in ipairs( g_LekmodUiPieces ) do
