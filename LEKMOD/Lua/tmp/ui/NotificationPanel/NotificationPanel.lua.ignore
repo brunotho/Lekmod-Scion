@@ -292,7 +292,9 @@ function LekmodIsAllyChange( type, strSummary )
 	return type == NotificationTypes.NOTIFICATION_MINOR and strSummary ~= nil and string.find( strSummary, "Ally of", 1, true ) ~= nil;
 end
 function LekmodNotificationHidden( type, strSummary )
-	if g_LekmodNotifOptions == nil or g_LekmodNotifOptions.GetValue( "LEK_ImportantNotificationsOnly" ) ~= 1 then
+	-- Lek Options "Base UI" switches it off too (user, 2026-11-29)
+	if g_LekmodNotifOptions == nil or g_LekmodNotifOptions.GetValue( "LEK_ImportantNotificationsOnly" ) ~= 1
+		or g_LekmodNotifOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
 		return false;
 	end
 	return not ( g_LekmodImportant[ type ] or LekmodIsAllyChange( type, strSummary ) );

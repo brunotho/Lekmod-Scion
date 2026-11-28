@@ -136,7 +136,7 @@ g_LekmodUiPieces = {
 }
 function LekmodApplyBaseUiState()
     local bBase = Controls.LekmodBaseUICheckbox:IsChecked()
-    local ids = { "LekmodTopBarCheckbox", "LekmodFlagPromotionsCheckbox" }
+    local ids = { "LekmodTopBarCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox" }
     for _, entry in ipairs( g_LekmodUiPieces ) do
         table.insert( ids, entry[2] )
     end
