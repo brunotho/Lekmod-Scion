@@ -194,15 +194,15 @@
   <!-- BUILDINGS -->
   <!-- LEKMOD (2026-11-28, New Specs 21, Lek Options "City screen: production list"): the production list in the city
        screen, in the base production window's look (user: top-bound list, base rows and headers): one frame from below the
-       city info to the bottom of the screen, the list at the top (scroll bar on the left as in the base window), the
+       city info to the bottom of the screen, flush with the city info on the left, the list at the top (scroll bar on the right), the
        production line, the current item and the queue at the bottom (drag a queue entry to move it, as in EUI).
        Replaces the bottom-left production panel while on; positioned by LekmodLayoutProdColumn in CityView.lua. -->
-  <Grid ID="LekmodProdColumn" Size="377,600" Anchor="L,T" Offset="16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
-    <Box Anchor="R,T" Offset="18,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
-      <ScrollPanel Anchor="R,T" Offset="0,0" Size="340,300" Vertical="1" ID="LekmodSelectScroll">
-        <ScrollBar Offset="0,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
-        <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="L,T" AnchorSide="O.I"/>
-        <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="L,B" AnchorSide="O.I"/>
+  <Grid ID="LekmodProdColumn" Size="400,600" Anchor="L,T" Offset="-16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="L,T" Offset="17,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
+      <ScrollPanel Anchor="L,T" Offset="0,0" Size="340,300" Vertical="1" ID="LekmodSelectScroll">
+        <ScrollBar Offset="0,18" Style="VertSlider" Anchor="R,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
+        <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="R,T" AnchorSide="O.I"/>
+        <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="R,B" AnchorSide="O.I"/>
         <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelectStacks">
           <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelUnitsHeader">
             <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelUnitsLabel"/>
@@ -223,7 +223,7 @@
         </Stack>
       </ScrollPanel>
     </Box>
-    <Stack ID="LekmodProdStack" Anchor="R,B" Offset="18,46" StackGrowth="Top">
+    <Stack ID="LekmodProdStack" Anchor="L,B" Offset="17,46" StackGrowth="Top">
       <Stack ID="LekmodQueueStack" Anchor="L,B" StackGrowth="Bottom"/>
       <Button ID="LekmodPQbox" Anchor="L,B" Size="340,42">
         <Image ID="LekmodPQportrait" Anchor="L,C" Offset="30,1" Size="45,45" Texture="WonderAtlas360.dds"/>
@@ -237,7 +237,7 @@
       </Button>
     </Stack>
     <!-- drag tracker over the current item and the queue (as EUI's QueueSlider) -->
-    <Slider ID="LekmodQueueSlider" ConsumeMouseWheel="0" Anchor="R,B" Offset="18,46" Vertical="1" Texture="Blank.dds" Length="200" Size="280,1">
+    <Slider ID="LekmodQueueSlider" ConsumeMouseWheel="0" Anchor="L,B" Offset="73,46" Vertical="1" Texture="Blank.dds" Length="200" Size="280,1">
       <Shuttle Vertical="1" Texture="Blank.dds" Size="280,42"/>
     </Slider>
   </Grid>
