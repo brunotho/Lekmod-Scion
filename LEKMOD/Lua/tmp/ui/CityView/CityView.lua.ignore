@@ -3171,7 +3171,7 @@ local function LekmodSetQueueRow( pCity, ctl, i, qLength, bManage )
 end
 
 local function LekmodLayoutProdColumn( qLength )
-	-- the frame starts under the city info and reaches below the bottom edge (as the base production window);
+	-- the frame starts under the city info and ends just above the bottom edge;
 	-- its texture draws the border ~35 px inside the control's top and bottom edges
 	local top;
 	if OptionsManager.GetSmallUIAssets() then
@@ -3180,7 +3180,7 @@ local function LekmodLayoutProdColumn( qLength )
 		top = Controls.InfoBG:GetOffsetY() + Controls.InfoBG:GetSizeY();
 	end
 	local gridTop = top - 30;
-	local gridH = screenSizeY - gridTop + 30;
+	local gridH = screenSizeY - gridTop - 10;	-- 2026-11-28 screenshot: +30 cut the current item off at the bottom edge
 	Controls.LekmodProdColumn:SetOffsetY( gridTop );
 	Controls.LekmodProdColumn:SetSizeY( gridH );
 	Controls.LekmodQueueStack:CalculateSize();
