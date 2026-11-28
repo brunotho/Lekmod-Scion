@@ -226,7 +226,8 @@
     <Stack ID="LekmodProdStack" Anchor="L,B" Offset="40,46" StackGrowth="Top">
       <Stack ID="LekmodQueueStack" Anchor="L,B" StackGrowth="Bottom"/>
       <Button ID="LekmodPQbox" Anchor="L,B" Size="340,42">
-        <Box ID="LekmodPQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="255,215,140,40" Hidden="1">
+        <Box ID="LekmodPQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="0,0,0,0" Hidden="1">
+          <Grid Anchor="L,T" Offset="-1,-2" Size="340,45" Padding="0,0" Style="Grid9FrameTurnsHL"/>
           <Box Anchor="L,T" Size="338,2" Color="0,0,0,140"/>
           <Box Anchor="L,T" Size="2,40" Color="0,0,0,90"/>
         </Box>
@@ -237,8 +238,8 @@
         <Button ID="LekmodPQremove" Anchor="L,C" Offset="0,0" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
         <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
       </Button>
-      <Button ID="LekmodProdHeader" Anchor="L,B" Size="342,27" Texture="CivilopediaButtons272x27.dds">
-        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+      <Button ID="LekmodProdHeader" Anchor="L,B" Offset="-20,0" Size="362,27" Texture="CivilopediaButtons272x27.dds">
+        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="20,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
       </Button>
     </Stack>
     <!-- drag tracker over the current item and the queue (as EUI's QueueSlider) -->
@@ -267,7 +268,8 @@
   </Instance>
   <Instance Name="LekmodQueueInstance">
     <Button ID="PQbox" Anchor="L,T" Size="340,42">
-      <Box ID="PQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="255,215,140,40" Hidden="1">
+      <Box ID="PQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="0,0,0,0" Hidden="1">
+        <Grid Anchor="L,T" Offset="-1,-2" Size="340,45" Padding="0,0" Style="Grid9FrameTurnsHL"/>
           <Box Anchor="L,T" Size="338,2" Color="0,0,0,140"/>
           <Box Anchor="L,T" Size="2,40" Color="0,0,0,90"/>
         </Box>

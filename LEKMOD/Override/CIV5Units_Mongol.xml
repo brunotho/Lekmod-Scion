@@ -77011,7 +77011,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_GP"> 
 			<Text>
-				Great Person List (Shift+F3)
+				Great Person List (Shift+5)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_NONE"> 
@@ -77021,7 +77021,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_RESEARCH"> 
 			<Text>
-				Research Info (Shift+F1)
+				Research Info (Shift+3)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_RESOURCE"> 
@@ -77031,7 +77031,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_UNIT"> 
 			<Text>
-				Unit List (Shift+F2)
+				Unit List (Shift+4)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IMPROVEMENT"> 

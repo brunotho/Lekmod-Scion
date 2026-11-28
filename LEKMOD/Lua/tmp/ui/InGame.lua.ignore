@@ -277,11 +277,11 @@ function LekmodInfoCornerHotkey( wParam )
 		InfoCornerID.GP = n + 1;
 	end
 	local keys = {
-		-- Shift+F1/F2/F3 = the three top bar buttons from left to right (user, 2026-11-28; City and Resource List
-		-- have no hotkey any more; before: Shift+F1 to F5, and before 2026-11-18 Shift+F2/F3/F4/F6/F9)
-		[Keys.VK_F1] = InfoCornerID.Tech,
-		[Keys.VK_F2] = InfoCornerID.Units,
-		[Keys.VK_F3] = InfoCornerID.GP,
+		-- Shift+3/4/5 (number row; Windows key codes 0x33-0x35) = the three top bar buttons from left to right
+		-- (user, 2026-11-29: Shift+F-keys clash with system shortcuts; before: Shift+F1-F3, Shift+F1-F5, Shift+F2/F3/F4/F6/F9)
+		[0x33] = InfoCornerID.Tech,
+		[0x34] = InfoCornerID.Units,
+		[0x35] = InfoCornerID.GP,
 	};
 	local iInfoType = keys[wParam];
 	if iInfoType == nil then
@@ -502,7 +502,7 @@ function InputHandler( uiMsg, wParam, lParam )
 		LuaEvents.LekmodDismissAllNotifications();
 		return true;
 	end
-	-- LEKMOD: Shift + F-key toggles a panel of the top-left corner (next to the related screen's F-key)
+	-- LEKMOD: Shift+3/4/5 toggle the panels of the three top bar buttons
 	if uiMsg == KeyEvents.KeyDown and UIManager:GetShift() and not UIManager:GetControl() and not UIManager:GetAlt()
 		and LekmodInfoCornerHotkey( wParam ) then
 		return true;
