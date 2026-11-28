@@ -130,6 +130,10 @@ function ProductionSelected( ePurchaseEnum, iData)
 	end
     
     if g_IsProductionMode then
+		-- LEKMOD (2026-11-28): at most 5 items in the queue
+		if g_append and city:GetOrderQueueLength() >= 5 then
+				return;
+		end
 		Game.CityPushOrder(city, eOrder, iData, false, not g_append, true);
     else
 		if (eOrder == OrderTypes.ORDER_TRAIN) then

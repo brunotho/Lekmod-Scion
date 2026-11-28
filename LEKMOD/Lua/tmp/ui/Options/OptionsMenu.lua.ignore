@@ -422,6 +422,10 @@ function ShowHideHandler( bIsHide, bIsInit )
     else
         --options menu is being hidden
 	    RevertToCachedAudioVolumes();
+        -- LEKMOD: opened from the top bar's OPTIONS: the game menu closes with it (GameMenu.lua)
+        if bIsInGame and not bIsInit then
+            LuaEvents.LekmodOptionsClosed();
+        end
         -- NEW: Cancel hotkey editbox selection
         if next(g_CurrentEditable) ~= nil then
             OnCancelEditClick(g_CurrentEditable.HotkeyEditCancelButton:GetVoid1(), g_CurrentEditable.HotkeyEditCancelButton:GetVoid2());

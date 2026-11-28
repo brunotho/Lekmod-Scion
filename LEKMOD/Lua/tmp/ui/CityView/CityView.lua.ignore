@@ -2881,6 +2881,7 @@ local g_LekmodSelCollapsed = {};
 local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Controls.LekmodQueueStack );
 local g_LekmodDragFrom = nil;
 local LEKMOD_ROW_HEIGHT = 42;
+LEKMOD_QUEUE_MAX = 5;
 
 function LekmodProdColumnOn()
 	return LekmodUiOption( "LEK_UiCityProdList" );
@@ -2955,6 +2956,10 @@ end
 function LekmodSelectClick( orderID, itemID )
 	local pCity = LekmodManageableCity();
 	if pCity == nil then
+		return;
+	end
+	-- at most 5 items in the queue (user, 2026-11-28); Shift+click replaces the queue
+	if not UI.ShiftKeyDown() and pCity:GetOrderQueueLength() >= LEKMOD_QUEUE_MAX then
 		return;
 	end
 	local bRepeat = UI.AltKeyDown() and orderID == OrderTypes.ORDER_TRAIN;
@@ -3180,7 +3185,13 @@ local function LekmodLayoutProdColumn( qLength )
 		top = Controls.InfoBG:GetOffsetY() + Controls.InfoBG:GetSizeY();
 	end
 	local gridTop = top - 30;
-	local gridH = screenSizeY - gridTop - 10;	-- 2026-11-28 screenshot: +30 cut the current item off at the bottom edge
+	-- the real height of the game area (a full-size control): in a window it is smaller than the resolution
+	-- UIManager:GetScreenSizeVal() reports, which cut the frame off or left a gap (2026-11-28 screenshots)
+	local fullH = Controls.PlotButtonContainer:GetSizeY();
+	if fullH == nil or fullH <= 0 then
+		fullH = screenSizeY;
+	end
+	local gridH = fullH - gridTop + 30;
 	Controls.LekmodProdColumn:SetOffsetY( gridTop );
 	Controls.LekmodProdColumn:SetSizeY( gridH );
 	Controls.LekmodQueueStack:CalculateSize();

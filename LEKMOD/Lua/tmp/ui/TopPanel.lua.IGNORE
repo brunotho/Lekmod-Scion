@@ -310,6 +310,14 @@ function OnMenu()
 end
 Controls.MenuButton:RegisterCallback( Mouse.eLClick, OnMenu );
 
+-- LEKMOD (2026-11-28): OPTIONS in the top bar opens the in-game Options window (it lives in the game menu, which
+-- opens it and closes again with it: GameMenu.lua, LuaEvents.LekmodOpenOptionsDirect)
+if Controls.LekmodOptionsButton ~= nil then
+	Controls.LekmodOptionsButton:RegisterCallback( Mouse.eLClick, function()
+		LuaEvents.LekmodOpenOptionsDirect();
+	end );
+end
+
 
 -------------------------------------------------
 -------------------------------------------------

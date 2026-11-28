@@ -77001,7 +77001,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_CITY"> 
 			<Text>
-				City List (Shift+F1)
+				City List
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_DIPLO"> 
@@ -77011,7 +77011,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_GP"> 
 			<Text>
-				Great Person List (Shift+F5)
+				Great Person List (Shift+F3)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_NONE"> 
@@ -77021,12 +77021,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_RESEARCH"> 
 			<Text>
-				Research Info (Shift+F4)
+				Research Info (Shift+F1)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_RESOURCE"> 
 			<Text>
-				Resource List (Shift+F3)
+				Resource List
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_IC_UNIT"> 
@@ -101286,6 +101286,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_MAINMENU_MP_LOAD">
 			<Text>Load Multiplayer</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_OPTIONS">
+			<Text>OPTIONS</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_OPTIONS_TT">
+			<Text>Opens the Options (also in the Menu).</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MAINMENU_CHANGELOG">
 			<Text>Changelog</Text>
 		</Row>
@@ -117168,7 +117174,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_BULLET]Garrisoned units cost no maintenance[NEWLINE][ICON_BULLET][ICON_BUILDING_COURTHOUSE] Courthouses provide +1 [ICON_HAPPINESS_1] Happiness[NEWLINE][ICON_BULLET]Garrisoned cities get +2 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness; from the Renaissance Era on, every city gets this
+				[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_BULLET]Garrisoned units cost no maintenance[NEWLINE][ICON_BULLET][ICON_BUILDING_COURTHOUSE] Courthouses provide +1 [ICON_HAPPINESS_1] Happiness[NEWLINE][ICON_BULLET]Garrisoned cities get +2 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness; from the Renaissance Era on, every city gets this, also without a garrisoned unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_TRADITION"> 
@@ -117304,7 +117310,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_BULLET]Free Walls in your first 2 cities that don't have Walls[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this
+				[COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_BULLET]Free Walls in your first 2 cities that don't have Walls[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this, also without a garrisoned unit
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
@@ -117828,7 +117834,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Sacred Duty[ENDCOLOR][NEWLINE][ICON_BULLET][ICON_BUILDING_TEMPLE] Temples cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Clearing a [COLOR_POSITIVE_TEXT]Barbarian Encampment[ENDCOLOR] gives +20 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this[NEWLINE][ICON_BULLET]The [ICON_BUILDING_GRAND_TEMPLE] Grand Temple: +25% [ICON_GOLD] Gold in its city
+				[COLOR_POSITIVE_TEXT]Sacred Duty[ENDCOLOR][NEWLINE][ICON_BULLET][ICON_BUILDING_TEMPLE] Temples cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Clearing a [COLOR_POSITIVE_TEXT]Barbarian Encampment[ENDCOLOR] gives +20 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this, also without a garrisoned unit[NEWLINE][ICON_BULLET]The [ICON_BUILDING_GRAND_TEMPLE] Grand Temple: +25% [ICON_GOLD] Gold in its city
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_TEXT"> 

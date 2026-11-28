@@ -121,6 +121,25 @@ function OnReturn()
 end
 Controls.ReturnButton:RegisterCallback( Mouse.eLClick, OnReturn );
 
+-- LEKMOD (2026-11-28): the top bar's OPTIONS opens the Options window through this menu; when it closes, the menu
+-- closes too, so the player is back on the map
+local g_bLekmodDirectOptions = false;
+LuaEvents.LekmodOpenOptionsDirect.Add( function()
+	if not ContextPtr:IsHidden() then
+		OnOptions();
+		return;
+	end
+	g_bLekmodDirectOptions = true;
+	UIManager:QueuePopup( ContextPtr, PopupPriority.InGameMenu );
+	OnOptions();
+end );
+LuaEvents.LekmodOptionsClosed.Add( function()
+	if g_bLekmodDirectOptions then
+		g_bLekmodDirectOptions = false;
+		OnReturn();
+	end
+end );
+
 function OnGameDetails()
 	Controls.ModsPanel:SetHide(true);
 	Controls.MainContainer:SetHide(Controls.DetailsPanel:IsHidden());

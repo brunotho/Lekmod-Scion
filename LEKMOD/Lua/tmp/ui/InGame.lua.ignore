@@ -277,12 +277,11 @@ function LekmodInfoCornerHotkey( wParam )
 		InfoCornerID.GP = n + 1;
 	end
 	local keys = {
-		-- Shift+F1 to F5 (user, 2026-11-18: one hand; was Shift+F2/F3/F4/F6/F9 after the screens of the same F-keys)
-		[Keys.VK_F1] = InfoCornerID.Cities,
+		-- Shift+F1/F2/F3 = the three top bar buttons from left to right (user, 2026-11-28; City and Resource List
+		-- have no hotkey any more; before: Shift+F1 to F5, and before 2026-11-18 Shift+F2/F3/F4/F6/F9)
+		[Keys.VK_F1] = InfoCornerID.Tech,
 		[Keys.VK_F2] = InfoCornerID.Units,
-		[Keys.VK_F3] = InfoCornerID.Resources,
-		[Keys.VK_F4] = InfoCornerID.Tech,
-		[Keys.VK_F5] = InfoCornerID.GP,
+		[Keys.VK_F3] = InfoCornerID.GP,
 	};
 	local iInfoType = keys[wParam];
 	if iInfoType == nil then

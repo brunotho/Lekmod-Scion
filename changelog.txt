@@ -842,6 +842,8 @@ Tags: ui
 - Added: three buttons in the top bar, next to Faith, open Research Info, the Unit List and the Great Person List with one click (a second click closes them)
 - Dev: (user, 2026-11-27) 24 px copies of the top-left panel icons, built by art_sources/tools/build_topbar_icons.py from the game's .fpk textures (Civ V can't scale textures down); TopPanel.xml/.lua (Events.OpenInfoCorner, like the Shift+F hotkeys)
 - Changed: they can be hidden in Lek Options ("Panel buttons in the top bar")
+- Added: OPTIONS in the top bar, between Help and Menu, opens the Options directly (still also in the Menu)
+- Dev: (user, 2026-11-28) TopPanel.xml LekmodOptionsButton; it opens the game menu's Options window (GameMenu.lua LuaEvents.LekmodOpenOptionsDirect) and the menu closes with it (OptionsMenu.lua LuaEvents.LekmodOptionsClosed)
 - Dev: smoke test 2026-11-27: the hovered button vanished (a Button's Texture is a sprite sheet; mouse-over showed an empty frame); the icon is now an Image inside the Button, the base panel's glow (…HL) shows on mouse-over
 
 MAP INCLUDED IN THE MOD
@@ -864,7 +866,8 @@ Tags: ui
 - Added: the city screen lists specialist buildings grouped by specialist (Engineer, Merchant, Scientist, Writer, Artist, Musician), then by name; empty specialist slots show their specialist faintly; a slot's tooltip shows what the specialist adds after the city's modifiers
 - Dev: LEK_UiCityScreen (CityView: g_LekmodSpecialistOrder, faint slots at alpha 0.3 with the filled slot's texture, LekmodFmtYield); user 2026-11-28
 - Added: the city screen shows the production list on the left, in the look of the production window: everything the city can make with its turns and Gold and Faith prices (click an item to add it behind the current production, Shift+click to replace the queue, click a price to buy at once), the current item and the queue, whose entries can be dragged to a new place
-- Dev: LEK_UiCityProdList (New Specs 21, user 2026-11-28): LekmodUpdateProdColumn in CityView (both layouts; replaces ProdQueueBackground while on); first built after EUI's bottom-bound column, then (user, same day, screenshots) restyled after the base production window: top-bound frame under the city info, base rows and [ICON_MINUS]/[ICON_PLUS] headers; then flush with the city info on the left, scroll bar on the right (user: the strip left of the list looked disjointed); drag via the LekmodQueueSlider tracker like EUI's QueueSlider; EUI's click put the item in front, ours appends (pushOrder bAppend)
+- Added: a city's production queue holds at most 5 items (in the city screen list and the production window)
+- Dev: LEK_UiCityProdList (New Specs 21, user 2026-11-28): LekmodUpdateProdColumn in CityView (both layouts; replaces ProdQueueBackground while on); first built after EUI's bottom-bound column, then (user, same day, screenshots) restyled after the base production window: top-bound frame under the city info, base rows and [ICON_MINUS]/[ICON_PLUS] headers; then flush with the city info on the left, scroll bar on the right (user: the strip left of the list looked disjointed); drag via the LekmodQueueSlider tracker like EUI's QueueSlider; 2026-11-28 screenshots: the tracker drew black (the base game's Blank.dds is not transparent; EUI ships its own) and now has BranchAlpha 0 like UnitList's drag area; the frame is sized from the real game area (PlotButtonContainer), not the resolution, which differs in a window; the scroll bar only shows when needed; EUI's click put the item in front, ours appends (pushOrder bAppend)
 - Dev: 2026-11-28: policies per branch read "Honor 2" (was "2 Honor"), user
 - Dev: LekmodForeignCityInfo in CityBannerManager (short version of EUI's GetMoodInfo, user 2026-11-28); the text is set when the banner refreshes, like the base tooltip, so numbers can lag behind until the next refresh
 - Dev: ui_check.bat no longer looks for EUI and always installs the standard screens (Lua/tmp/eui removed). Lekmod Scion's package loads with priority 300, EUI's BNW package with 250, so a file of the same name is ours; 14 base-game screens that EUI replaces and we didn't override are shipped as plain copies (Lua/tmp/ui/BaseGame: TopPanel.xml, WorldView.xml, DiploTrade.lua, PlotHelpManager, LeaderHeadRoot, ...). EUI's own files (EUI_context, EUI_utilities, ...) are only loaded by EUI screens that are now ours, so none of them runs. Only 3 EUI images share a name with base images (Blank.dds, MarcPips)
@@ -919,8 +922,8 @@ Weight: minor
 TOP-LEFT PANEL HOTKEYS
 ----------------------
 Tags: ui
-- Added: hotkeys for the panels of the top-left corner: Shift+F1 City List, Shift+F2 Unit List, Shift+F3 Resource List, Shift+F4 Research Info, Shift+F5 Great Person List (press again to close)
-- Dev: first Shift+F2/F3/F4/F6/F9 (after the screens on the same F-keys); moved to Shift+F1-F5 so one hand reaches them (user, 2026-11-18; no Shift+F-key is used by the game)
+- Added: hotkeys for the three panel buttons in the top bar, from left to right: Shift+F1 Research Info, Shift+F2 Unit List, Shift+F3 Great Person List (press again to close)
+- Dev: first Shift+F2/F3/F4/F6/F9 (after the screens on the same F-keys); moved to Shift+F1-F5 so one hand reaches them (user, 2026-11-18; no Shift+F-key is used by the game); 2026-11-28 (user): only the three top bar panels keep a hotkey, Shift+F1-F3 from left to right (City and Resource List: none)
 - Dev: LekmodInfoCornerHotkey in InGame.lua (InputHandler, Shift without Ctrl/Alt; toggles via Events.OpenInfoCorner); the button tooltips (TXT_KEY_IC_*) name the keys
 
 UNIT LIST AND MILITARY OVERVIEW
