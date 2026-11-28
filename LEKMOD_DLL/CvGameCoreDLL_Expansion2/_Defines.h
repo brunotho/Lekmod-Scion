@@ -1454,8 +1454,10 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_REPAIR_FLEET_HP 25
 // Improvements.ResourceExtractionMod (unused base column): % more of a strategic resource the improvement connects (Customs House 50)
 #define LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION
-// Caravans and Cargo Ships yield the same: +50% when the route starts in a coastal city (was +100% for sea routes); plunder 100 Gold for both
+// Routes that start in a coastal city: +50% by Cargo Ship, +40% by Caravan (user, 2026-11-28; was +50% for both, and in
+// v35.4 +100% for sea routes only); plunder 100 Gold for both
 #define LEKMOD_TRADE_COASTAL_ORIGIN_BONUS 50
+#define LEKMOD_TRADE_COASTAL_ORIGIN_BONUS_LAND 40
 // UnitPromotions.NukeDamageFixed: nukes deal exactly this damage to the unit, wherever it stands (GDR Nuke Resistance 20)
 #define LEKMOD_NUKE_RESISTANCE
 // UnitPromotions.AttackVsEmbarkedMod: % strength when attacking embarked units (Sitting Ducks), ranged strength paths

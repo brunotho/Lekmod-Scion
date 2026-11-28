@@ -2962,7 +2962,7 @@ int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConn
 		CvCity* pCoastalOriginCity = pCoastalOriginPlot ? pCoastalOriginPlot->getPlotCity() : NULL;
 		if (pCoastalOriginCity != NULL && pCoastalOriginCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
 		{
-			iCoastalBonus = LEKMOD_TRADE_COASTAL_ORIGIN_BONUS;
+			iCoastalBonus = (kTradeConnection.m_eDomain == DOMAIN_LAND) ? LEKMOD_TRADE_COASTAL_ORIGIN_BONUS_LAND : LEKMOD_TRADE_COASTAL_ORIGIN_BONUS;
 		}
 	}
 	return iCoastalBonus + GC.getTradeConnectionInfo(kTradeConnection.m_eConnectionType)->getDomainYieldModifier(kTradeConnection.m_eDomain, eYield);

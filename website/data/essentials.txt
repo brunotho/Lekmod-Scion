@@ -51,7 +51,7 @@ The changes that alter how the game is played, in short, for Lekmod Scion 0.1.10
 ## Miscellaneous game mechanics
 - Technology and policy costs rise with the cities you have now (+5% and +10% per city): losing a city makes them cheaper again, and puppets never count. Puppets give your empire no Science or Culture.
 - In Tournament mode, civilizations are at war as soon as they meet and can't make peace before turn 20; World Wonders finished by several players on the same turn go to nobody.
-- Trade routes last 15 turns; every route from a coastal city yields 50% more (Caravans and Cargo Ships are equal now); coastal cities don't get the river bonus.
+- Trade routes last 15 turns; every route from a coastal city yields more (+50% by Cargo Ship, +40% by Caravan); coastal cities don't get the river bonus.
 - We Love the King Day lasts 10 turns, and a city's luxury request changes after 10 turns if it isn't met.
 - Open borders last 10 turns, or until war with the new "until war" option, and need no embassy. Lump sums of Gold can be traded once either side knows Banking (no Declaration of Friendship needed); Gold per turn deals last 10 or 20 turns.
 - You can have trade offers open to several players at once; an accepted deal that can no longer be completed fails, and both sides get a notification.

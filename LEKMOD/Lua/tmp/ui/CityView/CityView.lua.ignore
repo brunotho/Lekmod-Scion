@@ -3050,7 +3050,11 @@ local function LekmodShowSelection( key, list, pCity )
 			inst.Turns:SetText( LekmodTurnsText( iTurns ) );
 		end
 		inst.Turns:SetHide( iTurns == nil );
-		inst.Disabled:SetHide( e.can or e.canGold or e.canFaith );
+		local fAlpha = ( e.can or e.canGold or e.canFaith ) and 1 or 0.4;
+		inst.Disabled:SetHide( true );
+		inst.Portrait:SetAlpha( fAlpha );
+		inst.Name:SetAlpha( fAlpha );
+		inst.Turns:SetAlpha( fAlpha );
 		inst.Button:SetVoids( e.order, itemID );
 		inst.Button:RegisterCallback( Mouse.eLClick, LekmodSelectClick );
 		inst.Button:RegisterCallback( Mouse.eRClick, LekmodOrderPedia );
@@ -3211,7 +3215,7 @@ local function LekmodLayoutProdColumn( qLength )
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
 	-- the right border hugs the rows; wider only while the list needs its scroll bar
 	local bScroll = Controls.LekmodSelectStacks:GetSizeY() > listH;
-	Controls.LekmodProdColumn:SetSizeX( bScroll and 395 or 377 );
+	Controls.LekmodProdColumn:SetSizeX( bScroll and 406 or 388 );
 end
 
 function LekmodUpdateProdColumn( pCity )
@@ -3244,6 +3248,7 @@ function LekmodUpdateProdColumn( pCity )
 	g_LekmodQueueIM:ResetInstances();
 	if qLength == 0 then
 		Controls.LekmodPQportrait:SetHide( true );
+		Controls.LekmodPQrank:SetText( "" );
 		Controls.LekmodPQname:LocalizeAndSetText( "TXT_KEY_PRODUCTION_NO_PRODUCTION" );
 		Controls.LekmodPQturns:SetText( "" );
 		Controls.LekmodPQremove:SetHide( true );
@@ -3253,7 +3258,7 @@ function LekmodUpdateProdColumn( pCity )
 		local orderID, itemID = pCity:GetOrderFromQueue( i );
 		queued[orderID .. ":" .. itemID] = true;
 		if i == 0 then
-			LekmodSetQueueRow( pCity, { box = Controls.LekmodPQbox, portrait = Controls.LekmodPQportrait, name = Controls.LekmodPQname,
+			LekmodSetQueueRow( pCity, { box = Controls.LekmodPQbox, rank = Controls.LekmodPQrank, portrait = Controls.LekmodPQportrait, name = Controls.LekmodPQname,
 				turns = Controls.LekmodPQturns, remove = Controls.LekmodPQremove }, 0, qLength, bManage );
 		else
 			local inst = g_LekmodQueueIM:GetInstance();
