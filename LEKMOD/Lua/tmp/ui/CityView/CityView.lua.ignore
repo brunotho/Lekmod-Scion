@@ -2889,7 +2889,7 @@ local g_LekmodGrabShown = nil;
 local LEKMOD_ROW_HEIGHT = 42;
 LEKMOD_QUEUE_MAX = 5;
 LEKMOD_BOTTOM_STRIP = 30;
-LEKMOD_HEADER_REACH = -20;	-- header bars start this far left of the rows (to the frame's inner edge)
+LEKMOD_HEADER_REACH = -22;	-- header bars start this far left of the rows (to the frame's inner edge)
 
 function LekmodProdColumnOn()
 	return LekmodUiOption( "LEK_UiCityProdList" );
@@ -3066,8 +3066,14 @@ local function LekmodShowSelection( key, list, pCity )
 		inst.Button:RegisterCallback( Mouse.eLClick, LekmodSelectClick );
 		inst.Button:RegisterCallback( Mouse.eRClick, LekmodOrderPedia );
 		inst.Button:RegisterCallback( Mouse.eMouseEnter, function() LekmodSetRowTooltip( inst.Button ); end );
-		inst.GoldButton:SetHide( e.gold == nil );
-		if e.gold ~= nil then
+		-- an item with a Faith price but no Gold price keeps an empty Gold slot, so the Faith button always
+		-- sits in the same place (user, 2026-11-29)
+		inst.GoldButton:SetHide( e.gold == nil and e.faith == nil );
+		if e.gold == nil then
+			inst.GoldButton:SetDisabled( true );
+			inst.GoldButton:SetAlpha( 0 );
+			inst.GoldButton:SetText( "" );
+		else
 			inst.GoldButton:SetDisabled( not e.canGold );
 			inst.GoldButton:SetAlpha( e.canGold and 1 or 0.5 );
 			inst.GoldButton:SetVoids( e.order, itemID );
@@ -3196,7 +3202,7 @@ local function LekmodLayoutProdColumn( qLength )
 	else
 		top = Controls.InfoBG:GetOffsetY() + Controls.InfoBG:GetSizeY();
 	end
-	local gridTop = top - 30;
+	local gridTop = top - 62;	-- right under the city info (was -30: a gap, user 2026-11-29)
 	-- the real height of the game area (a full-size control): in a window it is smaller than the resolution
 	-- UIManager:GetScreenSizeVal() reports, which cut the frame off or left a gap (2026-11-28 screenshots)
 	local fullH = Controls.PlotButtonContainer:GetSizeY();
@@ -3221,7 +3227,7 @@ local function LekmodLayoutProdColumn( qLength )
 	Controls.LekmodSelectScroll:ReprocessAnchoring();
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
 	-- the right border hugs the rows (the scroll bar sits on the left, as in the base window)
-	Controls.LekmodProdColumn:SetSizeX( 388 );
+	Controls.LekmodProdColumn:SetSizeX( 390 );
 	-- without a scroll bar the header bars reach the frame's left edge (user, 2026-11-29: they looked cut off);
 	-- the production line below always does
 	local bScroll = Controls.LekmodSelectStacks:GetSizeY() > listH;

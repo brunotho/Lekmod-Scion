@@ -293808,4 +293808,74 @@
 			<Set Cost="60"/>
 		</Update>
 	</Buildings>
+	<!-- LEKMOD (2026-11-29, user): quick costs of 241 become 240 and of 201 become 200 (Cost 360 -> 359, 300 -> 299;
+	     quick = Cost x 67 / 100 rounded down); the Police Station needs Scientific Theory. After every earlier block. -->
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_ARSENAL"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_MUSEUM"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_PUBLIC_SCHOOL"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_MILITARY_ACADEMY"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_TIMMYS"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_POLICE_STATION"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_HAGIA_SOPHIA"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_BOROBUDUR"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_CHICHEN_ITZA"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_LAKE_WONDER"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_MACHU_PICHU"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_ALTHING"/>
+			<Set Cost="299"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_HOSPITAL"/>
+			<Set Cost="359"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_STOCK_EXCHANGE"/>
+			<Set Cost="359"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_POLICE_STATION"/>
+			<Set PrereqTech="TECH_SCIENTIFIC_THEORY"/>
+		</Update>
+	</Buildings>
+	<Units>
+		<Update>
+			<Where Type="UNIT_COLORADO"/>
+			<Set Cost="299"/>
+		</Update>
+	</Units>
 </GameData>

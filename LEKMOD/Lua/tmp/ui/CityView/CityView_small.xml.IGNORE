@@ -195,11 +195,11 @@
        production line, the current item and the queue at the bottom (drag a queue entry to move it, as in EUI).
        Replaces the bottom-left production panel while on; positioned by LekmodLayoutProdColumn in CityView.lua. -->
   <Grid ID="LekmodProdColumn" Size="412,600" Anchor="L,T" Offset="-16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
-    <Box Anchor="L,T" Offset="40,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
+    <Box Anchor="L,T" Offset="42,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
       <ScrollPanel Anchor="L,T" Offset="0,0" Size="340,300" Vertical="1" ID="LekmodSelectScroll">
-        <ScrollBar Offset="0,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
-        <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="L,T" AnchorSide="O.I"/>
-        <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="L,B" AnchorSide="O.I"/>
+        <ScrollBar Offset="-3,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
+        <UpButton Offset="-3,0" Style="ScrollBarUp" Anchor="L,T" AnchorSide="O.I"/>
+        <DownButton Offset="-3,0" Style="ScrollBarDown" Anchor="L,B" AnchorSide="O.I"/>
         <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelectStacks">
           <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelUnitsHeader">
             <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelUnitsLabel"/>
@@ -220,7 +220,7 @@
         </Stack>
       </ScrollPanel>
     </Box>
-    <Stack ID="LekmodProdStack" Anchor="L,B" Offset="40,46" StackGrowth="Top">
+    <Stack ID="LekmodProdStack" Anchor="L,B" Offset="42,46" StackGrowth="Top">
       <Stack ID="LekmodQueueStack" Anchor="L,B" StackGrowth="Bottom"/>
       <Button ID="LekmodPQbox" Anchor="L,B" Size="340,42">
         <Box ID="LekmodPQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="0,0,0,0" Hidden="1">
@@ -235,12 +235,12 @@
         <Button ID="LekmodPQremove" Anchor="L,C" Offset="0,0" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
         <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
       </Button>
-      <Button ID="LekmodProdHeader" Anchor="L,B" Offset="-20,0" Size="362,27" Texture="CivilopediaButtons272x27.dds">
-        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="20,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+      <Button ID="LekmodProdHeader" Anchor="L,B" Offset="-22,0" Size="364,27" Texture="CivilopediaButtons272x27.dds">
+        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="22,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
       </Button>
     </Stack>
     <!-- drag tracker over the current item and the queue (as EUI's QueueSlider) -->
-    <Slider ID="LekmodQueueSlider" ConsumeMouseWheel="0" Anchor="L,B" Offset="96,46" Vertical="1" Texture="Blank.dds" BranchAlpha="0" Length="200" Size="280,1">
+    <Slider ID="LekmodQueueSlider" ConsumeMouseWheel="0" Anchor="L,B" Offset="98,46" Vertical="1" Texture="Blank.dds" BranchAlpha="0" Length="200" Size="280,1">
       <Shuttle Vertical="1" Texture="Blank.dds" Size="280,42"/>
     </Slider>
   </Grid>
