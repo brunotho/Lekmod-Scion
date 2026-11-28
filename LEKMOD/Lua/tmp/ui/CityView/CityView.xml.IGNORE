@@ -192,80 +192,83 @@
   </Grid>
   <Image Anchor="R,B" Offset="0,28" Texture="assets\UI\Art\WorldView\citytrimright.dds" Size="141.78" Hidden="0"/>
   <!-- BUILDINGS -->
-  <!-- LEKMOD (2026-11-28, New Specs 21, Lek Options "City screen: production list"): an EUI-style production column
-       that replaces the production panel below the city info: the list of everything the city can make with turns and
-       one-click Gold / Faith prices, the production line, the current item and the queue (drag an entry to move it).
-       Layout after EUI's CityView.xml; sized by LekmodLayoutProdColumn in CityView.lua. -->
-  <Grid ID="LekmodProdColumn" Size="302,300" Anchor="L,B" Offset="-16,-39" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
-    <Stack ID="LekmodProdStack" Anchor="L,B" Offset="16,43" StackGrowth="Top">
-      <Stack ID="LekmodQueueStack" Anchor="L,B" StackGrowth="Bottom"/>
-      <GridButton ID="LekmodPQbox" Anchor="L,B" Size="270,38" Style="ListItem">
-        <Image ID="LekmodPQportrait" Anchor="L,C" Offset="34,0" Size="45,45" Texture="WonderAtlas360.dds"/>
-        <Label ID="LekmodPQname" Anchor="L,C" Offset="78,-8" Font="TwCenMT20" Color0="Production.255" Color1="0.0.0.128" Color2="255.255.200.255"/>
-        <Label ID="LekmodPQturns" Anchor="L,C" Offset="78,9" Font="TwCenMT14"/>
-        <Button ID="LekmodPQremove" Anchor="L,C" Offset="2,-1" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
-        <Image Anchor="L,B" Texture="bar340x2.dds" Size="270,1" Color="White.128"/>
-      </GridButton>
-      <Button ID="LekmodProdHeader" Anchor="L,B" Size="270,27" Texture="CivilopediaButtons272x27.dds">
-        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="10,-1" Font="TwCenMT18"/>
-      </Button>
-      <ScrollPanel ID="LekmodSelectScroll" Anchor="L,B" Size="270,108" Vertical="1" AutoScrollBar="1">
-        <ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O.I" Length="72"/>
-        <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O.I"/>
-        <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O.I"/>
-        <Stack ID="LekmodSelectStacks" Anchor="L,T" StackGrowth="Bottom">
-          <Button ID="LekmodSelUnitsHeader" Anchor="L,T" Size="270,27" Texture="CivilopediaButtons272x27.dds">
-            <Label Anchor="L,C" Offset="10,-1" Font="TwCenMT18" String="TXT_KEY_POP_UNITS"/>
+  <!-- LEKMOD (2026-11-28, New Specs 21, Lek Options "City screen: production list"): the production list in the city
+       screen, in the base production window's look (user: top-bound list, base rows and headers): one frame from below the
+       city info to the bottom of the screen, the list at the top (scroll bar on the left as in the base window), the
+       production line, the current item and the queue at the bottom (drag a queue entry to move it, as in EUI).
+       Replaces the bottom-left production panel while on; positioned by LekmodLayoutProdColumn in CityView.lua. -->
+  <Grid ID="LekmodProdColumn" Size="377,600" Anchor="L,T" Offset="16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="R,T" Offset="18,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
+      <ScrollPanel Anchor="R,T" Offset="0,0" Size="340,300" Vertical="1" ID="LekmodSelectScroll">
+        <ScrollBar Offset="0,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
+        <UpButton Offset="0,0" Style="ScrollBarUp" Anchor="L,T" AnchorSide="O.I"/>
+        <DownButton Offset="0,0" Style="ScrollBarDown" Anchor="L,B" AnchorSide="O.I"/>
+        <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelectStacks">
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelUnitsHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelUnitsLabel"/>
           </Button>
-          <Stack ID="LekmodSelUnitsStack" Anchor="L,T" StackGrowth="Bottom"/>
-          <Button ID="LekmodSelBuildingsHeader" Anchor="L,T" Size="270,27" Texture="CivilopediaButtons272x27.dds">
-            <Label Anchor="L,C" Offset="10,-1" Font="TwCenMT18" String="TXT_KEY_POP_BUILDINGS"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelUnitsStack"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelBuildingsHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelBuildingsLabel"/>
           </Button>
-          <Stack ID="LekmodSelBuildingsStack" Anchor="L,T" StackGrowth="Bottom"/>
-          <Button ID="LekmodSelWondersHeader" Anchor="L,T" Size="270,27" Texture="CivilopediaButtons272x27.dds">
-            <Label Anchor="L,C" Offset="10,-1" Font="TwCenMT18" String="TXT_KEY_POP_WONDERS"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelBuildingsStack"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelWondersHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelWondersLabel"/>
           </Button>
-          <Stack ID="LekmodSelWondersStack" Anchor="L,T" StackGrowth="Bottom"/>
-          <Button ID="LekmodSelOtherHeader" Anchor="L,T" Size="270,27" Texture="CivilopediaButtons272x27.dds">
-            <Label Anchor="L,C" Offset="10,-1" Font="TwCenMT18" String="TXT_KEY_CITYVIEW_OTHER"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelWondersStack"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelOtherHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelOtherLabel"/>
           </Button>
-          <Stack ID="LekmodSelOtherStack" Anchor="L,T" StackGrowth="Bottom"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelOtherStack"/>
         </Stack>
       </ScrollPanel>
+    </Box>
+    <Stack ID="LekmodProdStack" Anchor="R,B" Offset="18,46" StackGrowth="Top">
+      <Stack ID="LekmodQueueStack" Anchor="L,B" StackGrowth="Bottom"/>
+      <Button ID="LekmodPQbox" Anchor="L,B" Size="340,42">
+        <Image ID="LekmodPQportrait" Anchor="L,C" Offset="30,1" Size="45,45" Texture="WonderAtlas360.dds"/>
+        <Label ID="LekmodPQname" Anchor="L,T" Offset="78,6" Font="TwCenMT20" Color0="Production.255" Color1="0.0.0.128" Color2="255.255.200.255" FontStyle="Shadow"/>
+        <Label ID="LekmodPQturns" Anchor="L,T" Offset="78,24" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+        <Button ID="LekmodPQremove" Anchor="L,C" Offset="0,0" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
+        <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
+      </Button>
+      <Button ID="LekmodProdHeader" Anchor="L,B" Size="342,27" Texture="CivilopediaButtons272x27.dds">
+        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+      </Button>
     </Stack>
     <!-- drag tracker over the current item and the queue (as EUI's QueueSlider) -->
-    <Slider ID="LekmodQueueSlider" ConsumeMouseWheel="0" Anchor="L,B" Offset="56,43" Vertical="1" Texture="Blank.dds" Length="200" Size="230,1">
-      <Shuttle Vertical="1" Texture="Blank.dds" Size="230,38"/>
+    <Slider ID="LekmodQueueSlider" ConsumeMouseWheel="0" Anchor="R,B" Offset="18,46" Vertical="1" Texture="Blank.dds" Length="200" Size="280,1">
+      <Shuttle Vertical="1" Texture="Blank.dds" Size="280,42"/>
     </Slider>
   </Grid>
-  <!-- LEKMOD: production column rows (EUI's SelectionInstance / ProductionInstance) -->
+  <!-- LEKMOD: production list rows, as the base production window's ProdButton, plus Gold / Faith price buttons -->
   <Instance Name="LekmodSelectInstance">
-    <Button ID="Button" Anchor="L,T" Size="270,32">
+    <Button ID="Button" Anchor="L,T" Size="340,42">
       <ShowOnMouseOver>
-        <AlphaAnim Anchor="R,T" Size="260,32" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-          <Grid Anchor="L,C" Offset="0,1" Size="260,37" Style="Grid9FrameTurnsHL"/>
+        <AlphaAnim Anchor="C,C" Offset="10,0" Size="340,45" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+          <Grid Size="340,45" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL"/>
         </AlphaAnim>
       </ShowOnMouseOver>
-      <Image ID="Portrait" Anchor="L,C" Offset="-4,0" Texture="WonderAtlas360.dds" Size="45,45"/>
-      <Label ID="Name" Anchor="L,C" Offset="42,-8" Font="TwCenMT18"/>
-      <Label ID="Turns" Anchor="L,C" Offset="42,8" Font="TwCenMT14"/>
-      <Box ID="Disabled" Color="0,0,0,153" Size="270,31" Anchor="L,B" Hidden="1"/>
-      <Stack Anchor="R,B" StackGrowth="Left">
-        <GridButton ID="GoldButton" Anchor="R,B" Size="70,22" Style="SmallButton" Font="TwCenMT16"/>
-        <GridButton ID="FaithButton" Anchor="R,B" Size="70,22" Style="SmallButton" Font="TwCenMT16"/>
+      <Image ID="Portrait" Anchor="L,C" Offset="-4,1" Texture="WonderAtlas360.dds" Size="45,45"/>
+      <Label ID="Name" Anchor="L,T" Offset="42,6" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Label ID="Turns" Anchor="L,T" Offset="42,24" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Stack Anchor="R,C" Offset="4,0" StackGrowth="Left" Padding="2">
+        <GridButton ID="GoldButton" Anchor="R,C" Size="66,24" Style="SmallButton" Font="TwCenMT16"/>
+        <GridButton ID="FaithButton" Anchor="R,C" Size="66,24" Style="SmallButton" Font="TwCenMT16"/>
       </Stack>
-      <Image Anchor="L,B" Offset="0,-1" Texture="bar340x2.dds" Size="270,1" Color="White.128"/>
+      <Box ID="Disabled" Color="0,0,0,153" Size="340,40" Anchor="L,T" Hidden="1"/>
+      <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
     </Button>
   </Instance>
   <Instance Name="LekmodQueueInstance">
-    <GridButton ID="PQbox" Anchor="L,T" Style="ListItem" Size="270,38">
-      <Label ID="PQrank" Anchor="L,C" Offset="38,-1" Font="TwCenMT20"/>
-      <Image ID="PQportrait" Anchor="L,C" Offset="58,0" Size="45,45" Texture="WonderAtlas360.dds"/>
-      <Label ID="PQname" Anchor="L,C" Offset="102,-8" Font="TwCenMT18"/>
-      <Label ID="PQturns" Anchor="L,C" Offset="102,9" Font="TwCenMT14"/>
-      <Button ID="PQremove" Anchor="L,C" Offset="2,-1" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
-      <Image Anchor="L,B" Texture="bar340x2.dds" Size="270,1" Color="White.128"/>
-    </GridButton>
+    <Button ID="PQbox" Anchor="L,T" Size="340,42">
+      <Label ID="PQrank" Anchor="L,C" Offset="36,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Image ID="PQportrait" Anchor="L,C" Offset="56,1" Size="45,45" Texture="WonderAtlas360.dds"/>
+      <Label ID="PQname" Anchor="L,T" Offset="102,6" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Label ID="PQturns" Anchor="L,T" Offset="102,24" Font="TwCenMT14" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+      <Button ID="PQremove" Anchor="L,C" Offset="0,0" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
+      <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
+    </Button>
   </Instance>
   <Instance Name="BuildingInstance">
     <Button NoStateChange="1" Anchor="L,C" Color="White.0" Offset="0,0" Size="254,64" ID="BuildingButton" ToolTip="Placeholder Tooltip">

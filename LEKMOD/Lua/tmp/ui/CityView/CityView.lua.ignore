@@ -2856,11 +2856,12 @@ end
 ---------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------
--- LEKMOD (2026-11-28, New Specs 21): EUI-style production column, Lek Options "City screen: production list"
--- (LEK_UiCityProdList, on unless switched off). With it the bottom-left production panel is replaced by one column
--- under the city info, after EUI's city screen: a list of everything the city can make (click = add behind the
--- current production, Shift+click = replace the queue, right click = Civilopedia) with one-click Gold and Faith
--- prices, the production line, the current item and the queue, whose entries can be dragged to a new place.
+-- LEKMOD (2026-11-28, New Specs 21): production list in the city screen, Lek Options "City screen: production list"
+-- (LEK_UiCityProdList, on unless switched off). With it the bottom-left production panel is replaced by one frame
+-- under the city info in the base production window's look (top-bound list, base rows and headers; user 2026-11-28):
+-- everything the city can make (click = add behind the current production, Shift+click = replace the queue, right
+-- click = Civilopedia) with one-click Gold and Faith prices, then the production line, the current item and the
+-- queue, whose entries can be dragged to a new place (as in EUI).
 ---------------------------------------------------------------------------------------
 g_LekmodColumnActive = false;
 local g_LekmodSelIM = {
@@ -2873,10 +2874,13 @@ local g_LekmodSelStacks = { units = Controls.LekmodSelUnitsStack, buildings = Co
 	wonders = Controls.LekmodSelWondersStack, other = Controls.LekmodSelOtherStack };
 local g_LekmodSelHeaders = { units = Controls.LekmodSelUnitsHeader, buildings = Controls.LekmodSelBuildingsHeader,
 	wonders = Controls.LekmodSelWondersHeader, other = Controls.LekmodSelOtherHeader };
+local g_LekmodSelLabels = { units = Controls.LekmodSelUnitsLabel, buildings = Controls.LekmodSelBuildingsLabel,
+	wonders = Controls.LekmodSelWondersLabel, other = Controls.LekmodSelOtherLabel };
+local g_LekmodSelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_POP_BUILDINGS", wonders = "TXT_KEY_POP_WONDERS", other = "TXT_KEY_CITYVIEW_OTHER" };
 local g_LekmodSelCollapsed = {};
 local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Controls.LekmodQueueStack );
 local g_LekmodDragFrom = nil;
-local LEKMOD_ROW_HEIGHT = 38;
+local LEKMOD_ROW_HEIGHT = 42;
 
 function LekmodProdColumnOn()
 	return LekmodUiOption( "LEK_UiCityProdList" );
@@ -3064,6 +3068,8 @@ local function LekmodShowSelection( key, list, pCity )
 		end
 	end
 	g_LekmodSelHeaders[key]:SetHide( #list == 0 );
+	-- header as in the base production window: [-] open, [+] folded
+	g_LekmodSelLabels[key]:SetText( ( g_LekmodSelCollapsed[key] and "[ICON_PLUS] " or "[ICON_MINUS] " ) .. Locale.ConvertTextKey( g_LekmodSelTitles[key] ) );
 	g_LekmodSelStacks[key]:SetHide( #list == 0 or g_LekmodSelCollapsed[key] == true );
 	g_LekmodSelStacks[key]:CalculateSize();
 end
@@ -3165,24 +3171,29 @@ local function LekmodSetQueueRow( pCity, ctl, i, qLength, bManage )
 end
 
 local function LekmodLayoutProdColumn( qLength )
+	-- the frame starts under the city info and reaches below the bottom edge (as the base production window);
+	-- its texture draws the border ~35 px inside the control's top and bottom edges
 	local top;
 	if OptionsManager.GetSmallUIAssets() then
 		top = Controls.TopLeft:GetOffsetY() + Controls.TopLeft:GetSizeY();
 	else
 		top = Controls.InfoBG:GetOffsetY() + Controls.InfoBG:GetSizeY();
 	end
-	-- the column grid sits 39 px below the screen edge; its content starts 43 px above its bottom and its frame takes ~42 px on top
-	local avail = screenSizeY - top + 39 - 43 - 42;
-	local queuePart = Controls.LekmodProdHeader:GetSizeY() + LEKMOD_ROW_HEIGHT * math.max( qLength, 1 );
-	Controls.LekmodSelectStacks:CalculateSize();
-	local selH = math.max( 64, math.min( avail - queuePart, Controls.LekmodSelectStacks:GetSizeY() ) );
-	Controls.LekmodSelectScroll:SetSizeY( selH );
-	Controls.LekmodSelectScroll:CalculateInternalSize();
-	Controls.LekmodSelectScroll:ReprocessAnchoring();
+	local gridTop = top - 30;
+	local gridH = screenSizeY - gridTop + 30;
+	Controls.LekmodProdColumn:SetOffsetY( gridTop );
+	Controls.LekmodProdColumn:SetSizeY( gridH );
 	Controls.LekmodQueueStack:CalculateSize();
 	Controls.LekmodProdStack:CalculateSize();
 	Controls.LekmodProdStack:ReprocessAnchoring();
-	Controls.LekmodProdColumn:SetSizeY( Controls.LekmodProdStack:GetSizeY() + 85 );
+	-- the list fills the frame from its top down to the production line
+	local listH = math.max( 84, gridH - 46 - 46 - Controls.LekmodProdStack:GetSizeY() - 12 );
+	Controls.LekmodSelectBox:SetSizeY( listH );
+	Controls.LekmodSelectScroll:SetSizeY( listH );
+	Controls.LekmodSelectScrollBar:SetSizeY( listH - 36 );
+	Controls.LekmodSelectStacks:CalculateSize();
+	Controls.LekmodSelectScroll:CalculateInternalSize();
+	Controls.LekmodSelectScroll:ReprocessAnchoring();
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
 end
 
@@ -3241,7 +3252,7 @@ function LekmodUpdateProdColumn( pCity )
 	Controls.LekmodQueueSlider:SetHide( not bManage or qLength < 2 );
 
 	-- the list (only for a city you can manage)
-	Controls.LekmodSelectScroll:SetHide( not bManage );
+	Controls.LekmodSelectBox:SetHide( not bManage );
 	if bManage then
 		LekmodUpdateSelection( pCity, queued );
 	end
