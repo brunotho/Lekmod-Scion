@@ -284,6 +284,8 @@
   <Instance Name="BuildingInstance">
     <Button NoStateChange="1" Anchor="L,C" Color="White.0" Offset="0,0" Size="254,64" ID="BuildingButton" ToolTip="Placeholder Tooltip">
       <Label Anchor="R,T" Offset="64,8" TruncateWidth="185" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Building Name" ID="BuildingName"/>
+      <!-- LEKMOD (2026-11-29): what the building adds to the city's yields (Lek Options "City screen: specialists") -->
+      <Label Anchor="L,B" Offset="6,8" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="LekmodBuildingYields"/>
       <Image Anchor="R,C" Size="64,64" Offset="0,-2" Texture="64x64FrameButtons.dds">
         <Image Anchor="C,C" Texture="WonderAtlas512.dds" Size="64,64" ID="BuildingImage"/>
         <Stack Anchor="L,B" AnchorSide="O.I" StackGrowth="Left">

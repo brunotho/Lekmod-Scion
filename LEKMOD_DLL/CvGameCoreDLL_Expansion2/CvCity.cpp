@@ -13765,6 +13765,55 @@ void CvCity::ChangeBaseYieldRateFromTerrain(YieldTypes eIndex, int iChange)
 
 //	--------------------------------------------------------------------------------
 /// Base yield rate from Buildings
+#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+/// What one building adds to this city's yield, in hundredths, after the city's yield modifiers (city screen; UI only).
+/// Flat part = the sources processBuilding adds for the building (live #if branches as of 2026-11-29: STANDARDIZE_YIELDS,
+/// TRAITIFY, LEKMOD_EXPERIMENTAL_CHANGES, LEKMOD_FIX_BUILDING_RESOURCE_YIELD_CHANGE, LEKMOD_ERA_ENHANCED_YIELDS,
+/// LEKMOD_NEARBY_TERRAIN_FREE_YIELDS) + its conditional yields + yield per population; then
+/// flat x city modifier + (rest of the city's base yield) x the building's own % modifier.
+/// Not included: specialists and Great Works in the building (shown on their slots), tile yields.
+int CvCity::LekmodGetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes eYield) const
+{
+	CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
+	if (pkBuilding == NULL || eYield < 0 || eYield >= NUM_YIELD_TYPES || m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
+		return 0;
+	CvPlayer& kOwner = GET_PLAYER(getOwner());
+	const BuildingClassTypes eClass = (BuildingClassTypes)pkBuilding->GetBuildingClassType();
+	int iFlat = pkBuilding->GetYieldChange(eYield) + m_pCityBuildings->GetBuildingYieldChange(eClass, eYield);
+	if (eYield == YIELD_CULTURE && pkBuilding->GetYieldChange(YIELD_CULTURE) > 0)
+		iFlat += kOwner.GetPlayerTraits()->GetCultureBuildingYieldChange();
+	iFlat += kOwner.GetPlayerPolicies()->GetBuildingClassYieldChange(eClass, eYield);
+	iFlat += kOwner.GetPlayerTraits()->GetBuildingClassYieldChange(eClass, eYield);
+	if (::isWorldWonderClass(pkBuilding->GetBuildingClassInfo()))
+		iFlat += kOwner.GetWorldWonderYieldChanges(eYield);
+	for (int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
+	{
+		const int iPer = pkBuilding->GetBuildingLocalResourceYieldChange(iResource, eYield);
+		if (iPer != 0 && IsHasResourceLocal((ResourceTypes)iResource, false))
+			iFlat += iPer * m_paiNumResourcesLocal[iResource];
+	}
+	if (pkBuilding->GetEnhancedYieldTech() != NO_TECH && GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)pkBuilding->GetEnhancedYieldTech()))
+		iFlat += pkBuilding->GetTechEnhancedYieldChange(eYield);
+	for (int iEra = 0; iEra < GC.getNumEraInfos(); iEra++)
+	{
+		if (kOwner.GetCurrentEra() >= (EraTypes)iEra)
+			iFlat += pkBuilding->GetEraEnhancedYieldChange(iEra, eYield);
+	}
+	const int iClassBonus = kOwner.GetBuildingClassYieldChange(eClass, eYield);
+	if (iClassBonus > 0)
+		iFlat += iClassBonus;
+	iFlat += GetFreeTerrainYieldChangeFromBuilding(pkBuilding, eYield);
+#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
+	iFlat += GetLekmodConditionalBuildingYield(eYield, false, eBuilding);
+#endif
+	const int iFlat100 = iFlat * 100 + pkBuilding->GetYieldChangePerPop(eYield) * getPopulation();
+
+	const int iCityMod = getBaseYieldRateModifier(eYield);	// 100 + the city's modifiers
+	const int iOwnMod = pkBuilding->GetYieldModifier(eYield) + kOwner.GetPlayerPolicies()->GetBuildingClassYieldModifier(eClass, eYield);
+	const int iCityBase100 = getBaseYieldRate(eYield) * 100 + GetYieldPerPopTimes100(eYield) * getPopulation();
+	return iFlat100 * iCityMod / 100 + std::max(0, iCityBase100 - iFlat100) * iOwnMod / 100;
+}
+#endif
 int CvCity::GetBaseYieldRateFromBuildings(YieldTypes eIndex) const
 {
 	VALIDATE_OBJECT
@@ -16348,7 +16397,7 @@ bool CvCity::LekmodHasCityTileBuildingYields() const
 #endif
 	return false;
 }
-int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile) const
+int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile, BuildingTypes eOnlyBuilding) const
 {
 	static std::vector<int> s_aiBuildings;
 	static bool s_bInit = false;
@@ -16369,6 +16418,8 @@ int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile)
 	for (uint i = 0; i < s_aiBuildings.size(); i++)
 	{
 		const BuildingTypes eBuilding = (BuildingTypes)s_aiBuildings[i];
+		if (eOnlyBuilding != NO_BUILDING && eBuilding != eOnlyBuilding)
+			continue;
 		if (m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
 			continue;
 #ifdef LEKMOD_POST_CHANGES

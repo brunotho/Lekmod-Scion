@@ -368,6 +368,21 @@ function AddBuildingButton( pCity, building )
 		end
 		
 		controlTable.BuildingName:SetText(strBuildingName);
+		-- LEKMOD (2026-11-29): what the building adds to the city's yields, computed by the game core with Lekmod's own
+		-- building yields (conditional yields, policy, belief and civ bonuses, the city's modifiers); behind the
+		-- Lek Options setting "City screen: specialists"
+		if controlTable.LekmodBuildingYields ~= nil then
+			local strYields = "";
+			if LekmodUiOption( "LEK_UiCityScreen" ) and pCity.LekmodGetBuildingYieldTimes100 ~= nil then
+				for pYield in GameInfo.Yields() do
+					local iValue = pCity:LekmodGetBuildingYieldTimes100( buildingID, pYield.ID );
+					if iValue ~= 0 then
+						strYields = strYields .. ( iValue > 0 and "+" or "" ) .. LekmodFmtYield( iValue / 100 ) .. pYield.IconString .. " ";
+					end
+				end
+			end
+			controlTable.LekmodBuildingYields:SetText( strYields );
+		end
 
 		pediaSearchStrings[tostring(controlTable.BuildingButton)] = Locale.ConvertTextKey(building.Description);
 		controlTable.BuildingButton:RegisterCallback( Mouse.eRClick, GetPedia );

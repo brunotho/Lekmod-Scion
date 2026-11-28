@@ -406,6 +406,9 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetYieldPerPopTimes100);
 
 	Method(GetBaseYieldRateModifier);
+#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+	Method(LekmodGetBuildingYieldTimes100);
+#endif
 	Method(GetYieldRate);
 	Method(GetYieldRateTimes100);
 	Method(GetYieldRateModifier);
@@ -3192,6 +3195,18 @@ int CvLuaCity::lGetYieldPerPopTimes100(lua_State* L)
 
 //------------------------------------------------------------------------------
 //int getBaseYieldRateModifier(YieldTypes eIndex, int iExtra = 0);
+#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+//------------------------------------------------------------------------------
+// int city:LekmodGetBuildingYieldTimes100(BuildingTypes, YieldTypes): what the building adds to the city's yield
+int CvLuaCity::lLekmodGetBuildingYieldTimes100(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	const BuildingTypes eBuilding = (BuildingTypes)lua_tointeger(L, 2);
+	const YieldTypes eYield = (YieldTypes)lua_tointeger(L, 3);
+	lua_pushinteger(L, pkCity->LekmodGetBuildingYieldTimes100(eBuilding, eYield));
+	return 1;
+}
+#endif
 int CvLuaCity::lGetBaseYieldRateModifier(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);

@@ -1685,6 +1685,11 @@ Diversify Spain and Australia's NW Discovery bonus
 // SetFaith and CvUnit's found/enhance religion) and sends network code -33 (policy) or -34 (belief), so every machine sets
 // m_bLekmodLatePolicyGrace / m_bLekmodLateBeliefGrace; used and cleared at the next freeze check. Not saved.
 #define LEKMOD_POLICY_FREEZE_LATE_GRACE
+// City screen: what one building adds to the city's yields (CvCity::LekmodGetBuildingYieldTimes100, Lua
+// city:LekmodGetBuildingYieldTimes100): the same flat sources processBuilding adds (live branches), the building's
+// conditional yields and yields per population, times the city's yield modifier, plus the building's own % on the rest
+// of the city (EUI's formula, with Lekmod's sources). UI only; nothing saved or synced.
+#define LEKMOD_BUILDING_YIELD_DISPLAY
 #define LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS 30.0f
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
 // ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or

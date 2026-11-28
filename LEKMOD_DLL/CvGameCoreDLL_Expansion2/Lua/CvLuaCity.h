@@ -411,6 +411,9 @@ protected:
 	static int lGetYieldPerPopTimes100(lua_State* L);
 
 	static int lGetBaseYieldRateModifier(lua_State* L);
+#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+	static int lLekmodGetBuildingYieldTimes100(lua_State* L);
+#endif
 	static int lGetYieldRate(lua_State* L);
 	static int lGetYieldRateTimes100(lua_State* L);
 	static int lGetYieldRateModifier(lua_State* L);

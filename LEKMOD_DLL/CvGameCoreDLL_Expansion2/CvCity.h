@@ -760,6 +760,9 @@ public:
 	void ChangeGarrisonYieldBonus(YieldTypes eYield, int iAmount);
 #endif
 	int GetYieldPerPopTimes100(YieldTypes eIndex) const;
+#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+	int LekmodGetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes eYield) const;
+#endif
 	void ChangeYieldPerPopTimes100(YieldTypes eIndex, int iChange);
 
 	int GetYieldPerReligionTimes100(YieldTypes eIndex) const;
@@ -934,7 +937,7 @@ public:
 	static bool LekmodHasBuildingPlotYields(const CvPlayer& kPlayer);
 #endif
 #ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-	int GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile = false) const;
+	int GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile = false, BuildingTypes eOnlyBuilding = NO_BUILDING) const;
 	bool LekmodHasCityTileBuildingYields() const;
 	bool LekmodHasBuildingClass(BuildingClassTypes eClass) const;
 #endif
