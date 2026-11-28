@@ -590,7 +590,14 @@ function LekmodUpdateOptionLabels()
 	if Controls.LekmodFlagPromotions ~= nil then
 		LekmodSetCheckLabel( Controls.LekmodFlagPromotions, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAP_OPTIONS_FLAG_PROMOTIONS" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_FLAG_PROMOTIONS" ) .. ")" );
 		Controls.LekmodFlagPromotions:SetCheck( g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 );
+		LekmodFlagPromotionsBaseUi();
 	end
+end
+-- greyed while Lek Options "Base UI" is ticked
+function LekmodFlagPromotionsBaseUi()
+	local bBase = g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "LEK_UiBaseUI" ) == 1;
+	Controls.LekmodFlagPromotions:SetDisabled( bBase );
+	Controls.LekmodFlagPromotions:SetAlpha( bBase and 0.5 or 1 );
 end
 
 -- LEKMOD (2026-11-05): promotion templates kept open (option LEK_PromoTemplatesShown; Alt+T in LekmodPromotionTemplates.lua)
@@ -621,6 +628,7 @@ end
 LuaEvents.LekmodFlagPromotionsChanged.Add( function()
 	if Controls.LekmodFlagPromotions ~= nil then
 		Controls.LekmodFlagPromotions:SetCheck( g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 );
+		LekmodFlagPromotionsBaseUi();
 	end
 end );
 

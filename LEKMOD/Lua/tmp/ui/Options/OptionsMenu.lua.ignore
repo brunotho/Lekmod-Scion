@@ -123,8 +123,9 @@ if Controls.LekmodKeyboardPullDown ~= nil then
     end )
 end
 
--- LEKMOD (2026-11-28): the EUI-style pieces, one setting each (on unless switched off), and a button that
--- unticks every setting that changes the base game's look (saved with OK like the others)
+-- LEKMOD (2026-11-28): the EUI-style pieces, one setting each (on unless switched off), and the "Base UI" box:
+-- while it is ticked, the boxes above keep their ticks but are greyed out and every screen treats them as off
+-- (LEK_UiBaseUI; user, 2026-11-28, replacing a button that unticked them)
 g_LekmodUiPieces = {
     { "LEK_UiBannerNumbers", "LekmodUiBannerNumbersCheckbox" },
     { "LEK_UiForeignCityInfo", "LekmodUiForeignCityCheckbox" },
@@ -133,13 +134,18 @@ g_LekmodUiPieces = {
     { "LEK_UiCityScreen", "LekmodUiCityScreenCheckbox" },
     { "LEK_UiCityProdList", "LekmodUiCityProdCheckbox" },
 }
-Controls.LekmodBaseUIButton:RegisterCallback( Mouse.eLClick, function()
+function LekmodApplyBaseUiState()
+    local bBase = Controls.LekmodBaseUICheckbox:IsChecked()
+    local ids = { "LekmodTopBarCheckbox", "LekmodFlagPromotionsCheckbox" }
     for _, entry in ipairs( g_LekmodUiPieces ) do
-        Controls[entry[2]]:SetCheck( false )
+        table.insert( ids, entry[2] )
     end
-    Controls.LekmodTopBarCheckbox:SetCheck( false )
-    Controls.LekmodFlagPromotionsCheckbox:SetCheck( false )
-end )
+    for _, id in ipairs( ids ) do
+        Controls[id]:SetDisabled( bBase )
+        Controls[id]:SetAlpha( bBase and 0.5 or 1 )
+    end
+end
+Controls.LekmodBaseUICheckbox:RegisterCheckHandler( function() LekmodApplyBaseUiState() end )
 
 -------------------------------------------------
 -------------------------------------------------
@@ -157,6 +163,7 @@ function OnOK()
         EUI_options.SetValue( entry[1], Controls[entry[2]]:IsChecked() and 1 or 0 )
     end
     EUI_options.SetValue( "LEK_TopBarPanelButtons", Controls.LekmodTopBarCheckbox:IsChecked() and 1 or 0 )
+    EUI_options.SetValue( "LEK_UiBaseUI", Controls.LekmodBaseUICheckbox:IsChecked() and 1 or 0 )
     LuaEvents.LekmodFlagPromotionsChanged()
     LuaEvents.LekmodEuiStyleChanged()
     LuaEvents.LekmodTopBarButtonsChanged()
@@ -452,14 +459,14 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
--- LEKMOD (2026-11-28): the window grows with the screen (up to 200 px), so the Lek Options interface column only
+-- LEKMOD (2026-11-28): the window grows with the screen (up to 120 px), so the Lek Options interface column only
 -- needs its scroll bar on small screens
 function LekmodSizeOptionsWindow()
     if Controls.LekmodOptionsFrame == nil then
         return;
     end
     local _, screenY = UIManager:GetScreenSizeVal();
-    local extra = math.max( 0, math.min( 200, screenY - 100 - 658 ) );
+    local extra = math.max( 0, math.min( 120, screenY - 100 - 658 ) );	-- 200 was too tall (user, 2026-11-28)
     Controls.LekmodOptionsFrame:SetSizeY( 658 + extra );
     if Controls.LekmodInterfaceScroll ~= nil then
         Controls.LekmodInterfaceScroll:SetSizeY( 440 + extra );
@@ -767,6 +774,8 @@ function UpdateGameOptionsDisplay()
         Controls[entry[2]]:SetCheck( v ~= 0 )
     end
     Controls.LekmodTopBarCheckbox:SetCheck( EUI_options.GetValue( "LEK_TopBarPanelButtons" ) ~= 0 )
+    Controls.LekmodBaseUICheckbox:SetCheck( EUI_options.GetValue( "LEK_UiBaseUI" ) == 1 )
+    LekmodApplyBaseUiState()
     g_LekmodKeyboardLayout = tonumber( EUI_options.GetValue( "LEK_KeyboardLayout" ) ) or 0
     LekmodShowKeyboardLayout()
     --Controls.NoCitizenWarningCheckbox:SetCheck( OptionsManager.IsNoCitizenWarning() );

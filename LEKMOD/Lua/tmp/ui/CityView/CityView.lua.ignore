@@ -43,6 +43,10 @@ local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface O
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
 function LekmodUiOption( key )
+	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
+	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+		return false;
+	end
 	local v = g_LekmodEuiStyleOptions.GetValue( key );
 	if v == nil then
 		v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
@@ -2880,6 +2884,8 @@ local g_LekmodSelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_PO
 local g_LekmodSelCollapsed = {};
 local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Controls.LekmodQueueStack );
 local g_LekmodDragFrom = nil;
+local g_LekmodQueueGrab = {};	-- queue index -> its "held" tint (LekmodPQgrab / PQgrab)
+local g_LekmodGrabShown = nil;
 local LEKMOD_ROW_HEIGHT = 42;
 LEKMOD_QUEUE_MAX = 5;
 LEKMOD_BOTTOM_STRIP = 30;
@@ -3213,9 +3219,8 @@ local function LekmodLayoutProdColumn( qLength )
 	Controls.LekmodSelectScroll:CalculateInternalSize();
 	Controls.LekmodSelectScroll:ReprocessAnchoring();
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
-	-- the right border hugs the rows; wider only while the list needs its scroll bar
-	local bScroll = Controls.LekmodSelectStacks:GetSizeY() > listH;
-	Controls.LekmodProdColumn:SetSizeX( bScroll and 406 or 388 );
+	-- the right border hugs the rows (the scroll bar sits on the left, always shown, as in the base window)
+	Controls.LekmodProdColumn:SetSizeX( 388 );
 end
 
 function LekmodUpdateProdColumn( pCity )
@@ -3246,6 +3251,9 @@ function LekmodUpdateProdColumn( pCity )
 	-- current item and queue
 	local queued = {};
 	g_LekmodQueueIM:ResetInstances();
+	g_LekmodQueueGrab = { [0] = Controls.LekmodPQgrab };
+	g_LekmodGrabShown = nil;
+	Controls.LekmodPQgrab:SetHide( true );
 	if qLength == 0 then
 		Controls.LekmodPQportrait:SetHide( true );
 		Controls.LekmodPQrank:SetText( "" );
@@ -3266,6 +3274,8 @@ function LekmodUpdateProdColumn( pCity )
 			inst.PQbox:RegisterCallback( Mouse.eMouseEnter, LekmodQueueEnter );
 			inst.PQbox:RegisterCallback( Mouse.eRClick, function() LekmodOrderPedia( orderID, itemID ); end );
 			inst.PQremove:SetVoid1( i );
+			inst.PQgrab:SetHide( true );
+			g_LekmodQueueGrab[i] = inst.PQgrab;
 			inst.PQremove:RegisterCallback( Mouse.eLClick, LekmodQueueRemove );
 			LekmodSetQueueRow( pCity, { box = inst.PQbox, rank = inst.PQrank, portrait = inst.PQportrait, name = inst.PQname,
 				turns = inst.PQturns, remove = inst.PQremove }, i, qLength, bManage );
@@ -3281,6 +3291,25 @@ function LekmodUpdateProdColumn( pCity )
 	LekmodLayoutProdColumn( qLength );
 end
 Events.SerialEventExitCityScreen.Add( function() g_LekmodDragFrom = nil; end );
+
+-- while a queue entry is held with the left button (the drag tracker is tracking), that entry looks pressed in
+function LekmodUpdateQueueGrab()
+	local iShow = nil;
+	if g_LekmodColumnActive and g_LekmodDragFrom ~= nil and not Controls.LekmodQueueSlider:IsHidden()
+		and Controls.LekmodQueueSlider:IsTrackingLeftMouseButton() then
+		iShow = g_LekmodDragFrom;
+	end
+	if iShow ~= g_LekmodGrabShown then
+		if g_LekmodGrabShown ~= nil and g_LekmodQueueGrab[g_LekmodGrabShown] ~= nil then
+			g_LekmodQueueGrab[g_LekmodGrabShown]:SetHide( true );
+		end
+		if iShow ~= nil and g_LekmodQueueGrab[iShow] ~= nil then
+			g_LekmodQueueGrab[iShow]:SetHide( false );
+		end
+		g_LekmodGrabShown = iShow;
+	end
+end
+ContextPtr:SetUpdate( LekmodUpdateQueueGrab );
 
 function OnProductionPopup( bIsHide )
 	-- LEKMOD: with the production column on, the base production panel stays hidden and the column hides with it

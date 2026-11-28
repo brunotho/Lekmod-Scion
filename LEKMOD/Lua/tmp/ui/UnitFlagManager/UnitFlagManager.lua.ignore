@@ -1316,6 +1316,10 @@ local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface O
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
 function LekmodUiOption( key )
+	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
+	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+		return false;
+	end
 	local v = g_LekmodEuiStyleOptions.GetValue( key );
 	if v == nil then
 		v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
@@ -1995,7 +1999,7 @@ function LekmodUpdateFlagPromotions( flag )
         return;
     end
     local list = {};
-    local bOn = g_LekmodFlagOptions == nil or g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0;
+    local bOn = g_LekmodFlagOptions == nil or ( g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_LekmodFlagOptions.GetValue( "LEK_UiBaseUI" ) ~= 1 );
     if( bOn and flag.m_PlayerID == Game.GetActivePlayer() ) then
         local pUnit = Players[ flag.m_PlayerID ]:GetUnitByID( flag.m_UnitID );
         if( pUnit ~= nil and pUnit:IsCombatUnit() ) then

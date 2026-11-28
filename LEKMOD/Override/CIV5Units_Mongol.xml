@@ -141479,7 +141479,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARAVAN"> 
 			<Text>
-				Establishes land-based Trade Routes between two civilizations that yields [ICON_GOLD] Gold.[NEWLINE]Can also be used to deliver [ICON_FOOD] Food or [ICON_PRODUCTION] Production within your own borders after building a Granary or a Workshop.[NEWLINE][NEWLINE]Routes from a coastal city yield 40% more.[NEWLINE]Plundering it gives 100 [ICON_GOLD] Gold.
+				Establishes land-based Trade Routes between two civilizations that yields [ICON_GOLD] Gold.[NEWLINE]Can also be used to deliver [ICON_FOOD] Food or [ICON_PRODUCTION] Production within your own borders after building a Granary or a Workshop.[NEWLINE][NEWLINE]Routes from a coastal city yield +40% [ICON_GOLD] Gold, [ICON_FOOD] Food or [ICON_PRODUCTION] Production (by Cargo Ship: +50%).[NEWLINE]Plundering it gives 100 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARAVEL"> 
@@ -141487,7 +141487,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARGO_SHIP"> 
 			<Text>
-				Establishes sea-based Trade Routes between two civilizations that yields [ICON_GOLD] Gold.[NEWLINE]Can also be used to deliver [ICON_FOOD] Food or [ICON_PRODUCTION] Production within your own borders after building a Granary or a Workshop.[NEWLINE][NEWLINE]Routes from a coastal city yield 50% more (by Caravan: 40%).[NEWLINE]Plundering it gives 100 [ICON_GOLD] Gold.
+				Establishes sea-based Trade Routes between two civilizations that yields [ICON_GOLD] Gold.[NEWLINE]Can also be used to deliver [ICON_FOOD] Food or [ICON_PRODUCTION] Production within your own borders after building a Granary or a Workshop.[NEWLINE][NEWLINE]Routes from a coastal city yield +50% [ICON_GOLD] Gold, [ICON_FOOD] Food or [ICON_PRODUCTION] Production (by Caravan: +40%).[NEWLINE]Plundering it gives 100 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_CARRIER"> 
@@ -147864,10 +147864,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Aircraft flags are shown in a fan around their city or carrier.[NEWLINE][NEWLINE]Off: the base game's aircraft count above the city banner.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_BASE_UI">
-			<Text>Set all to base UI</Text>
+			<Text>Base UI (all of the above off)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_BASE_UI_TT">
-			<Text>Unticks every setting above that changes the base game's interface.[NEWLINE]Press OK to keep it.</Text>
+			<Text>While ticked, every setting above that changes the base game's interface is off.[NEWLINE]Their own ticks are kept (greyed out) and come back when you untick this.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_CIV_RESOURCES">
 			<Text>Resources here:</Text>

@@ -319,9 +319,7 @@
         <CheckBox String="TXT_KEY_LEKMOD_OPT_TOPBAR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodTopBarCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_TOPBAR_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodFlagPromotionsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodImportantNotifsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS_TT" />
-        <GridButton Anchor="L,C" Size="220,30" Style="SmallButton" ID="LekmodBaseUIButton" ToolTip="TXT_KEY_LEKMOD_OPT_BASE_UI_TT" >
-          <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_LEKMOD_OPT_BASE_UI" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
-        </GridButton>
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_BASE_UI" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodBaseUICheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_BASE_UI_TT" />
       </Stack>
       </ScrollPanel>
       <Stack Anchor="C,T" Offset="235,70" Padding="10" StackGrowth="Bottom" >
