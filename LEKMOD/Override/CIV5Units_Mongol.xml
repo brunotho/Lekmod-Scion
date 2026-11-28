@@ -20716,7 +20716,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		
 		<Replace Tag="TXT_KEY_BUILDING_REFINERY_HELP"> 
 			<Text>
-				Provides 6 [ICON_RES_OIL] Oil.[NEWLINE]+3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold on the building.[NEWLINE]Each source of [ICON_RES_OIL] Oil worked by this City produces +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Maximum of 5 of these buildings in your empire.
+				Provides 6 [ICON_RES_OIL] Oil.[NEWLINE]Each source of [ICON_RES_OIL] Oil worked by this City produces +4 [ICON_PRODUCTION] Production.[NEWLINE][NEWLINE]Maximum of 5 of these buildings in your empire.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_RENAISSANCE_CONSULATE_DESC"> 
@@ -141196,7 +141196,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GALLEY_HELP"> 
-			<Text>Ranged naval unit.[NEWLINE]Cannot enter Ocean.[NEWLINE][NEWLINE]First ship with Blind Spot (-20% [ICON_RANGE_STRENGTH] Ranged Combat Strength against adjacent targets) and Docked (cannot attack from inside a city), like every ranged ship after it.</Text>
+			<Text>Ranged naval unit.[NEWLINE]Cannot enter Ocean.[NEWLINE][NEWLINE]Has Blind Spot (-20% [ICON_RANGE_STRENGTH] Ranged Combat Strength against adjacent targets) and Docked (cannot attack from inside a city), as every ranged ship does.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_GATLINGGUN"> 
 			<Text>
@@ -141684,7 +141684,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Armored unit.[NEWLINE]+50% [ICON_STRENGTH] Combat Strength against land units.[NEWLINE]Can move after attacking and gets no defensive terrain bonuses.[NEWLINE][NEWLINE]Nuke Resistance: takes only 20 damage from nuclear weapons.[NEWLINE][NEWLINE]Starts with Fear Aura, Charge, Armor Plating I and Repair.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MECHANIZED_INFANTRY"> 
-			<Text>Fast gunpowder melee unit.[NEWLINE]Needs no resources.</Text>
+			<Text>Fast gunpowder melee unit.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_MEHAL_SEFARI"> 
 			<Text>Replaces the Rifleman. Cheaper and stronger.[NEWLINE]Starts with Drill I (+15% [ICON_STRENGTH] Combat Strength in rough terrain).[NEWLINE]Up to +30% [ICON_STRENGTH] Combat Strength near your [ICON_CAPITAL] Capital, less the farther away it is.</Text>
@@ -141820,10 +141820,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Melee unit.[NEWLINE]+33% [ICON_STRENGTH] Combat Strength against mounted units (+66% when attacking mounted ranged units).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SS_BOOSTER"> 
-			<Text>Spaceship part: build it and bring it to your [ICON_CAPITAL] Capital to win a Science Victory.[NEWLINE]Military unit; cannot melee attack and has limited sight.[NEWLINE][NEWLINE]Can earn Mobility I-III and Armor Plating I-III; level III of either unlocks Repair and Nuke Resistance.[NEWLINE][NEWLINE]The spaceship needs three Boosters.</Text>
+			<Text>Spaceship part: build it and bring it to your [ICON_CAPITAL] Capital to win a Science Victory.[NEWLINE]Military unit; cannot melee attack and has limited sight.[NEWLINE][NEWLINE]Can earn Mobility I-III and Armor Plating I-III; level II of either unlocks Repair and Nuke Resistance.[NEWLINE][NEWLINE]The spaceship needs three Boosters.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_SS_PART">
-			<Text>Spaceship part: build it and bring it to your [ICON_CAPITAL] Capital to win a Science Victory.[NEWLINE]Military unit; cannot melee attack and has limited sight.[NEWLINE][NEWLINE]Can earn Mobility I-III and Armor Plating I-III; level III of either unlocks Repair and Nuke Resistance.</Text>
+			<Text>Spaceship part: build it and bring it to your [ICON_CAPITAL] Capital to win a Science Victory.[NEWLINE]Military unit; cannot melee attack and has limited sight.[NEWLINE][NEWLINE]Can earn Mobility I-III and Armor Plating I-III; level II of either unlocks Repair and Nuke Resistance.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_HELP_STEALTH_BOMBER"> 
 			<Text>Long-range bomber.[NEWLINE]Takes 80% less damage when intercepted (Stealth).</Text>
@@ -144826,7 +144826,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MACHU_PICHU_HELP"> 
 			<Text>
-				+25% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.[NEWLINE][NEWLINE]City must be built within 2 tiles of a Mountain that is inside your territory.
+				+25% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections.[NEWLINE]+1 [ICON_PEACE] Faith for each of your cities connected to your [ICON_CAPITAL] Capital.[NEWLINE][NEWLINE]City must be built within 2 tiles of a Mountain that is inside your territory.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MAUSOLEUM_HALICARNASSUS_DESC"> 
@@ -147520,7 +147520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Fulling Mill</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_LEKMOD_FULLING_MILL_HELP">
-			<Text>Replaces the Water Mill.[NEWLINE][NEWLINE]Like the Water Mill:[NEWLINE]+2 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE]City must be next to a river.[NEWLINE][NEWLINE]In addition:[NEWLINE][ICON_RES_SHEEP] Sheep, [ICON_RES_COTTON] Cotton, [ICON_RES_DYE] Dyes and [ICON_RES_SILK] Silk next to the city yield +1 [ICON_PRODUCTION] Production.</Text>
+			<Text>Replaces the Water Mill. 20% cheaper.[NEWLINE][NEWLINE]Like the Water Mill:[NEWLINE]+2 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE]City must be next to a river.[NEWLINE][NEWLINE]In addition:[NEWLINE][ICON_RES_SHEEP] Sheep, [ICON_RES_COTTON] Cotton, [ICON_RES_DYE] Dyes and [ICON_RES_SILK] Silk next to the city yield +1 [ICON_PRODUCTION] Production.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_UNIT_CARTHAGINIAN_FOREST_ELEPHANT">
 			<Text>African Elephant</Text>

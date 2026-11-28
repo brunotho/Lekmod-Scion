@@ -293736,4 +293736,75 @@
 			<Set Cost="127"/>
 		</Update>
 	</Buildings>
+	<!-- LEKMOD: New Specs 22 (2026-11-28): world wonders lose their flat +1 Culture; Machu Picchu, Gemcutter, Oil Refinery,
+	     England's Fulling Mill. After every earlier block, so these values win. -->
+	<Building_YieldChanges>
+		<Delete BuildingType="BUILDING_STONEHENGE" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_GREAT_LIBRARY" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_PYRAMID" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_MAUSOLEUM_HALICARNASSUS" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_GREAT_LIGHTHOUSE" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_HANGING_GARDEN" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_TERRACOTTA_ARMY" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_ORACLE" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_PETRA" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_GREAT_WALL" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_COLOSSUS" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_CHICHEN_ITZA" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_ALTHING" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_ALHAMBRA" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_SISTINE_CHAPEL" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_FORBIDDEN_PALACE" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_LEANING_TOWER" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_HIMEJI_CASTLE" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_PORCELAIN_TOWER" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_TAJ_MAHAL" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_BIG_BEN" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_BRANDENBURG_GATE" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_EIFFEL_TOWER" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_STATUE_OF_LIBERTY" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_KREMLIN" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_PENTAGON" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_GOLD"/>
+		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_FAITH"/>
+		<Delete BuildingType="BUILDING_REFINERY" YieldType="YIELD_GOLD"/>
+		<Update>
+			<Where BuildingType="BUILDING_REFINERY" YieldType="YIELD_PRODUCTION"/>
+			<Set Yield="4"/>
+		</Update>
+		<Update>
+			<Where BuildingType="BUILDING_GEMCUTTER" YieldType="YIELD_CULTURE"/>
+			<Set Yield="2"/>
+		</Update>
+	</Building_YieldChanges>
+	<Building_ResourceYieldChanges>
+		<Delete BuildingType="BUILDING_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_GOLD"/>
+		<Update>
+			<Where BuildingType="BUILDING_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_PRODUCTION"/>
+			<Set Yield="4"/>
+		</Update>
+	</Building_ResourceYieldChanges>
+	<Building_LekmodConditionalYields>
+		<Row>
+			<BuildingType>BUILDING_MACHU_PICHU</BuildingType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>1</Yield>
+			<PerConnectedCity>true</PerConnectedCity>
+		</Row>
+	</Building_LekmodConditionalYields>
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_GEMCUTTER"/>
+			<Set GoldMaintenance="3"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_REFINERY"/>
+			<Set GoldMaintenance="10"/>
+		</Update>
+		<!-- quick 40 (75 = quick 50) -->
+		<Update>
+			<Where Type="BUILDING_LEKMOD_FULLING_MILL"/>
+			<Set Cost="60"/>
+		</Update>
+	</Buildings>
 </GameData>

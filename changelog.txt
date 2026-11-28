@@ -101,6 +101,7 @@ GEM CUTTER (BUILDING_GEMCUTTER)
 Tags: buildings
 Subsection: Buildings
 - Changed: needs Metal Casting (was Guilds)
+- Changed: +2 Culture on the building (was 1), 3 Gold maintenance (was 1)
 
 TRADING POST (BUILD_TRADING_POST)
 ---------------------------------
@@ -827,6 +828,7 @@ Weight: minor
 - Dev: (2026-11-27, fourth round) building tooltips: the "Per empire" line is the last line of the upper part (below the yields); Helicopter Gunship and Hovering Unit no longer claim mountain damage (the game's mountain attrition only hits land-domain units; helicopters are hover units); Salt and Stars reads "Embarked units have +1 sight"
 - Changed: technology tooltips show only the name, the research cost and what the tech leads to; the old descriptions of what it unlocks are gone (the tech tree shows the unlocks as icons)
 - Dev: (user, 2026-11-27) Lekmod's own TechHelpInclude.lua (copy of Expansion2's without the Help text; ui_check copies it)
+- Dev: 2026-11-28 (New Specs 22): the Mechanized Infantry text no longer says it needs no resources (it needs 2 Oil); spaceship parts say level II unlocks Repair and Nuke Resistance (the rule since New Specs 13); the Galley "has" Blind Spot and Docked "as every ranged ship does" instead of being the "first ship" with them
 
 CIVILOPEDIA BELIEF SEARCH
 -------------------------
@@ -1038,8 +1040,9 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Added: {Ironworks} Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
 - Changed: {Industrial Buildings} Oil Refinery:
   - no longer needs improved Oil nearby
-  - provides 6 Oil and +3 Production and +3 Gold on the building (Oil tiles keep +3 Production and +3 Gold)
-  - cost 134 -> 260, 12 Gold maintenance (was 0)
+  - provides 6 Oil and +4 Production on the building
+  - Oil tiles: +4 Production (was +3 Production and +3 Gold)
+  - cost 134 -> 260, 10 Gold maintenance (was 0)
   - at most 5 per player
 - Changed: {Industrial Buildings} Recycling Center:
   - at Plastics (was Ecology)
@@ -1985,8 +1988,9 @@ Tags: buildings
 Subsection: Buildings
 - Changed: Oil Refinery:
   - no longer needs improved Oil nearby
-  - provides 6 Oil and +3 Production and +3 Gold on the building (Oil tiles keep +3 Production and +3 Gold)
-  - cost 134 -> 260, 12 Gold maintenance (was 0)
+  - provides 6 Oil and +4 Production on the building
+  - Oil tiles: +4 Production (was +3 Production and +3 Gold)
+  - cost 134 -> 260, 10 Gold maintenance (was 0)
   - at most 5 per player
 - Changed: Recycling Center:
   - at Plastics (was Ecology)
@@ -2457,6 +2461,19 @@ GREAT LIBRARY (BUILDING_GREAT_LIBRARY)
 Tags: world wonders, tourism, wonders
 - Removed: its own Science
 - Changed: each Great Work in it gives +3 Science and +3 Tourism (2 slots)
+
+MACHU PICCHU (BUILDING_MACHU_PICHU)
+-----------------------------------
+Tags: world wonders, wonders
+- Changed: +1 Faith for each of your cities connected to your Capital, instead of +5 Gold and +2 Faith (+25% Gold from City Connections stays)
+- Dev: Building_LekmodConditionalYields row with PerConnectedCity (New Specs 22, 2026-11-28)
+
+WORLD WONDER CULTURE
+--------------------
+Tags: world wonders, wonders
+- Removed: the +1 Culture of every world wonder that had exactly 1: Stonehenge, Great Library, Pyramids, Mausoleum of Halicarnassus, Great Lighthouse, Hanging Gardens, Terracotta Army, Oracle, Petra, Great Wall, Colossus, Chichen Itza, Althing, Alhambra, Sistine Chapel, Forbidden Palace, Leaning Tower of Pisa, Himeji Castle, Porcelain Tower, Taj Mahal, Big Ben, Brandenburg Gate, Eiffel Tower, Statue of Liberty, Kremlin, Pentagon
+- Note: France's own Eiffel Tower had +2 Culture and keeps it
+- Dev: New Specs 22 (2026-11-28); Building_YieldChanges deletes in the "New Specs 22" block at the end of CIV5Units.xml
 
 STATUE OF ZEUS (BUILDING_STATUE_ZEUS)
 -------------------------------------
@@ -3582,6 +3599,7 @@ Tags: civs, units
 - DLL: Traits.LekmodFirstWriterDouble; saved player flags m_iLekmodCivFlags
 - Dev: fixed: MI6 paid no Gold when the player picked the technology for stolen Science (only the automatic pick paid)
 - DLL: Building_AdjacentCityPlotYieldChanges (yields on tiles next to the city); building ID 282
+- Dev: 2026-11-28 (New Specs 22): Fulling Mill cost 50 -> 40 (its tooltip now says "20% cheaper"; the frozen text above updates at the next release)
 
 INCA (CIVILIZATION_INCA)
 ------------------------
