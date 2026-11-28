@@ -361,6 +361,9 @@ function ShowHideHandler( bIsHide, bIsInit )
     
     if( bIsInit and bIsInGame ) then
         Events.EventOpenOptionsScreen.Add( OnOptionsEvent );
+        -- LEKMOD (2026-11-28): the top bar's OPTIONS opens this window the same way (without the game menu;
+        -- going through the menu hung the game and Esc then crashed it)
+        LuaEvents.LekmodOpenOptionsDirect.Add( OnOptionsEvent );
     end
     
     if( not bIsHide ) then
@@ -422,10 +425,6 @@ function ShowHideHandler( bIsHide, bIsInit )
     else
         --options menu is being hidden
 	    RevertToCachedAudioVolumes();
-        -- LEKMOD: opened from the top bar's OPTIONS: the game menu closes with it (GameMenu.lua)
-        if bIsInGame and not bIsInit then
-            LuaEvents.LekmodOptionsClosed();
-        end
         -- NEW: Cancel hotkey editbox selection
         if next(g_CurrentEditable) ~= nil then
             OnCancelEditClick(g_CurrentEditable.HotkeyEditCancelButton:GetVoid1(), g_CurrentEditable.HotkeyEditCancelButton:GetVoid2());

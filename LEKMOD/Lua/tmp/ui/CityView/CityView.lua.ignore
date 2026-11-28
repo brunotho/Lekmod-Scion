@@ -2882,6 +2882,7 @@ local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Con
 local g_LekmodDragFrom = nil;
 local LEKMOD_ROW_HEIGHT = 42;
 LEKMOD_QUEUE_MAX = 5;
+LEKMOD_BOTTOM_STRIP = 30;
 
 function LekmodProdColumnOn()
 	return LekmodUiOption( "LEK_UiCityProdList" );
@@ -3191,7 +3192,9 @@ local function LekmodLayoutProdColumn( qLength )
 	if fullH == nil or fullH <= 0 then
 		fullH = screenSizeY;
 	end
-	local gridH = fullH - gridTop + 30;
+	-- the city view keeps a black strip of ~30 px along the bottom edge (2026-11-28 screenshot): the frame's border
+	-- (drawn ~35 px inside the control) sits right above it
+	local gridH = fullH - LEKMOD_BOTTOM_STRIP + 35 - gridTop;
 	Controls.LekmodProdColumn:SetOffsetY( gridTop );
 	Controls.LekmodProdColumn:SetSizeY( gridH );
 	Controls.LekmodQueueStack:CalculateSize();
@@ -3206,6 +3209,9 @@ local function LekmodLayoutProdColumn( qLength )
 	Controls.LekmodSelectScroll:CalculateInternalSize();
 	Controls.LekmodSelectScroll:ReprocessAnchoring();
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
+	-- the right border hugs the rows; wider only while the list needs its scroll bar
+	local bScroll = Controls.LekmodSelectStacks:GetSizeY() > listH;
+	Controls.LekmodProdColumn:SetSizeX( bScroll and 395 or 377 );
 end
 
 function LekmodUpdateProdColumn( pCity )

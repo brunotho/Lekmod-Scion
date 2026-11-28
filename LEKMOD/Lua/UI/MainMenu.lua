@@ -65,7 +65,7 @@ function LekmodApplyVersionInfoText(info)
 		end
 		Controls.LekmodVersionLabel:SetText(label);
 		local tip = LookupOrFallback("TXT_KEY_LEKMOD_MENU_VERSION_TT_OUTDATED", "A newer Lekmod build is available. Click to download.");
-		Controls.LekmodVersionButton:SetToolTipString(tip);
+		Controls.LekmodVersionButton:SetToolTipString("");	-- no hover text (user, 2026-11-28)
 	elseif info ~= nil and info.Success then
 		local label = Locale.ConvertTextKey("TXT_KEY_LEKMOD_MENU_VERSION_UPTODATE", localVersion);
 		if label == "TXT_KEY_LEKMOD_MENU_VERSION_UPTODATE" then
@@ -73,7 +73,7 @@ function LekmodApplyVersionInfoText(info)
 		end
 		Controls.LekmodVersionLabel:SetText(label);
 		local tip = LookupOrFallback("TXT_KEY_LEKMOD_MENU_VERSION_TT_UPTODATE", "Your Lekmod install matches the latest installer version.");
-		Controls.LekmodVersionButton:SetToolTipString(tip);
+		Controls.LekmodVersionButton:SetToolTipString("");	-- no hover text (user, 2026-11-28)
 		g_LekmodDownloadUrl = nil;
 	else
 		local err = tostring((info and info.Error) or "unreachable");
@@ -84,7 +84,7 @@ function LekmodApplyVersionInfoText(info)
 		Controls.LekmodVersionLabel:SetText(label);
 		local tip = LookupOrFallback("TXT_KEY_LEKMOD_MENU_VERSION_TT_UNREACHABLE", "Could not reach the online version list. Check your internet connection.");
 		tip = tip .. " [" .. err .. "]";
-		Controls.LekmodVersionButton:SetToolTipString(tip);
+		Controls.LekmodVersionButton:SetToolTipString("");	-- no hover text (user, 2026-11-28)
 		g_LekmodDownloadUrl = nil;
 	end
 end
@@ -301,8 +301,10 @@ function LekmodUpdateMultiplayerButtons()
 	local bSteam = Network.IsConnectedToSteam();
 	Controls.LekmodMPNewButton:SetDisabled( not bSteam );
 	Controls.LekmodMPLoadButton:SetDisabled( not bSteam );
-	Controls.LekmodMPNewButton:LocalizeAndSetToolTip( bSteam and "TXT_KEY_LEKMOD_MP_NEW_GAME_TT" or "TXT_KEY_STEAM_CONNECTED_NO" );
-	Controls.LekmodMPLoadButton:LocalizeAndSetToolTip( bSteam and "TXT_KEY_LEKMOD_MP_LOAD_GAME_TT" or "TXT_KEY_STEAM_CONNECTED_NO" );
+	-- no hover text like the other main menu buttons (user, 2026-11-28), except why they are disabled
+	local strTip = bSteam and "" or Locale.ConvertTextKey( "TXT_KEY_STEAM_CONNECTED_NO" );
+	Controls.LekmodMPNewButton:SetToolTipString( strTip );
+	Controls.LekmodMPLoadButton:SetToolTipString( strTip );
 end
 
 
