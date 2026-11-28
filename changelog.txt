@@ -3857,6 +3857,7 @@ Tags: civs, buildings, naval
 - Reworked: BUILDING_BRUNEI_REFINERY
   | costs 134[NEWLINE]Replaces the [ICON_BUILDING_REFINERY] Oil Refinery and has no limit per empire.[NEWLINE]Provides 6 [ICON_RES_OIL] Oil, +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold, and +3 [ICON_PRODUCTION] Production and +3 [ICON_GOLD] Gold from [ICON_RES_OIL] Oil.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness.
 - DLL: Traits.LekmodGrowthImprovement*, LekmodFirstUnitClassDouble; dummy building 302 (class 203); refinery class 204
+- Dev: 2026-11-29 (user): the refinery follows the Oil Refinery: no Gold, +4 Production on the building and from Oil (was +3/+3); the frozen text above updates at the next release
 - Dev: Kampong Ayer no longer shows in the tech tree; Brunei's refinery, the Dojo and the Convict Penitentiary (civ-only buildings in their own class) no longer show in other civs' tech trees (user, 2026-10-14)
 
 UAE (CIVILIZATION_UAE)

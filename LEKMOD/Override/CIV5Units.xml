@@ -293769,6 +293769,11 @@
 		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_GOLD"/>
 		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_FAITH"/>
 		<Delete BuildingType="BUILDING_REFINERY" YieldType="YIELD_GOLD"/>
+		<Delete BuildingType="BUILDING_BRUNEI_REFINERY" YieldType="YIELD_GOLD"/>
+		<Update>
+			<Where BuildingType="BUILDING_BRUNEI_REFINERY" YieldType="YIELD_PRODUCTION"/>
+			<Set Yield="4"/>
+		</Update>
 		<Update>
 			<Where BuildingType="BUILDING_REFINERY" YieldType="YIELD_PRODUCTION"/>
 			<Set Yield="4"/>
@@ -293780,6 +293785,11 @@
 	</Building_YieldChanges>
 	<Building_ResourceYieldChanges>
 		<Delete BuildingType="BUILDING_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_GOLD"/>
+		<Delete BuildingType="BUILDING_BRUNEI_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_GOLD"/>
+		<Update>
+			<Where BuildingType="BUILDING_BRUNEI_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_PRODUCTION"/>
+			<Set Yield="4"/>
+		</Update>
 		<Update>
 			<Where BuildingType="BUILDING_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_PRODUCTION"/>
 			<Set Yield="4"/>
