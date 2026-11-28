@@ -543,6 +543,9 @@ CvPlayer::CvPlayer() :
 	, m_bIsDelayedPolicy(false)
 #ifdef LEKMOD_POLICY_PICK_FREEZE
 	, m_bLekmodYieldsFrozen(false)
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	, m_bLekmodLatePolicyGrace(false)
+#endif
 #endif
 #ifdef LEKMOD_POLICY_REWORK
 	, m_bLekmodPolicyCacheDirty(true)
@@ -1286,6 +1289,9 @@ void CvPlayer::uninit()
 	m_bIsDelayedPolicy = false;
 #ifdef LEKMOD_POLICY_PICK_FREEZE
 	m_bLekmodYieldsFrozen = false;
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	m_bLekmodLatePolicyGrace = false;
+#endif
 #endif
 #ifdef LEKMOD_POLICY_REWORK
 	m_bLekmodPolicyCacheDirty = true;
@@ -5701,10 +5707,17 @@ void CvPlayer::doTurnPostDiplomacy()
 #endif
 
 #ifdef LEKMOD_POLICY_PICK_FREEZE
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	m_bLekmodYieldsFrozen = IsLekmodPolicyPickPending() || IsLekmodBeliefPickPending();
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	// a policy that only became affordable in the last seconds of the turn doesn't count this time
+	const bool bLekmodPolicyFreeze = IsLekmodPolicyPickPending() && !m_bLekmodLatePolicyGrace;
+	m_bLekmodLatePolicyGrace = false;
 #else
-	m_bLekmodYieldsFrozen = IsLekmodPolicyPickPending();
+	const bool bLekmodPolicyFreeze = IsLekmodPolicyPickPending();
+#endif
+#ifdef LEKMOD_SAME_TURN_BELIEFS
+	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze || IsLekmodBeliefPickPending();
+#else
+	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze;
 #endif
 #endif
 	// Do turn for all Cities
@@ -14738,6 +14751,9 @@ void CvPlayer::setJONSCultureTimes100(int iNewValue)
 	if (getJONSCultureTimes100() != iNewValue)
 	{
 		const bool bLekmodGained = (iNewValue > getJONSCultureTimes100());
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+		const bool bLekmodWasAffordable = (getJONSCulture() >= getNextPolicyCost());
+#endif
 		// Add to the total we've ever had
 		if (iNewValue > getJONSCultureTimes100())
 		{
@@ -14754,6 +14770,10 @@ void CvPlayer::setJONSCultureTimes100(int iNewValue)
 		// Any culture gain during the turn can make a policy affordable: notify right away
 		if (bLekmodGained && isAlive() && isHuman() && getNumCities() > 0)
 			TestMidTurnPolicyNotification();
+#endif
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+		if (bLekmodGained && !bLekmodWasAffordable && getJONSCulture() >= getNextPolicyCost())
+			LekmodTestLatePolicyGrace();
 #endif
 	}
 }
@@ -27998,10 +28018,7 @@ void CvPlayer::doResearch()
 	{
 		return;
 	}
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-	if (m_bLekmodYieldsFrozen)
-		return;
-#endif
+	// LEKMOD_POLICY_PICK_FREEZE: Science is not frozen (New Specs 21)
 
 	AI_PERF_FORMAT("AI-perf.csv", ("CvPlayer::doResearch, Turn %03d, %s", GC.getGame().getElapsedGameTurns(), getCivilizationShortDescription()) );
 	bool bForceResearchChoice;
@@ -29927,6 +29944,42 @@ bool CvPlayer::IsLekmodYieldsFrozen() const
 {
 	return m_bLekmodYieldsFrozen;
 }
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+/// Culture just made a policy affordable. On this player's own machine only: with LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS or
+/// less left on the turn timer, tell every machine (network code -33) that this turn's policy freeze is skipped.
+/// The wall clocks differ between machines, so the decision is made once here and sent, never computed on each machine.
+void CvPlayer::LekmodTestLatePolicyGrace()
+{
+	CvGame& kGame = GC.getGame();
+	if (kGame.getActivePlayer() != GetID() || !isHuman() || !isAlive() || !isTurnActive() || m_bLekmodLatePolicyGrace)
+		return;
+	if (!kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) || kGame.getElapsedGameTurns() <= 0 || kGame.isPaused())
+		return;
+	if (gDLL->HasSentTurnComplete())
+		return; // a message now would un-end the turn
+#ifdef AUI_GAME_RELATIVE_TURN_TIMERS
+	if (kGame.getPitbossTurnTime() != 0 && !kGame.isOption("GAMEOPTION_RELATIVE_TURN_TIMER"))
+		return;
+#else
+	if (kGame.getPitbossTurnTime() != 0)
+		return;
+#endif
+#ifdef GAME_UPDATE_TURN_TIMER_ONCE_PER_TURN
+	const float fTurnLength = kGame.getPreviousTurnLen();
+#else
+	const float fTurnLength = static_cast<float>(kGame.getMaxTurnLen());
+#endif
+	if (fTurnLength <= 0.0f)
+		return;
+	const float fLeft = fTurnLength - kGame.getTimeElapsed();
+	if (fLeft > 0.0f && fLeft <= LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS)
+		gDLL->sendGiftUnit(NO_PLAYER, -33);
+}
+void CvPlayer::LekmodSetLatePolicyGrace(bool bValue)
+{
+	m_bLekmodLatePolicyGrace = bValue;
+}
+#endif
 #endif
 /// Most negative resistance time modifier of adopted policies (several "half as long" policies don't stack)
 int CvPlayer::GetLekmodResistanceTimeModifier() const

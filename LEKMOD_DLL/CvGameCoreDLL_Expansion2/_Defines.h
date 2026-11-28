@@ -1674,9 +1674,14 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_POLICY_CREATES_ANTIQUITY_SITES
 // A human player with a pending policy pick (enough Culture, a free policy or tenet, or an ideology to choose) is never forced
 // to pick, but while the pick is pending at turn processing the empire's yields freeze: no positive Food (starvation still
-// happens), no Production, no Science, no Culture, no Faith, no Gold income (upkeep is still paid). Replaces the forced pick
+// happens), no Production, no Culture, no Faith, no Gold income (upkeep is still paid); Science keeps running. Replaces the forced pick
 // and the random pick of PENALTY_FOR_DELAYING_POLICIES. CvPlayer::m_bLekmodYieldsFrozen is set only during doTurnPostDiplomacy.
 #define LEKMOD_POLICY_PICK_FREEZE
+// A policy that became affordable from a Culture gain in the last 30 seconds of a timed turn doesn't freeze that turn's yields.
+// The owner's machine measures the time (CvPlayer::LekmodTestLatePolicyGrace from setJONSCultureTimes100) and sends network
+// code -33, so every machine sets m_bLekmodLatePolicyGrace; used and cleared at the next freeze check. Not saved.
+#define LEKMOD_POLICY_FREEZE_LATE_GRACE
+#define LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS 30.0f
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
 // ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
 // religion are never offered again. Pending pantheon, founding, enhancing and reformation picks no longer block the end of the

@@ -23,7 +23,7 @@ The changes that alter how the game is played, in short, for Lekmod Scion 0.1.10
 - The Espionage screen explains every number on its Rules tab.
 
 ## Policies and beliefs
-- You are never forced to pick a policy, tenet or belief before ending the turn, but while a pick is waiting your empire's yields stop (no Food, Production, Science, Gold, Culture or Faith).
+- You are never forced to pick a policy, tenet or belief before ending the turn, but while a pick is waiting your empire's yields stop (no Food, Production, Gold, Culture or Faith; Science keeps running).
 - A belief another player picks stays open to everyone else until the end of that turn: several players can take the same pantheon or religious beliefs on the same turn.
 - Honor, Piety, Patronage, Commerce, Rationalism, Aesthetics and Expansionism are partly reworked; the three ideologies have many new tenets.
 - The first tenet you pay for (beyond the free ones) makes every later policy cost 10% more.

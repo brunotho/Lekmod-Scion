@@ -2860,7 +2860,7 @@ PENDING BELIEF PICK (LEKMOD_SAME_TURN_BELIEFS)
 Tags: religion, game mechanics
 - Changed: a belief another player picks stays open to everyone else until the end of that turn, so several players can found pantheons or religions with the same beliefs on the same turn (you still can't take a belief twice for your own religion, e.g. when founding and enhancing on one turn)
 - Changed: you are never forced to pick a pantheon, the beliefs of a religion you found or enhance, or a Reformation belief before ending the turn
-- Added: while such a pick is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Science, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve)
+- Added: while such a pick is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
 - Added: the top panel warns while a belief pick is waiting
 - DLL: LEKMOD_SAME_TURN_BELIEFS: CvGameReligions::LekmodIsBeliefTaken / m_aiLekmodBeliefFirstTurn (saved, game religions version 5); the GetAvailable*Beliefs functions take the asking player (Lua: the active player); CvPlayer::IsLekmodBeliefPickPending joins the policy pick freeze; the four belief notifications no longer block the end of the turn; Lua Player:LekmodIsBeliefPickPending()
 - Note: AI players still use the old rule (a belief anyone took is gone)
@@ -2873,10 +2873,11 @@ PENDING POLICY PICK (game mechanics)
 ------------------------------------
 Tags: policies, game mechanics, ui
 - Changed: you are never forced to pick a policy, ideology or free tenet before ending the turn, and nothing is picked for you at random
-- Added: while a pick is waiting at the end of a turn, your empire's yields freeze: no growth, Production, Science, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve); Golden Age progress, Great Person points and Tourism keep running
+- Added: while a pick is waiting at the end of a turn, your empire's yields freeze: no growth, Production, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve); Science, Golden Age progress, Great Person points and Tourism keep running
+- Added: a policy that becomes affordable from Culture gained in the last 30 seconds of a timed turn doesn't freeze that turn
 - Added: the top panel warns while a pick is waiting
 - Added: the "choose an ideology" prompt appears as soon as you can choose one, also in the middle of a turn (e.g. after buying your third Factory)
-- DLL: LEKMOD_POLICY_PICK_FREEZE (human players only); Lua Player:LekmodIsPolicyPickPending()
+- DLL: LEKMOD_POLICY_PICK_FREEZE (human players only); Lua Player:LekmodIsPolicyPickPending(); LEKMOD_POLICY_FREEZE_LATE_GRACE (the owner's machine checks its turn timer in CvPlayer::LekmodTestLatePolicyGrace and sends network code -33, so all machines agree)
 - Dev: 2026-11-28 (test game report): a Factory bought mid-turn froze the yields at the end of that turn although the ideology prompt only came the turn after (the notification was added at the turn change, after the freeze check). LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION: CvPlayer::LekmodTestMidTurnIdeologyNotification from CvCity::processBuilding (buildings with XBuiltTriggersIdeologyChoice) and CvTeam::SetCurrentEra
 - Dev: fixed: Culture still accumulated during a pending pick in games without a turn timer (the hook sat in a compiled-out branch: NQM_PRUNING is only inside a comment in _Defines.h)
 

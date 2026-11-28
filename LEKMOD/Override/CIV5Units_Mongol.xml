@@ -120463,13 +120463,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[COLOR_NEGATIVE_TEXT]Pick a policy![ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_POLICY_PENDING_TT">
-			<Text>[COLOR_NEGATIVE_TEXT]A policy pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_RESEARCH] Science, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.</Text>
+			<Text>[COLOR_NEGATIVE_TEXT]A policy pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE][ICON_RESEARCH] Science keeps running.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.[NEWLINE][NEWLINE]If the Culture for it came in the last 30 seconds of a timed turn, this turn is spared.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_BELIEF_PENDING">
 			<Text>[COLOR_NEGATIVE_TEXT]Pick a belief![ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_BELIEF_PENDING_TT">
-			<Text>[COLOR_NEGATIVE_TEXT]A belief pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_RESEARCH] Science, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.[NEWLINE][NEWLINE]Beliefs another player picked this turn are still open to you until the turn ends.[NEWLINE][NEWLINE]A pantheon: click here to choose it.</Text>
+			<Text>[COLOR_NEGATIVE_TEXT]A belief pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE][ICON_RESEARCH] Science keeps running.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.[NEWLINE][NEWLINE]Beliefs another player picked this turn are still open to you until the turn ends.[NEWLINE][NEWLINE]A pantheon: click here to choose it.</Text>
 		</Row>
 		<!-- LEKMOD: texts EUI's tooltip library uses but EUI 1.28 doesn't ship (shown as raw keys in building tooltips) -->
 		<Row Tag="TXT_KEY_EUI_BUILT_IN_X_CITIES">
@@ -148333,7 +148333,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Policies and beliefs</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_ESSENTIALS_4_TEXT">
-			<Text>[ICON_BULLET]You are never forced to pick a policy, tenet or belief before ending the turn, but while a pick is waiting your empire's yields stop (no Food, Production, Science, Gold, Culture or Faith).[NEWLINE][ICON_BULLET]A belief another player picks stays open to everyone else until the end of that turn: several players can take the same pantheon or religious beliefs on the same turn.[NEWLINE][ICON_BULLET]Honor, Piety, Patronage, Commerce, Rationalism, Aesthetics and Expansionism are partly reworked; the three ideologies have many new tenets.[NEWLINE][ICON_BULLET]The first tenet you pay for (beyond the free ones) makes every later policy cost 10% more.</Text>
+			<Text>[ICON_BULLET]You are never forced to pick a policy, tenet or belief before ending the turn, but while a pick is waiting your empire's yields stop (no Food, Production, Gold, Culture or Faith; Science keeps running).[NEWLINE][ICON_BULLET]A belief another player picks stays open to everyone else until the end of that turn: several players can take the same pantheon or religious beliefs on the same turn.[NEWLINE][ICON_BULLET]Honor, Piety, Patronage, Commerce, Rationalism, Aesthetics and Expansionism are partly reworked; the three ideologies have many new tenets.[NEWLINE][ICON_BULLET]The first tenet you pay for (beyond the free ones) makes every later policy cost 10% more.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_ESSENTIALS_5_HEADER">
 			<Text>Strategic resources</Text>

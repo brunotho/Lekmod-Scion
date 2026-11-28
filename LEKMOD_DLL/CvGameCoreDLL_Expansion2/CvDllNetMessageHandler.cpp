@@ -914,6 +914,11 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		GET_PLAYER(ePlayer).GetEspionage()->LekmodToggleFullTech((uint)eMinor);
 		GC.GetEngineUserInterface()->setDirty(EspionageScreen_DIRTY_BIT, true);
 		return;
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	case -33: // a policy became affordable in the last seconds of the turn: no policy freeze this turn
+		GET_PLAYER(ePlayer).LekmodSetLatePolicyGrace(true);
+		return;
+#endif
 #ifdef LEKMOD_DIPLOMAT_RULES
 	case -29: // the host expels a diplomat from its capital (eMinor = the diplomat's owner)
 		GET_PLAYER(ePlayer).GetEspionage()->LekmodExpelDiplomat((PlayerTypes)eMinor);
