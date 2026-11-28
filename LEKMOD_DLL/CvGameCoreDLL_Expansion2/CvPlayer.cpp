@@ -545,6 +545,7 @@ CvPlayer::CvPlayer() :
 	, m_bLekmodYieldsFrozen(false)
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
 	, m_bLekmodLatePolicyGrace(false)
+	, m_bLekmodLateBeliefGrace(false)
 #endif
 #endif
 #ifdef LEKMOD_POLICY_REWORK
@@ -1291,6 +1292,7 @@ void CvPlayer::uninit()
 	m_bLekmodYieldsFrozen = false;
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
 	m_bLekmodLatePolicyGrace = false;
+	m_bLekmodLateBeliefGrace = false;
 #endif
 #endif
 #ifdef LEKMOD_POLICY_REWORK
@@ -5715,7 +5717,13 @@ void CvPlayer::doTurnPostDiplomacy()
 	const bool bLekmodPolicyFreeze = IsLekmodPolicyPickPending();
 #endif
 #ifdef LEKMOD_SAME_TURN_BELIEFS
-	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze || IsLekmodBeliefPickPending();
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	const bool bLekmodBeliefFreeze = IsLekmodBeliefPickPending() && !m_bLekmodLateBeliefGrace;
+	m_bLekmodLateBeliefGrace = false;
+#else
+	const bool bLekmodBeliefFreeze = IsLekmodBeliefPickPending();
+#endif
+	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze || bLekmodBeliefFreeze;
 #else
 	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze;
 #endif
@@ -14773,7 +14781,7 @@ void CvPlayer::setJONSCultureTimes100(int iNewValue)
 #endif
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
 		if (bLekmodGained && !bLekmodWasAffordable && getJONSCulture() >= getNextPolicyCost())
-			LekmodTestLatePolicyGrace();
+			LekmodTestLatePickGrace(false);
 #endif
 	}
 }
@@ -16727,6 +16735,10 @@ void CvPlayer::SetFaith(int iNewValue)
 #ifdef LEKMOD_MIDTURN_PICK_NOTIFICATIONS
 		const bool bLekmodGained = (iNewValue > m_iFaith);
 #endif
+#if defined(LEKMOD_POLICY_FREEZE_LATE_GRACE) && defined(LEKMOD_SAME_TURN_BELIEFS)
+		const bool bLekmodCheckGrace = (iNewValue > m_iFaith) && GC.getGame().getActivePlayer() == GetID() && isHuman() && isTurnActive();
+		const bool bLekmodPantheonBefore = bLekmodCheckGrace && GC.getGame().GetGameReligions()->CanCreatePantheon(GetID(), true) == CvGameReligions::FOUNDING_OK;
+#endif
 		// Add to the total we've ever had
 		if(iNewValue > m_iFaith)
 		{
@@ -16755,6 +16767,10 @@ void CvPlayer::SetFaith(int iNewValue)
 				}
 			}
 		}
+#endif
+#if defined(LEKMOD_POLICY_FREEZE_LATE_GRACE) && defined(LEKMOD_SAME_TURN_BELIEFS)
+		if (bLekmodCheckGrace && !bLekmodPantheonBefore && GC.getGame().GetGameReligions()->CanCreatePantheon(GetID(), true) == CvGameReligions::FOUNDING_OK)
+			LekmodTestLatePickGrace(true);
 #endif
 	}
 }
@@ -29945,13 +29961,16 @@ bool CvPlayer::IsLekmodYieldsFrozen() const
 	return m_bLekmodYieldsFrozen;
 }
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
-/// Culture just made a policy affordable. On this player's own machine only: with LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS or
-/// less left on the turn timer, tell every machine (network code -33) that this turn's policy freeze is skipped.
+/// A policy (bBelief false) or belief pick (true) just opened. On this player's own machine only: with
+/// LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS or less left on the turn timer, tell every machine (network code -33 / -34) that
+/// this turn's freeze for that pick is skipped.
 /// The wall clocks differ between machines, so the decision is made once here and sent, never computed on each machine.
-void CvPlayer::LekmodTestLatePolicyGrace()
+void CvPlayer::LekmodTestLatePickGrace(bool bBelief)
 {
 	CvGame& kGame = GC.getGame();
-	if (kGame.getActivePlayer() != GetID() || !isHuman() || !isAlive() || !isTurnActive() || m_bLekmodLatePolicyGrace)
+	if (kGame.getActivePlayer() != GetID() || !isHuman() || !isAlive() || !isTurnActive())
+		return;
+	if (bBelief ? m_bLekmodLateBeliefGrace : m_bLekmodLatePolicyGrace)
 		return;
 	if (!kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) || kGame.getElapsedGameTurns() <= 0 || kGame.isPaused())
 		return;
@@ -29973,11 +29992,14 @@ void CvPlayer::LekmodTestLatePolicyGrace()
 		return;
 	const float fLeft = fTurnLength - kGame.getTimeElapsed();
 	if (fLeft > 0.0f && fLeft <= LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS)
-		gDLL->sendGiftUnit(NO_PLAYER, -33);
+		gDLL->sendGiftUnit(NO_PLAYER, bBelief ? -34 : -33);
 }
-void CvPlayer::LekmodSetLatePolicyGrace(bool bValue)
+void CvPlayer::LekmodSetLatePickGrace(bool bBelief, bool bValue)
 {
-	m_bLekmodLatePolicyGrace = bValue;
+	if (bBelief)
+		m_bLekmodLateBeliefGrace = bValue;
+	else
+		m_bLekmodLatePolicyGrace = bValue;
 }
 #endif
 #endif

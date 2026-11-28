@@ -1677,9 +1677,11 @@ Diversify Spain and Australia's NW Discovery bonus
 // happens), no Production, no Culture, no Faith, no Gold income (upkeep is still paid); Science keeps running. Replaces the forced pick
 // and the random pick of PENALTY_FOR_DELAYING_POLICIES. CvPlayer::m_bLekmodYieldsFrozen is set only during doTurnPostDiplomacy.
 #define LEKMOD_POLICY_PICK_FREEZE
-// A policy that became affordable from a Culture gain in the last 30 seconds of a timed turn doesn't freeze that turn's yields.
-// The owner's machine measures the time (CvPlayer::LekmodTestLatePolicyGrace from setJONSCultureTimes100) and sends network
-// code -33, so every machine sets m_bLekmodLatePolicyGrace; used and cleared at the next freeze check. Not saved.
+// A policy that became affordable from a Culture gain in the last 30 seconds of a timed turn doesn't freeze that turn's yields;
+// the same for a belief pick that opened then (a pantheon affordable from a Faith gain, a religion founded or enhanced by a
+// Great Prophet). The owner's machine measures the time (CvPlayer::LekmodTestLatePickGrace from setJONSCultureTimes100,
+// SetFaith and CvUnit's found/enhance religion) and sends network code -33 (policy) or -34 (belief), so every machine sets
+// m_bLekmodLatePolicyGrace / m_bLekmodLateBeliefGrace; used and cleared at the next freeze check. Not saved.
 #define LEKMOD_POLICY_FREEZE_LATE_GRACE
 #define LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS 30.0f
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn

@@ -120469,7 +120469,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[COLOR_NEGATIVE_TEXT]Pick a belief![ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_BELIEF_PENDING_TT">
-			<Text>[COLOR_NEGATIVE_TEXT]A belief pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE][ICON_RESEARCH] Science keeps running.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.[NEWLINE][NEWLINE]Beliefs another player picked this turn are still open to you until the turn ends.[NEWLINE][NEWLINE]A pantheon: click here to choose it.</Text>
+			<Text>[COLOR_NEGATIVE_TEXT]A belief pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE][ICON_RESEARCH] Science keeps running.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.[NEWLINE][NEWLINE]If the pick opened in the last 30 seconds of a timed turn (Faith for a pantheon, a Great Prophet used), this turn is spared.[NEWLINE][NEWLINE]Beliefs another player picked this turn are still open to you until the turn ends.[NEWLINE][NEWLINE]A pantheon: click here to choose it.</Text>
 		</Row>
 		<!-- LEKMOD: texts EUI's tooltip library uses but EUI 1.28 doesn't ship (shown as raw keys in building tooltips) -->
 		<Row Tag="TXT_KEY_EUI_BUILT_IN_X_CITIES">

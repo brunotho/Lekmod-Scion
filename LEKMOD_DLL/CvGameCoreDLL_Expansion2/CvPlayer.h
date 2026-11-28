@@ -1963,8 +1963,8 @@ public:
 	bool IsLekmodPolicyPickPending();
 	bool IsLekmodYieldsFrozen() const;
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
-	void LekmodTestLatePolicyGrace();
-	void LekmodSetLatePolicyGrace(bool bValue);
+	void LekmodTestLatePickGrace(bool bBelief);
+	void LekmodSetLatePickGrace(bool bBelief, bool bValue);
 #endif
 #ifdef LEKMOD_SAME_TURN_BELIEFS
 	bool IsLekmodBeliefPickPending();
@@ -2749,6 +2749,7 @@ protected:
 	bool m_bLekmodYieldsFrozen;
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
 	bool m_bLekmodLatePolicyGrace;
+	bool m_bLekmodLateBeliefGrace;
 #endif
 #endif
 #ifdef LEKMOD_POLICY_REWORK

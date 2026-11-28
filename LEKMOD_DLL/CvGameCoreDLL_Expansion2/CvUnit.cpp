@@ -8972,6 +8972,9 @@ bool CvUnit::DoFoundReligion()
 					CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_FOUND_RELIGION");
 					pNotifications->Add(NOTIFICATION_FOUND_RELIGION, strBuffer, strSummary, pkPlot->getX(), pkPlot->getY(), -1, pkCity->GetID());
 				}
+#if defined(LEKMOD_POLICY_FREEZE_LATE_GRACE) && defined(LEKMOD_SAME_TURN_BELIEFS)
+				kOwner.LekmodTestLatePickGrace(true);
+#endif
 				kOwner.GetReligions()->SetFoundingReligion(true);
 #ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
 				if (!IsIgnoreExpended())
@@ -9133,6 +9136,9 @@ bool CvUnit::DoEnhanceReligion()
 					CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ENHANCE_RELIGION");
 					pNotifications->Add(NOTIFICATION_ENHANCE_RELIGION, strBuffer, strSummary, pkPlot->getX(), pkPlot->getY(), -1, pkCity->GetID());
 				}
+#if defined(LEKMOD_POLICY_FREEZE_LATE_GRACE) && defined(LEKMOD_SAME_TURN_BELIEFS)
+				kOwner.LekmodTestLatePickGrace(true);
+#endif
 #ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
 				kOwner.GetReligions()->SetFoundingReligion(true);
 #endif

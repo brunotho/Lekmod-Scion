@@ -916,7 +916,10 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		return;
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
 	case -33: // a policy became affordable in the last seconds of the turn: no policy freeze this turn
-		GET_PLAYER(ePlayer).LekmodSetLatePolicyGrace(true);
+		GET_PLAYER(ePlayer).LekmodSetLatePickGrace(false, true);
+		return;
+	case -34: // a belief pick opened in the last seconds of the turn: no belief freeze this turn
+		GET_PLAYER(ePlayer).LekmodSetLatePickGrace(true, true);
 		return;
 #endif
 #ifdef LEKMOD_DIPLOMAT_RULES
