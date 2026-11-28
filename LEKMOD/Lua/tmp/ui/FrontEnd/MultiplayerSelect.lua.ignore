@@ -109,6 +109,33 @@ if not bIsModding then
 	end );
 end
 
+-- Main Menu > New Multiplayer / Load Multiplayer: open this screen and press New Game / Load Game at once
+-- (after the show handler's reset, so the start is the same as clicking the button here)
+local g_LekmodPendingAction = nil;
+if not bIsModding then
+	LuaEvents.LekmodMainMenuMultiplayer.Add( function( action )
+		g_bLekmodOpenedFull = false;
+		g_LekmodPendingAction = action;
+		if ContextPtr:IsHidden() then
+			UIManager:QueuePopup( ContextPtr, PopupPriority.MultiplayerSelectScreen );
+		else
+			LekmodRunPendingAction();
+		end
+	end );
+end
+function LekmodRunPendingAction()
+	local action = g_LekmodPendingAction;
+	g_LekmodPendingAction = nil;
+	if action == nil or not Network.IsConnectedToSteam() then
+		return;
+	end
+	if action == "new" then
+		LekmodNewGameClick();
+	elseif action == "load" then
+		LekmodLoadGameClick();
+	end
+end
+
 function ToggleNetworkModeDisplay(showNetworkMode)
 		Controls.StandardButton:SetHide(showNetworkMode);
 		Controls.HotSeatButton:SetHide(showNetworkMode);	
@@ -277,8 +304,11 @@ function ShowHideHandler( bIsHide )
 				UIManager:SetUICursor( 1 );
 				Modding.ActivateDLC();
 				PreGame.Reset();
-				UIManager:SetUICursor( 0 );				
+				UIManager:SetUICursor( 0 );
 			end
+		end
+		if g_LekmodPendingAction ~= nil then
+			LekmodRunPendingAction();
 		end
 	end
 end

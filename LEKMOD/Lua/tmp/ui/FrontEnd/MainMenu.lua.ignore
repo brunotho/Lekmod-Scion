@@ -226,6 +226,9 @@ function ShowHideHandler( bIsHide, bIsInit )
 
         UpdateLekmodVersionLabel();
         LekmodShowMapsNotice();
+        if LekmodUpdateMultiplayerButtons ~= nil then
+            LekmodUpdateMultiplayerButtons();
+        end
 
         if (not ContextPtr:IsHotLoad()) then
 			-- This is a catch all to ensure that mods are not activated at this point in the UI.
@@ -262,6 +265,24 @@ function MultiplayerClick()
     UIManager:QueuePopup( Controls.MultiplayerSelectScreen, PopupPriority.MultiplayerSelectScreen );
 end
 Controls.MultiplayerButton:RegisterCallback( Mouse.eLClick, MultiplayerClick );
+
+-- LEKMOD (2026-11-28, New Specs 21): New Multiplayer / Load Multiplayer run the multiplayer menu's own New Game /
+-- Load Game buttons (MultiplayerSelect.lua opens itself and starts them, so the screens keep their usual parent).
+function LekmodMainMenuNewMultiplayer()
+	LuaEvents.LekmodMainMenuMultiplayer( "new" );
+end
+Controls.LekmodMPNewButton:RegisterCallback( Mouse.eLClick, LekmodMainMenuNewMultiplayer );
+function LekmodMainMenuLoadMultiplayer()
+	LuaEvents.LekmodMainMenuMultiplayer( "load" );
+end
+Controls.LekmodMPLoadButton:RegisterCallback( Mouse.eLClick, LekmodMainMenuLoadMultiplayer );
+function LekmodUpdateMultiplayerButtons()
+	local bSteam = Network.IsConnectedToSteam();
+	Controls.LekmodMPNewButton:SetDisabled( not bSteam );
+	Controls.LekmodMPLoadButton:SetDisabled( not bSteam );
+	Controls.LekmodMPNewButton:LocalizeAndSetToolTip( bSteam and "TXT_KEY_LEKMOD_MP_NEW_GAME_TT" or "TXT_KEY_STEAM_CONNECTED_NO" );
+	Controls.LekmodMPLoadButton:LocalizeAndSetToolTip( bSteam and "TXT_KEY_LEKMOD_MP_LOAD_GAME_TT" or "TXT_KEY_STEAM_CONNECTED_NO" );
+end
 
 
 -------------------------------------------------
