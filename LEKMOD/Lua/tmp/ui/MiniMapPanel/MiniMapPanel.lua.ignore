@@ -864,12 +864,14 @@ function LekmodUpdateFreezeWarning()
 	Controls.LekmodFreezeWarning:SetSizeX( w );
 	Controls.LekmodFreezeWarningBox:SetSizeX( w );
 	Controls.LekmodFreezeWarningAnim:SetSizeX( w );
-	-- streamer panel: bottom offset 6, 78 tall; keep a 6 px gap above it
-	local y = 6;
+	-- bottom-anchored offsets count upwards from the bottom edge: in the streamer panel's place while it is closed,
+	-- else above it with a 6 px gap (its own offset + its height + 6)
+	local _, iPanelY = Controls.StreamerPanel:GetOffsetVal();
+	local y = iPanelY;
 	if not Controls.StreamerPanel:IsHidden() then
-		y = 6 + Controls.StreamerPanel:GetSizeY() + 6;
+		y = iPanelY + Controls.StreamerPanel:GetSizeY() + 6;
 	end
-	Controls.LekmodFreezeWarning:SetOffsetVal( 0, -y );
+	Controls.LekmodFreezeWarning:SetOffsetVal( 0, y );
 	local tt = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING_TT" );
 	if g_LekmodFreezeClick then
 		tt = tt .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING_CLICK" );
