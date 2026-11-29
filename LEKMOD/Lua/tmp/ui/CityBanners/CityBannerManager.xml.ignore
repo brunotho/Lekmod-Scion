@@ -204,4 +204,11 @@
 			<AlphaAnim Anchor="C,C" Offset="0,21" Size="48,48" Texture="Assets/UI/Art/Icons/CityBannerStrengthAlpha_Small.dds" Sampler="Linear" Pause="0" Cycle="Bounce" Speed="2" AlphaStart="1" AlphaEnd="0" ID="CityRangeStrikeAnim" Hidden="0"/>
 		</WorldAnchor>
 	</Instance>
+
+	<!-- LEKMOD (2026-11-29): tooltip of other civilizations' city banners, filled only while hovered (CityBannerManager.lua LekmodBannerTipHandler) -->
+	<ToolTipType Name="LekmodCityBannerTooltip" >
+		<Grid Size="330,90" Offset="8.0" Padding="8,8" Style="GridBlack8" ID="LekmodBannerTipBox" NoClip="1" >
+			<Label Offset="12,12" Font="TwCenMT16" ID="LekmodBannerTipLabel" String="" LeadingOffset="-5" WrapWidth="300" />
+		</Grid>
+	</ToolTipType>
 </Context>

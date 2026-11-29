@@ -207,7 +207,10 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		elseif (not Teams[Game.GetActiveTeam()]:IsHasMet(player:GetTeam())) then
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_HAVENT_MET");
 		else
-			strToolTip = LekmodForeignCityInfo(city, player) .. Locale.ConvertTextKey("TXT_KEY_TALK_TO_PLAYER");
+			-- LEKMOD (2026-11-29): the city and civilization summary is built only while the banner is hovered
+			-- (LekmodBannerTipHandler); the refresh only keeps the rest of the text
+			strToolTip = Locale.ConvertTextKey("TXT_KEY_TALK_TO_PLAYER");
+			cityBanner.LekmodHoverTip = true;
 		end
 		
 		if (Teams[Game.GetActiveTeam()]:IsAtWar(player:GetTeam())) then
@@ -239,8 +242,18 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		if (strSpecialKey ~= nil) then
 			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_SPECIAL_CS_BANNER_" .. strSpecialKey);
 		end
-		controls.BannerButton:SetToolTipString(strToolTip);
-	
+		if (cityBanner.LekmodHoverTip) then
+			cityBanner.LekmodTipRest = strToolTip;
+			-- once per button (a banner gets new controls when it is rebuilt)
+			if (cityBanner.LekmodHoverTipButton ~= controls.BannerButton) then
+				cityBanner.LekmodHoverTipButton = controls.BannerButton;
+				controls.BannerButton:SetToolTipType("LekmodCityBannerTooltip");
+				controls.BannerButton:SetToolTipCallback(function() LekmodBannerTipHandler(cityBanner); end);
+			end
+		else
+			controls.BannerButton:SetToolTipString(strToolTip);
+		end
+
 		if (controls.ReligiousIcon ~= nil) then
 			controls.ReligiousIcon:SetToolTipString(religionToolTip);
 		end		
@@ -767,6 +780,20 @@ function LekmodForeignCivSummary( player )
 	local text = table.concat( lines, "[NEWLINE]" );
 	g_LekmodCivSummaryCache[iPlayer] = { now, text };
 	return text;
+end
+-- hover tooltip of another civilization's city banner: summary (built now) + the text the last refresh kept
+local g_LekmodBannerTip = {};
+TTManager:GetTypeControlTable( "LekmodCityBannerTooltip", g_LekmodBannerTip );
+function LekmodBannerTipHandler( cityBanner )
+	local player = Players[cityBanner.playerID];
+	local city = player and player:GetCityByID( cityBanner.cityID );
+	local s = cityBanner.LekmodTipRest or "";
+	if city ~= nil then
+		s = LekmodForeignCityInfo( city, player ) .. s;
+	end
+	g_LekmodBannerTip.LekmodBannerTipLabel:SetText( s );
+	g_LekmodBannerTip.LekmodBannerTipBox:SetHide( s == "" );
+	g_LekmodBannerTip.LekmodBannerTipBox:DoAutoSize();
 end
 -- options saved: forget the cached answers and redraw the banners
 LuaEvents.LekmodEuiStyleChanged.Add( function()
