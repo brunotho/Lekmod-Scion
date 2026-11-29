@@ -436,8 +436,8 @@
 	<Container ID="HotkeysPanel" Size="971,550" Hidden="1" >
 		<!-- LEKMOD (user, 2026-11-29): categories as a column on the left; the list shows only the selected one -->
 		<!-- LEKMOD (user, 2026-11-29): search over all categories (names); empty = the selected category again -->
-		<!-- left edge = the hotkey rows: scroll panel 250 + category stack 60 - row offset 30 -->
-		<Grid Anchor="L,T" Offset="280,80" Size="300,30" Padding="0,0" Style="GridBlackIndent8" >
+		<!-- left edge = the hotkey rows: scroll panel 250 + category stack 220 - row offset 30 -->
+		<Grid Anchor="L,T" Offset="440,80" Size="300,30" Padding="0,0" Style="GridBlackIndent8" >
 			<Box Anchor="L,T" Size="300,1" Color="255,255,255,70"/>
 			<Box Anchor="L,B" Size="300,1" Color="255,255,255,70"/>
 			<Box Anchor="L,T" Size="1,30" Color="255,255,255,70"/>
@@ -631,7 +631,7 @@
 		</Button>
 	</Instance>
 	<Instance Name="CategoryStackInstance" >
-		<Container ID="Root" Anchor="L,T" Offset="60,0" Size="200,450" ConsumeMouse="1" Hidden="1">
+		<Container ID="Root" Anchor="L,T" Offset="220,0" Size="200,450" ConsumeMouse="1" Hidden="1">
 			<Stack ID="CategoryStack2" Anchor="L,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
 		</Container>

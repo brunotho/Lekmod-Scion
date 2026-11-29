@@ -2317,6 +2317,7 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- LEKMOD (user, 2026-11-29; Lek Options "City screen: shade other tiles"): tiles in the city's radius that this city
 -- can't work right now (another of your cities works them, someone else owns them, or nobody does) are lightly darkened
 local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";
+local LEKMOD_SHADE_RANGE = 8;	-- tiles this far from the city are shaded (the city screen shows about this much)
 local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTilesLift";	-- faint light fill on the city's own tiles ("LekmodCityOwnTiles" = the outline of round 3)
 function LekmodShadeOtherTiles( pCity )
 	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
@@ -2324,16 +2325,21 @@ function LekmodShadeOtherTiles( pCity )
 	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
 		return;
 	end
+	-- (round 5, user: only the radius was darkened, so the land just outside it stayed bright and the picture looked
+	-- uneven) every revealed tile up to LEKMOD_SHADE_RANGE from the city is darkened, except the city's own tiles
 	local iTeam = Game.GetActiveTeam();
-	for i = 0, pCity:GetNumCityPlots() - 1 do
-		local plot = pCity:GetCityIndexPlot( i );
-		if plot ~= nil and plot:IsRevealed( iTeam, false ) then
-			local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
-			local pWorking = plot:GetWorkingCity();
-			if i == 0 or (pWorking ~= nil and pWorking:GetOwner() == pCity:GetOwner() and pWorking:GetID() == pCity:GetID()) then
-				Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );
-			else
-				Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OTHER_TILE_STYLE );	-- nil: the style's own color (as EUI does)
+	local iCityX, iCityY = pCity:GetX(), pCity:GetY();
+	for dx = -LEKMOD_SHADE_RANGE, LEKMOD_SHADE_RANGE do
+		for dy = -LEKMOD_SHADE_RANGE, LEKMOD_SHADE_RANGE do
+			local plot = Map.PlotXYWithRangeCheck( iCityX, iCityY, dx, dy, LEKMOD_SHADE_RANGE );
+			if plot ~= nil and plot:IsRevealed( iTeam, false ) then
+				local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
+				local pWorking = plot:GetWorkingCity();
+				if (plot:GetX() == iCityX and plot:GetY() == iCityY) or (pWorking ~= nil and pWorking:GetOwner() == pCity:GetOwner() and pWorking:GetID() == pCity:GetID()) then
+					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );
+				else
+					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OTHER_TILE_STYLE );	-- nil: the style's own color (as EUI does)
+				end
 			end
 		end
 	end
