@@ -187,6 +187,8 @@ UpdateLekmodVersionLabel();
 -- LEKMOD (2026-11-27): Lekmap Scion ships in the mod's Maps folder. The DLL copies it into Assets\Maps\Lekmap Scion
 -- when it loads (LEKMOD_BUNDLED_MAPS), after the game has already listed the map scripts, so a copy that changed
 -- files (first install, update) only shows in the lobby after a restart. Asked once per main menu load.
+-- Since 2026-11-29 (user) only when the lobby list is out of date: a new map file, a changed GetMapScriptInfo block
+-- (name, options) or a removed listed map. Map code is read fresh from disk at map generation, so other changes need no restart.
 local g_LekmodMapsNoticeShown = false;
 
 -- LEKMOD (2026-11-27): tile recommendations are off by default. They use the base game's option (Options > Game >
@@ -210,7 +212,7 @@ function LekmodShowMapsNotice()
 	end
 	g_LekmodMapsNoticeShown = true;
 	-- (2026-11-27, user: only say something when something is wrong) the state as the game sees it:
-	--  * the DLL copied or removed files this launch (LEKMOD_MAPS_CHANGED): the map list is out of date -> restart
+	--  * the DLL changed what the map list shows this launch (LEKMOD_MAPS_CHANGED): the map list is out of date -> restart
 	--  * the map list has no Lekmap Scion in Assets\Maps\Lekmap Scion (copy failed or not scanned yet) -> restart
 	--  * the map list has Lekmap Scion in another folder (an old standalone download) -> name it, ask to delete it
 	local row = GameInfo.Defines{ Name = "LEKMOD_MAPS_CHANGED" }();
@@ -236,7 +238,7 @@ function LekmodShowMapsNotice()
 	if #oldFolders > 0 and iChanged == 0 then
 		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_OLD_FOLDER", table.concat( oldFolders, ", " ) ) );
 	end
-	print( "Lekmap Scion: " .. iChanged .. " files copied or removed this launch, listed: " .. tostring( bListed ) .. ", old folders: " .. #oldFolders );
+	print( "Lekmap Scion: " .. iChanged .. " map list changes this launch, listed: " .. tostring( bListed ) .. ", old folders: " .. #oldFolders );
 	if #parts > 0 then
 		Events.FrontEndPopup.CallImmediate( table.concat( parts, "[NEWLINE][NEWLINE]" ) );
 	end

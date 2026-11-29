@@ -21,7 +21,11 @@ So the DLL copies every `LEKMOD/Maps/*.lua` that is missing or differs into `Ass
 
 The game scans map scripts before it loads the DLL, so a copy that changed files (first install, update) is listed
 only from the next launch. The DLL sets the define `LEKMOD_MAPS_CHANGED` (files copied or removed this load), and the
-main menu then asks for one restart (`LekmodShowMapsNotice`, `TXT_KEY_LEKMOD_MAPS_UPDATED`). Snowve instead reloads
+main menu then asks for one restart (`LekmodShowMapsNotice`, `TXT_KEY_LEKMOD_MAPS_UPDATED`). Since 2026-11-29 only for
+changes the map list shows: a new file, a changed `GetMapScriptInfo` block (name, options), a removed listed map.
+The game reads the rest of a map script fresh from disk when it generates a map (the user regenerated maps after edits
+without restarting), so the lobby name is plain `Lekmap Scion` with no version: a version in it would change the block
+with every release. Snowve instead reloads
 the DLC once from the front end (toggling an optional DLC) to rescan; not done here (more moving parts).
 
 `include()` finds files by bare name anywhere under `Assets`, so the copies in `Assets/Maps/Lekmap Scion/` and the
@@ -30,5 +34,5 @@ files in the mod folder are found alike (they are byte for byte the same). An ol
 
 ## Releases
 
-The map has the mod's version number. `python tools/release.py check <version>` checks the lobby name, the map
+The map has the mod's version number (not in its lobby name, see above). `python tools/release.py check <version>` checks that the lobby name has no version, the map
 changelog heading and that mapgen logs are off; the release zip (`git archive HEAD:LEKMOD`) contains `Maps/`.

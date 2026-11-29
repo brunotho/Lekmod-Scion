@@ -950,6 +950,9 @@
 // LEKMOD_MAPS_CHANGED > 0 tells the main menu to ask for one restart. xml.log: "Lekmap Scion maps: ...". (user, 2026-11-27)
 // Since 2026-11-29 (user) it also deletes .lua files with the same names in other folders under Assets\Maps (old standalone
 // downloads), so our copy always wins and the player never has to clean up (LekmodRemoveOtherCopies).
+// Since 2026-11-29 (user) LEKMOD_MAPS_CHANGED only counts changes the map list shows: a new file, a changed
+// GetMapScriptInfo block (LekmodMapMenuBlock), a removed listed map, old copies. The game reads map code fresh at map
+// generation, so the lobby name carries no version and most updates need no restart.
 #define LEKMOD_BUNDLED_MAPS
 // Resource columns: ImprovementBuildTimeChange (extra build time for the improvement that connects the resource),
 // FoundCity* (one-time effects for a city founded on the resource, with FoundCityTech known) and

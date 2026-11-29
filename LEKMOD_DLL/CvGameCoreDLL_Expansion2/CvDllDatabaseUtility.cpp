@@ -132,6 +132,30 @@ bool LekmodReadFile(const std::wstring& szPath, std::vector<unsigned char>& aByt
 	return bOk;
 }
 
+// The part of a map script the game reads when it lists maps (user, 2026-11-29): GetMapScriptInfo up to the first
+// line that is just "end". Everything else is read fresh from disk when a map is generated, so a change outside this
+// block needs no restart. Empty when the file has no such function (an include library).
+std::string LekmodMapMenuBlock(const std::vector<unsigned char>& aBytes)
+{
+	const std::string strText(aBytes.begin(), aBytes.end());
+	const size_t iStart = strText.find("function GetMapScriptInfo");
+	if(iStart == std::string::npos)
+		return std::string();
+	size_t iLineStart = strText.find('\n', iStart);
+	while(iLineStart != std::string::npos)
+	{
+		++iLineStart;
+		const size_t iLineEnd = strText.find('\n', iLineStart);
+		std::string strLine = strText.substr(iLineStart, iLineEnd == std::string::npos ? std::string::npos : iLineEnd - iLineStart);
+		while(!strLine.empty() && (strLine[strLine.size() - 1] == '\r' || strLine[strLine.size() - 1] == ' ' || strLine[strLine.size() - 1] == '\t'))
+			strLine.erase(strLine.size() - 1);
+		if(strLine == "end")
+			return strText.substr(iStart, iLineStart + 3 - iStart);
+		iLineStart = iLineEnd;
+	}
+	return strText.substr(iStart);
+}
+
 void LekmodNoteMapSyncError(std::string& strFirstError, const char* szWhat, const std::wstring& szName)
 {
 	if(!strFirstError.empty())
@@ -217,7 +241,7 @@ void LekmodSyncMapScripts(HMODULE hModule)
 		return;
 	}
 
-	int iCopied = 0, iSame = 0, iRemoved = 0, iOldCopies = 0;
+	int iCopied = 0, iSame = 0, iRemoved = 0, iOldCopies = 0, iMenuChanges = 0;
 	std::string strFirstError;
 	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
 	{
@@ -232,13 +256,20 @@ void LekmodSyncMapScripts(HMODULE hModule)
 			aSourceLower.push_back(LekmodLower(aSource[i]));
 			const std::wstring szFrom = szSource + aSource[i];
 			const std::wstring szTo = szTarget + aSource[i];
-			if(LekmodReadFile(szFrom, aFrom) && LekmodReadFile(szTo, aTo) && aFrom == aTo)
+			const bool bFromRead = LekmodReadFile(szFrom, aFrom);
+			const bool bTargetExisted = LekmodReadFile(szTo, aTo);
+			if(bFromRead && bTargetExisted && aFrom == aTo)
 			{
 				++iSame;
 				continue;
 			}
 			if(CopyFileW(szFrom.c_str(), szTo.c_str(), FALSE))
+			{
 				++iCopied;
+				// the game's map list only goes stale for a new file or a changed GetMapScriptInfo block
+				if(!bTargetExisted || !bFromRead || LekmodMapMenuBlock(aFrom) != LekmodMapMenuBlock(aTo))
+					++iMenuChanges;
+			}
 			else
 				LekmodNoteMapSyncError(strFirstError, "copying", aSource[i]);
 		}
@@ -249,6 +280,8 @@ void LekmodSyncMapScripts(HMODULE hModule)
 		{
 			if(std::find(aSourceLower.begin(), aSourceLower.end(), LekmodLower(aTarget[i])) != aSourceLower.end())
 				continue;
+			if(LekmodReadFile(szTarget + aTarget[i], aTo) && !LekmodMapMenuBlock(aTo).empty())
+				++iMenuChanges;	// a listed map goes away
 			if(DeleteFileW((szTarget + aTarget[i]).c_str()))
 				++iRemoved;
 			else
@@ -257,9 +290,10 @@ void LekmodSyncMapScripts(HMODULE hModule)
 		iOldCopies = LekmodRemoveOtherCopies(szAssets + L"\\Maps\\", aSourceLower, strFirstError);
 	}
 
-	s_iLekmodMapsChanged = iCopied + iRemoved + iOldCopies;
+	// restart needed only when the game's map list is out of date (old copies elsewhere were listed too)
+	s_iLekmodMapsChanged = iMenuChanges + iOldCopies;
 	char szSummary[256];
-	sprintf_s(szSummary, "%d copied, %d unchanged, %d removed, %d old copies elsewhere deleted", iCopied, iSame, iRemoved, iOldCopies);
+	sprintf_s(szSummary, "%d copied (%d change the map list), %d unchanged, %d removed, %d old copies elsewhere deleted", iCopied, iMenuChanges, iSame, iRemoved, iOldCopies);
 	s_strLekmodMapSync = LekmodToUtf8(szTarget) + ": " + szSummary;
 	if(!strFirstError.empty())
 		s_strLekmodMapSync += "; FAILED " + strFirstError;
