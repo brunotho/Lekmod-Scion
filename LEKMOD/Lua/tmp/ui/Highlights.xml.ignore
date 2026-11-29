@@ -28,7 +28,9 @@
 	     outlined: an outline ran beside the empire border and the hex grid (three lines; user). Round 3's outline style is
 	     kept for a quick switch back (CityView.lua LEKMOD_OWN_TILES_STYLE). -->
 	<style name="LekmodCityOwnTilesLift" type="FilledHex" width="1" color="255,250,225,45"/>
-	<style name="LekmodCityOwnTiles" type="SplineBorder" width="6" texture="spline_border_contour2.dds" color="255,255,235,190"/>
+	<!-- round 6 (user's pick): fills have hard hex edges next to the soft empire border, so only one soft spline line around
+	     the city's own tiles, thinner than the empire border and in a colour no civ border has by default -->
+	<style name="LekmodCityOwnTiles" type="SplineBorder" width="4" texture="spline_border_contour2.dds" color="120,225,255,210"/>
 
 	<!-- HB Air Unit styles -->
 

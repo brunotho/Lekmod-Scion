@@ -2318,7 +2318,7 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- can't work right now (another of your cities works them, someone else owns them, or nobody does) are lightly darkened
 local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";
 local LEKMOD_SHADE_RANGE = 8;	-- tiles this far from the city are shaded (the city screen shows about this much)
-local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTilesLift";	-- faint light fill on the city's own tiles ("LekmodCityOwnTiles" = the outline of round 3)
+local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTiles";	-- round 6: a soft line around the city's own tiles, no fills	-- faint light fill on the city's own tiles ("LekmodCityOwnTiles" = the outline of round 3)
 function LekmodShadeOtherTiles( pCity )
 	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
 	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
@@ -2336,10 +2336,9 @@ function LekmodShadeOtherTiles( pCity )
 				local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
 				local pWorking = plot:GetWorkingCity();
 				if (plot:GetX() == iCityX and plot:GetY() == iCityY) or (pWorking ~= nil and pWorking:GetOwner() == pCity:GetOwner() and pWorking:GetID() == pCity:GetID()) then
-					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );
-				else
-					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OTHER_TILE_STYLE );	-- nil: the style's own color (as EUI does)
+					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );	-- nil: the style's own color (as EUI does)
 				end
+				-- (rounds 1-5 also darkened the other tiles with LEKMOD_OTHER_TILE_STYLE; dropped in round 6)
 			end
 		end
 	end

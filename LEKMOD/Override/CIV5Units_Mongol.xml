@@ -147879,10 +147879,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The city screen lists everything the city can make on the left, with turns and Gold and Faith prices.[NEWLINE]Click an item to add it behind the current production; Shift+click replaces the queue; click a price to buy.[NEWLINE]Drag a queue entry to move it.[NEWLINE][NEWLINE]Off: the base game's production panel and production window.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES">
-			<Text>City screen: shade tiles the city doesn't work from</Text>
+			<Text>City screen: outline the city's own tiles</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT">
-			<Text>In the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker.</Text>
+			<Text>In the city screen, a light blue line runs around the tiles this city works from (not around tiles another of your cities works).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT">
 			<Text>Search...</Text>
