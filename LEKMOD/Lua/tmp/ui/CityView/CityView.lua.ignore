@@ -2316,37 +2316,49 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 
 -- LEKMOD (user, 2026-11-29; Lek Options "City screen: shade other tiles"): tiles in the city's radius that this city
 -- can't work right now (another of your cities works them, someone else owns them, or nobody does) are lightly darkened
-local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";
-local LEKMOD_SHADE_RANGE = 8;	-- tiles this far from the city are shaded (the city screen shows about this much)
-local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTiles";	-- round 6: a soft line around the city's own tiles, no fills	-- faint light fill on the city's own tiles ("LekmodCityOwnTiles" = the outline of round 3)
+-- Round 8 (user, 2026-11-29: "try what EUI does, then tune"): EUI's colouring of the city's own tiles in its radius,
+-- fill + outline per tile (styles from EUI in Highlights.xml): worked by this city green, worked by another of your cities
+-- blue, workable but unworked cyan, blocked (enemy unit, blockade) red; tiles you don't own get nothing.
+-- (Rounds 1-7: dark/light fills, a soft outline, a fog experiment; see the changelog card.)
+local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
+local function LekmodClearTileStyles()
+	for _, style in ipairs( LEKMOD_TILE_STYLES ) do
+		Events.ClearHexHighlightStyle( style );
+	end
+end
 function LekmodShadeOtherTiles( pCity )
-	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
-	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
+	LekmodClearTileStyles();
 	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
 		return;
 	end
-	-- (round 5, user: only the radius was darkened, so the land just outside it stayed bright and the picture looked
-	-- uneven) every revealed tile up to LEKMOD_SHADE_RANGE from the city is darkened, except the city's own tiles
-	local iTeam = Game.GetActiveTeam();
-	local iCityX, iCityY = pCity:GetX(), pCity:GetY();
-	for dx = -LEKMOD_SHADE_RANGE, LEKMOD_SHADE_RANGE do
-		for dy = -LEKMOD_SHADE_RANGE, LEKMOD_SHADE_RANGE do
-			local plot = Map.PlotXYWithRangeCheck( iCityX, iCityY, dx, dy, LEKMOD_SHADE_RANGE );
-			if plot ~= nil and plot:IsRevealed( iTeam, false ) then
-				local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
+	local iOwner = pCity:GetOwner();
+	local iCityID = pCity:GetID();
+	for i = 0, pCity:GetNumCityPlots() - 1 do
+		local plot = pCity:GetCityIndexPlot( i );
+		if plot ~= nil and plot:GetOwner() == iOwner then
+			local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
+			local kind;
+			if pCity:IsWorkingPlot( plot ) then
+				kind = "Worked";
+			else
 				local pWorking = plot:GetWorkingCity();
-				if (plot:GetX() == iCityX and plot:GetY() == iCityY) or (pWorking ~= nil and pWorking:GetOwner() == pCity:GetOwner() and pWorking:GetID() == pCity:GetID()) then
-					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );	-- nil: the style's own color (as EUI does)
+				if pWorking ~= nil and pWorking:GetID() ~= iCityID then
+					kind = "Overlap";
+				elseif plot:IsWater() and pCity:IsPlotBlockaded( plot ) then
+					kind = "Enemy";
+				elseif plot:IsVisibleEnemyUnit( iOwner ) then
+					kind = "Enemy";
+				else
+					kind = "Vacant";
 				end
-				-- (rounds 1-5 also darkened the other tiles with LEKMOD_OTHER_TILE_STYLE; dropped in round 6)
 			end
+			-- nil: the style's own colour (as EUI does)
+			Events.SerialEventHexHighlight( hex, true, nil, kind .. "Fill" );
+			Events.SerialEventHexHighlight( hex, true, nil, kind .. "Outline" );
 		end
 	end
 end
-Events.SerialEventExitCityScreen.Add( function()
-	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
-	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
-end );
+Events.SerialEventExitCityScreen.Add( LekmodClearTileStyles );
 
 -------------------------------------------------
 function DoTestViewingModeOnly(controlTable)
