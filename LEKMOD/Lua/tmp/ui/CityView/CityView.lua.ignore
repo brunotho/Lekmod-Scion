@@ -227,7 +227,7 @@ local emptySlotString = Locale.ConvertTextKey("TXT_KEY_CITYVIEW_EMPTY_SLOT");
 local g_LekmodSpecialistOrder = { SPECIALIST_ENGINEER = 1, SPECIALIST_MERCHANT = 2, SPECIALIST_SCIENTIST = 3, SPECIALIST_WRITER = 4, SPECIALIST_ARTIST = 5, SPECIALIST_MUSICIAN = 6 };
 local g_LekmodSpecialistTextures = { SPECIALIST_SCIENTIST = scientistTexture, SPECIALIST_MERCHANT = merchantTexture, SPECIALIST_ARTIST = artistTexture,
 	SPECIALIST_MUSICIAN = artistTexture, SPECIALIST_WRITER = artistTexture, SPECIALIST_ENGINEER = engineerTexture };
-local LEKMOD_EMPTY_SLOT_ALPHA = 0.3;
+local LEKMOD_EMPTY_SLOT_ALPHA = 0.15;	-- 0.3 was too strong (user, 2026-11-29)
 function LekmodFmtYield( f )
 	return string.format( "%g", math.floor( f * 100 + 0.5 ) / 100 );
 end
@@ -719,6 +719,24 @@ function AddBuildingButton( pCity, building )
 			controlTable.BuildingButton:SetDisabled( true );
 		else
 			controlTable.BuildingButton:SetDisabled( false );
+		end
+
+		-- LEKMOD (2026-11-29): when the yields line would run into the specialist / Great Work slot icons (Palace in the
+		-- user's screenshot), the row gets taller and the line goes below them
+		if controlTable.LekmodBuildingYields ~= nil then
+			local iSlots = 0;
+			for _, name in ipairs( { "BuildingFilledSpecialistSlot1", "BuildingFilledSpecialistSlot2", "BuildingFilledSpecialistSlot3",
+				"BuildingEmptySpecialistSlot1", "BuildingEmptySpecialistSlot2", "BuildingEmptySpecialistSlot3",
+				"BuildingFilledGreatWorkSlot1", "BuildingFilledGreatWorkSlot2", "BuildingFilledGreatWorkSlot3",
+				"BuildingFilledGreatWorkSlot4", "BuildingFilledGreatWorkSlot5", "ThemeBonus" } ) do
+				if controlTable[name] ~= nil and not controlTable[name]:IsHidden() then
+					iSlots = iSlots + 1;
+				end
+			end
+			local iRoom = controlTable.BuildingButton:GetSizeX() - 64 - 12 - iSlots * 32;
+			local bOwnLine = controlTable.LekmodBuildingYields:GetText() ~= "" and controlTable.LekmodBuildingYields:GetSizeX() > iRoom;
+			controlTable.BuildingButton:SetSizeY( bOwnLine and 90 or 64 );
+			controlTable.LekmodBuildingYields:SetOffsetVal( 6, bOwnLine and 2 or 8 );
 		end
 	end
 end
@@ -3242,14 +3260,15 @@ local function LekmodLayoutProdColumn( qLength )
 	Controls.LekmodSelectScroll:CalculateInternalSize();
 	Controls.LekmodSelectScroll:ReprocessAnchoring();
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
-	-- without a scroll bar the items and the queue use the frame's whole width; with one (on the left, as in the
-	-- base window) both move right by its lane, so they stay in line (user, 2026-11-29)
-	local bScroll = Controls.LekmodSelectStacks:GetSizeY() > listH;
-	local x = bScroll and LEKMOD_LIST_X_SCROLL or LEKMOD_LIST_X;
+	-- the list and the queue always start right of the lane on the left; the lane shows the base production window's
+	-- decorative strip, and the scroll bar sits on it when the list scrolls (user, 2026-11-29: a full-width list
+	-- without the scroll bar looked off)
+	local x = LEKMOD_LIST_X_SCROLL;
 	Controls.LekmodSelectBox:SetOffsetVal( x, 46 );
 	Controls.LekmodProdStack:SetOffsetVal( x, 46 );
 	Controls.LekmodQueueSlider:SetOffsetVal( x + 56, 46 );
-	-- header bars: the list's reach the frame's left edge unless the scroll bar is there; the production line's always
+	Controls.LekmodLaneStrip:SetOffsetVal( x - 22, 46 );
+	Controls.LekmodLaneStrip:SetSizeY( gridH - 92 );
 	for _, header in pairs( g_LekmodSelHeaders ) do
 		header:SetOffsetVal( 1, 0 );
 		header:SetSizeX( 342 );
@@ -3257,10 +3276,9 @@ local function LekmodLayoutProdColumn( qLength )
 	for _, label in pairs( g_LekmodSelLabels ) do
 		label:SetOffsetVal( 0, 0 );
 	end
-	local reach = x - LEKMOD_LIST_X;
-	Controls.LekmodProdHeader:SetOffsetVal( -reach, 0 );
-	Controls.LekmodProdHeader:SetSizeX( 342 + reach );
-	Controls.LekmodProdHeaderLabel:SetOffsetVal( reach, 0 );
+	Controls.LekmodProdHeader:SetOffsetVal( 0, 0 );
+	Controls.LekmodProdHeader:SetSizeX( 342 );
+	Controls.LekmodProdHeaderLabel:SetOffsetVal( 0, 0 );
 	-- the right border hugs the rows
 	Controls.LekmodProdColumn:SetSizeX( x + 348 );
 	Controls.LekmodProdStack:CalculateSize();
