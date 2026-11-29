@@ -20,7 +20,7 @@
                 <Image Anchor="L,T" Size="80,80" Offset="24,16" Texture="assets\UI\Art\Notification\NotificationFrameBase.dds">
                     <Image Anchor="C,C" ID="IconShadow" Offset="0,-1" Size="80,80" Texture="assets\UI\Art\Notification\CivSymbolsColor640.dds"/>
                 </Image>
-                <Stack Anchor="C,T" Offset="0,36" Size="128,128" StackGrowth="Bottom" Padding="12" ID="MainStack" >
+                <Stack Anchor="C,T" Offset="0,36" Size="128,128" StackGrowth="Bottom" Padding="8" ID="MainStack" >
                     <Label Anchor="C,C" Offset="0,0" ID="Leader" ColorSet="Beige_Black_Alpha" Font="TwCenMT24" FontStyle="Shadow"/>
                     <Label Anchor="C,C" Offset="0,0" ID="Civilization" ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow"/>
                     <Image Anchor="C,C" Offset="0,0" Texture="bar340x2.dds" Size="340.1"/>
@@ -30,44 +30,38 @@
                     <Label Anchor="C,C" Offset="0,0" ID="BonusTitle" String="BONUS LABEL" ColorSet="Beige_Black_Alpha" Font="TwCenMT24" FontStyle="Shadow"/>
                     <Label Anchor="C,C" WrapWidth="460" ID="BonusDescription" LeadingOffset="-4" Offset="0,0" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
                     <Image Anchor="C,C" Offset="0,0" Texture="bar340x2.dds" Size="340.1"/>
-                    <!-- LEKMOD: up to 5 unique items, two per row (was 2) -->
-                    <Stack Anchor="C,C" Offset="0,0" StackGrowth="Bottom" Padding="14" ID="SubStack" >
-                        <Stack Anchor="L,T" Offset="0,0" StackGrowth="Right" Padding="0" ID="BonusRow1">
-                            <Box Anchor="C.C" Offset="0,0" Size="225,48" Color="White.0" ID="BonusBox1">
-                                <Image Anchor="L,C" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" ID="BF1">
-                                    <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B1"/>
-                                    <Label Anchor="R,T" AnchorSide="O.I" Offset="0,22" ID="BonusLabel1" WrapWidth="150" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
-                                </Image>
-                            </Box>
-                            <Box Anchor="C.C" Offset="0,0" Size="225,48" Color="White.0" ID="BonusBox2">
-                                <Image Anchor="L,C" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" Hidden="0" ID="BF2">
-                                    <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B2"/>
-                                    <Label Anchor="R,T" AnchorSide="O.I" Offset="0,22" ID="BonusLabel2" WrapWidth="150" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
-                                </Image>
-                            </Box>
-                        </Stack>
-                        <Stack Anchor="L,T" Offset="0,0" StackGrowth="Right" Padding="0" ID="BonusRow2">
-                            <Box Anchor="C.C" Offset="0,0" Size="225,48" Color="White.0" ID="BonusBox3">
-                                <Image Anchor="L,C" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" Hidden="0" ID="BF3">
-                                    <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B3"/>
-                                    <Label Anchor="R,T" AnchorSide="O.I" Offset="0,22" ID="BonusLabel3" WrapWidth="150" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
-                                </Image>
-                            </Box>
-                            <Box Anchor="C.C" Offset="0,0" Size="225,48" Color="White.0" ID="BonusBox4">
-                                <Image Anchor="L,C" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" Hidden="0" ID="BF4">
-                                    <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B4"/>
-                                    <Label Anchor="R,T" AnchorSide="O.I" Offset="0,22" ID="BonusLabel4" WrapWidth="150" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
-                                </Image>
-                            </Box>
-                        </Stack>
-                        <Stack Anchor="L,T" Offset="0,0" StackGrowth="Right" Padding="0" ID="BonusRow3">
-                            <Box Anchor="C.C" Offset="0,0" Size="225,48" Color="White.0" ID="BonusBox5">
-                                <Image Anchor="L,C" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" Hidden="0" ID="BF5">
-                                    <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B5"/>
-                                    <Label Anchor="R,T" AnchorSide="O.I" Offset="0,22" ID="BonusLabel5" WrapWidth="150" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
-                                </Image>
-                            </Box>
-                        </Stack>
+                    <!-- LEKMOD: up to 5 unique items in one centred row, name under the icon (user, 2026-11-29: two per row ran out of the box) -->
+                    <Stack Anchor="C,C" Offset="0,0" StackGrowth="Right" Padding="0" ID="SubStack" >
+                        <Box Anchor="L,T" Size="92,100" Color="White.0" ID="BonusBox1">
+                            <Image Anchor="C,T" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" ID="BF1">
+                                <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B1"/>
+                            </Image>
+                            <Label Anchor="C,T" Offset="0,66" ID="BonusLabel1" WrapWidth="90" LeadingOffset="-4" ColorSet="Beige_Black_Alpha" Font="TwCenMT14" FontStyle="Shadow"/>
+                        </Box>
+                        <Box Anchor="L,T" Size="92,100" Color="White.0" ID="BonusBox2">
+                            <Image Anchor="C,T" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" ID="BF2">
+                                <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B2"/>
+                            </Image>
+                            <Label Anchor="C,T" Offset="0,66" ID="BonusLabel2" WrapWidth="90" LeadingOffset="-4" ColorSet="Beige_Black_Alpha" Font="TwCenMT14" FontStyle="Shadow"/>
+                        </Box>
+                        <Box Anchor="L,T" Size="92,100" Color="White.0" ID="BonusBox3">
+                            <Image Anchor="C,T" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" ID="BF3">
+                                <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B3"/>
+                            </Image>
+                            <Label Anchor="C,T" Offset="0,66" ID="BonusLabel3" WrapWidth="90" LeadingOffset="-4" ColorSet="Beige_Black_Alpha" Font="TwCenMT14" FontStyle="Shadow"/>
+                        </Box>
+                        <Box Anchor="L,T" Size="92,100" Color="White.0" ID="BonusBox4">
+                            <Image Anchor="C,T" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" ID="BF4">
+                                <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B4"/>
+                            </Image>
+                            <Label Anchor="C,T" Offset="0,66" ID="BonusLabel4" WrapWidth="90" LeadingOffset="-4" ColorSet="Beige_Black_Alpha" Font="TwCenMT14" FontStyle="Shadow"/>
+                        </Box>
+                        <Box Anchor="L,T" Size="92,100" Color="White.0" ID="BonusBox5">
+                            <Image Anchor="C,T" Offset="0,0" Texture="IconFrame64.dds" Size="64.64" ID="BF5">
+                                <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B5"/>
+                            </Image>
+                            <Label Anchor="C,T" Offset="0,66" ID="BonusLabel5" WrapWidth="90" LeadingOffset="-4" ColorSet="Beige_Black_Alpha" Font="TwCenMT14" FontStyle="Shadow"/>
+                        </Box>
                     </Stack>
                 </Stack>
             </Grid>
