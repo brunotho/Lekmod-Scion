@@ -694,6 +694,11 @@
 					<Container Anchor="L,T" Size="640,36" Hidden="1" ID="LekmodBeliefSearchFrame">
 						<Label Anchor="L,C" Offset="4,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_LEKMOD_BELIEF_SEARCH"/>
 						<Grid Anchor="L,C" Offset="90,0" Size="420,30" Padding="0,0" Style="GridBlackIndent8">
+						  <!-- LEKMOD (2026-11-29): faint light outline so the search box stands out on the dark background -->
+						  <Box Anchor="L,T" Size="420,1" Color="255,255,255,70"/>
+						  <Box Anchor="L,B" Size="420,1" Color="255,255,255,70"/>
+						  <Box Anchor="L,T" Size="1,30" Color="255,255,255,70"/>
+						  <Box Anchor="R,T" Size="1,30" Color="255,255,255,70"/>
 							<EditBox ID="LekmodPediaBeliefSearch" Anchor="L,C" Offset="8,0" Size="404,24" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" MaxLength="40" CallOnChar="1"/>
 						</Grid>
 					</Container>

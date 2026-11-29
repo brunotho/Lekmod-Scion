@@ -198,8 +198,6 @@
        production line, the current item and the queue at the bottom (drag a queue entry to move it, as in EUI).
        Replaces the bottom-left production panel while on; positioned by LekmodLayoutProdColumn in CityView.lua. -->
   <Grid ID="LekmodProdColumn" Size="412,600" Anchor="L,T" Offset="-16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
-    <!-- the base production window's decorative strip in the lane left of the list (the scroll bar sits on it when needed) -->
-    <Image Anchor="L,T" Offset="20,46" Size="22,300" TextureOffset="6,0" Texture="assets\UI\Art\WorldView\1920_LeftSide.DDS" ID="LekmodLaneStrip"/>
     <Box Anchor="L,T" Offset="42,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
       <ScrollPanel Anchor="L,T" Offset="0,0" Size="340,300" Vertical="1" ID="LekmodSelectScroll">
         <ScrollBar Offset="-3,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
@@ -295,9 +293,9 @@
           <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenWorker.dds" ID="BuildingFilledSpecialistSlot1" Hidden="True"/>
           <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenWorker.dds" ID="BuildingFilledSpecialistSlot2" Hidden="True"/>
           <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenWorker.dds" ID="BuildingFilledSpecialistSlot3" Hidden="True"/>
-          <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenEmpty.dds" ID="BuildingEmptySpecialistSlot1" Hidden="True"/>
-          <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenEmpty.dds" ID="BuildingEmptySpecialistSlot2" Hidden="True"/>
-          <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenEmpty.dds" ID="BuildingEmptySpecialistSlot3" Hidden="True"/>
+          <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenEmpty.dds" ID="BuildingEmptySpecialistSlot1" Hidden="True"><Image Anchor="C,C" Size="32,32" Hidden="1" ID="LekmodFaintSlot1"/></Button>
+          <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenEmpty.dds" ID="BuildingEmptySpecialistSlot2" Hidden="True"><Image Anchor="C,C" Size="32,32" Hidden="1" ID="LekmodFaintSlot2"/></Button>
+          <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\CitizenEmpty.dds" ID="BuildingEmptySpecialistSlot3" Hidden="True"><Image Anchor="C,C" Size="32,32" Hidden="1" ID="LekmodFaintSlot3"/></Button>
           <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\GreatWorks.dds" ID="BuildingFilledGreatWorkSlot1" Hidden="True"/>
           <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\GreatWorks.dds" ID="BuildingFilledGreatWorkSlot2" Hidden="True"/>
           <Button  Size="32,32" Offset="0,6" Texture="assets\UI\Art\Icons\GreatWorks.dds" ID="BuildingFilledGreatWorkSlot3" Hidden="True"/>

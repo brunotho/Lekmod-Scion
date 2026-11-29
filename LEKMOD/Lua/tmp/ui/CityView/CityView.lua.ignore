@@ -605,8 +605,17 @@ function AddBuildingButton( pCity, building )
 		end
 		for i = 1, 3 do
 			local emptySlot = controlTable["BuildingEmptySpecialistSlot" .. i];
-			emptySlot:SetTexture(strLekmodFaint or "CitizenEmpty.dds");
-			emptySlot:SetAlpha(strLekmodFaint and LEKMOD_EMPTY_SLOT_ALPHA or 1);
+			-- the slot keeps the empty slot's ring at full strength (user, 2026-11-29); its specialist shows faintly inside
+			emptySlot:SetTexture("CitizenEmpty.dds");
+			emptySlot:SetAlpha(1);
+			local faint = controlTable["LekmodFaintSlot" .. i];
+			if faint ~= nil then
+				faint:SetHide(strLekmodFaint == nil);
+				if strLekmodFaint ~= nil then
+					faint:SetTexture(strLekmodFaint);
+					faint:SetAlpha(LEKMOD_EMPTY_SLOT_ALPHA);
+				end
+			end
 		end
 
 		if (UI.IsCityScreenViewingMode()) then
@@ -735,8 +744,8 @@ function AddBuildingButton( pCity, building )
 			end
 			local iRoom = controlTable.BuildingButton:GetSizeX() - 64 - 12 - iSlots * 32;
 			local bOwnLine = controlTable.LekmodBuildingYields:GetText() ~= "" and controlTable.LekmodBuildingYields:GetSizeX() > iRoom;
-			controlTable.BuildingButton:SetSizeY( bOwnLine and 90 or 64 );
-			controlTable.LekmodBuildingYields:SetOffsetVal( 6, bOwnLine and 2 or 8 );
+			controlTable.BuildingButton:SetSizeY( bOwnLine and 94 or 64 );
+			controlTable.LekmodBuildingYields:SetOffsetVal( 6, bOwnLine and 7 or 8 );	-- clear of the bottom separator
 		end
 	end
 end
@@ -3260,15 +3269,12 @@ local function LekmodLayoutProdColumn( qLength )
 	Controls.LekmodSelectScroll:CalculateInternalSize();
 	Controls.LekmodSelectScroll:ReprocessAnchoring();
 	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
-	-- the list and the queue always start right of the lane on the left; the lane shows the base production window's
-	-- decorative strip, and the scroll bar sits on it when the list scrolls (user, 2026-11-29: a full-width list
-	-- without the scroll bar looked off)
+	-- the list and the queue always start right of the scroll bar's lane (user, 2026-11-29: a full-width list without
+	-- the scroll bar looked off; a decorative strip in the lane didn't fit: the screen's own strip runs left of the frame)
 	local x = LEKMOD_LIST_X_SCROLL;
 	Controls.LekmodSelectBox:SetOffsetVal( x, 46 );
 	Controls.LekmodProdStack:SetOffsetVal( x, 46 );
 	Controls.LekmodQueueSlider:SetOffsetVal( x + 56, 46 );
-	Controls.LekmodLaneStrip:SetOffsetVal( x - 22, 46 );
-	Controls.LekmodLaneStrip:SetSizeY( gridH - 92 );
 	for _, header in pairs( g_LekmodSelHeaders ) do
 		header:SetOffsetVal( 1, 0 );
 		header:SetSizeX( 342 );

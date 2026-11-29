@@ -120,6 +120,11 @@
         <Box Anchor="R,T" Color="0,0,0,0" Size="450,412" Offset="20,61" ID="BeliefPanel" Hidden="1">
           <Label Anchor="L,T" Offset="20,14" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_LEKMOD_BELIEF_SEARCH"/>
           <Grid Anchor="L,T" Offset="80,10" Size="350,28" Padding="0,0" Style="GridBlackIndent8">
+            <!-- LEKMOD (2026-11-29): faint light outline so the search box stands out on the dark background -->
+            <Box Anchor="L,T" Size="350,1" Color="255,255,255,70"/>
+            <Box Anchor="L,B" Size="350,1" Color="255,255,255,70"/>
+            <Box Anchor="L,T" Size="1,28" Color="255,255,255,70"/>
+            <Box Anchor="R,T" Size="1,28" Color="255,255,255,70"/>
             <EditBox ID="LekmodBeliefSearch" Anchor="L,C" Offset="8,0" Size="334,22" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" MaxLength="40" CallOnChar="1"/>
           </Grid>
           <ScrollPanel Anchor="L,T" Offset="0,44" Size="450,368" Vertical="1" ID="BeliefScrollPanel">
