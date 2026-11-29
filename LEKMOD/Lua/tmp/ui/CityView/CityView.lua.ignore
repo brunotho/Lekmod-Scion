@@ -2353,8 +2353,8 @@ function LekmodShadeOtherTiles( pCity )
 					kind = "LekmodVacant";
 				end
 			end
-			-- nil: the style's own colour (as EUI does); worked tiles stay unmarked
-			if kind ~= "Worked" then
+			-- nil: the style's own colour (as EUI does); worked tiles and tiles of your other cities stay unmarked (round 10)
+			if kind ~= "Worked" and kind ~= "Overlap" then
 				Events.SerialEventHexHighlight( hex, true, nil, kind .. "Fill" );
 				Events.SerialEventHexHighlight( hex, true, nil, kind .. "Outline" );
 			end
