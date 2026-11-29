@@ -810,8 +810,8 @@ Weight: minor
 CITY SCREEN: TILES OF OTHER CITIES SHADED
 -----------------------------------------
 Tags: ui
-- Added: in the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker, and the city's own tiles have an outline (Lek Options, on by default)
-- Dev: user 2026-11-29 (New Specs 24); CityView.lua LekmodShadeOtherTiles from UpdateWorkingHexes, highlight style LekmodCityOtherTile in Highlights.xml (FilledHex, a dark gray veil 70,70,70 at alpha 115; first black at alpha 85, which only darkened and looked off on bright terrain, user; fills can't desaturate, gray pulls colors toward gray); round 3 (user: distinction still not clear): a light outline around the city's own tiles (SplineBorder style LekmodCityOwnTiles, 255,255,235 at alpha 190) and a darker, less gray veil (25,25,25 at alpha 105), cleared on leaving the city screen; option LEK_UiCityTileShade
+- Added: in the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker and the city's own tiles a little lighter (Lek Options, on by default)
+- Dev: user 2026-11-29 (New Specs 24); CityView.lua LekmodShadeOtherTiles from UpdateWorkingHexes, highlight style LekmodCityOtherTile in Highlights.xml (FilledHex, a dark gray veil 70,70,70 at alpha 115; first black at alpha 85, which only darkened and looked off on bright terrain, user; fills can't desaturate, gray pulls colors toward gray); round 3 (user: distinction still not clear): a light outline around the city's own tiles (SplineBorder style LekmodCityOwnTiles, 255,255,235 at alpha 190) and a darker, less gray veil (25,25,25 at alpha 105); round 4 (user: the outline ran beside the empire border and the hex grid, three lines): no outline, the own tiles get a faint warm light fill instead (LekmodCityOwnTilesLift, 255,250,225 at alpha 28; the outline style stays in Highlights.xml), cleared on leaving the city screen; option LEK_UiCityTileShade
 
 OPTIONS: HOTKEYS TAB
 --------------------
@@ -819,7 +819,7 @@ Tags: ui
 Weight: minor
 - Changed: the Hotkeys tab of the Options screen lists its categories in a column on the left and shows only the selected category's hotkeys (was one long list with headers that folded open), with a search box over all categories
 - Removed: the "show all actions" tick of the Hotkeys tab (it only added actions players can't use: hidden commands and promotions that can't be picked)
-- Dev: user 2026-11-29 (New Specs 23); OptionsMenu.xml LekmodHotkeyCatStack + instance LekmodHotkeyCatEntry, OnCategoryButtonClick selects one category
+- Dev: user 2026-11-29 (New Specs 23); OptionsMenu.xml LekmodHotkeyCatStack + instance LekmodHotkeyCatEntry, OnCategoryButtonClick selects one category; the list is left-aligned (it was centred, far from the categories), the search box starts at the rows' left edge, the selected category has a light background with a bar (the Grid9FrameTurns frame didn't show)
 
 CITY SCREEN: GREAT PEOPLE TURNS
 -------------------------------

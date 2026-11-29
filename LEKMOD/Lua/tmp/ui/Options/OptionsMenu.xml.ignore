@@ -436,7 +436,8 @@
 	<Container ID="HotkeysPanel" Size="971,550" Hidden="1" >
 		<!-- LEKMOD (user, 2026-11-29): categories as a column on the left; the list shows only the selected one -->
 		<!-- LEKMOD (user, 2026-11-29): search over all categories (names); empty = the selected category again -->
-		<Grid Anchor="L,T" Offset="250,80" Size="300,30" Padding="0,0" Style="GridBlackIndent8" >
+		<!-- left edge = the hotkey rows: scroll panel 250 + category stack 60 - row offset 30 -->
+		<Grid Anchor="L,T" Offset="280,80" Size="300,30" Padding="0,0" Style="GridBlackIndent8" >
 			<Box Anchor="L,T" Size="300,1" Color="255,255,255,70"/>
 			<Box Anchor="L,B" Size="300,1" Color="255,255,255,70"/>
 			<Box Anchor="L,T" Size="1,30" Color="255,255,255,70"/>
@@ -446,7 +447,7 @@
 		</Grid>
 		<Stack ID="LekmodHotkeyCatStack" Anchor="L,T" Offset="30,80" Padding="4" StackGrowth="Bottom" />
 		<ScrollPanel Anchor="L,T" Size="680,429" Offset="250,118" Vertical="1" ID="ScrollPanel" >
-			<Stack ID="HotkeysStack" Anchor="C,T" Padding="0" StackGrowth="Bottom">
+			<Stack ID="HotkeysStack" Anchor="L,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
 			<ScrollBar  Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="392" />
 			<UpButton   Offset="0,0"  Anchor="R,T" AnchorSide="O,I" Style="ScrollBarUp" />
@@ -623,7 +624,9 @@
 					<Grid Anchor="C,C" Size="200,30" Style="Grid9FrameTurnsHL" />
 				</AlphaAnim>
 			</ShowOnMouseOver>
-			<Grid ID="Highlight" Anchor="C,C" Size="200,30" Style="Grid9FrameTurns" Hidden="1" />
+			<Box ID="Highlight" Anchor="C,C" Size="200,30" Color="255,255,200,45" Hidden="1" >
+				<Box Anchor="L,C" Size="3,30" Color="255,255,200,200" />
+			</Box>
 			<Label ID="Text" Anchor="C,C" Font="TwCenMT20" />
 		</Button>
 	</Instance>
