@@ -1969,6 +1969,10 @@ public:
 #ifdef LEKMOD_SAME_TURN_BELIEFS
 	bool IsLekmodBeliefPickPending();
 #endif
+#ifdef LEKMOD_FREE_CHOICE_FREEZE
+	bool IsLekmodFreeChoicePending();
+#endif
+	bool LekmodWillFreezeYields();
 #endif
 	void setIsDelayedPolicy(bool bValue);
 #endif

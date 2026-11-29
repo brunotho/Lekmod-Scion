@@ -1697,6 +1697,12 @@ Diversify Spain and Australia's NW Discovery bonus
 // of the city (EUI's formula, with Lekmod's sources). UI only; nothing saved or synced.
 #define LEKMOD_BUILDING_YIELD_DISPLAY
 #define LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS 30.0f
+// Free choices work like a pending policy pick (user, 2026-11-29): a human player's free technology (Great Library, Oxford, ...),
+// free Great Person (Liberty finisher, ...) or Maya Long Count Great Person no longer blocks the end of the turn and is never
+// spent automatically (the lobby's "Disable Tech Saving" auto-spend is skipped for humans); while one is waiting at turn
+// processing, the empire's yields freeze (CvPlayer::IsLekmodFreeChoicePending). CvPlayer::LekmodWillFreezeYields = what the
+// next turn processing will decide (late grace included), for the UI warning.
+#define LEKMOD_FREE_CHOICE_FREEZE
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
 // ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
 // religion are never offered again. Pending pantheon, founding, enhancing and reformation picks no longer block the end of the

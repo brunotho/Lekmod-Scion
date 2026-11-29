@@ -1052,6 +1052,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(LekmodGetTradeRangePreview);
 	Method(LekmodIsPolicyPickPending);
 	Method(LekmodIsBeliefPickPending);
+	Method(LekmodIsFreeChoicePending);
+	Method(LekmodWillFreezeYields);
 #endif
 	Method(LekmodGetTributeInfluence);
 #ifdef LEKMOD_PORTUGAL
@@ -3594,6 +3596,28 @@ int CvLuaPlayer::lLekmodIsBeliefPickPending(lua_State* L)
 	CvPlayerAI* pkPlayer = GetInstance(L);
 #ifdef LEKMOD_SAME_TURN_BELIEFS
 	lua_pushboolean(L, pkPlayer->IsLekmodBeliefPickPending());
+#else
+	lua_pushboolean(L, false);
+#endif
+	return 1;
+}
+/// LEKMOD: is a free technology or free Great Person waiting (yields freeze at turn end until it is chosen)?
+int CvLuaPlayer::lLekmodIsFreeChoicePending(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+	lua_pushboolean(L, pkPlayer->IsLekmodFreeChoicePending());
+#else
+	lua_pushboolean(L, false);
+#endif
+	return 1;
+}
+/// LEKMOD: will the next turn processing freeze this player's yields (any pending pick, late grace counted)?
+int CvLuaPlayer::lLekmodWillFreezeYields(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+#ifdef LEKMOD_POLICY_PICK_FREEZE
+	lua_pushboolean(L, pkPlayer->LekmodWillFreezeYields());
 #else
 	lua_pushboolean(L, false);
 #endif

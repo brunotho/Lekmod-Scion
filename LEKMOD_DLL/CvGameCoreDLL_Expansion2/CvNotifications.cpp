@@ -694,12 +694,18 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_FREE_TECH:
+#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+				break;
+#endif
 				eBlockingType = ENDTURN_BLOCKING_FREE_TECH;
 				iNotificationIndex = m_aNotifications[iIndex].m_iLookupIndex;
 				return true;
 				break;
 
 			case NOTIFICATION_FREE_GREAT_PERSON:
+#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+				break;
+#endif
 				eBlockingType = ENDTURN_BLOCKING_FREE_ITEMS;
 				iNotificationIndex = m_aNotifications[iIndex].m_iLookupIndex;
 				return true;
@@ -739,6 +745,9 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_MAYA_LONG_COUNT:
+#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+				break;
+#endif
 				eBlockingType = ENDTURN_BLOCKING_MAYA_LONG_COUNT;
 				iNotificationIndex = m_aNotifications[iIndex].m_iLookupIndex;
 				return true;

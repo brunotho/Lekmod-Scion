@@ -2931,10 +2931,19 @@ Tags: policies, game mechanics, ui
 - Added: while a pick is waiting at the end of a turn, your empire's yields freeze: no growth, Production, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve); Science, Golden Age progress, Great Person points and Tourism keep running
 - Added: a policy that becomes affordable from Culture gained in the last 30 seconds of a timed turn doesn't freeze that turn
 - Added: the top panel warns while a pick is waiting
+- Added: while your yields would freeze at the end of the turn (a policy, belief, free technology or free Great Person waiting), a pulsing red line below the top bar says what is waiting (click it to choose), and the end turn button reads "Yields freeze!"
 - Added: the "choose an ideology" prompt appears as soon as you can choose one, also in the middle of a turn (e.g. after buying your third Factory)
 - DLL: LEKMOD_POLICY_PICK_FREEZE (human players only); Lua Player:LekmodIsPolicyPickPending(); LEKMOD_POLICY_FREEZE_LATE_GRACE (the owner's machine checks its turn timer in CvPlayer::LekmodTestLatePickGrace and sends network code -33 for policies, -34 for beliefs, so all machines agree)
 - Dev: 2026-11-28 (test game report): a Factory bought mid-turn froze the yields at the end of that turn although the ideology prompt only came the turn after (the notification was added at the turn change, after the freeze check). LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION: CvPlayer::LekmodTestMidTurnIdeologyNotification from CvCity::processBuilding (buildings with XBuiltTriggersIdeologyChoice) and CvTeam::SetCurrentEra
 - Dev: fixed: Culture still accumulated during a pending pick in games without a turn timer (the hook sat in a compiled-out branch: NQM_PRUNING is only inside a comment in _Defines.h)
+
+PENDING FREE TECHNOLOGY OR GREAT PERSON (game mechanics)
+--------------------------------------------------------
+Tags: game mechanics
+- Changed: a free technology (e.g. from the Great Library) or a free Great Person (e.g. from the Liberty finisher, or Maya's Long Count) no longer has to be chosen before ending the turn and is never spent for you on the cheapest technology
+- Added: while such a choice is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
+- DLL: LEKMOD_FREE_CHOICE_FREEZE: CvPlayer::IsLekmodFreeChoicePending joins the freeze (CvPlayer::LekmodWillFreezeYields = policy, belief and free choice, late grace counted; Lua Player:LekmodWillFreezeYields(), LekmodIsFreeChoicePending()); the free tech, free Great Person and Long Count notifications no longer block the end of the turn; the lobby's "Disable Tech Saving" auto-spend (AUTOMATICALLY_SPEND_FREE_TECHNOLOGIES, cheapest tech at turn processing) only runs for AI players
+- Dev: 2026-11-29 (0.1.12 test game report): a player delayed the Great Library's free tech and it seemed to vanish; "Disable Tech Saving" (on in both lobby modes) had spent it on the cheapest technology without telling him
 
 POLICY RESOURCES (Policy_ResourceQuantity)
 ------------------------------------------

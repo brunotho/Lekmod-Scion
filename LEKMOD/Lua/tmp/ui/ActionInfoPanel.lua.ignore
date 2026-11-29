@@ -646,15 +646,21 @@ function OnEndTurnDirty()
 			strEndTurnMessage = waitForPlayersString;
 			strButtonToolTip = waitForPlayersTooltipString;
 			buttonDisabled = true;
+		elseif player.LekmodWillFreezeYields ~= nil and player:LekmodWillFreezeYields() then
+			-- LEKMOD (user, 2026-11-29): ending the turn now freezes the yields (a pick is waiting; warning below the top bar)
+			strEndTurnMessage = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_END_TURN_FREEZE" );
+			strButtonToolTip = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_END_TURN_FREEZE_TT" );
+			buttonDisabled = false;
+			iFlashingState = FLASHING_END_TURN;
 		else
 			strEndTurnMessage = nextTurnString;
-			
+
 			if (not OptionsManager.IsNoBasicHelp()) then
 				strButtonToolTip = nextTurnTooltipString;
 			else
 				strButtonToolTip = "";
 			end
-			
+
 			buttonDisabled = false;
 			iFlashingState = FLASHING_END_TURN;
 		end		
@@ -667,6 +673,8 @@ function OnEndTurnDirty()
 	SetEndTurnFlashing(iFlashingState);
 end
 Events.SerialEventEndTurnDirty.Add( OnEndTurnDirty );
+-- LEKMOD: a policy or belief pick can open without an end turn change (Culture or Faith gained mid-turn)
+Events.SerialEventGameDataDirty.Add( OnEndTurnDirty );
 
 OnEndTurnDirty();
 

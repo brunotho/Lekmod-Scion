@@ -1296,6 +1296,79 @@ end
 LekmodApplyTopBarButtons();
 LuaEvents.LekmodTopBarButtonsChanged.Add( LekmodApplyTopBarButtons );
 
+-------------------------------------------------
+-- LEKMOD (user, 2026-11-29): a loud warning below the top bar while the next turn processing will freeze the yields
+-- (a policy, belief, free technology or free Great Person waiting); a click opens the first choice that has a screen
+-------------------------------------------------
+local g_LekmodFreezeClick = nil;
+function LekmodUpdateFreezeWarning()
+	if Controls.LekmodFreezeWarning == nil then
+		return;
+	end
+	local pPlayer = Players[Game.GetActivePlayer()];
+	if pPlayer == nil or pPlayer.LekmodWillFreezeYields == nil or not pPlayer:LekmodWillFreezeYields() then
+		Controls.LekmodFreezeWarning:SetHide( true );
+		return;
+	end
+	local reasons = {};
+	g_LekmodFreezeClick = nil;
+	local function add( key, click )
+		table.insert( reasons, Locale.ConvertTextKey( key ) );
+		if g_LekmodFreezeClick == nil then
+			g_LekmodFreezeClick = click;
+		end
+	end
+	if pPlayer:LekmodIsPolicyPickPending() then
+		add( "TXT_KEY_LEKMOD_FREEZE_REASON_POLICY", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSEPOLICY } );
+	end
+	if pPlayer:LekmodIsBeliefPickPending() then
+		-- only the pantheon has a screen of its own; religions are founded and enhanced with a Great Prophet
+		local click = false;
+		if pPlayer:CanCreatePantheon( true ) then
+			click = { Type = ButtonPopupTypes.BUTTONPOPUP_FOUND_PANTHEON, Data1 = pPlayer:GetID(), Data2 = 1 };
+		end
+		add( "TXT_KEY_LEKMOD_FREEZE_REASON_BELIEF", click );
+	end
+	if pPlayer.LekmodIsFreeChoicePending ~= nil and pPlayer:LekmodIsFreeChoicePending() then
+		if pPlayer:GetNumFreeTechs() > 0 then
+			add( "TXT_KEY_LEKMOD_FREEZE_REASON_TECH", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSETECH, Data1 = pPlayer:GetID(), Data2 = pPlayer:GetNumFreeTechs(), Data3 = -1 } );
+		end
+		if pPlayer:GetNumFreeGreatPeople() > 0 then
+			add( "TXT_KEY_LEKMOD_FREEZE_REASON_GREAT_PERSON", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON, Data1 = pPlayer:GetID() } );
+		end
+		if pPlayer:GetNumMayaBoosts() > 0 then
+			add( "TXT_KEY_LEKMOD_FREEZE_REASON_GREAT_PERSON", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSE_MAYA_BONUS, Data1 = pPlayer:GetID() } );
+		end
+	end
+	if #reasons == 0 then
+		Controls.LekmodFreezeWarning:SetHide( true );
+		return;
+	end
+	Controls.LekmodFreezeWarningText:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING", table.concat( reasons, ", " ) ) );
+	local w = Controls.LekmodFreezeWarningText:GetSizeX() + 40;
+	Controls.LekmodFreezeWarning:SetSizeX( w );
+	Controls.LekmodFreezeWarningBox:SetSizeX( w );
+	Controls.LekmodFreezeWarningAnim:SetSizeX( w );
+	local tt = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING_TT" );
+	if g_LekmodFreezeClick then
+		tt = tt .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING_CLICK" );
+	end
+	Controls.LekmodFreezeWarning:SetToolTipString( tt );
+	Controls.LekmodFreezeWarning:SetHide( false );
+end
+if Controls.LekmodFreezeWarning ~= nil then
+	Controls.LekmodFreezeWarning:RegisterCallback( Mouse.eLClick, function()
+		if g_LekmodFreezeClick then
+			Events.SerialEventGameMessagePopup( g_LekmodFreezeClick );
+		end
+	end );
+end
+-- (not on SerialEventCityInfoDirty: that one fires for every city change of any player)
+Events.SerialEventGameDataDirty.Add( LekmodUpdateFreezeWarning );
+Events.ActivePlayerTurnStart.Add( LekmodUpdateFreezeWarning );
+Events.SerialEventEndTurnDirty.Add( LekmodUpdateFreezeWarning );
+LekmodUpdateFreezeWarning();
+
 -- Update data at initialization
 UpdateData();
 DoInitTooltips();

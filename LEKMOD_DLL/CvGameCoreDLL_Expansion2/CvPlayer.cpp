@@ -5659,7 +5659,12 @@ void CvPlayer::doTurnPostDiplomacy()
 	DoGreatPeopleSpawnTurn();
 
 #ifdef AUTOMATICALLY_SPEND_FREE_TECHNOLOGIES
+#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+	// humans keep their free techs: a waiting one freezes the yields instead (LEKMOD_FREE_CHOICE_FREEZE)
+	if (GC.getGame().isOption("GAMEOPTION_NO_TECH_SAVING") && !isHuman())
+#else
 	if (GC.getGame().isOption("GAMEOPTION_NO_TECH_SAVING"))
+#endif
 	{
 		FStaticVector<TechTypes, 128, true, c_eCiv5GameplayDLL> vePossibleTechs;
 		int iCheapestTechCost = MAX_INT;
@@ -5709,23 +5714,11 @@ void CvPlayer::doTurnPostDiplomacy()
 #endif
 
 #ifdef LEKMOD_POLICY_PICK_FREEZE
+	// pending policy / belief / free choice (late grace counted), then the grace is used up
+	m_bLekmodYieldsFrozen = LekmodWillFreezeYields();
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
-	// a policy that only became affordable in the last seconds of the turn doesn't count this time
-	const bool bLekmodPolicyFreeze = IsLekmodPolicyPickPending() && !m_bLekmodLatePolicyGrace;
 	m_bLekmodLatePolicyGrace = false;
-#else
-	const bool bLekmodPolicyFreeze = IsLekmodPolicyPickPending();
-#endif
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
-	const bool bLekmodBeliefFreeze = IsLekmodBeliefPickPending() && !m_bLekmodLateBeliefGrace;
 	m_bLekmodLateBeliefGrace = false;
-#else
-	const bool bLekmodBeliefFreeze = IsLekmodBeliefPickPending();
-#endif
-	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze || bLekmodBeliefFreeze;
-#else
-	m_bLekmodYieldsFrozen = bLekmodPolicyFreeze;
 #endif
 #endif
 	// Do turn for all Cities
@@ -29925,6 +29918,44 @@ bool CvPlayer::IsLekmodPolicyPickPending()
 		return true;
 	if (getJONSCulture() >= getNextPolicyCost() || GetNumFreePolicies() > 0 || GetNumFreeTenets() > 0)
 		return GetPlayerPolicies()->GetNumPoliciesCanBeAdopted() > 0;
+	return false;
+}
+#ifdef LEKMOD_FREE_CHOICE_FREEZE
+/// Is a free technology (with something left to research) or a free Great Person waiting for this human player?
+bool CvPlayer::IsLekmodFreeChoicePending()
+{
+	if (!isAlive() || !isHuman() || isMinorCiv() || isBarbarian() || getNumCities() == 0)
+		return false;
+	if (GetNumFreeTechs() > 0 && !GC.getGame().isOption(GAMEOPTION_NO_SCIENCE) && GetPlayerTechs()->GetNumTechsCanBeResearched() > 0)
+		return true;
+	if (GetNumFreeGreatPeople() > 0 || GetNumMayaBoosts() > 0)
+		return true;
+	return false;
+}
+#endif
+/// What the next turn processing decides: does any pending pick freeze this player's yields (late grace counted)?
+bool CvPlayer::LekmodWillFreezeYields()
+{
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	if (IsLekmodPolicyPickPending() && !m_bLekmodLatePolicyGrace)
+		return true;
+#else
+	if (IsLekmodPolicyPickPending())
+		return true;
+#endif
+#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+	if (IsLekmodBeliefPickPending() && !m_bLekmodLateBeliefGrace)
+		return true;
+#else
+	if (IsLekmodBeliefPickPending())
+		return true;
+#endif
+#endif
+#ifdef LEKMOD_FREE_CHOICE_FREEZE
+	if (IsLekmodFreeChoicePending())
+		return true;
+#endif
 	return false;
 }
 #ifdef LEKMOD_SAME_TURN_BELIEFS

@@ -63,6 +63,14 @@
 	</Stack>
 
 
+	<!-- LEKMOD (2026-11-29): loud warning while the next turn processing will freeze the yields (TopPanel.lua LekmodUpdateFreezeWarning) -->
+	<Button ID="LekmodFreezeWarning" Anchor="C,T" Offset="0,34" Size="520,30" Hidden="1">
+		<Grid ID="LekmodFreezeWarningBox" Anchor="C,C" Size="520,30" Style="GridBlack8" />
+		<AlphaAnim ID="LekmodFreezeWarningAnim" Anchor="C,C" Size="520,30" Pause="0" Cycle="Bounce" Speed="1.5" AlphaStart="1" AlphaEnd="0.45">
+			<Label ID="LekmodFreezeWarningText" Anchor="C,C" Font="TwCenMT20" String="" />
+		</AlphaAnim>
+	</Button>
+
 	<ToolTipType Name="TooltipTypeTopPanel" >
 		<Grid Size="530,90" Offset="8.0" Padding="8,8" Style="GridBlack8"  ID="TopPanelMouseover" NoClip="1" >
 			<Label Offset="12,12" Font="TwCenMT16" ID="TooltipLabel" String="Brief description" LeadingOffset="-5" WrapWidth="512" />
