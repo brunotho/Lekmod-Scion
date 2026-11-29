@@ -14242,6 +14242,20 @@ function AssignStartingPlots:AttemptToPlaceNaturalWonder(wonder_number, row_numb
 			plot:SetFeatureType(feature_type_to_place)
 			local nwTag = self.wonder_list[wonder_number];
 			local nwu = nwTag and string.upper(tostring(nwTag)) or "";
+			-- (user, 2026-11-29) Mt. Kailash's model clips into neighbouring mountains: its mountain neighbours become
+			-- hills (it still has its 4 hills/mountains around it; mountains two tiles away stay). Map.RecalculateAreas()
+			-- runs at the end of PlaceResources, after this.
+			if nwu == "FEATURE_MT_KAILASH" then
+				local flattened = 0;
+				for _, direction in ipairs(self.direction_types) do
+					local adjPlot = Map.PlotDirection(x, y, direction);
+					if adjPlot ~= nil and adjPlot:IsMountain() and adjPlot:GetFeatureType() == FeatureTypes.NO_FEATURE then
+						adjPlot:SetPlotType(PlotTypes.PLOT_HILLS, false, true);
+						flattened = flattened + 1;
+					end
+				end
+				print("### LekKailash at " .. x .. "," .. y .. ": " .. flattened .. " neighbouring mountains turned into hills");
+			end
 			if nwu == "FEATURE_FUJI" then
 				local wantForest = 2;
 				local dirs = {};
@@ -20983,9 +20997,23 @@ function AssignStartingPlots.LekPlaceAmberClusters(self)
 				end
 			end
 			near = GetShuffledCopyOfTable(near);
+			-- (user, 2026-11-29) never three ambers all touching: at most one touching pair per location,
+			-- so with three the third keeps at least one tile of gap to the other two
+			local function touchingPairs(list)
+				local n = 0;
+				for i = 1, #list do
+					for j = i + 1, #list do
+						if Map.PlotDistance(list[i][1], list[i][2], list[j][1], list[j][2]) == 1 then n = n + 1; end
+					end
+				end
+				return n;
+			end
 			for _, t in ipairs(near) do
 				if #members >= size then break; end
 				members[#members + 1] = t;
+				if touchingPairs(members) > 1 then
+					members[#members] = nil;
+				end
 			end
 			for _, m in ipairs(members) do
 				local p = Map.GetPlot(m[1], m[2]);

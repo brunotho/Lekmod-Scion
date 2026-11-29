@@ -18,7 +18,7 @@ function LekIslands_GetFractalPangaeaPolicy()
 		-- Only these may touch/merge with the mainland; every other type keeps >= 1 water tile (engine
 		-- gap guard undoes violating placements). Non-merge effMax values are +2 so farther seeds exist.
 		-- Hard caps per map; islands' closest tile must be within 3 hexes of the mainland (hotspot trail exempt).
-		maxPerType = { splinteredCliffsTiny = 2, atollRing = 1 },
+		maxPerType = { splinteredCliffsTiny = 1, atollRing = 1 },	-- sea stacks 2 -> 1 (user, 2026-11-29)
 		maxMainlandGap = 2,     -- closest tile within 2 hexes = exactly one water tile to the mainland
 		-- Fragile multi-piece shapes may sit one tile further out (fewer rejected tries near the coast).
 		mainlandGapByType = { splinteredCliffs = 3, shatteredRing = 3, volcanicRing = 3 },
@@ -39,7 +39,7 @@ function LekIslands_GetFractalPangaeaPolicy()
 			{ type = "dot",                  odds = 1, pullBack = 1, effMin = 0, effMax = 2, budget = 0.12 },
 			{ type = "pebble",               odds = 2, pullBack = 1, effMin = 0, effMax = 2, budget = 0.37 },
 			{ type = "strip",                odds = 2, pullBack = 1, effMin = 0, effMax = 3, budget = 0.38 },
-			{ type = "splinteredCliffsTiny", odds = 3, pullBack = 1, effMin = 0, effMax = 3, budget = 0.30 },
+			{ type = "splinteredCliffsTiny", odds = 1, pullBack = 1, effMin = 0, effMax = 3, budget = 0.22 },	-- odds 3 -> 1, 2-3 stacks (user, 2026-11-29)
 		},
 		uncommon = {
 			{ type = "mountainWall",        odds = 2, pullBack = 0, effMin = 2, effMax = 3, budget = 0.76 },

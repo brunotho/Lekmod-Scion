@@ -1,18 +1,17 @@
--- Sea stacks: a short row of single-tile mountain islets standing one water tile off the coast, parallel to
--- the shore and one water tile apart (eroded-cliff look, e.g. the Twelve Apostles). Sometimes one pair is two
--- water tiles apart. Two rows on the same map never use the same number of stacks. In most rows 1-2 stacks
--- stand one tile further out (two water tiles to the shore).
+-- Sea stacks: a short row of single-tile mountain islets off the coast, roughly parallel to the shore
+-- (eroded-cliff look, e.g. the Twelve Apostles). Since 2026-11-29 (user: the regular row looked poor) 2-3 stacks,
+-- 1-3 water tiles between neighbouring stacks, and only the first stack keeps exactly one water tile to the
+-- mainland; each other stack stands 1-3 water tiles off the coast. Two rows on the same map never use the same
+-- number of stacks.
 
 include("X_IslandHelpers");
 
 local CONFIG = {
-	STACKS_MIN = 3, STACKS_RANGE = 1,  -- 3..4 stacks
-	FIFTH_STACK_PCT = 20,              -- extra stack at the end of the row
+	STACKS_MIN = 2, STACKS_RANGE = 1,  -- 2..3 stacks
 	SHORE_GAP = 2,                     -- hex distance to the nearest land (2 = one water tile between)
-	WIDE_GAP_PCT = 10,                 -- one pair of neighbouring stacks two water tiles apart instead of one
+	GAP_MIN = 1, GAP_RANGE = 2,        -- water tiles between neighbouring stacks: 1..3
 	SCAN_RADIUS = 8,                   -- local window for the distance-to-land field
-	OUTER_PCT = 60,                    -- rows where some stacks stand one tile further out (two water tiles)
-	OUTER_TWO_PCT = 35,                -- of those: two stacks instead of one
+	OUT_ONE_PCT = 35, OUT_TWO_PCT = 30, -- per stack after the first: one / two tiles further out (else stays)
 };
 
 local function isLand(plotTypes, x, y, iW)
@@ -79,26 +78,22 @@ function TryPlaceSplinteredCliffsTinyIsland(plotTypes, centerX, centerY, islLand
 		return true;
 	end
 	local want = CONFIG.STACKS_MIN + Map.Rand(CONFIG.STACKS_RANGE + 1, "seaStackCount");
-	if Map.Rand(100, "seaStackFifth") < CONFIG.FIFTH_STACK_PCT then want = want + 1; end
 	-- Stack counts already used by other rows on this map (reset with _island_placed each engine run).
 	local usedCounts = (_island_placed and _island_placed.seaStackCounts) or {};
 	if usedCounts[want] then
 		local free = {};
-		for c = CONFIG.STACKS_MIN, CONFIG.STACKS_MIN + CONFIG.STACKS_RANGE + 1 do
+		for c = CONFIG.STACKS_MIN, CONFIG.STACKS_MIN + CONFIG.STACKS_RANGE do
 			if not usedCounts[c] then free[#free + 1] = c; end
 		end
 		if #free == 0 then return false; end
 		want = free[1 + Map.Rand(#free, "seaStackCountFree")];
 	end
-	-- Step (1-based: stack #wideAt + 1) that is two water tiles from the previous stack, or none.
-	local wideAt = (Map.Rand(100, "seaStackWide") < CONFIG.WIDE_GAP_PCT) and (1 + Map.Rand(want - 1, "seaStackWideAt")) or nil;
-
-	-- Each next stack: two steps from the previous one, on the one-water-tile band, extending the row
-	-- (furthest from the first stack; the second stack picks a side at random).
+	-- Each next stack: 1-3 water tiles (2-4 steps) from the previous one, on the one-water-tile band, extending
+	-- the row (furthest from the first stack; the second stack picks a side at random).
 	while #stacks < want do
 		local last = stacks[#stacks];
 		local best, bestD, ties = nil, -1, {};
-		local step = (#stacks == wideAt) and 3 or 2;
+		local step = 1 + CONFIG.GAP_MIN + Map.Rand(CONFIG.GAP_RANGE + 1, "seaStackGap");
 		for _, t in ipairs(GetHexRingAtRadius(last[1], last[2], step, iW, iH, wrapX, wrapY)) do
 			if onBand(t[1], t[2]) and clearOfStacks(t[1], t[2]) then
 				local d = (#stacks == 1) and 0 or Map.PlotDistance(stacks[1][1], stacks[1][2], t[1], t[2]);
@@ -118,24 +113,23 @@ function TryPlaceSplinteredCliffsTinyIsland(plotTypes, centerX, centerY, islLand
 	end
 	if #stacks < CONFIG.STACKS_MIN or usedCounts[#stacks] then return false; end
 
-	-- Noise: in some rows 1-2 stacks step one tile further out (two water tiles to the shore). The first
-	-- stack always stays on the one-water-tile band, so the row keeps its mainland anchor.
-	if Map.Rand(100, "seaStackOuter") < CONFIG.OUTER_PCT then
-		local nOuter = (Map.Rand(100, "seaStackOuterTwo") < CONFIG.OUTER_TWO_PCT) and 2 or 1;
-		local order = {};
-		for i = 2, #stacks do order[#order + 1] = i; end
-		for i = #order, 2, -1 do
-			local j = 1 + Map.Rand(i, "seaStackOuterOrder");
-			order[i], order[j] = order[j], order[i];
+	-- Distance to the coast: the first stack always stays on the one-water-tile band (the row's mainland
+	-- anchor); every other stack steps 0, 1 or 2 tiles further out (1-3 water tiles to the shore).
+	for si = 2, #stacks do
+		local roll = Map.Rand(100, "seaStackOut");
+		local steps = 0;
+		if roll < CONFIG.OUT_TWO_PCT then
+			steps = 2;
+		elseif roll < CONFIG.OUT_TWO_PCT + CONFIG.OUT_ONE_PCT then
+			steps = 1;
 		end
-		local moved = 0;
-		for _, si in ipairs(order) do
-			if moved >= nOuter then break; end
+		for _ = 1, steps do
 			local s = stacks[si];
+			local band = dist[s[2] * iW + s[1]] or CONFIG.SHORE_GAP;
 			local opts = {};
 			for d = 1, 6 do
 				local nx, ny = GetHexNeighbor(s[1], s[2], d, iW, iH, wrapX, wrapY);
-				if nx >= 0 and nx < iW and ny >= 0 and ny < iH and onBand(nx, ny, CONFIG.SHORE_GAP + 1) then
+				if nx >= 0 and nx < iW and ny >= 0 and ny < iH and onBand(nx, ny, band + 1) then
 					local ok = true;
 					for sj, o in ipairs(stacks) do
 						if sj ~= si and Map.PlotDistance(o[1], o[2], nx, ny) < 2 then ok = false; break; end
@@ -143,10 +137,8 @@ function TryPlaceSplinteredCliffsTinyIsland(plotTypes, centerX, centerY, islLand
 					if ok then opts[#opts + 1] = { nx, ny }; end
 				end
 			end
-			if #opts > 0 then
-				stacks[si] = opts[1 + Map.Rand(#opts, "seaStackOuterPick")];
-				moved = moved + 1;
-			end
+			if #opts == 0 then break; end
+			stacks[si] = opts[1 + Map.Rand(#opts, "seaStackOutPick")];
 		end
 	end
 

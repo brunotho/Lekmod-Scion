@@ -18,10 +18,12 @@ Test builds are numbered 0.1.x; this list always shows everything that differs f
 - The map uses a taller aspect ratio, so the pangaea is less elongated.
 - Islands are reworked: a more balanced distribution, closer to the mainland.
 - The land bridge island type has no mountains, only flat land and hills.
+- Sea stacks (rows of single mountain islets off the coast) are rarer (at most one row per map) and less regular: 2-3 stacks with 1-3 water tiles between them; one stays a single water tile off the mainland, the others stand 1-3 water tiles off the coast.
 
 ## Terrain
 - On about one map in five, the snow band on one side (north or south) reaches 2-5 rows further towards the middle; the other climate bands on that side get narrower in proportion. Snow can then show up on the mainland.
 - Lake Victoria always has land on all six sides.
+- Mt. Kailash never has a mountain right next to it (its neighbouring mountains become hills; the 3D model clipped into them); mountains two tiles away stay.
 
 ## Graphics
 - All land on a map uses the same continent art (textures); islands of 10 or more tiles no longer get a different random set than the mainland next to them.
@@ -35,6 +37,7 @@ Test builds are numbered 0.1.x; this list always shows everything that differs f
 - Now and then a Sugar sits on a marsh or Spices on a forested or jungle hill.
 - About a quarter of the Deer and Fur on tundra stand in the open, without forest (fewer on islands). Open Deer don't need a forest next to them, so wide open tundra with Deer can appear.
 - Amber under jungle always sits on plains.
+- Amber still comes in small groups, but never three touching each other: in a group of three, at most two touch and the third has at least one tile between.
 - Strategic resources are spread more evenly across the map; the guaranteed capital strategics are spread a bit more across the nearby land. Deposit sizes come from the mod.
 - Every capital gets these strategic resources around it (distance in tiles from the capital; when no fitting tile is free, a deposit may land one tile farther out):
   - Iron: 9 within 2 tiles, plus a small deposit of 3 (on flat land) at 6-7 tiles
