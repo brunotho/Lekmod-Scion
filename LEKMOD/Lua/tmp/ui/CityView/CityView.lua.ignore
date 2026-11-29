@@ -2316,37 +2316,19 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 
 -- LEKMOD (user, 2026-11-29; Lek Options "City screen: shade other tiles"): tiles in the city's radius that this city
 -- can't work right now (another of your cities works them, someone else owns them, or nobody does) are lightly darkened
-local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";	-- (rounds 1-5: a dark fill on the other tiles; unused since round 6)
-local LEKMOD_SHADE_RANGE = 8;	-- tiles this far from the city are looked at (the city screen shows about this much)
-local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTiles";	-- round 6: a soft line around the city's own tiles
--- Round 7 (user, 2026-11-29, EXPERIMENT): the other tiles you can currently see get the game's own fog-of-war look
--- (the darker, soft-edged "seen before but not in sight" rendering), by telling the renderer they are in grey fog.
--- Nothing in the base game or EUI fires this event from Lua, so it may do nothing. Only the picture changes; the real
--- state is sent again when the city screen closes (or a tile becomes the city's own).
-local LEKMOD_FOG_GREY, LEKMOD_FOG_NONE = 1, 2;	-- BlackFog 0, GreyFog 1, WhiteFog 2 (CityBannerManager)
-local g_LekmodFogged = {};	-- plot index -> hex we greyed
-local function LekmodRestoreFog( keep )
-	local iTeam = Game.GetActiveTeam();
-	for iPlot, hex in pairs( g_LekmodFogged ) do
-		if keep == nil or keep[iPlot] == nil then
-			local plot = Map.GetPlotByIndex( iPlot );
-			if plot ~= nil and plot:IsVisible( iTeam, false ) then
-				Events.HexFOWStateChanged( hex, LEKMOD_FOG_NONE, false );
-			end
-			g_LekmodFogged[iPlot] = nil;
-		end
-	end
-end
+local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";
+local LEKMOD_SHADE_RANGE = 8;	-- tiles this far from the city are shaded (the city screen shows about this much)
+local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTiles";	-- round 6: a soft line around the city's own tiles, no fills	-- faint light fill on the city's own tiles ("LekmodCityOwnTiles" = the outline of round 3)
 function LekmodShadeOtherTiles( pCity )
 	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
 	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
 	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
-		LekmodRestoreFog();
 		return;
 	end
+	-- (round 5, user: only the radius was darkened, so the land just outside it stayed bright and the picture looked
+	-- uneven) every revealed tile up to LEKMOD_SHADE_RANGE from the city is darkened, except the city's own tiles
 	local iTeam = Game.GetActiveTeam();
 	local iCityX, iCityY = pCity:GetX(), pCity:GetY();
-	local wantFog = {};
 	for dx = -LEKMOD_SHADE_RANGE, LEKMOD_SHADE_RANGE do
 		for dy = -LEKMOD_SHADE_RANGE, LEKMOD_SHADE_RANGE do
 			local plot = Map.PlotXYWithRangeCheck( iCityX, iCityY, dx, dy, LEKMOD_SHADE_RANGE );
@@ -2355,25 +2337,15 @@ function LekmodShadeOtherTiles( pCity )
 				local pWorking = plot:GetWorkingCity();
 				if (plot:GetX() == iCityX and plot:GetY() == iCityY) or (pWorking ~= nil and pWorking:GetOwner() == pCity:GetOwner() and pWorking:GetID() == pCity:GetID()) then
 					Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );	-- nil: the style's own color (as EUI does)
-				elseif plot:IsVisible( iTeam, false ) then
-					wantFog[plot:GetPlotIndex()] = hex;
 				end
+				-- (rounds 1-5 also darkened the other tiles with LEKMOD_OTHER_TILE_STYLE; dropped in round 6)
 			end
-		end
-	end
-	-- un-grey what is no longer wanted (e.g. a citizen moved onto it), grey the rest
-	LekmodRestoreFog( wantFog );
-	for iPlot, hex in pairs( wantFog ) do
-		if g_LekmodFogged[iPlot] == nil then
-			Events.HexFOWStateChanged( hex, LEKMOD_FOG_GREY, false );
-			g_LekmodFogged[iPlot] = hex;
 		end
 	end
 end
 Events.SerialEventExitCityScreen.Add( function()
 	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
 	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
-	LekmodRestoreFog();
 end );
 
 -------------------------------------------------
