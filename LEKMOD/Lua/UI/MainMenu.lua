@@ -212,8 +212,7 @@ function LekmodShowMapsNotice()
 	end
 	g_LekmodMapsNoticeShown = true;
 	-- (2026-11-27, user: only say something when something is wrong) the state as the game sees it:
-	--  * the DLL changed what the map list shows this launch (LEKMOD_MAPS_CHANGED): the map list is out of date -> restart
-	--  * the map list has no Lekmap Scion in Assets\Maps\Lekmap Scion (copy failed or not scanned yet) -> restart
+	--  * the map list has no Lekmap Scion in Assets\Maps\Lekmap Scion (first install: not scanned yet, or copy failed) -> restart
 	--  * the map list has Lekmap Scion in another folder (an old standalone download) -> name it, ask to delete it
 	local row = GameInfo.Defines{ Name = "LEKMOD_MAPS_CHANGED" }();
 	local iChanged = (row ~= nil and tonumber(row.Value)) or 0;
@@ -231,10 +230,14 @@ function LekmodShowMapsNotice()
 		end
 	end
 	local parts = {};
-	if iChanged > 0 or not bListed then
+	-- (user, 2026-11-29) the game builds its map list (MapScripts, incl. GetMapScriptInfo) after the DLL copied the files:
+	-- a changed file already shows its new name and options in the same launch (verified: the DB had the new lobby name).
+	-- Only a map that isn't listed (first install) needs the restart; an old folder that is still listed after the DLL
+	-- deleted its files (iChanged > 0) goes away with the restart too.
+	if not bListed or (#oldFolders > 0 and iChanged > 0) then
 		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_UPDATED" ) );
 	end
-	-- the DLL deletes old copies itself (LekmodRemoveOtherCopies) and then asks for the restart above; this only shows when that failed
+	-- the DLL deletes old copies itself (LekmodRemoveOtherCopies); this only shows when that failed
 	if #oldFolders > 0 and iChanged == 0 then
 		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_OLD_FOLDER", table.concat( oldFolders, ", " ) ) );
 	end

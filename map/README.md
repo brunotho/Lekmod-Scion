@@ -21,11 +21,13 @@ So the DLL copies every `LEKMOD/Maps/*.lua` that is missing or differs into `Ass
 
 The game scans map scripts before it loads the DLL, so a copy that changed files (first install, update) is listed
 only from the next launch. The DLL sets the define `LEKMOD_MAPS_CHANGED` (files copied or removed this load), and the
-main menu then asks for one restart (`LekmodShowMapsNotice`, `TXT_KEY_LEKMOD_MAPS_UPDATED`). Since 2026-11-29 only for
-changes the map list shows: a new file, a changed `GetMapScriptInfo` block (name, options), a removed listed map.
-The game reads the rest of a map script fresh from disk when it generates a map (the user regenerated maps after edits
-without restarting), so the lobby name is plain `Lekmap Scion` with no version: a version in it would change the block
-with every release. Snowve instead reloads
+main menu then asks for one restart (`LekmodShowMapsNotice`, `TXT_KEY_LEKMOD_MAPS_UPDATED`).
+**Corrected 2026-11-29 (user's test):** the game builds its map list (the `MapScripts` table, from each script's
+`GetMapScriptInfo`) after the DLL has copied the files: a changed existing file showed its new lobby name in the same
+launch, and map code is read fresh at generation anyway. So only a map that is not listed at all (first install: the
+new folder/file wasn't seen by the scan) needs the restart, and that is the only case the main menu asks for one
+(plus an old standalone folder still listed after the DLL deleted its files). The lobby name is plain `Lekmap Scion`
+(the version in it was dropped while we still thought every name change needed a restart; it could come back). Snowve instead reloads
 the DLC once from the front end (toggling an optional DLC) to rescan; not done here (more moving parts).
 
 `include()` finds files by bare name anywhere under `Assets`, so the copies in `Assets/Maps/Lekmap Scion/` and the

@@ -73,9 +73,9 @@ def check(version):
     leaf = read(MAP_LEAF)
     if re.search(r"^_lek_mapgen_logs\s*=\s*true", leaf, re.M):
         problems.append("map: _lek_mapgen_logs = true in %s (switch logs off for a release)" % os.path.basename(MAP_LEAF))
-    # the lobby name carries no version (user, 2026-11-29): a changed GetMapScriptInfo makes players restart once
+    # the lobby name carries no version (user, 2026-11-29)
     if "Lekmap Scion[ENDCOLOR]" not in leaf:
-        problems.append("map lobby name in %s is not plain Lekmap Scion (no version: changing it asks every player for a restart)" % os.path.basename(MAP_LEAF))
+        problems.append("map lobby name in %s is not plain Lekmap Scion" % os.path.basename(MAP_LEAF))
     if not read(MAP_CHANGELOG).startswith("# Lekmap Scion %s " % version):
         problems.append("map/CHANGELOG.txt heading is not Lekmap Scion %s" % version)
     return problems

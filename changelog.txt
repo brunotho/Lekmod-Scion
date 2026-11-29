@@ -858,8 +858,8 @@ Tags: ui
 MAP INCLUDED IN THE MOD
 -----------------------
 Tags: ui
-- Changed: Lekmap Scion comes with the mod: no separate map download; the first start after installing asks for one restart so the game lists the map (an update asks again only when the map's name or lobby settings changed)
-- Dev: (user, 2026-11-29) LEKMOD_MAPS_CHANGED counts only map-list changes (new file, changed GetMapScriptInfo block, removed listed map, old copies); the lobby name is plain "Lekmap Scion" without the version, which had asked for a restart after every release
+- Changed: Lekmap Scion comes with the mod: no separate map download; the first start after installing asks for one restart so the game lists the map; updates need no restart
+- Dev: (user, 2026-11-29) LEKMOD_MAPS_CHANGED counts only map-list changes (new file, changed GetMapScriptInfo block, removed listed map, old copies); the lobby name is plain "Lekmap Scion" without the version, which had asked for a restart after every release; then (same day, user's test) the notice only shows when the map isn't listed at all: the game builds its map list after the DLL copied the files, so a changed map shows its new name in the same launch (the restart after an update was never needed)
 - DLL: LEKMOD_BUNDLED_MAPS: DllMain copies LEKMOD/Maps/*.lua into Assets/Maps/Lekmap Scion (missing or changed files; removes files the mod no longer has); define LEKMOD_MAPS_CHANGED for the main menu notice; after snowve's SnowveSyncMapScripts (megawac)
 - Dev: (user, 2026-11-27) the map source moved from brunotho/lekmap-scion into this repo (scripts in LEKMOD/Maps, changelog and notes in map/); release.py packages one zip, the website reads map/CHANGELOG.txt and has no map download button
 - Dev: Multiplayer > New Game prefers the copy in Assets/Maps/Lekmap Scion when several Lekmap Scion folders are listed (before: the first one in the game's list, possibly an old download); without any, the lobby keeps its default map (Lua.log line)
