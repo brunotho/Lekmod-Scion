@@ -147884,6 +147884,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT">
 			<Text>In the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT">
+			<Text>Search...</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE">
 			<Text>Research: open the tech tree</Text>
 		</Row>

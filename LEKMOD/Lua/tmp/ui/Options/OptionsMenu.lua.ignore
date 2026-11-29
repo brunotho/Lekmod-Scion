@@ -2556,6 +2556,8 @@ Controls.ConfirmResetAllHotkeysNo:RegisterCallback(Mouse.eLClick, CloseConfirmRe
 
 -------------------------------------------------
 -------------------------------------------------
+-- LEKMOD (user, 2026-11-29): the "show all actions" tick is gone (it only added actions players can't use: invisible
+-- missions and commands, promotions that can't be picked); kept for reference, no longer registered
 function OnShowInvalidHotkeysCheckbox( bIsChecked )
     g_bShowInvalidActions = bIsChecked and 1 or 0;
     HotkeyManagerData.SetValue('bShowInvalidActions', g_bShowInvalidActions);
@@ -2577,16 +2579,65 @@ function OnShowInvalidHotkeysCheckbox( bIsChecked )
     Controls.HotkeysStack:ReprocessAnchoring();
     Controls.ScrollPanel:CalculateInternalSize();
 end
-Controls.ShowInvalidHotkeysCheckbox:RegisterCheckHandler( OnShowInvalidHotkeysCheckbox );
 
 -------------------------------------------------
 -------------------------------------------------
 -- LEKMOD (user, 2026-11-29): a category button in the left column shows only that category's hotkeys
 g_LekmodHotkeyCatButtons = {};
-function OnCategoryButtonClick( Cat )
+-- every row back to its normal state (search cleared)
+function LekmodHotkeyRestoreRows()
+    for cat, list in pairs( g_StackChildren ) do
+        for _, entry in pairs( list ) do
+            entry.Root:SetHide( entry.LekmodHidden == true );
+        end
+        local stack = g_StackStacks[cat];
+        stack.CategoryStack2:CalculateSize();
+        stack.CategoryStack2:ReprocessAnchoring();
+        stack.Root:SetSizeY( stack.CategoryStack2:GetSizeY() );
+    end
+end
+function LekmodHotkeySearch()
+    local q = Locale.ToLower( Controls.LekmodHotkeySearch:GetText() or "" );
+    Controls.LekmodHotkeySearchHint:SetHide( q ~= "" );
+    if q == "" then
+        LekmodHotkeyRestoreRows();
+        OnCategoryButtonClick( g_LekmodSelectedHotkeyCat or g_LekmodFirstHotkeyCat, true );
+        return;
+    end
+    -- matches from every category, in category order
+    for cat, list in pairs( g_StackChildren ) do
+        local bAny = false;
+        for _, entry in pairs( list ) do
+            local bShow = entry.LekmodHidden ~= true and entry.LekmodSearch ~= nil and string.find( entry.LekmodSearch, q, 1, true ) ~= nil;
+            entry.Root:SetHide( not bShow );
+            bAny = bAny or bShow;
+        end
+        local stack = g_StackStacks[cat];
+        stack.CategoryStack2:CalculateSize();
+        stack.CategoryStack2:ReprocessAnchoring();
+        stack.Root:SetSizeY( stack.CategoryStack2:GetSizeY() );
+        stack.Root:SetHide( not bAny );
+    end
+    for _, entry in pairs( g_LekmodHotkeyCatButtons ) do
+        entry.Highlight:SetHide( true );
+    end
+    Controls.HotkeysStack:CalculateSize();
+    Controls.HotkeysStack:ReprocessAnchoring();
+    Controls.ScrollPanel:CalculateInternalSize();
+    Controls.ScrollPanel:SetScrollValue( 0 );
+end
+Controls.LekmodHotkeySearch:RegisterCallback( LekmodHotkeySearch );
+function OnCategoryButtonClick( Cat, bFromSearch )
     if g_StackStacks[Cat] == nil then
         return;
     end
+    -- a category click ends a search
+    if not bFromSearch and (Controls.LekmodHotkeySearch:GetText() or "") ~= "" then
+        Controls.LekmodHotkeySearch:SetText( "" );
+        Controls.LekmodHotkeySearchHint:SetHide( false );
+        LekmodHotkeyRestoreRows();
+    end
+    g_LekmodSelectedHotkeyCat = Cat;
     for cat, stack in pairs( g_StackStacks ) do
         stack.Root:SetHide( cat ~= Cat );
     end
@@ -2733,6 +2784,7 @@ end
 -------------------------------------------------
 -------------------------------------------------
 function BuildHotkeyManagerControls()
+    g_bShowInvalidActions = 0;	-- LEKMOD: unusable actions always hidden (the tick was removed)
     for cat, it in ipairs(Categories) do
         -- 'Automates' category is removed, change it here if needed. 
         if it ~= 'Specialists' and it ~= 'Automates' then
@@ -2817,12 +2869,15 @@ function BuildHotkeyManagerControls()
                     instance.HotkeyEditResetButton:RegisterCallback(Mouse.eLClick, OnResetHotkeyClick);
 
                     g_StackChildren[cat][i] = instance;
+                    -- LEKMOD: what the search box looks at
+                    instance.LekmodSearch = Locale.ToLower( Locale.ConvertTextKey( data[i].Description or data[i].Type or '' ) );
 
                     -- exclude invisible (internal) actions
                     -- exclude embedded promotions
                     -- it seems all promotions from 'ABILITY_ATLAS' are embedded as well.
                     if (g_bShowInvalidActions == 0) and ((it ~= 'Builds' and it ~= 'Controls' and it ~= 'UnitPromotions' and data[i].Visible == false) or (it == 'UnitPromotions' and (data[i].CannotBeChosen or (data[i].IconAtlas == 'ABILITY_ATLAS')))) then
                         instance.Root:SetHide(true);
+                        instance.LekmodHidden = true;
                     end
                 end
                 i = i + 1;
@@ -2843,7 +2898,6 @@ function BuildHotkeyManagerControls()
         OnCategoryButtonClick( g_LekmodFirstHotkeyCat );
     end
 
-    Controls.ShowInvalidHotkeysCheckbox:SetCheck( g_bShowInvalidActions == 1 );
 end
 
 ----------------------------------------------------------------

@@ -20,8 +20,10 @@
 	<!-- LEKMOD: strike range of a selected air unit, outline only (InGame.lua); like FireRangeBorder -->
 	<style name="LekmodAirRangeOutline" type="SplineBorder" width="6" texture="spline_border_contour2.dds" color="255,0,0,200"/>
 
-	<!-- LEKMOD (user, 2026-11-29): city screen, tiles in the city's radius that this city doesn't work from (CityView.lua) -->
-	<style name="LekmodCityOtherTile" type="FilledHex" width="1" color="0,0,0,85"/>
+	<!-- LEKMOD (user, 2026-11-29): city screen, tiles in the city's radius that this city doesn't work from (CityView.lua).
+	     A dark gray veil: a fill can only blend a color over the terrain, and gray pulls colors toward gray (less
+	     saturated) as well as darker; plain black only darkened them (looked off on bright terrain) -->
+	<style name="LekmodCityOtherTile" type="FilledHex" width="1" color="70,70,70,115"/>
 
 	<!-- HB Air Unit styles -->
 
