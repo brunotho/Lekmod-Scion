@@ -48,7 +48,7 @@ Test builds are numbered 0.1.x; this list always shows everything that differs f
 - When a map had to be generated again during start placement (e.g. for the capital distance rules), the rivers and features of the discarded map stayed on the new one: rivers running along the coast with broken river graphics, Oases on hills or plains. Every new attempt now starts from a clean map.
 
 ## Installation
-- Lekmap Scion comes with Lekmod Scion: there is no separate map download any more. The mod puts the map into Assets/Maps/Lekmap Scion itself; the first start after installing asks for one restart so the game lists it ; updates need no restart.
+- Lekmap Scion comes with Lekmod Scion: there is no separate map download any more. The mod puts the map into Assets/Maps/Lekmap Scion itself; the first start after installing asks for one restart so the game lists it; updates need no restart.
 
 ## Notes
 - The design and all testing were done on Small maps with 6 players; on other sizes odd things may happen.
