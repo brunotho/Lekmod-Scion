@@ -433,6 +433,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 
 	-- LEKMOD: a section whose entries are all inactive (only "you could get this") gets a gray heading that says so
 	-- (2026-11-29: a gray "Policies: Iron Curtain +10" read as if it counted)
+	local SEP = "----------------"	-- section line, like the yield tooltips (user, 2026-11-29)
 	local function Heading(text, activeText)
 		if activeText ~= "" then
 			return text .. activeText
@@ -441,7 +442,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 	end
 
 	if anyBase or hasDetails then
-		lines[#lines + 1] = ""
+		lines[#lines + 1] = SEP
 
 		if baseText ~= "" then lines[#lines + 1] = "Base:" .. baseText end
 		if technologyText ~= "" then lines[#lines + 1] = technologyText end
@@ -450,11 +451,11 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			lines[#lines + 1] = string.format("Gold of both cities (%g%% of each city's Gold per turn):", 100 / math.max(1, iDivisor))
 
 			if originCityText ~= "" then
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_POSITIVE_TEXT]" .. pOriginCity:GetName() .. "[ENDCOLOR]:" .. originCityText
+				lines[#lines + 1] = "  [ICON_BULLET]" .. pOriginCity:GetName() .. ":" .. originCityText
 			end
 
 			if destCityText ~= "" then
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_POSITIVE_TEXT]" .. pTargetCity:GetName() .. "[ENDCOLOR]:" .. destCityText
+				lines[#lines + 1] = "  [ICON_BULLET]" .. pTargetCity:GetName() .. ":" .. destCityText
 			end
 		end
 
@@ -479,7 +480,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			lines[#lines + 1] = "Resources only one of the two cities has (each adds Gold for the sender):" .. resourceText
 
 			for _, entry in pairs(resourceSources) do
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_POSITIVE_TEXT]" .. (entry.ResourceInfo.IconString or "") .. Locale.Lookup(entry.ResourceInfo.Description) .. "[ENDCOLOR]:" .. entry.Text
+				lines[#lines + 1] = "  [ICON_BULLET]" .. (entry.ResourceInfo.IconString or "") .. Locale.Lookup(entry.ResourceInfo.Description) .. ":" .. entry.Text
 			end
 		end
 
@@ -509,16 +510,16 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		if sumText ~= baseText then
 			lines[#lines + 1] = "Subtotal:" .. (sumText ~= "" and sumText or " 0")
 		end
-		lines[#lines + 1] = ""
+		lines[#lines + 1] = SEP
 		lines[#lines + 1] = Heading("Bonuses in %:", hasModifiers and " " or "")
 
 		local riverCity = bAsOrigin and pOriginCity or pTargetCity
-		if policyModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Policies[ENDCOLOR]:" .. policyModifierText end
-		if traitModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Civilization ability[ENDCOLOR]:" .. traitModifierText end
-		if riverModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]" .. riverCity:GetName() .. " is on a river[ENDCOLOR]:" .. riverModifierText end
-		if domainModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Coastal start (" .. pOriginCity:GetName() .. ")[ENDCOLOR]:" .. domainModifierText end
-		if originBuildingModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Canal Project in " .. pOriginCity:GetName() .. "[ENDCOLOR]:" .. originBuildingModifierText end
-		if diplomatModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Your diplomat in " .. pTargetCity:GetName() .. "[ENDCOLOR]:" .. diplomatModifierText end
+		if policyModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]Policies:" .. policyModifierText end
+		if traitModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]Civilization ability:" .. traitModifierText end
+		if riverModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]" .. riverCity:GetName() .. " is on a river:" .. riverModifierText end
+		if domainModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]Coastal origin (" .. pOriginCity:GetName() .. "):" .. domainModifierText end
+		if originBuildingModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]Canal Project in " .. pOriginCity:GetName() .. ":" .. originBuildingModifierText end
+		if diplomatModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]Your diplomat in " .. pTargetCity:GetName() .. ":" .. diplomatModifierText end
 
 		for _, entry in pairs(potentialPolicyModifiers) do
 			lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. Locale.Lookup(entry.PolicyInfo.Description) .. "[ENDCOLOR]:" .. entry.Text
@@ -526,7 +527,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 	end
 
 	if totalText ~= "" or sumText ~= "" then
-		lines[#lines + 1] = ""
+		lines[#lines + 1] = SEP
 		lines[#lines + 1] = "[COLOR_POSITIVE_TEXT]Total for " .. GetDisplayPlayerName(pPlayer) .. "[ENDCOLOR]:" .. (totalText ~= "" and totalText or sumText)
 	end
 
@@ -541,9 +542,10 @@ function BuildTradeRouteToolTipString(pPlayer, pOriginCity, pTargetCity, eConnec
 
 	-- LEKMOD: each side gets its own share of the route; say clearly which block is the sender's and which the receiver's
 	local intro = "Both cities' owners get their own share of this route."
-	-- headers as colored lines (the "=== ... ===" frame wrapped onto a second line for long names, 2026-11-29)
-	local header1 = string.format("[COLOR_CYAN]Sender: %s[ENDCOLOR]", pOriginCity:GetName())
-	local header2 = string.format("[COLOR_CYAN]Receiver: %s[ENDCOLOR] (%s)", pTargetCity:GetName(), Locale.Lookup(GameInfo.Civilizations[pDestOwner:GetCivilizationType()].Description) )
+	-- "=== Sender ===" headers with the city on the next line (user, 2026-11-29: colored headers next to green names were
+	-- hard on the eyes; "=== Sender: <city> ===" wrapped onto a second line for long names)
+	local header1 = "=== Sender ===[NEWLINE]" .. pOriginCity:GetName()
+	local header2 = string.format("=== Receiver ===[NEWLINE]%s (%s)", pTargetCity:GetName(), Locale.Lookup(GameInfo.Civilizations[pDestOwner:GetCivilizationType()].Description) )
 
 	local originBlock = BuildSingleSide(pOriginOwner, pOriginCity, pTargetCity, eConnectionType, eDomain, true)
 	local destBlock = BuildSingleSide(pDestOwner, pOriginCity, pTargetCity, eConnectionType, eDomain, false)

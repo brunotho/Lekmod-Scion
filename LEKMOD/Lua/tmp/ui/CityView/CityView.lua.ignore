@@ -225,9 +225,6 @@ local workerTexture = "citizenWorker.dds";
 local emptySlotString = Locale.ConvertTextKey("TXT_KEY_CITYVIEW_EMPTY_SLOT");
 -- LEKMOD (2026-11-28, Lek Options "City screen"): specialist buildings grouped by specialist in this order, then by name
 local g_LekmodSpecialistOrder = { SPECIALIST_ENGINEER = 1, SPECIALIST_MERCHANT = 2, SPECIALIST_SCIENTIST = 3, SPECIALIST_WRITER = 4, SPECIALIST_ARTIST = 5, SPECIALIST_MUSICIAN = 6 };
-local g_LekmodSpecialistTextures = { SPECIALIST_SCIENTIST = scientistTexture, SPECIALIST_MERCHANT = merchantTexture, SPECIALIST_ARTIST = artistTexture,
-	SPECIALIST_MUSICIAN = artistTexture, SPECIALIST_WRITER = artistTexture, SPECIALIST_ENGINEER = engineerTexture };
-local LEKMOD_EMPTY_SLOT_ALPHA = 0.15;	-- 0.3 was too strong (user, 2026-11-29)
 function LekmodFmtYield( f )
 	return string.format( "%g", math.floor( f * 100 + 0.5 ) / 100 );
 end
@@ -600,27 +597,6 @@ function AddBuildingButton( pCity, building )
 				controlTable.BuildingFilledSpecialistSlot3:SetTexture(workerTexture);
 			end
 		end
-		-- LEKMOD (City screen setting): an empty slot shows its specialist faintly instead of the grey placeholder
-		local strLekmodFaint = nil;
-		if LekmodUiOption("LEK_UiCityScreen") and building.SpecialistType then
-			strLekmodFaint = g_LekmodSpecialistTextures[building.SpecialistType];
-		end
-		for i = 1, 3 do
-			local emptySlot = controlTable["BuildingEmptySpecialistSlot" .. i];
-			-- a light ring at full strength with a transparent centre (user, 2026-11-29); its specialist shows faintly
-			-- inside. The base empty slot is a solid dark disc that swallowed the faint specialist.
-			emptySlot:SetTexture(strLekmodFaint ~= nil and "lekmod_slot_ring32.dds" or "CitizenEmpty.dds");
-			emptySlot:SetAlpha(1);
-			local faint = controlTable["LekmodFaintSlot" .. i];
-			if faint ~= nil then
-				faint:SetHide(strLekmodFaint == nil);
-				if strLekmodFaint ~= nil then
-					faint:SetTexture(strLekmodFaint);
-					faint:SetAlpha(LEKMOD_EMPTY_SLOT_ALPHA);
-				end
-			end
-		end
-
 		if (UI.IsCityScreenViewingMode()) then
 			controlTable.BuildingFilledSpecialistSlot1:RegisterCallback( Mouse.eLClick, DisableSpecialist );
 			controlTable.BuildingFilledSpecialistSlot2:RegisterCallback( Mouse.eLClick, DisableSpecialist );
@@ -3289,9 +3265,10 @@ local function LekmodLayoutProdColumn( qLength )
 	for _, label in pairs( g_LekmodSelLabels ) do
 		label:SetOffsetVal( bScroll and 0 or -reach, 0 );
 	end
-	Controls.LekmodProdHeader:SetOffsetVal( 0, 0 );
-	Controls.LekmodProdHeader:SetSizeX( 342 );
-	Controls.LekmodProdHeaderLabel:SetOffsetVal( 0, 0 );
+	-- the production bar matches the list's header bars (user, 2026-11-29: it started further right)
+	Controls.LekmodProdHeader:SetOffsetVal( reach, 0 );
+	Controls.LekmodProdHeader:SetSizeX( 343 - reach );
+	Controls.LekmodProdHeaderLabel:SetOffsetVal( bScroll and 0 or -reach, 0 );
 	-- the right border hugs the rows
 	Controls.LekmodProdColumn:SetSizeX( x + 348 );
 	Controls.LekmodProdStack:CalculateSize();

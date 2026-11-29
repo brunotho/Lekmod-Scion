@@ -130,7 +130,7 @@ function UpdateDisplay()
 
 						cityName = Locale.ConvertTextKey( pCity:GetNameKey() );
 						sortEntry.name = cityName;
-						TruncateString( instance.CityName, 74, sortEntry.name );
+						TruncateString( instance.CityName, 115, sortEntry.name );
 
 						local iUnitClass = GameInfo.UnitClasses[pSpecialistInfo.GreatPeopleUnitClass].ID
 						iThreshold = pCity:GetSpecialistUpgradeThreshold(iUnitClass);
@@ -152,7 +152,7 @@ function UpdateDisplay()
 						-- LEKMOD (2026-11-29, user): the row shows the turns until the Great Person appears; the points per
 						-- turn and the progress are in the tooltip (was the other way round)
 						if iNumTurns ~= nil and iNumTurns > 0 and iNumTurns < 9999 then
-							strTurns = Locale.ConvertTextKey( "TXT_KEY_STR_TURNS", iNumTurns );
+							strTurns = tostring( iNumTurns );	-- the column header says "Turns" (user, 2026-11-29)
 						else
 							strTurns = "--";
 						end

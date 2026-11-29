@@ -101289,6 +101289,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_GPLIST_TT">
 			<Text>+{1_Rate} points per turn[NEWLINE]{2_Progress} / {3_Threshold}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_GPLIST_TURNS">
+			<Text>Turns</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_CIVILOPEDIA">
 			<Text>Civilopedia</Text>
 		</Row>
