@@ -431,12 +431,13 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		end
 	end
 
-	-- LEKMOD: a section whose entries are all inactive (only "you could get this") gets a gray heading
+	-- LEKMOD: a section whose entries are all inactive (only "you could get this") gets a gray heading that says so
+	-- (2026-11-29: a gray "Policies: Iron Curtain +10" read as if it counted)
 	local function Heading(text, activeText)
 		if activeText ~= "" then
 			return text .. activeText
 		end
-		return "[COLOR_LEKMOD_INACTIVE]" .. text .. "[ENDCOLOR]"
+		return "[COLOR_LEKMOD_INACTIVE]" .. string.gsub(text, ":$", "") .. " (you don't have):[ENDCOLOR]"
 	end
 
 	if anyBase or hasDetails then
@@ -515,7 +516,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		if policyModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Policies[ENDCOLOR]:" .. policyModifierText end
 		if traitModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Civilization ability[ENDCOLOR]:" .. traitModifierText end
 		if riverModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]" .. riverCity:GetName() .. " is on a river[ENDCOLOR]:" .. riverModifierText end
-		if domainModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Route starts in a coastal city (" .. pOriginCity:GetName() .. ")[ENDCOLOR]:" .. domainModifierText end
+		if domainModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Coastal start (" .. pOriginCity:GetName() .. ")[ENDCOLOR]:" .. domainModifierText end
 		if originBuildingModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Canal Project in " .. pOriginCity:GetName() .. "[ENDCOLOR]:" .. originBuildingModifierText end
 		if diplomatModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET][COLOR_POSITIVE_TEXT]Your diplomat in " .. pTargetCity:GetName() .. "[ENDCOLOR]:" .. diplomatModifierText end
 
@@ -540,8 +541,9 @@ function BuildTradeRouteToolTipString(pPlayer, pOriginCity, pTargetCity, eConnec
 
 	-- LEKMOD: each side gets its own share of the route; say clearly which block is the sender's and which the receiver's
 	local intro = "Both cities' owners get their own share of this route."
-	local header1 = string.format("=== Sender: %s ===", pOriginCity:GetName())
-	local header2 = string.format("=== Receiver: %s (%s) ===", pTargetCity:GetName(), Locale.Lookup(GameInfo.Civilizations[pDestOwner:GetCivilizationType()].Description) )
+	-- headers as colored lines (the "=== ... ===" frame wrapped onto a second line for long names, 2026-11-29)
+	local header1 = string.format("[COLOR_CYAN]Sender: %s[ENDCOLOR]", pOriginCity:GetName())
+	local header2 = string.format("[COLOR_CYAN]Receiver: %s[ENDCOLOR] (%s)", pTargetCity:GetName(), Locale.Lookup(GameInfo.Civilizations[pDestOwner:GetCivilizationType()].Description) )
 
 	local originBlock = BuildSingleSide(pOriginOwner, pOriginCity, pTargetCity, eConnectionType, eDomain, true)
 	local destBlock = BuildSingleSide(pDestOwner, pOriginCity, pTargetCity, eConnectionType, eDomain, false)

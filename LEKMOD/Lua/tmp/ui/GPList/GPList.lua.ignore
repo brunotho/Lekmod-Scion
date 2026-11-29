@@ -143,20 +143,24 @@ function UpdateDisplay()
 							iNumTurns = -1;
 							strNumTurns = "--";
 						elseif(iRate > 0) then
-							if ((iThreshold - iProgress) == iRate) then
-								iNumTurns = 9999;
-								strNumTurns = "--";
-							else
-								iNumTurns = math.floor((((iThreshold - iProgress)/iRate)+1));
-								strNumTurns = iNumTurns;
-							end
+							-- LEKMOD: turns until the points reach the threshold (the old formula showed "--" when exactly one
+							-- turn of points was missing, and one turn too many on exact multiples)
+							iNumTurns = math.max( 1, math.ceil( (iThreshold - iProgress) / iRate ) );
+							strNumTurns = iNumTurns;
 						end
 
-						--strTurns = Locale.ConvertTextKey( "TXT_KEY_GPLIST_TURNS", iRate, iNumTurns );
-						strTurns = Locale.ConvertTextKey( "TXT_KEY_GPLIST_TURNS", iRate );
-						strProgress = Locale.ConvertTextKey( "TXT_KEY_GPLIST_PROGRESS", iProgress, iThreshold, strNumTurns );
+						-- LEKMOD (2026-11-29, user): the row shows the turns until the Great Person appears; the points per
+						-- turn and the progress are in the tooltip (was the other way round)
+						if iNumTurns ~= nil and iNumTurns > 0 and iNumTurns < 9999 then
+							strTurns = Locale.ConvertTextKey( "TXT_KEY_STR_TURNS", iNumTurns );
+						else
+							strTurns = "--";
+						end
+						strProgress = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_GPLIST_TT", iRate, iProgress, iThreshold );
 
 						sortEntry.turns = iNumTurns;
+						-- ties: the city founded first gets its Great Person first (cities are processed in that order)
+						sortEntry.founded = pCity:GetGameTurnFounded();
 
 						instance.GPTurns:SetText( strTurns );
 						instance.GPTurns:SetToolTipString( strProgress );
@@ -444,6 +448,10 @@ function SortFunction( a, b )
 		end
 		
 		if( valueA == valueB ) then
+			valueA = entryA.founded or 0;
+			valueB = entryB.founded or 0;
+		end
+		if( valueA == valueB ) then
 			valueA = entryA.cityID;
 			valueB = entryB.cityID;
 		end
@@ -470,6 +478,8 @@ function OnSort( type )
 	Controls.EngineerStack:SortChildren( SortFunction );
 	Controls.MerchantStack:SortChildren( SortFunction );
 	Controls.ScientistStack:SortChildren( SortFunction );
+	Controls.MusicianStack:SortChildren( SortFunction );
+	Controls.WriterStack:SortChildren( SortFunction );
 end
 Controls.SortCity:RegisterCallback( Mouse.eLClick, OnSort );
 Controls.SortTurns:RegisterCallback( Mouse.eLClick, OnSort );
