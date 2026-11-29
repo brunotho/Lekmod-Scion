@@ -620,14 +620,14 @@ function InitMinorCivList()
 			------------------------------------------------------
     		-- Quests
     	
-    		-- Hide the quest icon if there are no quests OR the City State is at war with you.
-    	    if( ( pOtherPlayer:GetMinorCivNumDisplayedQuestsForPlayer(g_iPlayer) == 0 and 
-    				not pOtherPlayer:IsThreateningBarbariansEventActiveForPlayer(g_iPlayer) and
-    				not pOtherPlayer:IsProxyWarActiveForMajor(g_iPlayer))
+    		-- LEKMOD (2026-11-29, user): all active quests as icons, built the same way as under the City-State's
+    		-- city banner (the quest count check hid them: the banner doesn't use it and shows them)
+    		local sLekmodQuests = GetActiveQuestText(g_iPlayer, iPlayerLoop);
+    	    if( sLekmodQuests == "" or sLekmodQuests == Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE")
     			or g_pTeam:IsAtWar(iOtherTeam)) then
     			controlTable.QuestIcon:SetHide( true );
     	    else
-    			local sIconText = GetActiveQuestText(g_iPlayer, iPlayerLoop);
+    			local sIconText = sLekmodQuests;
     			local sToolTipText = GetActiveQuestToolTip(g_iPlayer, iPlayerLoop);
     			
     			controlTable.QuestIcon:SetHide( false );

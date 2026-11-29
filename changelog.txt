@@ -797,6 +797,7 @@ CITY SCREEN: FOCUS BUTTONS
 Tags: ui
 Weight: minor
 - Removed: the Golden Age points box in the production window's yield row (it stuck out past the panel)
+- Changed: the Diplomacy list (top right) shows each City-State's active quests as icons next to its name, as under its city banner
 - Changed: in the civilization list (Single Player), the unique unit, building and improvement icons show their own tooltips (before, every icon showed the ability's)
 - Changed: the Great Person list shows the turns until each Great Person appears (the points per turn are in the tooltip); its cities are ordered by who gets the Great Person first, the older city first on a tie
 - Dev: 2026-11-29 (user): GPList.lua; the turns formula is now ceil(missing / rate) (it showed "--" when exactly one turn of points was missing); the trade route tooltip has colored Sender / Receiver headers instead of "=== ... ===" (wrapped for long names), "(you don't have)" on gray hint sections, "Coastal start" instead of "Route starts in a coastal city"
