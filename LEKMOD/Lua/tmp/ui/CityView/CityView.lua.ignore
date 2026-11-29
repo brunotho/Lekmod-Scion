@@ -2327,6 +2327,9 @@ local function LekmodClearTileStyles()
 		Events.ClearHexHighlightStyle( style );
 	end
 end
+-- Round 11 (user, 2026-11-30): one mark only. Every tile assigned to this city (the tiles it can work, worked or not, and
+-- the city's own tile) gets the off-white fill + outline; everything else stays unmarked. Which tiles are worked is shown
+-- by the base game's filled citizen icons, as before.
 function LekmodShadeOtherTiles( pCity )
 	LekmodClearTileStyles();
 	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
@@ -2337,26 +2340,12 @@ function LekmodShadeOtherTiles( pCity )
 	for i = 0, pCity:GetNumCityPlots() - 1 do
 		local plot = pCity:GetCityIndexPlot( i );
 		if plot ~= nil and plot:GetOwner() == iOwner then
-			local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
-			local kind;
-			if pCity:IsWorkingPlot( plot ) then
-				kind = "Worked";
-			else
-				local pWorking = plot:GetWorkingCity();
-				if pWorking ~= nil and pWorking:GetID() ~= iCityID then
-					kind = "Overlap";
-				elseif plot:IsWater() and pCity:IsPlotBlockaded( plot ) then
-					kind = "Enemy";
-				elseif plot:IsVisibleEnemyUnit( iOwner ) then
-					kind = "Enemy";
-				else
-					kind = "LekmodVacant";
-				end
-			end
-			-- nil: the style's own colour (as EUI does); worked tiles and tiles of your other cities stay unmarked (round 10)
-			if kind ~= "Worked" and kind ~= "Overlap" then
-				Events.SerialEventHexHighlight( hex, true, nil, kind .. "Fill" );
-				Events.SerialEventHexHighlight( hex, true, nil, kind .. "Outline" );
+			local pWorking = plot:GetWorkingCity();
+			if i == 0 or (pWorking ~= nil and pWorking:GetID() == iCityID) then
+				local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
+				-- nil: the style's own colour (as EUI does)
+				Events.SerialEventHexHighlight( hex, true, nil, "LekmodVacantFill" );
+				Events.SerialEventHexHighlight( hex, true, nil, "LekmodVacantOutline" );
 			end
 		end
 	end
