@@ -1703,6 +1703,10 @@ Diversify Spain and Australia's NW Discovery bonus
 // processing, the empire's yields freeze (CvPlayer::IsLekmodFreeChoicePending). CvPlayer::LekmodWillFreezeYields = what the
 // next turn processing will decide (late grace included), for the UI warning.
 #define LEKMOD_FREE_CHOICE_FREEZE
+// Ruins in two era buckets (user, 2026-11-29): every era-scaled ruin number uses x1 in the Ancient Era and x1.5 from the
+// Classical Era on (CvPlayer.cpp LekmodRuinEra10; before: x era number). Turn and capital-size parts stay, caps stay (Science
+// 90, its Gold 60), Gold totals round to 5; the big Gold ruin's barbarian: Warrior/Archer, later Spearman/Hand-Axe.
+#define LEKMOD_RUIN_ERA_BUCKETS
 // Lobby (user, 2026-11-29): changing the map size no longer resets human players' difficulty (CvPreGame::resetSlots set every
 // human slot to MULTIPLAYER_HANDICAP, Prince); new slots still get that define, which is Immortal since the same day.
 #define LEKMOD_KEEP_HUMAN_HANDICAP

@@ -16370,7 +16370,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_ANCIENTRUINS_HEADING2_BODY"> 
-			<Text>The first unit to enter an Ancient Ruin claims it, and the ruin disappears. A ruin is also claimed when your borders grow over it.[NEWLINE][NEWLINE]You choose your reward: the ruin offers 2 different random rewards, with their exact amounts.[NEWLINE]A unit with Native Tongue (Shoshone Pathfinder) gets 3 offers.[NEWLINE]The reward you chose at your previous ruin is not offered again, and rewards you can't use at the moment are left out.[NEWLINE]If you don't choose before the turn ends, one of the offers is picked at random.[NEWLINE][NEWLINE]Most amounts are multiplied by the era (Ancient = 1, Classical = 2, Medieval = 3, ...).</Text>
+			<Text>The first unit to enter an Ancient Ruin claims it, and the ruin disappears. A ruin is also claimed when your borders grow over it.[NEWLINE][NEWLINE]You choose your reward: the ruin offers 2 different random rewards, with their exact amounts.[NEWLINE]A unit with Native Tongue (Shoshone Pathfinder) gets 3 offers.[NEWLINE]The reward you chose at your previous ruin is not offered again, and rewards you can't use at the moment are left out.[NEWLINE]If you don't choose before the turn ends, one of the offers is picked at random.[NEWLINE][NEWLINE]Most amounts are multiplied by the era factor: 1 in the Ancient Era, 1.5 from the Classical Era on.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_ANCIENTRUINS_HEADING2_TITLE"> 
 			<Text>
@@ -16413,7 +16413,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_CULTURE_HEADING4_BODY"> 
-			<Text>Turn x era - 3 [ICON_CULTURE] Culture, from turn 6.[NEWLINE]A ruin trade can give a quarter more than this plus 2 to 4 x era Culture: always more than this reward.</Text>
+			<Text>Turn x era factor - 3 [ICON_CULTURE] Culture, from turn 6.[NEWLINE]A ruin trade can give a quarter more than this plus 2 to 4 x era factor Culture: always more than this reward.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_CULTURE_HEADING4_TITLE"> 
 			<Text>
@@ -16537,7 +16537,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_RUINBENEFITS_HEADING3_BODY"> 
-			<Text>[ICON_CULTURE] Culture: turn x era - 3 Culture (from turn 6).[NEWLINE][ICON_GOLD] Gold: 35 + 5 x (1 to 10) x era Gold. 70 Gold or more also brings a barbarian next to the ruin.[NEWLINE][ICON_RESEARCH] Science: 20-30 x era Science (at most 90). Sometimes (3 in 5) also 10-35 x era Gold (at most 60), not tied to the Science. The unit loses three times the Science in health (keeps at least 1 HP).[NEWLINE][ICON_FOOD] Food: 5 + 2.2 x era x capital population Food in your capital. The unit gets Glutton (-30% combat strength until it upgrades).[NEWLINE][ICON_PEACE] Faith: 9 Faith while you have no pantheon and no Faith (from turn 6). With a pantheon (and no religion): turn x 2 x era Faith, and the unit is fully healed.[NEWLINE]Upgrade: the unit upgrades (once per unit, from turn 6) and loses 20 HP.[NEWLINE]Map: reveals a patchy area around the ruin (radius 6) and gives 6 experience. Until turn 10.[NEWLINE]Borders: your nearest city gains 2 tiles.[NEWLINE]Free technology: a random Ancient Era technology you can research.[NEWLINE]Trade: pay Food, Gold or Culture for another reward (see Trade).</Text>
+			<Text>[ICON_CULTURE] Culture: turn x era factor - 3 Culture (from turn 6).[NEWLINE][ICON_GOLD] Gold: 35 + 5 x (1 to 10) x era factor Gold. 70 Gold or more also brings a barbarian next to the ruin.[NEWLINE][ICON_RESEARCH] Science: 20-30 x era factor Science (at most 90). Sometimes (3 in 5) also 10-35 x era factor Gold (at most 60), not tied to the Science. The unit loses three times the Science in health (keeps at least 1 HP).[NEWLINE][ICON_FOOD] Food: 5 + 2.2 x era factor x capital population Food in your capital. The unit gets Glutton (-30% combat strength until it upgrades).[NEWLINE][ICON_PEACE] Faith: 9 Faith while you have no pantheon and no Faith (from turn 6). With a pantheon (and no religion): turn x 2 x era factor Faith, and the unit is fully healed.[NEWLINE]Upgrade: the unit upgrades (once per unit, from turn 6) and loses 20 HP.[NEWLINE]Map: reveals a patchy area around the ruin (radius 6) and gives 6 experience. Until turn 10.[NEWLINE]Borders: your nearest city gains 2 tiles.[NEWLINE]Free technology: a random Ancient Era technology you can research.[NEWLINE]Trade: pay Food, Gold or Culture for another reward (see Trade).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_RUINBENEFITS_HEADING3_TITLE"> 
 			<Text>
@@ -16550,7 +16550,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_SURVIVORS_HEADING4_BODY"> 
-			<Text>Pay one thing for another.[NEWLINE][NEWLINE]Price: 5-8 [ICON_FOOD] Food from your capital, 40-70 [ICON_GOLD] Gold, or 5-8 [ICON_CULTURE] Culture. A quarter less for the city-states or Mobility.[NEWLINE]Reward: 75-105 [ICON_GOLD] Gold, 27-37 [ICON_RESEARCH] Science, a quarter more [ICON_CULTURE] Culture than the Culture ruin plus 2-4, the location of the 3 nearest city-states you haven't seen yet, or Mobility for the unit (Mobility only comes from trades).[NEWLINE][NEWLINE]All amounts are multiplied by the era. A bigger price comes with a bigger reward.[NEWLINE]Only offered when you can pay. Gold for Gold and Culture for Culture never come up.</Text>
+			<Text>Pay one thing for another.[NEWLINE][NEWLINE]Price: 5-8 [ICON_FOOD] Food from your capital, 40-70 [ICON_GOLD] Gold, or 5-8 [ICON_CULTURE] Culture. A quarter less for the city-states or Mobility.[NEWLINE]Reward: 75-105 [ICON_GOLD] Gold, 27-37 [ICON_RESEARCH] Science, a quarter more [ICON_CULTURE] Culture than the Culture ruin plus 2-4, the location of the 3 nearest city-states you haven't seen yet, or Mobility for the unit (Mobility only comes from trades).[NEWLINE][NEWLINE]All amounts are multiplied by the era factor (1 in the Ancient Era, 1.5 from the Classical Era on). A bigger price comes with a bigger reward.[NEWLINE]Only offered when you can pay. Gold for Gold and Culture for Culture never come up.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_SURVIVORS_HEADING4_TITLE"> 
 			<Text>Trade</Text>
@@ -16576,7 +16576,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_TREASURE_HEADING4_BODY"> 
-			<Text>35 + 5 x (1 to 10) x era [ICON_GOLD] Gold. 70 Gold or more also brings a barbarian (of your era) next to the ruin.</Text>
+			<Text>35 + 5 x (1 to 10) x era factor [ICON_GOLD] Gold. 70 Gold or more also brings a barbarian next to the ruin (a Warrior or Archer; from the Classical Era on a Spearman or Hand-Axe).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BARBARIAN_TREASURE_HEADING4_TITLE"> 
 			<Text>
@@ -71701,7 +71701,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOLD_ANCIENTRUINS_HEADING3_BODY"> 
-			<Text>Ruins can offer 35 + 5 x (1 to 10) x era [ICON_GOLD] Gold. 70 Gold or more also brings a barbarian next to the ruin.[NEWLINE]A ruin trade can also give 75-105 x era Gold, or cost 40-70 x era Gold.</Text>
+			<Text>Ruins can offer 35 + 5 x (1 to 10) x era factor [ICON_GOLD] Gold. 70 Gold or more also brings a barbarian next to the ruin.[NEWLINE]A ruin trade can also give 75-105 x era factor Gold, or cost 40-70 x era factor Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOLD_ANCIENTRUINS_HEADING3_TITLE"> 
 			<Text>
@@ -134687,7 +134687,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_ANCIENTRUINS_HEADING4_BODY"> 
-			<Text>Ruins can offer a free Ancient Era technology, or 20-30 x era [ICON_RESEARCH] Science at the cost of the unit's health.[NEWLINE]A ruin trade can also give 27-37 x era [ICON_RESEARCH] Science.</Text>
+			<Text>Ruins can offer a free Ancient Era technology, or 20-30 x era factor [ICON_RESEARCH] Science at the cost of the unit's health.[NEWLINE]A ruin trade can also give 27-37 x era factor [ICON_RESEARCH] Science.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_ANCIENTRUINS_HEADING4_TITLE"> 
 			<Text>
@@ -147877,6 +147877,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT">
 			<Text>The city screen lists everything the city can make on the left, with turns and Gold and Faith prices.[NEWLINE]Click an item to add it behind the current production; Shift+click replaces the queue; click a price to buy.[NEWLINE]Drag a queue entry to move it.[NEWLINE][NEWLINE]Off: the base game's production panel and production window.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES">
+			<Text>City screen: shade tiles the city doesn't work from</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT">
+			<Text>In the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE">
 			<Text>Research: open the tech tree</Text>

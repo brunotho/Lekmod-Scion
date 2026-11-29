@@ -807,6 +807,19 @@ Weight: minor
 - Removed: the Great Person and Golden Age focus buttons in the city screen (cities already set to them keep that focus until you pick another)
 - Dev: user 2026-11-28 (no setting); GPFocusButton / GoldenAgePointsFocusButton hidden in both CityView layouts
 
+CITY SCREEN: TILES OF OTHER CITIES SHADED
+-----------------------------------------
+Tags: ui
+- Added: in the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker (Lek Options, on by default)
+- Dev: user 2026-11-29 (New Specs 24); CityView.lua LekmodShadeOtherTiles from UpdateWorkingHexes, highlight style LekmodCityOtherTile (FilledHex, black at alpha 85) in Highlights.xml, cleared on leaving the city screen; option LEK_UiCityTileShade
+
+OPTIONS: HOTKEYS TAB
+--------------------
+Tags: ui
+Weight: minor
+- Changed: the Hotkeys tab of the Options screen lists its categories in a column on the left and shows only the selected category's hotkeys (was one long list with headers that folded open)
+- Dev: user 2026-11-29 (New Specs 23); OptionsMenu.xml LekmodHotkeyCatStack + instance LekmodHotkeyCatEntry, OnCategoryButtonClick selects one category
+
 CITY SCREEN: GREAT PEOPLE TURNS
 -------------------------------
 Tags: ui
@@ -1455,22 +1468,22 @@ Tags: promotions, units
 ANCIENT RUINS OVERHAUL (GOODY_*)
 --------------------------------
 Tags: game mechanics, ruins, religion
-Rewards scale with the era (ancient = 1, classical = 2, ...) and the turn.
+Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical Era on) and the turn.
 - Now: popping a ruin lets you choose between 2 different random rewards, with the exact amounts shown
 - Now: rewards of your previous 3 ruins are not offered again (counted by what they give: a Food ruin also blocks trades that gain Food), and rewards you can't use right now are left out
 - Now: the choices are short texts with the exact numbers: what you gain first, in its yield color, then what you lose, in red (e.g. "Gain 30 Science - Lose 40 Gold")
-- Now: Food: 5 + 2.2 x era x capital population Food in the capital; the unit gets Glutton (-30% combat strength, lost on upgrade)
-- Now: Culture: turn x era - 3 Culture, from turn 6
-- Now: Gold: 35 + 5 x (1-10) x era Gold; 70 or more also spawns an era-appropriate barbarian next to the ruin
+- Now: Food: 5 + 2.2 x era factor x capital population Food in the capital; the unit gets Glutton (-30% combat strength, lost on upgrade)
+- Now: Culture: turn x era factor - 3 Culture, from turn 6
+- Now: Gold: 35 + 5 x (1-10) x era factor Gold; 70 or more also spawns a barbarian next to the ruin (Warrior or Archer; from the Classical Era on Spearman or Hand-Axe)
 - Now: Science:
-  - 20-30 x era Science (max 90)
-  - 3 in 5 times also 10-35 x era Gold (at most 60, not tied to the Science)
+  - 20-30 x era factor Science (max 90)
+  - 3 in 5 times also 10-35 x era factor Gold (at most 60, not tied to the Science)
   - the unit loses three times the Science in HP (keeps at least 1)
-- Now: Faith: 9 Faith from turn 6 while you have no pantheon and 0 Faith; turn x 2 x era Faith plus a full heal once you have a pantheon (and no religion)
+- Now: Faith: 9 Faith from turn 6 while you have no pantheon and 0 Faith; turn x 2 x era factor Faith plus a full heal once you have a pantheon (and no religion)
 - Now: Map: reveals a patchy area of radius 6 and gives 6 experience; until turn 10
 - Now: Upgrade: from turn 6; the unit loses 20 HP
 - Now: Free technology: a random ancient era technology you can research
-- Now: Trade: pay 5-8 Food from your capital, 40-70 Gold or 5-8 Culture for 75-105 Gold, 27-37 Science, a quarter more Culture than the Culture ruin plus 2-4, the location of the 3 nearest city-states you haven't seen, or Mobility for the unit (city-states and Mobility cost a quarter less); a bigger price comes with a bigger reward; only offered when you can pay. Gold for Gold and Culture for Culture never come up. All amounts x era
+- Now: Trade: pay 5-8 Food from your capital, 40-70 Gold or 5-8 Culture for 75-105 Gold, 27-37 Science, a quarter more Culture than the Culture ruin plus 2-4, the location of the 3 nearest city-states you haven't seen, or Mobility for the unit (city-states and Mobility cost a quarter less); a bigger price comes with a bigger reward; only offered when you can pay. Gold for Gold and Culture for Culture never come up. All amounts x era factor
 - Now: a Trade offer never pays or gains something another offer of the same ruin gives (no "Mobility" next to "Trade 50 Gold for Mobility", no "+13 Food" next to a trade paying Food); if no such trade fits, another reward is offered instead
 - Removed: the Prophet faith ruin, the free technology from the Science ruin, and Mobility as a reward of its own (it only comes from a Trade)
 - Dev: Civilopedia ruin pages rewritten with the current rewards and numbers
@@ -1482,6 +1495,7 @@ Rewards scale with the era (ancient = 1, classical = 2, ...) and the turn.
 - Dev: 3-ruin cooldown (LEKMOD_POST_CHANGES): saved m_iLekmodRecentRuinMasks (yield masks of the last 3 rewards, 8 bits each) and m_iLekmodLastRuinGoody now packs their goody types; recorded after receiveGoody in LekmodChooseRuinOffer
 - Dev: 2026-10-17 balance (user): plain rewards smaller, trades a bit better: LekmodRuinFood/LekmodRuinCulture/LekmodScienceRuinGold (second value mixed from the offer roll), LekmodGetRuinTradeAmount pay discount for gains 3/4; GOODY_EXPERIENCE_MOVE removed from HandicapInfo_Goodies
 - DLL: LekmodRuinCulture = max(1, turn x era - 3); CvPlayer::LekmodGetRuinTradeAmount gain kind 2 = LekmodRuinCulture x 5/4 + (2 + roll x 3/1000) x era; pedia ruin pages updated
+- DLL: LEKMOD_RUIN_ERA_BUCKETS (user, 2026-11-29): LekmodRuinEra10 = 10 Ancient / 15 later replaces 10 x era number in every ruin formula (receiveGoody, offer texts, trade amounts); caps unchanged; Gold totals rounded to 5 (LekmodRuinRound5); barbarian 50/50 per bucket
 
 GLUTTON (NEW) (PROMOTION_GLUTTON)
 ---------------------------------

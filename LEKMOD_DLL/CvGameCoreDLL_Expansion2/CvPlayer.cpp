@@ -8105,26 +8105,39 @@ bool CvPlayer::canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) 
 //	--------------------------------------------------------------------------------
 // LEKMOD 2026-10-17 (user): plain ruin rewards a bit smaller than trades.
 // Food ruin: 5 + 2.2 x era x capital population (was 7 + ...)
-static int LekmodRuinFood(int iEra, int iCapitalPop)
+// Era factor of ruin numbers, in tenths: Ancient 10, Classical and later 15 (LEKMOD_RUIN_ERA_BUCKETS; before: 10 x era number)
+static int LekmodRuinEra10(EraTypes eEra)
 {
-	return 5 + (int)(2.0 * iEra * 1.1 * iCapitalPop);
+#ifdef LEKMOD_RUIN_ERA_BUCKETS
+	return ((int)eEra <= 0) ? 10 : 15;
+#else
+	return ((int)eEra + 1) * 10;
+#endif
+}
+static int LekmodRuinRound5(int iValue)
+{
+	return ((iValue + 2) / 5) * 5;
+}
+static int LekmodRuinFood(int iEra10, int iCapitalPop)
+{
+	return 5 + (int)(2.0 * iEra10 / 10.0 * 1.1 * iCapitalPop);
 }
 
 // Culture ruin: turn x era - 3 (at least 1; user 2026-10-27, was - 2)
-static int LekmodRuinCulture(int iEra)
+static int LekmodRuinCulture(int iEra10)
 {
-	return std::max(1, GC.getGame().getElapsedGameTurns() * iEra - 3);
+	return std::max(1, GC.getGame().getElapsedGameTurns() * iEra10 / 10 - 3);
 }
 
 // Gold of the science ruin: not always there and not tied to the Science. A second value is mixed from the
 // offer's roll (so popup and result match): 40% no Gold, else 8-33 x era (rounded to 5, at most 60).
 // Average about 12 x era, as the old half-of-the-Science Gold.
-static int LekmodScienceRuinGold(int iRoll, int iEra)
+static int LekmodScienceRuinGold(int iRoll, int iEra10)
 {
 	const int iRoll2 = (iRoll * 613 + 271) % 1000;
 	if (iRoll2 < 400)
 		return 0;
-	const int iGold = (8 + (iRoll2 - 400) * 26 / 600) * iEra;
+	const int iGold = (8 + (iRoll2 - 400) * 26 / 600) * iEra10 / 10;
 	return std::min(60, ((iGold + 2) / 5) * 5);
 }
 
@@ -8430,8 +8443,8 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 
 	}
 
-	// Helper: era index (1=ancient, 2=classical, 3=medieval, ...)
-	const int iEra = (int)GetCurrentEra() + 1;
+	// Helper: era factor of the ruin numbers in tenths (LekmodRuinEra10: 10 Ancient, 15 later)
+	const int iEra = LekmodRuinEra10(GetCurrentEra());
 	// Amount shown in the reward popup for the era-scaled ruins below
 	int iEraRuinValue = 0;
 
@@ -8478,7 +8491,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 	// Faith era-turn: faith = turn * 2 * era, heal unit to full
 	if(kGoodyInfo.isFaithEraTurn())
 	{
-		int iFaithAmount = GC.getGame().getElapsedGameTurns() * 2 * iEra;
+		int iFaithAmount = GC.getGame().getElapsedGameTurns() * 2 * iEra / 10;
 		if(iFaithAmount > 0)
 		{
 			ChangeFaith(iFaithAmount);
@@ -8499,10 +8512,11 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 	// Gold era factor: base gold already applied above; add rand(1..10) * factor * era
 	if(kGoodyInfo.getGoldEraFactor() > 0)
 	{
-		int iEraGold = (1 + LekmodGoodyRand(10, "Goody Gold Era Rand")) * kGoodyInfo.getGoldEraFactor() * iEra;
+		int iEraGold = (1 + LekmodGoodyRand(10, "Goody Gold Era Rand")) * kGoodyInfo.getGoldEraFactor() * iEra / 10;
+		// Restate total gold in notification (base was set by the Gold block above); the total is rounded to 5
+		int iTotalGold = LekmodRuinRound5(kGoodyInfo.getGold() + iEraGold);
+		iEraGold = iTotalGold - kGoodyInfo.getGold();
 		GetTreasury()->ChangeGold(iEraGold);
-		// Restate total gold in notification (base was set by the Gold block above)
-		int iTotalGold = kGoodyInfo.getGold() + iEraGold;
 		iEraRuinValue = iTotalGold;
 #ifdef AUI_PLAYER_RECEIVE_GOODY_PLOT_MESSAGE_FOR_YIELD
 		ReportYieldFromKill(YIELD_GOLD, iTotalGold, pPlot->getX(), pPlot->getY(), iNumYieldBonuses);
@@ -8518,11 +8532,20 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 		{
 			UnitClassTypes eBarbClass = NO_UNITCLASS;
 			int iCurrentEra = (int)GetCurrentEra();
+#ifdef LEKMOD_RUIN_ERA_BUCKETS
+			// Ancient: Warrior or Archer; later: Spearman or Hand-Axe (50/50)
+			const bool bLekmodSecond = GC.getGame().getJonRandNum(2, "Goody Gold Barb Unit") == 1;
+			if(iCurrentEra == 0)
+				eBarbClass = (UnitClassTypes)GC.getInfoTypeForString(bLekmodSecond ? "UNITCLASS_ARCHER" : "UNITCLASS_WARRIOR", true);
+			else
+				eBarbClass = (UnitClassTypes)GC.getInfoTypeForString(bLekmodSecond ? "UNITCLASS_LEKMOD_HANDAXE" : "UNITCLASS_SPEARMAN", true);
+#else
 			if(iCurrentEra == 0)      eBarbClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_WARRIOR", true);
 			else if(iCurrentEra == 1) eBarbClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SWORDSMAN", true);
 			else if(iCurrentEra == 2) eBarbClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_KNIGHT", true);
 			else if(iCurrentEra == 3) eBarbClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_LANCER", true);
 			else                      eBarbClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_GATLINGGUN", true);
+#endif
 
 			if(eBarbClass != NO_UNITCLASS)
 			{
@@ -8548,7 +8571,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 	if(kGoodyInfo.isScienceEraRuin())
 	{
 		const int iScienceRoll = LekmodGoodyRand(1000, "Goody Science Era Rand");
-		int iX = (20 + iScienceRoll * 11 / 1000) * iEra;
+		int iX = (20 + iScienceRoll * 11 / 1000) * iEra / 10;
 		iX = std::min(iX, 90);
 		iEraRuinValue = iX;
 		// Science yield
@@ -9471,26 +9494,26 @@ static int LekmodRoundTo5(int iValue)
 // iGainForPay: the gain bought with a payment; revealing city-states and Mobility cost 25% less (user 2026-10-17).
 int CvPlayer::LekmodGetRuinTradeAmount(int iKind, bool bGain, int iRoll, int iGainForPay) const
 {
-	const int iEra = (int)GetCurrentEra() + 1;
+	const int iEra = LekmodRuinEra10(GetCurrentEra());	// era factor in tenths
 	if (!bGain)
 	{
 		const bool bCheap = (iGainForPay == 3 || iGainForPay == 4);
 		switch (iKind)
 		{
-		case 0: return (5 + iRoll * 4 / 1000) * iEra * (bCheap ? 3 : 4) / 4;
-		case 1: return LekmodRoundTo5((40 + iRoll * 31 / 1000) * iEra * (bCheap ? 3 : 4) / 4);
-		case 2: return (5 + iRoll * 4 / 1000) * iEra * (bCheap ? 3 : 4) / 4;
+		case 0: return (5 + iRoll * 4 / 1000) * iEra * (bCheap ? 3 : 4) / 40;
+		case 1: return LekmodRoundTo5((40 + iRoll * 31 / 1000) * iEra * (bCheap ? 3 : 4) / 40);
+		case 2: return (5 + iRoll * 4 / 1000) * iEra * (bCheap ? 3 : 4) / 40;
 		}
 	}
 	else
 	{
 		switch (iKind)
 		{
-		case 0: return LekmodRoundTo5((75 + iRoll * 31 / 1000) * iEra);
-		case 1: return (27 + iRoll * 11 / 1000) * iEra;
+		case 0: return LekmodRoundTo5((75 + iRoll * 31 / 1000) * iEra / 10);
+		case 1: return (27 + iRoll * 11 / 1000) * iEra / 10;
 		// Always more than the free Culture ruin, so the trade is never strictly worse, but small early
 		// (user 2026-10-27: 15 Culture on turn 5 was too much; was turn x era + 10-15 x era)
-		case 2: return std::max(1, GC.getGame().getElapsedGameTurns() * iEra - 3) * 5 / 4 + (2 + iRoll * 3 / 1000) * iEra;
+		case 2: return std::max(1, GC.getGame().getElapsedGameTurns() * iEra / 10 - 3) * 5 / 4 + (2 + iRoll * 3 / 1000) * iEra / 10;
 		}
 	}
 	return 0;
@@ -9683,7 +9706,7 @@ CvString CvPlayer::LekmodGetRuinOfferText(GoodyTypes eGoody, int iRoll, int iPay
 	{
 		return "";
 	}
-	const int iEra = (int)GetCurrentEra() + 1;
+	const int iEra = LekmodRuinEra10(GetCurrentEra());	// era factor in tenths
 	const int iTurn = GC.getGame().getElapsedGameTurns();
 
 	if (kGoodyInfo.isLekmodTrade())
@@ -9707,18 +9730,18 @@ CvString CvPlayer::LekmodGetRuinOfferText(GoodyTypes eGoody, int iRoll, int iPay
 	}
 	if (kGoodyInfo.isFaithEraTurn())
 	{
-		return GetLocalizedText("TXT_KEY_LEKMOD_RUIN_OFFER_FAITH_HEAL", iTurn * 2 * iEra);
+		return GetLocalizedText("TXT_KEY_LEKMOD_RUIN_OFFER_FAITH_HEAL", iTurn * 2 * iEra / 10);
 	}
 	if (kGoodyInfo.getGoldEraFactor() > 0)
 	{
-		int iGold = kGoodyInfo.getGold() + (1 + iRoll * 10 / 1000) * kGoodyInfo.getGoldEraFactor() * iEra;
+		int iGold = LekmodRuinRound5(kGoodyInfo.getGold() + (1 + iRoll * 10 / 1000) * kGoodyInfo.getGoldEraFactor() * iEra / 10);
 		if (kGoodyInfo.isEraBarbarianSpawn() && iGold >= 70)
 			return GetLocalizedText("TXT_KEY_LEKMOD_RUIN_OFFER_GOLD_BARBARIAN", iGold);
 		return GetLocalizedText("TXT_KEY_LEKMOD_RUIN_OFFER_GOLD", iGold);
 	}
 	if (kGoodyInfo.isScienceEraRuin())
 	{
-		int iX = std::min((20 + iRoll * 11 / 1000) * iEra, 90);
+		int iX = std::min((20 + iRoll * 11 / 1000) * iEra / 10, 90);
 		const int iScienceGold = LekmodScienceRuinGold(iRoll, iEra);
 		if (iScienceGold <= 0)
 			return GetLocalizedText("TXT_KEY_LEKMOD_RUIN_OFFER_SCIENCE_NO_GOLD", iX, 3 * iX);
