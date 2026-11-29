@@ -2320,7 +2320,8 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- fill + outline per tile (styles from EUI in Highlights.xml): worked by this city green, worked by another of your cities
 -- blue, workable but unworked cyan, blocked (enemy unit, blockade) red; tiles you don't own get nothing.
 -- (Rounds 1-7: dark/light fills, a soft outline, a fog experiment; see the changelog card.)
-local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
+-- Round 9 (user): no colour on worked tiles (the green looked bad); free tiles off-white (LekmodVacant*) instead of cyan.
+local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
 local function LekmodClearTileStyles()
 	for _, style in ipairs( LEKMOD_TILE_STYLES ) do
 		Events.ClearHexHighlightStyle( style );
@@ -2349,12 +2350,14 @@ function LekmodShadeOtherTiles( pCity )
 				elseif plot:IsVisibleEnemyUnit( iOwner ) then
 					kind = "Enemy";
 				else
-					kind = "Vacant";
+					kind = "LekmodVacant";
 				end
 			end
-			-- nil: the style's own colour (as EUI does)
-			Events.SerialEventHexHighlight( hex, true, nil, kind .. "Fill" );
-			Events.SerialEventHexHighlight( hex, true, nil, kind .. "Outline" );
+			-- nil: the style's own colour (as EUI does); worked tiles stay unmarked
+			if kind ~= "Worked" then
+				Events.SerialEventHexHighlight( hex, true, nil, kind .. "Fill" );
+				Events.SerialEventHexHighlight( hex, true, nil, kind .. "Outline" );
+			end
 		end
 	end
 end

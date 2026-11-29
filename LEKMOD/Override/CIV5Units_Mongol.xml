@@ -147882,7 +147882,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>City screen: colour the city's tiles</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT">
-			<Text>In the city screen, your tiles in the city's radius are coloured: green = worked by this city, blue = worked by another of your cities, cyan = free to work, red = blocked (enemy unit or blockade).</Text>
+			<Text>In the city screen, your tiles in the city's radius are coloured: blue = worked by another of your cities, white = free for this city to work, red = blocked (enemy unit or blockade); worked tiles stay as they are.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT">
 			<Text>Search...</Text>
