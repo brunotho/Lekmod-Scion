@@ -59,7 +59,8 @@ end
 
 -- LEKMOD: great person points with up to two decimals (trailing zeros dropped)
 function LekmodFormatGPPoints( fValue )
-	local s = string.format( "%.2f", fValue );
+	-- cut off like the game core (it keeps hundredths and drops the rest), not rounded
+	local s = string.format( "%.2f", math.floor( fValue * 100 + 0.000001 ) / 100 );
 	s = s:gsub( "0+$", "" ):gsub( "%.$", "" );
 	return s;
 end
