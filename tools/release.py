@@ -78,6 +78,11 @@ def check(version):
         problems.append("map lobby name in %s is not plain Lekmap Scion" % os.path.basename(MAP_LEAF))
     if not read(MAP_CHANGELOG).startswith("# Lekmap Scion %s " % version):
         problems.append("map/CHANGELOG.txt heading is not Lekmap Scion %s" % version)
+    # another mod's text keys as <Row> collide when that mod is installed and the game drops our whole text file
+    # (2026-11-29: a tester's EUI defined TXT_KEY_EUI_BUILT_IN_X_CITIES; every Lekmod text showed as a raw key)
+    foreign = sorted(set(re.findall(r'<Row Tag="(TXT_KEY_EUI_[A-Z0-9_]*)"', re.sub(r"<!--.*?-->", "", read(TEXTS), flags=re.S))))
+    if foreign:
+        problems.append("text rows with another mod's prefix (use Replace or drop them): %s" % ", ".join(foreign))
     return problems
 
 

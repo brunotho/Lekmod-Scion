@@ -897,7 +897,8 @@ An attempted fix, not yet confirmed in multiplayer games.
 EUI BUILDING TOOLTIPS
 ---------------------
 Tags: bugfix, ui
-- Dev: with EUI, building tooltips (also in the tech tree) showed a raw "TXT_KEY_EUI_..." line; fixed on 2026-11-26, then EUI support was dropped the same day (the texts stay in CIV5Units_Mongol.xml, unused)
+- Dev: with EUI, building tooltips (also in the tech tree) showed a raw "TXT_KEY_EUI_..." line; fixed on 2026-11-26, then EUI support was dropped the same day
+- Dev: (2026-11-29, tester report) with a newer EUI installed every Lekmod text showed as a raw TXT_KEY (civ names in the civ list etc.): our text file added three TXT_KEY_EUI_* rows that this EUI defines itself, and the duplicate made the game drop the whole file; the rows are removed (unused since EUI support was dropped) and release.py check refuses such rows
 - Dev: EUI 1.28 uses TXT_KEY_EUI_BUILT_IN_X_CITIES, TXT_KEY_EUI_WONDER_BUILT_BY and TXT_KEY_EUI_UNKNOWN_CITY but ships no texts for them; added to CIV5Units_Mongol.xml; the BUILT_IN_X_CITIES line (on every building) is removed from our EUI_tooltip_library copy (user, 2026-11-26: limited buildings have LekmodEmpireLimitLine). The other undefined keys in EUI_tooltip_library are Beyond Earth paths
 
 TECH TREE: BUILDINGS WITH TWO TECHS

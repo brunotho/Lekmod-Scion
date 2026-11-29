@@ -120495,16 +120495,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_BELIEF_PENDING_TT">
 			<Text>[COLOR_NEGATIVE_TEXT]A belief pick is waiting.[ENDCOLOR][NEWLINE]Until you pick, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE][ICON_RESEARCH] Science keeps running.[NEWLINE]Upkeep is still paid, and cities working too little Food still starve.[NEWLINE][NEWLINE]If the pick opened in the last 30 seconds of a timed turn (Faith for a pantheon, a Great Prophet used), this turn is spared.[NEWLINE][NEWLINE]Beliefs another player picked this turn are still open to you until the turn ends.[NEWLINE][NEWLINE]A pantheon: click here to choose it.</Text>
 		</Row>
-		<!-- LEKMOD: texts EUI's tooltip library uses but EUI 1.28 doesn't ship (shown as raw keys in building tooltips) -->
-		<Row Tag="TXT_KEY_EUI_BUILT_IN_X_CITIES">
-			<Text>Built in {1_Num} of your cities, {2_Num} in production.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_EUI_WONDER_BUILT_BY">
-			<Text>Built by {1_Player} in {2_City}.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_EUI_UNKNOWN_CITY">
-			<Text>an unknown city</Text>
-		</Row>
+		<!-- LEKMOD (2026-11-29): the three TXT_KEY_EUI_* rows (BUILT_IN_X_CITIES, WONDER_BUILT_BY, UNKNOWN_CITY) were removed:
+		     nothing of ours uses them since EUI support was dropped, and a newer EUI defines them itself, so the duplicate
+		     insert made the game drop this whole text file (every Lekmod text showed as a raw TXT_KEY). Never add
+		     <Row> texts with another mod's prefix (TXT_KEY_EUI_ ...). -->
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_MONUMENTS_OF_THE_PEOPLE">
 			<Text>Monuments of the People</Text>
 		</Row>
