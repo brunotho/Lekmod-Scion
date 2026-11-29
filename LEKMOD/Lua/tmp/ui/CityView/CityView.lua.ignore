@@ -2317,23 +2317,31 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- LEKMOD (user, 2026-11-29; Lek Options "City screen: shade other tiles"): tiles in the city's radius that this city
 -- can't work right now (another of your cities works them, someone else owns them, or nobody does) are lightly darkened
 local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";
+local LEKMOD_OWN_TILES_STYLE = "LekmodCityOwnTiles";	-- outline around the city's own tiles (one border around the group)
 function LekmodShadeOtherTiles( pCity )
 	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
+	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
 	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
 		return;
 	end
 	local iTeam = Game.GetActiveTeam();
-	for i = 1, pCity:GetNumCityPlots() - 1 do
+	for i = 0, pCity:GetNumCityPlots() - 1 do
 		local plot = pCity:GetCityIndexPlot( i );
 		if plot ~= nil and plot:IsRevealed( iTeam, false ) then
+			local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
 			local pWorking = plot:GetWorkingCity();
-			if pWorking == nil or pWorking:GetOwner() ~= pCity:GetOwner() or pWorking:GetID() ~= pCity:GetID() then
-				Events.SerialEventHexHighlight( ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) ), true, nil, LEKMOD_OTHER_TILE_STYLE );	-- nil: the style's own color (as EUI does)
+			if i == 0 or (pWorking ~= nil and pWorking:GetOwner() == pCity:GetOwner() and pWorking:GetID() == pCity:GetID()) then
+				Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OWN_TILES_STYLE );
+			else
+				Events.SerialEventHexHighlight( hex, true, nil, LEKMOD_OTHER_TILE_STYLE );	-- nil: the style's own color (as EUI does)
 			end
 		end
 	end
 end
-Events.SerialEventExitCityScreen.Add( function() Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE ); end );
+Events.SerialEventExitCityScreen.Add( function()
+	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
+	Events.ClearHexHighlightStyle( LEKMOD_OWN_TILES_STYLE );
+end );
 
 -------------------------------------------------
 function DoTestViewingModeOnly(controlTable)

@@ -810,8 +810,8 @@ Weight: minor
 CITY SCREEN: TILES OF OTHER CITIES SHADED
 -----------------------------------------
 Tags: ui
-- Added: in the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker (Lek Options, on by default)
-- Dev: user 2026-11-29 (New Specs 24); CityView.lua LekmodShadeOtherTiles from UpdateWorkingHexes, highlight style LekmodCityOtherTile in Highlights.xml (FilledHex, a dark gray veil 70,70,70 at alpha 115; first black at alpha 85, which only darkened and looked off on bright terrain, user; fills can't desaturate, gray pulls colors toward gray), cleared on leaving the city screen; option LEK_UiCityTileShade
+- Added: in the city screen, tiles in the city's radius that this city can't work right now (another of your cities works them, someone else owns them, or nobody does) are drawn a little darker, and the city's own tiles have an outline (Lek Options, on by default)
+- Dev: user 2026-11-29 (New Specs 24); CityView.lua LekmodShadeOtherTiles from UpdateWorkingHexes, highlight style LekmodCityOtherTile in Highlights.xml (FilledHex, a dark gray veil 70,70,70 at alpha 115; first black at alpha 85, which only darkened and looked off on bright terrain, user; fills can't desaturate, gray pulls colors toward gray); round 3 (user: distinction still not clear): a light outline around the city's own tiles (SplineBorder style LekmodCityOwnTiles, 255,255,235 at alpha 190) and a darker, less gray veil (25,25,25 at alpha 105), cleared on leaving the city screen; option LEK_UiCityTileShade
 
 OPTIONS: HOTKEYS TAB
 --------------------

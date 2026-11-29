@@ -23,7 +23,9 @@
 	<!-- LEKMOD (user, 2026-11-29): city screen, tiles in the city's radius that this city doesn't work from (CityView.lua).
 	     A dark gray veil: a fill can only blend a color over the terrain, and gray pulls colors toward gray (less
 	     saturated) as well as darker; plain black only darkened them (looked off on bright terrain) -->
-	<style name="LekmodCityOtherTile" type="FilledHex" width="1" color="70,70,70,115"/>
+	<style name="LekmodCityOtherTile" type="FilledHex" width="1" color="25,25,25,105"/>
+	<!-- LEKMOD (2026-11-29, round 3): outline around the tiles this city works from (CityView.lua) -->
+	<style name="LekmodCityOwnTiles" type="SplineBorder" width="6" texture="spline_border_contour2.dds" color="255,255,235,190"/>
 
 	<!-- HB Air Unit styles -->
 
