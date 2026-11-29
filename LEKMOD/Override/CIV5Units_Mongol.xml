@@ -145755,7 +145755,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
-			<Text>Requires Honor.[NEWLINE][NEWLINE]Land ranged units (also mounted) built in the city: +15% [ICON_PRODUCTION] Production and +15 Experience.</Text>
+			<Text>Requires Honor.[NEWLINE][NEWLINE]+15% [ICON_PRODUCTION] Production towards land ranged units (also mounted).[NEWLINE]+15 XP for land ranged units (also mounted).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE"> 
 			<Text>

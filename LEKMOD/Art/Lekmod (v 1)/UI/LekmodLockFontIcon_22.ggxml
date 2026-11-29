@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <glyphgen>
-    <textures width="22" height="22">
-        <texture name="" src="LekmodLockFontIcon.dds" allowcolor="1" alloweffects="1" inuse="1" />
+    <textures width="186" height="186">
+        <texture name="" src="FontIcons.dds" allowcolor="1" alloweffects="1" inuse="1" />
     </textures>
     <styles count="1">
         <style name="">
@@ -11,7 +11,7 @@
         </style>
     </styles>
     <glyphs fudgeadv="0" ascadj="-6" spacing="0" count="1" height="0" ascent="0" descent="0">
-        <glyph ch="1" u="0" v="0" width="22" height="22" a="0" b="22" c="0" originx="0" originy="22" />
+        <glyph ch="1" u="160" v="64" width="16" height="16" a="0" b="16" c="0" originx="0" originy="16" />
     </glyphs>
     <imports />
     <toolonly>

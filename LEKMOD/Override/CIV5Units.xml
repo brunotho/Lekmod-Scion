@@ -108451,23 +108451,13 @@
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FOOD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<FeatureType>FEATURE_MESA</FeatureType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MESA</FeatureType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_FAITH</YieldType>
-			<Yield>1</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_POTOSI</FeatureType>
@@ -293791,6 +293781,12 @@
 			<Where BuildingType="BUILDING_GEMCUTTER" YieldType="YIELD_CULTURE"/>
 			<Set Yield="2"/>
 		</Update>
+		<!-- user, 2026-11-29: the Great Library gets +2 Culture -->
+		<Row>
+			<BuildingType>BUILDING_GREAT_LIBRARY</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>2</Yield>
+		</Row>
 	</Building_YieldChanges>
 	<Building_ResourceYieldChanges>
 		<Delete BuildingType="BUILDING_REFINERY" ResourceType="RESOURCE_OIL" YieldType="YIELD_GOLD"/>

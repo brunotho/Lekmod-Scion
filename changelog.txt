@@ -801,7 +801,7 @@ Weight: minor
 - Changed: the Diplomacy list (top right) shows each City-State's active quests as icons next to its name, as under its city banner
 - Changed: in the civilization list (Single Player), the unique unit, building and improvement icons show their own tooltips (before, every icon showed the ability's)
 - Changed: the Great Person list shows the turns until each Great Person appears (the points per turn are in the tooltip); its cities are ordered by who gets the Great Person first, the older city first on a tie
-- Dev: 2026-11-29 (user): GPList.lua; the turns formula is now ceil(missing / rate) (it showed "--" when exactly one turn of points was missing); the trade route tooltip has colored Sender / Receiver headers instead of "=== ... ===" (wrapped for long names), "(you don't have)" on gray hint sections, "Coastal origin" instead of "Route starts in a coastal city"; then (user, same day) "=== Sender ===" / "=== Receiver ===" headers with the city on the next line, dashed lines between the sections, item names no longer green (only the total); the Great Person list is a table: City | Turns (plain number) | Progress (a scalable bar; the 214 px meter texture ran over the turns); later the same day: the "Turns" header uses the game's own TXT_KEY_TURNS (a new key needs a full restart and showed raw), the trade preview drops its intro line for routes between two players and lists every building, policy and belief that can add to the route, owned ones white with their yield and missing ones gray (no "(you don't have)" headings), the city screen counts the yield icons when deciding whether a building's yields need their own line (cityscreen_17: the Palace's yields ran under its picture), the Palace tooltip has no "Per empire" line; then: the Great Person list shows points with up to two decimals like the city screen (it rounded the rate down), the Great General and Great Admiral bars show their points in the bar, the trade preview strips color tags and the marker star from names (East India Company's cyan "*" ended the gray), Future Tech keeps its effect text in the tech tree tooltip (no unlock icons show them; flavor line removed), the Temple of Artemis tooltip no longer repeats its yields and Great Engineer point, the "can't be moved out" lines use a smaller padlock font icon ([ICON_LEKMOD_LOCK], art_sources/tools/build_lock_font_icon.py; the base glyph can't be read from the archives, so it is drawn)
+- Dev: 2026-11-29 (user): GPList.lua; the turns formula is now ceil(missing / rate) (it showed "--" when exactly one turn of points was missing); the trade route tooltip has colored Sender / Receiver headers instead of "=== ... ===" (wrapped for long names), "(you don't have)" on gray hint sections, "Coastal origin" instead of "Route starts in a coastal city"; then (user, same day) "=== Sender ===" / "=== Receiver ===" headers with the city on the next line, dashed lines between the sections, item names no longer green (only the total); the Great Person list is a table: City | Turns (plain number) | Progress (a scalable bar; the 214 px meter texture ran over the turns); later the same day: the "Turns" header uses the game's own TXT_KEY_TURNS (a new key needs a full restart and showed raw), the trade preview drops its intro line for routes between two players and lists every building, policy and belief that can add to the route, owned ones white with their yield and missing ones gray (no "(you don't have)" headings), the city screen counts the yield icons when deciding whether a building's yields need their own line (cityscreen_17: the Palace's yields ran under its picture), the Palace tooltip has no "Per empire" line; then: the Great Person list shows points with up to two decimals like the city screen (it rounded the rate down), the Great General and Great Admiral bars show their points in the bar, the trade preview strips color tags and the marker star from names (East India Company's cyan "*" ended the gray), Future Tech keeps its effect text in the tech tree tooltip (no unlock icons show them; flavor line removed), the Temple of Artemis tooltip no longer repeats its yields and Great Engineer point, the "can't be moved out" lines use a smaller padlock font icon ([ICON_LEKMOD_LOCK], art_sources/tools/build_lock_font_icon.py); then (user) the same lock as on the Great Work slots: the base glyph drawn at 16 px by a ggxml that points at the game's FontIcons.dds with a scaled sheet size
 - Changed: the Police Station needs Scientific Theory (was Electricity)
 - Removed: the Great Person and Golden Age focus buttons in the city screen (cities already set to them keep that focus until you pick another)
 - Dev: user 2026-11-28 (no setting); GPFocusButton / GoldenAgePointsFocusButton hidden in both CityView layouts
@@ -1428,7 +1428,7 @@ Tags: world wonders, wonders
 - Changed: +3 Production, +3 Gold, +3 Culture (was +1 Culture) and +1 Great Engineer point
 - Removed: +15% Growth in the city; +1 Faith from worked Camps
 - Dev: during development its +15% Production also covered naval ranged units and submarines
-- Dev: its tooltip no longer repeats the yields and the Great Engineer point the tooltip already lists above (user, 2026-11-29)
+- Dev: its tooltip no longer repeats the yields and the Great Engineer point the tooltip already lists above; Production and XP lines in the Barracks style (user, 2026-11-29)
 
 ZIMBABWE (BUILDING_STONE_MASON)
 -------------------------------
@@ -1581,7 +1581,7 @@ NATURAL WONDERS
 Tags: tiles and resources
 - Changed: King Solomon's Mines: 6 -> 5 Production
 - Changed: Lake Victoria: no longer yields 2 Gold (6 Food)
-- Changed: Grand Mesa: 1 Food 3 Production 1 Culture 1 Faith (was 3 Food 3 Production 3 Gold)
+- Changed: Grand Mesa: 3 Production 3 Culture (was 3 Food 3 Production 3 Gold)
 - Changed: Cerro de Potosi: 1 Production 5 Gold (was 10 Gold); tiles next to it yield +1 Gold
 - Changed: Barringer Crater: 2 Production 3 Science (was 2 Production 3 Gold 5 Science); +4 Science when worked by a city with a Library
 - Changed: El Dorado: 4 Culture 4 Gold (was 5 Culture); the first player to discover it gets 100 Gold per era (was 150 Gold before difficulty scaling)
@@ -2483,6 +2483,7 @@ GREAT LIBRARY (BUILDING_GREAT_LIBRARY)
 --------------------------------------
 Tags: world wonders, tourism, wonders
 - Removed: its own Science
+- Changed: +2 Culture (was +1)
 - Changed: each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 
 MACHU PICCHU (BUILDING_MACHU_PICHU)
@@ -2494,7 +2495,7 @@ Tags: world wonders, wonders
 WORLD WONDER CULTURE
 --------------------
 Tags: world wonders, wonders
-- Removed: the +1 Culture of every world wonder that had exactly 1 (except Stonehenge): Great Library, Pyramids, Mausoleum of Halicarnassus, Great Lighthouse, Hanging Gardens, Terracotta Army, Oracle, Petra, Great Wall, Colossus, Chichen Itza, Althing, Alhambra, Sistine Chapel, Forbidden Palace, Leaning Tower of Pisa, Himeji Castle, Porcelain Tower, Taj Mahal, Big Ben, Brandenburg Gate, Eiffel Tower, Statue of Liberty, Kremlin, Pentagon
+- Removed: the +1 Culture of every world wonder that had exactly 1 (except Stonehenge and the Great Library): Pyramids, Mausoleum of Halicarnassus, Great Lighthouse, Hanging Gardens, Terracotta Army, Oracle, Petra, Great Wall, Colossus, Chichen Itza, Althing, Alhambra, Sistine Chapel, Forbidden Palace, Leaning Tower of Pisa, Himeji Castle, Porcelain Tower, Taj Mahal, Big Ben, Brandenburg Gate, Eiffel Tower, Statue of Liberty, Kremlin, Pentagon
 - Removed: the +2 Culture of France's own Eiffel Tower too (user, 2026-11-28)
 - Dev: New Specs 22 (2026-11-28); Building_YieldChanges deletes in the "New Specs 22" block at the end of CIV5Units.xml
 
