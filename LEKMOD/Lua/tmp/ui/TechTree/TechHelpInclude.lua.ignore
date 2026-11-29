@@ -67,6 +67,10 @@ function GetHelpTextForTech( iTechID )
 
 	-- LEKMOD (2026-11-27, user): no pre-written help text: it only described the unlocks in old flavor text (and was
 	-- outdated); the tech tree shows the unlocks as icons. Name, cost and "Leads to" are enough.
+	-- Future Tech has no unlock icons, so its effects stay in the tooltip (user, 2026-11-29)
+	if pTechInfo.Type == "TECH_FUTURE_TECH" and pTechInfo.Help ~= nil then
+		strHelpText = strHelpText .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( pTechInfo.Help );
+	end
 	
 	return strHelpText;
 end

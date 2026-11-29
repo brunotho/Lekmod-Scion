@@ -462,9 +462,17 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			end
 		end
 	end
-	local function BuildingName(entry) return Locale.Lookup(entry.BuildingInfo.Description) end
-	local function PolicyName(entry) return Locale.Lookup(entry.PolicyInfo.Description) end
-	local function BeliefName(entry) return Locale.Lookup(entry.BeliefInfo.ShortDescription or entry.BeliefInfo.Description) end
+	-- names without their own color tags and marker star (East India Company's cyan "*" ended the gray; user, 2026-11-29)
+	local function PlainName(text)
+		text = string.gsub(text or "", "%[COLOR_[%w_]+%]%s*%*%s*%[ENDCOLOR%]", "")
+		text = string.gsub(text, "%[COLOR_[%w_]+%]", "")
+		text = string.gsub(text, "%[ENDCOLOR%]", "")
+		text = string.gsub(text, "%s*%*$", "")
+		return (string.gsub(text, "^%s*(.-)%s*$", "%1"))
+	end
+	local function BuildingName(entry) return PlainName(Locale.Lookup(entry.BuildingInfo.Description)) end
+	local function PolicyName(entry) return PlainName(Locale.Lookup(entry.PolicyInfo.Description)) end
+	local function BeliefName(entry) return PlainName(Locale.Lookup(entry.BeliefInfo.ShortDescription or entry.BeliefInfo.Description)) end
 
 	if anyBase or hasDetails then
 		lines[#lines + 1] = SEP

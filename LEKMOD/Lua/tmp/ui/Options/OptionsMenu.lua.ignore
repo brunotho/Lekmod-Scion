@@ -133,6 +133,7 @@ g_LekmodUiPieces = {
     { "LEK_UiAircraftArc", "LekmodUiAircraftCheckbox" },
     { "LEK_UiCityScreen", "LekmodUiCityScreenCheckbox" },
     { "LEK_UiCityProdList", "LekmodUiCityProdCheckbox" },
+    { "LEK_UiTechTreeDirect", "LekmodUiTechTreeCheckbox" },
 }
 function LekmodApplyBaseUiState()
     local bBase = Controls.LekmodBaseUICheckbox:IsChecked()

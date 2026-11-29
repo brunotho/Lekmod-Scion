@@ -117330,6 +117330,11 @@
 			<IconMapping>1</IconMapping> 
 			<IconFontTexture>ICON_FONT_TEXTURE_OBSIDIAN</IconFontTexture> 
 		</Row>
+		<Row>
+			<IconName>ICON_LEKMOD_LOCK</IconName>
+			<IconMapping>1</IconMapping>
+			<IconFontTexture>ICON_FONT_TEXTURE_LEKMOD_LOCK</IconFontTexture>
+		</Row>
 		<Row> 
 			<IconName>ICON_RES_MAIZE</IconName> 
 			<IconMapping>1</IconMapping> 
@@ -121073,6 +121078,11 @@
 		<Row> 
 			<IconFontTexture>ICON_FONT_TEXTURE_OBSIDIAN</IconFontTexture> 
 			<IconFontTextureFile>ObsidianFontIcon_22</IconFontTextureFile> 
+		</Row>
+		<!-- LEKMOD (2026-11-29): a smaller padlock for tooltip lines (art_sources/tools/build_lock_font_icon.py) -->
+		<Row>
+			<IconFontTexture>ICON_FONT_TEXTURE_LEKMOD_LOCK</IconFontTexture>
+			<IconFontTextureFile>LekmodLockFontIcon_22</IconFontTextureFile>
 		</Row>
 		<Row> 
 			<IconFontTexture>ICON_FONT_TEXTURE_MAIZE</IconFontTexture> 
@@ -293739,7 +293749,6 @@
 	<!-- LEKMOD: New Specs 22 (2026-11-28): world wonders lose their flat +1 Culture; Machu Picchu, Gemcutter, Oil Refinery,
 	     England's Fulling Mill. After every earlier block, so these values win. -->
 	<Building_YieldChanges>
-		<Delete BuildingType="BUILDING_STONEHENGE" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_GREAT_LIBRARY" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_PYRAMID" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_MAUSOLEUM_HALICARNASSUS" YieldType="YIELD_CULTURE"/>

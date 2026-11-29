@@ -119,7 +119,7 @@ function UpdateDisplay()
 						bWriterFound = true;
 					end		
 							
-					iProgress = pCity:GetSpecialistGreatPersonProgress(iSpecialistIndex);	
+					iProgress = pCity:GetSpecialistGreatPersonProgressTimes100(iSpecialistIndex) / 100;	
 					if(iProgress>0) then 
 						instance.Button:RegisterCallback( Mouse.eLClick, OnCityClick );
 						instance.Button:RegisterCallback( Mouse.eRClick, OnCityRClick );
@@ -156,7 +156,7 @@ function UpdateDisplay()
 						else
 							strTurns = "--";
 						end
-						strProgress = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_GPLIST_TT", iRate, iProgress, iThreshold );
+						strProgress = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_GPLIST_TT", LekmodFormatGPPoints( iRate ), LekmodFormatGPPoints( iProgress ), iThreshold );
 
 						sortEntry.turns = iNumTurns;
 						-- ties: the city founded first gets its Great Person first (cities are processed in that order)
@@ -184,6 +184,8 @@ function UpdateDisplay()
 	Controls.GGMeter:SetToolTipString( GGString );
 	Controls.GGLabel:SetToolTipString( GGString );
 	Controls.GGMeter:SetPercent( fProgress / fThreshold );
+	-- LEKMOD (user, 2026-11-29): the points stand in the bar next to the name (were only in the tooltip)
+	Controls.GGLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_GG_PROGRESS" ) .. ":  " .. fProgress .. " / " .. fThreshold );
 	
 	
 	local fProgress  = pPlayer:GetNavalCombatExperience();
@@ -192,6 +194,7 @@ function UpdateDisplay()
 	Controls.GAMeter:SetToolTipString( GGString );
 	Controls.GALabel:SetToolTipString( GGString );
 	Controls.GAMeter:SetPercent( fProgress / fThreshold );
+	Controls.GALabel:SetText( Locale.ConvertTextKey( "TXT_KEY_GA_PROGRESS" ) .. ":  " .. fProgress .. " / " .. fThreshold );
 
 	Controls.ArtistStack:SortChildren( SortFunction );
 	Controls.EngineerStack:SortChildren( SortFunction );
@@ -234,7 +237,7 @@ function checkIfGP(player)
 	for pCity in player:Cities() do
 		for pSpecialistInfo in GameInfo.Specialists() do	
 			local iSpecialistIndex =  pSpecialistInfo.ID;			
-			local iProgress = pCity:GetSpecialistGreatPersonProgress(iSpecialistIndex);	
+			local iProgress = pCity:GetSpecialistGreatPersonProgressTimes100(iSpecialistIndex) / 100;	
 			if(iProgress>0) then
 				return true;
 			end
@@ -248,7 +251,7 @@ end
 --check if player has any of a specific Specialist being built
 function checkIfSpecialist(player, specialist, city) 
 	local iSpecialistIndex =  specialist.ID;			
-	local iProgress = city:GetSpecialistGreatPersonProgress(iSpecialistIndex);	
+	local iProgress = city:GetSpecialistGreatPersonProgressTimes100(iSpecialistIndex) / 100;	
 	if(iProgress>0) then
 		return true;
 	end
@@ -258,6 +261,13 @@ end
 -------------------------------------------------
 -------------------------------------------------
 --given a city and GP, returns the progress per turn
+-- LEKMOD: great person points with up to two decimals (trailing zeros dropped), as in the city screen
+function LekmodFormatGPPoints( fValue )
+	local s = string.format( "%.2f", fValue );
+	s = s:gsub( "0+$", "" ):gsub( "%.$", "" );
+	return s;
+end
+
 function getRateOfChange(city, specialistInfo, player)
 	local iCount = city:GetSpecialistCount( specialistInfo.ID );
 	local iGPPChange = specialistInfo.GreatPeopleRateChange * iCount * 100;
@@ -305,7 +315,8 @@ function getRateOfChange(city, specialistInfo, player)
 		local iMod = iPlayerMod + iCityMod + iGoldenAgeMod;
 		iGPPChange = (iGPPChange * (100 + iMod)) / 100;
 		
-		return math.floor(iGPPChange/100);
+		-- LEKMOD (user, 2026-11-29): with decimals, like the city screen (was rounded down)
+		return iGPPChange / 100;
 	else
 		return 0;
 	end

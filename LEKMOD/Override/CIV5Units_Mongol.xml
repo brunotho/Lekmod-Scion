@@ -60686,7 +60686,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CO_CLICK_TO_MOVE_TT"> 
-			<Text>Left click a Great Work, then left click another slot to move it there.[NEWLINE]Shift + left click picks several Great Works; then left click a building to move them into its empty slots (as many as fit).[NEWLINE][NEWLINE][ICON_LOCKED] Great Works in the locked slots of some wonders can't be moved out.</Text>
+			<Text>Left click a Great Work, then left click another slot to move it there.[NEWLINE]Shift + left click picks several Great Works; then left click a building to move them into its empty slots (as many as fit).[NEWLINE][NEWLINE][ICON_LEKMOD_LOCK] Great Works in the locked slots of some wonders can't be moved out.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CO_CLICK_TO_VIEW"> 
 			<Text>
@@ -135595,7 +135595,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_FUTURE_TECH_HELP"> 
 			<Text>
-				Who knows what the future holds?[NEWLINE][NEWLINE]A repeating technology. Each time it is researched:[NEWLINE]+20% [ICON_STRENGTH] Combat Strength for all units.[NEWLINE]+20% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_TOURISM] Tourism in all cities.[NEWLINE][NEWLINE]It also increases your score.
+				A repeating technology. Each time it is researched:[NEWLINE]+20% [ICON_STRENGTH] Combat Strength for all units.[NEWLINE]+20% [ICON_FOOD] Food, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold, [ICON_CULTURE] Culture and [ICON_TOURISM] Tourism in all cities.[NEWLINE][NEWLINE]It also increases your score.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_FUTURE_TECH_QUOTE"> 
@@ -144427,7 +144427,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ALHAMBRA_HELP"> 
-			<Text>All newly-trained non-air units in this city receive the [COLOR_POSITIVE_TEXT]Drill I[ENDCOLOR] promotion.[NEWLINE]A free Castle in the city.[NEWLINE][NEWLINE]+10% [ICON_CULTURE] Culture in the city for each Great Work in its 3 slots.[NEWLINE][ICON_LOCKED] Great Works placed here can't be moved out again.</Text>
+			<Text>All newly-trained non-air units in this city receive the [COLOR_POSITIVE_TEXT]Drill I[ENDCOLOR] promotion.[NEWLINE]A free Castle in the city.[NEWLINE][NEWLINE]+10% [ICON_CULTURE] Culture in the city for each Great Work in its 3 slots.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ALHAMBRA_QUOTE"> 
 			<Text>
@@ -144554,7 +144554,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_COLOSSUS_HELP"> 
 			<Text>
-				Must be built on the coast.[NEWLINE]+1 trade route slot, and a Cargo Ship appears.[NEWLINE]Trade routes other civs send to this city give you +2 [ICON_GOLD] Gold and their owner +1 [ICON_GOLD] Gold.[NEWLINE]When built: +30 [ICON_INFLUENCE] Influence with the closest coastal city-state you are at peace with.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Great Work slot filled: +4 [ICON_GOLD] Gold.[NEWLINE][ICON_LOCKED] Great Works placed here can't be moved out again.
+				Must be built on the coast.[NEWLINE]+1 trade route slot, and a Cargo Ship appears.[NEWLINE]Trade routes other civs send to this city give you +2 [ICON_GOLD] Gold and their owner +1 [ICON_GOLD] Gold.[NEWLINE]When built: +30 [ICON_INFLUENCE] Influence with the closest coastal city-state you are at peace with.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Great Work slot filled: +4 [ICON_GOLD] Gold.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_COLOSSUS_QUOTE"> 
@@ -144618,7 +144618,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_FORBIDDEN_PALACE_HELP"> 
-			<Text>Requires Patronage.[NEWLINE]Grants 2 additional Delegates in the World Congress (3 from the Atomic Era).[NEWLINE]-10% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities.[NEWLINE][NEWLINE]All 5 Great Work slots filled: +9 [ICON_RESEARCH] Science, +9 [ICON_CULTURE] Culture, +9 [ICON_GOLD] Gold and +9 [ICON_TOURISM] Tourism on the city tile.[NEWLINE][ICON_LOCKED] Great Works placed here can't be moved out again.</Text>
+			<Text>Requires Patronage.[NEWLINE]Grants 2 additional Delegates in the World Congress (3 from the Atomic Era).[NEWLINE]-10% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied Cities.[NEWLINE][NEWLINE]All 5 Great Work slots filled: +9 [ICON_RESEARCH] Science, +9 [ICON_CULTURE] Culture, +9 [ICON_GOLD] Gold and +9 [ICON_TOURISM] Tourism on the city tile.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_GLOBE_THEATER_HELP"> 
 			<Text>
@@ -144711,7 +144711,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HAGIA_SOPHIA_HELP"> 
-			<Text>A free Great Prophet appears.[NEWLINE][NEWLINE]All 3 Great Work slots filled: +10 [ICON_PEACE] Faith.[NEWLINE][ICON_LOCKED] Great Works placed here can't be moved out again.</Text>
+			<Text>A free Great Prophet appears.[NEWLINE][NEWLINE]All 3 Great Work slots filled: +10 [ICON_PEACE] Faith.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HANGINGGARDENS_DESC"> 
 			<Text>
@@ -144730,7 +144730,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HANGING_GARDEN_HELP"> 
 			<Text>
-				Requires Tradition.[NEWLINE]Provides a free Garden in the city.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Both Great Work slots filled: +2 [ICON_FOOD] Food.[NEWLINE][ICON_LOCKED] Great Works placed here can't be moved out again.
+				Requires Tradition.[NEWLINE]Provides a free Garden in the city.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Both Great Work slots filled: +2 [ICON_FOOD] Food.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_HIMEJICASTLE_DESC"> 
@@ -145657,7 +145657,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_SISTINE_CHAPEL_HELP"> 
-			<Text>+20% [ICON_CULTURE] Culture in all cities.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Great Works in this wonder yield double.[NEWLINE][ICON_LOCKED] Great Works placed here can't be moved out again.</Text>
+			<Text>+20% [ICON_CULTURE] Culture in all cities.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Great Works in this wonder yield double.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUEOFLIBERTY_DESC"> 
 			<Text>
@@ -145755,7 +145755,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_HELP"> 
-			<Text>Requires Honor.[NEWLINE][NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_GOLD] Gold and +3 [ICON_CULTURE] Culture in the city.[NEWLINE]+1 [ICON_GREAT_PEOPLE] Great Engineer point per turn.[NEWLINE][NEWLINE]Land ranged units (also mounted) built in the city: +15% [ICON_PRODUCTION] Production and +15 Experience.</Text>
+			<Text>Requires Honor.[NEWLINE][NEWLINE]Land ranged units (also mounted) built in the city: +15% [ICON_PRODUCTION] Production and +15 Experience.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_TEMPLE_ARTEMIS_QUOTE"> 
 			<Text>
@@ -147857,6 +147857,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT">
 			<Text>The city screen lists everything the city can make on the left, with turns and Gold and Faith prices.[NEWLINE]Click an item to add it behind the current production; Shift+click replaces the queue; click a price to buy.[NEWLINE]Drag a queue entry to move it.[NEWLINE][NEWLINE]Off: the base game's production panel and production window.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE">
+			<Text>Research: open the tech tree</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE_TT">
+			<Text>Clicking the research panel in the top left corner opens the full tech tree.[NEWLINE][NEWLINE]Off: it opens the base game's list of technologies you can research now.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN">
 			<Text>City screen: specialists</Text>
 		</Row>
@@ -148517,7 +148523,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[ICON_GREAT_WORK] All {1_Num} slots filled: {2_Yields} in every city</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_GWFX_LOCKED">
-			<Text>[ICON_LOCKED] Great Works placed here can't be moved out again</Text>
+			<Text>[ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PRODMOD_FILLED_GREAT_WORKS">
 			<Text>[NEWLINE][ICON_BULLET]Great Works in wonders: {1_Num}%</Text>

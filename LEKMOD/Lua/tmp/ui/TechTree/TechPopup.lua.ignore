@@ -58,6 +58,15 @@ end
 -------------------------------------------------
 -- On Display
 -------------------------------------------------
+-- LEKMOD: Lek Options interface settings (on unless switched off; "Base UI" turns them all off), as in CityView
+local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+function LekmodUiOption( key )
+	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+		return false;
+	end
+	return g_LekmodEuiStyleOptions.GetValue( key ) ~= 0;
+end
+
 function OnDisplay(popupInfo)
 
     --If popup type isn't choose tech, exit
@@ -73,6 +82,13 @@ function OnDisplay(popupInfo)
     
     -- Only display popup if the ID is the active player.
     if( popupInfo.Data1 ~= Game.GetActivePlayer() ) then
+        return;
+    end
+
+    -- LEKMOD (user, 2026-11-29; Lek Options "Research: open the tech tree", on unless switched off): clicking the
+    -- research info panel (Data3 -1: no tech was just finished) opens the full tech tree instead of this list
+    if popupType == ButtonPopupTypes.BUTTONPOPUP_CHOOSETECH and popupInfo.Data3 == -1 and LekmodUiOption( "LEK_UiTechTreeDirect" ) then
+        Events.SerialEventGameMessagePopup( { Type = ButtonPopupTypes.BUTTONPOPUP_TECH_TREE, Data2 = -1 } );
         return;
     end
 	
