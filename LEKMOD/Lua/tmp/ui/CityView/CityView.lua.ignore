@@ -2309,9 +2309,31 @@ function UpdateWorkingHexes()
 				Events.SerialEventHexHighlight( ToHexFromGrid( Vector2( aPurchasablePlots[i]:GetX(), aPurchasablePlots[i]:GetY() ) ), true, Vector4( 1.0, 0.0, 1.0, 1 ) );
 			end
 		end
+		LekmodShadeOtherTiles( pCity );
     end
 end
 Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
+
+-- LEKMOD (user, 2026-11-29; Lek Options "City screen: shade other tiles"): tiles in the city's radius that this city
+-- can't work right now (another of your cities works them, someone else owns them, or nobody does) are lightly darkened
+local LEKMOD_OTHER_TILE_STYLE = "LekmodCityOtherTile";
+function LekmodShadeOtherTiles( pCity )
+	Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE );
+	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
+		return;
+	end
+	local iTeam = Game.GetActiveTeam();
+	for i = 1, pCity:GetNumCityPlots() - 1 do
+		local plot = pCity:GetCityIndexPlot( i );
+		if plot ~= nil and plot:IsRevealed( iTeam, false ) then
+			local pWorking = plot:GetWorkingCity();
+			if pWorking == nil or pWorking:GetOwner() ~= pCity:GetOwner() or pWorking:GetID() ~= pCity:GetID() then
+				Events.SerialEventHexHighlight( ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) ), true, nil, LEKMOD_OTHER_TILE_STYLE );	-- nil: the style's own color (as EUI does)
+			end
+		end
+	end
+end
+Events.SerialEventExitCityScreen.Add( function() Events.ClearHexHighlightStyle( LEKMOD_OTHER_TILE_STYLE ); end );
 
 -------------------------------------------------
 function DoTestViewingModeOnly(controlTable)

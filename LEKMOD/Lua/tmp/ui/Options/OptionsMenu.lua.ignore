@@ -133,6 +133,7 @@ g_LekmodUiPieces = {
     { "LEK_UiAircraftArc", "LekmodUiAircraftCheckbox" },
     { "LEK_UiCityScreen", "LekmodUiCityScreenCheckbox" },
     { "LEK_UiCityProdList", "LekmodUiCityProdCheckbox" },
+    { "LEK_UiCityTileShade", "LekmodUiCityTilesCheckbox" },
     { "LEK_UiTechTreeDirect", "LekmodUiTechTreeCheckbox" },
 }
 function LekmodApplyBaseUiState()
@@ -2580,11 +2581,22 @@ Controls.ShowInvalidHotkeysCheckbox:RegisterCheckHandler( OnShowInvalidHotkeysCh
 
 -------------------------------------------------
 -------------------------------------------------
+-- LEKMOD (user, 2026-11-29): a category button in the left column shows only that category's hotkeys
+g_LekmodHotkeyCatButtons = {};
 function OnCategoryButtonClick( Cat )
-    g_StackStacks[Cat].Root:SetHide(not g_StackStacks[Cat].Root:IsHidden());
+    if g_StackStacks[Cat] == nil then
+        return;
+    end
+    for cat, stack in pairs( g_StackStacks ) do
+        stack.Root:SetHide( cat ~= Cat );
+    end
+    for cat, entry in pairs( g_LekmodHotkeyCatButtons ) do
+        entry.Highlight:SetHide( cat ~= Cat );
+    end
     Controls.HotkeysStack:CalculateSize();
     Controls.HotkeysStack:ReprocessAnchoring();
     Controls.ScrollPanel:CalculateInternalSize();
+    Controls.ScrollPanel:SetScrollValue( 0 );
 end
 
 -------------------------------------------------
@@ -2725,13 +2737,14 @@ function BuildHotkeyManagerControls()
         -- 'Automates' category is removed, change it here if needed. 
         if it ~= 'Specialists' and it ~= 'Automates' then
             local instance = {};
-            ContextPtr:BuildInstanceForControl("CategorySeparator", instance, Controls.HotkeysStack);
-            instance.ControlCategoryText:SetText(it);
-            instance.CategoryButton:SetVoid1(cat);
-            instance.ControlCategoryText:LocalizeAndSetText("TXT_KEY_ACTIONTYPE_" .. Locale.ToUpper(Categories[cat]))
-            instance.CategoryButton:RegisterCallback(Mouse.eLClick, OnCategoryButtonClick);
-            if (g_bShowInvalidActions == 0) and it == 'Automates' then
-                instance.Root:SetHide(true);
+            -- LEKMOD: the category is a button in the left column (was a header in the list that folded open)
+            ContextPtr:BuildInstanceForControl("LekmodHotkeyCatEntry", instance, Controls.LekmodHotkeyCatStack);
+            instance.Text:LocalizeAndSetText("TXT_KEY_ACTIONTYPE_" .. Locale.ToUpper(Categories[cat]))
+            instance.Button:SetVoid1(cat);
+            instance.Button:RegisterCallback(Mouse.eLClick, OnCategoryButtonClick);
+            g_LekmodHotkeyCatButtons[cat] = instance;
+            if g_LekmodFirstHotkeyCat == nil then
+                g_LekmodFirstHotkeyCat = cat;
             end
             local catStackInstance = {};
             ContextPtr:BuildInstanceForControl("CategoryStackInstance", catStackInstance, Controls.HotkeysStack);
@@ -2820,10 +2833,15 @@ function BuildHotkeyManagerControls()
         end
     end
     ContextPtr:BuildInstanceForControl("ScrollFinisher", instance, Controls.HotkeysStack);
+    Controls.LekmodHotkeyCatStack:CalculateSize();
+    Controls.LekmodHotkeyCatStack:ReprocessAnchoring();
 
     Controls.HotkeysStack:CalculateSize();
     Controls.HotkeysStack:ReprocessAnchoring();
     Controls.ScrollPanel:CalculateInternalSize();
+    if g_LekmodFirstHotkeyCat ~= nil then
+        OnCategoryButtonClick( g_LekmodFirstHotkeyCat );
+    end
 
     Controls.ShowInvalidHotkeysCheckbox:SetCheck( g_bShowInvalidActions == 1 );
 end

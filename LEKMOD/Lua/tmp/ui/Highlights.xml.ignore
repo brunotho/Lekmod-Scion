@@ -20,6 +20,9 @@
 	<!-- LEKMOD: strike range of a selected air unit, outline only (InGame.lua); like FireRangeBorder -->
 	<style name="LekmodAirRangeOutline" type="SplineBorder" width="6" texture="spline_border_contour2.dds" color="255,0,0,200"/>
 
+	<!-- LEKMOD (user, 2026-11-29): city screen, tiles in the city's radius that this city doesn't work from (CityView.lua) -->
+	<style name="LekmodCityOtherTile" type="FilledHex" width="1" color="0,0,0,85"/>
+
 	<!-- HB Air Unit styles -->
 
 	<style name="AirRangeFill" type="FilledHex" width ="1" color="255,0,0,30" />

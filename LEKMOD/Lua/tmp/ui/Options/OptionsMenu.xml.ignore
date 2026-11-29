@@ -315,6 +315,7 @@
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiGreatPersonCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityScreenCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityProdCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityTilesCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTechTreeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiAircraftCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_TOPBAR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodTopBarCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_TOPBAR_TT" />
@@ -433,7 +434,9 @@
 
 	<!-- NEW: Hotkey Manager -->
 	<Container ID="HotkeysPanel" Size="971,550" Hidden="1" >
-		<ScrollPanel Anchor="C,T" Size="880,467" Offset="0,80" Vertical="1" ID="ScrollPanel" >
+		<!-- LEKMOD (user, 2026-11-29): categories as a column on the left; the list shows only the selected one -->
+		<Stack ID="LekmodHotkeyCatStack" Anchor="L,T" Offset="30,84" Padding="4" StackGrowth="Bottom" />
+		<ScrollPanel Anchor="L,T" Size="680,467" Offset="250,80" Vertical="1" ID="ScrollPanel" >
 			<Stack ID="HotkeysStack" Anchor="C,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
 			<ScrollBar  Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="430" />
@@ -605,8 +608,19 @@
 			<Image Offset="0,42" Anchor="C,T" Texture="bar300x2.dds" Size="300.1"/>
 		</Container>
 	</Instance>
+	<Instance Name="LekmodHotkeyCatEntry" >
+		<Button ID="Button" Anchor="L,T" Size="200,30" >
+			<ShowOnMouseOver>
+				<AlphaAnim Anchor="C,C" Size="200,30" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
+					<Grid Anchor="C,C" Size="200,30" Style="Grid9FrameTurnsHL" />
+				</AlphaAnim>
+			</ShowOnMouseOver>
+			<Grid ID="Highlight" Anchor="C,C" Size="200,30" Style="Grid9FrameTurns" Hidden="1" />
+			<Label ID="Text" Anchor="C,C" Font="TwCenMT20" />
+		</Button>
+	</Instance>
 	<Instance Name="CategoryStackInstance" >
-		<Container ID="Root" Anchor="C,T" Size="200,450" ConsumeMouse="1" Hidden="1">
+		<Container ID="Root" Anchor="L,T" Offset="60,0" Size="200,450" ConsumeMouse="1" Hidden="1">
 			<Stack ID="CategoryStack2" Anchor="L,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
 		</Container>
