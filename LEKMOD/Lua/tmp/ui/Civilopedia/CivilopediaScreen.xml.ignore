@@ -589,7 +589,7 @@
 				<!--large (wide) content stack-->
 				<Stack Anchor="R,T" Offset="38,0" Size="64,64" StackGrowth="Bottom" Padding="12" ID="WideStack">
 					<!-- Name -->
-					<Image Anchor="R,T" Size="500,64" Offset="-18,0" Texture="CivilopediaTitle.dds">
+					<Image Anchor="R,T" Size="500,64" Offset="-18,0" Texture="CivilopediaTitle.dds" ID="LekmodArticleTitle">
 						<Label Anchor="C,C" Offset="0,-2" Font="TwCenMT20" FontStyle="SoftShadow" Color0="Beige" Color1="0.0.0.160" String="title goes here" ID="ArticleID"/>
 					</Image>
 					<!-- Subtitle -->

@@ -722,7 +722,11 @@ function AddBuildingButton( pCity, building )
 				end
 			end
 			local iRoom = controlTable.BuildingButton:GetSizeX() - 64 - 12 - iSlots * 32;
-			local bOwnLine = controlTable.LekmodBuildingYields:GetText() ~= "" and controlTable.LekmodBuildingYields:GetSizeX() > iRoom;
+			-- the label's measured width leaves out its yield icons (cityscreen_17: the Palace's 4 yields ran under
+			-- its picture), so each icon is counted on top
+			local strYieldLine = controlTable.LekmodBuildingYields:GetText() or "";
+			local _, iIcons = string.gsub( strYieldLine, "%[ICON_", "" );
+			local bOwnLine = strYieldLine ~= "" and controlTable.LekmodBuildingYields:GetSizeX() + iIcons * 18 > iRoom;
 			controlTable.BuildingButton:SetSizeY( bOwnLine and 94 or 64 );
 			controlTable.LekmodBuildingYields:SetOffsetVal( 6, bOwnLine and 7 or 8 );	-- clear of the bottom separator
 		end

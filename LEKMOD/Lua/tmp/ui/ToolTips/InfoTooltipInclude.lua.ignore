@@ -112,6 +112,10 @@ function LekmodEmpireLimitLine(pPlayer, iBuildingClassID)
 	if pClass == nil or (pClass.MaxPlayerInstances or -1) <= 1 then
 		return nil
 	end
+	-- not for the Palace (its class allows 2): everyone knows it (user, 2026-11-29)
+	if pClass.Type == "BUILDINGCLASS_PALACE" then
+		return nil
+	end
 	local iMax = pClass.MaxPlayerInstances + (pClass.ExtraPlayerInstances or 0)
 	local aIDs = {}
 	for row in GameInfo.Buildings{ BuildingClass = pClass.Type } do

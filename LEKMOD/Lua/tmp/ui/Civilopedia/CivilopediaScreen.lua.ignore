@@ -145,8 +145,10 @@ function LekmodSetFullWidth( bFull, bHome )
 	Controls.LekmodListDivider:SetHide( bFull );
 	Controls.LeftScrollPanel:SetHide( bFull );
 	Controls.NarrowStack:SetOffsetVal( bFull and 24 or 304, 0 );
-	-- the home page has no picture (user, 2026-10-24): its boxes start right below the title
-	Controls.SuperWideStack:SetOffsetVal( bFull and 20 or 320, bHome and 76 or 260 );
+	-- the home page and the NQ tab have no picture (user, 2026-10-24) and no second title under the frame's title bar
+	-- (user, 2026-11-29): their boxes start at the top
+	Controls.LekmodArticleTitle:SetHide( bFull );
+	Controls.SuperWideStack:SetOffsetVal( bFull and 20 or 320, bFull and 12 or 260 );
 end
 
 function SetSelectedCategory( thisCategory )
@@ -2074,15 +2076,21 @@ CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage = function()
 	ClearArticle();
 	Controls.ArticleID:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_TITLE" ));
 
-	Controls.Portrait:SetTexture("LekmodPediaTabNQ256.dds");
-	Controls.Portrait:SetTextureOffsetVal(0,0);
-	Controls.Portrait:SetHide(false);
-
-	Controls.PortraitFrame:SetHide(false);
-
-	UpdateTextBlock( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_INTRO" ), Controls.HomePageBlurbLabel, Controls.HomePageBlurbInnerFrame, Controls.HomePageBlurbFrame );
+	-- like the home page (user, 2026-11-29): no picture, the intro is the first full-width box
+	Controls.PortraitFrame:SetHide( true );
+	LekmodSetFullWidth( true, false );
 
 	g_BBTextManager:ResetInstances();
+	g_LekmodFullTextManager:ResetInstances();
+	local introInstance = g_LekmodFullTextManager:GetInstance();
+	if introInstance then
+		introInstance.BBTextHeader:SetText( "" );
+		introInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_INTRO" ) );
+		local introHeight = introInstance.BBTextLabel:GetSize().y;
+		introInstance.BBTextInnerFrame:SetSize( { x = 940; y = introHeight + textPaddingFromInnerFrame; } );
+		introInstance.BBTextFrame:SetSize( { x = 936; y = introHeight + textPaddingFromInnerFrame - offsetsBetweenFrames; } );
+		introInstance.BBTextFrame:SetHide( false );
+	end
 
 	-- full-width boxes (LekmodFullTextInstance, 936/940 wide), since this tab hides the article list
 	for iSection = 1, 50 do

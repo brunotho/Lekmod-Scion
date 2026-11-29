@@ -175,14 +175,15 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			for row in GameInfo.Building_TradeConnectionOriginYieldChanges(thisConnectionDomainYield) do
 				local buildingInfo = GameInfo.Buildings[row.BuildingType]
 
-				if IsBuildingValid(originCivInfo, buildingInfo) and not pOriginCity:IsHasBuilding(buildingInfo.ID) then
+				local bHas = buildingInfo and pOriginCity:IsHasBuilding(buildingInfo.ID)
+				if buildingInfo and (bHas or IsBuildingValid(originCivInfo, buildingInfo)) then
 					local value = (row.YieldTimes100 or 0) / 100
 
 					if value ~= 0 then
 						local entry = potentialYourBuildings[buildingInfo.ID]
 
 						if not entry then
-							entry = { BuildingInfo = buildingInfo, Text = "" }
+							entry = { BuildingInfo = buildingInfo, Text = "", Active = bHas }
 							potentialYourBuildings[buildingInfo.ID] = entry
 						end
 
@@ -196,14 +197,15 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			for row in GameInfo.Building_IncomingTradeConnectionYieldChanges(thisConnectionDomainYield) do
 				local buildingInfo = GameInfo.Buildings[row.BuildingType]
 
-				if IsBuildingValid(destCivInfo, buildingInfo) and not pTargetCity:IsHasBuilding(buildingInfo.ID) then
+				local bHas = buildingInfo and pTargetCity:IsHasBuilding(buildingInfo.ID)
+				if buildingInfo and (bHas or IsBuildingValid(destCivInfo, buildingInfo)) then
 					local value = (row.YieldTimes100 or 0) / 100
 
 					if value ~= 0 then
 						local entry = potentialTheirBuildings[buildingInfo.ID]
 
 						if not entry then
-							entry = { BuildingInfo = buildingInfo, Text = "" }
+							entry = { BuildingInfo = buildingInfo, Text = "", Active = bHas }
 							potentialTheirBuildings[buildingInfo.ID] = entry
 						end
 
@@ -215,14 +217,15 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			for row in GameInfo.Building_TradeConnectionDestinationYieldChanges(thisConnectionDomainYield) do
 				local buildingInfo = GameInfo.Buildings[row.BuildingType]
 
-				if IsBuildingValid(destCivInfo, buildingInfo) and not pTargetCity:IsHasBuilding(buildingInfo.ID) then
+				local bHas = buildingInfo and pTargetCity:IsHasBuilding(buildingInfo.ID)
+				if buildingInfo and (bHas or IsBuildingValid(destCivInfo, buildingInfo)) then
 					local value = (row.YieldTimes100 or 0) / 100
 
 					if value ~= 0 then
 						local entry = potentialTheirBuildings[buildingInfo.ID]
 
 						if not entry then
-							entry = { BuildingInfo = buildingInfo, Text = "" }
+							entry = { BuildingInfo = buildingInfo, Text = "", Active = bHas }
 							potentialTheirBuildings[buildingInfo.ID] = entry
 						end
 
@@ -264,14 +267,14 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 				local cityStateOnly = (tonumber(row.CityStateOnly) or 0) ~= 0
 				local validTarget = not cityStateOnly or bIsTargetingMinor
 
-				if policyInfo and validTarget and not pPlayer:HasPolicy(policyInfo.ID) then
+				if policyInfo and validTarget then
 					local value = (row.YieldTimes100 or 0) / 100
 
 					if value ~= 0 then
 						local entry = potentialPolicies[policyInfo.ID]
 
 						if not entry then
-							entry = { PolicyInfo = policyInfo, Text = "" }
+							entry = { PolicyInfo = policyInfo, Text = "", Active = pPlayer:HasPolicy(policyInfo.ID) }
 							potentialPolicies[policyInfo.ID] = entry
 						end
 
@@ -285,14 +288,14 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			for row in GameInfo.Belief_TradeConnectionOriginYieldChanges(thisConnectionDomainYield) do
 				local beliefInfo = GameInfo.Beliefs[row.BeliefType]
 			
-				if beliefInfo and not originBeliefs[beliefInfo.ID] then
+				if beliefInfo then
 					local value = (row.YieldTimes100 or 0) / 100
 				
 					if value ~= 0 then
 						local entry = potentialBeliefs[beliefInfo.ID]
 					
 						if not entry then
-							entry = { BeliefInfo = beliefInfo, Text = "" }
+							entry = { BeliefInfo = beliefInfo, Text = "", Active = (bAsOrigin and originBeliefs or destBeliefs)[beliefInfo.ID] == true }
 							potentialBeliefs[beliefInfo.ID] = entry
 						end
 					
@@ -304,14 +307,14 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			for row in GameInfo.Belief_IncomingTradeConnectionYieldChanges(thisConnectionDomainYield) do
 				local beliefInfo = GameInfo.Beliefs[row.BeliefType]
 
-				if beliefInfo and not destBeliefs[beliefInfo.ID] then
+				if beliefInfo then
 					local value = (row.YieldTimes100 or 0) / 100
 
 					if value ~= 0 then
 						local entry = potentialBeliefs[beliefInfo.ID]
 
 						if not entry then
-							entry = { BeliefInfo = beliefInfo, Text = "" }
+							entry = { BeliefInfo = beliefInfo, Text = "", Active = (bAsOrigin and originBeliefs or destBeliefs)[beliefInfo.ID] == true }
 							potentialBeliefs[beliefInfo.ID] = entry
 						end
 
@@ -367,7 +370,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			for row in GameInfo.Policy_TradeRouteYieldModifiers(thisConnectionDomainYield) do
 				local policyInfo = GameInfo.Policies[row.PolicyType]
 
-				if policyInfo and not pPlayer:HasPolicy(policyInfo.ID) then
+				if policyInfo then
 					local modifier = tonumber(row.YieldModifier) or 0
 
 					if modifier ~= 0 then
@@ -375,7 +378,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 						local entry = potentialPolicyModifiers[policyInfo.ID]
 
 						if not entry then
-							entry = { PolicyInfo = policyInfo, Text = "" }
+							entry = { PolicyInfo = policyInfo, Text = "", Active = pPlayer:HasPolicy(policyInfo.ID) }
 							potentialPolicyModifiers[policyInfo.ID] = entry
 						end
 
@@ -431,15 +434,37 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		end
 	end
 
-	-- LEKMOD: a section whose entries are all inactive (only "you could get this") gets a gray heading that says so
-	-- (2026-11-29: a gray "Policies: Iron Curtain +10" read as if it counted)
 	local SEP = "----------------"	-- section line, like the yield tooltips (user, 2026-11-29)
+	-- LEKMOD (user, 2026-11-29): each section lists every item that can add to this route: what you have in white with
+	-- its yield, what you don't have in gray; a heading is gray when nothing in it counts
 	local function Heading(text, activeText)
 		if activeText ~= "" then
 			return text .. activeText
 		end
-		return "[COLOR_LEKMOD_INACTIVE]" .. string.gsub(text, ":$", "") .. " (you don't have):[ENDCOLOR]"
+		return "[COLOR_LEKMOD_INACTIVE]" .. text .. "[ENDCOLOR]"
 	end
+	local function AddEntries(entries, nameOf)
+		local sorted = {}
+		for _, entry in pairs(entries) do
+			sorted[#sorted + 1] = entry
+		end
+		table.sort(sorted, function(x, y)
+			if (x.Active and true or false) ~= (y.Active and true or false) then
+				return x.Active and true or false
+			end
+			return nameOf(x) < nameOf(y)
+		end)
+		for _, entry in ipairs(sorted) do
+			if entry.Active then
+				lines[#lines + 1] = "  [ICON_BULLET]" .. nameOf(entry) .. ":" .. entry.Text
+			else
+				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. nameOf(entry) .. ":" .. entry.Text .. "[ENDCOLOR]"
+			end
+		end
+	end
+	local function BuildingName(entry) return Locale.Lookup(entry.BuildingInfo.Description) end
+	local function PolicyName(entry) return Locale.Lookup(entry.PolicyInfo.Description) end
+	local function BeliefName(entry) return Locale.Lookup(entry.BeliefInfo.ShortDescription or entry.BeliefInfo.Description) end
 
 	if anyBase or hasDetails then
 		lines[#lines + 1] = SEP
@@ -463,17 +488,13 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			local cityName = bAsOrigin and pOriginCity:GetName() or pTargetCity:GetName()
 			lines[#lines + 1] = Heading(cityName .. "'s buildings:", yourBuildingText)
 
-			for _, entry in pairs(potentialYourBuildings) do
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. Locale.Lookup(entry.BuildingInfo.Description) .. "[ENDCOLOR]:" .. entry.Text
-			end
+			AddEntries(potentialYourBuildings, BuildingName)
 		end
 
 		if theirBuildingText ~= "" or next(potentialTheirBuildings) then
 			lines[#lines + 1] = Heading(pTargetCity:GetName() .. "'s buildings:", theirBuildingText)
 
-			for _, entry in pairs(potentialTheirBuildings) do
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. Locale.Lookup(entry.BuildingInfo.Description) .. "[ENDCOLOR]:" .. entry.Text
-			end
+			AddEntries(potentialTheirBuildings, BuildingName)
 		end
 
 		if resourceText ~= "" or next(resourceSources) then
@@ -489,9 +510,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		if policyText ~= "" or next(potentialPolicies) then
 			lines[#lines + 1] = Heading("Policies:", policyText)
 
-			for _, entry in pairs(potentialPolicies) do
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. Locale.Lookup(entry.PolicyInfo.Description) .. "[ENDCOLOR]:" .. entry.Text
-			end
+			AddEntries(potentialPolicies, PolicyName)
 		end
 
 		if traitText ~= "" then lines[#lines + 1] = "Civilization ability:" .. traitText end
@@ -499,10 +518,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		if religionText ~= "" or next(potentialBeliefs) then
 			lines[#lines + 1] = Heading("Religion:", religionText)
 
-			for _, entry in pairs(potentialBeliefs) do
-				local description = entry.BeliefInfo.ShortDescription or entry.BeliefInfo.Description
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. Locale.Lookup(description) .. "[ENDCOLOR]:" .. entry.Text
-			end
+			AddEntries(potentialBeliefs, BeliefName)
 		end
 	end
 
@@ -522,7 +538,9 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		if diplomatModifierText ~= "" then lines[#lines + 1] = " [ICON_BULLET]Your diplomat in " .. pTargetCity:GetName() .. ":" .. diplomatModifierText end
 
 		for _, entry in pairs(potentialPolicyModifiers) do
-			lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. Locale.Lookup(entry.PolicyInfo.Description) .. "[ENDCOLOR]:" .. entry.Text
+			if not entry.Active then
+				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. PolicyName(entry) .. ":" .. entry.Text .. "[ENDCOLOR]"
+			end
 		end
 	end
 
@@ -541,7 +559,7 @@ function BuildTradeRouteToolTipString(pPlayer, pOriginCity, pTargetCity, eConnec
 	local pDestOwner   = Players[pTargetCity:GetOwner()]
 
 	-- LEKMOD: each side gets its own share of the route; say clearly which block is the sender's and which the receiver's
-	local intro = "Both cities' owners get their own share of this route."
+	local intro = nil
 	-- "=== Sender ===" headers with the city on the next line (user, 2026-11-29: colored headers next to green names were
 	-- hard on the eyes; "=== Sender: <city> ===" wrapped onto a second line for long names)
 	local header1 = "=== Sender ===[NEWLINE]" .. pOriginCity:GetName()
@@ -553,6 +571,6 @@ function BuildTradeRouteToolTipString(pPlayer, pOriginCity, pTargetCity, eConnec
 	if pOriginOwner:GetID() == pDestOwner:GetID() then
 		intro = "Internal route: the receiving city gets the Food or Production."
 	end
-	local out = intro .. "[NEWLINE][NEWLINE]" .. header1 .. "[NEWLINE]" .. originBlock .. "[NEWLINE][NEWLINE]" .. header2 .. "[NEWLINE]" .. destBlock
+	local out = (intro and (intro .. "[NEWLINE][NEWLINE]") or "") .. header1 .. "[NEWLINE]" .. originBlock .. "[NEWLINE][NEWLINE]" .. header2 .. "[NEWLINE]" .. destBlock
 	return out
 end
