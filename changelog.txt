@@ -775,7 +775,7 @@ LOBBY: CIV COLORS (HIGH CONTRAST)
 ---------------------------------
 Tags: ui
 - Added: a Civ Colors choice in the lobby: High Contrast gives the players six easy-to-tell-apart color schemes instead of their civilizations' colors (also in single player's Advanced Setup)
-- Dev: LEKMOD_HIGH_CONTRAST_CIV_COLORS in CvGame::InitPlayers; GameOptions ID 68 GAMEOPTION_HIGH_CONTRAST_CIV_COLORS. Deterministic shuffle seeded by CvPreGame::syncRandomSeed() (same on every client)
+- Dev: LEKMOD_HIGH_CONTRAST_CIV_COLORS in CvGame::InitPlayers; GameOptions ID 68 GAMEOPTION_HIGH_CONTRAST_CIV_COLORS. Deterministic shuffle seeded by CvPreGame::syncRandomSeed() (same on every client); 2026-11-29 (user): Switzerland's scheme instead of Greece's
 
 UNIQUE BUILDINGS OF OTHER CIVILIZATIONS
 ---------------------------------------
@@ -797,6 +797,7 @@ CITY SCREEN: FOCUS BUTTONS
 Tags: ui
 Weight: minor
 - Removed: the Golden Age points box in the production window's yield row (it stuck out past the panel)
+- Changed: in the civilization list (Single Player), the unique unit, building and improvement icons show their own tooltips (before, every icon showed the ability's)
 - Changed: the Great Person list shows the turns until each Great Person appears (the points per turn are in the tooltip); its cities are ordered by who gets the Great Person first, the older city first on a tie
 - Dev: 2026-11-29 (user): GPList.lua; the turns formula is now ceil(missing / rate) (it showed "--" when exactly one turn of points was missing); the trade route tooltip has colored Sender / Receiver headers instead of "=== ... ===" (wrapped for long names), "(you don't have)" on gray hint sections, "Coastal start" instead of "Route starts in a coastal city"
 - Changed: the Police Station needs Scientific Theory (was Electricity)
@@ -861,6 +862,8 @@ Tags: ui
 - Dev: Multiplayer > New Game prefers the copy in Assets/Maps/Lekmap Scion when several Lekmap Scion folders are listed (before: the first one in the game's list, possibly an old download); without any, the lobby keeps its default map (Lua.log line)
 - Dev: the map's lobby name and options are light blue (COLOR_HIGHLIGHT_TEXT, like Weevee 11.1.0; was purple), user 2026-11-27
 - Dev: (user, 2026-11-27) the main menu message only appears when needed: "restart once" after the DLL copied or removed files this launch or when the map list has no Lekmap Scion in Assets/Maps/Lekmap Scion; "delete this old folder" (named) when the map list has a Lekmap Scion map in another folder
+- Changed: an old standalone Lekmap Scion download no longer needs to be deleted by hand: the mod removes its map files from other map folders when the game starts, so its own map always wins (the game asks for one restart then)
+- DLL: LekmodRemoveOtherCopies in LekmodSyncMapScripts (only .lua files with the names of our map scripts, in Assets\Maps and its direct subfolders other than "Lekmap Scion"; counted in LEKMOD_MAPS_CHANGED), user 2026-11-29
 - Dev: smoke test 2026-11-27 (DB-verified): the DLL copied the changed map script once (xml.log logs the same line for both database passes of one launch), the map generated, costs/Textile Mill/Solar/Nuclear Plant/Hero Cult/Stadium/Trebuchet/Simbahan rows are as intended
 
 EUI SUPPORT REMOVED

@@ -232,7 +232,8 @@ function LekmodShowMapsNotice()
 	if iChanged > 0 or not bListed then
 		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_UPDATED" ) );
 	end
-	if #oldFolders > 0 then
+	-- the DLL deletes old copies itself (LekmodRemoveOtherCopies) and then asks for the restart above; this only shows when that failed
+	if #oldFolders > 0 and iChanged == 0 then
 		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_OLD_FOLDER", table.concat( oldFolders, ", " ) ) );
 	end
 	print( "Lekmap Scion: " .. iChanged .. " files copied or removed this launch, listed: " .. tostring( bListed ) .. ", old folders: " .. #oldFolders );

@@ -122,6 +122,15 @@ function AddCivilizationEntry(traitsQuery, populateUniqueBonuses, civ, leaderTyp
 	controlTable.Button:SetVoid1( civ.ID );
 	controlTable.Button:SetVoid2( scenarioCivID );
 	controlTable.Button:RegisterCallback( Mouse.eLClick, CivilizationSelected );
+	-- LEKMOD: the unique item icons have their own tooltips; clicking one still selects the civ
+	for i = 1, 5 do
+		local icon = controlTable["B" .. i];
+		if icon ~= nil and icon.SetVoid1 ~= nil then
+			icon:SetVoid1( civ.ID );
+			icon:SetVoid2( scenarioCivID );
+			icon:RegisterCallback( Mouse.eLClick, CivilizationSelected );
+		end
+	end
 
 	IconHookup( leaderPortraitIndex, 128, leaderIconAtlas, controlTable.Portrait );
 	local textureOffset, textureAtlas = IconLookup( civ.PortraitIndex, 64, civ.IconAtlas );
@@ -135,7 +144,7 @@ function AddCivilizationEntry(traitsQuery, populateUniqueBonuses, civ, leaderTyp
 	
 	-- LEKMOD: up to 5 unique items plus the civ symbol sit at the right edge (64 px icons, -8 padding, 4 px offset);
 	-- the ability text ends 8 px before the leftmost one (row width 902, text starts at 116, base wrap width 565)
-	populateUniqueBonuses( controlTable, civ.Type);
+	populateUniqueBonuses( controlTable, civ.Type, true );	-- LEKMOD: full tooltips on the unique item icons (user, 2026-11-29)
 	-- hidden slots take no room once the stack is recalculated, so the icons stay at the right edge
 	if controlTable.LekmodUniqueStack ~= nil then
 		controlTable.LekmodUniqueStack:CalculateSize();

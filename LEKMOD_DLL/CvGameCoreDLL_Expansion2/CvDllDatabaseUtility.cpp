@@ -142,6 +142,47 @@ void LekmodNoteMapSyncError(std::string& strFirstError, const char* szWhat, cons
 }
 }
 
+// Lekmap Scion takes precedence (user, 2026-11-29): .lua files with the names of the mod's map scripts in any other
+// folder under Assets\Maps (an old standalone download such as "Lekmap Scion 0.1.8") are deleted, so the game can't
+// list or include() an old copy. Only files with exactly our names; other maps and files stay.
+int LekmodRemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::wstring>& aSourceLower, std::string& strFirstError)
+{
+	int iRemoved = 0;
+	std::vector<std::wstring> aDirs;
+	aDirs.push_back(szMaps);
+	WIN32_FIND_DATAW kFind;
+	HANDLE hFind = FindFirstFileW((szMaps + L"*").c_str(), &kFind);
+	if(hFind != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			if(!(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+				continue;
+			const std::wstring szName(kFind.cFileName);
+			if(szName == L"." || szName == L".." || LekmodLower(szName) == L"lekmap scion")
+				continue;
+			aDirs.push_back(szMaps + szName + L"\\");
+		}
+		while(FindNextFileW(hFind, &kFind));
+		FindClose(hFind);
+	}
+	for(size_t d = 0; d < aDirs.size(); ++d)
+	{
+		std::vector<std::wstring> aFiles;
+		LekmodListLuaFiles(aDirs[d], aFiles);
+		for(size_t i = 0; i < aFiles.size(); ++i)
+		{
+			if(std::find(aSourceLower.begin(), aSourceLower.end(), LekmodLower(aFiles[i])) == aSourceLower.end())
+				continue;
+			if(DeleteFileW((aDirs[d] + aFiles[i]).c_str()))
+				++iRemoved;
+			else
+				LekmodNoteMapSyncError(strFirstError, "deleting an old copy", aFiles[i]);
+		}
+	}
+	return iRemoved;
+}
+
 void LekmodSyncMapScripts(HMODULE hModule)
 {
 	s_strLekmodMapSync.clear();
@@ -176,7 +217,7 @@ void LekmodSyncMapScripts(HMODULE hModule)
 		return;
 	}
 
-	int iCopied = 0, iSame = 0, iRemoved = 0;
+	int iCopied = 0, iSame = 0, iRemoved = 0, iOldCopies = 0;
 	std::string strFirstError;
 	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
 	{
@@ -213,11 +254,12 @@ void LekmodSyncMapScripts(HMODULE hModule)
 			else
 				LekmodNoteMapSyncError(strFirstError, "deleting", aTarget[i]);
 		}
+		iOldCopies = LekmodRemoveOtherCopies(szAssets + L"\\Maps\\", aSourceLower, strFirstError);
 	}
 
-	s_iLekmodMapsChanged = iCopied + iRemoved;
+	s_iLekmodMapsChanged = iCopied + iRemoved + iOldCopies;
 	char szSummary[256];
-	sprintf_s(szSummary, "%d copied, %d unchanged, %d removed", iCopied, iSame, iRemoved);
+	sprintf_s(szSummary, "%d copied, %d unchanged, %d removed, %d old copies elsewhere deleted", iCopied, iSame, iRemoved, iOldCopies);
 	s_strLekmodMapSync = LekmodToUtf8(szTarget) + ": " + szSummary;
 	if(!strFirstError.empty())
 		s_strLekmodMapSync += "; FAILED " + strFirstError;

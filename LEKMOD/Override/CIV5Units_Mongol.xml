@@ -101728,7 +101728,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Civ Colors: High Contrast</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_HIGH_CONTRAST_CIV_COLORS_HELP">
-			<Text>On: the players get six high-contrast color schemes (those of England, Russia, Greece, Jerusalem, Arabia and Babylon) in random order, instead of their civilization's own colors.[NEWLINE]Off (Original): every civilization uses its own colors.</Text>
+			<Text>On: the players get six high-contrast color schemes (those of England, Russia, Switzerland, Jerusalem, Arabia and Babylon) in random order, instead of their civilization's own colors.[NEWLINE]Off (Original): every civilization uses its own colors.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_NTFN_DEAL_FAILED">
 			<Text>The deal with {1_PlayerName} could not be completed: something in it is no longer available (for example, a resource already traded to someone else, or Gold per turn that can no longer be paid).</Text>
@@ -101803,7 +101803,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>High Contrast</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_LOBBY_CIV_COLORS_HIGH_CONTRAST_HELP">
-			<Text>The players get six high-contrast color schemes (those of England, Russia, Greece, Jerusalem, Arabia and Babylon) in random order.</Text>
+			<Text>The players get six high-contrast color schemes (those of England, Russia, Switzerland, Jerusalem, Arabia and Babylon) in random order.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_LOBBY_INFO_NO_CHAT">
 			<Text>No private chat</Text>

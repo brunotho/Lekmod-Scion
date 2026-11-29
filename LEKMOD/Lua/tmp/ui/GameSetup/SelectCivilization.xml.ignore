@@ -24,23 +24,23 @@
 
       </Stack>
 
-      <!-- Civ specific bonuses -->
+      <!-- Civ specific bonuses (LEKMOD 2026-11-29: the icons are buttons so each shows its own tooltip; a click selects the civ) -->
       <Stack Anchor="R,C"  Size="128,128" StackGrowth="Right" Padding="-8" Offset="4,12" ID="LekmodUniqueStack" >
 
         <Image Anchor="L,C" Texture="IconFrame64.dds" Size="64.64" Hidden="0"  ID="BF1">
-          <Image Anchor="C,C" Size="64,64"   Texture="WonderAtlas512.dds" ID="B1"   />
+          <Button NoStateChange="1" Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B1"/>
         </Image>
         <Image Anchor="C,C" Texture="IconFrame64.dds" Size="64.64" ID="BF2">
-          <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B2"  />
+          <Button NoStateChange="1" Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B2"/>
         </Image>
         <Image Anchor="C,C" Texture="IconFrame64.dds" Size="64.64" ID="BF3">
-          <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B3"  />
+          <Button NoStateChange="1" Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B3"/>
         </Image>
         <Image Anchor="C,C" Texture="IconFrame64.dds" Size="64.64" ID="BF4">
-          <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B4"  />
+          <Button NoStateChange="1" Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B4"/>
         </Image>
         <Image Anchor="C,C" Texture="IconFrame64.dds" Size="64.64" ID="BF5">
-          <Image Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B5"  />
+          <Button NoStateChange="1" Anchor="C,C" Size="64,64" Texture="WonderAtlas512.dds" ID="B5"/>
         </Image>
 
         <Image Anchor="C,C"  Offset="0,0" Texture="IconFrame64.dds" Size="64.64" Hidden="0"  >

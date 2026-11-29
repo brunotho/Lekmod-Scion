@@ -948,6 +948,8 @@
 // Assets\Maps\Lekmap Scion\ and deletes .lua files there the mod no longer has (after snowve's SnowveSyncMapScripts,
 // megawac). The game scanned the map scripts before the DLL loaded, so when this changed anything the define
 // LEKMOD_MAPS_CHANGED > 0 tells the main menu to ask for one restart. xml.log: "Lekmap Scion maps: ...". (user, 2026-11-27)
+// Since 2026-11-29 (user) it also deletes .lua files with the same names in other folders under Assets\Maps (old standalone
+// downloads), so our copy always wins and the player never has to clean up (LekmodRemoveOtherCopies).
 #define LEKMOD_BUNDLED_MAPS
 // Resource columns: ImprovementBuildTimeChange (extra build time for the improvement that connects the resource),
 // FoundCity* (one-time effects for a city founded on the resource, with FoundCityTech known) and

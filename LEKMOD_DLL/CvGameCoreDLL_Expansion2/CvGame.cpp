@@ -658,7 +658,7 @@ void CvGame::InitPlayers()
 	// (deterministic shuffle from the shared sync seed, so every client assigns the same colors)
 	if(isOption("GAMEOPTION_HIGH_CONTRAST_CIV_COLORS"))
 	{
-		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_GREECE", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
+		const char* aszPalette[] = { "PLAYERCOLOR_ENGLAND", "PLAYERCOLOR_RUSSIA", "PLAYERCOLOR_SWISS", "PLAYERCOLOR_JER", "PLAYERCOLOR_ARABIA", "PLAYERCOLOR_BABYLON" };
 		const int iPaletteSize = sizeof(aszPalette) / sizeof(aszPalette[0]);
 		int aiPalette[6];
 		int iNumColors = 0;
