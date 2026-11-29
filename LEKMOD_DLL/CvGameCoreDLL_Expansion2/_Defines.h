@@ -1703,6 +1703,9 @@ Diversify Spain and Australia's NW Discovery bonus
 // processing, the empire's yields freeze (CvPlayer::IsLekmodFreeChoicePending). CvPlayer::LekmodWillFreezeYields = what the
 // next turn processing will decide (late grace included), for the UI warning.
 #define LEKMOD_FREE_CHOICE_FREEZE
+// Lobby (user, 2026-11-29): changing the map size no longer resets human players' difficulty (CvPreGame::resetSlots set every
+// human slot to MULTIPLAYER_HANDICAP, Prince); new slots still get that define, which is Immortal since the same day.
+#define LEKMOD_KEEP_HUMAN_HANDICAP
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
 // ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
 // religion are never offered again. Pending pantheon, founding, enhancing and reformation picks no longer block the end of the

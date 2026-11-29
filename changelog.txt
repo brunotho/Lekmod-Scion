@@ -1268,8 +1268,10 @@ LOBBY: DEFAULT DIFFICULTY
 -------------------------
 Tags: ui
 Weight: minor
-- Changed: human players start at Immortal difficulty in the lobby (was Prince)
+- Changed: human players start at Immortal difficulty in the lobby (was Prince), also in single player and hotseat
+- Fixed: changing the map size in a multiplayer lobby no longer sets every player's difficulty to Prince; each player's own choice stays
 - Note: city-state yields scale with difficulty, so Immortal is the Lekmod standard
+- DLL: LEKMOD_KEEP_HUMAN_HANDICAP (CvPreGame::resetSlots skips taken human slots); STANDARD_HANDICAP, STANDARD_HANDICAP_QUICK and MULTIPLAYER_HANDICAP are HANDICAP_IMMORTAL (were Chieftain / Chieftain / Prince)
 
 CITY BANNER TOOLTIP (WARMONGER PREVIEW)
 ---------------------------------------

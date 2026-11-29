@@ -2152,7 +2152,11 @@ void resetSlots()
 					setHandicap(p, (HandicapTypes)GC.getAI_HANDICAP());
 				else
 				{
+#ifdef LEKMOD_KEEP_HUMAN_HANDICAP
+					if(isHotSeatGame() && slotStatus(p) != SS_TAKEN)
+#else
 					if(isHotSeatGame())
+#endif
 						setHandicap(p, (HandicapTypes)GC.getMULTIPLAYER_HANDICAP());
 					else
 					{
@@ -2197,7 +2201,12 @@ void resetSlots()
 				}
 				if(slotStatus(p) == SS_COMPUTER)
 					setHandicap(p, (HandicapTypes)GC.getAI_HANDICAP());
+#ifdef LEKMOD_KEEP_HUMAN_HANDICAP
+				// a player's own choice stays (this runs on every map size change in the lobby)
+				else if(slotStatus(p) != SS_TAKEN)
+#else
 				else
+#endif
 					setHandicap(p, (HandicapTypes)GC.getMULTIPLAYER_HANDICAP());
 
 				++slotsAssigned;

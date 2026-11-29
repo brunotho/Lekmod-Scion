@@ -102009,15 +102009,15 @@
 		</Row>
 		<Row> 
 			<Name>STANDARD_HANDICAP</Name> 
-			<Value>1</Value> 
+			<Value>6</Value> 
 		</Row>
 		<Row> 
 			<Name>MULTIPLAYER_HANDICAP</Name> 
-			<Value>3</Value> 
+			<Value>6</Value> 
 		</Row>
 		<Row> 
 			<Name>STANDARD_HANDICAP_QUICK</Name> 
-			<Value>1</Value> 
+			<Value>6</Value> 
 		</Row>
 		<Row> 
 			<Name>STANDARD_GAMESPEED</Name> 
@@ -193097,17 +193097,17 @@
 		</Row>
 		<Row> 
 			<Name>STANDARD_HANDICAP</Name> 
-			<Key>HANDICAP_CHIEFTAIN</Key> 
+			<Key>HANDICAP_IMMORTAL</Key> 
 			<Table>HandicapInfos</Table> 
 		</Row>
 		<Row> 
 			<Name>MULTIPLAYER_HANDICAP</Name> 
-			<Key>HANDICAP_PRINCE</Key> 
+			<Key>HANDICAP_IMMORTAL</Key> 
 			<Table>HandicapInfos</Table> 
 		</Row>
 		<Row> 
 			<Name>STANDARD_HANDICAP_QUICK</Name> 
-			<Key>HANDICAP_CHIEFTAIN</Key> 
+			<Key>HANDICAP_IMMORTAL</Key> 
 			<Table>HandicapInfos</Table> 
 		</Row>
 		<Row> 
