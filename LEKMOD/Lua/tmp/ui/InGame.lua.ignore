@@ -486,9 +486,11 @@ function InputHandler( uiMsg, wParam, lParam )
 	-- Alt+key: Windows reports a key pressed with Alt as WM_SYSKEYDOWN (260), not KeyEvents.KeyDown (256) (Lua.log, 2026-11-05)
 	local bLekmodKeyDown = (uiMsg == KeyEvents.KeyDown or uiMsg == 260);
 	if bLekmodKeyDown and wParam == Keys.P and UIManager:GetAlt() and not UIManager:GetControl() and not UIManager:GetShift() then
-		if g_LekmodRecommendationOptions ~= nil then
-			local bOn = g_LekmodRecommendationOptions.GetValue( "LEK_FlagPromotions" ) ~= 0;
-			g_LekmodRecommendationOptions.SetValue( "LEK_FlagPromotions", bOn and 0 or 1 );
+		-- (2026-11-29: its options handle was removed with the tile recommendation change on 2026-11-27, so Alt+P did nothing)
+		local opts = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+		if opts ~= nil then
+			local bOn = opts.GetValue( "LEK_FlagPromotions" ) ~= 0;
+			opts.SetValue( "LEK_FlagPromotions", bOn and 0 or 1 );
 			LuaEvents.LekmodFlagPromotionsChanged();
 		end
 		return true;

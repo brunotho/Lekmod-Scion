@@ -1315,21 +1315,34 @@ end
 local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
+-- LEKMOD (2026-11-29, multiplayer stutter): each GetValue is a database read, asked on every flag update of any
+-- player's unit; the answers are kept until the options are saved (LekmodEuiStyleChanged)
+local g_LekmodUiOptionCache = {};
 function LekmodUiOption( key )
+	local cached = g_LekmodUiOptionCache[key];
+	if cached ~= nil then
+		return cached;
+	end
+	local bOn;
 	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
 	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
-		return false;
+		bOn = false;
+	else
+		local v = g_LekmodEuiStyleOptions.GetValue( key );
+		if v == nil then
+			v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
+		end
+		bOn = v ~= 0;
 	end
-	local v = g_LekmodEuiStyleOptions.GetValue( key );
-	if v == nil then
-		v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
-	end
-	return v ~= 0;
+	g_LekmodUiOptionCache[key] = bOn;
+	return bOn;
 end
 function LekmodEuiStyle()
     return LekmodUiOption( "LEK_UiAircraftArc" );
 end
 function LekmodApplyEuiStyle()
+    g_LekmodUiOptionCache = {};
+    g_LekmodFlagPromotionsOn = nil;
     Controls.AirCraftFlags:SetHide( not LekmodEuiStyle() );
     for _, list in pairs( g_MasterList ) do
         for _, flag in pairs( list ) do
@@ -1999,7 +2012,11 @@ function LekmodUpdateFlagPromotions( flag )
         return;
     end
     local list = {};
-    local bOn = g_LekmodFlagOptions == nil or ( g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_LekmodFlagOptions.GetValue( "LEK_UiBaseUI" ) ~= 1 );
+    -- read once until the option changes (LekmodFlagPromotionsChanged / LekmodEuiStyleChanged clear it)
+    if( g_LekmodFlagPromotionsOn == nil ) then
+        g_LekmodFlagPromotionsOn = g_LekmodFlagOptions == nil or ( g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_LekmodFlagOptions.GetValue( "LEK_UiBaseUI" ) ~= 1 );
+    end
+    local bOn = g_LekmodFlagPromotionsOn;
     if( bOn and flag.m_PlayerID == Game.GetActivePlayer() ) then
         local pUnit = Players[ flag.m_PlayerID ]:GetUnitByID( flag.m_UnitID );
         if( pUnit ~= nil and pUnit:IsCombatUnit() ) then
@@ -2048,7 +2065,10 @@ end
 Events.SerialEventUnitInfoDirty.Add( LekmodUpdateAllFlagPromotions );
 Events.ActivePlayerTurnStart.Add( LekmodUpdateAllFlagPromotions );
 -- the option was switched (Lek Options, map options panel or Alt+P)
-LuaEvents.LekmodFlagPromotionsChanged.Add( LekmodUpdateAllFlagPromotions );
+LuaEvents.LekmodFlagPromotionsChanged.Add( function()
+    g_LekmodFlagPromotionsOn = nil;
+    LekmodUpdateAllFlagPromotions();
+end );
 
 -- LEKMOD: apply the EUI-style setting at load
 Controls.AirCraftFlags:SetHide( not LekmodEuiStyle() );

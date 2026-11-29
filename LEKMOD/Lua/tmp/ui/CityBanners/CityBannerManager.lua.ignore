@@ -624,16 +624,27 @@ end
 local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
+-- LEKMOD (2026-11-29, multiplayer stutter): each GetValue is a database read and every banner refresh asked
+-- several times; the answers are kept until the options are saved (LekmodEuiStyleChanged)
+local g_LekmodUiOptionCache = {};
 function LekmodUiOption( key )
+	local cached = g_LekmodUiOptionCache[key];
+	if cached ~= nil then
+		return cached;
+	end
+	local bOn;
 	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
 	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
-		return false;
+		bOn = false;
+	else
+		local v = g_LekmodEuiStyleOptions.GetValue( key );
+		if v == nil then
+			v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
+		end
+		bOn = v ~= 0;
 	end
-	local v = g_LekmodEuiStyleOptions.GetValue( key );
-	if v == nil then
-		v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
-	end
-	return v ~= 0;
+	g_LekmodUiOptionCache[key] = bOn;
+	return bOn;
 end
 function LekmodEuiStyle()
 	return LekmodUiOption( "LEK_UiBannerNumbers" );
@@ -679,17 +690,59 @@ function LekmodForeignCityInfo( city, player )
 		end
 		table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_RESOURCES" ) .. s );
 	end
+	table.insert( lines, LekmodForeignCivSummary( player ) );
+	return table.concat( lines, "[NEWLINE]" ) .. "[NEWLINE][NEWLINE]";
+end
+-- LEKMOD (2026-11-29, multiplayer stutter): the banners are refreshed for every city change of any player, which in
+-- multiplayer happens all through your turn. The summary walked the Policies and Buildings tables for every foreign
+-- city each time; now the lists are built once and one civilization's summary is reused for a second.
+local g_LekmodPolicyBranches = nil;	-- { {name, {policy IDs}} }
+local g_LekmodWonderIDs = nil;
+local g_LekmodCivSummaryCache = {};	-- player ID -> { time, text }
+local function LekmodBuildSummaryLists()
+	g_LekmodPolicyBranches = {};
+	local byBranch = {};
+	for branch in GameInfo.PolicyBranchTypes() do
+		local entry = { Locale.ConvertTextKey( branch.Description ), {} };
+		table.insert( g_LekmodPolicyBranches, entry );
+		byBranch[branch.Type] = entry[2];
+	end
+	for policy in GameInfo.Policies() do
+		local list = policy.PolicyBranchType and byBranch[policy.PolicyBranchType];
+		if list ~= nil then
+			table.insert( list, policy.ID );
+		end
+	end
+	g_LekmodWonderIDs = {};
+	for building in GameInfo.Buildings() do
+		local class = GameInfo.BuildingClasses[building.BuildingClass];
+		if class ~= nil and class.MaxGlobalInstances > 0 then
+			table.insert( g_LekmodWonderIDs, building.ID );
+		end
+	end
+end
+function LekmodForeignCivSummary( player )
+	local iPlayer = player:GetID();
+	local now = os.clock();
+	local cached = g_LekmodCivSummaryCache[iPlayer];
+	if cached ~= nil and now - cached[1] < 1 then
+		return cached[2];
+	end
+	if g_LekmodPolicyBranches == nil then
+		LekmodBuildSummaryLists();
+	end
+	local lines = {};
 	-- the civilization: era, technologies, policies, population, cities, wonders, Gold
 	local era = GameInfo.Eras[player:GetCurrentEra()];
 	table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_HEAD", player:GetCivilizationShortDescriptionKey(), player:GetName(), era and era.Description or "" ) );
 	local parts = { Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_TECHS", Teams[player:GetTeam()]:GetTeamTechs():GetNumTechsKnown() ) };
-	for branch in GameInfo.PolicyBranchTypes() do
+	for _, entry in ipairs( g_LekmodPolicyBranches ) do
 		local n = 0;
-		for policy in GameInfo.Policies{ PolicyBranchType = branch.Type } do
-			if player:HasPolicy( policy.ID ) then n = n + 1; end
+		for _, iPolicy in ipairs( entry[2] ) do
+			if player:HasPolicy( iPolicy ) then n = n + 1; end
 		end
 		if n > 0 then
-			table.insert( parts, Locale.ConvertTextKey( branch.Description ) .. " " .. n );	-- "Honor 2" (user, 2026-11-28)
+			table.insert( parts, entry[1] .. " " .. n );	-- "Honor 2" (user, 2026-11-28)
 		end
 	end
 	table.insert( lines, table.concat( parts, ", " ) );
@@ -700,10 +753,9 @@ function LekmodForeignCityInfo( city, player )
 	end
 	s = s .. ", " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_CITIES", player:GetNumCities() );
 	local wonders = {};
-	for building in GameInfo.Buildings() do
-		local class = GameInfo.BuildingClasses[building.BuildingClass];
-		if class ~= nil and class.MaxGlobalInstances > 0 and player:CountNumBuildings( building.ID ) > 0 then
-			table.insert( wonders, Locale.ConvertTextKey( building.Description ) );
+	for _, iBuilding in ipairs( g_LekmodWonderIDs ) do
+		if player:CountNumBuildings( iBuilding ) > 0 then
+			table.insert( wonders, Locale.ConvertTextKey( GameInfo.Buildings[iBuilding].Description ) );
 		end
 	end
 	s = s .. ", " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_WONDERS", #wonders );
@@ -712,8 +764,16 @@ function LekmodForeignCityInfo( city, player )
 	end
 	table.insert( lines, s );
 	table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_GOLD", player:GetGold(), string.format( "%+d", player:CalculateGoldRate() ) ) );
-	return table.concat( lines, "[NEWLINE]" ) .. "[NEWLINE][NEWLINE]";
+	local text = table.concat( lines, "[NEWLINE]" );
+	g_LekmodCivSummaryCache[iPlayer] = { now, text };
+	return text;
 end
+-- options saved: forget the cached answers and redraw the banners
+LuaEvents.LekmodEuiStyleChanged.Add( function()
+	g_LekmodUiOptionCache = {};
+	g_LekmodCivSummaryCache = {};
+	OnCityUpdate();
+end );
 -- turns until a starving city loses a citizen: the first turn the stock is at -1.00 or less
 function LekmodStarveTurns(stored100, rate100)
 	if rate100 >= 0 then
