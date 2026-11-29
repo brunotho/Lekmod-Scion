@@ -935,6 +935,13 @@ Tags: ui, promotions
 - DLL: LEKMOD_PROMOTION_TEMPLATES: CvPlayer m_aiLekmodPromoTemplates (saved; per combat type 2 slots x 4 promotions + Auto flag), Lekmod*PromotionTemplate*; Auto applied in CvCity::CreateUnit (trained and bought, after the policy promotions) and CvMinorCivAI::DoSpawnUnit (after the gift's experience); network -30 sets one entry, -31/-32 apply slot 1/2 to a unit; Lua Player:LekmodGetPromotionTemplate(combat, slot)
 - Dev: after Shift+1/2 or a click the panel checks every frame (up to 3 s) until the promotions arrived with the network message, then closes like after picking by hand (user, 2026-11-05)
 - Dev: Lua/LekmodPromotionTemplates.lua/.xml (own context, both UIs, loaded by InGame.lua; Alt+T and Shift+1/2 in its own input handler; option LEK_PromoTemplatesShown with a MiniMapPanel checkbox); storage Modding.OpenUserData("LekmodPromotionTemplates"); the UI sends only entries that differ from the game's copy (at load, on change, before a click; never after the turn was ended), so Auto costs no network traffic per unit
+- Dev: 2026-11-29: the panel read UnitPromotions columns Lekmod doesn't have (PromotionPrereq, PromotionPrereqOr1-9; the "one of" prerequisites are in UnitPromotions_PromotionPrereqOrs), which wrote a "Cannot find key" line to Lua.log on every read (4,380 in one test session); those reads are gone, the result is the same
+
+CIVILOPEDIA: REQUIRED PROMOTIONS
+--------------------------------
+Tags: bugfix, promotions, ui
+- Fixed: Civilopedia promotion pages show the promotions they require again (the box was always empty)
+- Dev: CivilopediaScreen.lua read PromotionPrereqOr1-6, columns that LEKMOD_RELOCATE_PROMOTION_PREREQ_ORS moved into UnitPromotions_PromotionPrereqOrs (already in v35.4); it reads that table now
 
 GREAT SCIENTIST DECAY (GAMEOPTION_NO_SCIENTIST_SAVING)
 ------------------------------------------------------

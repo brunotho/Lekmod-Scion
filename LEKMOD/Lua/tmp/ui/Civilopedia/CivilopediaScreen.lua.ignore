@@ -3091,96 +3091,30 @@ CivilopediaCategory[CategoryPromotions].SelectArticle = function( promotionID, s
  		-- required promotions
 		g_RequiredPromotionsManager:ResetInstances();
 	
-		if thisPromotion.PromotionPrereqOr1 then
-			local thisReq = GameInfo.UnitPromotions[thisPromotion.PromotionPrereqOr1];
-			if thisReq then
-				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
-				if thisRequiredPromotionInstance then
-					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );				
-					if textureOffset == nil then
-						textureSheet = defaultErrorTextureSheet;
-						textureOffset = nullOffset;
-					end				
-					UpdateSmallButton( buttonAdded, thisRequiredPromotionInstance.RequiredPromotionImage, thisRequiredPromotionInstance.RequiredPromotionButton, textureSheet, textureOffset, CategoryPromotions, Locale.ConvertTextKey( thisReq.Description ), thisReq.ID );
-					buttonAdded = buttonAdded + 1;
-				end	
-			end
-		end	
-		if thisPromotion.PromotionPrereqOr2 then
-			local thisReq = GameInfo.UnitPromotions[thisPromotion.PromotionPrereqOr2];
-			if thisReq then
-				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
-				if thisRequiredPromotionInstance then
-					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );				
-					if textureOffset == nil then
-						textureSheet = defaultErrorTextureSheet;
-						textureOffset = nullOffset;
-					end				
-					UpdateSmallButton( buttonAdded, thisRequiredPromotionInstance.RequiredPromotionImage, thisRequiredPromotionInstance.RequiredPromotionButton, textureSheet, textureOffset, CategoryPromotions, Locale.ConvertTextKey( thisReq.Description ), thisReq.ID );
-					buttonAdded = buttonAdded + 1;
-				end	
-			end
-		end	
-		if thisPromotion.PromotionPrereqOr3 then
-			local thisReq = GameInfo.UnitPromotions[thisPromotion.PromotionPrereqOr3];
-			if thisReq then
-				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
-				if thisRequiredPromotionInstance then
-					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );				
-					if textureOffset == nil then
-						textureSheet = defaultErrorTextureSheet;
-						textureOffset = nullOffset;
-					end				
-					UpdateSmallButton( buttonAdded, thisRequiredPromotionInstance.RequiredPromotionImage, thisRequiredPromotionInstance.RequiredPromotionButton, textureSheet, textureOffset, CategoryPromotions, Locale.ConvertTextKey( thisReq.Description ), thisReq.ID );
-					buttonAdded = buttonAdded + 1;
-				end	
+		-- LEKMOD (2026-11-29): Lekmod keeps the "one of these" prerequisites in UnitPromotions_PromotionPrereqOrs
+		-- (LEKMOD_RELOCATE_PROMOTION_PREREQ_ORS); the PromotionPrereqOr1-6 columns this read don't exist, so the box was always empty
+		if g_LekmodPromoOrPrereqs == nil then
+			g_LekmodPromoOrPrereqs = {};
+			for row in DB.Query( "SELECT PromotionType, PrerequisitePromotion FROM UnitPromotions_PromotionPrereqOrs" ) do
+				g_LekmodPromoOrPrereqs[row.PromotionType] = g_LekmodPromoOrPrereqs[row.PromotionType] or {};
+				table.insert( g_LekmodPromoOrPrereqs[row.PromotionType], row.PrerequisitePromotion );
 			end
 		end
-		if thisPromotion.PromotionPrereqOr4 then
-			local thisReq = GameInfo.UnitPromotions[thisPromotion.PromotionPrereqOr4];
+		for _, reqType in ipairs( g_LekmodPromoOrPrereqs[thisPromotion.Type] or {} ) do
+			local thisReq = GameInfo.UnitPromotions[reqType];
 			if thisReq then
 				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
 				if thisRequiredPromotionInstance then
-					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );				
+					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );
 					if textureOffset == nil then
 						textureSheet = defaultErrorTextureSheet;
 						textureOffset = nullOffset;
-					end				
+					end
 					UpdateSmallButton( buttonAdded, thisRequiredPromotionInstance.RequiredPromotionImage, thisRequiredPromotionInstance.RequiredPromotionButton, textureSheet, textureOffset, CategoryPromotions, Locale.ConvertTextKey( thisReq.Description ), thisReq.ID );
 					buttonAdded = buttonAdded + 1;
-				end	
+				end
 			end
-		end		
-		if thisPromotion.PromotionPrereqOr5 then
-			local thisReq = GameInfo.UnitPromotions[thisPromotion.PromotionPrereqOr5];
-			if thisReq then
-				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
-				if thisRequiredPromotionInstance then
-					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );				
-					if textureOffset == nil then
-						textureSheet = defaultErrorTextureSheet;
-						textureOffset = nullOffset;
-					end				
-					UpdateSmallButton( buttonAdded, thisRequiredPromotionInstance.RequiredPromotionImage, thisRequiredPromotionInstance.RequiredPromotionButton, textureSheet, textureOffset, CategoryPromotions, Locale.ConvertTextKey( thisReq.Description ), thisReq.ID );
-					buttonAdded = buttonAdded + 1;
-				end	
-			end
-		end	
-		if thisPromotion.PromotionPrereqOr6 then
-			local thisReq = GameInfo.UnitPromotions[thisPromotion.PromotionPrereqOr6];
-			if thisReq then
-				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
-				if thisRequiredPromotionInstance then
-					local textureOffset, textureSheet = IconLookup( thisReq.PortraitIndex, buttonSize, thisReq.IconAtlas );				
-					if textureOffset == nil then
-						textureSheet = defaultErrorTextureSheet;
-						textureOffset = nullOffset;
-					end				
-					UpdateSmallButton( buttonAdded, thisRequiredPromotionInstance.RequiredPromotionImage, thisRequiredPromotionInstance.RequiredPromotionButton, textureSheet, textureOffset, CategoryPromotions, Locale.ConvertTextKey( thisReq.Description ), thisReq.ID );
-					buttonAdded = buttonAdded + 1;
-				end	
-			end
-		end	
+		end
 		UpdateButtonFrame( buttonAdded, Controls.RequiredPromotionsInnerFrame, Controls.RequiredPromotionsFrame );
 
 		-- update the game info

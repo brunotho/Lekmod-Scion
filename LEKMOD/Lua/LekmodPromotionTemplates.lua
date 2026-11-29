@@ -164,19 +164,13 @@ local function OrPrereqs( promo )
 	for _, t in ipairs( g_OrPrereqs[promo.Type] or {} ) do
 		table.insert( list, t );
 	end
-	for i = 1, 9 do
-		local t = promo["PromotionPrereqOr" .. i];
-		if t ~= nil and t ~= "" then
-			table.insert( list, t );
-		end
-	end
+	-- (2026-11-29: the PromotionPrereqOr1-9 columns don't exist in Lekmod (LEKMOD_RELOCATE_PROMOTION_PREREQ_ORS moved them to
+	-- UnitPromotions_PromotionPrereqOrs); reading them wrote a "Cannot find key" line to Lua.log every time, thousands a game)
 	return list;
 end
 -- can the promotion follow when the unit has (or the template already takes) the promotions in have[type]?
 function LekmodPTPrereqsMet( promo, have )
-	if promo.PromotionPrereq ~= nil and promo.PromotionPrereq ~= "" and not have[promo.PromotionPrereq] then
-		return false;
-	end
+	-- (no PromotionPrereq column in Lekmod either; see OrPrereqs)
 	local ors = OrPrereqs( promo );
 	if #ors == 0 then
 		return true;
