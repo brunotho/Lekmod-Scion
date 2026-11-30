@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><%= h title %> · Lekmod Scion</title>
+<script>try { var t = localStorage.getItem("lek-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="stylesheet" href="<%= asset("assets/style.css") %>">
 </head>
 <body class="<%= page_class %>">
@@ -27,6 +28,7 @@
 <% MORE_PAGES.each do |file, label| -%>
       <li><a href="<%= file %>"<%= ' aria-current="page"' if current_page == file %>><%= h label %></a></li>
 <% end -%>
+      <li><button type="button" class="theme-toggle">Dark mode</button></li>
     </ul>
   </details>
   </div>

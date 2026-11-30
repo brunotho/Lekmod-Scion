@@ -14,6 +14,40 @@
   --header-h: 60px;
   --ui-font: "Gill Sans", "Gill Sans MT", "Seravek", Calibri, "Trebuchet MS", sans-serif;
   --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --art-opacity: 0.45;
+}
+/* dark mode (user, 2026-11-30): the arrow menu's switch sets data-theme; without a choice the system setting counts */
+:root[data-theme="dark"] {
+  --bg: #1d1b18;
+  --card: #26231f;
+  --text: #e6dfd2;
+  --muted: #a69d8e;
+  --faint: #6e675c;
+  --line: #3a352e;
+  --accent: #c9a25e;
+  --added: #86b890;
+  --changed: #8fa9d4;
+  --removed: #d68f87;
+  --fixed: #7dbcbc;
+  --art-opacity: 0.32;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1d1b18;
+    --card: #26231f;
+    --text: #e6dfd2;
+    --muted: #a69d8e;
+    --faint: #6e675c;
+    --line: #3a352e;
+    --accent: #c9a25e;
+    --added: #86b890;
+    --changed: #8fa9d4;
+    --removed: #d68f87;
+    --fixed: #7dbcbc;
+    --art-opacity: 0.32;
+    color-scheme: dark;
+  }
 }
 
 * { box-sizing: border-box; }
@@ -43,7 +77,7 @@ h1, h2 { font-family: var(--serif); font-weight: 600; }
 .main-nav { display: flex; gap: 6px; }
 .main-nav a { padding: 6px 14px; text-decoration: none; font-size: 1.02rem; color: var(--muted); letter-spacing: 0.01em; }
 .main-nav a:hover { color: var(--text); }
-.main-nav a[aria-current="page"] { color: var(--text); }
+.main-nav a[aria-current="page"] { color: var(--text); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
 .header-tools { justify-self: end; display: flex; align-items: center; gap: 10px; }
 .header-search { position: relative; display: flex; align-items: center; }
 .header-search input[type="search"] { width: 210px; padding: 5px 10px 5px 32px; font-family: var(--ui-font); font-size: 0.92rem; border-radius: 999px;
@@ -63,8 +97,9 @@ h1, h2 { font-family: var(--serif); font-weight: 600; }
   background: var(--card); border: 1px solid var(--line); border-radius: 6px; min-width: 160px;
   box-shadow: 0 8px 24px rgba(60, 45, 20, 0.10);
 }
-.more-menu a { display: block; padding: 7px 18px; text-decoration: none; color: var(--muted); }
-.more-menu a:hover, .more-menu a[aria-current="page"] { color: var(--text); }
+.more-menu a, .theme-toggle { display: block; width: 100%; padding: 7px 18px; text-decoration: none; color: var(--muted); }
+.theme-toggle { font: inherit; text-align: left; background: none; border: none; border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; cursor: pointer; }
+.more-menu a:hover, .more-menu a[aria-current="page"], .theme-toggle:hover { color: var(--text); }
 .button {
   display: inline-block; padding: 7px 14px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent);
   text-decoration: none; font-family: var(--ui-font); font-size: 0.95rem; white-space: nowrap; text-align: center;
@@ -114,7 +149,7 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 .versions label { display: flex; gap: 8px; align-items: center; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { font: inherit; font-size: 0.85rem; cursor: pointer; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: inherit; }
-.tag[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tag[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .clear { justify-self: start; font: inherit; font-size: 0.85rem; background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
 
 /* Patch pages: the painting behind the top, the list of releases top right, the intro */
@@ -122,7 +157,7 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 /* the painting: top right of the window, fading out to the left and down */
 .page-art {
   position: absolute; z-index: 0; top: var(--header-h); right: 0; width: min(62vw, 1100px); height: 560px; pointer-events: none;
-  background-size: cover; background-position: center top; opacity: 0.45;
+  background-size: cover; background-position: center top; opacity: var(--art-opacity);
   -webkit-mask-image: linear-gradient(to left, #000 30%, transparent), linear-gradient(to top, transparent, #000 50%);
   -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to left, #000 30%, transparent), linear-gradient(to top, transparent, #000 50%);
