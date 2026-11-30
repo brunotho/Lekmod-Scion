@@ -40,7 +40,7 @@ Test builds are numbered 0.1.x; this list always shows everything that differs f
 - About 15% fewer Fish across the map; the Fish placed near capitals are unchanged.
 - Amber under jungle always sits on plains.
 - Amber still comes in small groups, but never three touching each other: in a group of three, at most two touch and the third has at least one tile between.
-- Strategic resources are spread more evenly across the map; the guaranteed capital strategics are spread a bit more across the nearby land. Deposit sizes come from the mod.
+- Strategic resources are spread more evenly across the map; the guaranteed capital strategics are spread a bit more across the nearby land.
 - Every capital gets these strategic resources around it (distance in tiles from the capital; when no fitting tile is free, a deposit may land one tile farther out):
   - Iron: 9 within 2 tiles, plus a small deposit of 3 (on flat land) at 6-7 tiles
   - Horses: 6 within 2 tiles, plus small deposits of 2 at 4-5 and at 6-7 tiles
