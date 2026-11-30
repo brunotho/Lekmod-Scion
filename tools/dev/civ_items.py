@@ -35,6 +35,9 @@ def civ_items(civ):
     for r in rows("Buildings"):
         if r.get("RequiredCivilization") == civ:
             out.add(r["Type"])
+    for r in rows("Builds"):  # the builds that make the civ's unique improvements
+        if r.get("ImprovementType") in out:
+            out.add(r["Type"])
     # types a trait row names (free buildings, dummy buildings, free units, promotions)
     for db in DBS:
         for t, rs in db.items():

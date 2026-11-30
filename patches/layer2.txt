@@ -1,0 +1,117 @@
+# Layer 2 = what patch 2 (0.3.0 / 1.1.0) brings: coastal gameplay, promotions, tile yields, coastal pantheons,
+# Great Admiral and Drydock. Generated parts: layer2_units.txt, layer2_promotions.txt, layer2_ubshared.txt.
+# Entries: see layer4.txt. Reviewed 2026-11-30 (Claude) from the coverage report (tools/dev/patch_coverage.py).
+
+# ---- buildings / LIGHTHOUSE, SEAPORT, CANAL PROJECT
+BUILDING_LIGHTHOUSE
+BUILDING_SEAPORT
+BUILDING_PANAMA
+BUILD_CANAL
+IMPROVEMENT_CANAL
+
+# ---- game mechanics / PONTOON BRIDGES (the Rowboat's pontoon build comes with the Rowboat unit)
+IMPROVEMENT_PONTOON_BRIDGE
+BUILD_PONTOON_BRIDGE.PrereqTech
+BUILD_PONTOON_BRIDGE.Time
+BUILD_PONTOON_BRIDGE_SKIFF
+BUILD_BRUNEI_PONTOON_BRIDGE.PrereqTech
+BUILD_BRUNEI_PONTOON_BRIDGE.Time
+
+# ---- embarking (Sailing instead of Optics), border growth and tile buying over water
+TECH_OPTICS.EmbarkedMoveChange
+TECH_SAILING.EmbarkedMoveChange
+TERRAIN_COAST.InfluenceCost
+TERRAIN_OCEAN.InfluenceCost
+
+# ---- units / GREAT ADMIRAL AND DRYDOCK
+IMPROVEMENT_DOCK
+BUILD_DOCK
+
+# ---- policies / EXPANSIONISM
+POLICY_BRANCH_EXPLORATION
+
+# ---- religion: coastal and tile-yield pantheons
+BELIEF_GOD_SEA
+BELIEF_LEKMOD_MANGROVE
+BELIEF_OCEANS_BOUNTY
+BELIEF_LEKMOD_SALT_STARS
+BELIEF_SEAFOOD
+BELIEF_LEKMOD_SONGS_LEVIATHAN
+BELIEF_TEARS_OF_NOOBS
+BELIEF_LEKMOD_TIDES_CALLING
+
+# ---- tiles and resources: Academy, marsh clearing, water yields, luxury yields, natural wonders, settle-on effects
+IMPROVEMENT_ACADEMY
+FEATURE_MARSH@BuildFeatures
+TERRAIN_COAST@Terrain_Yields
+IMPROVEMENT_FISHING_BOATS@Improvement_TechYieldChanges
+FEATURE_ATOLL@Feature_YieldChanges
+FEATURE_CRATER@Feature_YieldChanges
+FEATURE_EL_DORADO@Feature_YieldChanges
+FEATURE_FOUNTAIN_YOUTH@Feature_YieldChanges
+FEATURE_FUJI@Feature_YieldChanges
+FEATURE_GEYSER@Feature_YieldChanges
+FEATURE_LAKE_VICTORIA@Feature_YieldChanges
+FEATURE_MESA@Feature_YieldChanges
+FEATURE_MT_SINAI@Feature_YieldChanges
+FEATURE_POTOSI@Feature_YieldChanges
+FEATURE_SOLOMONS_MINES@Feature_YieldChanges
+FEATURE_SRI_PADA@Feature_YieldChanges
+FEATURE_VOLCANO@Feature_YieldChanges
+RESOURCE_COCONUT@Resource_YieldChanges
+RESOURCE_CORAL@Resource_YieldChanges
+RESOURCE_FISH@Resource_YieldChanges
+RESOURCE_GEMS@Resource_YieldChanges
+RESOURCE_PEARLS@Resource_YieldChanges
+RESOURCE_PERFUME@Resource_YieldChanges
+RESOURCE_SPICES@Resource_YieldChanges
+RESOURCE_WHALE@Resource_YieldChanges
+RESOURCE_WINE@Resource_YieldChanges
+RESOURCE_AMBER@Improvement_ResourceType_Yields
+RESOURCE_COFFEE@Improvement_ResourceType_Yields
+RESOURCE_CORAL@Improvement_ResourceType_Yields
+RESOURCE_COTTON@Improvement_ResourceType_Yields
+RESOURCE_CRAB@Improvement_ResourceType_Yields
+RESOURCE_GEMS@Improvement_ResourceType_Yields
+RESOURCE_IVORY@Improvement_ResourceType_Yields
+RESOURCE_JADE@Improvement_ResourceType_Yields
+RESOURCE_LAPIS@Improvement_ResourceType_Yields
+RESOURCE_OLIVE@Improvement_ResourceType_Yields
+RESOURCE_PEARLS@Improvement_ResourceType_Yields
+RESOURCE_PERFUME@Improvement_ResourceType_Yields
+RESOURCE_SPICES@Improvement_ResourceType_Yields
+RESOURCE_TEA@Improvement_ResourceType_Yields
+RESOURCE_TRUFFLES@Improvement_ResourceType_Yields
+RESOURCE_WHALE@Improvement_ResourceType_Yields
+FEATURE_EL_DORADO.FirstFinderGold
+FEATURE_EL_DORADO.FirstFinderGoldPerEra
+FEATURE_FOUNTAIN_YOUTH.InBorderHappiness
+FEATURE_FUJI.InBorderHappiness
+FEATURE_GEYSER.InBorderHappiness
+FEATURE_MT_KAILASH.InBorderHappiness
+FEATURE_SRI_PADA.InBorderHappiness
+FEATURE_KILIMANJARO.AddsFreshWater
+RESOURCE_COW.FoundCityFood
+RESOURCE_COW.FoundCityTech
+RESOURCE_SALT.FoundCityTech
+RESOURCE_SALT.FoundCityPopulation
+RESOURCE_STONE.FoundCityTech
+RESOURCE_STONE.FoundCityBuildingClass
+RESOURCE_GEMS.ImprovementBuildTimeChange
+RESOURCE_PERFUME.ImprovementBuildTimeChange
+RESOURCE_MAIZE.ImprovementIgnoresFreshWater
+RESOURCE_MARBLE.CityCenterWonderProductionMod
+RESOURCE_OBSIDIAN.CityCenterProductionMod
+RESOURCE_OBSIDIAN.LocalProductionMod
+RESOURCE_OBSIDIAN.ProductionModUnitCombat
+RESOURCE_RUBBER.CityCenterUnitCombat
+RESOURCE_RUBBER.CityCenterUnitCombatProductionMod
+
+# ---- code-only rules of patch 2 (LekmodPatchLevel() < 2 turns them off): see the DEFINE list in CLAUDE.md / TODO
+
+# ---- Defines: Heal Instantly 25 (promotion), circumnavigation Gold
+INSTA_HEAL_RATE
+CIRCUMNAVIGATE_GOLD
+
+# ---- naval rework: the Ship of the Line class for everyone (England's unit moves into it)
+UNITCLASS_SHIP_OF_THE_LINE

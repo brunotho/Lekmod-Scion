@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xmldb, patch_layers as pl
 
 SKIP = ("Description", "Help", "Civilopedia", "Strategy", "PortraitIndex", "IconAtlas", "UnitArtInfo",
-        "UnitFlagAtlas", "UnitFlagIconOffset", "MoveRate", "ShowInPedia")
+        "UnitFlagAtlas", "UnitFlagIconOffset", "MoveRate")
 
 
 def unit_changes():

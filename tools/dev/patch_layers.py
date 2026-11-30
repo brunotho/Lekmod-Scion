@@ -66,6 +66,17 @@ def expand_types(types, dbs):
         for r in db.get("Policies", []):
             if r.get("PolicyBranchType") in types and r.get("Type") not in types:
                 types.append(r["Type"])
+    # a new unit or building that is removed takes its new class along (a class whose default
+    # unit/building doesn't exist would be left dangling)
+    if len(dbs) == 2:
+        old, new = dbs
+        for tbl, ctbl, ccol in (("Units", "UnitClasses", "Class"), ("Buildings", "BuildingClasses", "BuildingClass")):
+            oldtypes = {r["Type"] for r in old.get(tbl, [])}
+            oldclasses = {r["Type"] for r in old.get(ctbl, [])}
+            for r in new.get(tbl, []):
+                c = r.get(ccol)
+                if r["Type"] in types and r["Type"] not in oldtypes and c and c not in oldclasses and c not in types:
+                    types.append(c)
     return types
 
 

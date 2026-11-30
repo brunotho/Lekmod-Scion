@@ -1,5 +1,5 @@
 # Layer 3 = what patch 3 (0.4.0 / 1.2.0) brings: civs, strategic resources, other units, space victory.
-# NOT yet reviewed card by card; only the parts split off layer 4 so far.
+# Generated parts: layer3_units.txt, layer3_civs.txt. Reviewed 2026-11-30 (Claude) from the coverage report.
 # Entries: see layer4.txt.
 
 # ---- split from layer 4: strategic resource parts of patch-4 buildings
@@ -8,3 +8,45 @@ BUILDING_COOPERATIVE@Building_ResourceQuantityRequirements
 BUILDING_CASTLE@Building_ResourceQuantity
 TEXT:TXT_KEY_BUILDING_FACTORY_HELP
 TEXT:TXT_KEY_BUILDING_CASTLE_HELP
+
+# ---- buildings / INDUSTRIAL BUILDINGS, CARAVANSARY, IRONWORKS, URANIUM MAPPING PROJECT, BOMB SHELTER, APOLLO PROGRAM
+BUILDING_REFINERY
+BUILDING_RECYCLING_CENTER
+BUILDING_SPACESHIP_FACTORY
+BUILDING_NUCLEAR_PLANT
+BUILDING_HYDRO_PLANT
+BUILDING_SOLAR_PLANT
+BUILDING_CARAVANSARY
+BUILDING_IRONWORKS
+BUILDING_URANIUM_MAPPING_PROJECT
+BUILDING_BOMB_SHELTER
+PROJECT_APOLLO_PROGRAM
+BUILDING_LEKMOD_APOLLO
+# ---- tiles and resources / STRATEGIC RESOURCE NODE SIZES
+RESOURCE_ALUMINUM.AmountMajor
+RESOURCE_ALUMINUM.AmountMinor
+RESOURCE_COAL.AmountMajor
+RESOURCE_COAL.AmountMinor
+RESOURCE_HORSE.AmountMajor
+RESOURCE_IRON.AmountMajor
+RESOURCE_IRON.AmountMinor
+RESOURCE_OIL.AmountMajor
+RESOURCE_OIL.AmountMinor
+RESOURCE_URANIUM.AmountMajor
+RESOURCE_URANIUM.AmountMinor
+# ---- game mechanics / TECH TREE CHANGES (unit techs are in layer3_units.txt)
+TECH_MOBILE_TACTICS@Technology_PrereqTechs
+TECH_NUCLEAR_FUSION@Technology_PrereqTechs
+TECH_NUCLEAR_FUSION.GridY
+PROCESS_WEALTH
+# ---- tiles / FORTS, GREAT MERCHANT: CUSTOMS HOUSE, GREAT GENERAL AND CITADEL
+IMPROVEMENT_FORT
+IMPROVEMENT_CUSTOMS_HOUSE.ResourceExtractionMod
+IMPROVEMENT_CITADEL@Improvement_Yields
+
+# ---- Defines: Future Tech bonus (tech tree)
+FUTURE_TECH_BONUS_PERCENT
+
+# ---- Tibet: the Dalai Lama's holy site build
+BUILD_LEKMOD_DALAI_HOLY_SITE
+BUILD_LEKMOD_DALAI_MONASTERY
