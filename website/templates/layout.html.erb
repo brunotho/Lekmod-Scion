@@ -9,18 +9,33 @@
 <body class="<%= page_class %>">
 <header class="site-header">
   <a class="brand" href="index.html">Lekmod <span>Scion</span></a>
-  <nav class="downloads">
-    <a class="button" href="<%= MOD_RELEASES %>" data-latest-asset="brunotho/Lekmod-Scion"><span class="long">Download </span>mod</a>
+  <nav class="main-nav" aria-label="Pages">
+<% PAGES.each do |file, label| -%>
+    <a href="<%= file %>"<%= ' aria-current="page"' if current_page == file %>><%= h label %></a>
+<% end -%>
   </nav>
   <details class="page-menu">
-    <summary><%= h(PAGES.to_h[current] || "Pages") %></summary>
+    <summary><%= h(PAGES.to_h[current_page] || "Pages") %></summary>
     <ul>
 <% PAGES.each do |file, label| -%>
-      <li><a href="<%= file %>"<%= ' aria-current="page"' if file == current %>><%= h label %></a></li>
+      <li><a href="<%= file %>"<%= ' aria-current="page"' if current_page == file %>><%= h label %></a></li>
 <% end -%>
     </ul>
   </details>
+<% if searchable -%>
+  <button type="button" class="search-toggle" aria-label="Search this page" aria-expanded="false" aria-controls="search-bar">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+<% end -%>
+  <nav class="downloads">
+    <a class="button" href="<%= MOD_RELEASES %>" data-latest-asset="brunotho/Lekmod-Scion"><span class="long">Download </span>mod</a>
+  </nav>
 </header>
+<% if searchable -%>
+<div class="search-bar" id="search-bar" hidden>
+  <input type="search" id="site-search" placeholder="Search this page" aria-label="Search this page">
+</div>
+<% end -%>
 <%= body %>
 <script src="assets/site.js"></script>
 </body>

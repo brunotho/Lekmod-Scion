@@ -1,0 +1,72 @@
+<button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+<aside class="sidebar toc" id="sidebar">
+  <ul>
+    <li class="toc-section" data-toc="intro"><a href="#intro" data-section-link="intro">Overview</a></li>
+<% groups.each do |group, blocks| -%>
+    <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %> <span class="count" data-count-for="<%= slug(group) %>"><%= blocks.sum { |bl| bl.cards.size } %></span></a>
+<% subs = blocks.select(&:heading) -%>
+<% unless subs.empty? -%>
+      <ul class="toc-sub">
+<% subs.each do |bl| -%>
+        <li><a href="#<%= slug(group + ' ' + bl.heading) %>" data-section-link="<%= slug(group + ' ' + bl.heading) %>"><%= h bl.heading %></a></li>
+<% end -%>
+      </ul>
+<% end -%>
+    </li>
+<% end -%>
+<% if map_html -%>
+    <li class="toc-section" data-toc="map"><a href="#map" data-section-link="map">Map</a></li>
+<% end -%>
+  </ul>
+</aside>
+<main class="content" id="changelog">
+  <nav class="patch-tabs" aria-label="Patches">
+<% patches.each do |p| -%>
+    <a class="patch-tab<%= ' released' if p.released? %>" href="<%= p.file %>"<%= ' aria-current="page"' if p.number == patch.number %>>
+      <span class="patch-name"><%= h p.label %></span> <span class="patch-version"><%= h p.version %></span>
+      <span class="patch-status"><%= p.released? ? "Released" : "Upcoming" %></span>
+    </a>
+<% end -%>
+  </nav>
+  <section class="intro" id="intro" data-section="intro">
+    <h1><%= h patch.label %>: <%= h patch.title %></h1>
+    <p class="patch-meta">
+      Lekmod Scion <%= h patch.version %> · <%= h patch.status %>
+<% if patch.released? -%>
+      <a class="button" href="https://github.com/brunotho/Lekmod-Scion/releases/tag/v<%= h patch.version %>" data-tag-asset="brunotho/Lekmod-Scion" data-tag="v<%= h patch.version %>">Download <%= h patch.version %></a>
+<% else -%>
+      <span class="button disabled" aria-disabled="true" title="<%= h patch.status %>">Download <%= h patch.version %></span>
+<% end -%>
+    </p>
+<% patch.intro.each do |para| -%>
+    <p><%= h para %></p>
+<% end -%>
+<% if patch.number > 1 -%>
+    <p class="patch-note">Each patch lists what it changes on top of the patches before it; all changes are compared with LEKMOD v35.4.</p>
+<% end -%>
+  </section>
+  <p class="empty-note" id="no-results" hidden>Nothing on this page matches the search.</p>
+<% groups.each do |group, blocks| -%>
+  <section class="group" id="<%= slug(group) %>" data-section="<%= slug(group) %>">
+    <h2><%= h tag_label(group) %></h2>
+<% blocks.each do |block| -%>
+    <div class="subsection<%= ' minor-changes' if block.minor %>"<% if block.heading %> id="<%= slug(group + ' ' + block.heading) %>" data-section="<%= slug(group + ' ' + block.heading) %>" data-parent="<%= slug(group) %>"<% end %>>
+<% if block.heading -%>
+    <h3 class="subsection-heading"><%= h block.heading %></h3>
+<% end -%>
+<% block.cards.each do |card| -%>
+<%= render("card", card: card, policy_trees: policy_trees) -%>
+<% end -%>
+    </div>
+<% end -%>
+  </section>
+<% end -%>
+<% if map_html -%>
+  <section class="group" id="map" data-section="map">
+    <h2>Map</h2>
+    <article class="card prose map-card" data-search="<%= h map_search %>">
+      <%= map_html %>
+    </article>
+  </section>
+<% end -%>
+</main>

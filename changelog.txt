@@ -16,6 +16,8 @@ Format (also the source for player patch notes on the website):
   combat, movement, naval, air, wonders, ruins.
 - The tag order is the website's section order; the last six tags are filters only (never a first tag).
 - "Weight: minor" (optional line after Tags) lists the item under "Minor changes" at the end of its section.
+- "Patch: N" (after the other header lines): the topic patch (1-4) the item ships in (user, 2026-11-30); the website
+  shows one changelog page per patch. Every item with player lines has one.
 - "(NEW)" after the name marks an item that did not exist in the previous release: NAME (NEW) (TYPE_KEY).
 - The summary line is optional: only a gist the lines don't already say (no restating, no praise).
   A pure fix gets bugfix as its first tag.
@@ -45,6 +47,7 @@ Tags: religion
 QUEUED ORDERS (MISSION_QUEUE)
 -----------------------------
 Tags: game mechanics, movement
+Patch: 1
 - Removed: Shift + click no longer queues an order behind a unit's current one (shift-moves, which the No Quitters rules forbid); the new order replaces the old one
 - DLL: LEKMOD_NO_QUEUED_ORDERS in CvUnitMission::PushMission (manual orders of human players never append)
 
@@ -52,6 +55,7 @@ UNIT HOTKEYS (CONTROL_NEXTUNIT)
 -------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Removed: the keys that switch between the units on one tile (Ctrl + period / Ctrl + comma, numpad * and numpad /); period and comma still jump to the next unit that needs orders and the last unit
 - Dev: Controls rows CONTROL_NEXTUNIT / CONTROL_PREVUNIT have no HotKey/HotKeyAlt any more (user, 2026-10-27)
 
@@ -64,6 +68,7 @@ Tags: ui
 CAPTURED CITIES (CITY_CAPTURE_POPUP)
 ------------------------------------
 Tags: game mechanics, combat
+Patch: 1
 - Changed: a conquered city that can't be liberated becomes a puppet right away, without the choice popup. The popup still comes when the city can be given back to its earlier owner (a City-State or another player)
 - Added: clicking one of your puppets offers Raze next to Annex
 - DLL: CvPlayer::acquireCity puppets in the synced code when bConquest and no liberation target (eLiberatedPlayer); City-State buyouts keep the popup
@@ -73,12 +78,14 @@ CITY-STATE FIRST MEETING GOLD (MINOR_CIV_CONTACT_GOLD)
 ------------------------------------------------------
 Tags: ui, city-states
 Weight: minor
+Patch: 1
 - Added: the Gold for meeting a City-State floats over the City-State
 - DLL: CvMinorCivAI::DoFirstContactWithMajor, AddPopupText for the active player
 
 TRADE ROUTE RIVER BONUS
 -----------------------
 Tags: diplomacy and trade
+Patch: 2
 - Changed: coastal cities no longer get the +25% Gold for being on a river from international caravan routes, so it doesn't add to the coastal bonus any more
 - DLL: CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100 (the city whose share it is: isCoastal)
 
@@ -86,6 +93,7 @@ FLOATING NUMBERS AFTER A KILL
 -----------------------------
 Tags: ui, combat
 Weight: minor
+Patch: 1
 - Changed: Experience, Great General points and kill yields (Zealot Faith, Honor Culture and the others) float up sooner after a fight, in the same order
 - DLL: LEKMOD_KILL_YIELD_TEXT_DELAY_PCT 50 (CvPlayer kill yields, CvUnit XP and Great General points); City-State meeting Gold delay 2 -> 0.5 s (same percentage)
 
@@ -93,6 +101,7 @@ SEAPORT (BUILDING_SEAPORT)
 --------------------------
 Tags: buildings, naval
 Subsection: Buildings
+Patch: 2
 - Changed: no longer needs a Harbor in the city
 - Dev: Oman's ability text no longer says its Seaports don't need a Harbor (now true for everyone)
 
@@ -100,6 +109,7 @@ GEM CUTTER (BUILDING_GEMCUTTER)
 -------------------------------
 Tags: buildings
 Subsection: Buildings
+Patch: 4
 - Changed: needs Metal Casting (was Guilds)
 - Changed: +2 Culture on the building (was 1), 3 Gold maintenance (was 1)
 
@@ -111,6 +121,7 @@ Tags: tiles and resources
 CANNON (UNIT_CANNON)
 --------------------
 Tags: units
+Patch: 3
 - Changed: Cannon and its unique replacement (Mughal Cannon): Range 3 (was 2); they start with Long Range (half damage against targets 3 tiles away)
 - Dev: new 3D art: the Civil War scenario's Parrott gun (ART_DEF_UNIT_CONFEDERATE_ARTILLERY_PARROTT)
 
@@ -122,6 +133,7 @@ Tags: units
 LONG RANGE (NEW) (PROMOTION_LEKMOD_LONG_RANGE)
 ----------------------------------------------
 Tags: promotions, units, combat
+Patch: 2
 - New: PROMOTION_LEKMOD_LONG_RANGE
   | Ranged attacks on targets 3 tiles away deal 50% less damage.
   - the Cannon and its unique replacement start with it; lost on upgrade
@@ -130,6 +142,7 @@ Tags: promotions, units, combat
 BATTERING RAM (NEW) (UNIT_LEKMOD_BATTERING_RAM)
 -----------------------------------------------
 Tags: units, combat
+Patch: 3
 - New: UNIT_LEKMOD_BATTERING_RAM
   | 11 Strength · 2 Movement · costs 60 · needs 4 Iron[NEWLINE]Siege unit that attacks cities in melee.[NEWLINE]+200% [ICON_STRENGTH] Combat Strength against cities.[NEWLINE]Starts with Cover I.[NEWLINE][NEWLINE]-33% [ICON_STRENGTH] Combat Strength when defending and limited sight.
   - every civilization can train it from Engineering; obsolete with Chivalry; no upgrades
@@ -139,6 +152,7 @@ Tags: units, combat
 CARROCCIO (NEW) (UNIT_LEKMOD_CARROCCIO)
 ---------------------------------------
 Tags: units, combat
+Patch: 3
 - New: UNIT_LEKMOD_CARROCCIO
   | 14 Strength · 2 Movement · costs 80[NEWLINE]Can only be trained in your [ICON_CAPITAL] Capital.[NEWLINE]Cannot attack and never gains experience.[NEWLINE][NEWLINE]Your units next to it get +10% [ICON_STRENGTH] Combat Strength.[NEWLINE]When one of your units within 2 tiles is killed by an enemy, your units on its tile and next to it heal 5 HP.[NEWLINE][NEWLINE]If it is lost (killed, deleted or gifted), you lose 2 [ICON_HAPPINESS_1] Happiness for the rest of the game.[NEWLINE]Retire it in your [ICON_CAPITAL] Capital to remove it without that penalty.
   - every civilization can train it from Civil Service, only in the capital; obsolete with Chivalry; no upgrades
@@ -150,12 +164,14 @@ Tags: units, combat
 MERCANTILE CITY-STATES (MINOR_CIV_TRAIT_MERCANTILE)
 ---------------------------------------------------
 Tags: city-states, diplomacy and trade
+Patch: 1
 - Added: your trade routes to a Mercantile City-State you are friends or allies with yield double Gold
 - DLL: CvPlayerTrade::GetTradeConnectionValueTimes100 doubles the origin's Gold after all modifiers (LEKMOD_SPECS_2026_10_24)
 
 ALHAMBRA (BUILDING_ALHAMBRA)
 ----------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Added: 3 Great Work slots (empty); each filled one gives +10% Culture in the city; its slots are locked (see Great Works)
 - Removed: +20% Culture in the city
 - DLL: Building_GreatWorkFilledYields.Modifier (CvCity::getBaseYieldRateModifier, tooltip line "Great Works in wonders")
@@ -163,18 +179,21 @@ Tags: world wonders, tourism, wonders
 FORBIDDEN PALACE (BUILDING_FORBIDDEN_PALACE)
 --------------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Added: 5 Great Work slots (empty); all 5 filled: +9 Science, +9 Culture, +9 Gold and +9 Tourism on the city tile; its slots are locked (see Great Works)
 - DLL: Building_GreatWorkFilledYields.CityTile (CvPlot::calculateYield; the city tile refreshes when a slot changes); the Great Works screen got a fifth wonder slot
 
 IDEOLOGY TENETS AND POLICY COSTS (LEKMOD_CIV_FLAG_IDEOLOGY_COST_PENALTY)
 ------------------------------------------------------------------------
 Tags: policies
+Patch: 1
 - Added: the first tenet you adopt beyond the free ones makes every later policy cost 10% more, once per game (that tenet itself still costs the old price); the confirmation asks before it happens
 - DLL: CvPlayer::doAdoptPolicy sets the saved civ flag; CvPlayerPolicies::GetNextPolicyCost x1.10; Lua Player:LekmodHasIdeologyCostPenalty()
 
 HAND-AXE (NEW) (UNIT_LEKMOD_HANDAXE)
 ------------------------------------
 Tags: units, ruins
+Patch: 1
 - New: UNIT_LEKMOD_HANDAXE
   | 9 Strength · 9 Ranged Strength · 2 Movement · costs 37[NEWLINE]Ranged unit with a range of 1. Can't be trained: an ancient ruin sometimes turns a Warrior into one (instead of a Spearman).
   - the upgrade ruin offers it one time in five
@@ -183,6 +202,7 @@ Tags: units, ruins
 WAR ALTAR (NEW) (PROMOTION_LEKMOD_WAR_ALTAR)
 --------------------------------------------
 Tags: promotions, units, combat
+Patch: 2
 - New: PROMOTION_LEKMOD_WAR_ALTAR
   | Your units on this tile and next to it get +10% [ICON_STRENGTH] Combat Strength.[NEWLINE]When one of your units within 2 tiles is killed by an enemy, your units on this tile and next to it heal 5 HP.
   - the Carroccio starts with it
@@ -191,6 +211,7 @@ Tags: promotions, units, combat
 CITY COUNT AND RESEARCH COSTS (LEKMOD_CITY_COUNT_COSTS_CURRENT)
 -------------------------------------------------------------
 Tags: game mechanics
+Patch: 1
 - Changed: technology and policy costs count the cities you have now (+5% technology cost and +10% policy cost per city): losing a city makes them cheaper again (was: the most cities you ever had)
 - Changed: puppets no longer raise technology costs (they already didn't count for policies)
 - DLL: LEKMOD_CITY_COUNT_COSTS_CURRENT (CvPlayer::GetMaxEffectiveCities returns the current non-puppet cities; m_iMaxEffectiveCities stays saved but unused)
@@ -204,6 +225,7 @@ Tags: ui
 CITY-STATES WITH UNIQUE ABILITIES (NEW) (LEKMOD_SPECIAL_CITY_STATES)
 --------------------------------------------------------------------
 Tags: city-states
+Patch: 1
 - Now: each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25% chance), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck
 - Now: each one takes the place of a regular City-State, so the number of City-States stays as set
 - Now: they are placed between two neighbouring players or in the middle, never outside the circle the players' starting locations form
@@ -222,6 +244,7 @@ Tags: city-states
 ST. PETERSBURG (NEW) (MINOR_CIV_LEKMOD_STPETERSBURG)
 ----------------------------------------------------
 Tags: city-states, tourism
+Patch: 1
 - Now: from the Renaissance to the Modern Era, each turn has a 3% chance (once per game) that St. Petersburg auctions 3 Great Works as one lot
 - Now: the highest bid wins all 3 Great Works; they go into free Great Work slots (a work without a free slot is lost)
 - Now: if several civilizations tie for the highest bid, each of them gets one Great Work and 67% of its bid back
@@ -234,6 +257,7 @@ Tags: city-states, tourism
 SHANGHAI (NEW) (MINOR_CIV_LEKMOD_SHANGHAI)
 ------------------------------------------
 Tags: city-states
+Patch: 1
 - Now: from the Renaissance to the Modern Era, each turn has a 3% chance (once per game) that Shanghai auctions the hosting of an art exhibition
 - Now: the highest bid wins +30% Culture in all its cities for 10 turns
 - Now: a tie goes to the civilization with more Influence with Shanghai when it bid, then to chance; everyone else gets their Gold back
@@ -242,6 +266,7 @@ Tags: city-states
 SPARTA (NEW) (MINOR_CIV_LEKMOD_SPARTA)
 --------------------------------------
 Tags: city-states, combat
+Patch: 1
 - Now: from the Classical to the Renaissance Era, each turn has a 3% chance (once per game) that a veteran general of Sparta offers his services
 - New: BUILDING_LEKMOD_VETERAN_GENERAL
   | Units trained in this city start with +15 XP.[NEWLINE][NEWLINE]Won in Sparta's auction.[NEWLINE]Destroyed when the city is captured.
@@ -251,6 +276,7 @@ Tags: city-states, combat
 BERLIN (NEW) (MINOR_CIV_LEKMOD_BERLIN)
 --------------------------------------
 Tags: city-states, combat
+Patch: 1
 - Now: from the Industrial to the Information Era, each turn has a 3% chance that Clausewitz's unfinished work is announced: whoever holds Berlin 7 turns later becomes his heir for the rest of the game
 - Now: if no civilization holds Berlin by then, the announcement can come again (3% per turn, at least 3 turns after the deadline)
 - Now: the heir, while holding Berlin, can use Clausewitz's Legacy with a button in Berlin's city screen: +25% Combat Strength for melee attacks for 3 turns, with a 20-turn cooldown (the cooldown belongs to the city and keeps running while someone else holds it)
@@ -261,6 +287,7 @@ Tags: city-states, combat
 CAMBRIDGE (NEW) (MINOR_CIV_LEKMOD_CAMBRIDGE)
 --------------------------------------------
 Tags: city-states
+Patch: 1
 - Now: in the Industrial or Modern Era, each turn has a 3% chance (once per game) that Cambridge asks for a research endowment
 - Now: offers are Gold and/or Great Works (each worth 400 Gold; not works in locked slots like the Hagia Sophia's); the highest offer wins and pays everything, a tie goes to more Influence with Cambridge, then to chance; everyone else gets their Gold and Great Works back
 - Now: for 10 turns the winner is Cambridge's ally whatever the Influence; then it gets 5 turns of its Science, unless Cambridge was captured in the meantime
@@ -270,6 +297,7 @@ Tags: city-states
 BAIKONUR (NEW) (MINOR_CIV_LEKMOD_BAIKONUR)
 ------------------------------------------
 Tags: city-states, wonders
+Patch: 1
 - New: BUILDING_LEKMOD_BAIKONUR_COSMODROME
   | +10% [ICON_GREAT_PEOPLE] Great Scientist points in all your cities.[NEWLINE]+30% [ICON_PRODUCTION] Production towards spaceship parts in all your cities.[NEWLINE][NEWLINE]Baikonur has it from the start.[NEWLINE]The effects go to whoever holds the city, or to Baikonur's ally while it is independent.[NEWLINE][NEWLINE]Not destroyed when the city is captured.
 - Dev: building 309 (class 211), Buildings.LekmodSpecialMinorCiv; GlobalSpaceProductionModifier 30, LekmodGlobalGreatScientistRate 10 (CvPlayer::recomputeGreatPeopleModifiers, refreshed every turn); icon borrowed from the Spaceship Factory
@@ -278,6 +306,7 @@ Tags: city-states, wonders
 FLORENCE (NEW) (MINOR_CIV_LEKMOD_FLORENCE)
 ------------------------------------------
 Tags: city-states, tourism
+Patch: 1
 - New: BUILDING_LEKMOD_MEDICI_COLLECTION
   | 5 [ICON_GREAT_WORK] Great Work of Art slots.[NEWLINE]While all 5 slots are filled: +10% [ICON_GREAT_PEOPLE] Great Writer, Great Artist and Great Musician points in all your cities.[NEWLINE][NEWLINE]While Florence is independent, it adds a Great Work of Art every 10 turns once City-States are in the Renaissance Era, until all slots are full.[NEWLINE]Whoever captures Florence keeps the collected Great Works, but the collecting stops.[NEWLINE][NEWLINE]Not destroyed when the city is captured.
 - DLL: CvCity::LekmodCollectArtGreatWork: an artist's unused Great Work into the next empty slot when the newest work in the building is 10 turns old (no saved state; the first one at once), only while a City-State holds the city
@@ -288,6 +317,7 @@ Tags: city-states, tourism
 LÜBECK (NEW) (MINOR_CIV_LEKMOD_LUBECK)
 --------------------------------------
 Tags: city-states
+Patch: 1
 - New: BUILDING_LEKMOD_HANSEATIC_DIET
   | While a civilization holds Lübeck, the regional luxuries of its starting region give +1 [ICON_HAPPINESS_1] Happiness to everyone who has them (also by trade).[NEWLINE]All other regional luxuries give -1 [ICON_HAPPINESS_1] Happiness to everyone.[NEWLINE]Regional luxuries are the ones the map gave to the players' starting regions.[NEWLINE]No effect while Lübeck is independent.[NEWLINE][NEWLINE]Lübeck gets it in the Renaissance Era (the era of whoever holds the city).[NEWLINE][NEWLINE]Not destroyed when the city is captured.
 - DLL: CvPlayer::GetHappinessFromLuxury adds LekmodRegionalLuxuryHappinessChange (never below 0): +N if the luxury belongs to the holder's start region (CvGame::LekmodIsRegionalLuxuryOf), else -N, for every player alike (user, 2026-10-28: luxury-based, not civ-based); the map reports each regional luxury with its region's player via Game.LekmodSetRegionalLuxury(resource, player) (saved in CvGame, m_aiLekmodRegionalLuxuries; Lua.log "### LekRegionalLux")
@@ -297,6 +327,7 @@ Tags: city-states
 SCIENTIFIC CITY-STATES (NEW) (MINOR_CIV_TRAIT_SCIENTIFIC)
 ---------------------------------------------------------
 Tags: city-states
+Patch: 1
 - Now: a sixth City-State type; Cambridge and Baikonur are Scientific
 - Now: they give Science as much as Cultured City-States give Culture: friends get 2 Science per turn per era (Ancient Era 2, Classical Era 4, ...); allies get twice as much
 - Dev: 2026-10-28 (user): the City-State trait tooltips only say what the City-State gives (the Cultured and Religious ones lost their "allowing you to ..." explanations); Scientific is worded like Cultured
@@ -306,6 +337,7 @@ Tags: city-states
 LIBERATING A CITY-STATE YOU HOLD (NEW) (LEKMOD_SELF_LIBERATION)
 ---------------------------------------------------------------
 Tags: city-states
+Patch: 1
 - Added: the city screen of a City-State's city you hold has a Liberate button (above Raze): the city becomes an independent City-State again, also when you conquered it yourself
 - Added: liberating a City-State you conquered yourself gives no Influence; liberating one that another player conquered still does
 - DLL: CvPlayer::DoLiberatePlayer detects self-liberation (the City-State was conquered by the liberator or its team) and passes it to CvMinorCivAI::DoLiberationByMajor, which then skips the liberator's Influence; the button sends the existing liberate message
@@ -314,6 +346,7 @@ Tags: city-states
 MARITIME CITY-STATES (BUILDING_LEKMOD_APPLETREE)
 ------------------------------------------------
 Tags: city-states
+Patch: 1
 - New: BUILDING_LEKMOD_APPLETREE
   | +1 [ICON_FOOD] Food.[NEWLINE][NEWLINE]Maritime City-States get it in the Classical Era.[NEWLINE]Not destroyed when the city is captured.
 - Added: the City-State screen shows the Appletree next to the trait, with its effect in the tooltip
@@ -323,6 +356,7 @@ Tags: city-states
 MILITARISTIC CITY-STATES (BUILDING_LEKMOD_WAR_COLLEGE)
 ------------------------------------------------------
 Tags: city-states, combat
+Patch: 1
 - New: BUILDING_LEKMOD_WAR_COLLEGE
   | Military units trained in this city get +5 XP (+10 from the Renaissance Era, +15 from the Modern Era).[NEWLINE]The city gets +2 [ICON_STRENGTH] Combat Strength (+4 from the Renaissance Era, +6 from the Modern Era).[NEWLINE]The era is the one of the city's owner.[NEWLINE][NEWLINE]Militaristic City-States get it in the Classical Era.[NEWLINE]Not destroyed when the city is captured.
 - Added: the City-State screen shows the unit a Militaristic City-State knows and its War College next to the trait, each with a tooltip
@@ -331,6 +365,7 @@ Tags: city-states, combat
 LEK OPTIONS (OPTIONS_MENU)
 --------------------------
 Tags: ui
+Patch: 1
 - Added: the Options screen has a "Lek Options" tab with all of Lekmod's own settings (promotion and build hotkey letters, muting the chat sound); it takes the place of the Multiplayer tab (turn notification e-mails)
 - Dev: standard UI only (EUI has its own OptionsMenu); the Multiplayer panel stays in the XML, its tab button is hidden
 - Added: your units show small icons of the promotions you picked under their flag on the map; other players' units show Expanded ZOC when they have it. Switch it with Alt+P, in Lek Options or in the map options next to the minimap
@@ -352,12 +387,14 @@ Tags: ui
 WORLD CONGRESS HOST ELECTION (RESOLUTION_CHANGE_LEAGUE_HOST)
 -----------------------------------------------------------
 Tags: bugfix, world congress
+Patch: 1
 - Fixed: the vote for the next World Congress host no longer lists players twice
 - DLL: CvLeague::GetChoicesForDecision (RESOLUTION_DECISION_MAJOR_CIV_MEMBER under DIPLO_VICTORY_VOTING) added the member list once per enact proposal and fell through into OTHER_MAJOR_CIV_MEMBER (missing break)
 
 LANDSKNECHT (UNIT_GERMAN_LANDSKNECHT)
 ------------------------------------
 Tags: units, policies
+Patch: 3
 - Changed: Landsknecht (bought with Commerce's Mercenary Army):
   - available with Economics (was Civil Service)
   - 22 Strength (was 16)
@@ -367,6 +404,7 @@ Tags: units, policies
 GUIDED MISSILE (UNIT_GUIDED_MISSILE)
 ------------------------------------
 Tags: units, air
+Patch: 3
 - Removed: the Guided Missile
 - Dev: Units Cost -1, no PrereqTech, ShowInPedia 0; tech and ship texts no longer mention it
 
@@ -374,11 +412,13 @@ DEFENDER OF THE FAITH (BELIEF_DEFENDER_FAITH)
 ---------------------------------------------
 Tags: religion
 Subsection: Enhancer beliefs
+Patch: 4
 - Removed: the enhancer belief Defender of the Faith (+15% Combat Strength in friendly territory)
 
 SPEAR THROW (PROMOTION_ANTI_GUNPOWDER)
 --------------------------------------
 Tags: promotions, combat
+Patch: 2
 - Changed: Spear Throw (the Zulu Impi, the Vietnamese Infantry, Bulgaria's Konnitsa):
   - the ranged attack before each melee attack uses 40% of the unit's Strength (was 50%)
   - no longer: +25% against gunpowder units and paratroopers
@@ -398,6 +438,7 @@ Tags: ui
 ALTITUDE TRAINING (PROMOTION_ALTITUDE_TRAINING)
 -----------------------------------------------
 Tags: promotions, movement
+Patch: 2
 - Reworked: PROMOTION_ALTITUDE_TRAINING
   | 10% movement discount in Hills.[NEWLINE]Civilian units can have it too.
   - civilians get it too where military units do: all Inca land civilians, civilians trained in a Swiss city with a Reislaeufer Post, Tibetan civilians trained next to a mountain, and civilians passing Mount Kilimanjaro
@@ -407,16 +448,19 @@ Tags: promotions, movement
 FAST SWIMMER (PROMOTION_PHIL_MARINE)
 ------------------------------------
 Tags: promotions, movement, naval
+Patch: 2
 - Changed: embarked movement bonus 3 -> 2
 
 SKYRANGER / EXTENDED PARADROP (PROMOTION_EXTENDED_PARADROP)
 -----------------------------------------------------------
 Tags: promotions, air
+Patch: 2
 - Changed: paradrop range 40 -> 100
 
 HEAL INSTANTLY (PROMOTION_INSTA_HEAL)
 -------------------------------------
 Tags: promotions
+Patch: 2
 - Changed: heal amount 50 -> 25
 - Dev: the tooltip now shows the actual amount
 - Dev: value is the INSTA_HEAL_RATE define
@@ -424,6 +468,7 @@ Tags: promotions
 COASTAL RAIDER LINE (PROMOTION_COASTAL_RAIDER_1/2/3)
 ----------------------------------------------------
 Tags: promotions, naval, combat
+Patch: 2
 - Changed: city attack bonus per level 15/15/20% -> 25/25/25%
 - Removed: no more gold stolen when attacking cities
 - Dev: the tooltips now show the actual values
@@ -432,12 +477,14 @@ Tags: promotions, naval, combat
 BOARDING PARTY LINE (PROMOTION_BOARDING_PARTY_1/2/3)
 ----------------------------------------------------
 Tags: promotions, naval, combat
+Patch: 2
 - Changed: bonus per level 15% -> 25%
 - Dev: the tooltips now show the actual values
 
 ARMOR PLATING LINE (PROMOTION_ARMOR_PLATING_1/2/3)
 --------------------------------------------------
 Tags: promotions, naval, air
+Patch: 2
 - Changed: was available to carriers only; now also naval melee units and helicopters
 - Added: for naval melee units, Armor Plating unlocks the same later promotions as Coastal Raider and Boarding Party (Sentry and Mobility at I, Supply at II, Logistics at III)
 - Added: for helicopters, Armor Plating II unlocks Repair and Air Logistics
@@ -445,6 +492,7 @@ Tags: promotions, naval, air
 DISCIPLINE (NEW) (PROMOTION_DISCIPLINE)
 ---------------------------------------
 Tags: promotions, policies
+Patch: 2
 - New: PROMOTION_DISCIPLINE
   | +50% Experience gained (non-air units).
   - granted by policies, never offered as a pick
@@ -453,6 +501,7 @@ Tags: promotions, policies
 TROOPSHIP (NEW) (PROMOTION_SWIFT_TRANSPORT)
 -------------------------------------------
 Tags: promotions, naval, movement
+Patch: 2
 - New: PROMOTION_SWIFT_TRANSPORT
   | Your embarked units on this ship's tile move with it (onto water tiles they can enter, not into cities) and spend the same movement as the ship; a unit without movement left stays behind.[NEWLINE]Embarked units sharing this ship's tile at the start of a turn gain this ship's movement for that turn.
 - Dev: EmbarkedUnitReceivesMovement=true
@@ -464,6 +513,7 @@ Tags: promotions, naval, movement
 MOBILITY (PROMOTION_MOBILITY)
 -----------------------------
 Tags: promotions, movement
+Patch: 2
 - Added: also available to melee, gunpowder and paratrooper units
 - Added: can now be taken after Drill II, Shock II, Ambush II or Amphibious II (in addition to the existing requirements)
 - Dev: added UnitCombats MELEE, GUN, PARADROPPER and the four PromotionPrereqOrs
@@ -471,6 +521,7 @@ Tags: promotions, movement
 FEAR AURA (NEW) (PROMOTION_FEAR_AURA)
 -------------------------------------
 Tags: promotions, combat
+Patch: 2
 - New: PROMOTION_FEAR_AURA
   | Enemies within 1 tile suffer -10% [ICON_STRENGTH] Combat Strength.
   - the Giant Death Robot, Denmark's Berserker and the Gauls' Noble Swordsman start with it
@@ -479,6 +530,7 @@ Tags: promotions, combat
 ZEALOT (NEW) (PROMOTION_ZEALOT)
 -------------------------------
 Tags: promotions, religion, civs
+Patch: 2
 - New: PROMOTION_ZEALOT
   | Killing a unit yields [ICON_PEACE] Faith equal to its [ICON_STRENGTH] Combat Strength (max. 40).[NEWLINE]Barbarian kills stop counting from the Renaissance Era.
   - the Pictish Warrior and the Gibborim get it instead of their own Faith from kills (which had no cap)
@@ -488,6 +540,7 @@ Tags: promotions, religion, civs
 PROMOTION KILL YIELDS
 ---------------------
 Tags: bugfix, promotions, combat
+Patch: 1
 - Fixed: yields from kills (e.g. Zealot faith) stopped as soon as the unit gained any other promotion
 - Fixed: killing units of the earliest era (Warriors, Scouts, most barbarians) gave no promotion yields
 - Dev: CvUnit era flags are now an OR over all held promotions; killed units with era -1 count as ancient. Still an upstream bug in v35.4.
@@ -495,6 +548,7 @@ Tags: bugfix, promotions, combat
 WE LOVE THE KING DAY (CITY_RESOURCE_WLTKD_TURNS)
 ------------------------------------------------
 Tags: game mechanics
+Patch: 1
 - Changed: We Love the King Day lasts 10 turns (was 13)
 - Added: the luxury a city demands shows as an icon below its name on the map, and a Happiness smiley while it celebrates (standard UI)
 - Changed: an unfilled luxury request switches to a new luxury after 10 turns (was 26)
@@ -504,6 +558,7 @@ CIRCUMNAVIGATION (CIRCUMNAVIGATE_GOLD)
 --------------------------------------
 Tags: game mechanics, naval
 Weight: minor
+Patch: 2
 - Added: 200 Gold for the first civilization to circumnavigate the globe
 - Added: a notification for all players when it happens
 - Dev: new define CIRCUMNAVIGATE_GOLD (not scaled by game speed), LEKMOD_CIRCUMNAVIGATION_GOLD in CvTeam::testCircumnavigated. Only on wrapping maps with less than 2/3 land (existing rule).
@@ -512,6 +567,7 @@ GREAT GENERALS (UNITCLASS_GREAT_GENERAL)
 ----------------------------------------
 Tags: game mechanics, units
 Weight: minor
+Patch: 1
 - Changed: Great Generals from combat experience appear in the capital instead of a random city
 - Dev: LEKMOD_GREAT_GENERAL_SPAWN_CAPITAL in CvPlayer::setCombatExperience; the old city ranking is the fallback when there is no capital
 
@@ -519,6 +575,7 @@ TILE PURCHASE DISCOUNTS (PLOT_BUY_MAX_DISCOUNT)
 -----------------------------------------------
 Tags: game mechanics
 Weight: minor
+Patch: 1
 - Changed: combined tile purchase discounts (from policies, traits, buildings) are capped at 75%
 - Dev: new define PLOT_BUY_MAX_DISCOUNT (75). Player and city modifiers are combined multiplicatively in CvCity::GetBuyPlotCost and floored at 100 - cap; new CvPlayer::GetBuyPlotCostWithoutMod.
 
@@ -526,12 +583,14 @@ CAPTURED CITY RESISTANCE (RESISTANCE TURNS)
 -------------------------------------------
 Tags: game mechanics, combat
 Weight: minor
+Patch: 1
 - Changed: resistance reductions (e.g. from tourism influence) can no longer bring resistance below 1 turn
 - Dev: LEKMOD_RESISTANCE_TURNS_MIN_ONE in CvPlayer::acquireCity; future "resistance half as long" effects must be applied before the clamp
 
 CITY STRENGTH (CITY_STRENGTH_DEFAULT / CITY_STRENGTH_HILL_CHANGE)
 -----------------------------------------------------------------
 Tags: game mechanics, combat
+Patch: 4
 - Changed: base city strength +1 (8 -> 9)
 - Changed: city strength bonus for being on a hill 5 -> 3
 - Dev: defines 800 -> 900 and 500 -> 300 (units of 1/100)
@@ -540,12 +599,14 @@ BARBARIAN ENCAMPMENTS (BarbCampGold)
 ------------------------------------
 Tags: game mechanics
 Weight: minor
+Patch: 1
 - Changed: gold from clearing an encampment 16 -> 40
 - Dev: HandicapInfos BarbCampGold 60 on all difficulties (x67% quick speed = 40)
 
 MARSH CLEARING (FEATURE_MARSH)
 ------------------------------
 Tags: tiles and resources
+Patch: 2
 - Changed: clearing a marsh yields Food instead of Production
 - Dev: the Worker's build tooltip shows how much Food clearing the marsh gives
 - Dev: BuildFeatures for FEATURE_MARSH: Production 20 -> 0, Food 20 (NQ_FOOD_FROM_CHOPS, same scaling as chop production). Added the missing text TXT_KEY_MISC_CLEARING_FEATURE_FOOD.
@@ -553,6 +614,7 @@ Tags: tiles and resources
 GREAT PROPHETS (UNITCLASS_PROPHET)
 ----------------------------------
 Tags: units, religion
+Patch: 1
 - Changed: a captured Great Prophet (including Tibet's Dalai Lama) is destroyed instead of changing sides
 - Dev: removed Capture=UNITCLASS_PROPHET from UNIT_PROPHET, UNIT_FAKEPROPHET, UNIT_MABA, UNIT_DALAILAMA. Missionaries can still be captured.
 
@@ -560,6 +622,7 @@ NAVAL ZONE OF CONTROL (ZOC)
 ---------------------------
 Tags: game mechanics, naval, movement
 Weight: minor
+Patch: 2
 - Changed: enemy ships exert no zone of control on land units moving on land (including pontoons)
 - Note: embarked units moving on open water are still slowed by enemy ships
 - Dev: LEKMOD_NO_NAVAL_ZOC_VS_LAND in CvUnitMovement::IsSlowedByZOC (destination plot decides)
@@ -567,12 +630,14 @@ Weight: minor
 CITY-STATE TRIBUTE RANGE (MINOR_CIV_TRIBUTE_RANGE)
 --------------------------------------------------
 Tags: city-states
+Patch: 1
 - Changed: the tribute range is 5 tiles on all map sizes (it grew with the map width before)
 - Dev: new define MINOR_CIV_TRIBUTE_RANGE (5), LEKMOD_TRIBUTE_RANGE_FIXED in CvMinorCivAI::CalculateBullyMetric
 
 OPEN BORDERS (OPEN_BORDERS_DURATION)
 ------------------------------------
 Tags: diplomacy and trade, ui
+Patch: 1
 - Changed: open borders last 10 turns (was 25)
 - Added: a second trade item, "Open Borders (until war)", next to "Open Borders (10 turns)". It ends only when the two players go to war. Only one of the two can be in a deal
 - Changed: open borders (both items) can be traded without an embassy
@@ -583,12 +648,14 @@ Tags: diplomacy and trade, ui
 TRADE ROUTE DURATION (TRADE_ROUTE_DURATION)
 -------------------------------------------
 Tags: diplomacy and trade
+Patch: 1
 - Changed: trade routes last 15 turns (was as many full round trips as fit into 20 turns, at least 2)
 - Dev: new define TRADE_ROUTE_DURATION (15, not speed-scaled); LEKMOD_TRADE_ROUTE_FIXED_DURATION sets m_iTurnRouteComplete = start + 15 and expires by turn in CvPlayerTrade::MoveUnits (circuits unlimited)
 
 FORTS AND DEFENSIVE UNIQUE IMPROVEMENTS (IMPROVEMENT_FORT)
 ---------------------------------------------------------
 Tags: tiles and resources, combat
+Patch: 3
 - Changed: units on a Motte and Bailey, Caer or Pa get +50% Defensive Strength, like on a Fort, Kasbah and Chateau:
   - Motte and Bailey (was +25%)
   - Caer (was +25%)
@@ -604,6 +671,7 @@ Tags: tiles and resources, combat
 PUPPET CITIES (CITY FOCUS)
 --------------------------
 Tags: game mechanics
+Patch: 1
 - Changed: puppet city focus Gold -> Production (a puppet that would starve still switches to the balanced focus, as before)
 - Dev: LEKMOD_PUPPET_PRODUCTION_FOCUS in CvCity::SetPuppet and CvCityCitizens::DoTurn
 - Changed: puppets add no Science and no Culture to your empire (their Culture still grows their own borders); their other yields, buildings and specialists work as before
@@ -612,6 +680,7 @@ Tags: game mechanics
 GOLD TRADING (TRADE_ITEM_GOLD)
 ------------------------------
 Tags: diplomacy and trade, ui
+Patch: 1
 - Changed: lump sums of Gold can be traded once you or the other player know Banking (a Declaration of Friendship is no longer needed)
 - Dev: the trade screen tooltip on Gold says to trade Gold per Turn instead
 - Note: declarations of friendship stay in the game
@@ -621,6 +690,7 @@ Tags: diplomacy and trade, ui
 GOLD PER TURN TRADES (GOLD_PER_TURN_DEAL_DURATION)
 --------------------------------------------------
 Tags: diplomacy and trade, ui
+Patch: 1
 - Changed: Gold per Turn deals last 10 turns (was 25)
 - Added: a second Gold per Turn trade item that is paid for 20 turns (each side can offer one of the two in a deal)
 - DLL: define GOLD_PER_TURN_DEAL_DURATION_LONG (20); CvDeal::AddGoldPerTurnTrade / ChangeGoldPerTurnTrade keep 20 only when asked for exactly 20, everything else (AI deals too) stays 10
@@ -632,18 +702,21 @@ SPOILS OF WAR (CAPTURED CITY-STATE CITIES)
 ------------------------------------------
 Tags: game mechanics, combat
 Weight: minor
+Patch: 1
 - Changed: capturing a city that was originally a city-state's, from another civilization (not from the city-state itself), now gives spoils of war, as long as it wasn't a puppet
 - Dev: LEKMOD_SPOILS_OF_WAR_FROM_CAPTURED_CITY_STATES in CvPlayer::acquireCity (NQ_SPOILS_OF_WAR condition)
 
 STRATEGIC RESOURCE TRADING (GAMEOPTION_DISABLE_STRATEGIC_TRADING)
 -----------------------------------------------------------------
 Tags: diplomacy and trade
+Patch: 3
 - Removed: strategic resources can no longer be traded between players (the UAE's ability is the exception)
 - Dev: GameOptions ID 67; LEKMOD_DISABLE_STRATEGIC_TRADING_OPTION in CvDeal::IsPossibleToTradeItem. Upstream's "Disable Unrevealed Strategic Resource Trading" is unchanged.
 
 PONTOON BRIDGES (IMPROVEMENT_PONTOON_BRIDGE)
 --------------------------------------------
 Tags: game mechanics, movement, naval
+Patch: 2
 - Changed: available at Construction (was Engineering), and count as a road from the start
 - Changed: build time 3 turns, 2 turns after Railroad (was 5)
 - Changed: units on a pontoon bridge have -20% defense (was -15%); with land and naval units on the same tile, -100% (was -50%)
@@ -653,6 +726,7 @@ Tags: game mechanics, movement, naval
 CITY-STATE BONUSES PER ERA (MARITIME / CULTURED / RELIGIOUS)
 ------------------------------------------------------------
 Tags: city-states, religion
+Patch: 1
 The bonuses grow with every era (Ancient to Information era). The numbers are for friends; allies get twice as much.
 - Changed: Cultured city-states: 2 / 4 / 6 / 8 / 10 / 12 / 14 / 16 Culture
 - Changed: Religious city-states: 2 / 4 / 6 / 8 / 10 / 12 / 14 / 16 Faith
@@ -662,6 +736,7 @@ The bonuses grow with every era (Ancient to Information era). The numbers are fo
 MARITIME CITY-STATE FOOD
 ------------------------
 Tags: city-states, ui
+Patch: 1
 Food from Maritime city-states is added to the city itself instead of the city tile, so it can have decimals and percentage bonuses apply in full.
 - Changed: Maritime food is a city yield; bonuses such as Siam's +50% are no longer rounded down
 - Dev: the city food tooltip shows "from City-States"
@@ -671,6 +746,7 @@ CITY-STATE BORDER COLORS (PLAYERCOLOR_CS_*)
 -------------------------------------------
 Tags: ui, city-states
 Weight: minor
+Patch: 1
 City-state borders show their type at a glance: one color per type, matching the yield it gives, striped with black.
 - Changed: the colors match what the city-state gives: Maritime food green, Cultured culture magenta, Mercantile gold yellow, Religious faith white, Militaristic salmon
 - Dev: new Colors COLOR_CS_TRAIT_* (IDs 377-381) and PlayerColors PLAYERCOLOR_CS_* (184-188; primary COLOR_PLAYER_MINOR_ICON, secondary the type color); every MinorCivilizations row's DefaultPlayerColor set from its MinorCivTrait
@@ -678,6 +754,7 @@ City-state borders show their type at a glance: one color per type, matching the
 CITY-STATE QUEST REWARDS (MINOR_QUEST_FRIENDSHIP_*)
 ---------------------------------------------------
 Tags: city-states
+Patch: 1
 - Changed: all quest Influence rewards -5
 - Changed: clear a barbarian camp 50 -> 35, trade route 50 -> 35, road connection 50 -> 40, culture/faith/tech contests 40 -> 35
 - Dev: Defines MINOR_QUEST_FRIENDSHIP_* (INVEST stays 0)
@@ -685,6 +762,7 @@ Tags: city-states
 CITY-STATE QUEST TIMING (MINOR_CIV_*_QUEST_*)
 ---------------------------------------------
 Tags: city-states
+Patch: 1
 - Changed: the random part of the waiting time between quests is much smaller (about 0-3 turns instead of 0-16 at quick speed); the average pace stays the same
 - Added: a personal quest still open after 15 turns is withdrawn and replaced by a new one
 - Dev: defines GLOBAL/PERSONAL_QUEST_RAND_TURNS_BETWEEN 25 -> 5 with MIN_TURNS_BETWEEN +10 (40 / 27); FIRST_POSSIBLE_TURN_RAND 20 -> 5 with FIRST_POSSIBLE_TURN +5 (35 / 30). New define MINOR_CIV_PERSONAL_QUEST_RECYCLE_TURNS (15, flat); LEKMOD_PERSONAL_QUEST_RECYCLE (CvMinorCivAI::DoRecyclePersonalQuestsForPlayer); quest picking moved into DoStartRandomPersonalQuest
@@ -692,12 +770,14 @@ Tags: city-states
 CITY-STATE ROADS
 ----------------
 Tags: city-states
+Patch: 1
 - Added: city-state workers road the first ring around their cities, as their lowest-priority job
 - Dev: LEKMOD_MINOR_CIV_RING_ROADS in CvBuilderTaskingAI::UpdateMinorCivFirstRingRoutePlots (route plots flagged with value 1)
 
 PLEDGE TO PROTECT (CITY-STATES)
 -------------------------------
 Tags: city-states, ui
+Patch: 1
 - Changed: a pledge raises your resting Influence by 10 (was 5) and your Influence recovers 50% faster below it
 - Changed: demanding tribute from a city-state you protect breaks your pledge; you cannot pledge again for 20 turns (the pledge button shows the remaining turns)
 - Added: every tribute demand is announced to all players who know the city-state
@@ -708,6 +788,7 @@ Tags: city-states, ui
 WAR ON CITY-STATES
 ------------------
 Tags: city-states, ui
+Patch: 1
 Declaring war on city-states now escalates through four standings, with lasting penalties on Influence.
 - Changed: each declaration of war on a city-state counts (also repeat declarations on the same one). Your standing: 1 Antagonist, 2 Provocateur, 3 Aggressor, 4+ Warmonger
 - Added: Wary city-states have a lower resting Influence with you: -10, -20 or -30
@@ -726,6 +807,7 @@ Declaring war on city-states now escalates through four standings, with lasting 
 HELLENIC LEAGUE (TRAIT_CITY_STATE_FRIENDSHIP)
 ---------------------------------------------
 Tags: bugfix, civs, ui
+Patch: 1
 - Fixed: the ability text left out that city-state territory always counts as friendly territory for Greek units (healing, combat bonuses) and that they never trespass there. The effect itself was already active
 
 BASILICA (BUILDING_BASIL)
@@ -737,6 +819,7 @@ Tags: bugfix, civs, ui
 SEVERAL TRADE OFFERS AT ONCE
 ----------------------------
 Tags: diplomacy and trade, ui
+Patch: 1
 - Changed: an open offer to one player no longer blocks offering deals to others
 - Added: if an accepted deal can no longer be completed (e.g. the luxury was already traded to someone else, or the Gold per turn can no longer be paid), it fails and both players get a notification
 - Dev: LEKMOD_MULTIPLE_DEAL_PROPOSALS: UI checks removed in TradeLogic (ui), DiploCorner (ui, eui) and an override of DiploList (standard UI); the DLL already keeps one proposal per player pair and re-validates items in CvGameDeals::FinalizeDeal, which now notifies. Untested whether the game executable itself accepts a second open proposal
@@ -744,6 +827,7 @@ Tags: diplomacy and trade, ui
 LOBBY: MODES (TOURNAMENT / CASUAL / CUSTOM)
 --------------------------------------------
 Tags: ui, game mechanics
+Patch: 1
 The multiplayer lobby has a Mode choice that sets all game options at once.
 - Added: Mode in the lobby: Tournament or Casual; the lobby only shows the map, Mode and Civ Colors
 - Added: a third Mode, Custom: it keeps the current settings and shows every lobby setting again (map size, speed, era, victories, turn timer, all game options and same-turn wonders)
@@ -757,18 +841,21 @@ The multiplayer lobby has a Mode choice that sets all game options at once.
 START AT WAR
 ------------
 Tags: game mechanics, diplomacy and trade
+Patch: 3
 - Added: in Tournament mode, major civilizations are at war as soon as they meet and cannot make peace before turn 20 (City-States are not affected)
 - Dev: LEKMOD_WAR_START (CvTeam::makeHasMet, CvDeal::IsPossibleToTradeItem peace treaty); LEKMOD_WAR_START_PEACE_TURN 20; GameOptions ID 71
 
 TRADING AT WAR
 --------------
 Tags: diplomacy and trade
+Patch: 3
 - Changed: two civilizations at war can only make a deal that includes peace: anything else can only be traded together with a peace treaty (so in Tournament mode nothing can be traded with a civilization you are at war with before turn 20)
 - DLL: LEKMOD_WAR_DEALS_NEED_PEACE in CvDeal::IsPossibleToTradeItem (the peace treaty item itself is exempt; AI peace deals already add the treaty first)
 
 SAME-TURN WONDERS
 -----------------
 Tags: world wonders, game mechanics, wonders
+Patch: 1
 - Added: when several players finish the same World Wonder on the same turn: in Tournament mode nobody gets it and each gets Gold for its Production; in Casual mode everyone who finished it gets it
 - Added: a player never owns the same World Wonder twice: capturing a city with a wonder you already have destroys the captured copy
 - Dev: LEKMOD_WONDER_TIE_RULES: CvGame::isBuildingClassMaxedOut exception while cities process production (Both); look-ahead over other players' cities and a per-turn tie marker in CvCity::doProduction (Neither); duplicate check in CvPlayer::acquireCity. GameOptions IDs 69/70 (hidden, set by the lobby dropdown), 72 mode (hidden)
@@ -776,12 +863,14 @@ Tags: world wonders, game mechanics, wonders
 LOBBY: CIV COLORS (HIGH CONTRAST)
 ---------------------------------
 Tags: ui
+Patch: 1
 - Added: a Civ Colors choice in the lobby: High Contrast gives the players six easy-to-tell-apart color schemes instead of their civilizations' colors (also in single player's Advanced Setup)
 - Dev: LEKMOD_HIGH_CONTRAST_CIV_COLORS in CvGame::InitPlayers; GameOptions ID 68 GAMEOPTION_HIGH_CONTRAST_CIV_COLORS. Deterministic shuffle seeded by CvPreGame::syncRandomSeed() (same on every client); 2026-11-29 (user): Switzerland's scheme instead of Greece's
 
 UNIQUE BUILDINGS OF OTHER CIVILIZATIONS
 ---------------------------------------
 Tags: bugfix, buildings
+Patch: 1
 - Fixed: a unique building of another civilization in your city (captured, or a free Slave Market) now counts as the building it replaces when another building needs it: a city with a Slave Market can build a Zoo, a Circus Maximus or an Irish Pub
 - Dev: 2026-10-29: the free Feitoria from Colonial Infrastructure didn't get Treasure Fleets' Harbor Gold on Coast tiles (the policy effects of the rework looked up the civ's own building of the class); every building-class check of our own code now counts any building of the class (CvCity::LekmodHasBuildingClass): canConstruct/IsCanPurchase needed classes, canTrain building requirements, policy city yields/happiness/terrain yields/ideology Gold, policy promotions on training, belief improvement yields with a building, spy defense buildings
 - Dev: checked without change: Naval Tradition Harbor Happiness, Professional Army/Honor Colosseum yields, Garden beliefs (Baray) already count by class (upstream LEKMOD_NONCIV_BUILDINGCLASS_YIELD_CHANGE)
@@ -789,6 +878,7 @@ Tags: bugfix, buildings
 CITY BANNER: GROWTH AND PRODUCTION NUMBERS
 ------------------------------------------
 Tags: ui
+Patch: 1
 - Added: hovering the growth or production part of your city banner shows the Food or Production stored and needed, then two lines: what is left divided by the amount per turn with the turns and the excess when it is done, and the amount per turn needed for one turn less with how much is missing for it (with decimals); when more Production would be left over than the game carries over (the item's cost or one turn's Production, whichever is more), it shows how much is over and the Gold it becomes
 - Added: a starving city's banner shows the turns until it loses a citizen (it happens once the stored Food is at -1 or less, so a deficit below 1 Food takes a few turns; a size 1 city never starves)
 - Dev: LekmodTurnStepText in Lua/tmp/ui/CityBanners/CityBannerManager.lua (standard UI; EUI support is being dropped, user 2026-11-26); stored Production counted as in EUI's banner (with the overflow part); texts TXT_KEY_LEKMOD_BANNER_STOCK / _STEP_NOW / _STEP_FASTER
@@ -798,6 +888,7 @@ CITY SCREEN: FOCUS BUTTONS
 --------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Removed: the Golden Age points box in the production window's yield row (it stuck out past the panel)
 - Changed: the Diplomacy list (top right) shows each City-State's active quests as icons next to its name, as under its city banner
 - Changed: in the civilization list (Single Player), the unique unit, building and improvement icons show their own tooltips (before, every icon showed the ability's)
@@ -810,6 +901,7 @@ Weight: minor
 CITY SCREEN: TILES OF OTHER CITIES SHADED
 -----------------------------------------
 Tags: ui
+Patch: 1
 - Added: in the city screen, every tile assigned to the city (the ones it can work, worked or not, and its own tile) is marked, so you see at a glance which tiles belong to this city and which to your other cities; Lek Options switches it and picks the colour (white, light blue or gold)
 - Dev: user 2026-11-29 (New Specs 24); CityView.lua LekmodShadeOtherTiles from UpdateWorkingHexes, highlight style LekmodCityOtherTile in Highlights.xml (FilledHex, a dark gray veil 70,70,70 at alpha 115; first black at alpha 85, which only darkened and looked off on bright terrain, user; fills can't desaturate, gray pulls colors toward gray); round 3 (user: distinction still not clear): a light outline around the city's own tiles (SplineBorder style LekmodCityOwnTiles, 255,255,235 at alpha 190) and a darker, less gray veil (25,25,25 at alpha 105); round 4 (user: the outline ran beside the empire border and the hex grid, three lines): no outline, the own tiles get a faint warm light fill instead (LekmodCityOwnTilesLift, 255,250,225 at alpha 28; the outline style stays in Highlights.xml); round 5 (user: forest barely changed, plains a lot; land just outside the radius stayed bright): stronger (own 45, others 15,15,15 at alpha 145) and every revealed tile within 8 of the city is darkened, not only the radius; round 6 (user: the hard hex edges of the fills clashed with the soft empire border; fills are always hard-edged, spline lines always soft): no fills, one soft line around the city's own tiles (SplineBorder LekmodCityOwnTiles, width 4, 120,225,255 at alpha 210); round 7 (reverted): firing Events.HexFOWStateChanged(hex, 1) from Lua to borrow the fog-of-war look reaches the renderer, but it drew the unexplored (black) fog instead of the "not in sight" one, and sending 2 afterwards left some visible tiles dark outside the city screen; don't retry without finding the renderer's real values; round 8 (user: "try what EUI does, then tune"): EUI's colouring (CityView LekmodShadeOtherTiles: owned tiles in the radius, styles WorkedFill/Outline, OverlapFill/Outline, VacantFill/Outline, EnemyFill/Outline from EUI's Highlights.xml); round 9 (user): worked tiles unmarked (the green looked bad), free tiles off-white (LekmodVacantFill/Outline, 255,250,230 at 45 / 170) instead of cyan; round 10 (user): tiles worked by another of your cities unmarked too; round 11 (user): one mark only, on every tile assigned to the city incl. the city tile; worked tiles keep only the base game's filled citizen icon; round 12 (user): colour choice in Lek Options (LEK_UiCityTileColor 0 white / 1 light blue 150,215,255 / 2 light purple 215,170,255; styles LekmodTilesBlue*/LekmodTilesPurple*); light purple swapped for dark brown (90,55,25, fill 75 / outline 210; user), the colour list greys out with Base UI like the other settings; then (user) sharper: outlines width 6 (was 7) and stronger (white 195, blue 205, brown 230), white and blue fills fainter (35, was 45); dark brown replaced by gray (user: brown looked awful), then "dark mode" gray (user): fill 18,18,18 at 100, outline 50,50,50 at 240; then gold instead of gray (user: also looked bad): the interface's warm gold 255,215,125, fill 30 / outline 210, cleared on leaving the city screen; option LEK_UiCityTileShade
 
@@ -817,6 +909,7 @@ OPTIONS: HOTKEYS TAB
 --------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: the Hotkeys tab of the Options screen lists its categories in a column on the left and shows only the selected category's hotkeys (was one long list with headers that folded open), with a search box over all categories
 - Removed: the "show all actions" tick of the Hotkeys tab (it only added actions players can't use: hidden commands and promotions that can't be picked)
 - Dev: user 2026-11-29 (New Specs 23); OptionsMenu.xml LekmodHotkeyCatStack + instance LekmodHotkeyCatEntry, OnCategoryButtonClick selects one category; the list is left-aligned (it was centred, far from the categories), the search box starts at the rows' left edge, the selected category has a light background with a bar (the Grid9FrameTurns frame didn't show)
@@ -825,12 +918,14 @@ CITY SCREEN: GREAT PEOPLE TURNS
 -------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Added: the city screen's Great People meters show how many turns until each great person appears, and a meter appears as soon as the city earns points for that type
 - Dev: CityView.lua (standard UI), like EUI's meters; text TXT_KEY_LEKMOD_GP_APPEARS_IN
 
 AIRCRAFT FLAGS AROUND CITIES AND CARRIERS
 -----------------------------------------
 Tags: ui, air
+Patch: 1
 - Added: aircraft are always shown as their own flags (with health, clickable) in an arc above the city or airbase tile they are based on, or above their carrier
 - Dev: LekmodLayoutAir in UnitFlagManager.lua (arc radius 100 around the tile, above the ground unit flags, and 45 around a carrier flag; the aircraft layer is drawn above the ground unit layers, a selected unit still on top; after EUI's airbase fan; the AirCraftFlags container is no longer hidden); the count and pull-down list above the banner stay. A first version showed them only while one was selected (development step)
 
@@ -838,6 +933,7 @@ UNIT AND PROJECT TOOLTIPS
 -------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: unit tooltips say plainly what each unit does (its role, starting promotions with their effects, limits such as Ocean or setting up) instead of flavor text; unique units list only how they differ from the unit they replace
 - Dev: (user, 2026-11-27) rewritten from the loaded data (free promotions, unique vs base unit stats); stats the tooltip already shows (cost, strength, movement, range, resources) are not repeated, no era words
 - Dev: Troopship is named only on the Quinquereme (the first ship with it) and on early unique ships that add it; Blind Spot and Docked only on the Galley (the first ranged ship); Ocean limits on every ship that has them
@@ -855,6 +951,7 @@ Weight: minor
 CIVILOPEDIA BELIEF SEARCH
 -------------------------
 Tags: ui, religion
+Patch: 1
 - Added: the Civilopedia's Religion tab opens with a search box that finds pantheons and beliefs by name or effect text while you type; a click opens the belief
 - Dev: 2026-11-29 (screenshot): the search page kept the article picture's 260 px as an empty gap and showed the previous page's text blocks; it now starts right below the title and clears them (ClearArticle restores the usual layout for articles)
 - Dev: (user, 2026-11-27) replaces the tab's picture and introduction texts (DisplayHomePage); LekmodBeliefResultInstance in BBTextStack; the general Civilopedia search at the top (titles only) is unchanged
@@ -862,6 +959,7 @@ Tags: ui, religion
 TOP BAR PANEL BUTTONS
 ---------------------
 Tags: ui
+Patch: 1
 - Added: three buttons in the top bar, next to Faith, open Research Info, the Unit List and the Great Person List with one click (a second click closes them)
 - Dev: (user, 2026-11-27) 24 px copies of the top-left panel icons, built by art_sources/tools/build_topbar_icons.py from the game's .fpk textures (Civ V can't scale textures down); TopPanel.xml/.lua (Events.OpenInfoCorner, like the Shift+F hotkeys)
 - Changed: they can be hidden in Lek Options ("Panel buttons in the top bar")
@@ -873,6 +971,7 @@ Tags: ui
 MAP INCLUDED IN THE MOD
 -----------------------
 Tags: ui
+Patch: 1
 - Changed: Lekmap Scion comes with the mod: no separate map download; the first start after installing asks for one restart so the game lists the map; updates need no restart
 - Dev: (user, 2026-11-29) LEKMOD_MAPS_CHANGED counts only map-list changes (new file, changed GetMapScriptInfo block, removed listed map, old copies); the lobby name is plain "Lekmap Scion" without the version, which had asked for a restart after every release; then (same day, user's test) the notice only shows when the map isn't listed at all: the game builds its map list after the DLL copied the files, so a changed map shows its new name in the same launch (the restart after an update was never needed)
 - DLL: LEKMOD_BUNDLED_MAPS: DllMain copies LEKMOD/Maps/*.lua into Assets/Maps/Lekmap Scion (missing or changed files; removes files the mod no longer has); define LEKMOD_MAPS_CHANGED for the main menu notice; after snowve's SnowveSyncMapScripts (megawac)
@@ -887,6 +986,7 @@ Tags: ui
 EUI SUPPORT REMOVED
 -------------------
 Tags: ui
+Patch: 1
 - Removed: support for the interface mod EUI (Enhanced User Interface). With EUI installed, the game now always uses Lekmod Scion's own screens; the EUI folder can stay where it is for other mods
 - Added: the EUI features players missed most, in our own screens: growth and production numbers on city banners, turns on the Great People meters, aircraft shown around their city or carrier
 - Added: hovering another civilization's city banner shows the strategic and luxury resources on the city's tiles (green: connected, red: not) and a summary of that civilization: era, number of technologies, policies per branch, population, Happiness (once it has an ideology), cities, World Wonders by name, Gold and Gold per turn
@@ -906,6 +1006,7 @@ Tags: ui
 AIRCRAFT COUNT ON CITY BANNERS
 ------------------------------
 Tags: bugfix, ui, air
+Patch: 1
 An attempted fix, not yet confirmed in multiplayer games.
 - Fixed: aircraft that moved into or out of a city while it was hidden in the fog of war could be missing from its banner count (or an old count stayed); the count should now be rebuilt when the city comes into view and at the start of every turn
 
@@ -926,6 +1027,7 @@ Tags: bugfix, ui
 PROMOTION TEMPLATES (UNIT_PANEL)
 --------------------------------
 Tags: ui, promotions
+Patch: 1
 - Added: promotion templates: a small panel holds two templates of up to 4 promotions per unit type (Armor, Gun, Melee, ...); it shows the selected unit's type, and a dropdown switches to any other type, also without a selected unit
 - Added: "+ New template" picks the promotions in order, as for a fresh unit (only those the type can reach, so civ-only lines such as Prussia's appear only for that civ's units)
 - Added: one click on a template (or Shift+1 / Shift+2, shown next to it) gives the selected unit its promotions, as many as its experience allows; promotions it already has (e.g. Drill I from the Alhambra) or can't take are skipped
@@ -940,6 +1042,7 @@ Tags: ui, promotions
 CIVILOPEDIA: REQUIRED PROMOTIONS
 --------------------------------
 Tags: bugfix, promotions, ui
+Patch: 1
 - Fixed: Civilopedia promotion pages show the promotions they require again (the box was always empty)
 - Dev: CivilopediaScreen.lua read PromotionPrereqOr1-6, columns that LEKMOD_RELOCATE_PROMOTION_PREREQ_ORS moved into UnitPromotions_PromotionPrereqOrs (already in v35.4); it reads that table now
 
@@ -947,6 +1050,7 @@ GREAT SCIENTIST DECAY (GAMEOPTION_NO_SCIENTIST_SAVING)
 ------------------------------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Added: a Great Scientist you keep shows a red "-N Science" over its tile at the start of your turn when its Science bonus drops
 - Dev: Lua/LekmodScientistDecay.lua (loaded by InGame) compares each Great Scientist's GetDiscoverAmount with the last turn; local only, nothing sent over the network
 
@@ -954,12 +1058,14 @@ BUILDING LIMITS PER EMPIRE (MaxPlayerInstances)
 -----------------------------------------------
 Tags: ui, buildings
 Weight: minor
+Patch: 1
 - Added: the tooltip of a building you can only have a few of (Oil Refinery, Recycling Center, Ziggurat, ...) shows how many you have or are building out of the limit, and in which cities
 - Dev: LekmodEmpireLimitLine in InfoTooltipInclude (standard UI) and EUI_tooltip_library (EUI); classes with MaxPlayerInstances above 1; a city counts when it has the building or has it anywhere in its production queue
 
 TOP-LEFT PANEL HOTKEYS
 ----------------------
 Tags: ui
+Patch: 1
 - Added: hotkeys for the three panel buttons in the top bar, from left to right: Shift+3 Research Info, Shift+4 Unit List, Shift+5 Great Person List (press again to close)
 - Dev: first Shift+F2/F3/F4/F6/F9 (after the screens on the same F-keys); moved to Shift+F1-F5 so one hand reaches them (user, 2026-11-18; no Shift+F-key is used by the game); 2026-11-28 (user): only the three top bar panels keep a hotkey, Shift+F1-F3 from left to right (City and Resource List: none); 2026-11-29 (user): Shift+3/4/5 instead (Shift+F-keys clash with system shortcuts)
 - Dev: LekmodInfoCornerHotkey in InGame.lua (InputHandler, Shift without Ctrl/Alt; toggles via Events.OpenInfoCorner); the button tooltips (TXT_KEY_IC_*) name the keys
@@ -967,6 +1073,7 @@ Tags: ui
 UNIT LIST AND MILITARY OVERVIEW
 -------------------------------
 Tags: ui, promotions
+Patch: 1
 - Changed: the unit list and the Military Overview show the promotions you picked for each unit instead of its status
 - Added: the Military Overview shows each unit's health
 - Removed: the supply numbers in the Military Overview (every difficulty supplies 99999 units, so they never mattered); the unit list moved into their place
@@ -985,6 +1092,7 @@ UNIT FLAGS: ATTACKED THIS TURN
 ------------------------------
 Tags: ui, combat
 Weight: minor
+Patch: 1
 - Added: your units that attacked this turn and can still move show crossed swords on their flag
 - Dev: LEKMOD_UNIT_ATTACKED_FLAG_ICON: Lua Unit:GetNumAttacksMadeThisTurn; UnitFlagManager (ui and eui) uses the existing IsOutOfAttacks label, refreshed on SerialEventUnitInfoDirty and ActivePlayerTurnStart
 
@@ -992,12 +1100,14 @@ EXPLORE (AUTOMATE_EXPLORE)
 --------------------------
 Tags: game mechanics, movement
 Weight: minor
+Patch: 1
 - Removed: units can no longer explore automatically (the Explore action is gone)
 - DLL: LEKMOD_NO_HUMAN_AUTO_EXPLORE (CvUnit::CanAutomate, humans only; the AI keeps it). The Tournament preset's "Disable Auto Missions" already did this in network games, together with worker automation
 
 BORDER GROWTH OVER WATER
 ------------------------
 Tags: tiles and resources, naval
+Patch: 2
 Cities claim plain water tiles as readily as plain flat land when their borders grow.
 - Changed: Coast and Ocean count like Grassland and Plains for border growth (they counted as one or two extra tiles of distance before, so cities claimed them very late)
 - Changed: buying a water tile with gold costs the same as buying flat land at the same distance (it was more expensive)
@@ -1006,12 +1116,14 @@ Cities claim plain water tiles as readily as plain flat land when their borders 
 ANNOUNCEMENT BANNER (LEKMOD_ANNOUNCEMENT_BANNER)
 ------------------------------------------------
 Tags: ui
+Patch: 1
 - Added: big announcements also appear for a few seconds as a banner at the top of the screen: events of City-States with unique abilities, world wonders other civilizations complete, and declarations of war (click it to close it; the notification stays)
 - Dev: Lua/LekmodAnnouncementBanner.lua/.xml (own context, loaded by InGame.lua); special City-State notifications carry iExtraGameData LEKMOD_ANNOUNCEMENT_BANNER_MARKER (4242, CvGame::LekmodAuctionNotify); 5 seconds each with a 0.6 s fade, queued; notifications rebroadcast while loading are skipped (ready after LoadScreenClose); text only with a dark outline, no frame (user, 2026-10-28)
 
 DISMISS ALL NOTIFICATIONS
 -------------------------
 Tags: ui
+Patch: 1
 - Added: a "Dismiss all" button for the notifications (Shift+D)
 - Note: standard UI only
 - Added: a Lek Options switch "Only important notifications": the other notifications are dismissed right away (they stay in the notification log)
@@ -1023,6 +1135,7 @@ Tags: ui
 TILE TOOLTIP: UNIMPROVED RESOURCES
 ----------------------------------
 Tags: ui
+Patch: 1
 - Added: hovering an unimproved resource shows which improvement connects it, how long it takes to build and the tile's yields with it
 - Changed: the tile info box at the bottom right is wider and no longer runs off the screen
 - Dev: the lines first only reached the detailed tooltip (GetResourceString long form); the bottom-right box (PlotHelpText.lua) asks for the short form. Lekmod now overrides PlotHelpText.lua and appends LekmodResourceDetailsString
@@ -1033,6 +1146,7 @@ TOURISM IN POLICIES AND IDEOLOGIES (COLLECTION_TOURISM_POLICIES)
 ----------------------------------------------------------------
 Tags: tourism, policies
 Collects: policies
+Patch: 1
 - Reworked: {Aesthetics} POLICY_BRANCH_AESTHETICS
   | Adopting Aesthetics:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 20% faster[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_UFFIZI] Uffizi[NEWLINE][NEWLINE]Completing the Aesthetics tree:[NEWLINE][ICON_BULLET]3 Archaeologists appear[NEWLINE][ICON_BULLET]+50% [ICON_PRODUCTION] Production toward Archaeologists[NEWLINE][ICON_BULLET]Reveals Antiquity Sites and [COLOR_POSITIVE_TEXT]Hidden Antiquity Sites[ENDCOLOR][NEWLINE][ICON_BULLET]+20% [ICON_TOURISM] Tourism from culture buildings[NEWLINE][ICON_BULLET]Buy [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on[NEWLINE][ICON_BULLET]1 free [COLOR_POSITIVE_TEXT]Social Policy[ENDCOLOR]
 - Reworked: {Aesthetics} POLICY_FLOURISHING_OF_ARTS
@@ -1069,6 +1183,7 @@ STRATEGIC RESOURCES: OVERVIEW (COLLECTION_STRATEGIC_RESOURCES)
 -------------------------------------------------------------
 Tags: tiles and resources, units, buildings, policies
 Collects: tiles and resources, buildings, units, policies, ui
+Patch: 3
 Strategic resources come in bigger deposits and from new buildings and policies, and most units and buildings that use them need more.
 - Changed: {Strategic Resource Node Sizes} major / minor deposits:
   - Horses 6 / 2 (was 4 / 2)
@@ -1144,6 +1259,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 LUXURY YIELDS
 -------------
 Tags: tiles and resources
+Patch: 2
 - Changed: Perfume: unimproved +1 Gold +1 Culture (was +2 Gold); Plantation +2 Gold +2 Culture (was +2 Culture), so 3 Gold 3 Culture improved
 - Changed: Perfume Plantations take 1 more turn to build
 - Changed: Spices: unimproved +5 Gold (was +2 Gold); a Plantation turns it into a food tile: +3 Food and 4 Gold less (was +1 Food +2 Gold), so 3 Food 1 Gold improved
@@ -1179,12 +1295,14 @@ Tags: ui
 BARBARIAN KILL BONUSES
 ----------------------
 Tags: game mechanics, combat
+Patch: 1
 - Changed: once you enter the Renaissance Era, killing barbarians gives no bonus yields any more (Honor, Zealot, the Aztec ability and every other kill bonus). Kills of other civilizations' and city-states' units are unaffected
 - DLL: LEKMOD_BARBARIAN_KILL_YIELDS_END_ERA "ERA_RENAISSANCE" (the player's current era)
 
 TECH TREE CHANGES
 -----------------
 Tags: game mechanics, units, combat
+Patch: 3
 - Changed: Trebuchet unlocked at Guilds instead of Physics (the Korean Hwacha still needs Physics)
 - Changed: the Wealth process (production into gold) unlocked at Banking instead of Guilds
 - Changed: Mobile Tactics no longer needs Ecology (only Nuclear Fission)
@@ -1201,12 +1319,14 @@ BUILDING PURCHASE COSTS
 -----------------------
 Tags: game mechanics
 Weight: minor
+Patch: 4
 - Changed: the Windmill (and its unique replacements) costs less Gold to buy: no surcharge on its base price, like the Factory (was +25%)
 - Dev: 2026-10-23 (user): the first 1.0.0 had +25% on every building; back to the v35.4 values except the Windmill
 
 TECHNOLOGY COSTS
 ----------------
 Tags: game mechanics
+Patch: 1
 - Changed: technology cost +1% Classical, +1.5% Medieval, +2% Renaissance, +3.5% Industrial, +5% Modern, +8% Atomic, +11% Information era (Ancient unchanged)
 - Changed: Astronomy and Navigation cost less despite the era increase: Astronomy 479 (was 522), Navigation 707 (was 770), before the cost per city
 - Dev: per-tech Cost updates after the Technologies table in CIV5Units.xml; later per-tech changes (e.g. Astronomy/Navigation) must edit those values
@@ -1215,18 +1335,21 @@ CITY-STATE BANNER ICONS
 -----------------------
 Tags: ui, city-states
 Weight: minor
+Patch: 1
 - Added: City-State banners show who has pledged to protect them
 - Added: City-State banners show the icons of their quests for you, with the quest list as a tooltip
 
 WORKER TURNS REMAINING
 ----------------------
 Tags: bugfix, ui
+Patch: 1
 - Fixed: once a worker had worked on its tile this turn, the panel showed one turn too many (e.g. "2" for a build that finishes next turn). It now shows how many more turns of work are needed, matching the number on the build buttons
 
 GREAT WORKS SCREEN SELECTION
 ----------------------------
 Tags: ui, tourism
 Weight: minor
+Patch: 1
 - Fixed: a great work selected for moving stayed selected only until any player changed a great work; the screen then refreshed and dropped the selection. It now stays selected (unless that great work itself is gone)
 - Added: Shift + left click picks several Great Works; a left click on a building then moves them into its empty slots, as many as fit
 
@@ -1234,12 +1357,14 @@ CHAT EMOJI PICKER
 -----------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: the chat emoji picker shows a short list of favourites and every chat emote (Kappa, Pog, KEKW and the others) instead of every icon
 - Note: any other icon still works when typed into the chat (e.g. [ICON_POG])
 
 AIR COMBAT FEEDBACK
 -------------------
 Tags: ui, air
+Patch: 1
 - Added: with quick combat, the damage of bombing runs and air sweeps floats over the units, and a sweep that meets no interceptor says so
 - Dev: LEKMOD_AIR_COMBAT_FEEDBACK in CvUnitCombat::ResolveCombat (bombing and sweep, only when !getVisualizeCombat) and CvUnitCombat::AttackAirSweep (no interceptors)
 
@@ -1247,12 +1372,14 @@ CITY SCREEN: GREAT PEOPLE POINTS
 --------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: Great People points in the city screen show decimals
 
 START BIAS SHOWN
 ----------------
 Tags: ui, civs
 Weight: minor
+Patch: 1
 - Added: each civilization's start bias is shown with its ability (Civilopedia, civilization selection, lobby)
 - Dev: the list stopped building (no scrolling) at England, which has only one unique item since the naval rework; the base game's UniqueBonuses.lua assumed two. Lekmod now overrides it with a guard
 
@@ -1260,12 +1387,14 @@ MID-TURN POLICY AND PANTHEON NOTIFICATIONS
 ------------------------------------------
 Tags: ui, policies, religion
 Weight: minor
+Patch: 1
 - Added: the "choose a policy" and "choose a pantheon" notifications appear as soon as you can afford one during the turn, not only at the start of the next turn
 - Dev: LEKMOD_MIDTURN_PICK_NOTIFICATIONS: hooks in CvPlayer::setJONSCultureTimes100 (upstream's TestMidTurnPolicyNotification) and CvPlayer::SetFaith (same rules as CvGameReligions::DoPlayerTurn). Both notification types are de-duplicated by CvNotifications
 
 CITY NAMES (Civilization_CityNames)
 -----------------------------------
 Tags: civs, ui
+Patch: 3
 - Changed: your capital keeps its name; every later city gets a random free name: 80% of the time one of the first 12 names of the list, otherwise one further down
 - Dev: Aksum and the Timurids also keep their second city name (not in the player notes, user 2026-10-19); America and Russia no longer do (user 2026-10-29)
 - Removed: three joke-length city names (the long Maori, Welsh and Boer place names)
@@ -1277,11 +1406,13 @@ PROMOTION TOOLTIPS (UPGRADES)
 -----------------------------
 Tags: ui, promotions
 Weight: minor
+Patch: 1
 - Added: promotion tooltips say whether the promotion is kept when the unit is upgraded
 
 DEMOGRAPHICS SCREEN (TURN END)
 ------------------------------
 Tags: bugfix, ui
+Patch: 1
 - Fixed: opening Demographics after ending your turn cancelled the turn end. The screen sent a hidden network message (a replay statistic counting how often it is opened), and any network message un-ends a finished turn
 - Dev: Demographics.lua (template Replays): LekmodCountDemographicsOpened skips Network.SendGiftUnit(-1, -8) once Network.HasSentNetTurnComplete(); the open count misses those openings
 
@@ -1289,6 +1420,7 @@ LOBBY: DEFAULT DIFFICULTY
 -------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: human players start at Immortal difficulty in the lobby (was Prince), also in single player and hotseat
 - Fixed: changing the map size in a multiplayer lobby no longer sets every player's difficulty to Prince; each player's own choice stays
 - Note: city-state yields scale with difficulty, so Immortal is the Lekmod standard
@@ -1298,11 +1430,13 @@ CITY BANNER TOOLTIP (WARMONGER PREVIEW)
 ---------------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Removed: the warmonger penalty warning in the tooltip of enemy cities
 
 CIVILOPEDIA
 -----------
 Tags: ui
+Patch: 1
 - Changed: many Civilopedia pages show the current rules and numbers instead of history: City-States, ancient ruins, resources, natural wonders, coast and lakes, victories, city defense and healing
 - Added: new pages for all City-State rules (Influence, bonuses by era, Pledge to Protect, quests, war standings, personalities)
 - Dev: Civilopedia script override (Lua/tmp/ui/Civilopedia/CivilopediaScreen.lua.ignore, copied by ui_check.bat for both UIs); only the City-States home page and article changed
@@ -1321,12 +1455,14 @@ Tags: ui
 EMBARKED UNIT DEFENSE
 ---------------------
 Tags: game mechanics, combat, naval
+Patch: 2
 - Changed: embarked units defend with 40% of their highest combat strength (melee or ranged), instead of a fixed value per era
 - Dev: CvUnit::GetEmbarkedUnitDefense = max(melee, ranged) * 40%, then EmbarkDefenseModifier
 
 AMPHIBIOUS LINE (NEW) (PROMOTION_AMPHIBIOUS_1/2/3)
 --------------------------------------------------
 Tags: promotions, movement, combat
+Patch: 2
 - New: PROMOTION_AMPHIBIOUS_1
   | No [ICON_STRENGTH] Combat Strength penalty when attacking across rivers.[NEWLINE]Embarked [ICON_STRENGTH] Combat Strength increased to 70% of the unit's strength.[NEWLINE]Embarking costs only 1 [ICON_MOVES] Movement instead of ending the turn, but leaves at most 1 [ICON_MOVES] Movement afterwards (enemy Zone of Control still applies).
   - for melee, gunpowder, mounted, armor and ranged land units
@@ -1343,6 +1479,7 @@ Tags: promotions, movement, combat
 MOUNTAINEERING (NEW) (PROMOTION_MOUNTAINEERING)
 -----------------------------------------------
 Tags: promotions, movement
+Patch: 2
 - New: PROMOTION_MOUNTAINEERING
   | Can cross mountain tiles.[NEWLINE]Units ending their turn on a mountain take 50 damage.
   - for melee and gunpowder units after Drill II or Altitude Training
@@ -1351,6 +1488,7 @@ Tags: promotions, movement
 BUNKER BUSTING (NEW) (PROMOTION_BUNKER_BUSTING)
 -----------------------------------------------
 Tags: promotions, combat, air
+Patch: 2
 - New: PROMOTION_BUNKER_BUSTING
   | +33% [ICON_STRENGTH] Combat Strength when attacking cities.[NEWLINE]Each attack also deals 10 damage to all non-air units and civilians in the city.
   - for siege units after Volley, and for bombers after Siege I (Air)
@@ -1359,6 +1497,7 @@ Tags: promotions, combat, air
 MARAUDER (NEW) (PROMOTION_MARAUDER)
 -----------------------------------
 Tags: promotions
+Patch: 2
 - New: PROMOTION_MARAUDER
   | +50% [ICON_GOLD] Gold from pillaging tiles.
 - Note: not granted to any unit yet (planned: Privateer, Tunisia)
@@ -1367,6 +1506,7 @@ Tags: promotions
 ENVELOPMENT (NEW) (PROMOTION_ENVELOPMENT)
 -----------------------------------------
 Tags: promotions, combat
+Patch: 2
 - New: PROMOTION_ENVELOPMENT
   | Doubles the flanking bonus: each adjacent friendly unit adds +20% [ICON_STRENGTH] Combat Strength when attacking (up from +10%).
   - for melee, gunpowder, mounted and armor units after Shock II
@@ -1375,12 +1515,14 @@ Tags: promotions, combat
 SORTIE (PROMOTION_SORTIE)
 -------------------------
 Tags: promotions, air
+Patch: 2
 - Added: -10% damage taken from air sweeps
 - Dev: InterceptionDefenseDamageModifier=-10; the sweep path in CvGame::getCombatDamage now applies it (it only applied to interceptions)
 
 REPAIR CREW (NEW) (PROMOTION_REPAIR_CREW)
 -----------------------------------------
 Tags: promotions, naval, air
+Patch: 2
 - New: PROMOTION_REPAIR_CREW
   | Friendly units on the same tile heal +15 additional HP per turn.
   - for carriers after Flight Deck II or Armor Plating II
@@ -1389,6 +1531,7 @@ Tags: promotions, naval, air
 SAMBUCA (NEW) (PROMOTION_SAMBUCA)
 ---------------------------------
 Tags: promotions, naval, combat
+Patch: 2
 - New: PROMOTION_SAMBUCA
   | While this ship is adjacent to an enemy [COLOR_POSITIVE_TEXT]City[ENDCOLOR], friendly units within 2 tiles get +50% [ICON_STRENGTH] Combat Strength when attacking that City.[NEWLINE]-1 [ICON_MOVES] Movement.[NEWLINE]-33% [ICON_STRENGTH] Combat Strength when defending.
   - for naval melee units after Coastal Raider I
@@ -1397,6 +1540,7 @@ Tags: promotions, naval, combat
 CARPET BOMBING (NEW) (PROMOTION_CARPET_BOMBING)
 -----------------------------------------------
 Tags: promotions, air, combat
+Patch: 2
 - New: PROMOTION_CARPET_BOMBING
   | Each bombing run also hits every land and sea unit on the 6 tiles around the target with 20% of the damage it dealt (at least 1).[NEWLINE]This includes civilians and embarked units, but not air units.[NEWLINE][NEWLINE]Bombing a unit: the target takes the full damage, units next to it take 20%.[NEWLINE]Bombing a city: the city takes the full damage, units inside it take none.[NEWLINE]Units on the tiles around the city take 20%.[NEWLINE]An intercepted bomber deals less damage, so its splash is smaller too.[NEWLINE][NEWLINE]Units of your own team are never hit.[NEWLINE]Hitting units of a City-State you are not at war with declares war on it.[NEWLINE]Units of other civilizations are hit even when you are at peace with them, without a declaration of war.
   - for bombers after Bombardment II (Air)
@@ -1408,6 +1552,7 @@ Tags: promotions, air, combat
 SUPPLY SHIP (NEW) (PROMOTION_SUPPLY_SHIP)
 -----------------------------------------
 Tags: promotions, naval
+Patch: 2
 - New: PROMOTION_SUPPLY_SHIP
   | Adjacent naval units may heal outside friendly territory.[NEWLINE]Adjacent non-air units heal +10 HP per turn outside friendly territory.
   - for naval melee and naval ranged units after Coastal Raider II, Boarding Party II or Armor Plating II
@@ -1416,24 +1561,28 @@ Tags: promotions, naval
 MEDIC (PROMOTION_MEDIC)
 -----------------------
 Tags: promotions
+Patch: 2
 - Removed: Recon units (Scouts and their upgrades) can no longer pick Medic I and II
 - Dev: removed the UnitPromotions_UnitCombats rows MEDIC/MEDIC_II + RECON and the dead PrereqOrs rows MEDIC <- SCOUTING_2 / SURVIVALISM_2 (user, 2026-11-05)
 
 WOODSMAN (PROMOTION_WOODSMAN)
 -----------------------------
 Tags: promotions, movement
+Patch: 2
 - Changed: Woodsman can be picked after Drill I (was Shock II or Drill II)
 
 ALWAYS-VISIBLE BUILD BUTTONS (Builds.LekmodAlwaysVisible)
 ---------------------------------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Added: build buttons of unique and Great Person improvements show everywhere for units that can build them, greyed out with the reason where they can't be built
 - DLL: LEKMOD_BUILD_ALWAYS_VISIBLE (CvPlayer::canBuild skips the tile conditions for the visible test)
 
 AMBUSH FORMATION (PROMOTION_AMBUSH_FORMATION_1, PROMOTION_AMBUSH_FORMATION_2)
 -----------------------------------------------------------------------------
 Tags: promotions, combat
+Patch: 2
 - Changed: +25% against Mounted and Armor units (was +33%)
 
 WHALES (RESOURCE_WHALE)
@@ -1445,12 +1594,14 @@ TEMPLE AND SHRINE (BUILDING_TEMPLE, BUILDING_SHRINE)
 ----------------------------------------------------
 Tags: buildings, religion
 Subsection: Buildings
+Patch: 4
 - Changed: Temple: cost 50 -> 67; Shrine: cost 20 -> 26 (the v34.11 costs)
 - Note: unique Temples and Shrines keep their costs
 
 TEMPLE OF ARTEMIS (BUILDING_TEMPLE_ARTEMIS)
 -------------------------------------------
 Tags: world wonders, wonders
+Patch: 1
 - Changed: needs Honor (the Statue of Zeus no longer does)
 - Changed: +3 Production, +3 Gold, +3 Culture (was +1 Culture) and +1 Great Engineer point
 - Removed: +15% Growth in the city; +1 Faith from worked Camps
@@ -1460,23 +1611,27 @@ Tags: world wonders, wonders
 ZIMBABWE (BUILDING_STONE_MASON)
 -------------------------------
 Tags: civs, buildings
+Patch: 3
 - Reworked: BUILDING_STONE_MASON
   | costs 50 · 1 Gold maintenance[NEWLINE]Replaces the Stone Works.[NEWLINE][NEWLINE]Like the Stone Works:[NEWLINE]+1 [ICON_PRODUCTION] Production and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE][ICON_RES_MARBLE] Marble, [ICON_RES_OBSIDIAN] Obsidian and [ICON_RES_STONE] Stone worked by this city yield +1 [ICON_PRODUCTION] Production.[NEWLINE]City must have one of these resources improved with a Quarry.[NEWLINE][NEWLINE]In addition:[NEWLINE]These resources also yield +2 [ICON_CULTURE] Culture.[NEWLINE]+2 Defense.
 
 MAIZE (RESOURCE_MAIZE)
 ----------------------
 Tags: tiles and resources
+Patch: 2
 - Changed: Farms can be built on Maize on Hills without fresh water
 - DLL: Resources.ImprovementIgnoresFreshWater (LEKMOD_RESOURCE_CITY_EFFECTS, CvPlot::canHaveImprovement)
 
 EMBARKATION WITH DEFENSE (PROMOTION_DEFENSIVE_EMBARKATION)
 ----------------------------------------------------------
 Tags: promotions, units
+Patch: 2
 - Removed: no unit starts with it and it can no longer be picked
 
 ANCIENT RUINS OVERHAUL (GOODY_*)
 --------------------------------
 Tags: game mechanics, ruins, religion
+Patch: 1
 Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical Era on) and the turn.
 - Now: popping a ruin lets you choose between 2 different random rewards, with the exact amounts shown
 - Now: rewards of your previous 3 ruins are not offered again (counted by what they give: a Food ruin also blocks trades that gain Food), and rewards you can't use right now are left out
@@ -1509,6 +1664,7 @@ Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical 
 GLUTTON (NEW) (PROMOTION_GLUTTON)
 ---------------------------------
 Tags: promotions, ruins
+Patch: 2
 - New: PROMOTION_GLUTTON
   | This unit overindulged on ancient provisions.[NEWLINE]-30% [ICON_STRENGTH] Combat Strength.[NEWLINE]Lost on upgrade.
   - given by the food ruin
@@ -1517,6 +1673,7 @@ Tags: promotions, ruins
 IAIJUTSU (NEW) (PROMOTION_IAIJUTSU)
 -----------------------------------
 Tags: promotions, combat
+Patch: 2
 - New: PROMOTION_IAIJUTSU
   | Attacking a unit that is at full health allows this unit to attack a second time this turn.[NEWLINE]Lost on upgrade.
 - Note: not granted to any unit yet (planned: Japanese Samurai)
@@ -1525,6 +1682,7 @@ Tags: promotions, combat
 HATAMOTO (NEW) (PROMOTION_HATAMOTO)
 -----------------------------------
 Tags: promotions, movement
+Patch: 2
 - New: PROMOTION_HATAMOTO
   | +1 [ICON_MOVES] Movement when starting the turn within 1 tile of a Great General.[NEWLINE]Lost on upgrade.
 - Note: not granted to any unit yet (planned: Japanese Samurai)
@@ -1533,6 +1691,7 @@ Tags: promotions, movement
 ONE GOOD EYE / STARGAZING (NEW) (PROMOTION_ONE_GOOD_EYE / PROMOTION_STARGAZING)
 -------------------------------------------------------------------------------
 Tags: promotions
+Patch: 2
 - New: PROMOTION_ONE_GOOD_EYE
   | +1 Visibility Range.
 - New: PROMOTION_STARGAZING
@@ -1543,6 +1702,7 @@ Tags: promotions
 BOMBARDMENT (LAND) LINE (NEW) (PROMOTION_BOMBARDMENT_LAND_1/2/3)
 ----------------------------------------------------------------
 Tags: promotions, combat
+Patch: 2
 - New: PROMOTION_BOMBARDMENT_LAND_1
   | +25% [ICON_STRENGTH] Attack Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].
   - for siege units after Accuracy II or Barrage II
@@ -1554,6 +1714,7 @@ Tags: promotions, combat
 AIR AND NAVAL PROMOTION NAMES
 -----------------------------
 Tags: promotions, air, naval
+Patch: 2
 - Changed: the ships' Bombardment I-III are now Bombardment I-III (Naval)
 - Changed: promotions that have a land or sea version with a similar name now end in "(Air)", so they are not confused:
   - Siege I-III (Air), for bombers (was Siege I-III)
@@ -1573,12 +1734,14 @@ DEMOGRAPHICS SCREEN
 -------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: the Demographics screen shows plain, comparable numbers (citizens, Gold per turn, owned tiles, excess Happiness, researched techs) with yield icons
 - Dev: Lua/tmp/ui/Replays/Demographics.lua.ignore
 
 WATER YIELDS AND SEA RESOURCES
 ------------------------------
 Tags: tiles and resources, naval
+Patch: 2
 - Changed: Coast tiles yield 2 Food (was 1). Ocean stays at 1 Food, Lakes stay at 3 Food
 - Changed: Atoll no longer adds +1 Food (still +1 Production)
 - Changed: Fish: unimproved +1 Production instead of +1 Food (Fishing Boats still +1 Food)
@@ -1592,6 +1755,7 @@ Tags: tiles and resources, naval
 SETTLE-ON EFFECTS: SALT, STONE, CATTLE, RUBBER, MARBLE
 ------------------------------------------------------
 Tags: tiles and resources
+Patch: 2
 - Added: Salt: a city founded on Salt starts with +1 Population, if you know Pottery
 - Added: Stone: a city founded on Stone gets free Walls, if you know Masonry
 - Added: Cattle: a city founded on Cattle starts with +4 Food in storage, if you know Animal Husbandry
@@ -1607,6 +1771,7 @@ Tags: tiles and resources
 NATURAL WONDERS
 ---------------
 Tags: tiles and resources
+Patch: 2
 - Changed: King Solomon's Mines: 6 -> 5 Production
 - Changed: Lake Victoria: no longer yields 2 Gold (6 Food)
 - Changed: Grand Mesa: 3 Production 3 Culture (was 3 Food 3 Production 3 Gold)
@@ -1632,6 +1797,7 @@ Tags: tiles and resources
 STRATEGIC RESOURCE NODE SIZES
 -----------------------------
 Tags: tiles and resources
+Patch: 3
 - Changed: major / minor deposits:
   - Horses 6 / 2 (was 4 / 2)
   - Iron 9 / 3 (was 6 / 2)
@@ -1644,6 +1810,7 @@ Tags: tiles and resources
 STRATEGIC RESOURCE REQUIREMENTS
 -------------------------------
 Tags: units
+Patch: 3
 - Changed: Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
 - Changed: Chariot Archer, Horseman, Lancer: 2 Horses (was 1)
@@ -1665,6 +1832,7 @@ Tags: units
 UNIT STAT AND COST CHANGES
 --------------------------
 Tags: units, combat
+Patch: 3
 - Changed: Trebuchet: 11 Strength, 12 Ranged Strength (was 12 / 14), cost 80 -> 76
 - Changed: Lancer: 26 Strength (was 25)
 - Changed: Cannon: 21 Ranged Strength (was 20)
@@ -1693,6 +1861,7 @@ Tags: units, combat
 LATE-GAME UNIT COSTS
 --------------------
 Tags: units
+Patch: 1
 - Changed: Modern-, Atomic- and Information-era units cost more (except the units with their own new cost under Unit Stat and Cost Changes, and the spaceship parts):
   - Modern: Foreign Legion 185 (was 180); Anti-Tank Rifle 200 (was 201); Great War Bomber, Great War Infantry and Triplane 225 (was 221); Submarine 250 (was 241); Landship and Machine Gun 270 (was 261); Anti-Aircraft Gun, Carrier, Destroyer and Infantry 300 (was 281)
   - Atomic: Anti-Tank Gun 250 (was 241); Bomber and Fighter 300 (was 281); Bazooka, Marine, Paratrooper and Tank 315 (was 301); Helicopter Gunship, Mobile SAM and Rocket Artillery 350 (was 341)
@@ -1706,6 +1875,7 @@ Tags: units
 MARINES AND EXPEDITIONARY FORCE (UNIT_MARINE, UNIT_EXPEDITIONARY_FORCE)
 -----------------------------------------------------------------------
 Tags: units, naval
+Patch: 2
 Landing troops embark and land faster instead of fighting better from the water.
 - Changed: Expeditionary Force, Marines and their unique replacements (Gerilya, Buganda Expeditionary Force) start with Amphibious I and II (embarking and disembarking cost only 1 movement) instead of Amphibious and Embarkation with Defense
 - Added: Marines upgrade to Mechanized Infantry and keep their promotions
@@ -1719,6 +1889,7 @@ Tags: promotions, units, air
 GREAT GENERAL AND CITADEL (UNIT_GREAT_GENERAL, IMPROVEMENT_CITADEL)
 -------------------------------------------------------------------
 Tags: units, naval
+Patch: 3
 - Dev: art, not in the player notes (user, 2026-10-19): the Great General always looks like the early-era General
 - Added: Citadels yield 3 Culture
 - Added: Citadels exert zone of control on enemy ships
@@ -1727,6 +1898,7 @@ Tags: units, naval
 GREAT ADMIRAL AND DRYDOCK (UNIT_GREAT_ADMIRAL, IMPROVEMENT_DOCK)
 ----------------------------------------------------------------
 Tags: units, naval
+Patch: 2
 Drydocks claim the tiles around them like Citadels, but deal no damage; Repair Fleet heals less.
 - Added: Drydocks claim all surrounding tiles, like Citadels
 - Added: Drydocks can be built directly next to your territory, not only inside it
@@ -1742,17 +1914,20 @@ Drydocks claim the tiles around them like Citadels, but deal no damage; Repair F
 ACADEMY (IMPROVEMENT_ACADEMY)
 -----------------------------
 Tags: tiles and resources
+Patch: 2
 - Removed: Academy: +2 Science with Atomic Theory
 
 GREAT MERCHANT: CUSTOMS HOUSE (IMPROVEMENT_CUSTOMS_HOUSE)
 ---------------------------------------------------------
 Tags: units, tiles and resources
+Patch: 3
 - Added: a Customs House built on a strategic resource gives 50% more of it (rounded down; e.g. 13 instead of 9 Iron)
 - DLL: Improvements.ResourceExtractionMod is now read for strategic resources (LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION); setImprovementType removes the old improvement's amount with that improvement's modifier
 
 CARAVAN AND CARGO SHIP (UNIT_CARAVAN, UNIT_CARGO_SHIP)
 ------------------------------------------------------
 Tags: diplomacy and trade, units, naval
+Patch: 2
 Caravans and Cargo Ships are now equal; only where they travel differs.
 - Changed: Cargo Ship costs 50 Production like the Caravan (was 67)
 - Changed: every trade route that starts in a coastal city yields more Gold, Food or Production: +50% by Cargo Ship, +40% by Caravan (sea routes used to yield 100% more, land routes nothing)
@@ -1766,6 +1941,7 @@ Caravans and Cargo Ships are now equal; only where they travel differs.
 GIANT DEATH ROBOT (UNIT_MECH, PROMOTION_NUKE_RESISTANCE)
 --------------------------------------------------------
 Tags: units, combat, promotions
+Patch: 3
 - Changed: 190 Strength (was 240), cost 480 (was 402)
 - Removed: it no longer intercepts aircraft
 - Changed: Nuke Resistance instead of nuke immunity: nuclear weapons deal it 20 damage, wherever it stands (also in the blast center and in cities)
@@ -1780,6 +1956,7 @@ Tags: units, combat, promotions
 SITTING DUCKS (NEW) (PROMOTION_SITTING_DUCKS)
 ---------------------------------------------
 Tags: promotions, units, combat, naval
+Patch: 2
 - New: PROMOTION_SITTING_DUCKS
   | +33% [ICON_STRENGTH] Combat Strength when attacking Naval Melee units, Naval Ranged units and embarked units.
   - the Great War Bomber, Bomber, Cannon, Artillery, Rocket Artillery and their unique replacements start with it
@@ -1789,6 +1966,7 @@ Tags: promotions, units, combat, naval
 ROWBOAT (NEW) (UNIT_SKIFF)
 --------------------------
 Tags: units, naval
+Patch: 2
 - Note: renamed from Skiff to Rowboat on 2026-10-11 (display name only; the type key stays UNIT_SKIFF)
 - Added: Rowboat:
   - available from the start (Agriculture)
@@ -1806,6 +1984,7 @@ Tags: units, naval
 NELAYAN (UNIT_NELAYAN)
 ----------------------
 Tags: units, naval, civs
+Patch: 3
 - Added: Nelayan replaces the Rowboat for Brunei, Polynesia, the Maori, Tonga, Indonesia and the Philippines
 - Added: unlike the Rowboat it builds Fishing Boats over several turns like a Worker and is not used up; a Pontoon Bridge still uses it up at once
 - Note: art as Lekmod's original Nelayan (Polynesian war canoe model, removed in v31); the user checks the look in game
@@ -1814,6 +1993,7 @@ Tags: units, naval, civs
 SELF-PROPELLED ARTILLERY (NEW) (UNIT_SELF_PROPELLED_ARTILLERY)
 --------------------------------------------------------------
 Tags: units, combat
+Patch: 3
 - Added: Self-Propelled Artillery:
   - Ballistics
   - 1 Iron and 1 Oil
@@ -1831,6 +2011,7 @@ Tags: units, combat
 VANGUARD CORPS (NEW) (UNIT_VANGUARD_CORPS, BUILDING_LEKMOD_FIELD_HOSPITAL)
 --------------------------------------------------------------------------
 Tags: units, game mechanics
+Patch: 3
 A late-game settler that founds ready-made frontier cities.
 - Added: Vanguard Corps: Railroad, 290 Production, 3 movement, founds cities; building it does not stop the city's growth
 - Added: a city it founds starts with 4 more Population, claims 6 extra tiles, gets a free Worker and free Walls, Castle, Barracks, Workshop and Field Hospital
@@ -1845,6 +2026,7 @@ A late-game settler that founds ready-made frontier cities.
 CONQUISTADOR (UNIT_SPANISH_CONQUISTADOR, UNIT_CONQUISTADOR_SHARED)
 ------------------------------------------------------------------
 Tags: units, civs, policies
+Patch: 3
 - Changed: costs 71 Production (was 92), needs 2 Horses and 1 Iron
 - Changed: a city it founds starts with 2 more Population
 - Removed: its extra sight
@@ -1858,6 +2040,7 @@ Tags: units, civs, policies
 SPACESHIP PARTS (UNITCOMBAT_SPACESHIP)
 --------------------------------------
 Tags: units, promotions
+Patch: 3
 - Changed: spaceship parts are military units:
   - 80 Strength
   - 1 movement (was 2)
@@ -1872,6 +2055,7 @@ Tags: units, promotions
 SPEARMAN AND PIKEMAN (PROMOTION_ANTI_MOUNTED_SPEAR)
 ---------------------------------------------------
 Tags: units, combat, promotions
+Patch: 3
 - Changed: Spearman, Pikeman and their unique replacements: +33% vs Mounted units (was +50%)
 - Changed: vs Mounted Ranged units: +66% when attacking, +33% when defending (was +50% both)
 - Note: Landsknecht, Tercio and the Siamese War Elephant keep the old +50% Bonus vs Mounted; the Sarissophoros keeps its +100%
@@ -1881,11 +2065,13 @@ Tags: units, combat, promotions
 WORKER (UNIT_WORKER)
 --------------------
 Tags: units
+Patch: 3
 - Added: Workers can be upgraded to Archaeologists
 
 GREAT MUSICIAN FESTIVAL (IMPROVEMENT_CONCERT)
 ---------------------------------------------
 Tags: units
+Patch: 1
 - Changed: the Festival yields 1 Culture and 1 Gold per era of its owner (Ancient Era 1, Classical Era 2, Renaissance Era 4...) instead of 4 Culture
 - DLL: Improvement_YieldPerOwnerEra; plot yields refresh when a team enters a new era (LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA)
 - Removed: the Festival's +2 Culture with Radio
@@ -1893,6 +2079,7 @@ Tags: units
 NAVAL REWORK
 ------------
 Tags: units, naval
+Patch: 2
 New upgrade paths, a buildable Quinquereme, the Ship of the Line for everyone, the new Dreadnought and attack limits for warships of every era (Blind Spot, Minimum Range, Docked).
 - Changed: Triremes (and unique replacements) upgrade to the Quinquereme
 - Changed: a naval melee unit attacking a city spends 1 extra Movement (was 2)
@@ -1924,6 +2111,7 @@ DEFENSE BUILDINGS (BUILDING_WALLS, BUILDING_CASTLE, BUILDING_ARSENAL, BUILDING_M
 ---------------------------------------------------------------------------------------------
 Tags: buildings, combat
 Subsection: Buildings
+Patch: 4
 - Changed: Walls (and unique replacements):
   - 1 less Defense: Walls 4 (was 5), Walls of Babylon and Murus Gallicus 5 (was 6)
   - +1 Defense if the city is on a Hill, +1 Defense if the city is next to a Mountain
@@ -1949,6 +2137,7 @@ Subsection: Buildings
 CITY HEALING (CITY_HIT_POINTS_HEALED_PER_TURN)
 ----------------------------------------------
 Tags: game mechanics, combat
+Patch: 4
 - Changed: cities heal 10 HP per turn (was 20)
 - Changed: Walls 15, Castle 20, Arsenal 30, Command Bunker 50 HP per turn; the highest one counts
 - Removed: capitals no longer heal 1 extra HP per turn
@@ -1959,6 +2148,7 @@ BUILDING COSTS AND MAINTENANCE (BUILDING_COURTHOUSE, BUILDING_STADIUM, BUILDING_
 ---------------------------------------------------------------------------------------
 Tags: buildings
 Subsection: Buildings
+Patch: 4
 - Changed: Courthouse (and unique replacements): 2 Gold maintenance (was 4)
 - Changed: Stadium:
   - costs 285 (was 335)
@@ -1973,6 +2163,7 @@ BOMB SHELTER (BUILDING_BOMB_SHELTER)
 ------------------------------------
 Tags: buildings, combat
 Subsection: Buildings
+Patch: 3
 - Changed: Bomb Shelter:
   - 5 Gold maintenance (was 1)
   - military units (planes too) in the city take only 50 damage from a nuclear attack
@@ -1982,6 +2173,7 @@ RESOURCE BUILDINGS (BUILDING_GROCER, BUILDING_BREWERY, BUILDING_GEMCUTTER, BUILD
 --------------------------------------------------------------------------------------------------------------------------------------------
 Tags: buildings
 Subsection: Buildings
+Patch: 4
 Salt moves to the Grocer, and the Mint, Gem Cutter and Forge make Mountains workable.
 - Changed: Grocer:
   - +2 Food on the building (was 1)
@@ -2005,17 +2197,20 @@ RESEARCH LAB (BUILDING_LABORATORY)
 ----------------------------------
 Tags: buildings
 Subsection: Buildings
+Patch: 4
 - Added: Snow +3 Science
 
 CARAVANSARY (BUILDING_CARAVANSARY)
 ----------------------------------
 Tags: buildings
 Subsection: Buildings
+Patch: 3
 - Removed: Caravansary and its unique replacements no longer provide 2 Horses
 
 HOTEL (BUILDING_HOTEL)
 ----------------------
 Tags: buildings, tourism
+Patch: 1
 - Added: Hotel and its unique replacements: natural wonders worked by the city give +10 Culture
 - Removed: +1 Culture from Lakes and Oases
 
@@ -2023,6 +2218,7 @@ LIGHTHOUSE (BUILDING_LIGHTHOUSE)
 --------------------------------
 Tags: buildings, naval
 Subsection: Buildings
+Patch: 2
 - Removed: +1 Food on Coast and Ocean (Fish keep their +1 Food), +1 Food on the Great Barrier Reef, +1 Production on sea resources
 - Added: Amber and Atolls give +1 Culture
 - Added: buying tiles in the city costs 20% less Gold
@@ -2034,6 +2230,7 @@ AIRPORT (BUILDING_AIRPORT)
 --------------------------
 Tags: buildings, air
 Subsection: Buildings
+Patch: 4
 - Added: a plane that rebases from a city with an Airport to another city with an Airport can still attack or act that turn; it can rebase only once per turn
 - Changed: cost 268 -> 320, 15 Gold maintenance (was 5)
 - DLL: Buildings.AirportRebase (LEKMOD_AIRPORT_REBASE); new saved unit field, old saves are incompatible
@@ -2042,6 +2239,7 @@ INDUSTRIAL BUILDINGS (BUILDING_REFINERY, BUILDING_RECYCLING_CENTER, BUILDING_SPA
 ---------------------------------------------------------------------------------------------------------------------------------------------
 Tags: buildings
 Subsection: Buildings
+Patch: 3
 - Changed: Oil Refinery:
   - no longer needs improved Oil nearby
   - provides 6 Oil and +4 Production on the building
@@ -2071,6 +2269,7 @@ APOLLO PROGRAM (PROJECT_APOLLO_PROGRAM)
 ---------------------------------------
 Tags: buildings
 Subsection: Wonders and projects
+Patch: 3
 - Added: the city that completes the Apollo Program gets +20% Science
 - DLL: Projects.FreeBuildingClass (LEKMOD_PROJECT_FREE_BUILDING) gives the hidden building BUILDING_LEKMOD_APOLLO (ID 270, class 177)
 
@@ -2078,12 +2277,14 @@ IRONWORKS (BUILDING_IRONWORKS)
 ------------------------------
 Tags: buildings
 Subsection: Wonders and projects
+Patch: 3
 - Added: Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
 
 URANIUM MAPPING PROJECT (NEW) (BUILDING_URANIUM_MAPPING_PROJECT)
 ----------------------------------------------------------------
 Tags: buildings, wonders
 Subsection: Wonders and projects
+Patch: 3
 - Added: Uranium Mapping Project (Plastics, cost 250): reveals all Uranium on the map; mining it still needs Atomic Theory
 - Added: it can no longer be built once you know Atomic Theory
 - DLL: Buildings.RevealResource uses the team's saved force-revealed resource list (building ID 271, class 178)
@@ -2093,6 +2294,7 @@ Subsection: Wonders and projects
 REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART)
 -------------------------------------------------------------------------------------------------------------------------------------
 Tags: religion
+Patch: 4
 - Removed: beliefs Devout Performers and Religious Art
 - Removed: pantheons Spirit Trees, Goddess of Protection and Goddess of Festivals
 - Removed: founder belief Promised Land
@@ -2102,18 +2304,21 @@ GOD OF THE SEA (BELIEF_GOD_SEA)
 -------------------------------
 Tags: religion, naval
 Subsection: Pantheons
+Patch: 2
 - Removed: the pantheon God of the Sea
 
 ASCETIC DISCIPLINE (NEW) (BELIEF_LEKMOD_ASCETIC)
 ------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 Shrines -1 Food, -1 Gold, +2 Production; +20 Faith whenever a city loses a citizen to starvation.
 
 DANCE OF THE AURORA (BELIEF_DANCE_AURORA)
 -----------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Faith from Tundra. +1 Food from flat Tundra without forest.
 - Added: +1 Food on flat Tundra without forest
 
@@ -2121,6 +2326,7 @@ DIVINE JUDGEMENT (BELIEF_DIVINE_JUDGEMENT)
 ------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +2 Faith from Barracks. +3 Happiness from the Palace.
 - Removed: no more Faith from Courthouses
 
@@ -2128,6 +2334,7 @@ EARTH MOTHER (BELIEF_EARTH_MOTHER)
 ----------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +2 Faith from Iron. +1 Faith from Mines on a resource.
 - Changed: was +1 Faith from Iron and +1 Faith from every Mine
 
@@ -2135,6 +2342,7 @@ GODDESS OF THE FIELDS (BELIEF_WIND)
 -----------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +2 Faith from Cotton, Tea and Coffee.
 - Changed: no longer on Sugar
 
@@ -2142,6 +2350,7 @@ KIN FORGED IN BLOOD (NEW) (BELIEF_LEKMOD_KIN_BLOOD)
 ---------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 Clearing a barbarian encampment gives +1 Population in the capital and 30 Faith; your military units get Zealot when you found it, new ones while the pantheon is in your capital.
 - Dev: 2026-11-26: units you already had (the starting Scout) didn't get Zealot; LEKMOD_PANTHEON_PROMOTION_EXISTING_UNITS grants it in CvGameReligions::FoundPantheon
 
@@ -2149,18 +2358,21 @@ MANGROVE MYSTERIES (NEW) (BELIEF_LEKMOD_MANGROVE)
 -------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 +1 Faith from Forests and Fish; Coral, Pearls and Atolls next to a city and a Forest yield +1 Production and +2 Science.
 
 MIDAS TOUCH (NEW) (BELIEF_LEKMOD_MIDAS_TOUCH)
 ---------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Gold from all Luxury resources.
 
 MYSTIC RITUALS (BELIEF_MYSTIC_RITUALS)
 --------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Food and +1 Culture from Silk, Dyes, Perfume, Tobacco and Incense.
 - Changed: Incense also gives +1 Food and +1 Culture
 
@@ -2168,12 +2380,14 @@ NECTAR OF THE GODS (NEW) (BELIEF_LEKMOD_NECTAR_GODS)
 ----------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Food and +1 Gold from Wine, Sugar, Spices and Cocoa.
 
 MESSENGER OF THE GODS (BELIEF_MESSENGER_GODS)
 ---------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +3 Faith in your Capital. +2 Science in Cities with a City Connection.
 - Changed: was +2 Science and +1 Gold in Cities with a City Connection
 - DLL: Belief_CityConditionYieldChanges condition CAPITAL (LEKMOD_SPECS_2026_11_18)
@@ -2182,6 +2396,7 @@ OCEAN'S BOUNTY (BELIEF_OCEANS_BOUNTY)
 -------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 +2 Production from Atolls. +1 Production from Fishing Boats in cities with a Lighthouse.
 - Changed: was +1 Production from Atolls and from every Fishing Boat
 
@@ -2189,18 +2404,21 @@ OFFERING OF PLENTY (NEW) (BELIEF_LEKMOD_OFFERING_PLENTY)
 --------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Culture and +1 Faith from Fish, Wheat, Granaries and Lighthouses; Granaries and Lighthouses -1 Food.
 
 PILLARS OF HEAVEN (NEW) (BELIEF_LEKMOD_PILLARS_HEAVEN)
 ------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +3 Faith and +1 Food in cities next to a Mountain.
 
 RELIGIOUS IDOLS (BELIEF_FORMAL_LITURGY)
 ---------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +2 Culture from Copper, Silver and Gold.
 - Changed: was +1 Faith and +1 Culture
 
@@ -2208,12 +2426,14 @@ RITE OF THE FIRST-BORN (NEW) (BELIEF_LEKMOD_FIRST_BORN)
 -------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 When a city first grows to 2 citizens it drops back to 1, you gain 20 Faith, and the city gets a Rite of the First-Born building (+1 Production, +1 Culture, listed in the city screen, kept on capture).
 
 RITUAL SACRIFICE (BELIEF_RITUAL_SACRIFICE)
 ------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Gold, +1 Faith and +1 Culture from Ivory, Furs and Truffles.
 - Changed: was +2 Culture and +1 Gold
 
@@ -2221,18 +2441,21 @@ SACRED CRAFTWORK (NEW) (BELIEF_LEKMOD_SACRED_CRAFTWORK)
 -------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 +1 Production and +1 Culture from Hardwood; +1 Faith from Forests, Coral and Pearls.
 
 SALT AND STARS (NEW) (BELIEF_LEKMOD_SALT_STARS)
 -----------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 +2 Production from Salt; +1 Faith from Fish, Whales, Coral, Pearls and Crabs; embarked units have +1 sight.
 
 SEAFOOD RITUALS (BELIEF_SEAFOOD)
 --------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 +2 Culture from Fish.
 - Changed: was +1 Food, +1 Culture and +1 Faith
 
@@ -2240,12 +2463,14 @@ SONGS OF THE LEVIATHAN (NEW) (BELIEF_LEKMOD_SONGS_LEVIATHAN)
 ------------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 +2 Faith from Whales.
 
 TEARS OF THE GODS (BELIEF_TEARS_OF_NOOBS)
 -----------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 +1 Faith and +2 Gold from Gems, Amber, Lapis Lazuli, Jade and Pearls.
 - Changed: Pearls also give +1 Faith and +2 Gold
 
@@ -2253,24 +2478,28 @@ THE HUNGERING THRONE (NEW) (BELIEF_LEKMOD_HUNGERING_THRONE)
 -----------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 4
 Cities other than the capital -1 Food; the capital's tile gets +1 Production, +1 Science and +1 Faith per other city with the pantheon; when such a city starves, the capital claims 2 tiles.
 
 THE TIDE'S CALLING (NEW) (BELIEF_LEKMOD_TIDES_CALLING)
 ------------------------------------------------------
 Tags: religion
 Subsection: Pantheons
+Patch: 2
 A coastal capital gets +1 Faith and +1 Gold on its tile per inland city; +1 Faith and +1 Gold from Stone and Wheat; founding it gives a free Rowboat (or a Nelayan, for the civs that build it instead).
 
 CHARTER OF SETTLEMENT (NEW) (BELIEF_LEKMOD_CHARTER)
 ---------------------------------------------------
 Tags: religion
 Subsection: Founder beliefs
+Patch: 4
 When adopted +150 Culture, +150 Gold and every city claims 2 tiles.
 
 SALAT (BELIEF_SALATT)
 ---------------------
 Tags: religion
 Subsection: Founder beliefs
+Patch: 4
 +4 Production in the Holy City.
 - Changed: was in the Palace city
 
@@ -2278,6 +2507,7 @@ CHORAL MUSIC (BELIEF_CHORAL_MUSIQ)
 ----------------------------------
 Tags: religion
 Subsection: Follower beliefs
+Patch: 4
 +3 Culture from Temples. Finishing the Grand Temple gives a free Great Musician.
 - Added: finishing the Grand Temple gives a free Great Musician
 
@@ -2285,6 +2515,7 @@ PEACE GARDENS (BELIEF_PEACE_GARDENZ)
 ------------------------------------
 Tags: religion
 Subsection: Follower beliefs
+Patch: 4
 +2 Food and +2 Culture from Gardens.
 - Changed: was +1 Happiness from Gardens, +2 Gold and +1 Production from Water Mills
 
@@ -2292,6 +2523,7 @@ RELIGIOUS CENTER (BELIEF_RELIGIOUS_CENTER)
 ------------------------------------------
 Tags: religion
 Subsection: Follower beliefs
+Patch: 4
 Temples provide +1 Happiness, +1 Gold and +1 Production. Finishing the Grand Temple gives 2 free Workers.
 - Added: finishing the Grand Temple gives 2 free Workers
 
@@ -2299,6 +2531,7 @@ SACRED WATERS (BELIEF_SACRED_WATERS)
 ------------------------------------
 Tags: religion
 Subsection: Follower beliefs
+Patch: 4
 +2 Faith and +2 Gold from Water Mills and Gardens.
 - Changed: was +1 Happiness in river cities, +2 Faith and +1 Food from Gardens
 
@@ -2306,24 +2539,28 @@ SANCTUARIES (NEW) (BELIEF_LEKMOD_SANCTUARY)
 -------------------------------------------
 Tags: religion, buildings
 Subsection: Follower beliefs
+Patch: 4
 Buy Sanctuaries with 220 Faith (+2 Happiness, +2 Culture).
 
 STUPAS (NEW) (BELIEF_LEKMOD_STUPA)
 ----------------------------------
 Tags: religion, buildings
 Subsection: Follower beliefs
+Patch: 4
 Buy Stupas with 100 Faith (+2 Food, +1 Happiness).
 
 ZAMZAM (NEW) (BELIEF_LEKMOD_ZAMZAM)
 -----------------------------------
 Tags: religion
 Subsection: Follower beliefs
+Patch: 4
 +2 Food and +2 Faith in cities without fresh water.
 
 JUST WAR (BELIEF_JUST_WAR)
 --------------------------
 Tags: religion
 Subsection: Enhancer beliefs
+Patch: 4
 +15% Combat Strength near enemy cities that follow this religion. Missionaries spread it as strongly as Great Prophets, from up to 2 tiles away, and have +1 Movement.
 - Changed: Combat Strength bonus was +20%
 - Added: everything about Missionaries
@@ -2333,12 +2570,14 @@ MANDATE OF GOD (NEW) (BELIEF_LEKMOD_MANDATE_OF_GOD)
 ---------------------------------------------------
 Tags: religion, world congress
 Subsection: Enhancer beliefs
+Patch: 1
 +1 Delegate in the World Congress for the religion's founder.
 
 PILGRIMAGE (BELIEF_PILGRIMAGE)
 ------------------------------
 Tags: religion
 Subsection: Enhancer beliefs
+Patch: 4
 +3 Faith and +3 Culture from every foreign city following your religion.
 - Changed: Faith was +4
 
@@ -2346,6 +2585,7 @@ UNITY OF THE PROPHETS (BELIEF_UNITY_OF_PROPHETS)
 ------------------------------------------------
 Tags: religion
 Subsection: Enhancer beliefs
+Patch: 4
 +4 Faith and +2 Production from Holy Sites.
 - Changed: Inquisitors and Great Prophets remove this religion fully again (was only half)
 
@@ -2353,12 +2593,14 @@ XIAN (NEW) (BELIEF_LEKMOD_XIAN)
 -------------------------------
 Tags: religion
 Subsection: Enhancer beliefs
+Patch: 4
 +1 Faith from Strategic resources.
 
 JESUIT EDUCATION (BELIEF_JESUIT_EDUCATION)
 ------------------------------------------
 Tags: religion
 Subsection: Reformation beliefs
+Patch: 4
 May buy Libraries, Universities, Observatories, Public Schools and Research Labs with Faith (130% of the Production cost) These buildings yield +2 Faith, Academies +10 Faith. Once your religion is enhanced, Great Prophets no longer appear from Faith.
 - Added: Libraries, Universities, Observatories, Public Schools and Research Labs yield +2 Faith; Academies +10 Faith
 - Changed: buildings and Workers cost 130% of their Production cost in Faith, unique replacements included
@@ -2369,6 +2611,7 @@ SACRED SITES (BELIEF_SACRED_SITES)
 ----------------------------------
 Tags: religion
 Subsection: Reformation beliefs
+Patch: 4
 +2 Culture, +2 Gold and +2 Faith from buildings unlocked by Religious Beliefs.
 - Added: also from the new Sanctuary and Stupa
 - Dev: 2026-10-23 (user): back to its v35.4 effect (it was +3 Gold +3 Faith and a free Vihara in the capital in the first 1.0.0)
@@ -2377,6 +2620,7 @@ WORK ETHIC (BELIEF_WORK_ETHIC)
 ------------------------------
 Tags: religion
 Subsection: Reformation beliefs
+Patch: 4
 May buy Workshops, Windmills, Factories, Hydro Plants and Workers with Faith (130% of the Production cost) Once your religion is enhanced, Great Prophets no longer appear from Faith.
 - Added: Workers can be bought with Faith
 - Changed: buildings and Workers cost 130% of their Production cost in Faith, unique replacements included
@@ -2403,6 +2647,7 @@ Tags: religion
 RELIGION SCREEN (ChooseReligionPopup)
 -------------------------------------
 Tags: ui, religion
+Patch: 1
 - Changed: the religion screens show full belief texts, one effect per line, and have a search box
 - Dev: ChooseReligionPopup.lua/.xml are now Lekmod overrides (Lua/tmp/ui/Religion, copied by ui_check.bat for both UIs)
 
@@ -2410,6 +2655,7 @@ HOUSES OF WORSHIP (BELIEF_HOUSES_OF_WORSHIP)
 --------------------------------------------
 Tags: religion, buildings
 Subsection: Reformation beliefs
+Patch: 4
 - Now: lets you buy an Art Hall, a Writing Auditorium and a Vocal Chamber with Faith: 100 each (80 with Organized Religion)
 - Now: the first house in a city gives +4 Culture, the second +2, the third none
 - Now: Art Hall: +2 Production, -1 Happiness
@@ -2423,6 +2669,7 @@ UNDERGROUND SECT (BELIEF_UNDERGROUND_SECT)
 ------------------------------------------
 Tags: religion
 Subsection: Reformation beliefs
+Patch: 4
 - Changed: +2 Science and +2 Gold for your empire for every city (anyone's) with followers of your religion where it is not the main religion (was +1 Science per 4 followers)
 - Added: your Missionaries are hidden until a unit is next to them (like submarines)
 - Added: one extra Spy when you reach the Renaissance Era (right away if you adopt it later)
@@ -2432,6 +2679,7 @@ Subsection: Reformation beliefs
 GREAT WORKS (GREAT_WORK_SLOT_ART_ARTIFACT)
 ------------------------------------------
 Tags: tourism, game mechanics
+Patch: 1
 - Now: every great work slot accepts any Great Work: Writing, Art, Music and Artifacts alike
 - Now: a great work gives 2 Culture and no Tourism by itself; Tourism comes from buildings and policies
 - Now: many World Wonders have Great Work slots with effects of their own, e.g. the Hagia Sophia gives +10 Faith once all 3 of its slots are filled (all of them under Tourism Wonders below)
@@ -2443,6 +2691,7 @@ Tags: tourism, game mechanics
 TOURISM AND INFLUENCE (LEKMOD_NO_PUBLIC_OPINION)
 ------------------------------------------------
 Tags: tourism, game mechanics, combat
+Patch: 1
 - Now: +5% combat strength against a civ for each level of your cultural influence over it (Exotic 5% ... Dominant 25%); works both ways
 - Now: only the World Ideology proposal can make you switch ideology
 - Now: Tourism toward other civs keeps fractions until the end, so small amounts and modifiers don't get rounded away
@@ -2452,6 +2701,7 @@ Tags: tourism, game mechanics, combat
 GREAT WORK BUILDINGS (BUILDING_AMPHITHEATER, BUILDING_OPERA_HOUSE, BUILDING_MUSEUM, BUILDING_BROADCAST_TOWER)
 -------------------------------------------------------------------------------------------------------------
 Tags: tourism, buildings
+Patch: 1
 - Added: Amphitheater and Opera House (and their unique replacements): Great Works in their city yield +1 Tourism each
 - Changed: Museum (and its unique replacements): 1 Great Work slot (was 2)
 - Removed: building requirements of the Museum (Amphitheater) and the Broadcast Tower (Opera House), including their unique replacements; the Amphitheater still needs a Monument and the Opera House an Amphitheater
@@ -2463,6 +2713,7 @@ Tags: tourism, buildings
 GREAT WRITER, ARTIST AND MUSICIAN (UNIT_WRITER, UNIT_ARTIST, UNIT_MUSICIAN)
 ---------------------------------------------------------------------------
 Tags: tourism, units
+Patch: 1
 - Changed: Great Writers, Artists and Musicians create a Great Work that fits in any empty Great Work slot (was: only slots of their own kind)
 - Note: comes from the shared slot type (GREAT WORKS above); this item updates the mission and unit texts
 
@@ -2470,6 +2721,7 @@ TOURISM WONDERS (COLLECTION_TOURISM_WONDERS)
 --------------------------------------------
 Tags: tourism, wonders
 Collects: world wonders
+Patch: 1
 - Changed: {Great Library} each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 - Added: {Statue of Zeus} 1 Great Work slot that comes filled
 - Changed: {Hanging Gardens} 2 slots, both filled: +2 Food
@@ -2496,6 +2748,7 @@ Collects: world wonders
 LOCKED GREAT WORK SLOTS (LEKMOD_LOCKED_GREAT_WORK_SLOTS)
 --------------------------------------------------------
 Tags: tourism, wonders
+Patch: 1
 - Added: a Great Work placed in the Hanging Gardens, the Colossus, Hagia Sophia, the Alhambra, the Sistine Chapel or the Forbidden Palace can't be moved out again
 - Added: the Great Works screen marks these slots with a padlock
 - Added: a new Great Work goes into one of them only when no other slot is free in any of your cities
@@ -2508,6 +2761,7 @@ Tags: tourism, wonders
 NATIONAL EPIC (BUILDING_NATIONAL_EPIC)
 --------------------------------------
 Tags: tourism, buildings, wonders
+Patch: 1
 - Changed: 3 Great Work slots, 2 come filled; with all 3 filled, +25% Great People in the city (was always +25%)
 - Removed: its Culture
 - Changed: 4 Gold maintenance (was 0)
@@ -2516,6 +2770,7 @@ Tags: tourism, buildings, wonders
 GREAT LIBRARY (BUILDING_GREAT_LIBRARY)
 --------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Removed: its own Science
 - Changed: +2 Culture (was +1)
 - Changed: each Great Work in it gives +3 Science and +3 Tourism (2 slots)
@@ -2523,12 +2778,14 @@ Tags: world wonders, tourism, wonders
 MACHU PICCHU (BUILDING_MACHU_PICHU)
 -----------------------------------
 Tags: world wonders, wonders
+Patch: 1
 - Changed: +1 Faith for each of your cities connected to your Capital, instead of +5 Gold and +2 Faith (+25% Gold from City Connections stays)
 - Dev: Building_LekmodConditionalYields row with PerConnectedCity (New Specs 22, 2026-11-28)
 
 WORLD WONDER CULTURE
 --------------------
 Tags: world wonders, wonders
+Patch: 1
 - Removed: the +1 Culture of every world wonder that had exactly 1 (except Stonehenge and the Great Library): Pyramids, Mausoleum of Halicarnassus, Great Lighthouse, Hanging Gardens, Terracotta Army, Oracle, Petra, Great Wall, Colossus, Chichen Itza, Althing, Alhambra, Sistine Chapel, Forbidden Palace, Leaning Tower of Pisa, Himeji Castle, Porcelain Tower, Taj Mahal, Big Ben, Brandenburg Gate, Eiffel Tower, Statue of Liberty, Kremlin, Pentagon
 - Removed: the +2 Culture of France's own Eiffel Tower too (user, 2026-11-28)
 - Dev: New Specs 22 (2026-11-28); Building_YieldChanges deletes in the "New Specs 22" block at the end of CIV5Units.xml
@@ -2536,6 +2793,7 @@ Tags: world wonders, wonders
 STATUE OF ZEUS (BUILDING_STATUE_ZEUS)
 -------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Added: 1 Great Work slot that comes filled
 - Added: +10 resting Influence with city-states within 8 tiles
 - Added: enemy units within 5 tiles of the city have -10% Combat Strength (Fear Aura)
@@ -2545,11 +2803,13 @@ Tags: world wonders, tourism, wonders
 HANGING GARDENS (BUILDING_HANGING_GARDEN)
 -----------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: 2 slots, both filled: +2 Food
 
 COLOSSUS (BUILDING_COLOSSUS)
 ----------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: costs 250 (like the Oracle, was 185)
 - Changed: 1 slot, filled: +4 Gold
 - Added: when built, +30 Influence with the closest coastal city-state you are at peace with
@@ -2557,6 +2817,7 @@ Tags: world wonders, tourism, wonders
 GREAT MOSQUE OF DJENNE (BUILDING_MOSQUE_OF_DJENNE)
 --------------------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Removed: its Culture and Faith
 - Changed: 2 Happiness (was 3)
 - Added: a free Mosque in the city
@@ -2565,11 +2826,13 @@ Tags: world wonders, tourism, wonders
 PARTHENON (BUILDING_PARTHENON)
 ------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: 2 slots, 1 comes filled; both filled: +3 Culture
 
 HAGIA SOPHIA (BUILDING_HAGIA_SOPHIA)
 ------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Removed: the free Temple and its Faith
 - Changed: 3 empty Great Work slots; all filled: +10 Faith
 - Added: its slots are locked (see Great Works)
@@ -2577,18 +2840,21 @@ Tags: world wonders, tourism, wonders
 NOTRE DAME (BUILDING_NOTRE_DAME)
 --------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Removed: its Faith and Artist points
 - Changed: 2 slots, 1 comes filled; both filled: +4 Faith
 
 GLOBE THEATER (BUILDING_GLOBE_THEATER)
 --------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Removed: its Culture and Writer points
 - Changed: 2 slots, 1 comes filled; each Great Work in it gives +1 Culture and +1 Tourism per era (Renaissance Era 4)
 
 SISTINE CHAPEL (BUILDING_SISTINE_CHAPEL)
 ----------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: +20% Culture in all cities (was 25%)
 - Changed: Great Works in it yield double
 - Added: its slots are locked (see Great Works)
@@ -2596,34 +2862,40 @@ Tags: world wonders, tourism, wonders
 RED FORT (BUILDING_RED_FORT)
 ----------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Removed: its Tourism from Flight
 - Changed: 3 slots, each Great Work in it gives +6 Tourism
 
 BROADWAY (BUILDING_BROADWAY)
 ----------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: 3 Great Work slots, 1 comes filled; each Great Work in it gives +3 Tourism per era (Modern Era 18)
 - Removed: its Culture
 
 EIFFEL TOWER (BUILDING_EIFFEL_TOWER)
 ------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: +15 Tourism and +3 Happiness in the Modern Era, +30 and +6 in the Atomic Era, +60 and +12 in the Information Era (was 12 Tourism and 5 Happiness)
 - Removed: its Merchant points
 
 CRISTO REDENTOR (BUILDING_CRISTO_REDENTOR)
 ------------------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: 3 slots; all filled: +40 Faith
 
 CN TOWER (BUILDING_CN_TOWER)
 ----------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: 3 slots; all filled: +50% Tourism toward civs with territory within 10 tiles of the city
 
 GREAT LIGHTHOUSE (BUILDING_GREAT_LIGHTHOUSE)
 --------------------------------------------
 Tags: world wonders, wonders, naval
+Patch: 1
 It keeps the free Lighthouse and +1 Gold on water tiles.
 - Added: naval units trained in the city start with +15 XP
 - Added: when built, the closest coastal city-state that could give you a trade route quest (met, at peace, reachable by a trade route, not yet connected) asks you for one
@@ -2633,12 +2905,14 @@ It keeps the free Lighthouse and +1 Gold on water tiles.
 ALTHING (BUILDING_ALTHING)
 --------------------------
 Tags: world wonders, wonders
+Patch: 1
 - Changed: its +1 Production and +1 Culture also apply to snow tiles
 - Note: Althing had no Tourism to remove
 
 CHICHEN ITZA (BUILDING_CHICHEN_ITZA)
 ------------------------------------
 Tags: world wonders, wonders
+Patch: 1
 - Added: its city loses 1 Population whenever you enter a Golden Age
 - Removed: its Great Engineer point
 - Dev: during development it had a Scientist point instead and lost its 4 Happiness
@@ -2646,6 +2920,7 @@ Tags: world wonders, wonders
 ANGKOR WAT (BUILDING_ANGKOR_WAT)
 --------------------------------
 Tags: world wonders, tourism, wonders
+Patch: 1
 - Changed: 1 Engineer point (was 1 Scientist point)
 - Dev: 2026-11-26: the tooltip no longer says the free Baray has no Gold maintenance ("free" says it)
 - Added: a free Baray (the Khmer Garden: +25% Great People instead of +20%, +2 Food, +2 Faith, no maintenance); it replaces the city's Garden, and the city can't build a Garden next to it
@@ -2656,6 +2931,7 @@ Tags: world wonders, tourism, wonders
 HUBBLE SPACE TELESCOPE (BUILDING_HUBBLE)
 ----------------------------------------
 Tags: world wonders, wonders
+Patch: 1
 It keeps +100% Production toward Spaceship Parts.
 - Changed: costs 1100 (was 837)
 - Changed: 5 Scientist points (was 3)
@@ -2667,11 +2943,13 @@ It keeps +100% Production toward Spaceship Parts.
 ARSENAL OF VENICE (BUILDING_ARSENAL_OF_VENICE)
 ----------------------------------------------
 Tags: world wonders, wonders
+Patch: 1
 - Removed: Arsenal of Venice (can no longer be built)
 
 TOWER OF BELEM (BUILDING_TOWER_OF_BELEM)
 ----------------------------------------
 Tags: world wonders, naval, wonders
+Patch: 2
 - Changed: costs 400 (was 300); must be built on the coast; 1 Merchant point; +5 City Strength
 - Added: a Great Admiral, 2 Conquistadors, 2 Galleasses and 4 Rowboats appear when it is built
 - Removed: its Culture, Golden Age points and the yields for cities on the same or other landmasses
@@ -2679,6 +2957,7 @@ Tags: world wonders, naval, wonders
 CITADELS AT THE END OF A TURN (BUILD_CITADEL)
 ---------------------------------------------
 Tags: game mechanics, combat
+Patch: 1
 - Added: with a multiplayer turn timer, a Great General can't build a Citadel in the last 30 seconds of a turn outside your own territory, or in the last 15 seconds inside it; the button is greyed out then and its tooltip says so
 - DLL: CvGame::LekmodIsCitadelTurnEndLocked, checked in CvGame::canHandleAction (local: buttons, clicks and hotkeys of every UI, before the order is sent, so the players' different clocks can't desync); timer values as the Fast Hand intercept rule (getPreviousTurnLen - getTimeElapsed); no timer = no lock (LEKMOD_SPECS_2026_11_18)
 - Dev: both UnitPanels refresh the button on Events.EndTurnTimerUpdate when the lock starts and show the red tooltip line; a first Lua-only version (standard UI only) was replaced
@@ -2686,12 +2965,14 @@ Tags: game mechanics, combat
 VICTORY: NO AI WINNERS (VICTORY_TIME)
 -------------------------------------
 Tags: game mechanics
+Patch: 1
 - Added: in multiplayer games AI players can't win: no victory of any type goes to them, a World Leader vote they would win counts as undecided, and their score doesn't count for the Time Victory
 - DLL: CvGame::LekmodIsVictoryBlocked (isGameMultiPlayer and not a human team): testVictory, the score and Victory Point tallies, the conquest check and LekmodResolveWorldLeaderVote (LEKMOD_SPECS_2026_11_18)
 
 VICTORY: CAPITALS AND INFLUENCE (VICTORY_DOMINATION, VICTORY_CULTURAL)
 ----------------------------------------------------------------------
 Tags: tourism, game mechanics
+Patch: 1
 Holding a civ's capital and being culturally Influential over it now stand in for each other.
 - Now: Cultural Victory: holding a civ's original capital counts as being Influential over it
 - Now: Domination Victory: being Influential over a living civ counts as holding its original capital (you still need your own)
@@ -2704,6 +2985,7 @@ CANAL PROJECT (BUILDING_PANAMA)
 -------------------------------
 Tags: buildings, naval, wonders
 Subsection: Wonders and projects
+Patch: 2
 The Panama Canal is now the Canal Project, a national wonder. Its Great Engineers dig canals that ships can sail through.
 - Now: a national wonder; requires Electronics; costs the same as Cristo Redentor; doesn't have to be on the coast; gives a free Great Engineer
 - Now: +33% to all yields you get from trade routes that start in its city (internal and external)
@@ -2718,6 +3000,7 @@ The Panama Canal is now the Canal Project, a national wonder. Its Great Engineer
 TRADE ROUTE SCREEN (ChooseInternationalTradeRoutePopup)
 -------------------------------------------------------
 Tags: diplomacy and trade, ui
+Patch: 1
 - Changed: trade route tooltips explain each route's yields more clearly
 - Added: cities just out of range are listed greyed out, with the building (e.g. Harbor) that would bring them in range
 - DLL: Lua Player:LekmodGetTradeRangePreview(unit) (LEKMOD_CANAL_RULES); Colors row COLOR_LEKMOD_INACTIVE
@@ -2726,6 +3009,7 @@ Tags: diplomacy and trade, ui
 CULTURAL CITY-STATES: ONE GREAT WORK (MINOR_CIV_TRAIT_CULTURED)
 ---------------------------------------------------------------
 Tags: tourism, city-states
+Patch: 1
 - Added: each Cultured City-State owns 1 Great Work; from the Medieval Era you can buy it in the City-State screen for 200 Gold per era of yours (Medieval: 600) or get it by capturing the City-State; once it is taken either way it is gone
 - Dev: the City-State tooltip, the City-State screen (a Great Work symbol next to its type, shown while it still has the work) and its Civilopedia page explain it
 - DLL: LEKMOD_CULTURED_CS_CAPTURE_GREAT_WORK (reuses DoGreatWorkFromCityConquer); CvMinorCivAI::LekmodGetGreatWorkBuyState / LekmodDoBuyGreatWork / LekmodSetGreatWorkSold (saved m_iLekmodGreatWorkSold, appended to the City-State save data), network code -25, Lua Player:LekmodGetGreatWorkBuyState(iMajor) (4 = gone) / LekmodGetGreatWorkPrice(iMajor); define LEKMOD_CS_GREAT_WORK_GOLD_PER_ERA 200
@@ -2733,6 +3017,7 @@ Tags: tourism, city-states
 TRADITION (POLICY_BRANCH_TRADITION)
 -----------------------------------
 Tags: policies
+Patch: 4
 - Changed: opener: border growth bonus 25% -> 20% (the Culture cost of new tiles rises 20% slower)
 - Reworked: POLICY_OLIGARCHY
   | [COLOR_POSITIVE_TEXT]Oligarchy[ENDCOLOR][NEWLINE][ICON_BULLET]Free Walls in your first 2 cities that don't have Walls[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this, also without a garrisoned unit
@@ -2741,12 +3026,14 @@ Tags: policies
 LIBERTY (POLICY_BRANCH_LIBERTY)
 -------------------------------
 Tags: policies
+Patch: 4
 - Added: opener: +10% Production toward Settlers in cities other than the capital
 - DLL: Policies.NonCapitalSettlerProductionModifier
 
 COMMERCE (POLICY_BRANCH_COMMERCE)
 ---------------------------------
 Tags: policies
+Patch: 4
 - Changed: Silk Road:
   - +50% range for trade routes to other civilizations and City-States
   - +1 Gold from every Market, Bank and Stock Exchange
@@ -2760,6 +3047,7 @@ Tags: policies
 HONOR (POLICY_BRANCH_HONOR)
 ---------------------------
 Tags: policies, combat
+Patch: 4
 - Reworked: POLICY_WARRIOR_CODE
   | [COLOR_POSITIVE_TEXT]Warrior Code[ENDCOLOR][NEWLINE][ICON_BULLET]2 [ICON_UNIT_WARRIOR] Warriors appear immediately[NEWLINE][ICON_BULLET]10 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET][ICON_GOLD] Gold for each enemy unit killed (max. 40; barbarian kills stop counting from the Renaissance Era)
 - Reworked: POLICY_PROFESSIONAL_ARMY
@@ -2783,6 +3071,7 @@ Tags: policies, combat
 PIETY (POLICY_BRANCH_PIETY)
 ---------------------------
 Tags: policies, religion
+Patch: 4
 - Reworked: POLICY_THEOCRACY
   | [COLOR_POSITIVE_TEXT]Sacred Duty[ENDCOLOR][NEWLINE][ICON_BULLET][ICON_BUILDING_TEMPLE] Temples cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Clearing a [COLOR_POSITIVE_TEXT]Barbarian Encampment[ENDCOLOR] gives +20 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this, also without a garrisoned unit[NEWLINE][ICON_BULLET]The [ICON_BUILDING_GRAND_TEMPLE] Grand Temple: +25% [ICON_GOLD] Gold in its city
 - Reworked: POLICY_MANDATE_OF_HEAVEN
@@ -2796,6 +3085,7 @@ Tags: policies, religion
 POLICY TEXTS (POLICY_BRANCH_*)
 ------------------------------
 Tags: policies, ui
+Patch: 1
 - Changed: policy and ideology tooltips list their effects as bullet points, one effect per line
 - Changed: when choosing a tenet, the tenets are listed alphabetically
 - Dev: some unit and building texts showed a gap where an icon was missing (icon/text fix, not in the player notes)
@@ -2803,6 +3093,7 @@ Tags: policies, ui
 RATIONALISM (POLICY_BRANCH_RATIONALISM)
 ---------------------------------------
 Tags: policies
+Patch: 4
 - Changed: Humanism: Science buildings (Library, University, Observatory, Public School, Research Lab) cost 20% less Gold to buy
 - Reworked: POLICY_SOVEREIGNTY
   | [COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from [ICON_BUILDING_UNIVERSITY] Universities until you adopt an Ideology[NEWLINE][ICON_BULLET][ICON_BUILDING_BANK] Banks give +1 [ICON_GOLD] Gold for each other civilization that adopts an Ideology after you take this policy and before you adopt yours (same-turn adoptions don't count)
@@ -2821,6 +3112,7 @@ Tags: policies
 PATRONAGE (POLICY_BRANCH_PATRONAGE)
 -----------------------------------
 Tags: policies
+Patch: 4
 - Reworked: POLICY_MERCHANT_CONFEDERACY
   | [COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_BULLET]+2 [ICON_INFLUENCE] Influence per turn with every City-State you have a [ICON_INTERNATIONAL_TRADE] Trade Route with[NEWLINE][ICON_BULLET][ICON_GOLD] Gold gifts to City-States give 25% more [ICON_INFLUENCE] Influence
 - Reworked: POLICY_CULTURAL_DIPLOMACY
@@ -2838,6 +3130,7 @@ Tags: policies
 IDEOLOGY TENET LIST
 -------------------
 Tags: bugfix, ui, policies
+Patch: 1
 - Fixed: the ideology tenet list scrolls when it is longer than the window
 
 TRADE SCREEN TEXTS (ui)
@@ -2864,6 +3157,7 @@ Tags: bugfix, ui
 AUTOCRACY (POLICY_BRANCH_AUTOCRACY)
 -----------------------------------
 Tags: policies
+Patch: 1
 - Removed: Nationalism
 - New: POLICY_LEKMOD_CULTURAL_DOMINION
   | [COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.
@@ -2887,6 +3181,7 @@ Tags: policies
 FREEDOM (POLICY_BRANCH_FREEDOM)
 -------------------------------
 Tags: policies
+Patch: 1
 - Removed: Covert Action, Volunteer Army, Creative Expression, Universal Healthcare, Free Mind, New Deal, Media Culture
 - Reworked: POLICY_CAPITALISM
   | [COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Banks and Stock Exchanges.
@@ -2915,6 +3210,7 @@ Tags: policies
 ORDER (POLICY_BRANCH_ORDER)
 ---------------------------
 Tags: policies
+Patch: 1
 - Removed: Double Agents, Cultural Revolution, Academy of Sciences, People's Army
 - Reworked: POLICY_PATRIOTIC_WAR
   | [COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]Your units fight at full strength even when damaged.
@@ -2942,6 +3238,7 @@ Tags: policies
 PENDING BELIEF PICK (LEKMOD_SAME_TURN_BELIEFS)
 ----------------------------------------------
 Tags: religion, game mechanics
+Patch: 1
 - Changed: a belief another player picks stays open to everyone else until the end of that turn, so several players can found pantheons or religions with the same beliefs on the same turn (you still can't take a belief twice for your own religion, e.g. when founding and enhancing on one turn)
 - Changed: you are never forced to pick a pantheon, the beliefs of a religion you found or enhance, or a Reformation belief before ending the turn
 - Added: while such a pick is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
@@ -2957,6 +3254,7 @@ Tags: religion, game mechanics
 PENDING POLICY PICK (game mechanics)
 ------------------------------------
 Tags: policies, game mechanics, ui
+Patch: 1
 - Changed: you are never forced to pick a policy, ideology or free tenet before ending the turn, and nothing is picked for you at random
 - Added: while a pick is waiting at the end of a turn, your empire's yields freeze: no growth, Production, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve); Science, Golden Age progress, Great Person points and Tourism keep running
 - Added: a policy that becomes affordable from Culture gained in the last 30 seconds of a timed turn doesn't freeze that turn
@@ -2971,6 +3269,7 @@ Tags: policies, game mechanics, ui
 PENDING FREE TECHNOLOGY OR GREAT PERSON (game mechanics)
 --------------------------------------------------------
 Tags: game mechanics
+Patch: 1
 - Changed: a free technology (e.g. from the Great Library) or a free Great Person (e.g. from the Liberty finisher, or Maya's Long Count) no longer has to be chosen before ending the turn and is never spent for you on the cheapest technology
 - Added: while such a choice is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
 - DLL: LEKMOD_FREE_CHOICE_FREEZE: CvPlayer::IsLekmodFreeChoicePending joins the freeze (CvPlayer::LekmodWillFreezeYields = policy, belief and free choice, late grace counted; Lua Player:LekmodWillFreezeYields(), LekmodIsFreeChoicePending()); the free tech, free Great Person and Long Count notifications no longer block the end of the turn; the lobby's "Disable Tech Saving" auto-spend (AUTOMATICALLY_SPEND_FREE_TECHNOLOGIES, cheapest tech at turn processing) only runs for AI players
@@ -2979,12 +3278,14 @@ Tags: game mechanics
 POLICY RESOURCES (Policy_ResourceQuantity)
 ------------------------------------------
 Tags: policies, game mechanics
+Patch: 3
 - Changed: strategic resources granted by policies (e.g. Oil) only count once you know the technology that reveals them; they are added when you research it
 - DLL: CvPlayer::processPolicies skips them before the tech, CvTeam::processTech adds them (LEKMOD_POLICY_REWORK)
 
 AESTHETICS (POLICY_BRANCH_AESTHETICS)
 -------------------------------------
 Tags: policies
+Patch: 1
 - Reworked: POLICY_BRANCH_AESTHETICS
   | Adopting Aesthetics:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 20% faster[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_UFFIZI] Uffizi[NEWLINE][NEWLINE]Completing the Aesthetics tree:[NEWLINE][ICON_BULLET]3 Archaeologists appear[NEWLINE][ICON_BULLET]+50% [ICON_PRODUCTION] Production toward Archaeologists[NEWLINE][ICON_BULLET]Reveals Antiquity Sites and [COLOR_POSITIVE_TEXT]Hidden Antiquity Sites[ENDCOLOR][NEWLINE][ICON_BULLET]+20% [ICON_TOURISM] Tourism from culture buildings[NEWLINE][ICON_BULLET]Buy [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on[NEWLINE][ICON_BULLET]1 free [COLOR_POSITIVE_TEXT]Social Policy[ENDCOLOR]
 - Reworked: POLICY_FLOURISHING_OF_ARTS
@@ -3011,6 +3312,7 @@ Tags: policies
 EXPANSIONISM (POLICY_BRANCH_EXPLORATION)
 ----------------------------------------
 Tags: policies, naval, units, buildings
+Patch: 2
 - Reworked: POLICY_BRANCH_EXPLORATION
   | Adopting Expansionism:[NEWLINE][ICON_BULLET]+1 Sight for land and naval units[NEWLINE][ICON_BULLET]Allows training [ICON_UNIT_SPANISH_CONQUISTADOR] Conquistadors[NEWLINE][ICON_BULLET]A free [ICON_UNIT_SETTLER] Settler appears in your capital[NEWLINE][ICON_BULLET]Reveals the routes explorers would walk from your capital to every other civilization's capital, and most of the shoreline of your home continent[NEWLINE][ICON_BULLET]Unlocks building the Tower of Belem[NEWLINE][NEWLINE]Completing the Expansionism tree:[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each Luxury resource[NEWLINE][ICON_BULLET]Buy [ICON_GREAT_ADMIRAL] Great Admirals with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on
 - Reworked: POLICY_NAVAL_TRADITION
@@ -3035,6 +3337,7 @@ Tags: policies, naval, units, buildings
 WORLD CONGRESS SESSIONS (LEAGUE_SESSIONS)
 -----------------------------------------
 Tags: world congress, game mechanics
+Patch: 1
 The World Congress runs on a fixed cycle: host election, proposals, and the vote 3 turns later. World Leader votes have their own timer.
 - Now: the first civilization with Printing Press that has met everyone founds and hosts the Congress; ties go to the most Delegates, then at random
 - Now: the Congress era is the era of the most advanced civilization
@@ -3058,6 +3361,7 @@ The World Congress runs on a fixed cycle: host election, proposals, and the vote
 WORLD CONGRESS DELEGATES (LEAGUE_VOTES)
 ---------------------------------------
 Tags: world congress, game mechanics
+Patch: 1
 Delegates now depend on the Congress era and on what you hold.
 - Now: Delegates by Congress era (Renaissance/Industrial/Modern/Atomic/Information):
   - membership: 1/2/3/4/5
@@ -3081,6 +3385,7 @@ Delegates now depend on the Congress era and on what you hold.
 WORLD CONGRESS PROPOSALS (RESOLUTIONS_CHANGED)
 ----------------------------------------------
 Tags: world congress
+Patch: 1
 - Changed: Embargo City-States: available once the Congress reaches the Industrial Era
 - Changed: Nuclear Non-Proliferation:
   - nuclear weapons cost twice as much Production instead of being banned
@@ -3109,6 +3414,7 @@ Tags: world congress
 WORLD CONGRESS: NEW PROPOSALS (RESOLUTIONS_NEW)
 -----------------------------------------------
 Tags: world congress
+Patch: 1
 - Added: Payload Controls (Information Era): spaceship parts cost 50% more Production (also when hurried with Great Engineers)
 - DLL: Resolutions.LekmodNukeCostModifier (cost of nuclear weapons, like LekmodSpaceshipCostModifier); the old LekmodNukeProductionModifier is unused
 - Added: Clausewitz Doctrine (Modern Era): +25% attack strength (melee) for everyone for 8 turns; doesn't stack with Clausewitz's Legacy
@@ -3140,11 +3446,13 @@ ADDITIONAL INFORMATION MENU (ui)
 --------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: the Additional Information menu shows each screen's hotkey
 
 WORLD CONGRESS SCREEN (ui)
 --------------------------
 Tags: world congress, ui
+Patch: 1
 - Changed: the proposal lists are sorted alphabetically
 - Removed: Choose Host and World Leader no longer appear among the proposals (they are never proposed)
 - Added: timed proposals show how many turns they have left
@@ -3160,6 +3468,7 @@ Tags: ui
 SPIES AND DIPLOMATS (ESPIONAGE)
 -------------------------------
 Tags: espionage, game mechanics
+Patch: 1
 Spies and diplomats are reworked: spies steal on a timer and risk getting caught by hidden guards, diplomats give steady bonuses; the Espionage screen explains it all on a Rules tab.
 - Now: levels, upkeep and sight:
   - spies and diplomats have levels 1 to 5; a spy gains a level for each successful steal, coup or caught enemy spy; a diplomat gains a level every 25 turns in the same city (moving keeps the level, restarts the count)
@@ -3207,6 +3516,7 @@ Spies and diplomats are reworked: spies steal on a timer and risk getting caught
 KREMLIN (BUILDING_KREMLIN)
 --------------------------
 Tags: world wonders, espionage, wonders
+Patch: 1
 - Added: enemy spies take 5 more turns per steal in all your cities (listed with the city's defense)
 - Added: your guarding spies count 1 level higher
 - Added: enemy spies caught in your cities are always executed (no choice to send them home)
@@ -3216,6 +3526,7 @@ Tags: world wonders, espionage, wonders
 GREAT FIREWALL (BUILDING_GREAT_FIREWALL)
 ----------------------------------------
 Tags: world wonders, espionage, wonders
+Patch: 1
 - Added: other civilizations' spies and diplomats are sent home from its city and can't be placed there
 - Changed: enemy spies take 5 more turns per steal in your other cities, listed with the city's defense (was 25% weaker spies in the old spy system)
 - DLL: Buildings.BlockForeignSpies; the old EspionageModifier and GlobalEspionageModifier are set to 0 (unused by the spy rework)
@@ -3223,6 +3534,7 @@ Tags: world wonders, espionage, wonders
 MINISTRY OF TRUTH (NEW) (BUILDING_LEKMOD_MINISTRY_OF_TRUTH)
 -----------------------------------------------------------
 Tags: world wonders, espionage, wonders
+Patch: 1
 - Added: World Wonder at Telecommunications, 1100 Production
 - Added: 3 free spies
 - Added: your spies and diplomats are set up in their city as soon as they arrive
@@ -3234,6 +3546,7 @@ Tags: world wonders, espionage, wonders
 EXTRAORDINARY SESSION (NEW) (BUILDING_LEKMOD_EXTRAORDINARY_SESSION)
 -------------------------------------------------------------------
 Tags: world wonders, world congress, wonders
+Patch: 1
 - Added: World Wonder at Globalization, 1100 Production
 - Added: +2 Delegates in the World Congress
 - Added: an extra World Leader vote 2 turns after it is built (3 turns if a regular vote falls on that turn); the regular votes keep their schedule
@@ -3248,38 +3561,45 @@ Tags: bugfix, buildings, ui
 ARGENTINA (CIVILIZATION_ARGENTINA)
 ----------------------------------
 Tags: civs, units
+Patch: 3
 - Changed: Gaucho needs 3 Horses and 1 Iron (was 1 Horse)
 
 ARMENIA (CIVILIZATION_ARMENIA)
 ------------------------------
 Tags: civs, units
+Patch: 3
 - Changed: Sparapet needs 3 Horses and 1 Iron (was 2 Horses)
 
 POLAND (CIVILIZATION_POLAND)
 ----------------------------
 Tags: civs, units
+Patch: 3
 - Changed: Winged Hussar needs 2 Horses and 1 Iron (was 1 Horse)
 
 UKRAINE (CIVILIZATION_UKRAINE)
 ------------------------------
 Tags: civs, units
+Patch: 3
 - Changed: Tachanka needs 2 Horses (was 1)
 
 QING (CIVILIZATION_MANCHURIA)
 -----------------------------
 Tags: civs, units
+Patch: 3
 - Changed: Manchuria is now called Qing Dynasty
 - Changed: Banner Cavalry needs 2 Horses and 1 Iron, like the Cavalry
 
 HITTITES (CIVILIZATION_HITTITE)
 -------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UNIT_HITTITE_CHARIOT
   | 7 Strength · 11 Ranged Strength (range 2) · 3 Movement · costs 42 · needs 4 Horses and 3 Iron[NEWLINE]Replaces the Chariot Archer. Stronger, but slower and more expensive.[NEWLINE]+20% [ICON_STRENGTH] Combat Strength when defending.
 
 SUMERIA (CIVILIZATION_SUMERIA)
 ------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: BUILDING_ZIGGURAT
   | costs 67[NEWLINE]Unique to Sumeria. Available with Mathematics. You can have at most 3.[NEWLINE][NEWLINE]+2% [ICON_PRODUCTION] Production towards buildings in this city for each city you own.[NEWLINE][NEWLINE]When completed: [ICON_RESEARCH] Science equal to 5 times the city's [ICON_CITIZEN] Citizens.
 - Changed: Phalanx starts with Envelopment instead of its +50% flanking bonus
@@ -3288,6 +3608,7 @@ Tags: civs, units, buildings
 PERSIA (CIVILIZATION_PERSIA)
 ----------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Changed: Satrap's Court gives 1 Happiness (was 2)
 - Reworked: UNIT_PERSIAN_IMMORTAL
   | 12 Strength · 2 Movement · costs 42 · needs 3 Iron[NEWLINE]Replaces the Spearman. Stronger, and starts with March (heals every turn, even after acting).
@@ -3295,6 +3616,7 @@ Tags: civs, units, buildings
 EGYPT (CIVILIZATION_EGYPT)
 --------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Changed: Burial Tomb:
   - costs 67 (was 50), like the Temple
   - no longer: doubles the Gold plundered when the city is captured
@@ -3305,6 +3627,7 @@ Tags: civs, units, buildings
 HUNS (CIVILIZATION_HUNS)
 ------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: BUILDING_QARA
   | costs 67 · 1 Gold maintenance[NEWLINE]Replaces the Stable.[NEWLINE][NEWLINE]Like the Stable:[NEWLINE]+15% [ICON_PRODUCTION] Production when building Mounted units.[NEWLINE][ICON_RES_HORSE] Horses, [ICON_RES_SHEEP] Sheep and [ICON_RES_COW] Cattle worked by this city yield +1 [ICON_PRODUCTION] Production; [ICON_RES_MAIZE] Maize +1 [ICON_FOOD] Food.[NEWLINE]City must have one of these resources improved.[NEWLINE][NEWLINE]In addition:[NEWLINE][ICON_RES_HORSE] Horses also yield +2 [ICON_PEACE] Faith.
 - Reworked: UNIT_HUN_HORSE_ARCHER
@@ -3313,6 +3636,7 @@ Tags: civs, units, buildings
 COLOMBIA (CIVILIZATION_COLOMBIA)
 --------------------------------
 Tags: civs, units
+Patch: 3
 - Changed: UA:
   - +1 Gold from Lumbermills
   - no longer: +1 Science from Lumbermills after Chemistry
@@ -3323,12 +3647,14 @@ Tags: civs, units
 AUSTRIA (CIVILIZATION_AUSTRIA)
 ------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UNIT_AUSTRIAN_HUSSAR
   | 34 Strength · 4 Movement · costs 150 · needs 2 Horses[NEWLINE]Replaces the Cavalry. +1 Sight and +1 [ICON_MOVES] Movement.[NEWLINE]Starts with Envelopment.
 
 BYZANTIUM (CIVILIZATION_BYZANTIUM)
 ----------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: BUILDING_HIPPODROME
   | costs 67 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_PEACE] Faith.
 - Reworked: UNIT_BYZANTINE_CATAPHRACT
@@ -3337,12 +3663,14 @@ Tags: civs, units, buildings
 FRANKS (CIVILIZATION_FRANKS)
 ----------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UNIT_SEAXMANN
   | 22 Strength · 2 Movement · costs 80 · needs 2 Iron[NEWLINE]Replaces the Longswordsman. Higher [ICON_STRENGTH] Combat Strength.[NEWLINE]Starts with Amphibious I and Cover I.
 
 RUSSIA (CIVILIZATION_RUSSIA)
 ----------------------------
 Tags: civs, buildings
+Patch: 3
 - Added: UA: Snow tiles yield +1 Production, +1 Gold and +1 Faith
 - Reworked: BUILDING_KREPOST
   | costs 60 · 2 Gold maintenance[NEWLINE]Replaces the Barracks. Costs more, 2 [ICON_GOLD] Gold maintenance (instead of 1); available with Mining (instead of Bronze Working).[NEWLINE][NEWLINE]Like the Barracks:[NEWLINE]Units trained in this city start with +15 XP.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food.[NEWLINE]New tiles cost 25% less [ICON_CULTURE] Culture and [ICON_GOLD] Gold in this city.
@@ -3350,6 +3678,7 @@ Tags: civs, buildings
 NORWAY (CIVILIZATION_NORWAY)
 ----------------------------
 Tags: civs, buildings
+Patch: 3
 - Changed: UA: Snow tiles yield +1 Food, +1 Production and +1 Faith (was +2 Food and +1 Production)
 - Reworked: BUILDING_STAVE
   | costs 50[NEWLINE]Replaces the Temple. Costs less, needs no Shrine and no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Temple:[NEWLINE]+2 [ICON_PEACE] Faith.[NEWLINE][NEWLINE]In addition:[NEWLINE]Tundra tiles worked by this city yield +1 [ICON_PRODUCTION] Production.
@@ -3357,6 +3686,7 @@ Tags: civs, buildings
 GAULS (CIVILIZATION_GAUL)
 -------------------------
 Tags: civs, units, promotions
+Patch: 3
 - Added: UA: all land units have Woodsman
 - Reworked: UNIT_NOBLE_SWORDSMAN
   | 15 Strength · 2 Movement · costs 60 · needs 3 Iron[NEWLINE]Replaces the Swordsman. Stronger, but needs more Iron.[NEWLINE]Starts with Fear Aura (enemies within 1 tile are weaker).
@@ -3367,12 +3697,14 @@ Tags: civs, units, promotions
 BUGANDA (CIVILIZATION_BUGANDA)
 ------------------------------
 Tags: civs
+Patch: 3
 - Removed: Buganda can no longer be picked
 - Dev: Civilizations.Playable and AIPlayable false (user, 2026-10-19); its data and code stay
 
 WALES (CIVILIZATION_WALES)
 --------------------------
 Tags: civs, units
+Patch: 3
 - Removed: UA: +10% combat strength on Hills for all units and +1 Gold from Sheep
 - Added: Caer (unique improvement): +1 Production with Chemistry
 - Reworked: UNIT_US_LONGBOWMAN
@@ -3381,6 +3713,7 @@ Tags: civs, units
 AYYUBIDS (CIVILIZATION_AYYUBIDS)
 --------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Changed: Madrasah gives 30 Faith once when built instead of 2 Faith per turn
 - Reworked: UNIT_AYYUBIDS_KNIGHT
   | 23 Strength · 4 Movement · costs 110 · needs 6 Horses and 4 Iron[NEWLINE]Replaces the Knight. Stronger, but costs more.[NEWLINE]Starts with Envelopment and Charge.
@@ -3388,6 +3721,7 @@ Tags: civs, units, buildings
 BABYLON (CIVILIZATION_BABYLON)
 ------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Changed: UA: the free Great Scientist comes once both Philosophy and Mathematics are known (was Philosophy)
 - Reworked: BUILDING_WALLS_OF_BABYLON
   | costs 45[NEWLINE]Replaces the Walls. Costs less.[NEWLINE][NEWLINE]Like the Walls:[NEWLINE]Makes the city harder to capture: more Defense and Hit Points, faster healing, and damage to enemy units next to the city.[NEWLINE]Strongest on a Hill or next to a Mountain.[NEWLINE][NEWLINE]In addition:[NEWLINE]+5 Defense (instead of +4).[NEWLINE]+1 [ICON_PEACE] Faith and +1 [ICON_RESEARCH] Science.[NEWLINE]Buying tiles in this city costs 25% less [ICON_GOLD] Gold.
@@ -3397,6 +3731,7 @@ Tags: civs, units, buildings
 KHMER (CIVILIZATION_KHMER)
 --------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: UA
   | Once every Ancient Era technology is known, the [ICON_CAPITAL] Capital yields +3 [ICON_FOOD] Food and +3 [ICON_PEACE] Faith.
 - Changed: Baray gives its +2 Food and +2 Faith right away (was only with Drama and Poetry)
@@ -3407,6 +3742,7 @@ Tags: civs, units, buildings
 MAYA (CIVILIZATION_MAYA)
 ------------------------
 Tags: civs, units, buildings, promotions
+Patch: 3
 - Changed: Pyramid gives +1 Science (was +2)
 - Reworked: UNIT_MAYAN_ATLATLIST
   | 7 Strength · 11 Ranged Strength (range 2) · 2 Movement · costs 50[NEWLINE]Replaces the Composite Bowman.[NEWLINE]+30% [ICON_RANGE_STRENGTH] Ranged Combat Strength when attacking an adjacent target (Point Blank, lost on upgrade).[NEWLINE]Starts with Woodsman.
@@ -3417,6 +3753,7 @@ Tags: civs, units, buildings, promotions
 MUGHALS (CIVILIZATION_MUGHALS)
 ------------------------------
 Tags: civs, buildings
+Patch: 3
 - Reworked: UA
   | Cities whose tiles border another civilization or a [ICON_CITY_STATE] City-State yield +2 [ICON_CULTURE] Culture and +2 [ICON_GOLDEN_AGE] Golden Age points.[NEWLINE]Cities whose tiles border a foreign city with a different [ICON_RELIGION] Religion yield +4 [ICON_PEACE] Faith and +4 [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Excess [ICON_HAPPINESS_1] Happiness gives double [ICON_GOLDEN_AGE] Golden Age points.
 - Reworked: BUILDING_MUGHALS_CARAVANSARY
@@ -3427,6 +3764,7 @@ Tags: civs, buildings
 MOORS (CIVILIZATION_MOORS)
 --------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: BUILDING_ALCAZABA
   | costs 107[NEWLINE]Replaces the Castle.[NEWLINE][NEWLINE]Like the Castle:[NEWLINE]+7 [ICON_STRENGTH] City Strength and +25 City Hit Points.[NEWLINE]The city heals 20 HP per turn.[NEWLINE]+3 [ICON_STRENGTH] City Strength next to a Mountain.[NEWLINE]Provides 3 [ICON_RES_HORSE] Horses.[NEWLINE]City must have Walls.[NEWLINE][NEWLINE]In addition:[NEWLINE]+8% [ICON_FOOD] Food.[NEWLINE]Forts worked by this city yield +1 [ICON_RESEARCH] Science, Citadels +5 [ICON_RESEARCH] Science.[NEWLINE]+5 [ICON_RESEARCH] Science for every city of another civilization within 4 tiles (not City-States).
 - Changed: Granadine Cavalry needs 2 Horses and 1 Iron (was 1 Horse)
@@ -3435,6 +3773,7 @@ Tags: civs, units, buildings
 LITHUANIA (CIVILIZATION_LITHUANIA)
 ----------------------------------
 Tags: civs, units
+Patch: 3
 - Removed: Pestininkas (unique Pikeman)
 - New: UNIT_BAJORAS
   | 21 Strength · 4 Movement · costs 80 · needs 2 Horses and 1 Iron[NEWLINE]Replaces the Knight. Higher [ICON_STRENGTH] Combat Strength.[NEWLINE]Starts with Woodsman and Ambush Formation I.
@@ -3443,6 +3782,7 @@ Tags: civs, units
 ISRAEL (CIVILIZATION_ISRAEL)
 ----------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: UA
   | +1 [ICON_PEACE] Faith from [ICON_BUILD_PASTURE] Pastures.[NEWLINE][NEWLINE]Non-air units have +15% [ICON_STRENGTH] Combat Strength against units with a higher base strength.
 - Reworked: BUILDING_ISRAEL_NATIONAL_COLLEGE
@@ -3454,6 +3794,7 @@ Tags: civs, units, buildings
 SIAM (CIVILIZATION_SIAM)
 ------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | [ICON_HAPPINESS_1] Happiness, [ICON_FOOD] Food, [ICON_CULTURE] Culture, and [ICON_PEACE] Faith from friendly and allied [ICON_CITY_STATE] City-States increased by 50%.[NEWLINE]Units gifted by [ICON_CITY_STATE] City-States arrive 50% faster.[NEWLINE][NEWLINE]+20 resting [ICON_INFLUENCE] Influence with the [ICON_CITY_STATE] City-State closest to your [ICON_CAPITAL] Capital that you are at peace with.
 - Added: start bias towards rivers
@@ -3464,6 +3805,7 @@ Tags: civs, units
 MONGOLIA (CIVILIZATION_MONGOL)
 ------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Upon discovering [ICON_TECH_CHIVALRY] Chivalry, in each owned City, a [ICON_RES_HORSE] Horse tile is revealed nearby and all [ICON_RES_HORSE] Horse tiles yield +1 [ICON_FOOD] Food.[NEWLINE]The revealed Horse sources are small (2 Horses).[NEWLINE]Start the game with [ICON_TECH_ANIMAL_HUSBANDRY] Animal Husbandry.[NEWLINE][NEWLINE]Cannot pledge to protect [ICON_CITY_STATE] City-States.[NEWLINE]+30% [ICON_STRENGTH] Combat Strength when fighting a [ICON_CITY_STATE] City-State.[NEWLINE][NEWLINE]All mounted and armor units receive +1 [ICON_MOVES] Movement.
 - Reworked: UNIT_MONGOLIAN_KESHIK
@@ -3473,6 +3815,7 @@ Tags: civs, units
 ARABIA (CIVILIZATION_ARABIA)
 ----------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Double quantity of [ICON_RES_OIL] Oil.[NEWLINE][NEWLINE]Trade routes to your own cities and to [ICON_CITY_STATE] City-States spread the origin city's [ICON_RELIGION] Religion there.[NEWLINE][NEWLINE]Oases yield +2 [ICON_PEACE] Faith once you know [ICON_TECH_CALENDAR] Calendar.
 - Reworked: UNIT_ARABIAN_CAMELARCHER
@@ -3482,6 +3825,7 @@ Tags: civs, units
 SIOUX (CIVILIZATION_SIOUX)
 --------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Your starting Settler has +1 [ICON_MOVES] Movement on the first turn.[NEWLINE]Your starting Warrior and all Recon and Archer units start with Scouting I (+1 Sight).
 - Reworked: IMPROVEMENT_TEPE
@@ -3493,6 +3837,7 @@ Tags: civs, units
 GREECE (CIVILIZATION_GREECE)
 ----------------------------
 Tags: civs, buildings
+Patch: 3
 - Added: UA: cities with a Shrine next to a mountain +2 Faith
 - Removed: Odeon: its +1 Gold
 - Dev: per-city dummy building 284 (class 187); the City-State territory rule was already explained in the UA text
@@ -3500,6 +3845,7 @@ Tags: civs, buildings
 SPAIN (CIVILIZATION_SPAIN)
 --------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | [COLOR_GREEN]Natural Wonders[ENDCOLOR] yield +3 [ICON_CULTURE] Culture.[NEWLINE]Discovering a [COLOR_GREEN]Natural Wonder[ENDCOLOR] gives 50 [ICON_GOLD] Gold per Era.[NEWLINE][NEWLINE]+10% [ICON_PRODUCTION] Production towards Settlers and Conquistadors.[NEWLINE]Founding a city (not the capital) reveals most tiles within 6 and gives a free Scout.[NEWLINE][NEWLINE]Cities other than the [ICON_CAPITAL] Capital yield +1 [ICON_PRODUCTION] Production.[NEWLINE]The [ICON_CAPITAL] Capital yields -1 [ICON_PRODUCTION] Production for each other city (not puppets).
 - Changed: Tercio costs 100 (was 107), like a Musketman
@@ -3508,6 +3854,7 @@ Tags: civs, units
 OTTOMANS (CIVILIZATION_OTTOMAN)
 -------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Cities get the pantheon effects of every religion with followers in them, not only of their majority religion.[NEWLINE][NEWLINE]Trade routes carry twice the [ICON_RELIGION] religious pressure (both directions).[NEWLINE][NEWLINE]Captured cities whose majority religion is not yours are in resistance half as long, and their occupation causes half the usual [ICON_HAPPINESS_4] Unhappiness.[NEWLINE][NEWLINE]Melee and Gunpowder units start with Siege.
 - New: BUILDING_LEKMOD_SU_KEMERI
@@ -3522,6 +3869,7 @@ Tags: civs, units
 KOREA (CIVILIZATION_KOREA)
 --------------------------
 Tags: civs, units, buildings, naval
+Patch: 3
 - New: BUILDING_LEKMOD_JONGMYO
   | costs 50[NEWLINE]Replaces the Temple. Costs less, needs no Shrine and no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Temple:[NEWLINE]+2 [ICON_PEACE] Faith.[NEWLINE][NEWLINE]In addition:[NEWLINE]1 Musician specialist slot.[NEWLINE]When built: +4 [ICON_CULTURE] Culture and +4 [ICON_PEACE] Faith in this city for 7 turns, but half of its excess [ICON_FOOD] Food is lost during that time.
 - Changed: Hwacha:
@@ -3539,6 +3887,7 @@ Tags: civs, units, buildings, naval
 KONGO (CIVILIZATION_KONGO)
 --------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Changed: Slave Market gives 4 Production and 4 Gold (was 4 and 5), +3 and +3 with Industrialization (was +3 and +2)
 - Reworked: UNIT_NGAO
   | 15 Strength · 2 Movement · costs 60 · needs 4 Iron[NEWLINE]Replaces the Swordsman. Stronger.[NEWLINE]+33% [ICON_STRENGTH] Combat Strength in Forest and Jungle.[NEWLINE]Starts with Cover I, Amphibious I, Woodsman and Native Tongue.
@@ -3546,6 +3895,7 @@ Tags: civs, units, buildings
 CELTS (CIVILIZATION_CELTS)
 --------------------------
 Tags: civs, units, promotions
+Patch: 3
 - Reworked: UA
   | Unimproved Forest next to your cities yields +1 [ICON_CULTURE] Culture for each of these you have: a Pantheon, a Religion, [ICON_TECH_DRAMA] Drama and Poetry, the National Epic.[NEWLINE][NEWLINE]Chopping Forest costs [ICON_PEACE] Faith equal to the [ICON_PRODUCTION] Production gained (not below 0).[NEWLINE]Roads and Railroads can't be built on Forest.[NEWLINE][NEWLINE]From the Classical Era:[NEWLINE]Unimproved Forest next to your cities yields +1 [ICON_PEACE] Faith.[NEWLINE]Cities with 3 or more adjacent unimproved Forest tiles have -20% [ICON_PRODUCTION] Production towards buildings and wonders.
 - Reworked: UNIT_CELT_PICTISH_WARRIOR
@@ -3558,6 +3908,7 @@ Tags: civs, units, promotions
 JERUSALEM (CIVILIZATION_JERUSALEM)
 ----------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Added: UA: units +15% inside the territory of an enemy city that follows the religion you founded
 - Reworked: BUILDING_OUTREMER
   | costs 50 · 2 Gold maintenance[NEWLINE]Replaces the Courthouse.[NEWLINE][NEWLINE]Like the Courthouse:[NEWLINE]No extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City.[NEWLINE][NEWLINE]In addition:[NEWLINE]When built: spreads your [ICON_CAPITAL] Capital's [ICON_RELIGION] Religion here, and units in or next to the city get +2 [ICON_MOVES] Movement for one turn.
@@ -3569,6 +3920,7 @@ Tags: civs, units, buildings
 DENMARK (CIVILIZATION_DENMARK)
 ------------------------------
 Tags: civs, units, buildings, naval
+Patch: 3
 - Reworked: UA
   | Land units start with Amphibious I and pillage without spending movement.[NEWLINE]Naval and embarked units may enter Ocean tiles before Astronomy.[NEWLINE][NEWLINE]New cities claim the Fish tiles within 2 tiles.
 - New: BUILDING_LEKMOD_RUNESTONE
@@ -3583,6 +3935,7 @@ Tags: civs, units, buildings, naval
 POLYNESIA (CIVILIZATION_POLYNESIA)
 ----------------------------------
 Tags: civs, units
+Patch: 3
 - Removed: UA: double defense for embarked units
 - Changed: Moai:
   - no longer: +10% combat strength for units next to it
@@ -3593,6 +3946,7 @@ Tags: civs, units
 MACEDONIA (CIVILIZATION_MACEDONIA)
 ----------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Great Generals give +30% [ICON_STRENGTH] Combat Strength (instead of +15%).[NEWLINE][NEWLINE][ICON_BUILDING_BARRACKS] Barracks, [ICON_BUILDING_ARMORY] Armories and [ICON_BUILDING_MILITARY_ACADEMY] Military Academies provide +1 [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]Units trained in a city get +5 XP each for a [ICON_BUILDING_MONUMENT] Monument, an [ICON_BUILDING_AMPHITHEATER] Amphitheater and an [ICON_BUILDING_OPERA_HOUSE] Opera House there.
 - New: BUILDING_LEKMOD_GYMNASIUM
@@ -3607,6 +3961,7 @@ Tags: civs, units
 VENICE (CIVILIZATION_VENEZ)
 ---------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Earn [ICON_GREAT_MERCHANT] Great Merchants, [ICON_GREAT_WRITER] Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 20% faster.[NEWLINE]A Merchant of Venice appears after researching [ICON_TECH_CURRENCY] Currency.[NEWLINE][NEWLINE]Great Works yield +2 [ICON_GOLD] Gold and +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]One extra [ICON_SPY] Spy when entering the Renaissance.
 - Reworked: UNIT_VENETIAN_MERCHANT
@@ -3619,6 +3974,7 @@ Tags: civs, units
 INDIA (CIVILIZATION_INDIA)
 --------------------------
 Tags: civs, buildings
+Patch: 3
 - Removed: Mughal Fort: +2 Tourism with Flight
 - Reworked: UNIT_INDIAN_WARELEPHANT
   | 8 Strength · 11 Ranged Strength (range 2) · 3 Movement · costs 50 · needs 3 Iron[NEWLINE]Replaces the Chariot Archer. Stronger, but slower and more expensive.[NEWLINE]Not slowed by rough terrain.[NEWLINE]Starts with Feared Elephant (adjacent enemies -10% [ICON_STRENGTH] Combat Strength) and Swift Charge (+50% against melee and +25% against gunpowder units).[NEWLINE]Upgrades to the Gajarohi.
@@ -3631,6 +3987,7 @@ Tags: civs, buildings
 CHILE (CIVILIZATION_CHILE)
 --------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | [ICON_BUILD_FISHING_BOATS] Fishing Boats instantly claim all surrounding Neutral Tiles.[NEWLINE][NEWLINE]Receive a free [ICON_GREAT_ADMIRAL] Great Admiral at the [ICON_TECH_COMPASS] [COLOR_CYAN]Compass[ENDCOLOR] technology.[NEWLINE][NEWLINE]Cities next to the coast and a mountain yield +1 [ICON_CULTURE] Culture.[NEWLINE]Units trained in a city next to a mountain start with Stargazing (+1 Sight).
 - Reworked: UNIT_CARDOEN
@@ -3643,6 +4000,7 @@ Tags: civs, units
 BRAZIL (CIVILIZATION_BRAZIL)
 ----------------------------
 Tags: civs, units, promotions
+Patch: 3
 - Reworked: UA
   | During a [ICON_GOLDEN_AGE] Golden Age, gain [ICON_CULTURE] Culture and [ICON_GOLD] Gold equal to your excess [ICON_HAPPINESS_1] Happiness.[NEWLINE]When a [ICON_GOLDEN_AGE] Golden Age ends, gain a [ICON_GREAT_MUSICIAN] Great Musician, the next time a [ICON_GREAT_WRITER] Great Writer, and so on.[NEWLINE]When a [ICON_GOLDEN_AGE] Golden Age starts, every city starts a full 'We Love the King Day'.
 - Reworked: UNIT_BRAZILIAN_PRACINHA
@@ -3652,6 +4010,7 @@ Tags: civs, units, promotions
 ENGLAND (CIVILIZATION_ENGLAND)
 ------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | +2 [ICON_MOVES] Movement for all naval units.[NEWLINE][NEWLINE]Your first [ICON_GREAT_WRITER] Great Writer to Write a Political Treatise gives double [ICON_CULTURE] Culture.
 - Added: start bias towards rivers, used when England doesn't get a coastal start
@@ -3671,6 +4030,7 @@ Tags: civs, units
 INCA (CIVILIZATION_INCA)
 ------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Land units, military and civilian, start with Altitude Training (10% movement discount in Hills).[NEWLINE][NEWLINE]Cities with a Quarry get +20% [ICON_PRODUCTION] Production towards Ancient Era buildings.
 - Changed: Terrace Farms can only be built next to a mountain
@@ -3682,6 +4042,7 @@ Tags: civs, units
 TIBET (CIVILIZATION_TIBET)
 --------------------------
 Tags: civs
+Patch: 3
 - Reworked: UA
   | The [ICON_CAPITAL] Capital receives +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith upon the discovery of [ICON_TECH_DRAMA] [COLOR_CYAN]Drama and Poetry[ENDCOLOR], and +1 of those yields for every Era you advance to after the Classical Era.[NEWLINE][NEWLINE]Units trained in a city next to a mountain, civilians included, start with Altitude Training.
 - Added: start bias towards hills
@@ -3695,6 +4056,7 @@ Tags: civs
 SONGHAI (CIVILIZATION_SONGHAI)
 ------------------------------
 Tags: civs, units, promotions
+Patch: 3
 - Reworked: UA
   | Receive double [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities.[NEWLINE][NEWLINE]Land units ignore terrain costs when traveling along or across rivers.
 - Reworked: UNIT_SONGHAI_MUSLIMCAVALRY
@@ -3704,6 +4066,7 @@ Tags: civs, units, promotions
 YUGOSLAVIA (CIVILIZATION_YUGOSLAVIA)
 ------------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UNIT_YUGO_M84
   | 70 Strength · 5 Movement · costs 270 · needs 3 Oil[NEWLINE]Replaces the Tank and is cheaper (costs as much as a Landship).[NEWLINE][NEWLINE]When trained, it gets a promotion from your Ideology: Freedom: Foreign Lands. Autocracy: Mobility. Order: Drill I.
 - DLL: Unit_LekmodIdeologyPromotions
@@ -3711,12 +4074,14 @@ Tags: civs, units
 NABATAEA (CIVILIZATION_NABATEA)
 -------------------------------
 Tags: civs, units
+Patch: 3
 - Changed: the Nabataeans can train the regular Scout as well as their Zabonah; both go obsolete and upgrade as usual
 - DLL: Units.LekmodAlsoBaseUnit (CvPlayer::LekmodCanTrainReplacedUnit, checked in CvPlayer::canTrain and CvCity::canTrain)
 
 NETHERLANDS (CIVILIZATION_NETHERLANDS)
 --------------------------------------
 Tags: civs
+Patch: 3
 - Changed: UA: luxury tiles give their +1 Gold only once the East India Company is built
 - Reworked: IMPROVEMENT_POLDER
   | A Polder can only be built on Flood Plains and Marsh. It boosts food output immediately. It also provides +1 [ICON_GOLD] Gold once Economics is researched, and +1 [ICON_PRODUCTION] Production if no other Polder is next to it.
@@ -3726,6 +4091,7 @@ Tags: civs
 JAPAN (CIVILIZATION_JAPAN)
 --------------------------
 Tags: civs, units, promotions
+Patch: 3
 - Removed: UA: +2 Culture from Atolls
 - Reworked: BUILDING_DOJO
   | costs 75 · 1 Gold maintenance[NEWLINE]Unique to Japan; does not replace a building.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the city for each military unit trained here after it is built (not recon units), up to 3.[NEWLINE][NEWLINE]Always destroyed when the city is captured.
@@ -3738,6 +4104,7 @@ Tags: civs, units, promotions
 GOLDEN HORDE (CIVILIZATION_GOLDEN_HORDE)
 ----------------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Units are 33% more effective at intimidating [ICON_CITY_STATE] City-States, and demanding tribute does not break your own pledge of protection.[NEWLINE][NEWLINE][ICON_PUPPET] Puppeted Cities yield 33% more [ICON_GOLD] Gold and [ICON_PRODUCTION] Production and 33% less [ICON_HAPPINESS_4] Unhappiness.
 - Reworked: BUILDING_HORDE_YAM_ROUTE
@@ -3750,6 +4117,7 @@ Tags: civs, units
 GOTHS (CIVILIZATION_GOTH)
 -------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | The first tile purchase of each city is free.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Melee[ENDCOLOR] and [COLOR_POSITIVE_TEXT]Gunpowder[ENDCOLOR] units that start their turn on a Harjis get +2 [ICON_MOVES] Movement.
 - Reworked: UNIT_GADRAUGHT
@@ -3759,6 +4127,7 @@ Tags: civs, units
 MOROCCO (CIVILIZATION_MOROCCO)
 ------------------------------
 Tags: civs, units, game mechanics
+Patch: 3
 - Reworked: UA
   | Cities founded on Desert (also Flood Plains) start with 3 additional tiles and get +1 [ICON_FOOD] Food after The Wheel.[NEWLINE][NEWLINE]Founding a city on a Kasbah gives it +4 [ICON_CITIZEN] Population, a Monument and a Granary, plus a Worker and 150 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Roads on a Kasbah are built in 1 turn and cost no maintenance.
 - Reworked: IMPROVEMENT_KASBAH
@@ -3771,11 +4140,13 @@ Tags: civs, units, game mechanics
 PHOENICIA (CIVILIZATION_PHOENICIAN)
 -----------------------------------
 Tags: civs, buildings, naval
+Patch: 3
 - Changed: Trade Harbor no longer gives +15% Production when building naval units
 
 PHILIPPINES (CIVILIZATION_PHILIPPINES)
 --------------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | All [COLOR_GREEN]Civilian[ENDCOLOR] units have +1 [ICON_MOVES] Movement in your own Territory.[NEWLINE][NEWLINE]Your first Expand receives +1 [ICON_CITIZEN] Population.[NEWLINE][NEWLINE]Land units start with Amphibious I.
 - Reworked: BUILDING_NATIONALCHURCH
@@ -3786,6 +4157,7 @@ Tags: civs, units
 NORMANDY (CIVILIZATION_NORMANDY)
 --------------------------------
 Tags: civs
+Patch: 3
 - Reworked: UA
   | +10% [ICON_STRENGTH] [COLOR_GREEN]Combat Strength[ENDCOLOR] while fighting outside of friendly territory.[NEWLINE][NEWLINE]+25% [ICON_PRODUCTION] Production towards Walls, Castles, Arsenals and Military Bases.[NEWLINE]They also give the city +2 [ICON_STRENGTH] Defense each.
 - DLL: Trait_LekmodBuildingClassDefense
@@ -3794,6 +4166,7 @@ Tags: civs
 GERMANY (CIVILIZATION_GERMANY)
 ------------------------------
 Tags: civs
+Patch: 3
 - Added: UA: upgrading units costs 10% less Gold
 - Reworked: BUILDING_HANSE
   | costs 134[NEWLINE]Replaces the Bank.[NEWLINE][NEWLINE]Like the Bank:[NEWLINE]+2 [ICON_GOLD] Gold and +25% [ICON_GOLD] Gold.[NEWLINE]1 Merchant specialist slot.[NEWLINE]Trade routes other players make to this city give you +1 [ICON_GOLD] Gold and the route's owner +1 [ICON_GOLD] Gold.[NEWLINE]City must have a Market.[NEWLINE][NEWLINE]In addition:[NEWLINE]Whoever receives a [ICON_INTERNATIONAL_TRADE] Trade Route from this city gets +2 [ICON_GOLD] Gold per era (2 in the Ancient Era).[NEWLINE][ICON_INTERNATIONAL_TRADE] Trade Routes from this city to your own cities yield +50% for each foreign civilization or City-State that receives a Trade Route from one of your cities with a Hanse.
@@ -3803,6 +4176,7 @@ Tags: civs
 CANADA (CIVILIZATION_CANADA)
 ----------------------------
 Tags: civs, units
+Patch: 3
 - Changed: UA: Lake and Snow tiles yield +2 Gold and +1 Culture
 - Changed: Combat Engineer works twice as fast as a Worker (was 1.5x)
 - Dev: per-city dummy building BUILDING_LEKMOD_CANADA_TRAIT (ID 281, class 186) for the lake yields; the old text said "Lakes" but the data only covered Ice
@@ -3811,6 +4185,7 @@ Tags: civs, units
 TONGA (CIVILIZATION_TONGA)
 --------------------------
 Tags: civs
+Patch: 3
 - Reworked: UA
   | Start the game with most Coast tiles and Islands within 6 tiles already explored.[NEWLINE][NEWLINE]+20 resting [ICON_INFLUENCE] Influence with the first [ICON_CITY_STATE] City-State you pledge to protect.[NEWLINE]Lost for good once that pledge ends: you revoke it, demand tribute from that City-State, or one of you declares war.
 - Changed: Matatoa (unique Archer):
@@ -3828,6 +4203,7 @@ Tags: civs
 TUNISIA (CIVILIZATION_TUNISIA)
 ------------------------------
 Tags: civs, buildings, units, naval
+Patch: 3
 - Reworked: UA
   | Buying military units from the Ancient, Classical and Medieval Eras costs 30% less [ICON_GOLD] Gold.[NEWLINE][NEWLINE]May buy the unique units of [COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] [ICON_CITY_STATE] City-States you are Friends or Allies with, in any of your cities.[NEWLINE][NEWLINE]All units start with Marauder (+50% [ICON_GOLD] Gold from pillaging).
 - Reworked: BUILDING_TUNISIA_CASTLE
@@ -3840,6 +4216,7 @@ Tags: civs, buildings, units, naval
 TIMURIDS (CIVILIZATION_TIMURIDS)
 --------------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | In the [ICON_CAPITAL] Capital: Great Works and Writer, Artist and Musician specialists yield +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold; +10% [ICON_PRODUCTION] Production towards buildings.[NEWLINE][NEWLINE]In your second city: Great Works and Writer, Artist and Musician specialists yield +1 [ICON_RESEARCH] Science; Great Person improvements and World Wonders +2 [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Both courts stay with their cities, also when they are captured.
 - Reworked: BUILDING_SERAI
@@ -3856,6 +4233,7 @@ Tags: civs, units
 OMAN (CIVILIZATION_OMAN)
 ------------------------
 Tags: civs, units, naval
+Patch: 3
 - Reworked: UA
   | Harbors are available at [ICON_TECH_OPTICS] Optics.[NEWLINE]Seaports are available at [ICON_TECH_COMPASS] Compass.[NEWLINE]+25% [ICON_PRODUCTION] Production towards Harbors and Seaports.[NEWLINE][NEWLINE]Receive a free Worker and a free Baghlah upon researching [ICON_TECH_SAILING] Sailing.
 - Reworked: BUILDING_MC_OMANI_MINAA
@@ -3867,6 +4245,7 @@ Tags: civs, units, naval
 SWEDEN (CIVILIZATION_SWEDEN)
 ----------------------------
 Tags: civs, buildings
+Patch: 3
 - Reworked: UA
   | +20% [ICON_GREAT_PEOPLE] Great Person points in all Cities.[NEWLINE][NEWLINE]Strategic resources on Snow yield +3 [ICON_PRODUCTION] Production.
 - Added: start bias also avoids jungle (desert avoidance and tundra bias kept)
@@ -3880,6 +4259,7 @@ Tags: civs, buildings
 MAURYA (CIVILIZATION_MAURYA)
 ----------------------------
 Tags: civs, units
+Patch: 3
 - Reworked: UA
   | Roads can be built from the start of the game.[NEWLINE]Workers that start their turn on a Road or Railroad get +1 [ICON_MOVES] Movement.[NEWLINE][NEWLINE]Cities connected to the [ICON_CAPITAL] Capital yield +1 [ICON_CULTURE] Culture.
 - New: BUILDING_LEKMOD_MAHAMATRAS_OFFICE
@@ -3894,6 +4274,7 @@ Tags: civs, units
 NEW ZEALAND (CIVILIZATION_NEW_ZEALAND)
 --------------------------------------
 Tags: civs, units, naval
+Patch: 3
 - Reworked: UA
   | Declaring friendship with another civilization gives you 5 [ICON_PEACE] Faith, 5 [ICON_CULTURE] Culture and 50 [ICON_GOLD] Gold, and them 7 [ICON_PEACE] Faith, 7 [ICON_CULTURE] Culture and 70 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]+10% [ICON_STRENGTH] Combat Strength against civilizations that declared war on you while you were friends.[NEWLINE][NEWLINE]Never starts at war with the other civilizations (lobby option "start at war").
 - Reworked: UNIT_JFD_DEFENDER
@@ -3905,6 +4286,7 @@ Tags: civs, units, naval
 BRUNEI (CIVILIZATION_BRUNEI)
 ----------------------------
 Tags: civs, buildings, naval
+Patch: 3
 - Reworked: UA
   | Your first Nelayan comes with a second one.[NEWLINE][NEWLINE]Every time a city reaches 5, 10, 15... [ICON_CITIZEN] Population, a Kampong Ayer is built on its closest water tile (the capital: up to 4 tiles away, other cities: next to the city).[NEWLINE]Drydocks and Offshore Platforms are never replaced.[NEWLINE][NEWLINE]Cities connected to the [ICON_CAPITAL] Capital yield +1 [ICON_CULTURE] Culture; the [ICON_CAPITAL] Capital yields +1 [ICON_GOLD] Gold for each of them.
 - Added: start bias towards rivers, used when Brunei doesn't get a coastal start
@@ -3919,6 +4301,7 @@ Tags: civs, buildings, naval
 UAE (CIVILIZATION_UAE)
 ----------------------
 Tags: civs, units, buildings, air
+Patch: 3
 - Reworked: UA
   | Founding the [ICON_CAPITAL] Capital and the second city places [ICON_RES_PEARLS] Pearls on the closest free Coast tile.[NEWLINE][NEWLINE]May trade strategic resources.[NEWLINE][NEWLINE][ICON_RES_OIL] Oil is revealed with Archaeology, which also places an [ICON_RES_OIL] Oil node in the [ICON_CAPITAL] Capital.[NEWLINE]From then on you can build Oil Wells and Offshore Platforms, without Biology.[NEWLINE][NEWLINE]From the Industrial Era: luxury resource tiles yield -1 [ICON_GOLD] Gold (not below 0), and cities yield +10% [ICON_GOLD] Gold.[NEWLINE]Both grow with every later era, up to -4 [ICON_GOLD] Gold and +40% [ICON_GOLD] Gold in the Information Era.
 - Reworked: BUILDING_BURJ
@@ -3932,6 +4315,7 @@ Tags: civs, units, buildings, air
 CUBA (CIVILIZATION_CUBA)
 ------------------------
 Tags: civs, buildings
+Patch: 3
 - Reworked: UA
   | Unaffected by [ICON_HAPPINESS_4] Unhappiness from Ideology pressure.[NEWLINE]Unhappiness never acts worse than 9 (the penalties stop growing there; the shown number is real).[NEWLINE][NEWLINE]One [ICON_RES_TOBACCO] Tobacco appears near the [ICON_CAPITAL] Capital when it is founded.
 - Reworked: BUILDING_DANCE_HALL
@@ -3943,6 +4327,7 @@ Tags: civs, buildings
 AKSUM (CIVILIZATION_AKSUM)
 --------------------------
 Tags: civs, buildings, religion
+Patch: 3
 - Reworked: UA
   | Your first coastal city is named Adulis and gets the Port of Adulis: when founded it reveals the Coast and the coastal land within 8 tiles; +33% [ICON_PRODUCTION] Production towards Caravans and Cargo Ships; improved luxury resources of the city yield +2 [ICON_GOLD] Gold.[NEWLINE][NEWLINE]Founding a religion gives 100 [ICON_PEACE] Faith.[NEWLINE][NEWLINE]A city founded on Stone gets a free Stone Works if you know Masonry.
 - Reworked: IMPROVEMENT_AKSUM
@@ -3955,6 +4340,7 @@ Tags: civs, buildings, religion
 FRANCE (CIVILIZATION_FRANCE)
 ----------------------------
 Tags: civs
+Patch: 3
 - Reworked: UA
   | +1 [ICON_CULTURE] Culture in the [ICON_CAPITAL] Capital.[NEWLINE]+2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]World Wonders[ENDCOLOR].[NEWLINE]Great Works in the [ICON_CAPITAL] Capital yield +1 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]The Eiffel Tower yields twice as much for France.
 - New: BUILDING_LEKMOD_EIFFEL_TOWER_FRANCE
@@ -3964,12 +4350,14 @@ Tags: civs
 IRELAND (CIVILIZATION_IRELAND)
 ------------------------------
 Tags: civs
+Patch: 3
 - Reworked: UA
   | Great Works yield +2 [ICON_PEACE] Faith.[NEWLINE][NEWLINE][ICON_PRODUCTION] Production towards [COLOR_GREEN]buildings[ENDCOLOR] required for National Wonders increased by 15%.
 
 SWITZERLAND (CIVILIZATION_SWISS)
 --------------------------------
 Tags: civs, buildings
+Patch: 3
 - Reworked: UA
   | Other players can't see how much [ICON_GOLD] Gold you have stored: it shows as "?" in the trade screen.[NEWLINE]They can still ask you for any amount; a deal you can't pay fails when it is accepted.[NEWLINE][NEWLINE]Each of your World Congress proposals that passed gives you 2 Delegates instead of 1.[NEWLINE][NEWLINE]No unit maintenance while you are not at war with any civilization or City-State.[NEWLINE][NEWLINE]Mints, Markets, Banks and Stock Exchanges yield +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science.
 - Changed: Reislaeufer Post: trained units start with Altitude Training instead of the mountain combat promotion
@@ -3982,6 +4370,7 @@ Tags: civs, buildings
 SHOSHONE (CIVILIZATION_SHOSHONE)
 --------------------------------
 Tags: civs, units
+Patch: 3
 - Removed: UA: +15% combat strength in own territory
 - Reworked: UNIT_SHOSHONE_PATHFINDER
   | 9 Strength · 2 Movement · costs 27[NEWLINE]Replaces the Warrior, also as a starting unit. Stronger.[NEWLINE]Ignores terrain movement costs.[NEWLINE]Ancient Ruins offer it 3 rewards to choose from instead of 2 (Native Tongue).[NEWLINE]Keeps both on upgrade.[NEWLINE]Upgrades to the Swordsman (Composite Bowman from ruins).
@@ -3992,6 +4381,7 @@ Tags: civs, units
 PRUSSIA (CIVILIZATION_PRUSSIA)
 ------------------------------
 Tags: civs, promotions
+Patch: 3
 - Reworked: PROMOTION_HARTE
   | Heals every turn, even after acting.[NEWLINE]+5 HP healing per turn.
 - Reworked: PROMOTION_ZUVER
@@ -4002,6 +4392,7 @@ Tags: civs, promotions
 CARTHAGE (CIVILIZATION_CARTHAGE)
 --------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: BUILDING_COTHON
   | costs 40 · 1 Gold maintenance[NEWLINE]Replaces the Lighthouse. Costs less. Can also be built in a city next to a lake.[NEWLINE][NEWLINE]Like the Lighthouse:[NEWLINE][ICON_RES_FISH] Fish worked by this city yield +1 [ICON_FOOD] Food.[NEWLINE][ICON_RES_AMBER] Amber and Atolls worked by this city yield +1 [ICON_CULTURE] Culture.[NEWLINE]Coast tiles worked by this city yield +1 [ICON_PRODUCTION] Production.[NEWLINE]Buying tiles in this city costs 20% less [ICON_GOLD] Gold.[NEWLINE][NEWLINE]In addition:[NEWLINE]Its +1 [ICON_PRODUCTION] Production on Coast tiles needs no Construction.
 - Reworked: UNIT_CARTHAGINIAN_FOREST_ELEPHANT
@@ -4013,6 +4404,7 @@ Tags: civs, units, buildings
 ZULU (CIVILIZATION_ZULU)
 ------------------------
 Tags: civs, units, buildings, promotions
+Patch: 3
 - Reworked: UA
   | All units require 20% less experience to earn their next promotion.[NEWLINE]Melee units can take the Buffalo promotions (Horns, Loins, Chest).[NEWLINE][NEWLINE]-25% [ICON_GOLD] Gold in every city while you are not at war with another civilization.
 - Reworked: BUILDING_IKANDA
@@ -4024,6 +4416,7 @@ Tags: civs, units, buildings, promotions
 TURKEY (CIVILIZATION_TURKEY)
 ----------------------------
 Tags: civs, buildings
+Patch: 3
 - Changed: UA: Amphitheaters, Opera Houses, Museums, Broadcast Towers and Great Works no longer give +1 Gold (still +1 Science and +1 Production)
 - Reworked: BUILDING_UC_HALKEVLERI
   | costs 261 · 3 Gold maintenance[NEWLINE]Replaces the Public School. Costs 30% more, available with Industrialization (instead of Scientific Theory), and has no flat +3 [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Like the Public School:[NEWLINE]+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.[NEWLINE]+1 [ICON_RESEARCH] Science from Forest tiles worked by this City.[NEWLINE]1 Scientist specialist slot.[NEWLINE]City must have a University.[NEWLINE][NEWLINE]In addition:[NEWLINE]With a Broadcast Tower in the city: +1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture for every 5 [ICON_CITIZEN] Citizens.
@@ -4033,6 +4426,7 @@ Tags: civs, buildings
 MEXICO (CIVILIZATION_MEXICO)
 ----------------------------
 Tags: civs, ui
+Patch: 3
 - Reworked: UA
   | Receive a free [ICON_WORKER] Worker upon researching [ICON_TECH_POTTERY] Pottery.[NEWLINE][NEWLINE]+10 [ICON_GOLD] Gold when meeting a [ICON_CITY_STATE] City-State.[NEWLINE][NEWLINE]Demanding tribute does not break your own pledge of protection.[NEWLINE]When demanding tribute you may take +30 [ICON_INFLUENCE] Influence instead of [ICON_GOLD] Gold (counts as a tribute).
 - DLL: Traits.LekmodMeetMinorGold, LekmodTributeInfluence; network command -24; Lua Player:LekmodGetTributeInfluence()
@@ -4040,6 +4434,7 @@ Tags: civs, ui
 MALAGASY (CIVILIZATION_MADAGASCAR)
 ----------------------------------
 Tags: civs, units, religion
+Patch: 3
 - Reworked: UA
   | Tiles next to a city that has a Holy Site next to it yield +1 [ICON_CULTURE] Culture.[NEWLINE]Holy Sites can only be built on Hills.[NEWLINE][NEWLINE]Completing the Heroic Epic gives a free Mpiambina.
 - Reworked: UNIT_MPIAMBINA
@@ -4049,6 +4444,7 @@ Tags: civs, units, religion
 INDONESIA (CIVILIZATION_INDONESIA)
 ----------------------------------
 Tags: civs, units, buildings, promotions
+Patch: 3
 - Reworked: UA
   | Your next 2 cities after the [ICON_CAPITAL] Capital that are coastal or on a different landmass each get a unique Luxury Resource on their city tile, replacing the resource there.[NEWLINE]1 copy on the Capital's landmass, 2 copies on a new landmass.[NEWLINE]Which 2 of Cloves, Nutmeg and Pepper you get changes from game to game.[NEWLINE][NEWLINE]These cities yield +1 [ICON_GOLD] Gold and can never be razed.
 - Reworked: BUILDING_CANDI
@@ -4061,6 +4457,7 @@ Tags: civs, units, buildings, promotions
 PORTUGAL (CIVILIZATION_PORTUGAL)
 --------------------------------
 Tags: civs, buildings, units, naval
+Patch: 3
 - Reworked: UA
   | The first [ICON_INTERNATIONAL_TRADE] trade route to each civilization and [ICON_CITY_STATE] City-State gives a one-time bonus that depends on your era:[NEWLINE]Ancient: +10 [ICON_PEACE] Faith, +20 [ICON_CULTURE] Culture, +30 [ICON_RESEARCH] Science.[NEWLINE]Classical: +20 [ICON_PEACE] Faith, +40 [ICON_CULTURE] Culture, +60 [ICON_RESEARCH] Science.[NEWLINE]Medieval: +40 [ICON_PEACE] Faith, +80 [ICON_CULTURE] Culture, +120 [ICON_RESEARCH] Science.[NEWLINE]Renaissance and Industrial: a [ICON_GREAT_WORK] Great Work in a free slot.[NEWLINE]Modern: +700 [ICON_GOLD] Gold.[NEWLINE]Atomic: +700 [ICON_CULTURE] Culture.[NEWLINE]Information: +700 [ICON_RESEARCH] Science.
 - Reworked: BUILDING_FEITORIA
@@ -4077,6 +4474,7 @@ Tags: civs, buildings, units, naval
 CHINA (CIVILIZATION_CHINA)
 --------------------------
 Tags: civs
+Patch: 3
 - Reworked: UA
   | Earn [ICON_GREAT_GENERAL] Great Generals 50% faster.[NEWLINE][NEWLINE]Units move faster on [ICON_BUILD_ROAD] Roads and [ICON_BUILD_RAILROAD] Railroads.[NEWLINE][NEWLINE]May build the Forbidden Palace and the Porcelain Tower without their Social Policy branch.
 - DLL: Trait_LekmodBuildingClassOverrides.NoPolicyNeeded
@@ -4084,12 +4482,14 @@ Tags: civs
 ASSYRIA (CIVILIZATION_ASSYRIA)
 ------------------------------
 Tags: civs, buildings
+Patch: 3
 - Changed: Royal Library: no longer +15 XP for units trained while its Great Work slot is filled
 - Dev: the Royal Library tooltip mentions the free Great Work of Writing of the first one again (NQ_CHEAT_FIRST_ROYAL_LIBRARY_COMES_WITH_GREAT_WORK; the 2026-10-17 UB text audit had left it out)
 
 AUSTRALIA (CIVILIZATION_AUSTRALIA)
 ----------------------------------
 Tags: civs, buildings
+Patch: 3
 - Reworked: UA
   | Tiles next to a [COLOR_GREEN]Natural Wonder[ENDCOLOR] yield +1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith.
 - Reworked: BUILDING_AUSTRALIA_CONSTABULARY
@@ -4101,12 +4501,14 @@ Tags: civs, buildings
 BELGIUM (CIVILIZATION_BELGIUM)
 ------------------------------
 Tags: civs
+Patch: 3
 - Changed: UA: strategic resources give their +1 Gold only once the East India Company is built
 - DLL: Trait_LekmodPlotYields (RequiresBuildingClass)
 
 FINLAND (CIVILIZATION_FINLAND)
 ------------------------------
 Tags: civs
+Patch: 3
 - Removed: UA: the 50% stronger flanking bonus
 - Added: Sauna: Snow tiles of the city next to a lake +2 Food and +2 Culture
 - New: UNIT_SWEDISH_HAKKAPELIITTA
@@ -4117,12 +4519,14 @@ GARRISON YIELDS FROM BUILDINGS
 ------------------------------
 Tags: game mechanics, buildings
 Weight: minor
+Patch: 1
 - Changed: garrison effects of policies and buildings count in every city once you enter the Renaissance Era; free maintenance for garrisoned units (Military Caste) still needs a unit in the city
 - DLL: LEKMOD_POLICY_GARRISON_ATTACH_ERA "ERA_RENAISSANCE" (CvCity::IsPolicyGarrisonAttached, the owner's era)
 
 PAPAL STATES (CIVILIZATION_VATICAN)
 -----------------------------------
 Tags: civs, buildings, religion
+Patch: 3
 - Reworked: UA
   | +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from every Great Work and every Great Person tile improvement.[NEWLINE][NEWLINE]All military units have the Zealot promotion ([ICON_PEACE] Faith from kills).[NEWLINE][NEWLINE]Owned [ICON_OCCUPIED] Occupied Cities that follow your [ICON_RELIGION] Religion instantly receive a Courthouse.
 - Reworked: BUILDING_STPETERS
@@ -4133,6 +4537,7 @@ Tags: civs, buildings, religion
 CITY-STATE QUEST TYPES (MINOR_CIV_QUEST_*)
 ------------------------------------------
 Tags: city-states
+Patch: 1
 - Removed: the "demand tribute from a City-State" quest
 - Removed: the "connect a resource" quest no longer asks for strategic resources (luxuries only)
 - Dev: QUEST_DISABLED_BULLY_CITY_STATE = 1; CvMinorCivAI::GetNearbyResourceForQuest skips strategic resources (LEKMOD_POST_CHANGES)
@@ -4145,6 +4550,7 @@ Tags: city-states
 CITY-STATE PERSONALITIES (MINOR_CIV_PERSONALITY_*)
 --------------------------------------------------
 Tags: city-states
+Patch: 1
 City-States have three personalities: Friendly, Neutral and Hostile.
 - Removed: Wealthy, Impoverished, Pirate Republic, Theocratic, Pacifistic, Isolationist and Irrational City-States
 - Changed: Friendly City-States ask for road connections more often; they no longer slow Influence decay or give more quest Influence
@@ -4155,6 +4561,7 @@ City-States have three personalities: Friendly, Neutral and Hostile.
 MILITARISTIC CITY-STATES: UNIQUE UNIT ON CAPTURE (MINOR_CIV_TRAIT_MILITARISTIC)
 -------------------------------------------------------------------------------
 Tags: city-states, units
+Patch: 1
 - Added: while you hold a captured Militaristic City-State, you can train its unique unit; if you lose the City-State, units in production lose their Production (the normal version stays available)
 - DLL: CvPlayer::LekmodHasCapturedMilitaristicUU, checked in CvPlayer::canTrain and (for the city itself) CvCity::canTrain
 - Dev: the Militaristic trait tooltip and the City-State screen's unit tooltip say that the unit can be trained after capturing the City-State (user, 2026-10-28)
@@ -4162,6 +4569,7 @@ Tags: city-states, units
 EXPANDED ZOC (NEW) (PROMOTION_LEKMOD_EXPANDED_ZOC)
 --------------------------------------------------
 Tags: promotions, movement, combat
+Patch: 2
 - New: PROMOTION_LEKMOD_EXPANDED_ZOC
   | Enemy units next to this unit lose all their remaining [ICON_MOVES] Movement when they move.[NEWLINE]Attacking is not a move.
   - for melee, gunpowder and naval melee units that have the second level of a promotion line (Shock, Drill, Amphibious, Boarding Party, Coastal Raider or Armor Plating II)
@@ -4177,6 +4585,7 @@ PRODUCTION OVERFLOW TO GOLD (FLOATING TEXT)
 -------------------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Added: when a city's extra Production is turned into Gold, the Gold gained and the Production spent float over the city
 - DLL: CvCity::LekmodShowOverflowGold, called from popOrder for units, buildings and projects
 
@@ -4184,6 +4593,7 @@ QUICK SPEED CALENDAR (GAMESPEED_QUICK)
 --------------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 The year shown on quick speed now follows the usual pace of the tech tree: about 500 AD at turn 55, 1750 AD at turn 90, 1900 AD at turn 105, 1945 AD at turn 135 and 2025 AD at turn 160.
 - Changed: only the displayed year; turns, costs and the turn limit are unchanged
 - Dev: GameSpeed_Turns quick rows (months per turn x turns): 900x40, 1200x15, 400x15, 480x15, 360x5, 120x15, 15x20, 24x10, 30x10, 48x10, 36x10, 12x165 (330 turns as before)
@@ -4191,6 +4601,7 @@ The year shown on quick speed now follows the usual pace of the tech tree: about
 MERCANTILE CITY-STATE LUXURIES (RESOURCE_JEWELRY, RESOURCE_PORCELAIN, RESOURCE_GLASS)
 -------------------------------------------------------------------------------------
 Tags: city-states, tiles and resources
+Patch: 1
 - Changed: Jewelry, Porcelain and Glass give 2 Happiness (was 4); still +2 Gold on the city tile
 - Changed: conquering a Mercantile City-State keeps its luxury on the city tile (it used to disappear)
 - Dev: define MINOR_CIV_MERCANTILE_RESOURCES_KEEP_ON_CAPTURE_DISABLED 1 -> 0; the luxury was already placed on the city tile by the base game
@@ -4198,6 +4609,7 @@ Tags: city-states, tiles and resources
 CITY-STATE IMPROVEMENTS (Lekmod_MinorCivImprovements)
 -----------------------------------------------------
 Tags: city-states, tiles and resources
+Patch: 1
 One in five City-States builds a special improvement of its type inside its borders.
 - Added: each City-State has a 20% chance to get one improvement type of its kind, picked at random (Terrace Farm and Monastery only with a mountain within 2 tiles of the city); from the listed era (the City-State's own era) it then has a 5% chance each turn to build one on a fitting tile, up to the maximum
 - Added: Maritime (up to 2): Terrace Farm (needs 2+ mountains within 2 tiles), Tipi or Pa from the Classical Era; Polder from the Medieval Era
@@ -4210,6 +4622,7 @@ One in five City-States builds a special improvement of its type inside its bord
 RANGED DEFENSE OF SHIPS
 -----------------------
 Tags: game mechanics, combat, naval
+Patch: 2
 - Changed: a ranged ship hit by a ranged attack defends with its Ranged Strength instead of its melee Strength; against melee attacks it still uses its Strength
 - DLL: CvUnit::GetMaxDefenseStrength (CombatInfo path; LEKMOD_POST_CHANGES)
 
@@ -4224,6 +4637,7 @@ CIVILIZATION ABILITY TEXTS (TXT_KEY_TRAIT_*)
 --------------------------------------------
 Tags: ui, civs
 Weight: minor
+Patch: 1
 - Changed: all civilization ability texts use the same layout: one sentence per line, an empty line between unrelated effects
 - Dev: 54 texts changed (2026-10-16 POST list); wording unchanged except small fixes (missing final periods, "newly founded cities")
 
@@ -4231,6 +4645,7 @@ COMBAT SOUNDS (LEKMOD_COMBAT_SOUNDS)
 ------------------------------------
 Tags: ui, combat
 Weight: minor
+Patch: 1
 - Added: when one of your units dies attacking in melee, you hear the sound of a wonder finished by another civilization
 - DLL: GameEvents.LekmodMeleeAttackerDied(owner, unit type) from ResolveMeleeCombat and ResolveCityMeleeCombat; Lua/LekmodCombatSounds.lua (loaded by InGame.lua) plays AS2D_INTERFACE_OTHER_CIV_WONDER for the active player only
 
@@ -4238,6 +4653,7 @@ FORTIFY BUTTON (MISSION_FORTIFY)
 --------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: Fortify is on the main unit action panel instead of the extra actions list
 - Dev: Missions.OrderPriority 99 -> 160 (the unit panel puts missions over 100 on the main panel)
 
@@ -4245,6 +4661,7 @@ CIVILIZATION SELECTION LIST (SINGLE PLAYER)
 -------------------------------------------
 Tags: ui
 Weight: minor
+Patch: 1
 - Changed: the single-player civilization list is compact: leader, civilization and all unique item icons (up to 5, was 2); hovering shows the ability and start bias
 - Dev: replaces the 2026-10-10 row growth and the shortened "..." text of 2026-10-16
 - Dev: Lekmod's own SelectCivilization.xml (5 slots, name centered in the row, standard UI); UniqueBonuses lists Buildings.RequiredCivilization too
@@ -4252,6 +4669,7 @@ Weight: minor
 VIETNAM (CIVILIZATION_VIETNAM)
 ------------------------------
 Tags: civs, units, buildings
+Patch: 3
 - Reworked: UA
   | Marsh tiles yield +2 [ICON_FOOD] Food.[NEWLINE]Flood Plains yield +1 [ICON_FOOD] Food.[NEWLINE][NEWLINE]Improvements are built on Marsh without removing it (each improvement's own rules still apply; e.g. a Farm on a flat Marsh without a resource).[NEWLINE][NEWLINE]All units have double [ICON_MOVES] Movement and a [ICON_STRENGTH] Combat bonus on Marsh and Jungle tiles.
 - Changed: start bias: Jungle only (was Jungle and Wetlands)
@@ -4265,6 +4683,7 @@ Tags: civs, units, buildings
 GAME OPTIONS: UNIT BUTTON HOTKEYS AND CHAT SOUND
 ------------------------------------------------
 Tags: ui
+Patch: 1
 - Added: options to show the hotkey on each promotion, worker build and unit action button (all on by default)
 - Added: Alt + right click on a unit's action, build or promotion button opens the hotkey settings with that key ready to change
 - Added: promotions can also be picked with the number keys 1-9
@@ -4284,6 +4703,7 @@ Tags: ui
 MULTIPLAYER LOBBY: CIVILIZATION INFO
 ------------------------------------
 Tags: ui
+Patch: 1
 - Changed: hovering a civilization in the lobby shows its ability, unique items and start bias in a side panel
 - Changed: the draft settings now start at 1 coastal and 2 inland civilizations per pool (the host can change them)
 - Dev: Lekmod_staging_draft.lua Draft_SetCivHoverHelp / Draft_ShowCivInfoPanel (width and position from the space left of MainGrid, 260-420 px); StagingRoom.xml LekmodCivInfoPanel (standard UI)
@@ -4291,6 +4711,7 @@ Tags: ui
 UNIQUE BUILDING MAINTENANCE (NEW) (GoldMaintenance)
 ---------------------------------------------------
 Tags: civs, buildings
+Patch: 3
 Unique buildings cost the same Gold maintenance as the building they replace, so a unique building's advantage is in its effects.
 - Changed: these unique buildings now cost the maintenance of the building they replace:
   - Akkadian Library (Library): 1 Gold
@@ -4320,6 +4741,7 @@ Unique buildings cost the same Gold maintenance as the building they replace, so
 UNIQUE BUILDING TOOLTIPS (Civilization_BuildingClassOverrides)
 --------------------------------------------------------------
 Tags: ui, buildings, civs
+Patch: 1
 - Changed: all unique building tooltips say what the building replaces, what it shares with it and what it adds
 - Dev: several unique building tooltips missed or misstated effects
 - Dev: tools/dev/ubdiff.py (unique vs. base building from the loaded DB) and tools/dev/ub_texts_2026_10_17.py (the texts; rerunnable); Hippodrome and Canton Factory get their own Help tags (they used the Amphitheater's and the Bank's)
@@ -4328,6 +4750,7 @@ Tags: ui, buildings, civs
 MULTIPLAYER MENU (MAIN MENU)
 ----------------------------
 Tags: ui
+Patch: 1
 - Changed: Multiplayer goes straight to New Game (an online lobby with the Tournament settings) and Load Game; the other multiplayer modes are under Main Menu > Other
 - Note: the map is Lekmap Scion's Fractal Pangaea, found by its file name (LekmapScion_FractalPangaea.lua); without it the game's default map stays
 - Dev: Lua/tmp/ui/FrontEnd/MultiplayerSelect.lua/.xml (copies of the base files, both UIs via ui_check.bat): LekmodShowSimpleMenu, LekmodFindDefaultMapScript, LekmodNewGameClick (Matchmaking.HostInternetGame like the setup screen's Host button), LoadMenu child context LekmodLoadGameScreen (DeferLoad, so it starts as a network game); Lekmod's own OtherMenu.lua/.xml (both UIs) fires LuaEvents.LekmodOpenMultiplayerOtherModes

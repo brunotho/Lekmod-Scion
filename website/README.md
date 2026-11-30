@@ -6,13 +6,17 @@ A static site (plain HTML, CSS, a little JavaScript) built by a Ruby script with
 
 | Page | Source |
 |---|---|
-| Mod changelog (`index.html`) | `changelog.txt` at the repo root (format: see its header); three views: Full changelog (default, no filters), Essentials, Search (the version/tag/text filters; filter URLs open it) |
-| Essentials (view of `index.html`) | `data/essentials.txt`, written by hand for the latest release: only what changes how the game is played broadly (rules, hidden mechanics, the strategic resource economy, big new UI), no civs or beliefs (user, 2026-10-21); same loose format as the map changelog. Rewrite it for each release. **The Civilopedia home page shows the same text: after every edit run `python tools/sync_pedia_essentials.py`** (user, 2026-10-22) |
-| Map changelog (`map.html`) | `map/CHANGELOG.txt` in this repo (the map ships inside the mod since 2026-11-27), loosely written: `#` headings, `-` bullets, tab-indented sub-bullets |
+| Changelog, one page per topic patch (`patch-1.html` ... `patch-4.html`; `index.html` = the newest released patch, else patch 1) | `changelog.txt` (each card's `Patch: N` line) and `data/patches.txt` (version, release or planned date, title and the intro paragraph of each patch; it replaced the Essentials page, user 2026-11-30) |
+| Map changelog | `map/CHANGELOG.txt`, shown as the last section ("Map") of the patch 1 page (the map ships with patch 1) |
+| Civilopedia (`civilopedia.html`) | the mod's Override files: Policies (`lib/policy_trees.rb`), Civilizations (`lib/civs.rb`), Religious beliefs (`lib/beliefs.rb`); the full game |
 | Installation (`install.html`) | `templates/install.html.erb` (written by hand) |
-| Civ list (`civs.html`) | the mod's `LEKMOD/Override/CIV5Units.xml` and `CIV5Units_Mongol.xml`, read directly |
-| Policies (`policies.html`) | the same Override files (`lib/policy_trees.rb`: branches, positions, prerequisites, texts) |
-| Known issues (`bugs.html`) | switched off for now (2026-10-18); `data/known_issues.txt` and `templates/bugs.html.erb` stay, see the comment in `build.rb` |
+| Credits (`credits.html`) | `templates/credits.html.erb` |
+| `civs.html`, `policies.html`, `map.html` | small redirect pages to their new place (old links keep working) |
+| Known issues (`bugs.html`) | switched off (2026-10-18); `data/known_issues.txt` and `templates/bugs.html.erb` stay |
+
+Layout (user, 2026-11-30, after lesswrong.com): page links in the header, a search icon that opens a search field for the
+current page (`?q=` in the URL, `/` opens it), and a sidebar with the page's sections and subsections; the entry in view
+is marked on the sidebar's line and the current section's subsections are shown.
 
 ## Build and preview locally
 
@@ -26,10 +30,9 @@ Tests (also check that `changelog.txt` stays readable for the site): `ruby websi
 
 ## How the changelog page works
 
-- Each `## <version> (<date>)` block in `changelog.txt` is a release; the newest is at the top of the file. Its items describe the net change compared with the release before.
-- The site merges the same item (same `TYPE_KEY` in brackets, or the same name) across releases into one card, with one part per release, newest first.
-- The two dropdowns pick a range of releases (the oldest choice is LEKMOD v35.4, the fork point); only the parts inside the range are shown.
-- Sections are the item's first tag, in the order of the tag list in the changelog header. Further tags are filter buttons (several = any of them); the search box matches names and lines. The filter state is kept in the URL.
+- Each `## <version> (<date>)` block in `changelog.txt` is a release; the items of all public blocks are merged into cards (same `TYPE_KEY` or name), and each patch page shows the cards whose `Patch:` line names it.
+- A patch that isn't out yet (no `released:` date in `data/patches.txt`) shows "Upcoming", its planned date or "release date to be announced", and a greyed download button; a released patch links to its GitHub release `v<version>`.
+- Sections are the item's first tag, in the order of the tag list in the changelog header; the search field filters cards by name and text.
 - Inside a section, cards are alphabetical unless `SECTION_LAYOUT` in `build.rb` gives an order (and optional subsection headings): World Congress, Tourism, Policies, Tiles and Resources. Items with a `Weight: minor` line come last under "Minor changes". `(NEW)` after an item's name shows as a badge.
 - Collection cards (`Collects:` line) repeat lines from other cards for an overview; each line starts with `{Source Card}`, shown in grey. The tests check every copy against its source.
 - Developer lines (`Note`, `DLL`, `Dev`) and items with only such lines are never shown.

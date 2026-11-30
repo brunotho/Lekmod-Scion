@@ -1,0 +1,41 @@
+# The topic patches of Lekmod Scion (user, 2026-11-30): one changelog page each on the website.
+# One block per patch: "## <number>", then key lines, then the intro paragraph(s) shown above that patch's changelog
+# (it replaces the old Essentials page). Keys:
+#   version:  the version the patch is released as (0.2.0 ... while testing, 1.0.0 ... once released for real)
+#   released: the date it was published (YYYY-MM-DD); empty = not out yet: the page shows "planned" and a greyed download
+#   planned:  optional planned date for a patch that is not out yet (YYYY-MM-DD); empty = "release date to be announced"
+#   title:    a few words on what the patch is about
+# Cards belong to a patch by their "Patch: N" line in changelog.txt.
+
+## 1
+version: 0.2.0
+released:
+planned:
+title: Map, interface, tourism, World Congress, City-States
+The first patch brings Lekmap Scion and the interface overhaul, the reworked late game and everything around it.
+Tourism now works through Great Works in any slot and wonders with their own Great Work effects; Cultural and Diplomatic victory, the World Congress, spies and diplomats are reworked, and the ideologies have new tenets.
+City-States get new types and eight special City-States with their own abilities; world wonders, technology and production costs are rebalanced, and many rules are simpler for multiplayer (no forced picks, fixed deal durations).
+
+## 2
+version: 0.3.0
+released:
+planned:
+title: Coast, navy, promotions, tile yields
+The second patch is about the sea and the map's tiles: Caravans and Cargo Ships are equal, the Lighthouse and Seaport are reworked, and Expansionism replaces Exploration.
+The navy gets new upgrade paths, the Quinquereme, the Ship of the Line for everyone, the Dreadnought and the Rowboat; many promotions are new or reworked.
+Sea resources, luxuries and natural wonders yield differently, and the coastal pantheons, the Great Admiral and the Drydock change with them.
+
+## 3
+version: 0.4.0
+released:
+planned:
+title: Civilizations, strategic resources, units, space
+The third patch reworks the civilizations, the strategic resource economy (bigger deposits, units and buildings that need more) and the remaining units.
+The space race changes with it: spaceship parts are military units, and the Bomb Shelter protects units from nukes. Strategic resources can no longer be traded, and major civilizations start at war with no peace before turn 20.
+
+## 4
+version: 0.5.0
+released:
+planned:
+title: Policy trees, religion, buildings, city defense
+The fourth patch completes the set: the remaining policy trees (Tradition, Liberty, Honor, Piety, Patronage, Commerce, Rationalism), the religious beliefs, the remaining buildings, and city strength and healing together with the defense buildings.

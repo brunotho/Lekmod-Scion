@@ -126,6 +126,8 @@ class RealChangelogTest < Minitest::Test
         problems << "#{item.name}: tags not in the header vocabulary: #{unknown.join(', ')}" unless unknown.empty?
         bad = item.lines.reject { |l| (Changelog::PLAYER_KINDS + Changelog::DEV_KINDS).include?(l[:kind]) }
         problems << "#{item.name}: unknown line prefix #{bad.map { |l| l[:kind] }.uniq.join(', ')}" unless bad.empty?
+        # every item players see names its topic patch (user, 2026-11-30)
+        problems << "#{item.name}: no \"Patch: 1-4\" line" if item.player_facing? && !(1..4).cover?(item.patch.to_i)
       end
     end
     assert_empty problems, problems.join("\n")

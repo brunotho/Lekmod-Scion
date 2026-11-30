@@ -107,6 +107,9 @@ def classify():
         name = re.sub(r"\s*\(.*$", "", t).strip()
         hit = next((v for k, v in OVERRIDE.items() if name.startswith(k)), None)
         p, note = hit if hit else (SECTION.get(tags[0], 4), "")
+        given = [int(x[6:].strip()) for x in body if x.startswith("Patch:")]
+        if given:  # the card's own "Patch: N" line is the source of truth (added 2026-11-30)
+            p = given[0]
         out[p].append((tags[0], name, note))
     return out
 

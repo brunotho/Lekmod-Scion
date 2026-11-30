@@ -18,6 +18,8 @@ require_relative "lib/loose_list"
 require_relative "lib/policy_trees"
 require_relative "lib/wonder_tiers"
 require_relative "lib/game_refs"
+require_relative "lib/patches"
+require_relative "lib/beliefs"
 
 ROOT = File.expand_path("..", __dir__)
 SITE = File.expand_path(__dir__)
@@ -32,11 +34,9 @@ end.parse!
 module Helpers
   MOD_RELEASES = "https://github.com/brunotho/Lekmod-Scion/releases/latest".freeze
   PAGES = [
-    ["index.html", "Mod changelog"],
-    ["map.html", "Map changelog"],
+    ["index.html", "Changelog"],
+    ["civilopedia.html", "Civilopedia"],
     ["install.html", "Installation"],
-    ["civs.html", "Civ list"],
-    ["policies.html", "Policies"],
     ["credits.html", "Credits"],
   ].freeze
 
@@ -118,8 +118,8 @@ module Helpers
 end
 include Helpers
 
-def write_page(out, file, title, body, page_class: "")
-  html = render("layout", title: title, body: body, current: file, page_class: page_class)
+def write_page(out, file, title, body, page_class: "", nav: file, searchable: false)
+  html = render("layout", title: title, body: body, current_page: nav, page_class: page_class, searchable: searchable)
   File.write(File.join(out, file), html, encoding: "UTF-8")
 end
 
@@ -214,7 +214,8 @@ SUBSECTION_ORDER = {
   "buildings" => ["Buildings", "Wonders and projects"],
 }.freeze
 Block = Struct.new(:heading, :minor, :cards)
-groups = cards.group_by(&:group).sort_by { |g, _| [order.index(g) || order.size, g.to_s] }
+build_groups = lambda do |card_list|
+groups = card_list.group_by(&:group).sort_by { |g, _| [order.index(g) || order.size, g.to_s] }
 groups = groups.map do |g, list|
   layout = SECTION_LAYOUT.fetch(g, [])
   if SUBSECTION_ORDER.key?(g)
@@ -228,41 +229,46 @@ groups = groups.map do |g, list|
     Block.new(heading, false, names.filter_map { |n| list.find { |c| c.name == n } }.sort_by.with_index { |c, i| [c.minor ? 1 : 0, i] })
   end
   listed = layout.flat_map(&:last)
-  (listed - list.map(&:name)).each { |n| warn "SECTION_LAYOUT: no card named #{n.inspect} in #{g}" }
+  (listed - cards.map(&:name)).each { |n| warn "SECTION_LAYOUT: no card named #{n.inspect} in #{g}" }
   major, minor = list.reject { |c| listed.include?(c.name) }.partition { |c| !c.minor }
   blocks << Block.new(layout.any?(&:first) ? "Other" : nil, false, major.sort_by { |c| WonderTiers.sort_key(c, wonder_tiers) })
   blocks << Block.new("Minor changes", true, minor.sort_by { |c| WonderTiers.sort_key(c, wonder_tiers) })
   [g, blocks.reject { |b| b.cards.empty? }]
 end
-all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
-versions = [["0", "LEKMOD v35.4 (fork point)"]] + releases.map { |r| [r.index.to_s, r.title] }
-# "Essentials" view of the home page: a hand-written short version of the latest release (user, 2026-10-21)
-essentials_path = File.join(SITE, "data", "essentials.txt")
-essentials_text = File.exist?(essentials_path) ? File.read(essentials_path, encoding: "UTF-8") : nil
-essentials_html = essentials_text && LooseList.to_html(essentials_text, id_prefix: "ess-")
-# the Essentials headings for the sidebar (user, 2026-10-29)
-essentials_toc = (essentials_text || "").scan(/^##\s+(.+)$/).map { |(t)| t = t.strip; ["ess-" + t.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, ""), t] }
-write_page(out, "index.html", "Changelog",
-           render("home", groups: groups, all_tags: all_tags, versions: versions, releases: releases, essentials_html: essentials_html, essentials_toc: essentials_toc,
-                         policy_trees: PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override"))),
-           page_class: "with-sidebar")
-
-# Map changelog
+groups
+end
 map_text = File.exist?(options[:map]) ? File.read(options[:map], encoding: "UTF-8") : nil
 warn "map changelog not found: #{options[:map]}" unless map_text
-write_page(out, "map.html", "Map changelog", render("map", map_html: map_text ? LooseList.to_html(map_text) : nil))
+patches = Patches.load(File.join(SITE, "data", "patches.txt"))
+default_patch = Patches.default(patches)
+policy_trees_by_name = PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override"))
+(cards.map(&:patch).uniq - patches.map(&:number)).each { |n| warn "changelog: cards with Patch #{n.inspect} but no such patch in data/patches.txt" }
+# one changelog page per topic patch (user, 2026-11-30); the map ships with patch 1
+patches.each do |patch|
+  groups = build_groups.(cards.select { |c| c.patch == patch.number })
+  map_html = patch.number == 1 && map_text ? LooseList.to_html(map_text) : nil
+  page = render("patch", patch: patch, patches: patches, groups: groups, policy_trees: policy_trees_by_name,
+                         map_html: map_html, map_search: (map_text || "").downcase)
+  files = [patch.file]
+  files << "index.html" if patch == default_patch
+  files.each do |f|
+    write_page(out, f, "#{patch.label} changelog", page, page_class: "with-sidebar", nav: "index.html", searchable: true)
+  end
+end
 
-# Installation, civ list
+civs = Civs.load(File.join(ROOT, "LEKMOD", "Override"))
+policy_trees = policy_trees_by_name.values.reject { |t| t.nodes.empty? }
+beliefs = Beliefs.load(File.join(ROOT, "LEKMOD", "Override"))
+write_page(out, "civilopedia.html", "Civilopedia", render("civilopedia", trees: policy_trees, civs: civs, beliefs: beliefs),
+           page_class: "with-sidebar", searchable: true)
 write_page(out, "install.html", "Installation", render("install"))
 write_page(out, "credits.html", "Credits", render("credits"))
-civs = Civs.load(File.join(ROOT, "LEKMOD", "Override"))
-write_page(out, "civs.html", "Civ list", render("civs", civs: civs), page_class: "with-sidebar")
-# Policies and ideologies: every branch with its tree and full texts, in game order (user, 2026-11-18)
-policy_trees = PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override")).values.reject { |t| t.nodes.empty? }
-write_page(out, "policies.html", "Policies", render("policies", trees: policy_trees), page_class: "with-sidebar")
-# Known issues page: switched off for now (user, 2026-10-18). To bring it back, re-add it to PAGES and:
-# write_page(out, "bugs.html", "Known issues",
-#            render("bugs", bugs_html: LooseList.to_html(File.read(File.join(SITE, "data", "known_issues.txt"), encoding: "UTF-8"))))
+# old pages (links in chats and forums) lead to their new place
+{ "civs.html" => "civilopedia.html#civilizations", "policies.html" => "civilopedia.html#policies",
+  "map.html" => "patch-1.html#map" }.each do |file, target|
+  File.write(File.join(out, file), %(<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=#{target}">) +
+                                   %(<link rel="canonical" href="#{target}"><a href="#{target}">This page moved here.</a>
+), encoding: "UTF-8")
+end
 
-puts "built #{out}: #{cards.size} changelog items in #{groups.size} sections, #{releases.size} release(s), #{civs.size} civs" \
-     "#{options[:preview] ? ' (preview)' : ''}"
+puts "built #{out}: #{cards.size} changelog items on #{patches.size} patch pages, #{releases.size} release(s), #{civs.size} civs, "      "#{beliefs.sum { |_, l| l.size }} beliefs#{options[:preview] ? ' (preview)' : ''}"

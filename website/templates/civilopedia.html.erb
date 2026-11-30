@@ -1,0 +1,112 @@
+<button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+<aside class="sidebar toc" id="sidebar">
+  <ul>
+    <li class="toc-section" data-toc="policies"><a href="#policies" data-section-link="policies">Policies</a>
+      <ul class="toc-sub">
+<% trees.each do |tree| -%>
+        <li><a href="#<%= slug(tree.name) %>" data-section-link="<%= slug(tree.name) %>"><%= h tree.name %></a></li>
+<% end -%>
+      </ul>
+    </li>
+    <li class="toc-section" data-toc="civilizations"><a href="#civilizations" data-section-link="civilizations">Civilizations</a>
+      <ul class="toc-sub">
+<% civs.each do |civ| -%>
+        <li><a href="#<%= slug(civ.name) %>" data-section-link="<%= slug(civ.name) %>"><%= h civ.name %></a></li>
+<% end -%>
+      </ul>
+    </li>
+    <li class="toc-section" data-toc="beliefs"><a href="#beliefs" data-section-link="beliefs">Religious beliefs</a>
+      <ul class="toc-sub">
+<% beliefs.each do |heading, list| -%>
+        <li><a href="#<%= slug('beliefs ' + heading) %>" data-section-link="<%= slug('beliefs ' + heading) %>"><%= h heading %></a></li>
+<% end -%>
+      </ul>
+    </li>
+  </ul>
+</aside>
+<main class="content" id="civilopedia">
+  <h1>Civilopedia</h1>
+  <p class="lead">Policies, civilizations and religious beliefs as they are in the full game (all four patches).</p>
+  <p class="empty-note" id="no-results" hidden>Nothing on this page matches the search.</p>
+
+  <section class="group" id="policies" data-section="policies">
+    <h2>Policies</h2>
+<% trees.each do |tree| -%>
+<% members = tree.ideology ? tree.nodes.sort_by { |n| [n.level, n.name] } : tree.nodes.sort_by { |n| [n.y, n.x] } -%>
+    <section class="civ card has-tree" id="<%= slug(tree.name) %>" data-section="<%= slug(tree.name) %>" data-parent="policies"
+             data-search="<%= h([tree.name, tree.opener&.help, tree.finisher&.help, *members.flat_map { |n| [n.name, n.help] }].compact.join(' ').downcase) %>">
+      <div class="card-main">
+        <h3 class="item-title"><%= h tree.name %><% if tree.ideology %> <span class="leader">Ideology</span><% end %></h3>
+<% if tree.opener && tree.opener.help -%>
+        <div class="unique ability">
+          <h4><span class="kind">Opener</span> <%= h tree.opener.name %></h4>
+          <p><%= GameText.to_html(policy_body(tree.opener.help)) %></p>
+        </div>
+<% end -%>
+<% members.each_with_index do |n, i| -%>
+<% if tree.ideology && (i == 0 || members[i - 1].level != n.level) -%>
+        <h4 class="tier-heading">Tier <%= n.level %></h4>
+<% end -%>
+        <div class="unique">
+          <h4><% unless tree.ideology %><span class="kind">Policy</span> <% end %><%= h n.name %></h4>
+<% if n.help -%>
+          <p><%= GameText.to_html(policy_body(n.help)) %></p>
+<% end -%>
+        </div>
+<% end -%>
+<% if tree.finisher && tree.finisher.help -%>
+        <div class="unique">
+          <h4><span class="kind">Finisher</span> Completing <%= h tree.name %></h4>
+          <p><%= GameText.to_html(policy_body(tree.finisher.help)) %></p>
+        </div>
+<% end -%>
+      </div>
+      <%= policy_tree_html(tree) %>
+    </section>
+<% end -%>
+  </section>
+
+  <section class="group" id="civilizations" data-section="civilizations">
+    <h2>Civilizations</h2>
+<% civs.each do |civ| -%>
+    <section class="civ card" id="<%= slug(civ.name) %>" data-section="<%= slug(civ.name) %>" data-parent="civilizations"
+             data-search="<%= h([civ.name, civ.leader, civ.ability_name, civ.ability, *civ.uniques.flat_map { |u| [u.name, u.replaces, u.text] }].compact.join(' ').downcase) %>">
+      <h3 class="item-title"><%= h civ.name %><% if civ.leader %> <span class="leader"><%= h civ.leader %></span><% end %></h3>
+<% if civ.ability -%>
+      <div class="unique ability">
+        <h4><span class="kind">Ability</span> <%= h civ.ability_name %></h4>
+        <p><%= GameText.to_html(civ.ability) %></p>
+      </div>
+<% end -%>
+<% civ.uniques.each do |u| -%>
+      <div class="unique">
+        <h4><span class="kind"><%= u.kind %></span> <%= h u.name %><% if u.replaces %> <span class="replaces">replaces <%= h u.replaces %></span><% end %></h4>
+<% if u.stats && !u.stats.empty? -%>
+        <p class="stats"><%= h u.stats %></p>
+<% end -%>
+<% if u.text -%>
+        <p><%= GameText.to_html(u.text) %></p>
+<% end -%>
+      </div>
+<% end -%>
+    </section>
+<% end -%>
+  </section>
+
+  <section class="group" id="beliefs" data-section="beliefs">
+    <h2>Religious beliefs</h2>
+<% beliefs.each do |heading, list| -%>
+    <div class="subsection" id="<%= slug('beliefs ' + heading) %>" data-section="<%= slug('beliefs ' + heading) %>" data-parent="beliefs">
+      <h3 class="subsection-heading"><%= h heading %></h3>
+<% list.each do |b| -%>
+      <article class="card belief" data-search="<%= h([b.name, b.text].compact.join(' ').downcase) %>">
+        <h3><%= h b.name %></h3>
+<% if b.text -%>
+        <p><%= GameText.to_html(b.text) %></p>
+<% end -%>
+      </article>
+<% end -%>
+    </div>
+<% end -%>
+  </section>
+</main>
