@@ -186,7 +186,7 @@ wonder_tiers = WonderTiers.load(File.join(ROOT, "LEKMOD", "Override"))
 # come last under "Minor changes". The big reworks read rules first, wonders late (user, 2026-10-18).
 SECTION_LAYOUT = {
   "world congress" => [
-    [nil, ["WORLD CONGRESS: NEW PROPOSALS", "WORLD CONGRESS PROPOSALS", "WORLD CONGRESS SESSIONS",
+    [nil, ["WORLD CONGRESS: NEW PROPOSALS", "WORLD CONGRESS: CHANGED PROPOSALS", "WORLD CONGRESS SESSIONS",
            "WORLD CONGRESS DELEGATES"]],
   ],
   "tourism" => [

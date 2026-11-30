@@ -1294,6 +1294,7 @@ Tags: ui
 - Dev: not on the website (user, 2026-10-18). A new main menu background
 - Dev: replaces the earlier random rotation of 12 paintings and drops an unused 12 MB texture (about 33 MB less to download)
 - Dev: 2026-10-17: removed two more unused old menu backgrounds (oracle/pyramids, about 12 MB), the stale debug-symbol file of the upstream DLL (23 MB) and the base-game menu picture that was loaded and immediately replaced; the old paintings are gone from art_sources too
+- Dev: (user, 2026-11-30) one background per topic patch, the painting of its website page (Thomas Cole, The Course of Empire): 1 Destruction, 2 The Savage State, 3 The Consummation of Empire, 4 Desolation; release.py package --patch swaps in patches/menu_background_patch<P>.dds
 
 BARBARIAN KILL BONUSES
 ----------------------
@@ -3418,8 +3419,8 @@ Delegates now depend on the Congress era and on what you hold.
 - DLL: LEKMOD_CONGRESS_CYCLE vote tables in CvLeague::CalculateStartingVotesForMember; Member::iLekmodPassedProposals (league save version 16); Buildings.ExtraLeagueVotesAtomic, Policies.LeagueVotesPerEraFromIndustrial
 - DLL: CvLeague::LekmodDoWorldLeaderVote subtracts the hosted diplomats' Delegates before freezing the counts (LEKMOD_SPECS_2026_11_18)
 
-WORLD CONGRESS PROPOSALS (RESOLUTIONS_CHANGED)
-----------------------------------------------
+WORLD CONGRESS: CHANGED PROPOSALS (RESOLUTIONS_CHANGED)
+-------------------------------------------------------
 Tags: world congress
 Patch: 1
 - Changed: Embargo City-States: available once the Congress reaches the Industrial Era
