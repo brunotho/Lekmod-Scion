@@ -1307,7 +1307,8 @@ Tags: ui
 - Added: new pages for all City-State rules (Influence, bonuses by era, Pledge to Protect, quests, war standings, personalities)
 - Dev: Civilopedia script override (Lua/tmp/ui/Civilopedia/CivilopediaScreen.lua.ignore, copied by ui_check.bat for both UIs); only the City-States home page and article changed
 - Note: Concepts IDs 505-518 (CONCEPT_LEKMOD_CS_*); base concept 322 (CONCEPT_CITY_STATE_INFLUENCE_LEVELS_PERMANENT_WAR) and its 3 related-concept rows deleted, chained by InsertAfter after CONCEPT_CITY_STATE_SPREAD_RELIGION. The Civilopedia has no clickable links between game concepts (the related-articles box is unused in the base UI), so the pages sit directly below the overview instead
-- Changed: the Civilopedia home page shows the essentials of this version (the same text as the Essentials tab on the website)
+- Changed: the Civilopedia opens on the No Quitters rules (no Home tab), with a link to the website changelog
+- Dev: 2026-11-30 (user): the Essentials home page and tools/sync_pedia_essentials.py are gone; CategoryHomePage redirects to the NQ tab
 - Dev: texts generated from website/data/essentials.txt by tools/sync_pedia_essentials.py (rerun after every edit); 2026-10-23: the page is titled "Changelog Essentials <version>" (newest released version in changelog.txt), section headers in the website's accent colour (COLOR_LEKMOD_ACCENT, Colors ID 383) and the largest font (LekmodEssentialsInstance), no base-game help box
 - Changed: the Policies tab lists each ideology's tenets by tier
 - Added: a No Quitters Rules tab with the community's full multiplayer rule set

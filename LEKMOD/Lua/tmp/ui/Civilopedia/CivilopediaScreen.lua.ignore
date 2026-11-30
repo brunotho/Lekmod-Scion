@@ -53,7 +53,8 @@ local CategoryLekmodNQ = 17; -- LEKMOD: the NQ tab
 local numCategories = 17;
 
 -- LEKMOD: the tab order in CivilopediaScreen.xml (the NQ tab is second); also the order of the home page list
-local g_LekmodTabOrder = { CategoryHomePage, CategoryLekmodNQ, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
+-- (user, 2026-11-30: no Home tab any more; the Civilopedia opens on the NQ rules, every way home leads there)
+local g_LekmodTabOrder = { CategoryLekmodNQ, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
 local g_LekmodTabSlot = {};
 for slot, category in ipairs(g_LekmodTabOrder) do
 	g_LekmodTabSlot[category] = slot;
@@ -153,6 +154,12 @@ end
 
 function SetSelectedCategory( thisCategory )
 	print("SetSelectedCategory("..tostring(thisCategory)..")");
+	if thisCategory == CategoryHomePage then
+		thisCategory = CategoryLekmodNQ; -- LEKMOD (user, 2026-11-30): no Home tab
+	end
+	if Controls.LekmodChangelogLink ~= nil then
+		Controls.LekmodChangelogLink:SetHide( thisCategory ~= CategoryLekmodNQ );
+	end
 	-- LEKMOD: the home page (Essentials, user 2026-10-23) and the NQ tab have no article list
 	LekmodSetFullWidth( thisCategory == CategoryLekmodNQ or thisCategory == CategoryHomePage, thisCategory == CategoryHomePage );
 	if selectedCategory ~= thisCategory then
@@ -183,6 +190,13 @@ end
 -------------------------------------------------------------------------------
 -- setup generic stuff for each category
 -------------------------------------------------------------------------------
+-- LEKMOD (user, 2026-11-30): the NQ page links to the website changelog, like the main menu
+if Controls.LekmodChangelogLink ~= nil then
+	Controls.LekmodChangelogLink:RegisterCallback( Mouse.eLClick, function()
+		pcall( function() Steam.ActivateGameOverlayToWebPage( "http://brunotho.github.io/Lekmod-Scion/index.html" ); end );
+	end );
+end
+
 for i = 1, numCategories, 1 do
 	CivilopediaCategory[i] = {};
 	CivilopediaCategory[i].tag = i;
@@ -1501,6 +1515,11 @@ end
 ----------------------------------------------------------------------------------------------------------
 
 CivilopediaCategory[CategoryHomePage].DisplayHomePage = function()
+	-- LEKMOD (user, 2026-11-30): the Essentials home page is gone; home is the NQ rules page
+	if CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage ~= nil then
+		CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage();
+		return;
+	end
 
 	ClearArticle();
 	Controls.ArticleID:SetText( Locale.ConvertTextKey("TXT_KEY_PEDIA_HOME_PAGE_LABEL") );	
