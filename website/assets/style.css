@@ -181,8 +181,8 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 .releases li.upcoming a { opacity: 0.55; }
 .releases li.upcoming a:hover, .releases li.upcoming a[aria-current="page"] { opacity: 0.85; }
 .rel-name { display: block; font-size: 1rem; }
-.rel-version { color: var(--muted); font-size: 0.88rem; margin-left: 4px; }
-.rel-date { display: block; color: var(--muted); font-size: 0.8rem; }
+.rel-version { color: inherit; opacity: 0.75; font-size: 0.88rem; margin-left: 4px; }
+.rel-date { display: block; color: inherit; opacity: 0.75; font-size: 0.8rem; }
 .releases .download { display: block; margin-bottom: 10px; }
 /* Civilopedia: which patch the page shows */
 .pedia-patches { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; font-family: var(--ui-font); }
