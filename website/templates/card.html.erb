@@ -10,6 +10,9 @@
 <% end -%>
 <% card.entries.each do |entry| -%>
       <div class="entry" data-release="<%= entry.release.index %>">
+<% if defined?(show_releases) && show_releases -%>
+        <p class="release-label"><%= h entry.release.title %></p>
+<% end -%>
 <% unless entry.summary.to_s.empty? -%>
         <p class="summary"><%= GameText.line_html(entry.summary) %></p>
 <% end -%>

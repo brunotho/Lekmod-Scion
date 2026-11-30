@@ -38,6 +38,7 @@ module Helpers
     ["civilopedia.html", "Civilopedia"],
     ["install.html", "Installation"],
     ["credits.html", "Credits"],
+    ["history.html", "History"],
   ].freeze
 
   def h(text)
@@ -261,6 +262,12 @@ policy_trees = policy_trees_by_name.values.reject { |t| t.nodes.empty? }
 beliefs = Beliefs.load(File.join(ROOT, "LEKMOD", "Override"))
 write_page(out, "civilopedia.html", "Civilopedia", render("civilopedia", trees: policy_trees, civs: civs, beliefs: beliefs),
            page_class: "with-sidebar", searchable: true)
+# History (user, 2026-11-30): every card, with the old version-to-version comparison, topic filters and search
+all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
+versions = [["0", "LEKMOD v35.4 (fork point)"]] + releases.map { |r| [r.index.to_s, r.title] }
+write_page(out, "history.html", "History",
+           render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: policy_trees_by_name),
+           page_class: "with-sidebar")
 write_page(out, "install.html", "Installation", render("install"))
 write_page(out, "credits.html", "Credits", render("credits"))
 # old pages (links in chats and forums) lead to their new place

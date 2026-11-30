@@ -32,12 +32,11 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; backgro
 }
 .brand { font-weight: 700; font-size: 1.15rem; text-decoration: none; letter-spacing: 0.02em; white-space: nowrap; }
 .brand span { color: var(--accent); }
-.main-nav { display: flex; gap: 4px; margin-left: 12px; }
+.main-nav { display: flex; gap: 4px; margin-left: 12px; margin-right: auto; }
 .main-nav a { padding: 6px 10px; border-radius: 4px; text-decoration: none; font-size: 0.95rem; color: var(--muted); }
 .main-nav a:hover { background: var(--line); color: var(--text); }
 .main-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
 .page-menu { display: none; }
-.search-toggle { margin-left: auto; }
 .downloads { display: flex; gap: 8px; }
 .button {
   display: inline-block; padding: 6px 12px; border: 1px solid var(--text); border-radius: 4px;
@@ -101,6 +100,16 @@ select, input[type="search"] {
   font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px;
 }
 input[type="search"] { width: 100%; }
+
+/* History page: version comparison, topic filters */
+.controls { display: grid; gap: 12px; margin-bottom: 8px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.versions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.versions label { display: flex; gap: 8px; align-items: center; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: inherit; font-size: 0.85rem; cursor: pointer; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: inherit; }
+.tag[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.clear { justify-self: start; font: inherit; font-size: 0.85rem; background: none; border: none; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+.main-nav a[href="history.html"]:not([aria-current]) { opacity: 0.75; font-size: 0.88rem; }
 
 /* Patch pages: the row of patches, the intro */
 .patch-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }

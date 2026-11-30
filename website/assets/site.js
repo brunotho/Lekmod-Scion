@@ -73,6 +73,77 @@
     });
   }
 
+  // --- History page: compare two versions, filter by topic, search (all kept in the URL) ---------------
+  var controls = $("#controls");
+  if (controls) {
+    var fromSel = $("#from"), toSel = $("#to"), hsearch = $("#history-search"), clear = $("#clear");
+    var tagButtons = $$(".tag", controls);
+    var cards = $$("#history article.card");
+    var defaults = { from: fromSel.value, to: toSel.value };
+    var p0 = new URLSearchParams(location.search);
+    if (p0.get("from") !== null && $('option[value="' + p0.get("from") + '"]', fromSel)) fromSel.value = p0.get("from");
+    if (p0.get("to") !== null && $('option[value="' + p0.get("to") + '"]', toSel)) toSel.value = p0.get("to");
+    hsearch.value = p0.get("q") || "";
+    var startTags = (p0.get("tags") || "").split(",").filter(Boolean);
+    tagButtons.forEach(function (b) { b.setAttribute("aria-pressed", startTags.indexOf(b.dataset.tag) >= 0 ? "true" : "false"); });
+    var selectedTags = function () {
+      return tagButtons.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; }).map(function (b) { return b.dataset.tag; });
+    };
+    var applyHistory = function () {
+      var from = parseInt(fromSel.value, 10), to = parseInt(toSel.value, 10);
+      if (from >= to) { from = to - 1; }
+      var tags = selectedTags();
+      var words = hsearch.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var any = false;
+      cards.forEach(function (card) {
+        var visible = 0;
+        $$(".entry", card).forEach(function (e) {
+          var r = parseInt(e.dataset.release, 10);
+          e.hidden = !(r > from && r <= to);
+          if (!e.hidden) visible++;
+        });
+        var cardTags = card.dataset.tags.split("|");
+        var tagOk = tags.length === 0 || tags.some(function (t) { return cardTags.indexOf(t) >= 0; });
+        var text = card.dataset.search;
+        var searchOk = words.every(function (w) { return text.indexOf(w) >= 0; });
+        card.hidden = !(visible > 0 && tagOk && searchOk);
+        card.classList.toggle("multi", visible > 1);
+        if (!card.hidden) any = true;
+      });
+      $$("#history .subsection").forEach(function (m) { m.hidden = $$(".card", m).every(function (c) { return c.hidden; }); });
+      $$("#history .group").forEach(function (g) {
+        var n = $$(".card", g).filter(function (c) { return !c.hidden; }).length;
+        g.hidden = n === 0;
+        var count = $('[data-count-for="' + g.dataset.section + '"]');
+        if (count) { count.textContent = n; count.parentNode.parentNode.hidden = n === 0; }
+      });
+      $("#no-results").hidden = any;
+      clear.hidden = !(tags.length || words.length);
+      var p = new URLSearchParams();
+      if (fromSel.value !== defaults.from) p.set("from", fromSel.value);
+      if (toSel.value !== defaults.to) p.set("to", toSel.value);
+      if (hsearch.value.trim()) p.set("q", hsearch.value.trim());
+      if (tags.length) p.set("tags", tags.join(","));
+      var qs = p.toString();
+      history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + location.hash);
+      updateActive();
+    };
+    tagButtons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        applyHistory();
+      });
+    });
+    [fromSel, toSel].forEach(function (s) { s.addEventListener("change", applyHistory); });
+    hsearch.addEventListener("input", applyHistory);
+    clear.addEventListener("click", function () {
+      hsearch.value = "";
+      tagButtons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+      applyHistory();
+    });
+    applyHistory();
+  }
+
   // --- Sidebar contents: the section and subsection in view are marked, the current section's list is open --
   function updateActive() {
     var sections = $$("[data-section]").filter(function (s) { return !s.hidden && s.offsetParent !== null; });
