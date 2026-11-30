@@ -3,7 +3,7 @@
 require "date"
 
 module Patches
-  Patch = Struct.new(:number, :version, :date, :title, :picture, :intro, :today, keyword_init: true) do
+  Patch = Struct.new(:number, :version, :date, :title, :intro, :today, keyword_init: true) do
     def released?
       d = parsed_date
       !d.nil? && d <= today
@@ -49,7 +49,7 @@ module Patches
       if (m = /\A##\s+(\d+)\s*\z/.match(line))
         cur = Patch.new(number: m[1].to_i, intro: [], today: today)
         patches << cur
-      elsif cur && (m = /\A(version|date|title|picture):\s*(.*)\z/.match(line))
+      elsif cur && (m = /\A(version|date|title):\s*(.*)\z/.match(line))
         cur[m[1].to_sym] = m[2].strip
       elsif cur && !line.empty?
         cur.intro << line

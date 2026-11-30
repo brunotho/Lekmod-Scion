@@ -63,31 +63,6 @@ module Helpers
     name.downcase.split(/(\s+|-)/).each_with_index.map { |w, i| i.zero? || !SMALL_WORDS.include?(w) ? w.sub(/\A[a-z]/, &:upcase) : w }.join
   end
 
-  # [width, height] of a JPEG (its first SOF marker)
-  def jpeg_size(path)
-    d = File.binread(File.join(SITE, path))
-    i = 2
-    while i < d.size
-      marker = d.getbyte(i + 1)
-      len = d[i + 2, 2].unpack1("n")
-      return d[i + 5, 4].unpack("nn").reverse if (0xC0..0xCF).include?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
-      i += 2 + len
-    end
-    nil
-  end
-
-  # the patch picture: "strip" pictures (data/patches.txt "picture: strip") are a narrow full-height cut, pinned to
-  # the right edge at the box height (560 px) so their focal point sits right of the Releases box
-  def page_art_html(patch)
-    url = asset(patch.art)
-    if patch.picture == "strip" && (size = jpeg_size(patch.art))
-      w = (560.0 * size[0] / size[1]).round
-      %(<div class="page-art strip" style="background-image: url('#{url}'); --art-w: #{w}px" aria-hidden="true"></div>)
-    else
-      %(<div class="page-art" style="background-image: url('#{url}')" aria-hidden="true"></div>)
-    end
-  end
-
   # an asset's URL with a version tag from its content, so browsers load a changed file instead of a cached one
   def asset(path)
     file = File.join(SITE, path)

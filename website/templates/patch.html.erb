@@ -28,7 +28,7 @@
 <% end -%>
   </ul>
 </aside>
-<%= page_art_html(patch) %>
+<div class="page-art" style="background-image: url('<%= asset(patch.art) %>')" aria-hidden="true"></div>
 <main class="content" id="changelog">
   <section class="intro" id="intro" data-section="intro">
     <aside class="releases" aria-label="Patches">
