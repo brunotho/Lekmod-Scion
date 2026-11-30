@@ -21,6 +21,8 @@ BUILDING_IRONWORKS
 BUILDING_URANIUM_MAPPING_PROJECT
 BUILDING_BOMB_SHELTER
 PROJECT_APOLLO_PROGRAM
+# Anti-Mounted (Spearman, Pikeman): its new values come with the unit changes (user, 2026-11-30)
+PROMOTION_ANTI_MOUNTED_SPEAR
 # Hubble: +15 XP for Spaceship Parts only once they are military units (XP on civilian parts might break things)
 BUILDING_HUBBLE@Building_LekmodGlobalUnitCombatFreeExperiences
 BUILDING_LEKMOD_APOLLO
