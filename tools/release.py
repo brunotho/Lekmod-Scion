@@ -6,7 +6,9 @@ usage:
                                            opens a new empty UNRELEASED block, sets the release date in
                                            scion_versions.json, freezes the in-game texts of New/Reworked lines
                                            (website/freeze_refs.rb). Review the diff and commit it yourself.
-  python tools/release.py package 1.0.0    writes dist/Lekmod Scion 1.0.0.zip from the committed state (git archive,
+  python tools/release.py package 1.0.0 [--patch 1-3]   writes dist/Lekmod Scion 1.0.0.zip (with --patch: that topic
+                                           patch's data, built by tools/dev/patch_layers.py; default 4 = the full game)
+                                           from the committed state (git archive,
                                            with Lekmap Scion in its Maps folder) and prints the gh command that
                                            publishes it. Nothing is pushed or published here.
 
@@ -102,13 +104,30 @@ def prepare(version, date):
     print("changelog.txt and scion_versions.json updated; review with git diff, then commit.")
 
 
-def package(version):
+def package(version, patch=4):
     dist = os.path.join(REPO, "dist")
     os.makedirs(dist, exist_ok=True)
     mod_name = "Lekmod Scion %s" % version
     mod_zip = os.path.join(dist, mod_name + ".zip")
     subprocess.run(["git", "archive", "--format=zip", "--prefix=%s/" % mod_name, "-o", mod_zip, "HEAD:LEKMOD"],
                    cwd=REPO, check=True)
+    if patch < 4:
+        # topic patch split (user, 2026-11-30): swap in the Override files of patch <patch> (later topics back to
+        # v35.4, Defines.LEKMOD_PATCH_LEVEL for the DLL), built from the clean tree by tools/dev/patch_layers.py
+        import tempfile, zipfile
+        tmp = tempfile.mkdtemp(prefix="lekpatch")
+        subprocess.run([sys.executable, os.path.join(REPO, "tools", "dev", "patch_layers.py"), "build", str(patch), tmp],
+                       cwd=REPO, check=True)
+        subprocess.run([sys.executable, os.path.join(REPO, "tools", "dev", "patch_verify.py"), str(patch), tmp],
+                       cwd=REPO, check=True)
+        swap = {"%s/Override/%s" % (mod_name, f): os.path.join(tmp, f) for f in ("CIV5Units.xml", "CIV5Units_Mongol.xml")}
+        new_zip = mod_zip + ".tmp"
+        with zipfile.ZipFile(mod_zip) as zin, zipfile.ZipFile(new_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+            for item in zin.infolist():
+                data = open(swap[item.filename], "rb").read() if item.filename in swap else zin.read(item.filename)
+                zout.writestr(item, data)
+        os.replace(new_zip, mod_zip)
+        print("patch %d data swapped in" % patch)
     print("%s  %.1f MB" % (mod_zip, os.path.getsize(mod_zip) / 1e6))
     mod_sha = git(["rev-parse", "HEAD"]).strip()
     print("\nTo publish (check the zip first; the commit must be pushed; this makes it public):")
@@ -122,6 +141,8 @@ def main():
     ap.add_argument("step", choices=["check", "prepare", "package"])
     ap.add_argument("version", help="e.g. 1.0.0")
     ap.add_argument("--date", default=datetime.date.today().isoformat())
+    ap.add_argument("--patch", type=int, default=4, choices=[1, 2, 3, 4],
+                    help="topic patch to package (1-3: later topics back to v35.4; 4 = the full game)")
     a = ap.parse_args()
     if not re.fullmatch(r"\d+\.\d+\.\d+", a.version):
         sys.exit("version must look like 1.0.0")
@@ -136,7 +157,7 @@ def main():
         sys.exit(1 if problems else 0)
     if problems:
         sys.exit("fix the problems above before packaging")
-    package(a.version)
+    package(a.version, a.patch)
 
 
 if __name__ == "__main__":
