@@ -1954,14 +1954,11 @@ Tags: game mechanics, combat
 - Removed: Defense from buildings (and the Mughal Caravansary's garrison bonus) no longer adds healing
 - Dev: Civilopedia pages on city Hit Points and healing updated
 
-BUILDING COSTS AND MAINTENANCE (BUILDING_COURTHOUSE, BUILDING_BOMB_SHELTER, BUILDING_STADIUM, BUILDING_FACTORY)
----------------------------------------------------------------------------------------------------------------
+BUILDING COSTS AND MAINTENANCE (BUILDING_COURTHOUSE, BUILDING_STADIUM, BUILDING_FACTORY)
+---------------------------------------------------------------------------------------
 Tags: buildings
 Subsection: Buildings
 - Changed: Courthouse (and unique replacements): 2 Gold maintenance (was 4)
-- Changed: Bomb Shelter:
-  - 5 Gold maintenance (was 1)
-  - military units (planes too) in the city take only 50 damage from a nuclear attack
 - Changed: Stadium:
   - costs 285 (was 335)
   - 5 Gold maintenance (was 2)
@@ -1970,6 +1967,14 @@ Subsection: Buildings
 - Changed: Prussian Factory: costs 195 (was 180; Faith 156, was 144); unlike the Factory it needs no Coal or Iron
 - Changed: Chilean Cooperative: costs 260 (was 241; Faith too), needs 2 Coal (was 1) and 1 Iron
 - Note: the Swiss Ski Resort (Stadium replacement) keeps its cost
+
+BOMB SHELTER (BUILDING_BOMB_SHELTER)
+------------------------------------
+Tags: buildings, combat
+Subsection: Buildings
+- Changed: Bomb Shelter:
+  - 5 Gold maintenance (was 1)
+  - military units (planes too) in the city take only 50 damage from a nuclear attack
 - DLL: Buildings.NukeUnitDamageFixed (LEKMOD_DEFENSE_BUILDINGS); a GDR's Nuke Resistance (20) still wins when lower
 
 RESOURCE BUILDINGS (BUILDING_GROCER, BUILDING_BREWERY, BUILDING_GEMCUTTER, BUILDING_TEXTILE, BUILDING_MINT, BUILDING_FORGE, BUILDING_CENSER)
@@ -2084,13 +2089,19 @@ Subsection: Wonders and projects
 - DLL: LEKMOD_BUILDING_OBSOLETE_NO_CONSTRUCT (Buildings.ObsoleteTech blocks construction)
 - Dev: icon sources in art_sources/buildings/uranium_mapping_project (user art via the Notion page "ART FOR CLAUDE")
 
-REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_GOD_SEA, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART)
-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART)
+-------------------------------------------------------------------------------------------------------------------------------------
 Tags: religion
 - Removed: beliefs Devout Performers and Religious Art
-- Removed: pantheons Spirit Trees, God of the Sea, Goddess of Protection and Goddess of Festivals
+- Removed: pantheons Spirit Trees, Goddess of Protection and Goddess of Festivals
 - Removed: founder belief Promised Land
 - Note: Initiation Rites was already gone in v35.4 (only its text was left)
+
+GOD OF THE SEA (BELIEF_GOD_SEA)
+-------------------------------
+Tags: religion, naval
+Subsection: Pantheons
+- Removed: the pantheon God of the Sea
 
 ASCETIC DISCIPLINE (NEW) (BELIEF_LEKMOD_ASCETIC)
 ------------------------------------------------
