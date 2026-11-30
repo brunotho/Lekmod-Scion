@@ -105,6 +105,8 @@ h1, h2 { font-family: var(--serif); font-weight: 600; }
   text-decoration: none; font-family: var(--ui-font); font-size: 0.95rem; white-space: nowrap; text-align: center;
 }
 .button:hover { background: var(--accent); color: var(--card); }
+/* a patch that isn't out yet: a dead button with its release date */
+.button.disabled, .button.disabled:hover { border-color: var(--line); color: var(--muted); background: none; cursor: default; }
 
 /* Layout */
 .content { padding: 28px; max-width: 1000px; }

@@ -43,8 +43,10 @@
         </a></li>
 <% end -%>
       </ol>
-<% if latest -%>
+<% if patch.released? && latest -%>
       <a class="button download" href="https://github.com/brunotho/Lekmod-Scion/releases/tag/v<%= h latest.version %>" data-tag-asset="brunotho/Lekmod-Scion" data-tag="v<%= h latest.version %>">Download <%= h latest.version %></a>
+<% else -%>
+      <span class="button download disabled" aria-disabled="true"><%= h(patch.long_date ? "Coming #{patch.long_date}" : "Release date to be announced") %></span>
 <% end -%>
     </aside>
     <p class="kicker"><%= h patch.label %> · Lekmod Scion <%= h patch.version %></p>
