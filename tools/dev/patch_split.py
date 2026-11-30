@@ -69,7 +69,8 @@ OVERRIDE = {
     "AIRPORT": (4, ""),
     "TEMPLE AND SHRINE": (4, ""),
     # game mechanics
-    "CIRCUMNAVIGATION": (2, ""), "NAVAL ZONE OF CONTROL": (2, ""), "EMBARKED UNIT DEFENSE": (2, ""),
+    "CIRCUMNAVIGATION": (2, ""),
+    "TOWER OF BELEM": (2, "needs the Rowboat and Nelayan (user 2026-11-30)"), "NAVAL ZONE OF CONTROL": (2, ""), "EMBARKED UNIT DEFENSE": (2, ""),
     "RANGED DEFENSE OF SHIPS": (2, ""), "PONTOON BRIDGES": (2, "user 2026-11-30"),
     "START AT WAR": (3, ""), "CITY STRENGTH": (4, ""), "CITY HEALING": (4, ""),
     "BUILDING PURCHASE COSTS": (4, ""), "GARRISON YIELDS FROM BUILDINGS": (1, "QoL (user 2026-11-30)"),

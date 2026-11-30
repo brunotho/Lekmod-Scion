@@ -118,3 +118,10 @@ UNITCLASS_SHIP_OF_THE_LINE
 
 # ---- coastal trade: the v35.4 sea route +100% comes back below patch 2 (code: LekmodPatchLevel in CvTradeClasses)
 DOMAIN_SEA@TradeConnections_DomainYieldModifiers
+
+# ---- Expansionism's Civilopedia section
+TEXT:TXT_KEY_SOCIALPOLICY_EXPLORATION_HEADING3_TITLE
+TEXT:TXT_KEY_SOCIALPOLICY_EXPLORATION_HEADING3_BODY
+
+# ---- Tower of Belem: needs the Rowboat and Nelayan (user, 2026-11-30)
+BUILDING_TOWER_OF_BELEM

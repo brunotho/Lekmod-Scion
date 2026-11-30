@@ -249,6 +249,10 @@ def main():
             for r in rows:
                 if sel(r):
                     texts += [v for v in r.values() if v.startswith("TXT_KEY_")]
+    # sibling keys the UI finds by name, not through a row (the policy screen shows ..._CAP)
+    for t in list(texts):
+        if not t.startswith("-"):
+            texts += [t + s for s in ("_CAP", "_SHORT", "_HELP", "_TEXT", "_STRATEGY", "_PEDIA", "_DESC")]
     # KEEPTEXT suppresses the automatic text revert; an explicit TEXT: (of a lower layer) still wins
     keep = {t[1:] for t in texts if t.startswith("-")} - set(explicit)
     texts = [t for t in texts if not t.startswith("-") and (t in explicit or t not in keep)]
