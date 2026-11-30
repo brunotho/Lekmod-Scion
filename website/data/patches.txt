@@ -11,23 +11,23 @@
 ## 1
 version: 0.2.0
 date: 2026-11-30
-title: Map, interface, tourism, World Congress, City-States
+title: Map, Interface, Tourism, World Congress, City-States
 Patch 1.0.0 (0.2.0 during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
 
 ## 2
 version: 0.3.0
 date: 2026-12-26
-title: Coast, navy, promotions, tile yields
+title: Coast, Navy, Promotions, Tile Yields
 Patch 1.1.0 (0.3.0 during development) brings with it a rework of the coast: equal Caravans and Cargo Ships, a reworked Lighthouse and Seaport, and Expansionism in place of Exploration; new naval upgrade paths with the Quinquereme, the Ship of the Line for everyone, the Dreadnought and the Rowboat; new and reworked promotions; and new yields for sea resources, luxuries and natural wonders, with the coastal pantheons, the Great Admiral and the Drydock adjusted to match.
 
 ## 3
 version: 0.4.0
 date: 2027-01-15
-title: Civilizations, strategic resources, units, space
+title: Civilizations, Strategic Resources, Units, Space
 Patch 1.2.0 (0.4.0 during development) brings with it reworks to the civilizations; a new strategic resource economy (bigger deposits, units and buildings that need more of them, no trading of strategic resources); changes to the remaining units; a reworked space race, with spaceship parts as military units and the Bomb Shelter protecting units from nukes; and a start at war between major civilizations, with no peace before turn 20.
 
 ## 4
 version: 0.5.0
 date: 2027-02-01
-title: Policy trees, religion, buildings, city defense
+title: Policy Trees, Religion, Buildings, City Defense
 Patch 1.3.0 (0.5.0 during development) completes the set with reworks to the remaining policy trees (Tradition, Liberty, Honor, Piety, Patronage, Commerce, Rationalism); changes to the religious beliefs and the remaining buildings; and reworked city strength and healing together with the defense buildings.

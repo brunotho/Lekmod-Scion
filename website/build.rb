@@ -237,7 +237,26 @@ groups = groups.map do |g, list|
   major, minor = list.reject { |c| listed.include?(c.name) }.partition { |c| !c.minor }
   blocks << Block.new(layout.any?(&:first) ? "Other" : nil, false, major.sort_by { |c| WonderTiers.sort_key(c, wonder_tiers) })
   blocks << Block.new("Minor changes", true, minor.sort_by { |c| WonderTiers.sort_key(c, wonder_tiers) })
-  [g, blocks.reject { |b| b.cards.empty? }]
+  blocks = blocks.reject { |b| b.cards.empty? }
+  # unheaded blocks (a fixed order without heading, the unlisted cards) are one block
+  merged = []
+  blocks.each do |b|
+    prev = merged.find { |m| !m.minor && m.heading.nil? }
+    if !b.minor && b.heading.nil? && prev then prev.cards.concat(b.cards) else merged << b end
+  end
+  # user, 2026-11-30: a section with one block has no sub-heading; with several, every card sits under one
+  # ("Main changes" for the rest when its siblings are only the minor ones, else "Other")
+  if merged.size == 1
+    merged[0].heading = nil
+  else
+    majors = merged.reject(&:minor)
+    if majors.size == 1 && [nil, "Other"].include?(majors[0].heading)
+      majors[0].heading = "Main changes"
+    else
+      majors.each { |b| b.heading ||= "Other" }
+    end
+  end
+  [g, merged]
 end
 groups
 end

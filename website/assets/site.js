@@ -1,4 +1,4 @@
-// Page search (the field in the releases box or under the title; kept in the URL as ?q=), the sidebar contents with the
+// Page search (the field in the header searches the page shown; kept in the URL as ?q=), the sidebar contents with the
 // "you are here" marker, the phone sidebar toggle, download links and the policy tree panels.
 // Without JavaScript every page still shows everything.
 (function () {
@@ -9,7 +9,13 @@
   var main = $("main.content");
 
   // --- Search ------------------------------------------------------------------------------------
-  var searchToggle = $(".search-toggle"), searchBar = $("#search-bar"), search = $("#site-search");
+  var searchToggle = $(".search-toggle"), searchBox = $(".header-search"), search = $("#site-search");
+  // phones: the magnifier opens the field below the header
+  var setSearchOpen = function (open) {
+    if (!searchBox) return;
+    searchBox.classList.toggle("open", open);
+    if (searchToggle) searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
   if (search && main) {
     var items = $$("[data-search]", main);
     var apply = function () {
@@ -47,27 +53,24 @@
     var start = new URLSearchParams(location.search).get("q");
     if (start) {
       search.value = start;
-      if (searchBar) searchBar.hidden = false;
-      if (searchToggle) searchToggle.setAttribute("aria-expanded", "true");
+      setSearchOpen(true);
       apply();
     }
-    if (searchToggle && searchBar) {
+    if (searchToggle) {
       searchToggle.addEventListener("click", function () {
-        var open = searchBar.hidden;
-        searchBar.hidden = !open;
-        searchToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        var open = !searchBox.classList.contains("open");
+        setSearchOpen(open);
         if (open) { search.focus(); } else if (search.value) { search.value = ""; apply(); }
       });
-      search.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { search.value = ""; apply(); searchBar.hidden = true; searchToggle.setAttribute("aria-expanded", "false"); searchToggle.focus(); }
-      });
     }
+    search.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { search.value = ""; apply(); setSearchOpen(false); search.blur(); }
+    });
     // "/" opens the search, as on most sites
     document.addEventListener("keydown", function (e) {
       if (e.key === "/" && document.activeElement !== search && !/input|textarea|select/i.test(document.activeElement.tagName)) {
         e.preventDefault();
-        if (searchBar) { searchBar.hidden = false; }
-        if (searchToggle) { searchToggle.setAttribute("aria-expanded", "true"); }
+        setSearchOpen(true);
         search.focus();
       }
     });
@@ -145,6 +148,7 @@
   }
 
   // --- Sidebar contents: the section and subsection in view are marked, the current section's list is open --
+  var lastTop = null;
   function updateActive() {
     var sections = $$("[data-section]").filter(function (s) { return !s.hidden && s.offsetParent !== null; });
     if (!sections.length) return;
@@ -158,7 +162,11 @@
       a.classList.toggle("active", id === current.dataset.section);
       a.classList.toggle("active-parent", id === top && id !== current.dataset.section);
     });
-    $$(".toc-section").forEach(function (li) { li.classList.toggle("open", li.dataset.toc === top); });
+    // the section in view opens its list when you enter it; a list you closed by hand stays closed until then
+    if (top !== lastTop) {
+      lastTop = top;
+      $$(".toc-section").forEach(function (li) { li.classList.toggle("open", li.dataset.toc === top); });
+    }
     // keep the marked entry visible in a long sidebar
     var act = $(".toc a.active");
     var bar = $("#sidebar");
@@ -167,6 +175,15 @@
       if (r.top < b.top + 40 || r.bottom > b.bottom - 40) bar.scrollTop += r.top - b.top - b.height / 3;
     }
   }
+  // Civilopedia: clicking an open section's name in the contents closes its list, clicking it again opens it
+  $$(".toc-collapsible .toc-section > a").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var li = a.parentNode;
+      if (!li.querySelector(".toc-sub")) return;
+      if (li.classList.contains("open")) { e.preventDefault(); li.classList.remove("open"); }
+      else { $$(".toc-section").forEach(function (x) { x.classList.toggle("open", x === li); }); }
+    });
+  });
   var ticking = false;
   window.addEventListener("scroll", function () {
     if (ticking) return;

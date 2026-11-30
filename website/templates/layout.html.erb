@@ -14,6 +14,13 @@
     <a href="<%= file %>"<%= ' aria-current="page"' if current_page == file %>><%= h label %></a>
 <% end -%>
   </nav>
+  <div class="header-tools">
+<% if searchable -%>
+    <div class="header-search">
+      <button type="button" class="search-toggle" aria-label="Search this page" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <input type="search" id="site-search" placeholder="Search this page" aria-label="Search this page">
+    </div>
+<% end -%>
   <details class="more-menu">
     <summary aria-label="More pages"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
     <ul>
@@ -22,6 +29,7 @@
 <% end -%>
     </ul>
   </details>
+  </div>
 </header>
 <%= body %>
 <script src="assets/site.js"></script>
