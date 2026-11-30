@@ -28,13 +28,13 @@
 	     outlined: an outline ran beside the empire border and the hex grid (three lines; user). Round 3's outline style is
 	     kept for a quick switch back (CityView.lua LEKMOD_OWN_TILES_STYLE). -->
 	<!-- round 9 (user): the city's free (unworked) tiles in off-white instead of EUI's cyan -->
-	<style name="LekmodVacantFill" type="FilledHex" width="1" color="255,250,230,45"/>
-	<style name="LekmodVacantOutline" type="SplineBorder" width="7" texture="hex_contour1.dds" color="255,250,230,170"/>
+	<style name="LekmodVacantFill" type="FilledHex" width="1" color="255,250,230,35"/>
+	<style name="LekmodVacantOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="255,250,230,195"/>
 	<!-- round 12 (user): Lek Options colour choice for the city's tiles (CityView.lua LekmodTileStylePrefix); white = LekmodVacant* -->
-	<style name="LekmodTilesBlueFill" type="FilledHex" width="1" color="150,215,255,45"/>
-	<style name="LekmodTilesBlueOutline" type="SplineBorder" width="7" texture="hex_contour1.dds" color="150,215,255,180"/>
+	<style name="LekmodTilesBlueFill" type="FilledHex" width="1" color="150,215,255,35"/>
+	<style name="LekmodTilesBlueOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="150,215,255,205"/>
 	<style name="LekmodTilesBrownFill" type="FilledHex" width="1" color="90,55,25,75"/>
-	<style name="LekmodTilesBrownOutline" type="SplineBorder" width="7" texture="hex_contour1.dds" color="90,55,25,210"/>
+	<style name="LekmodTilesBrownOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="90,55,25,230"/>
 	<style name="LekmodCityOwnTilesLift" type="FilledHex" width="1" color="255,250,225,45"/>
 	<!-- round 6 (user's pick): fills have hard hex edges next to the soft empire border, so only one soft spline line around
 	     the city's own tiles, thinner than the empire border and in a colour no civ border has by default -->
