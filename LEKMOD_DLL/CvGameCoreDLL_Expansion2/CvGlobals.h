@@ -6687,6 +6687,13 @@ public:
 	{
 		return m_iINSTA_HEAL_RATE;
 	}
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+	// public access to an optional define (0 when missing, no error report); used by LekmodPatchLevel()
+	inline int getLekmodOptionalDefineINT(const char* szName)
+	{
+		return getDefineINT(szName, false);
+	}
+#endif
 	inline int getCITY_HEAL_RATE()
 	{
 		return m_iCITY_HEAL_RATE;
@@ -10011,6 +10018,21 @@ extern CvGlobals gGlobals;
 #define DB (*GC.GetGameDatabase())
 #define DLLUI (GC.GetEngineUserInterface())
 #define DLLUIClass CvDLLInterfaceIFaceBase
+
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+// Topic patch 1-4 of the loaded mod data (Defines.LEKMOD_PATCH_LEVEL; missing or invalid = 4, the full game).
+// Code-only rules of patch N apply when LekmodPatchLevel() >= N. Read once: defines don't change while the DLL runs.
+inline int LekmodPatchLevel()
+{
+	static int s_iLevel = -1;
+	if (s_iLevel < 0)
+	{
+		const int iLevel = GC.getLekmodOptionalDefineINT("LEKMOD_PATCH_LEVEL");
+		s_iLevel = (iLevel >= 1 && iLevel <= 4) ? iLevel : 4;
+	}
+	return s_iLevel;
+}
+#endif
 
 #ifdef AUI_MINIDUMPS
 void CreateMiniDump(EXCEPTION_POINTERS *pep = NULL);

@@ -4,6 +4,8 @@ Layer files: patches/layer<N>.txt (N = 2, 3, 4) list what patch N brings; a buil
 reverts of every layer > P. Lines:
     TYPE_NAME            every row mentioning it (any table) goes back to its v35.4 state
     TEXT:TXT_KEY_X       the text goes back to its v35.4 Override text (or is left out if v35.4 had none)
+    KEEPTEXT:TXT_KEY_X   the text is NOT reverted although a reverted row uses it (split items: the current
+                         text describes only the earlier patch's part; that earlier layer then lists TEXT:)
     DEFINE:LEKMOD_X      C++ switch to turn off (for the DLL build; listed only)
     # comment
 Rows mentioning several listed types are restored once.
@@ -33,6 +35,8 @@ def read_layer(n):
             continue
         if line.startswith("TEXT:"):
             texts.append(line[5:])
+        elif line.startswith("KEEPTEXT:"):
+            texts.append("-" + line[9:])
         elif line.startswith("DEFINE:"):
             defines.append(line[7:])
         else:
@@ -48,16 +52,76 @@ def row_xml(r):
     return "\t\t<Row>\n" + "".join("\t\t\t<%s>%s</%s>\n" % (k, esc(v), k) for k, v in r.items()) + "\t\t</Row>\n"
 
 
+def expand_types(types, dbs):
+    """A policy branch brings all its policies, its opener (FreePolicy) and finisher (FreeFinishingPolicy)."""
+    for db in dbs:
+        for r in db.get("PolicyBranchTypes", []):
+            if r.get("Type") in types:
+                for k in ("FreePolicy", "FreeFinishingPolicy"):
+                    if r.get(k) and r[k] not in types:
+                        types.append(r[k])
+        for r in db.get("Policies", []):
+            if r.get("PolicyBranchType") in types and r.get("Type") not in types:
+                types.append(r["Type"])
+    return types
+
+
+def belongs(r, tset):
+    """A row with its own Type belongs to that type only (a wonder row naming a policy branch is the
+    wonder's); a link row without Type belongs to every listed type it mentions."""
+    if "Type" in r:
+        return r["Type"] in tset
+    return bool(tset & set(r.values()))
+
+
+def split_entries(types):
+    """Layer entries: TYPE (all its rows), TYPE@Table (its rows of one table), TYPE.Column (one value of
+    its own row). Returns (whole types, {table: types}, [(type, column)])."""
+    whole, tbl, col = [], {}, []
+    for e in types:
+        if "@" in e:
+            ty, t = e.split("@", 1)
+            tbl.setdefault(t, set()).add(ty)
+        elif "." in e:
+            col.append(tuple(e.split(".", 1)))
+        else:
+            whole.append(e)
+    return whole, tbl, col
+
+
+def table_set(whole, tbl, t):
+    return set(whole) | tbl.get(t, set())
+
+
 def revert_units(types, old, new):
-    """XML (without the GameData wrapper) restoring every row that mentions one of types; plus notes."""
-    tset = set(types)
+    """XML (without the GameData wrapper) restoring every row that belongs to one of types; plus notes."""
+    whole, tbl, cols = split_entries(types)
     out, notes = [], []
+    defaults = {t: dict(new.defaults.get(t, {}), **old.defaults.get(t, {})) for t in set(old.defaults) | set(new.defaults)}
+    for ty, c in cols:
+        for t in sorted(set(old) | set(new)):
+            ro = [r for r in old.get(t, []) if r.get("Type") == ty]
+            rn = [r for r in new.get(t, []) if r.get("Type") == ty]
+            if not rn or c not in (set(rn[0]) | (set(ro[0]) if ro else set())):
+                continue
+            if not ro:
+                notes.append("%s.%s: %s is new (no v35.4 row); column not reverted" % (ty, c, ty))
+                continue
+            v = ro[0].get(c, defaults.get(t, {}).get(c))
+            if v is None:
+                notes.append("%s.%s: no v35.4 value or default found" % (ty, c))
+                continue
+            if rn[0].get(c) != v:
+                out.append('\t<%s>\n\t\t<Update>\n\t\t\t<Where Type="%s"/>\n\t\t\t<Set %s="%s"/>\n\t\t</Update>\n\t</%s>\n'
+                           % (t, esc(ty), c, esc(v), t))
     for t in sorted(set(old) | set(new)):
-        ro = [r for r in old.get(t, []) if tset & set(r.values())]
-        rn = [r for r in new.get(t, []) if tset & set(r.values())]
+        tset = table_set(whole, tbl, t)
+        ro = [r for r in old.get(t, []) if belongs(r, tset)]
+        rn = [r for r in new.get(t, []) if belongs(r, tset)]
         if sorted(sorted(r.items()) for r in ro) == sorted(sorted(r.items()) for r in rn):
             continue
-        dels = sorted({(k, v) for r in ro + rn for k, v in r.items() if v in tset})
+        dels = sorted({("Type", r["Type"]) if "Type" in r else (k, v)
+                       for r in ro + rn for k, v in r.items() if "Type" in r or v in tset})
         block = "".join('\t\t<Delete %s="%s"/>\n' % (k, esc(v)) for k, v in dels)
         block += "".join(row_xml(r) for r in ro)
         out.append("\t<%s>\n%s\t</%s>\n" % (t, block, t))
@@ -138,21 +202,22 @@ def main():
     for n in layers:
         a, b, d = read_layer(n)
         types += a; texts += b; defines += d
+    explicit = {t for t in texts if not t.startswith("-")}
     raw_u, raw_t = xmldb.read_file(UNITS), xmldb.read_file(TEXTS)
     old_u = xmldb.load(xmldb.read_rev(xmldb.V354, UNITS))
     new_u = xmldb.load(raw_u)
-    # a policy branch brings all its policies
-    for db in (old_u, new_u):
-        for r in db.get("Policies", []):
-            if r.get("PolicyBranchType") in types and r.get("Type") not in types:
-                types.append(r["Type"])
+    expand_types(types, (old_u, new_u))
     # the texts of every restored or removed row follow automatically
-    tset = set(types)
+    whole, tbl, _ = split_entries(types)
     for db in (old_u, new_u):
-        for rows in db.values():
+        for t, rows in db.items():
+            tset = table_set(whole, tbl, t)
             for r in rows:
-                if tset & set(r.values()):
+                if belongs(r, tset):
                     texts += [v for v in r.values() if v.startswith("TXT_KEY_")]
+    # KEEPTEXT suppresses the automatic text revert; an explicit TEXT: (of a lower layer) still wins
+    keep = {t[1:] for t in texts if t.startswith("-")} - set(explicit)
+    texts = [t for t in texts if not t.startswith("-") and (t in explicit or t not in keep)]
     xu, notes = revert_units(types, old_u, new_u)
     xt, notes2 = revert_texts(texts, xmldb.load(xmldb.read_rev(xmldb.V354, TEXTS)), xmldb.load(raw_t))
     notes += notes2
@@ -164,6 +229,9 @@ def main():
         return
     outdir = sys.argv[3]
     os.makedirs(outdir, exist_ok=True)
+    # the DLL reads the patch level for rules that exist only in code (LekmodPatchLevel(), CvGlobals.h)
+    xu += "\t<Defines>\n\t\t<Delete Name=\"LEKMOD_PATCH_LEVEL\"/>\n\t\t<Row>\n\t\t\t<Name>LEKMOD_PATCH_LEVEL</Name>\n" \
+          "\t\t\t<Value>%d</Value>\n\t\t</Row>\n\t</Defines>\n" % patch
     for raw, x, name in ((raw_u, xu, "CIV5Units.xml"), (raw_t, xt, "CIV5Units_Mongol.xml")):
         crlf = b"\r\n" in raw
         s = raw.decode("utf-8")

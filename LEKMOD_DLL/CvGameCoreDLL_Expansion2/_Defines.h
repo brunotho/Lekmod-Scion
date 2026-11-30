@@ -1598,6 +1598,10 @@ Diversify Spain and Australia's NW Discovery bonus
 // Buildings.CityHealRate/AdjacentEnemyDamage/HillCityStrength/MountainCityStrength/CityAttackRangeChange (Walls, Castle, Arsenal, Command Bunker), Buildings.NukeUnitDamageFixed (Bomb Shelter);
 // city regen = max(CITY_HIT_POINTS_HEALED_PER_TURN, best CityHealRate), without the capital and building-defense bonuses
 #define LEKMOD_DEFENSE_BUILDINGS
+// Patch split (user, 2026-11-30): the four topic patches run on one DLL. LekmodPatchLevel() (CvGlobals.h) reads
+// Defines.LEKMOD_PATCH_LEVEL (1-4, written by tools/dev/patch_layers.py build; missing = 4, the full game);
+// rules that exist only in code check it, e.g. the city healing of patch 4. Data-driven effects need no check.
+#define LEKMOD_PATCH_LEVEL_SWITCH
 // Building_TechTerrainYieldChanges: terrain yields for worked tiles that need a tech (Lighthouse: Coast +1 Production with Construction); lakes excluded
 #define LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
 // Buildings.AirportRebase: a plane rebasing between two cities with an Airport keeps its moves and may act; no second rebase that turn (needs LEKMOD_DEFENSE_BUILDINGS for the building lookup; new saved unit field)

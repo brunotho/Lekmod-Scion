@@ -26,6 +26,13 @@ def read_rev(rev, rel):
     return subprocess.run(["git", "-C", REPO, "show", "%s:%s" % (rev, rel)], capture_output=True).stdout
 
 
+class DB(dict):
+    """table -> rows; .defaults = {table: {column: default}} from the <Table> definitions."""
+    def __init__(self):
+        dict.__init__(self)
+        self.defaults = {}
+
+
 def _row(el):
     d = {k: v for k, v in el.attrib.items()}
     for c in el:
@@ -40,11 +47,16 @@ def _match(row, where):
 def load(data):
     data = re.sub(rb"<!--.*?-->", b"", data, flags=re.S)
     root = ET.fromstring(data)
-    db = {}
+    db = DB()
     tagged = {}  # text tables: Tag -> row (Replace / Row Tag= would be quadratic on a list)
     for tbl in root:
         name = tbl.tag
         if name == "Table":
+            cols = db.defaults.setdefault(tbl.attrib.get("name"), {})
+            for c in tbl.findall("Column"):
+                if "default" in c.attrib:
+                    v = c.attrib["default"]
+                    cols[c.attrib["name"]] = {"0": "false", "1": "true"}.get(v, v) if c.attrib.get("type") == "boolean" else v
             continue
         if name.startswith("Language_"):
             idx = tagged.setdefault(name, {})

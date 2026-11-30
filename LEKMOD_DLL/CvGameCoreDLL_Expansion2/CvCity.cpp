@@ -2283,6 +2283,12 @@ void CvCity::doTurn()
 #ifdef LEKMOD_DEFENSE_BUILDINGS
 		// Base rate, or the defense buildings' rate (Walls 15 ... Command Bunker 50); no capital or building-defense bonus
 		int iHitsHealed = GetLekmodHealPerTurn();
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+		if (LekmodPatchLevel() < 4)
+		{
+			iHitsHealed = GetV354HealPerTurn(); // city healing is a patch 4 rule
+		}
+#endif
 #else
 		int iHitsHealed = GC.getCITY_HIT_POINTS_HEALED_PER_TURN();
 		if(isCapital() && !GET_PLAYER(getOwner()).isMinorCiv())
@@ -15927,6 +15933,35 @@ int CvCity::GetLekmodAttackRange() const
 int CvCity::GetLekmodHealPerTurn() const
 {
 	return std::max(GC.getCITY_HIT_POINTS_HEALED_PER_TURN(), GetLekmodBuildingStat(0, true));
+}
+
+// The v35.4 city healing (patch split: used below patch 4): base rate, +1 in a major civ's capital,
+// +1 per 5 building Defense (incl. a garrison's bonus and Defense per citizen)
+int CvCity::GetV354HealPerTurn()
+{
+	int iHitsHealed = GC.getCITY_HIT_POINTS_HEALED_PER_TURN();
+	if(isCapital() && !GET_PLAYER(getOwner()).isMinorCiv())
+	{
+		iHitsHealed++;
+	}
+	int iBuildingDefense = m_pCityBuildings->GetBuildingDefense();
+#if defined(LEKMOD_GARRISON_YIELD_EFFECTS)
+	if (GetGarrisonedUnit())
+	{
+		int iBonusDefense = m_pCityBuildings->GetGarrisonStrengthBonus();
+		if (iBonusDefense > 0)
+		{
+			iBuildingDefense += iBonusDefense;
+		}
+	}
+#endif
+#ifdef NQ_BUILDING_DEFENSE_FROM_CITIZENS
+	iBuildingDefense += (m_pCityBuildings->GetBuildingDefensePerCitizen() * getPopulation());
+#endif
+	iBuildingDefense *= (100 + m_pCityBuildings->GetBuildingDefenseMod());
+	iBuildingDefense /= 100;
+	iHitsHealed += iBuildingDefense / 500;
+	return iHitsHealed;
 }
 #endif
 

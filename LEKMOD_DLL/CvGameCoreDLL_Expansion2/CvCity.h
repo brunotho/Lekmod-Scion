@@ -901,6 +901,7 @@ public:
 #endif
 	int GetLekmodAttackRange() const;
 	int GetLekmodHealPerTurn() const;
+	int GetV354HealPerTurn();
 #endif
 #ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
 	bool LekmodCityHasBelief(BeliefTypes eBelief) const;

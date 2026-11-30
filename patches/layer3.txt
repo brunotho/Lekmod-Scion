@@ -1,0 +1,10 @@
+# Layer 3 = what patch 3 (0.4.0 / 1.2.0) brings: civs, strategic resources, other units, space victory.
+# NOT yet reviewed card by card; only the parts split off layer 4 so far.
+# Entries: see layer4.txt.
+
+# ---- split from layer 4: strategic resource parts of patch-4 buildings
+BUILDING_FACTORY@Building_ResourceQuantityRequirements
+BUILDING_COOPERATIVE@Building_ResourceQuantityRequirements
+BUILDING_CASTLE@Building_ResourceQuantity
+TEXT:TXT_KEY_BUILDING_FACTORY_HELP
+TEXT:TXT_KEY_BUILDING_CASTLE_HELP

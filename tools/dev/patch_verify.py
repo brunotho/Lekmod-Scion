@@ -18,18 +18,39 @@ for n in (2, 3, 4):
         types += pl.read_layer(n)[0]
 old = xmldb.load(xmldb.read_rev(xmldb.V354, pl.UNITS))
 cur = xmldb.load(xmldb.read_file(pl.UNITS))
-for db in (old, cur):
-    for r in db.get("Policies", []):
-        if r.get("PolicyBranchType") in types and r.get("Type") not in types:
-            types.append(r["Type"])
+pl.expand_types(types, (old, cur))
 built = xmldb.load(open(os.path.join(outdir, "CIV5Units.xml"), "rb").read())
-tset = set(types)
+lvl = [r for r in built.get("Defines", []) if r.get("Name") == "LEKMOD_PATCH_LEVEL"]
+if [r.get("Value") for r in lvl] != [str(patch)]:
+    print("LEKMOD_PATCH_LEVEL missing or wrong:", lvl)
+built["Defines"] = [r for r in built.get("Defines", []) if r.get("Name") != "LEKMOD_PATCH_LEVEL"]
+whole, tbl, cols = pl.split_entries(types)
+colset = {}
+for ty, c in cols:
+    colset.setdefault(ty, set()).add(c)
 bad = 0
+
+
+def strip(rows, ty_cols):
+    """rows with the column-reverted columns removed (those are compared separately)."""
+    out = []
+    for r in rows:
+        drop = ty_cols.get(r.get("Type"), set())
+        out.append({k: v for k, v in r.items() if k not in drop})
+    return out
+
+
 for t in sorted(set(old) | set(cur) | set(built)):
-    hit = lambda rows: [r for r in rows if tset & set(r.values())]
-    miss = lambda rows: [r for r in rows if not (tset & set(r.values()))]
+    tset = pl.table_set(whole, tbl, t)
+    hit = lambda rows: [r for r in rows if pl.belongs(r, tset)]
+    miss = lambda rows: [r for r in rows if not pl.belongs(r, tset)]
     if canon(hit(built.get(t, []))) != canon(hit(old.get(t, []))):
         print("REVERTED ROWS DIFFER FROM v35.4:", t); bad += 1
-    if canon(miss(built.get(t, []))) != canon(miss(cur.get(t, []))):
+    if canon(strip(miss(built.get(t, [])), colset)) != canon(strip(miss(cur.get(t, [])), colset)):
         print("OTHER ROWS CHANGED:", t); bad += 1
+    for r in built.get(t, []):
+        for c in colset.get(r.get("Type"), ()):
+            o = [x for x in old.get(t, []) if x.get("Type") == r["Type"]]
+            if o and c in o[0] and r.get(c) != o[0][c]:
+                print("COLUMN NOT REVERTED: %s %s.%s" % (t, r["Type"], c)); bad += 1
 print("ok" if not bad else "%d problems" % bad)
