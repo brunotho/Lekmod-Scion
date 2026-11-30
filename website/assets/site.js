@@ -149,25 +149,35 @@
 
   // --- Sidebar contents: the section and subsection in view are marked, the current section's list is open --
   var lastTop = null;
+  var pinned = null;
+  function pinFromHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    pinned = id ? document.getElementById(id) : null;
+    if (pinned && !pinned.hasAttribute("data-section")) pinned = null;
+  }
+  window.addEventListener("hashchange", function () { pinFromHash(); updateActive(); });
+  ["wheel", "touchmove", "keydown", "mousedown"].forEach(function (ev) {
+    window.addEventListener(ev, function (e) {
+      if (ev === "mousedown" && e.target.closest && e.target.closest("a")) return;   // clicking an entry pins it
+      pinned = null;
+    }, { passive: true });
+  });
+  pinFromHash();
   function updateActive() {
     var sections = $$("[data-section]").filter(function (s) { return !s.hidden && s.offsetParent !== null; });
     if (!sections.length) return;
     var line = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 56) + 32;
+    // in the last screen of the page the line slides down to the bottom edge, so the last sections (which can't
+    // scroll up to the header) are marked one by one in order instead of all at once at the very bottom
+    var de = document.documentElement, vh = window.innerHeight;
+    var left = de.scrollHeight - (window.scrollY + vh), range = Math.min(vh, de.scrollHeight - vh);
+    if (range > 0 && left < range) line += (vh - line) * Math.min(1, Math.max(0, 1 - left / range));
     var current = null;
     sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s; });
-    // at the bottom of the page the last sections can't scroll up to the line: the section jumped to (#anchor)
-    // counts if it is on screen, otherwise the lowest section whose top is on screen
-    var de = document.documentElement;
-    if (window.scrollY + window.innerHeight >= de.scrollHeight - 4) {
-      var hash = decodeURIComponent(location.hash.slice(1)), shown = null, jumped = null;
-      sections.forEach(function (s) {
-        var t = s.getBoundingClientRect().top;
-        if (t >= 0 && t < window.innerHeight) {
-          shown = s;
-          if (hash && (s.id === hash || s.dataset.section === hash)) jumped = s;
-        }
-      });
-      current = jumped || shown || current;
+    // a section jumped to from the contents stays marked while it is on screen, until you scroll yourself
+    if (pinned) {
+      var r = pinned.getBoundingClientRect();
+      if (r.top < vh && r.bottom > 0) current = pinned; else pinned = null;
     }
     if (!current) current = sections[0];
     var top = current.dataset.parent || current.dataset.section;
