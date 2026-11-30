@@ -155,6 +155,20 @@
     var line = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--header-h"), 10) || 56) + 32;
     var current = null;
     sections.forEach(function (s) { if (s.getBoundingClientRect().top <= line) current = s; });
+    // at the bottom of the page the last sections can't scroll up to the line: the section jumped to (#anchor)
+    // counts if it is on screen, otherwise the lowest section whose top is on screen
+    var de = document.documentElement;
+    if (window.scrollY + window.innerHeight >= de.scrollHeight - 4) {
+      var hash = decodeURIComponent(location.hash.slice(1)), shown = null, jumped = null;
+      sections.forEach(function (s) {
+        var t = s.getBoundingClientRect().top;
+        if (t >= 0 && t < window.innerHeight) {
+          shown = s;
+          if (hash && (s.id === hash || s.dataset.section === hash)) jumped = s;
+        }
+      });
+      current = jumped || shown || current;
+    }
     if (!current) current = sections[0];
     var top = current.dataset.parent || current.dataset.section;
     $$("[data-section-link]").forEach(function (a) {
