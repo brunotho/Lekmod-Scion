@@ -1,9 +1,10 @@
+<% latest = patches.select(&:released?).max_by(&:number) -%>
 <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
 <aside class="sidebar toc" id="sidebar">
   <ul>
-    <li class="toc-section" data-toc="intro"><a href="#intro" data-section-link="intro">Overview</a></li>
+    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro"><%= h patch.title %></a></li>
 <% groups.each do |group, blocks| -%>
-    <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %> <span class="count" data-count-for="<%= slug(group) %>"><%= blocks.sum { |bl| bl.cards.size } %></span></a>
+    <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %></a>
 <% subs = blocks.select(&:heading) -%>
 <% unless subs.empty? -%>
       <ul class="toc-sub">
@@ -19,27 +20,33 @@
 <% end -%>
   </ul>
 </aside>
+<div class="page-art" style="background-image: url('<%= patch.art %>')" aria-hidden="true"></div>
 <main class="content" id="changelog">
-  <nav class="patch-tabs" aria-label="Patches">
-<% patches.each do |p| -%>
-    <a class="patch-tab<%= ' released' if p.released? %>" href="<%= p.file %>"<%= ' aria-current="page"' if p.number == patch.number %>>
-      <span class="patch-name"><%= h p.label %></span> <span class="patch-version"><%= h p.version %></span>
-      <span class="patch-status"><%= p.released? ? "Released" : "Upcoming" %></span>
-    </a>
-<% end -%>
-  </nav>
   <section class="intro" id="intro" data-section="intro">
-    <h1><%= h patch.label %>: <%= h patch.title %></h1>
-    <p class="patch-meta">
-      Lekmod Scion <%= h patch.version %> · <%= h patch.status %>
-<% if patch.released? -%>
-      <a class="button" href="https://github.com/brunotho/Lekmod-Scion/releases/tag/v<%= h patch.version %>" data-tag-asset="brunotho/Lekmod-Scion" data-tag="v<%= h patch.version %>">Download <%= h patch.version %></a>
-<% else -%>
-      <span class="button disabled" aria-disabled="true" title="<%= h patch.status %>">Download <%= h patch.version %></span>
+    <aside class="releases" aria-label="Patches">
+      <h2>Releases</h2>
+      <ol>
+<% patches.each do |p| -%>
+        <li class="<%= p.released? ? 'released' : 'upcoming' %>"><a href="<%= p.file %>"<%= ' aria-current="page"' if p.number == patch.number %>>
+          <span class="rel-name"><%= h p.label %> <span class="rel-version"><%= h p.version %></span></span>
+<% unless p.released? -%>
+          <span class="rel-date"><%= h(p.long_date ? "Planned for #{p.long_date}" : "Date to be announced") %></span>
 <% end -%>
-    </p>
+        </a></li>
+<% end -%>
+      </ol>
+<% if latest -%>
+      <a class="button download" href="https://github.com/brunotho/Lekmod-Scion/releases/tag/v<%= h latest.version %>" data-tag-asset="brunotho/Lekmod-Scion" data-tag="v<%= h latest.version %>">Download <%= h latest.version %></a>
+<% end -%>
+      <input type="search" id="site-search" class="page-search" placeholder="Search this page" aria-label="Search this page">
+    </aside>
+    <p class="kicker"><%= h patch.label %> · Lekmod Scion <%= h patch.version %></p>
+    <h1><%= h patch.title %></h1>
+<% unless patch.released? -%>
+    <p class="patch-date"><%= h patch.status %></p>
+<% end -%>
 <% patch.intro.each do |para| -%>
-    <p><%= h para %></p>
+    <p class="lead"><%= h para %></p>
 <% end -%>
 <% if patch.number > 1 -%>
     <p class="patch-note">Each patch lists what it changes on top of the patches before it; all changes are compared with LEKMOD v35.4.</p>

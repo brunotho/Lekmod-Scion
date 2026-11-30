@@ -1,4 +1,4 @@
-// Page search (the search icon in the header; kept in the URL as ?q=), the sidebar contents with the
+// Page search (the field in the releases box or under the title; kept in the URL as ?q=), the sidebar contents with the
 // "you are here" marker, the phone sidebar toggle, download links and the policy tree panels.
 // Without JavaScript every page still shows everything.
 (function () {
@@ -227,8 +227,8 @@
     });
   });
 
-  // Close the phone page menu when clicking elsewhere.
+  // Close the header's arrow menu when clicking elsewhere.
   document.addEventListener("click", function (e) {
-    $$(".page-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
+    $$(".more-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
   });
 })();

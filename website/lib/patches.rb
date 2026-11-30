@@ -21,10 +21,20 @@ module Patches
       "Patch #{number}"
     end
 
-    # "Released 2027-01-15", "Planned for 2027-02-12" or "Release date to be announced"
+    # "26 December 2026"
+    def long_date
+      d = parsed_date
+      d && "#{d.day} #{d.strftime('%B %Y')}"
+    end
+
+    # released patches show no date (user, 2026-11-30); upcoming ones their planned date
     def status
-      return "Released #{date}" if released?
-      parsed_date ? "Planned for #{date}" : "Release date to be announced"
+      return "Released" if released?
+      parsed_date ? "Planned for #{long_date}" : "Release date to be announced"
+    end
+
+    def art
+      "assets/art/patch-#{number}.jpg"
     end
   end
 

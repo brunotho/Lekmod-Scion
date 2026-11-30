@@ -33,12 +33,15 @@ end.parse!
 
 module Helpers
   MOD_RELEASES = "https://github.com/brunotho/Lekmod-Scion/releases/latest".freeze
+  # header: the main pages in the middle, the rest behind the arrow menu on the right (user, 2026-11-30)
   PAGES = [
     ["index.html", "Changelog"],
-    ["civilopedia.html", "Civilopedia"],
     ["install.html", "Installation"],
-    ["credits.html", "Credits"],
+    ["civilopedia.html", "Civilopedia"],
+  ].freeze
+  MORE_PAGES = [
     ["history.html", "History"],
+    ["credits.html", "Credits"],
   ].freeze
 
   def h(text)
