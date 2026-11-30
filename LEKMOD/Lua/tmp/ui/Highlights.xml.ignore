@@ -33,8 +33,8 @@
 	<!-- round 12 (user): Lek Options colour choice for the city's tiles (CityView.lua LekmodTileStylePrefix); white = LekmodVacant* -->
 	<style name="LekmodTilesBlueFill" type="FilledHex" width="1" color="150,215,255,45"/>
 	<style name="LekmodTilesBlueOutline" type="SplineBorder" width="7" texture="hex_contour1.dds" color="150,215,255,180"/>
-	<style name="LekmodTilesPurpleFill" type="FilledHex" width="1" color="215,170,255,50"/>
-	<style name="LekmodTilesPurpleOutline" type="SplineBorder" width="7" texture="hex_contour1.dds" color="215,170,255,180"/>
+	<style name="LekmodTilesBrownFill" type="FilledHex" width="1" color="90,55,25,75"/>
+	<style name="LekmodTilesBrownOutline" type="SplineBorder" width="7" texture="hex_contour1.dds" color="90,55,25,210"/>
 	<style name="LekmodCityOwnTilesLift" type="FilledHex" width="1" color="255,250,225,45"/>
 	<!-- round 6 (user's pick): fills have hard hex edges next to the soft empire border, so only one soft spline line around
 	     the city's own tiles, thinner than the empire border and in a colour no civ border has by default -->

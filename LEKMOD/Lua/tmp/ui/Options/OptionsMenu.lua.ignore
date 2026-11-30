@@ -123,8 +123,8 @@ if Controls.LekmodKeyboardPullDown ~= nil then
     end )
 end
 
--- LEKMOD (2026-11-30): colour of the city screen's tile marking (0 white, 1 light blue, 2 light purple)
-local g_LekmodTileColorNames = { [0] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE", [1] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE", [2] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_PURPLE" }
+-- LEKMOD (2026-11-30): colour of the city screen's tile marking (0 white, 1 light blue, 2 dark brown)
+local g_LekmodTileColorNames = { [0] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE", [1] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE", [2] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BROWN" }
 g_LekmodTileColor = 0
 function LekmodShowTileColor()
     if Controls.LekmodTileColorPullDown ~= nil then
@@ -164,13 +164,16 @@ g_LekmodUiPieces = {
 }
 function LekmodApplyBaseUiState()
     local bBase = Controls.LekmodBaseUICheckbox:IsChecked()
-    local ids = { "LekmodTopBarCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox" }
+    local ids = { "LekmodTopBarCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox", "LekmodTileColorPullDown" }
     for _, entry in ipairs( g_LekmodUiPieces ) do
         table.insert( ids, entry[2] )
     end
     for _, id in ipairs( ids ) do
         Controls[id]:SetDisabled( bBase )
         Controls[id]:SetAlpha( bBase and 0.5 or 1 )
+    end
+    if Controls.LekmodTileColorLabel ~= nil then
+        Controls.LekmodTileColorLabel:SetAlpha( bBase and 0.5 or 1 )   -- the colour list's label (a label can't be disabled)
     end
 end
 Controls.LekmodBaseUICheckbox:RegisterCheckHandler( function() LekmodApplyBaseUiState() end )

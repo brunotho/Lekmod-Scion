@@ -317,7 +317,7 @@
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityProdCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityTilesCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" />
         <Container Anchor="R,C" Size="350,30">
-            <Label Anchor="L,C" Offset="30,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_TILE_COLOR" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT"/>
+            <Label ID="LekmodTileColorLabel" Anchor="L,C" Offset="30,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_TILE_COLOR" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT"/>
             <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" ID="LekmodTileColorPullDown"/>
         </Container>
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTechTreeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE_TT" />
