@@ -115,3 +115,6 @@ CIRCUMNAVIGATE_GOLD
 
 # ---- naval rework: the Ship of the Line class for everyone (England's unit moves into it)
 UNITCLASS_SHIP_OF_THE_LINE
+
+# ---- coastal trade: the v35.4 sea route +100% comes back below patch 2 (code: LekmodPatchLevel in CvTradeClasses)
+DOMAIN_SEA@TradeConnections_DomainYieldModifiers

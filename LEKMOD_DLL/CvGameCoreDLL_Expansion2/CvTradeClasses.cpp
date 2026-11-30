@@ -747,6 +747,10 @@ int CvGameTrade::GetDomainModifierTimes100(DomainTypes eDomain)
 {
 #ifdef LEKMOD_TRADE_COASTAL_ORIGIN_BONUS
 	// Sea routes no longer get a flat bonus; coastal origin cities do (CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100)
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+	if (LekmodPatchLevel() < 2) // coastal trade is a patch 2 rule: before it, the v35.4 sea route bonus
+		return (eDomain == DOMAIN_SEA) ? 100 : 0;
+#endif
 	eDomain;
 	return 0;
 #else
@@ -2960,7 +2964,11 @@ int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConn
 	{
 		CvPlot* pCoastalOriginPlot = GC.getMap().plot(kTradeConnection.m_iOriginX, kTradeConnection.m_iOriginY);
 		CvCity* pCoastalOriginCity = pCoastalOriginPlot ? pCoastalOriginPlot->getPlotCity() : NULL;
-		if (pCoastalOriginCity != NULL && pCoastalOriginCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+		if (pCoastalOriginCity != NULL && pCoastalOriginCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+			&& LekmodPatchLevel() >= 2 // coastal trade is a patch 2 rule
+#endif
+			)
 		{
 			iCoastalBonus = (kTradeConnection.m_eDomain == DOMAIN_LAND) ? LEKMOD_TRADE_COASTAL_ORIGIN_BONUS_LAND : LEKMOD_TRADE_COASTAL_ORIGIN_BONUS;
 		}
@@ -2985,7 +2993,11 @@ int CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100(const TradeConne
 				iModifier = pTradeCityPlot->isRiver() ? 25 : 0;
 #ifdef LEKMOD_SPECS_2026_10_27
 			// coastal cities don't get the river bonus (they have the coastal one instead)
-			if (pTradeCity && pTradeCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN()))
+			if (pTradeCity && pTradeCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+				&& LekmodPatchLevel() >= 2 // coastal trade is a patch 2 rule
+#endif
+				)
 				iModifier = 0;
 #endif
 		}
@@ -4715,6 +4727,9 @@ bool CvPlayerTrade::PlunderTradeRoute(int iTradeConnectionID)
 	int iPlunderGoldValue = 100;
 #ifdef LEKMOD_TRADE_COASTAL_ORIGIN_BONUS
 	// Plundering a Caravan or a Cargo Ship gives the same 100 Gold
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+	if (LekmodPatchLevel() >= 2)
+#endif
 	iDomainModifier = 0;
 #endif
 	iPlunderGoldValue *= 100 + iDomainModifier;

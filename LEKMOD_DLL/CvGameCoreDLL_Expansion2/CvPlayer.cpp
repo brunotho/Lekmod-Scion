@@ -30855,7 +30855,11 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 #ifdef LEKMOD_POLICY_REWORK
 		// not before the resource's tech; CvTeam::processTech adds it then
 		const TechTypes eRevealTech = (TechTypes)GC.getResourceInfo((ResourceTypes)i)->getTechReveal();
-		if (eRevealTech != NO_TECH && !GET_TEAM(getTeam()).GetTeamTechs()->HasTech(eRevealTech))
+		if (eRevealTech != NO_TECH && !GET_TEAM(getTeam()).GetTeamTechs()->HasTech(eRevealTech)
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+			&& LekmodPatchLevel() >= 3 // a patch 3 rule (CvTeam::processTech checks the same)
+#endif
+			)
 			iAmount = 0;
 #endif
 		if (iAmount != 0)

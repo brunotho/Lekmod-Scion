@@ -10032,6 +10032,13 @@ inline int LekmodPatchLevel()
 	}
 	return s_iLevel;
 }
+#ifdef LEKMOD_REPAIR_FLEET_HP
+// Great Admiral Repair Fleet: LEKMOD_REPAIR_FLEET_HP from patch 2 on, a full heal before (v35.4)
+inline int LekmodRepairFleetHP()
+{
+	return (LekmodPatchLevel() >= 2) ? LEKMOD_REPAIR_FLEET_HP : 100000;
+}
+#endif
 #endif
 
 #ifdef AUI_MINIDUMPS

@@ -6800,7 +6800,12 @@ void CvTeam::testCircumnavigated()
 #ifdef LEKMOD_CIRCUMNAVIGATION_GOLD
 		// First team to circumnavigate gets gold; every major civ gets a notification
 		int iGold = GC.getCIRCUMNAVIGATE_GOLD();
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+		const int iLekmodCircPlayers = (LekmodPatchLevel() >= 2) ? MAX_MAJOR_CIVS : 0; // a patch 2 rule
+		for(int iI = 0; iI < iLekmodCircPlayers; iI++)
+#else
 		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
+#endif
 		{
 			CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iI);
 			if(!kPlayer.isAlive())
@@ -6859,7 +6864,12 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 
 #ifdef LEKMOD_POLICY_REWORK
 	// resources from adopted policies that waited for this tech (oil)
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+	const int iLekmodNumWaitingResources = (LekmodPatchLevel() >= 3) ? GC.getNumResourceInfos() : 0; // a patch 3 rule
+	for (int iResource = 0; iResource < iLekmodNumWaitingResources; iResource++)
+#else
 	for (int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
+#endif
 	{
 		CvResourceInfo* pkResource = GC.getResourceInfo((ResourceTypes)iResource);
 		if (pkResource == NULL || pkResource->getTechReveal() != eTech)

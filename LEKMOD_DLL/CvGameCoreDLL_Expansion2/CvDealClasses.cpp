@@ -349,6 +349,9 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 #ifdef LEKMOD_WAR_DEALS_NEED_PEACE
 	// At war between major civs, only a deal that makes peace is possible
 	if (eItem != TRADE_ITEM_PEACE_TREATY && !pFromTeam->isMinorCiv() && !pToTeam->isMinorCiv() && !pFromPlayer->isBarbarian() && !pToPlayer->isBarbarian()
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+		&& LekmodPatchLevel() >= 3 // a patch 3 rule (with Start at War)
+#endif
 		&& pFromTeam->isAtWar(eToTeam) && !IsPeaceTreatyTrade(ePlayer) && !IsPeaceTreatyTrade(eToPlayer))
 		return false;
 #endif

@@ -494,6 +494,9 @@ bool CvUnitMovement::IsSlowedByZOC(const CvUnit* pUnit, const CvPlot* pFromPlot,
 #ifdef LEKMOD_CITADEL_NAVAL_ZOC
 				// An enemy Citadel (improvement that damages adjacent enemies) exerts ZoC on naval units, like a city
 				if (unit_domain_type == DOMAIN_SEA && pAdjPlot->getImprovementType() != NO_IMPROVEMENT && !pAdjPlot->IsImprovementPillaged()
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+					&& LekmodPatchLevel() >= 3 // a patch 3 rule (Great General and Citadel)
+#endif
 					&& (pAdjPlot->isRevealed(pUnit->getTeam()) || pUnit->plot() == pFromPlot))
 				{
 					CvImprovementEntry* pkCitadel = GC.getImprovementInfo(pAdjPlot->getImprovementType());
@@ -554,7 +557,11 @@ bool CvUnitMovement::IsSlowedByZOC(const CvUnit* pUnit, const CvPlot* pFromPlot,
 							// this is valid
 #ifdef LEKMOD_NO_NAVAL_ZOC_VS_LAND
 							// Ships only exert ZoC on land units that move on open water (embarked); never on land or walk-water
-							if(loop_unit_domain_type == DOMAIN_SEA && unit_domain_type && pToPlot->isWater() && !pToPlot->IsAllowsWalkWater())
+							if(loop_unit_domain_type == DOMAIN_SEA && unit_domain_type && ((pToPlot->isWater() && !pToPlot->IsAllowsWalkWater())
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+								|| LekmodPatchLevel() < 2 // a patch 2 rule: before it, ships exert ZoC on land units everywhere (v35.4)
+#endif
+								))
 #else
 							if(loop_unit_domain_type == DOMAIN_SEA && unit_domain_type)
 #endif

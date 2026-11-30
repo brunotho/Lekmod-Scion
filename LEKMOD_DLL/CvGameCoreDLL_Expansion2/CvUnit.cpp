@@ -8156,7 +8156,11 @@ bool CvUnit::canRebase(const CvPlot* /*pPlot*/) const
 
 #ifdef LEKMOD_FAST_HAND_NUKE_REBASE
 	// Nuclear units may not rebase in the second half of the turn timer (fast hand)
-	if (GetNukeDamageLevel() != -1 && LekmodIsFastHandSecondHalf())
+	if (GetNukeDamageLevel() != -1 && LekmodIsFastHandSecondHalf()
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+		&& LekmodPatchLevel() >= 3 // a patch 3 rule
+#endif
+		)
 	{
 		return false;
 	}
@@ -10323,7 +10327,7 @@ bool CvUnit::repairFleet()
 		if (pUnit->getOwner() == getOwner() && (pUnit->isEmbarked() || pUnit->getDomainType() == DOMAIN_SEA))
 		{
 #ifdef LEKMOD_REPAIR_FLEET_HP
-			pUnit->changeDamage(-std::min(pUnit->getDamage(), LEKMOD_REPAIR_FLEET_HP));
+			pUnit->changeDamage(-std::min(pUnit->getDamage(), LekmodRepairFleetHP()));
 #else
 			pUnit->changeDamage(-pUnit->getDamage());
 #endif
@@ -10343,7 +10347,7 @@ bool CvUnit::repairFleet()
 				if (pUnit->getOwner() == getOwner() && (pUnit->isEmbarked() || pUnit->getDomainType() == DOMAIN_SEA))
 				{
 #ifdef LEKMOD_REPAIR_FLEET_HP
-					pUnit->changeDamage(-std::min(pUnit->getDamage(), LEKMOD_REPAIR_FLEET_HP));
+					pUnit->changeDamage(-std::min(pUnit->getDamage(), LekmodRepairFleetHP()));
 #else
 					pUnit->changeDamage(-pUnit->getDamage());
 #endif
@@ -15457,7 +15461,11 @@ int CvUnit::GetMaxDefenseStrength(const CvCombatInfo& kInfo, CvCombatModifierLis
 	}
 #ifdef LEKMOD_POST_CHANGES
 	// ranged units defend against ranged attacks with their Ranged Strength, ships too (the base game kept ships on melee Strength)
-	else if (bRangedAttack && iBaseRangedCombat > 0)
+	else if (bRangedAttack && iBaseRangedCombat > 0
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+		&& (getDomainType() != DOMAIN_SEA || LekmodPatchLevel() >= 2) // ships: a patch 2 rule
+#endif
+		)
 #else
 	else if (bRangedAttack && getDomainType() != DOMAIN_SEA && iBaseRangedCombat > 0)
 #endif
@@ -15733,6 +15741,10 @@ int CvUnit::GetEmbarkedUnitDefense() const
 	// Embarked defense = 40% of the unit's highest combat strength (melee or ranged)
 	const int iBaseCombat = m_iBaseCombat;
 	iRtnValue = std::max(iBaseCombat, GetBaseRangedCombatStrength()) * 40;
+#ifdef LEKMOD_PATCH_LEVEL_SWITCH
+	if (LekmodPatchLevel() < 2) // a patch 2 rule: before it, the era's fixed value (v35.4)
+		iRtnValue = GC.getEraInfo(GET_PLAYER(m_eOwner).GetCurrentEra())->getEmbarkedUnitDefense() * 100;
+#endif
 
 	iModifier = GetEmbarkDefensiveModifier();
 	if(iModifier > 0)

@@ -173,6 +173,18 @@ function LekmodBuildInfoLine( manager, text, help )
 end
 
 -- Settings both modes share, then what differs (from the spec "MODE: tournament/casual")
+-- Topic patch of the loaded mod data (Defines.LEKMOD_PATCH_LEVEL, written by tools/dev/patch_layers.py; missing = 4)
+function LekmodPatchLevel()
+	local iLevel = 4;
+	for row in GameInfo.Defines{ Name = "LEKMOD_PATCH_LEVEL" } do
+		iLevel = tonumber( row.Value ) or 4;
+	end
+	if iLevel < 1 or iLevel > 4 then
+		iLevel = 4;
+	end
+	return iLevel;
+end
+
 function LekmodApplyModePreset( bCasual )
 	if not CanEditGameOptions() then
 		return;
@@ -272,7 +284,11 @@ function LekmodApplyModePreset( bCasual )
 
 	-- What differs
 	PreGame.SetGameOption( "GAMEOPTION_DISABLE_CHAT", not bCasual );
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WAR_START", not bCasual );
+	-- Start at War and no strategic trading come with patch 3 (patch split)
+	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WAR_START", not bCasual and LekmodPatchLevel() >= 3 );
+	if LekmodPatchLevel() < 3 then
+		PreGame.SetGameOption( "GAMEOPTION_DISABLE_STRATEGIC_TRADING", false );
+	end
 	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WONDER_TIE_NEITHER", not bCasual );
 	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WONDER_TIE_BOTH", bCasual );
 
