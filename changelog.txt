@@ -172,7 +172,7 @@ ALHAMBRA (BUILDING_ALHAMBRA)
 ----------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Added: 3 Great Work slots (empty); each filled one gives +10% Culture in the city; its slots are locked (see Great Works)
+- Added: 3 Great Work slots (empty); each filled one gives +10% Culture in the city; its slots are locked (see Locked Great Work Slots)
 - Removed: +20% Culture in the city
 - DLL: Building_GreatWorkFilledYields.Modifier (CvCity::getBaseYieldRateModifier, tooltip line "Great Works in wonders")
 
@@ -180,7 +180,7 @@ FORBIDDEN PALACE (BUILDING_FORBIDDEN_PALACE)
 --------------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Added: 5 Great Work slots (empty); all 5 filled: +9 Science, +9 Culture, +9 Gold and +9 Tourism on the city tile; its slots are locked (see Great Works)
+- Added: 5 Great Work slots (empty); all 5 filled: +9 Science, +9 Culture, +9 Gold and +9 Tourism on the city tile; its slots are locked (see Locked Great Work Slots)
 - DLL: Building_GreatWorkFilledYields.CityTile (CvPlot::calculateYield; the city tile refreshes when a slot changes); the Great Works screen got a fifth wonder slot
 
 IDEOLOGY TENETS AND POLICY COSTS (LEKMOD_CIV_FLAG_IDEOLOGY_COST_PENALTY)
@@ -2056,6 +2056,7 @@ Patch: 3
   - limited sight
   - cannot melee attack
   - need 10 Aluminum (was 1)
+- Added: the Hubble Space Telescope: Spaceship Parts built in any of your cities start with 15 XP
 - Added: they can earn promotions: Mobility I, II and III (+1 movement each; II and III are new and only for spaceship parts) and Armor Plating I, II and III; level II of either line unlocks Repair and Nuke Resistance
 - Note: the spec's "may not move in the first 3 seconds of the turn" is left out (user, 2026-10-10: turn time is each computer's own clock, so it could desync)
 - Dev: the first version gave the parts a second CombatLimit column, which made the game drop CIV5Units.xml and crash at "Play Now"; fixed
@@ -2780,7 +2781,7 @@ GREAT LIBRARY (BUILDING_GREAT_LIBRARY)
 --------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Removed: its own Science
+- Removed: its 3 Science
 - Changed: +2 Culture (was +1)
 - Changed: each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 
@@ -2796,7 +2797,7 @@ WORLD WONDER CULTURE
 Tags: world wonders, wonders
 Patch: 1
 - Removed: the +1 Culture of every world wonder that had exactly 1 (except Stonehenge and the Great Library): Pyramids, Mausoleum of Halicarnassus, Great Lighthouse, Hanging Gardens, Terracotta Army, Oracle, Petra, Great Wall, Colossus, Chichen Itza, Althing, Alhambra, Sistine Chapel, Forbidden Palace, Leaning Tower of Pisa, Himeji Castle, Porcelain Tower, Taj Mahal, Big Ben, Brandenburg Gate, Eiffel Tower, Statue of Liberty, Kremlin, Pentagon
-- Removed: the +2 Culture of France's own Eiffel Tower too (user, 2026-11-28)
+- Dev: France's own Eiffel Tower lost its +2 Culture too (user, 2026-11-28)
 - Dev: New Specs 22 (2026-11-28); Building_YieldChanges deletes in the "New Specs 22" block at the end of CIV5Units.xml
 
 STATUE OF ZEUS (BUILDING_STATUE_ZEUS)
@@ -2814,6 +2815,7 @@ HANGING GARDENS (BUILDING_HANGING_GARDEN)
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Changed: 2 slots, both filled: +2 Food
+- Added: its slots are locked (see Locked Great Work Slots)
 
 COLOSSUS (BUILDING_COLOSSUS)
 ----------------------------
@@ -2821,6 +2823,7 @@ Tags: world wonders, tourism, wonders
 Patch: 1
 - Changed: costs 250 (like the Oracle, was 185)
 - Changed: 1 slot, filled: +4 Gold
+- Added: its slot is locked (see Locked Great Work Slots)
 - Added: when built, +30 Influence with the closest coastal city-state you are at peace with
 
 GREAT MOSQUE OF DJENNE (BUILDING_MOSQUE_OF_DJENNE)
@@ -2844,7 +2847,7 @@ Tags: world wonders, tourism, wonders
 Patch: 1
 - Removed: the free Temple and its Faith
 - Changed: 3 empty Great Work slots; all filled: +10 Faith
-- Added: its slots are locked (see Great Works)
+- Added: its slots are locked (see Locked Great Work Slots)
 
 NOTRE DAME (BUILDING_NOTRE_DAME)
 --------------------------------
@@ -2866,7 +2869,7 @@ Tags: world wonders, tourism, wonders
 Patch: 1
 - Changed: +20% Culture in all cities (was 25%)
 - Changed: Great Works in it yield double
-- Added: its slots are locked (see Great Works)
+- Added: its slots are locked (see Locked Great Work Slots)
 
 RED FORT (BUILDING_RED_FORT)
 ----------------------------
@@ -2945,8 +2948,7 @@ It keeps +100% Production toward Spaceship Parts.
 - Changed: costs 1100 (was 837)
 - Changed: 5 Scientist points (was 3)
 - Removed: its Science and the free Recycling Center
-- Added: Spaceship Parts built in any of your cities start with 15 XP
-- Dev: tooltip line in the Barracks style, "+15 XP for Spaceship Parts." (user, 2026-11-26)
+- Dev: its +15 XP for Spaceship Parts comes with patch 3 (Spaceship Parts card), when the parts are military units (user, 2026-11-30); tooltip line in the Barracks style, "+15 XP for Spaceship Parts." (user, 2026-11-26)
 - DLL: Building_LekmodGlobalUnitCombatFreeExperiences (LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS; adds to the player-wide per-unit-type XP that policies use)
 
 ARSENAL OF VENICE (BUILDING_ARSENAL_OF_VENICE)

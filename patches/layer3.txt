@@ -21,6 +21,8 @@ BUILDING_IRONWORKS
 BUILDING_URANIUM_MAPPING_PROJECT
 BUILDING_BOMB_SHELTER
 PROJECT_APOLLO_PROGRAM
+# Hubble: +15 XP for Spaceship Parts only once they are military units (XP on civilian parts might break things)
+BUILDING_HUBBLE@Building_LekmodGlobalUnitCombatFreeExperiences
 BUILDING_LEKMOD_APOLLO
 # ---- tiles and resources / STRATEGIC RESOURCE NODE SIZES
 RESOURCE_ALUMINUM.AmountMajor

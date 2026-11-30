@@ -4,6 +4,7 @@ Writes patches/texts_patch<P>.xml (Replace rows, appended by patch_layers.py bui
 - patch 3: unique Castles and Walls lose the patch-4 lines (healing, adjacent damage, Hill/Mountain strength; the
   v35.4 Walls give +5 City Strength and +50 HP); unique Mints/Forges lose the patch-4 Mountain yield line.
 - patch 2: the Cothon: the patch-2 Lighthouse effects with its v35.4 bonus (+1 Food, +1 Production).
+- patches 1-2: the Hubble Space Telescope without the +15 XP for Spaceship Parts (patch 3, with military parts).
 Usage: python tools/dev/split_texts.py
 """
 import os, re, sys
@@ -21,7 +22,7 @@ def main():
     n = xmldb.load(xmldb.read_file(pl.UNITS))
     texts = {r["Tag"]: r.get("Text", "") for r in xmldb.load(xmldb.read_file(pl.TEXTS))["Language_en_US"]}
     helps = {r["Type"]: r.get("Help") for r in n["Buildings"]}
-    out = {2: {}, 3: {}}
+    out = {1: {}, 2: {}, 3: {}}
 
     def put(p, b, fn):
         tag = helps[b]
@@ -41,6 +42,8 @@ def main():
     put(2, "BUILDING_COTHON", lambda s: s.replace(" Costs less. Can also be built in a city next to a lake.", "")
         .replace("[NEWLINE][NEWLINE]In addition:[NEWLINE]",
                  "[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE]"))
+    for p in (1, 2):
+        put(p, "BUILDING_HUBBLE", lambda s: s.replace("[NEWLINE]+15 XP for Spaceship Parts.", ""))
     for p, rows in out.items():
         body = "".join('\t\t<Replace Tag="%s">\n\t\t\t<Text>%s</Text>\n\t\t</Replace>\n' % (t, pl.esc(x)) for t, x in sorted(rows.items()))
         open(os.path.join(pl.LAYER_DIR, "texts_patch%d.xml" % p), "w", encoding="utf-8", newline="\n").write(
