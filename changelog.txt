@@ -1192,7 +1192,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   - Oil 18 / 8 (was 7 / 4)
   - Aluminum 24 / 12 (was 8 / 3)
   - Uranium 6 / 2 (was 2 / 1)
-- Added: {Defense Buildings} Castle (and unique replacements): provides 3 Horses, +3 Defense if the city is next to a Mountain, the city heals 20 HP per turn
+- Added: {Castle: Horses} Castle and its unique replacements provide 3 Horses
 - Removed: {Caravansary} Caravansary and its unique replacements no longer provide 2 Horses
 - Added: {Ironworks} Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
 - Changed: {Industrial Buildings} Oil Refinery:
@@ -1235,7 +1235,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Changed: {Strategic Resource Requirements} Giant Death Robot: 3 Uranium and 6 Aluminum (was 1 Uranium)
 - Changed: {Strategic Resource Requirements} Nuclear Missile: 7 Uranium (was 2)
 - Changed: {Strategic Resource Requirements} unique units follow their base unit, except those that needed nothing while their base unit did (e.g. Mohawk Warrior, Maccabee, War Chariot, Japanese Zero): they still need nothing
-- Changed: {Building Costs and Maintenance} Factory: costs 260 (was 241; the Faith cost with Work Ethic too), needs 2 Coal (was 1) and 1 Iron
+- Changed: {Factory: Coal and Iron} Factory needs 2 Coal (was 1) and 1 Iron
 - Changed: {Industrial Buildings} Spaceship Factory: cost 241 -> 300, needs 10 Aluminum (was 1), 20 Gold maintenance (was 3), no longer +3 Production on the building, +90% Production towards spaceship parts (was +100%), +30% towards air units; at most 2 per player
 - Changed: {Industrial Buildings} Nuclear Plant:
   - needs 2 Uranium (was 1)
@@ -2127,7 +2127,8 @@ Patch: 4
   - +1 Defense if the city is on a Hill, +1 Defense if the city is next to a Mountain
   - enemy units next to the city take 10 damage at the start of their turn, like next to a Citadel (the two do not stack)
   - the city heals 15 HP per turn
-- Added: Castle (and unique replacements): provides 3 Horses, +3 Defense if the city is next to a Mountain, the city heals 20 HP per turn
+- Added: Castle (and unique replacements): +3 Defense if the city is next to a Mountain, the city heals 20 HP per turn
+- Dev: its 3 Horses come with patch 3 (card Castle: Horses)
 - Changed: Arsenal:
   - needs Chemistry (was Metallurgy)
   - +15% Production towards gunpowder and siege units
@@ -2164,7 +2165,8 @@ Patch: 4
   - costs 285 (was 335)
   - 5 Gold maintenance (was 2)
   - needs Radio (was Refrigeration)
-- Changed: Factory: costs 260 (was 241; the Faith cost with Work Ethic too), needs 2 Coal (was 1) and 1 Iron
+- Changed: Factory: costs 260 (was 241; the Faith cost with Work Ethic too)
+- Dev: its Coal and Iron needs come with patch 3 (card Factory: Coal and Iron)
 - Changed: Prussian Factory: costs 195 (was 180; Faith 156, was 144); unlike the Factory it needs no Coal or Iron
 - Changed: Chilean Cooperative: costs 260 (was 241; Faith too), needs 2 Coal (was 1) and 1 Iron
 - Note: the Swiss Ski Resort (Stadium replacement) keeps its cost
@@ -2209,6 +2211,20 @@ Tags: buildings
 Subsection: Buildings
 Patch: 4
 - Added: Snow +3 Science
+
+CASTLE: HORSES (BUILDING_CASTLE)
+--------------------------------
+Tags: buildings
+Subsection: Buildings
+Patch: 3
+- Added: Castle and its unique replacements provide 3 Horses
+
+FACTORY: COAL AND IRON (BUILDING_FACTORY)
+-----------------------------------------
+Tags: buildings
+Subsection: Buildings
+Patch: 3
+- Changed: Factory needs 2 Coal (was 1) and 1 Iron
 
 CARAVANSARY (BUILDING_CARAVANSARY)
 ----------------------------------
