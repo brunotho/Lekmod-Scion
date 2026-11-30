@@ -27,7 +27,8 @@ module CivilopediaSnapshots
   # the inputs of a snapshot: the Override files, the layers, the build tool
   def input_hash
     files = [File.join(ROOT, "LEKMOD", "Override", "CIV5Units.xml"), File.join(ROOT, "LEKMOD", "Override", "CIV5Units_Mongol.xml")] +
-            Dir[File.join(ROOT, "patches", "*")].sort + [File.join(ROOT, "tools", "dev", "patch_layers.py")]
+            Dir[File.join(ROOT, "patches", "*")].sort.reject { |f| f.end_with?(".dds") } +   # menu pictures don't matter
+            [File.join(ROOT, "tools", "dev", "patch_layers.py")]
     d = Digest::SHA256.new
     files.each { |f| d << File.basename(f) << File.binread(f).gsub("\r\n", "\n") }
     d.hexdigest
