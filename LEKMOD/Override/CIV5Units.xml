@@ -49347,15 +49347,15 @@
 	<Buildings>
 		<Update>
 			<Where Type="BUILDING_ARTIST_HOUSE"/>
-			<Set Help="TXT_KEY_LEKMOD_WORSHIP_HOUSE_HELP" WorshipHouse="true" FaithCost="188" Happiness="-1" GoldMaintenance="0"/>
+			<Set Help="TXT_KEY_LEKMOD_WORSHIP_HOUSE_HELP" WorshipHouse="true" FaithCost="150" Happiness="-1" GoldMaintenance="0"/>
 		</Update>
 		<Update>
 			<Where Type="BUILDING_WRITER_HOUSE"/>
-			<Set Help="TXT_KEY_LEKMOD_WORSHIP_HOUSE_HELP" WorshipHouse="true" FaithCost="188" Happiness="1" GoldMaintenance="4"/>
+			<Set Help="TXT_KEY_LEKMOD_WORSHIP_HOUSE_HELP" WorshipHouse="true" FaithCost="150" Happiness="1" GoldMaintenance="4"/>
 		</Update>
 		<Update>
 			<Where Type="BUILDING_MUSIC_HOUSE"/>
-			<Set SpecialistCount="0" Help="TXT_KEY_LEKMOD_WORSHIP_HOUSE_HELP" WorshipHouse="true" FaithCost="188" Happiness="0" GoldMaintenance="0"/>
+			<Set SpecialistCount="0" Help="TXT_KEY_LEKMOD_WORSHIP_HOUSE_HELP" WorshipHouse="true" FaithCost="150" Happiness="0" GoldMaintenance="0"/>
 		</Update>
 	</Buildings>
 	<Building_YieldChanges>

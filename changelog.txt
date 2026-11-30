@@ -2398,7 +2398,7 @@ HOUSES OF WORSHIP (BELIEF_HOUSES_OF_WORSHIP)
 --------------------------------------------
 Tags: religion, buildings
 Subsection: Reformation beliefs
-- Now: lets you buy an Art Hall, a Writing Auditorium and a Vocal Chamber with Faith: 120 each (100 with Organized Religion)
+- Now: lets you buy an Art Hall, a Writing Auditorium and a Vocal Chamber with Faith: 100 each (80 with Organized Religion)
 - Now: the first house in a city gives +4 Culture, the second +2, the third none
 - Now: Art Hall: +2 Production, -1 Happiness
 - Now: Writing Auditorium: +2 Science, +1 Happiness, 4 Gold maintenance
