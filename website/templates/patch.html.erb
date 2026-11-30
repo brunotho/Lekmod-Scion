@@ -2,7 +2,7 @@
 <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
 <aside class="sidebar toc" id="sidebar">
   <ul>
-    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro"><%= h patch.title %></a></li>
+    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro">Lekmod Scion <%= h patch.version %></a></li>
 <% groups.each do |group, blocks| -%>
     <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %></a>
 <% if TOC_CARDS.include?(group) -%>
