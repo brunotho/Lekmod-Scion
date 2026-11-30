@@ -171,9 +171,11 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 }
 .releases h2 { margin: 0 0 8px; font-family: var(--ui-font); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
 .releases ol { list-style: none; margin: 0 0 14px; padding: 0; }
-.releases li a { display: block; padding: 5px 0 5px 10px; border-left: 2px solid transparent; text-decoration: none; line-height: 1.25; }
-.releases li a:hover .rel-name { text-decoration: underline; }
+.releases li a { display: block; padding: 5px 0 5px 10px; border-left: 2px solid transparent; text-decoration: none; line-height: 1.25; color: var(--muted); }
+/* hover like the header items: the muted name turns to text colour, no underline */
+.releases li a:hover, .releases li a[aria-current="page"] { color: var(--text); }
 .releases li a[aria-current="page"] { border-left-color: var(--accent); }
+.releases li a[aria-current="page"] .rel-name { font-weight: 600; }
 .releases li.upcoming a { opacity: 0.55; }
 .releases li.upcoming a:hover, .releases li.upcoming a[aria-current="page"] { opacity: 0.85; }
 .rel-name { display: block; font-size: 1rem; }
