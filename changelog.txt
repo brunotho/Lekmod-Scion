@@ -1866,10 +1866,11 @@ Patch: 1
   - Modern: Foreign Legion 185 (was 180); Anti-Tank Rifle 200 (was 201); Great War Bomber, Great War Infantry and Triplane 225 (was 221); Submarine 250 (was 241); Landship and Machine Gun 270 (was 261); Anti-Aircraft Gun, Carrier, Destroyer and Infantry 300 (was 281)
   - Atomic: Anti-Tank Gun 250 (was 241); Bomber and Fighter 300 (was 281); Bazooka, Marine, Paratrooper and Tank 315 (was 301); Helicopter Gunship, Mobile SAM and Rocket Artillery 350 (was 341)
   - Information: Mechanized Infantry 315 (was 301); Heavy Cruiser 325 (was 311); Nuclear Submarine and XCOM Squad 350 (was 341); Jet Fighter 380 (was 361)
-- Changed: every unit, building and wonder from the Modern Era on costs a round number: the nearest 5 (10 from 1000), or the nearest 50 (100 from 1000) when that is at most 10 away, e.g. spaceship parts 1000, Cristo Redentor 800 (the numbers here are already rounded)
+- Changed: costs from the Modern Era on (units, buildings, wonders) are rounded to clean numbers, also the ones listed above; a few earlier odd costs were tidied the same way (201 to 200, 241 to 240)
+- Dev: (user, 2026-11-30) players get the principle only; before: every unit, building and wonder from the Modern Era on costs a round number: the nearest 5 (10 from 1000), or the nearest 50 (100 from 1000) when that is at most 10 away, e.g. spaceship parts 1000, Cristo Redentor 800
 - Dev: Information-era standard costs 221 / 488 / 567 / 473 / 536 (Units Updates in the 2026-10-09 cost block; the Desert Falcon row itself); Faith costs unchanged
 - Dev: (user, 2026-11-27) rounding: the shown quick cost (Cost x 67 / 100, cut) to the nearest 5 (10 from 1000), then to the nearest 50 (100 from 1000) when at most 10 away (user: "clean where close"); Cost set to the smallest value giving it; 77 units and buildings by their tech's era (units without a tech by their base unit's), block "New Specs 19" at the end of CIV5Units.xml, after every other cost change
-- Changed: items that cost 241 now cost 240 (Hospital, Stock Exchange) and items that cost 201 now cost 200 (Arsenal, Museum, Public School, Military Academy, Police Station, Hagia Sophia, Borobudur, Chichen Itza, Althing, Machu Picchu, Huey Teocalli, Tim Horton's and the Colorado)
+- Dev: items that cost 241 now cost 240 (Hospital, Stock Exchange) and items that cost 201 now cost 200 (Arsenal, Museum, Public School, Military Academy, Police Station, Hagia Sophia, Borobudur, Chichen Itza, Althing, Machu Picchu, Huey Teocalli, Tim Horton's and the Colorado)
 - Dev: 2026-11-29 (user): Cost 360 -> 359 and 300 -> 299 in a block at the very end of CIV5Units.xml
 
 MARINES AND EXPEDITIONARY FORCE (UNIT_MARINE, UNIT_EXPEDITIONARY_FORCE)
