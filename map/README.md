@@ -32,7 +32,9 @@ the DLC once from the front end (toggling an optional DLC) to rescan; not done h
 
 `include()` finds files by bare name anywhere under `Assets`, so the copies in `Assets/Maps/Lekmap Scion/` and the
 files in the mod folder are found alike (they are byte for byte the same). An old standalone download
-(`Assets/Maps/Lekmap Scion 0.1.8` etc.) has the same file names with older content: players must delete it (install page).
+(`Assets/Maps/Lekmap Scion 0.1.8` etc.) has the same file names with older content: since 2026-11-29 the DLL deletes
+those files (`LekmodRemoveOtherCopies`, exact names only; all of 0.1.8's file names are still ours), so players don't
+need to (install page). Older downloads with other file names (the Rosebranch era) would stay; none are released any more.
 
 ## Releases
 
