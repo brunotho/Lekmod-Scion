@@ -453,7 +453,7 @@
 		<ScrollPanel Anchor="L,T" Size="680,429" Offset="250,118" Vertical="1" ID="ScrollPanel" >
 			<Stack ID="HotkeysStack" Anchor="L,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
-			<ScrollBar  Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="392" />
+			<ScrollBar  ID="LekmodHotkeyScrollBar" Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="392" />
 			<UpButton   Offset="0,0"  Anchor="R,T" AnchorSide="O,I" Style="ScrollBarUp" />
 			<DownButton Offset="0,1"  Anchor="R,B" AnchorSide="O,I" Style="ScrollBarDown" />
 		</ScrollPanel>

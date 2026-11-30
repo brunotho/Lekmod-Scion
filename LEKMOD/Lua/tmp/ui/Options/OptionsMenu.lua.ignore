@@ -491,18 +491,24 @@ end
 
 -------------------------------------------------
 -------------------------------------------------
--- LEKMOD (2026-11-28): the window grows with the screen (up to 120 px), so the Lek Options interface column only
+-- LEKMOD (2026-11-28): the window grows with the screen (up to 170 px; 120 until 2026-11-30, user: +50), so the Lek Options interface column only
 -- needs its scroll bar on small screens
 function LekmodSizeOptionsWindow()
     if Controls.LekmodOptionsFrame == nil then
         return;
     end
     local _, screenY = UIManager:GetScreenSizeVal();
-    local extra = math.max( 0, math.min( 120, screenY - 100 - 658 ) );	-- 200 was too tall (user, 2026-11-28)
+    local extra = math.max( 0, math.min( 170, screenY - 100 - 658 ) );	-- 200 was too tall (user, 2026-11-28); 170 since 2026-11-30
     Controls.LekmodOptionsFrame:SetSizeY( 658 + extra );
     if Controls.LekmodInterfaceScroll ~= nil then
         Controls.LekmodInterfaceScroll:SetSizeY( 440 + extra );
         Controls.LekmodInterfaceScrollBar:SetSizeY( 404 + extra );
+    end
+    -- the Hotkeys list uses the extra height too
+    if Controls.ScrollPanel ~= nil and Controls.LekmodHotkeyScrollBar ~= nil then
+        Controls.HotkeysPanel:SetSizeY( 550 + extra );
+        Controls.ScrollPanel:SetSizeY( 429 + extra );
+        Controls.LekmodHotkeyScrollBar:SetSizeY( 392 + extra );
     end
 end
 LekmodSizeOptionsWindow();
