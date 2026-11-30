@@ -25300,6 +25300,11 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 		end
 	end
 	local function lek_fish_freq_keep_total(baseFreq, nCoast, nLakeK, nLakeF)
+		-- Global fish rate x0.85 (user, 2026-11-30: slightly too many fish). Fish placed next to
+		-- capitals (LekPlaceFishNearStart) are not affected.
+		if type(baseFreq) == "number" then
+			baseFreq = baseFreq / 0.85;
+		end
 		if type(baseFreq) ~= "number" or baseFreq < 1 then
 			return baseFreq;
 		end
@@ -25566,8 +25571,16 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	
 	local resources_to_place = {
 	{self.maize_ID, 1, 100, 1, 2} };
+	-- One maize budget (user, 2026-11-30): as many as Lekmap 5.2 placed on flat plains alone
+	-- (one per 35 flat plains), spread over flat and hill plains. Hill maize used to come on top.
 	local maize_plots = GetShuffledCopyOfTable(AssignStartingPlots.LekMergePlotIndexLists(self.plains_flat_no_feature, self.plains_hills_open_list));
-	self:ProcessResourceList(35 * bonus_multiplier, 3, maize_plots, resources_to_place)
+	local iMaizeFlat = LekHBPlotListLen(self.plains_flat_no_feature or {});
+	local iMaizeFreq = 35 * bonus_multiplier;
+	if iMaizeFlat > 0 and #maize_plots > iMaizeFlat then
+		iMaizeFreq = iMaizeFreq * #maize_plots / iMaizeFlat;
+	end
+	print("### LekMaize flat=" .. tostring(iMaizeFlat) .. " flat+hills=" .. tostring(#maize_plots) .. " freq=" .. tostring(iMaizeFreq));
+	self:ProcessResourceList(iMaizeFreq, 3, maize_plots, resources_to_place)
 	
 	
 end
