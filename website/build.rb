@@ -272,7 +272,8 @@ groups = groups.map do |g, list|
   # ("Main changes" for the rest when its siblings are only the minor ones, else "Other")
   if merged.size == 1
     # a named group (Pantheons, a policy tree) keeps its name even alone (user, 2026-11-30); "Other" doesn't
-    merged[0].heading = nil if [nil, "Other"].include?(merged[0].heading)
+    # ... unless it only repeats the section's name (user, 2026-12-01: a lone "Buildings" under Buildings)
+    merged[0].heading = nil if [nil, "Other"].include?(merged[0].heading) || merged[0].heading.to_s.casecmp?(g.to_s)
   else
     majors = merged.reject(&:minor)
     if majors.size == 1 && [nil, "Other"].include?(majors[0].heading)
