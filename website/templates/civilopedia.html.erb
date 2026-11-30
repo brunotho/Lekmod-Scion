@@ -1,6 +1,7 @@
 <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
 <aside class="sidebar toc toc-collapsible" id="sidebar">
   <ul>
+    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro">Civilopedia</a></li>
     <li class="toc-section" data-toc="policies"><a href="#policies" data-section-link="policies">Policies</a>
       <ul class="toc-sub">
 <% trees.each do |tree| -%>
@@ -26,7 +27,7 @@
 </aside>
 <div class="page-art" style="background-image: url('<%= asset("assets/art/civilopedia.jpg") %>')" aria-hidden="true"></div>
 <main class="content" id="civilopedia">
-  <h1>Civilopedia</h1>
+  <h1 id="intro" data-section="intro">Civilopedia</h1>
   <p class="lead">Policies, civilizations and religious beliefs as they are in <%= h patch.label %> (Lekmod Scion <%= h patch.version %><%= patch.released? ? "" : ", upcoming" %>).</p>
   <nav class="pedia-patches" aria-label="Patch">
 <% patches.each do |p| -%>

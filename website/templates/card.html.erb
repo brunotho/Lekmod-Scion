@@ -1,6 +1,6 @@
 <% tree = card.group == "policies" && policy_trees[card.name] -%>
 <% picture = card.entries.flat_map(&:lines).find { |l| l[:kind] == "Picture" } -%>
-    <article class="card<%= ' minor' if card.minor %><%= ' has-tree' if tree || picture %>" data-tags="<%= h card.tags.join('|') %>" data-search="<%= h card.search_text %>">
+    <article id="<%= card_anchor(card) %>"<% if TOC_CARDS.include?(card.group) %> data-section="<%= card_anchor(card) %>" data-parent="<%= slug(card.group) %>"<% end %> class="card<%= ' minor' if card.minor %><%= ' has-tree' if tree || picture %>" data-tags="<%= h card.tags.join('|') %>" data-search="<%= h card.search_text %>">
 <% if tree || picture -%>
       <div class="card-main">
 <% end -%>

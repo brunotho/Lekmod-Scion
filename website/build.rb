@@ -46,6 +46,23 @@ module Helpers
     ["credits.html", "Credits"],
   ].freeze
 
+  # Sections whose cards are listed one by one in the contents column, without sub-headings in the page
+  # (user, 2026-11-30: World Congress)
+  TOC_CARDS = ["world congress"].freeze
+  SMALL_WORDS = %w[a an and as at but by for in of on or the to vs].freeze
+
+  def card_anchor(card)
+    slug("card " + card.name)
+  end
+
+  # "WORLD CONGRESS: NEW PROPOSALS" in World Congress -> "New Proposals"
+  def card_toc_label(card, group)
+    name = card.name.sub(/\s*\(NEW\)\s*\z/, "")
+    name = name.sub(/\A#{Regexp.escape(group)}\s*:?\s*/i, "") unless name.casecmp?(group)
+    name = name.empty? ? card.name : name
+    name.downcase.split(/(\s+|-)/).each_with_index.map { |w, i| i.zero? || !SMALL_WORDS.include?(w) ? w.sub(/\A[a-z]/, &:upcase) : w }.join
+  end
+
   # an asset's URL with a version tag from its content, so browsers load a changed file instead of a cached one
   def asset(path)
     file = File.join(SITE, path)

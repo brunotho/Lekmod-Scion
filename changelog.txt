@@ -492,7 +492,7 @@ Patch: 2
 DISCIPLINE (NEW) (PROMOTION_DISCIPLINE)
 ---------------------------------------
 Tags: promotions, policies
-Patch: 2
+Patch: 1
 - New: PROMOTION_DISCIPLINE
   | +50% Experience gained (non-air units).
   - granted by policies, never offered as a pick
@@ -991,7 +991,7 @@ Patch: 1
 - Added: the EUI features players missed most, in our own screens: growth and production numbers on city banners, turns on the Great People meters, aircraft shown around their city or carrier
 - Added: hovering another civilization's city banner shows the strategic and luxury resources on the city's tiles (green: connected, red: not) and a summary of that civilization: era, number of technologies, policies per branch, population, Happiness (once it has an ideology), cities, World Wonders by name, Gold and Gold per turn
 - Added: the city screen lists specialist buildings grouped by specialist (Engineer, Merchant, Scientist, Writer, Artist, Musician), then by name; a slot's tooltip shows what the specialist adds after the city's modifiers
-- Added: each building in the city screen shows what it adds to the city's yields (e.g. +3.3 Science), counted by the game itself with all of Lekmod's building bonuses and the city's modifiers (part of the "City screen: specialists" setting)
+- Added: each building in the city screen shows what it adds to the city's yields (part of the "City screen: specialists" setting)
 - Changed: with the "City screen: specialists" setting, the city screen's building list leaves out the Great Work slots to make room for the yields; the Great Works screen shows them
 - Dev: LEK_UiCityScreen (CityView: g_LekmodSpecialistOrder, LekmodFmtYield); user 2026-11-28; faint specialists in empty slots (alpha 0.3, then 0.15, then inside a light ring) were dropped again on 2026-11-29 (user: the colors were off; base slots, the grouping is enough)
 - DLL: LEKMOD_BUILDING_YIELD_DISPLAY: CvCity::LekmodGetBuildingYieldTimes100 (flat sources as processBuilding adds them, conditional yields via GetLekmodConditionalBuildingYield(..., eOnlyBuilding), per population; x city modifier + the building's own % on the rest of the city, EUI's formula); Lua city:LekmodGetBuildingYieldTimes100; label LekmodBuildingYields in both CityView layouts (user 2026-11-29; specialists and Great Works in the building not counted, they show on their slots)
@@ -1030,7 +1030,7 @@ Tags: ui, promotions
 Patch: 1
 - Added: promotion templates: a small panel holds two templates of up to 4 promotions per unit type (Armor, Gun, Melee, ...); it shows the selected unit's type, and a dropdown switches to any other type, also without a selected unit
 - Added: "+ New template" picks the promotions in order, as for a fresh unit (only those the type can reach, so civ-only lines such as Prussia's appear only for that civ's units)
-- Added: one click on a template (or Shift+1 / Shift+2, shown next to it) gives the selected unit its promotions, as many as its experience allows; promotions it already has (e.g. Drill I from the Alhambra) or can't take are skipped
+- Added: one click on a template (or Shift+1 / Shift+2, shown next to it) gives the selected unit its promotions, as many as its experience allows; promotions it already has or can't take are skipped
 - Added: the Auto column marks the template every new unit of that type you train, buy or receive from a City-State gets right away, as many promotions as its experience allows; promotions earned later are always picked by hand
 - Added: the panel opens by itself when the selected unit can pick a promotion and its type has no Auto template; Alt+T or Map Options > Promotion templates keep it open (every game starts with it closed)
 - Added: templates are kept on your computer and carry over to every game; which template is Auto belongs to the game (saved with it) and every new game starts with Auto off
@@ -1306,11 +1306,6 @@ Patch: 3
 - Changed: Trebuchet unlocked at Guilds instead of Physics (the Korean Hwacha still needs Physics)
 - Changed: the Wealth process (production into gold) unlocked at Banking instead of Guilds
 - Changed: Mobile Tactics no longer needs Ecology (only Nuclear Fission)
-- Changed: Academies get +4 Science at Scientific Theory (was +2)
-- Removed: Fishing Boats no longer get +1 Gold at Compass
-- Changed: embarked units have 2 movement from Sailing on (the +1 moved from Optics to Sailing)
-- Dev: the Optics tooltip claimed it allows embarking (Sailing does)
-- Changed: building a road takes 1 turn once you know Railroad (was 2 turns)
 - Changed: Nuclear Fusion needs Mobile Tactics instead of Satellites, so Satellites (Spaceship Cockpit, Hubble) is an optional end of the tree; Nuclear Fusion sits one row higher, level with Advanced Ballistics
 - Added: Future Tech: each one gives +20% combat strength to all units and +20% Food, Production, Gold, Culture and Tourism in all cities (it stacks)
 - Dev: new define FUTURE_TECH_BONUS_PERCENT (20); LEKMOD_FUTURE_TECH_BONUS in CvUnit::GetGenericMaxStrengthModifier(kInfo) and CvCity::getBaseYieldRateModifier; CvPlayer::GetFutureTechBonusModifier counts the team's repeat-tech count
@@ -1338,6 +1333,14 @@ Weight: minor
 Patch: 1
 - Added: City-State banners show who has pledged to protect them
 - Added: City-State banners show the icons of their quests for you, with the quest list as a tooltip
+
+ROADS AT RAILROAD (BUILD_ROAD)
+-----------------------------
+Tags: game mechanics
+Weight: minor
+Patch: 1
+- Changed: building a road takes 1 turn once you know Railroad (was 2 turns)
+- Dev: moved from the Tech Tree card (patch 3), whose other lines ship in patch 3 (Build_TechTimeChanges is not in a layer)
 
 WORKER TURNS REMAINING
 ----------------------
@@ -1457,6 +1460,8 @@ EMBARKED UNIT DEFENSE
 Tags: game mechanics, combat, naval
 Patch: 2
 - Changed: embarked units defend with 40% of their highest combat strength (melee or ranged), instead of a fixed value per era
+- Changed: embarked units have 2 movement from Sailing on (the +1 moved from Optics to Sailing)
+- Dev: the Optics tooltip claimed it allows embarking (Sailing does)
 - Dev: CvUnit::GetEmbarkedUnitDefense = max(melee, ranged) * 40%, then EmbarkDefenseModifier
 
 AMPHIBIOUS LINE (NEW) (PROMOTION_AMPHIBIOUS_1/2/3)
@@ -1664,7 +1669,7 @@ Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical 
 GLUTTON (NEW) (PROMOTION_GLUTTON)
 ---------------------------------
 Tags: promotions, ruins
-Patch: 2
+Patch: 1
 - New: PROMOTION_GLUTTON
   | This unit overindulged on ancient provisions.[NEWLINE]-30% [ICON_STRENGTH] Combat Strength.[NEWLINE]Lost on upgrade.
   - given by the food ruin
@@ -1749,6 +1754,7 @@ Patch: 2
 - Changed: Crab: Fishing Boats +1 Food (no longer +1 Gold); unimproved stays +1 Food +1 Gold
 - Changed: Coral: unimproved +1 Gold +1 Faith (was +2 Gold); Fishing Boats +2 Gold +1 Faith (was +1 Gold +1 Faith +1 Food)
 - Changed: Pearls: unimproved +2 Gold (was +1 Gold); Fishing Boats +2 Gold +1 Culture (was +1 Gold +1 Culture +1 Food)
+- Removed: Fishing Boats no longer get +1 Gold at Compass
 - Dev: Civilopedia pages for Coast, Lakes and Atolls show the current yields
 - Note: the spec gave Coral no unimproved Gold; it keeps 1 by the luxury minimum rule. Lakes: the lake bonus went 2 -> 1 Food so they stay at 3 (user rule)
 
@@ -1916,7 +1922,9 @@ ACADEMY (IMPROVEMENT_ACADEMY)
 -----------------------------
 Tags: tiles and resources
 Patch: 2
-- Removed: Academy: +2 Science with Atomic Theory
+- Changed: Academy:
+  - +4 Science at Scientific Theory (was +2)
+  - no longer: +2 Science with Atomic Theory
 
 GREAT MERCHANT: CUSTOMS HOUSE (IMPROVEMENT_CUSTOMS_HOUSE)
 ---------------------------------------------------------
@@ -2056,7 +2064,7 @@ Patch: 3
 SPEARMAN AND PIKEMAN (PROMOTION_ANTI_MOUNTED_SPEAR)
 ---------------------------------------------------
 Tags: units, combat, promotions
-Patch: 3
+Patch: 2
 - Changed: Spearman, Pikeman and their unique replacements: +33% vs Mounted units (was +50%)
 - Changed: vs Mounted Ranged units: +66% when attacking, +33% when defending (was +50% both)
 - Note: Landsknecht, Tercio and the Siamese War Elephant keep the old +50% Bonus vs Mounted; the Sarissophoros keeps its +100%

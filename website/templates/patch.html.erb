@@ -5,6 +5,13 @@
     <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro"><%= h patch.title %></a></li>
 <% groups.each do |group, blocks| -%>
     <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %></a>
+<% if TOC_CARDS.include?(group) -%>
+      <ul class="toc-sub">
+<% blocks.flat_map(&:cards).each do |card| -%>
+        <li><a href="#<%= card_anchor(card) %>" data-section-link="<%= card_anchor(card) %>"><%= h card_toc_label(card, tag_label(group)) %></a></li>
+<% end -%>
+      </ul>
+<% else -%>
 <% subs = blocks.select(&:heading) -%>
 <% unless subs.empty? -%>
       <ul class="toc-sub">
@@ -12,6 +19,7 @@
         <li><a href="#<%= slug(group + ' ' + bl.heading) %>" data-section-link="<%= slug(group + ' ' + bl.heading) %>"><%= h bl.heading %></a></li>
 <% end -%>
       </ul>
+<% end -%>
 <% end -%>
     </li>
 <% end -%>

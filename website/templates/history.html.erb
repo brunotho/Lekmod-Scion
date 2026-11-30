@@ -1,13 +1,14 @@
 <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Sections</button>
 <aside class="sidebar toc" id="sidebar">
   <ul>
+    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro">History</a></li>
 <% groups.each do |group, blocks| -%>
     <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %> <span class="count" data-count-for="<%= slug(group) %>"><%= blocks.sum { |bl| bl.cards.size } %></span></a></li>
 <% end -%>
   </ul>
 </aside>
 <main class="content" id="history">
-  <h1>History</h1>
+  <h1 id="intro" data-section="intro">History</h1>
   <p class="lead">Every change across all patches and releases. Pick two versions to see what changed between them, filter by topic, or search.</p>
   <form class="controls" id="controls" onsubmit="return false">
     <div class="versions">
