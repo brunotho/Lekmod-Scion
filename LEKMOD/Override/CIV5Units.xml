@@ -49698,7 +49698,7 @@
 		<Row>
 			<BuildingType>BUILDING_COLOSSUS</BuildingType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>4</Yield>
+			<Yield>5</Yield>
 			<PerSlot>false</PerSlot>
 			<PerEra>false</PerEra>
 		</Row>
@@ -204608,7 +204608,7 @@
 		</Row>
 		-->
 	</Technologies> 
-	<!-- LEKMOD: power creep counterbalance. Tech cost +1% Classical, +1.5% Medieval, +2% Renaissance, +3.5% Industrial, +5% Modern, +8% Atomic, +11% Information -->
+	<!-- LEKMOD: power creep counterbalance. Tech cost +1% Classical, +1.5% Medieval, +2% Renaissance, +3.5% Industrial, +5% Modern, +8% Atomic, +8% Information (11% until 2026-11-30, user) -->
 	<Technologies>
 		<Update>
 			<Where Type="TECH_OPTICS"/>
@@ -204836,55 +204836,55 @@
 		</Update>
 		<Update>
 			<Where Type="TECH_TELECOM"/>
-			<Set Cost="8974"/>
+			<Set Cost="8732"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_MOBILE_TACTICS"/>
-			<Set Cost="8974"/>
+			<Set Cost="8732"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_ADVANCED_BALLISTICS"/>
-			<Set Cost="8974"/>
+			<Set Cost="8732"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_SATELLITES"/>
-			<Set Cost="8974"/>
+			<Set Cost="8732"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_ROBOTICS"/>
-			<Set Cost="8974"/>
+			<Set Cost="8732"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_LASERS"/>
-			<Set Cost="8974"/>
+			<Set Cost="8732"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_INTERNET"/>
-			<Set Cost="10256"/>
+			<Set Cost="9979"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_GLOBALIZATION"/>
-			<Set Cost="10256"/>
+			<Set Cost="9979"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_PARTICLE_PHYSICS"/>
-			<Set Cost="10256"/>
+			<Set Cost="9979"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_NUCLEAR_FUSION"/>
-			<Set Cost="10256"/>
+			<Set Cost="9979"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_NANOTECHNOLOGY"/>
-			<Set Cost="10256"/>
+			<Set Cost="9979"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_STEALTH"/>
-			<Set Cost="10256"/>
+			<Set Cost="9979"/>
 		</Update>
 		<Update>
 			<Where Type="TECH_FUTURE_TECH"/>
-			<Set Cost="11655"/>
+			<Set Cost="11340"/>
 		</Update>
 	</Technologies>
 	<!-- LEKMOD: World Congress: no Delegates from Diplomats (Globalization keeps its own +1) -->
@@ -292341,6 +292341,17 @@
 	<Buildings>
 		<Update>
 			<Where Type="BUILDING_COLOSSUS"/>
+			<Set LekmodLockedGreatWorkSlots="true"/>
+		</Update>
+	</Buildings>
+	<!-- LEKMOD (2026-11-30, user): Cristo Redentor and CN Tower locked too -->
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_CRISTO_REDENTOR"/>
+			<Set LekmodLockedGreatWorkSlots="true"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_CN_TOWER"/>
 			<Set LekmodLockedGreatWorkSlots="true"/>
 		</Update>
 	</Buildings>

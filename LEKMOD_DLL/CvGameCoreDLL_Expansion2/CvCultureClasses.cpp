@@ -195,10 +195,14 @@ CvString CvGameCulture::GetGreatWorkTooltip(int iIndex, PlayerTypes eOwner) cons
 	}
 	szTooltip += GET_PLAYER(pWork->m_ePlayer).getCivilizationShortDescription();
 	szTooltip += "[NEWLINE]";
+#if defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
+	szTooltip += strYearString;
+#else
 	szTooltip += GC.getEraInfo(pWork->m_eEra)->GetDescription();
 	szTooltip += " (";
 	szTooltip += strYearString;
 	szTooltip += ")";
+#endif
 	szTooltip += "[NEWLINE]";
 	CvString cultureString;
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS) // some of this is useful
@@ -350,10 +354,14 @@ CvString CvGameCulture::GetGreatWorkEra(int iIndex) const
 		GC.getGame().getStartYear(),
 		GC.getGame().getGameSpeedType());
 
+#if defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
+	szEra += strYearString;
+#else
 	szEra += GC.getEraInfo(pWork->m_eEra)->GetDescription();
 	szEra += " (";
 	szEra += strYearString;
 	szEra += ")";
+#endif
 
 	return szEra;
 }
@@ -364,7 +372,9 @@ CvString CvGameCulture::GetGreatWorkEraAbbreviation(int iIndex) const
 	CvString szEra = "";
 
 	const CvGreatWork *pWork = &m_CurrentGreatWorks[iIndex];
+#if !defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
 	szEra = GC.getEraInfo(pWork->m_eEra)->getAbbreviation();
+#endif
 
 	return szEra;	
 }
@@ -375,7 +385,9 @@ CvString CvGameCulture::GetGreatWorkEraShort(int iIndex) const
 	CvString szEra = "";
 
 	const CvGreatWork *pWork = &m_CurrentGreatWorks[iIndex];
+#if !defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
 	szEra = GC.getEraInfo(pWork->m_eEra)->getShortDesc();
+#endif
 
 	return szEra;	
 }

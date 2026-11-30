@@ -144555,7 +144555,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CN_TOWER_HELP"> 
 			<Text>
-				All cities receive +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE]Provides a free Broadcast Tower in the city.[NEWLINE][NEWLINE][ICON_GREAT_WORK] All 3 Great Work slots filled: +50% [ICON_TOURISM] Tourism toward civs with territory within 10 tiles of this city.
+				All cities receive +1 [ICON_CITIZEN] Population and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE]Provides a free Broadcast Tower in the city.[NEWLINE][NEWLINE][ICON_GREAT_WORK] All 3 Great Work slots filled: +50% [ICON_TOURISM] Tourism toward civs with territory within 10 tiles of this city.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CN_TOWER_QUOTE"> 
@@ -144575,7 +144575,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_COLOSSUS_HELP"> 
 			<Text>
-				Must be built on the coast.[NEWLINE]+1 trade route slot, and a Cargo Ship appears.[NEWLINE]Trade routes other civs send to this city give you +2 [ICON_GOLD] Gold and their owner +1 [ICON_GOLD] Gold.[NEWLINE]When built: +30 [ICON_INFLUENCE] Influence with the closest coastal city-state you are at peace with.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Great Work slot filled: +4 [ICON_GOLD] Gold.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.
+				Must be built on the coast.[NEWLINE]+1 trade route slot, and a Cargo Ship appears.[NEWLINE]Trade routes other civs send to this city give you +2 [ICON_GOLD] Gold and their owner +1 [ICON_GOLD] Gold.[NEWLINE]When built: +30 [ICON_INFLUENCE] Influence with the closest coastal city-state you are at peace with.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Great Work slot filled: +5 [ICON_GOLD] Gold.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_COLOSSUS_QUOTE"> 
@@ -144600,7 +144600,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_CRISTO_REDENTOR_HELP"> 
 			<Text>
-				[ICON_CULTURE] Culture cost of new Policies -15%.[NEWLINE][NEWLINE][ICON_GREAT_WORK] All 3 Great Work slots filled: +40 [ICON_PEACE] Faith.
+				[ICON_CULTURE] Culture cost of new Policies -15%.[NEWLINE][NEWLINE][ICON_GREAT_WORK] All 3 Great Work slots filled: +40 [ICON_PEACE] Faith.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_EIFFELTOWER_DESC"> 

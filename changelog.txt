@@ -1328,9 +1328,10 @@ TECHNOLOGY COSTS
 ----------------
 Tags: game mechanics
 Patch: 1
-- Changed: technology cost +1% Classical, +1.5% Medieval, +2% Renaissance, +3.5% Industrial, +5% Modern, +8% Atomic, +11% Information era (Ancient unchanged)
+- Changed: technology cost +1% Classical, +1.5% Medieval, +2% Renaissance, +3.5% Industrial, +5% Modern, +8% Atomic, +8% Information era (Ancient unchanged)
 - Changed: Astronomy and Navigation cost less despite the era increase: Astronomy 479 (was 522), Navigation 707 (was 770), before the cost per city
 - Dev: per-tech Cost updates after the Technologies table in CIV5Units.xml; later per-tech changes (e.g. Astronomy/Navigation) must edit those values
+- Dev: (user, 2026-11-30) Information era +8% (was +11% during development): standard costs 8732 / 9979 / 11340
 
 CITY-STATE BANNER ICONS
 -----------------------
@@ -2721,10 +2722,10 @@ Patch: 1
 - Now: every great work slot accepts any Great Work: Writing, Art, Music and Artifacts alike
 - Now: a great work gives 2 Culture and no Tourism by itself; Tourism comes from buildings and policies
 - Now: many World Wonders have Great Work slots with effects of their own, e.g. the Hagia Sophia gives +10 Faith once all 3 of its slots are filled (all of them under Tourism Wonders below)
-- Now: every great work is labelled with an era: a Writer's, Artist's or Musician's work the era its owner was in when it was made, an Artifact the era of the event its dig site remembers (a battle, a razed or captured city, a cleared barbarian camp); the label has no effect on yields or Tourism
-- Removed: theming bonuses (the only thing a great work's era mattered for), and the 2 Tourism each great work gave
+- Removed: theming bonuses, the 2 Tourism each great work gave, and the era shown on each great work (it only mattered for theming)
 - Note: when a captured city's great work building is destroyed, its great works already moved to free slots of the new owner (base game); with one slot type they find any free slot
 - DLL: LEKMOD_GENERIC_GREAT_WORKS (AI no longer rearranges great works; the Royal Library's free work uses its own slot type)
+- DLL: LEKMOD_NO_GREAT_WORK_ERA_LABEL (user, 2026-11-30): the great work tooltip shows only the year; Game.GetGreatWorkEraShort/Abbreviation return an empty text (Culture Overview); the era is still stored, and dig sites still use theirs (Ancient sites can offer a Landmark)
 
 TOURISM AND INFLUENCE (LEKMOD_NO_PUBLIC_OPINION)
 ------------------------------------------------
@@ -2763,7 +2764,7 @@ Patch: 1
 - Changed: {Great Library} each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 - Added: {Statue of Zeus} 1 Great Work slot that comes filled
 - Changed: {Hanging Gardens} 2 slots, both filled: +2 Food
-- Changed: {Colossus} 1 slot, filled: +4 Gold
+- Changed: {Colossus} 1 slot, filled: +5 Gold
 - Changed: {Great Mosque of Djenne} 3 slots, 1 comes filled; all filled: +10 Tourism
 - Changed: {Parthenon} 2 slots, 1 comes filled; both filled: +3 Culture
 - Changed: {Hagia Sophia} 3 empty Great Work slots; all filled: +10 Faith
@@ -2787,12 +2788,12 @@ LOCKED GREAT WORK SLOTS (LEKMOD_LOCKED_GREAT_WORK_SLOTS)
 --------------------------------------------------------
 Tags: tourism, wonders
 Patch: 1
-- Added: a Great Work placed in the Hanging Gardens, the Colossus, Hagia Sophia, the Alhambra, the Sistine Chapel or the Forbidden Palace can't be moved out again
+- Added: a Great Work placed in the Hanging Gardens, the Colossus, Hagia Sophia, the Alhambra, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
 - Added: the Great Works screen marks these slots with a padlock
 - Added: a new Great Work goes into one of them only when no other slot is free in any of your cities
 - Dev: 2026-10-28 (user): the padlock also shows on empty locked slots, which say so in their tooltip
 - Dev: (user, 2026-11-05) moved out of the Great Works card, which now introduces the rules; "it can't be offered for a swap either" dropped from the player line (still true in game)
-- Dev: (user, 2026-11-26) no "(NEW)" in the title, like the other Tourism cards; Hanging Gardens and Colossus locked too
+- Dev: (user, 2026-11-26) no "(NEW)" in the title, like the other Tourism cards; Hanging Gardens and Colossus locked too; (user, 2026-11-30) Cristo Redentor and CN Tower too
 - Note: when a captured duplicate wonder is destroyed (same-turn rule "Both"), its great works still move to free slots of the new owner
 - DLL: Buildings.LekmodLockedGreatWorkSlots (CvGameCulture::MoveGreatWorks, ResponseSetSwappableGreatWork); LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST: two passes in CvCityBuildings::GetNextAvailableGreatWorkSlot and CvPlayerCulture::GetClosestAvailableGreatWorkSlot
 
@@ -2850,7 +2851,7 @@ COLOSSUS (BUILDING_COLOSSUS)
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Changed: costs 250 (like the Oracle, was 185)
-- Changed: 1 slot, filled: +4 Gold
+- Changed: 1 slot, filled: +5 Gold
 - Added: its slot is locked (see Locked Great Work Slots)
 - Added: when built, +30 Influence with the closest coastal city-state you are at peace with
 
@@ -2925,12 +2926,14 @@ CRISTO REDENTOR (BUILDING_CRISTO_REDENTOR)
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Changed: 3 slots; all filled: +40 Faith
+- Added: its slots are locked (see Locked Great Work Slots)
 
 CN TOWER (BUILDING_CN_TOWER)
 ----------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Changed: 3 slots; all filled: +50% Tourism toward civs with territory within 10 tiles of the city
+- Added: its slots are locked (see Locked Great Work Slots)
 
 GREAT LIGHTHOUSE (BUILDING_GREAT_LIGHTHOUSE)
 --------------------------------------------
