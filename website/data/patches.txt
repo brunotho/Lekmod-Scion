@@ -10,29 +10,24 @@
 
 ## 1
 version: 0.2.0
-date:
+date: 2026-11-30
 title: Map, interface, tourism, World Congress, City-States
-The first patch brings Lekmap Scion and the interface overhaul, the reworked late game and everything around it.
-Tourism now works through Great Works in any slot and wonders with their own Great Work effects; Cultural and Diplomatic victory, the World Congress, spies and diplomats are reworked, and the ideologies have new tenets.
-City-States get new types and eight special City-States with their own abilities; world wonders, technology and production costs are rebalanced, and many rules are simpler for multiplayer (no forced picks, fixed deal durations).
+Patch 1.0.0 (0.2.0 during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
 
 ## 2
 version: 0.3.0
-date:
+date: 2026-12-26
 title: Coast, navy, promotions, tile yields
-The second patch is about the sea and the map's tiles: Caravans and Cargo Ships are equal, the Lighthouse and Seaport are reworked, and Expansionism replaces Exploration.
-The navy gets new upgrade paths, the Quinquereme, the Ship of the Line for everyone, the Dreadnought and the Rowboat; many promotions are new or reworked.
-Sea resources, luxuries and natural wonders yield differently, and the coastal pantheons, the Great Admiral and the Drydock change with them.
+Patch 1.1.0 (0.3.0 during development) brings with it a rework of the coast: equal Caravans and Cargo Ships, a reworked Lighthouse and Seaport, and Expansionism in place of Exploration; new naval upgrade paths with the Quinquereme, the Ship of the Line for everyone, the Dreadnought and the Rowboat; new and reworked promotions; and new yields for sea resources, luxuries and natural wonders, with the coastal pantheons, the Great Admiral and the Drydock adjusted to match.
 
 ## 3
 version: 0.4.0
-date:
+date: 2027-01-15
 title: Civilizations, strategic resources, units, space
-The third patch reworks the civilizations, the strategic resource economy (bigger deposits, units and buildings that need more) and the remaining units.
-The space race changes with it: spaceship parts are military units, and the Bomb Shelter protects units from nukes. Strategic resources can no longer be traded, and major civilizations start at war with no peace before turn 20.
+Patch 1.2.0 (0.4.0 during development) brings with it reworks to the civilizations; a new strategic resource economy (bigger deposits, units and buildings that need more of them, no trading of strategic resources); changes to the remaining units; a reworked space race, with spaceship parts as military units and the Bomb Shelter protecting units from nukes; and a start at war between major civilizations, with no peace before turn 20.
 
 ## 4
 version: 0.5.0
-date:
+date: 2027-02-01
 title: Policy trees, religion, buildings, city defense
-The fourth patch completes the set: the remaining policy trees (Tradition, Liberty, Honor, Piety, Patronage, Commerce, Rationalism), the religious beliefs, the remaining buildings, and city strength and healing together with the defense buildings.
+Patch 1.3.0 (0.5.0 during development) completes the set with reworks to the remaining policy trees (Tradition, Liberty, Honor, Piety, Patronage, Commerce, Rationalism); changes to the religious beliefs and the remaining buildings; and reworked city strength and healing together with the defense buildings.
