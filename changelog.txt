@@ -496,6 +496,8 @@ Patch: 1
 - New: PROMOTION_DISCIPLINE
   | +50% Experience gained (non-air units).
   - granted by policies, never offered as a pick
+- Changed: the Honor policy Discipline gives all non-air military units this promotion instead of +50% Experience, so it doesn't stack with Iron Fist's
+- Dev: (user, 2026-11-30) patches 1-3 only (patches/data_upto3_discipline.xml, tooltip in tools/dev/split_texts.py); with Honor's rework (patch 4) the policy becomes Hero Cult and the Honor finisher grants the promotion
 - Dev: two promotions with the same icon; text keys TXT_KEY_PROMOTION_LEKMOD_DISCIPLINE(_HELP), because the old keys belong to another promotion
 
 TROOPSHIP (NEW) (PROMOTION_SWIFT_TRANSPORT)

@@ -16,24 +16,23 @@ types = []
 for n in (2, 3, 4):
     if n > patch:
         types += pl.read_layer(n)[0]
-old = xmldb.load(xmldb.read_rev(xmldb.V354, pl.UNITS))
-cur = xmldb.load(xmldb.read_file(pl.UNITS))
+# data the build appends after the reverts (era-rule costs, data_upto files) applies to both expectations
+extra = b"".join(open(f, "rb").read() for f in pl.extra_data_files(patch))
+
+
+def with_extra(raw):
+    i = raw.rindex(b"</GameData>")
+    return raw[:i] + extra + raw[i:]
+
+
+old = xmldb.load(with_extra(xmldb.read_rev(xmldb.V354, pl.UNITS)))
+cur = xmldb.load(with_extra(xmldb.read_file(pl.UNITS)))
 pl.expand_types(types, (old, cur))
 built = xmldb.load(open(os.path.join(outdir, "CIV5Units.xml"), "rb").read())
 lvl = [r for r in built.get("Defines", []) if r.get("Name") == "LEKMOD_PATCH_LEVEL"]
 if [r.get("Value") for r in lvl] != [str(patch)]:
     print("LEKMOD_PATCH_LEVEL missing or wrong:", lvl)
 built["Defines"] = [r for r in built.get("Defines", []) if r.get("Name") != "LEKMOD_PATCH_LEVEL"]
-# era-rule costs (units_patch<P>.xml) replace the reverted Cost: compare against them instead of v35.4
-up = os.path.join(pl.LAYER_DIR, "units_patch%d.xml" % patch)
-if os.path.exists(up):
-    era = {}
-    for m in re.finditer(r'Type="(\w+)"/>\s*<Set Cost="(\d+)"', open(up, encoding="utf-8").read()):
-        era[m.group(1)] = m.group(2)
-    for r in old["Units"]:
-        if r["Type"] in era:
-            r["Cost"] = era[r["Type"]]
-    print("expecting era-rule costs for %d units" % len(era))
 whole, tbl, cols = pl.split_entries(types)
 colset = {}
 for ty, c in cols:

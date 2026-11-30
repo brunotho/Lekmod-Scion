@@ -44,6 +44,16 @@ def main():
                  "[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE]"))
     for p in (1, 2):
         put(p, "BUILDING_HUBBLE", lambda s: s.replace("[NEWLINE]+15 XP for Spaceship Parts.", ""))
+    # patches 1-3: the v35.4 Honor policy Discipline grants the Discipline promotion (patches/data_upto3_discipline.xml)
+    old_texts = {r["Tag"]: r.get("Text", "") for r in xmldb.load(xmldb.read_rev(xmldb.V354, pl.TEXTS))["Language_en_US"]}
+    xp = ("Non-Airplane [COLOR_POSITIVE_TEXT]Military[ENDCOLOR] units gain 50% more [COLOR_POSITIVE_TEXT]Experience"
+          "[ENDCOLOR] from combat.")
+    disc = old_texts["TXT_KEY_POLICY_DISCIPLINE_HELP"]
+    if xp not in disc:
+        raise SystemExit("TXT_KEY_POLICY_DISCIPLINE_HELP (v35.4): the Experience sentence was not found")
+    for p in (1, 2, 3):
+        out[p]["TXT_KEY_POLICY_DISCIPLINE_HELP"] = disc.replace(
+            xp, "All non-air military units get the [COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR] promotion (+50% Experience).")
     for p, rows in out.items():
         body = "".join('\t\t<Replace Tag="%s">\n\t\t\t<Text>%s</Text>\n\t\t</Replace>\n' % (t, pl.esc(x)) for t, x in sorted(rows.items()))
         open(os.path.join(pl.LAYER_DIR, "texts_patch%d.xml" % p), "w", encoding="utf-8", newline="\n").write(

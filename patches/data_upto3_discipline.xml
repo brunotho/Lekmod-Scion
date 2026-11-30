@@ -1,0 +1,26 @@
+<!-- HAND-WRITTEN, appended to the builds of patches 1-3 (data_upto<N>_*.xml: patches 1..N) by tools/dev/patch_layers.py.
+     User, 2026-11-30: until Honor's rework (patch 4) the v35.4 Honor policy Discipline grants the Discipline promotion
+     (+50% Experience, the same as Iron Fist) instead of +50% Experience for the player, so the two don't stack.
+     Its tooltip: tools/dev/split_texts.py. -->
+	<Policies>
+		<Update>
+			<Where Type="POLICY_DISCIPLINE"/>
+			<Set ExpModifier="0"/>
+		</Update>
+	</Policies>
+	<Policy_FreePromotionUnitCombats>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_CARRIER</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_GUN</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_NAVALMELEE</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_PARADROPPER</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_RECON</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType></Row>
+		<Row><PolicyType>POLICY_DISCIPLINE</PolicyType><PromotionType>PROMOTION_DISCIPLINE</PromotionType><UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType></Row>
+	</Policy_FreePromotionUnitCombats>

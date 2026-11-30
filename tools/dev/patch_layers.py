@@ -229,6 +229,20 @@ def seed():
                 print(k)
 
 
+def extra_data_files(patch):
+    """data appended after the reverts of patch <patch>: generated units_patch<P>.xml (split_units.py) and
+    hand-written data_upto<N>_<name>.xml (for patches 1..N), in name order."""
+    out = []
+    up = os.path.join(LAYER_DIR, "units_patch%d.xml" % patch)
+    if os.path.exists(up):
+        out.append(up)
+    for f in sorted(os.listdir(LAYER_DIR)):
+        m = re.match(r"data_upto(\d)_\w+\.xml$", f)
+        if m and patch <= int(m.group(1)):
+            out.append(os.path.join(LAYER_DIR, f))
+    return out
+
+
 def main():
     cmd = sys.argv[1]
     if cmd == "seed":
@@ -276,8 +290,7 @@ def main():
         body = re.sub(r"<!--.*?-->\n?", "", open(tp, encoding="utf-8").read(), flags=re.S)
         xt += "\t<Language_en_US>\n" + body + "\t</Language_en_US>\n"
     # era-rule costs of hand-costed units before their own patch (tools/dev/split_units.py), after the reverts
-    up = os.path.join(LAYER_DIR, "units_patch%d.xml" % patch)
-    if os.path.exists(up):
+    for up in extra_data_files(patch):
         xu += re.sub(r"<!--.*?-->\n?", "", open(up, encoding="utf-8").read(), flags=re.S)
     # the DLL reads the patch level for rules that exist only in code (LekmodPatchLevel(), CvGlobals.h)
     xu += "\t<Defines>\n\t\t<Delete Name=\"LEKMOD_PATCH_LEVEL\"/>\n\t\t<Row>\n\t\t\t<Name>LEKMOD_PATCH_LEVEL</Name>\n" \
