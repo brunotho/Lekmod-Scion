@@ -2,7 +2,7 @@
 
 Usage: python tools/dev/patch_verify.py PATCH OUTDIR
 """
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xmldb, patch_layers as pl
 
@@ -24,6 +24,16 @@ lvl = [r for r in built.get("Defines", []) if r.get("Name") == "LEKMOD_PATCH_LEV
 if [r.get("Value") for r in lvl] != [str(patch)]:
     print("LEKMOD_PATCH_LEVEL missing or wrong:", lvl)
 built["Defines"] = [r for r in built.get("Defines", []) if r.get("Name") != "LEKMOD_PATCH_LEVEL"]
+# era-rule costs (units_patch<P>.xml) replace the reverted Cost: compare against them instead of v35.4
+up = os.path.join(pl.LAYER_DIR, "units_patch%d.xml" % patch)
+if os.path.exists(up):
+    era = {}
+    for m in re.finditer(r'Type="(\w+)"/>\s*<Set Cost="(\d+)"', open(up, encoding="utf-8").read()):
+        era[m.group(1)] = m.group(2)
+    for r in old["Units"]:
+        if r["Type"] in era:
+            r["Cost"] = era[r["Type"]]
+    print("expecting era-rule costs for %d units" % len(era))
 whole, tbl, cols = pl.split_entries(types)
 colset = {}
 for ty, c in cols:

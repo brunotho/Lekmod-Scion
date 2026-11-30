@@ -275,6 +275,10 @@ def main():
     if os.path.exists(tp):
         body = re.sub(r"<!--.*?-->\n?", "", open(tp, encoding="utf-8").read(), flags=re.S)
         xt += "\t<Language_en_US>\n" + body + "\t</Language_en_US>\n"
+    # era-rule costs of hand-costed units before their own patch (tools/dev/split_units.py), after the reverts
+    up = os.path.join(LAYER_DIR, "units_patch%d.xml" % patch)
+    if os.path.exists(up):
+        xu += re.sub(r"<!--.*?-->\n?", "", open(up, encoding="utf-8").read(), flags=re.S)
     # the DLL reads the patch level for rules that exist only in code (LekmodPatchLevel(), CvGlobals.h)
     xu += "\t<Defines>\n\t\t<Delete Name=\"LEKMOD_PATCH_LEVEL\"/>\n\t\t<Row>\n\t\t\t<Name>LEKMOD_PATCH_LEVEL</Name>\n" \
           "\t\t\t<Value>%d</Value>\n\t\t</Row>\n\t</Defines>\n" % patch
