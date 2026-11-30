@@ -163,6 +163,9 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
   mask-image: linear-gradient(to left, #000 30%, transparent), linear-gradient(to top, transparent, #000 50%);
   mask-composite: intersect;
 }
+.page-art.strip { width: min(var(--art-w), 45vw); background-size: cover; background-position: center top;
+  -webkit-mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(to top, transparent, #000 50%);
+  mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(to top, transparent, #000 50%); }
 .content { position: relative; z-index: 1; }
 .releases {
   float: right; width: 230px; margin: 0 0 16px 28px; padding: 14px 16px 16px;
