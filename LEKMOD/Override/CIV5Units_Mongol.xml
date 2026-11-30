@@ -811,7 +811,7 @@
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_MALI_NATIONAL_TREASURY_HELP">
-			<Text>Replaces the East India Company. Needs a Market only in this city (not in all cities).[NEWLINE][NEWLINE]Like the East India Company:[NEWLINE]+5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold.[NEWLINE]1 more trade route.[NEWLINE]Trade routes other players make to this city give you +4 [ICON_GOLD] Gold and the route's owner +2 [ICON_GOLD] Gold.[NEWLINE]The cost goes up the more cities there are in the empire.[NEWLINE][NEWLINE]In addition:[NEWLINE]+5 [ICON_PEACE] Faith.[NEWLINE]The first unit or building bought in this city each turn with [ICON_GOLD] Gold or [ICON_PEACE] Faith costs 25% less.</Text>
+			<Text>Replaces the East India Company. Needs a Market only in this city (not in all cities).[NEWLINE][NEWLINE]Like the East India Company:[NEWLINE]+4 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold.[NEWLINE]1 more trade route.[NEWLINE]Trade routes other players make to this city give you +4 [ICON_GOLD] Gold and the route's owner +2 [ICON_GOLD] Gold.[NEWLINE]The cost goes up the more cities there are in the empire.[NEWLINE][NEWLINE]In addition:[NEWLINE]+5 [ICON_PEACE] Faith.[NEWLINE]The first unit or building bought in this city each turn with [ICON_GOLD] Gold or [ICON_PEACE] Faith costs 25% less.</Text>
 		</Row>
 		<!-- Mali Composite Bowman -->
 		<Row Tag="TXT_KEY_UNIT_MALI_COMPOSITE_BOWMAN">
@@ -20274,7 +20274,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_TREASURY_HELP"> 
 			<Text>
-				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain an additional trade route slot, and +5 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold in the city in which it is built. Trade routes other players make to a city with an East India Company will generate an extra 4 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 2 [ICON_GOLD] Gold.
+				[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR][NEWLINE][NEWLINE]Must have built a Market in all Cities. The cost goes up the more cities there are in the empire. Gain an additional trade route slot, and +4 [ICON_GOLD] Gold and +10% [ICON_GOLD] Gold in the city in which it is built. Trade routes other players make to a city with an East India Company will generate an extra 4 [ICON_GOLD] Gold for the city owner and the trade route owner gains an additional 2 [ICON_GOLD] Gold.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_NATIONAL_TREASURY_PEDIA"> 
@@ -117541,7 +117541,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every [COLOR_POSITIVE_TEXT]Customs House[ENDCOLOR][NEWLINE][ICON_BULLET]+5 [ICON_CULTURE] Culture and +5 [ICON_HAPPINESS_1] Happiness from the East India Trade Company
+				[COLOR_POSITIVE_TEXT]Protectionism[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_FOOD] Food and +4 [ICON_GOLD] Gold from every [COLOR_POSITIVE_TEXT]Customs House[ENDCOLOR][NEWLINE][ICON_BULLET]+4 [ICON_PRODUCTION] Production, +4 [ICON_CULTURE] Culture and +4 [ICON_HAPPINESS_1] Happiness from the East India Trade Company
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_PROTECTIONISM_TEXT"> 

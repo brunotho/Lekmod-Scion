@@ -41668,12 +41668,12 @@
 		<Row> 
 			<BuildingType>BUILDING_NATIONAL_TREASURY</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>5</Yield> 
+			<Yield>4</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MALI_NATIONAL_TREASURY</BuildingType> 
 			<YieldType>YIELD_GOLD</YieldType> 
-			<Yield>5</Yield> 
+			<Yield>4</Yield> 
 		</Row>
 		<Row> 
 			<BuildingType>BUILDING_MALI_NATIONAL_TREASURY</BuildingType> 
@@ -291869,20 +291869,9 @@
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
-		<Delete PolicyType="POLICY_PROTECTIONISM" BuildingClassType="BUILDINGCLASS_NATIONAL_TREASURY"/>
-		<Row>
-			<PolicyType>POLICY_PROTECTIONISM</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_NATIONAL_TREASURY</BuildingClassType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldChange>5</YieldChange>
-		</Row>
 	</Policy_BuildingClassYieldChanges>
 	<Policy_BuildingClassHappiness>
 		<Delete PolicyType="POLICY_CULTURAL_CENTERS"/>
-		<Update>
-			<Where PolicyType="POLICY_PROTECTIONISM" BuildingClassType="BUILDINGCLASS_NATIONAL_TREASURY"/>
-			<Set Happiness="5"/>
-		</Update>
 	</Policy_BuildingClassHappiness>
 	<!-- LEKMOD (2026-10-22): Portugal no longer has the cheaper Caravan / Cargo Ship of its v35.4 ability (the new ability doesn't use them) -->
 	<Civilization_UnitClassOverrides>
