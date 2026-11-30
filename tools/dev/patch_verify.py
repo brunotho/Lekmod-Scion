@@ -41,9 +41,9 @@ def strip(rows, ty_cols):
 
 
 for t in sorted(set(old) | set(cur) | set(built)):
-    tset = pl.table_set(whole, tbl, t)
-    hit = lambda rows: [r for r in rows if pl.belongs(r, tset)]
-    miss = lambda rows: [r for r in rows if not pl.belongs(r, tset)]
+    sel = pl.selector(whole, tbl, t)
+    hit = lambda rows: [r for r in rows if sel(r)]
+    miss = lambda rows: [r for r in rows if not sel(r)]
     if canon(hit(built.get(t, []))) != canon(hit(old.get(t, []))):
         print("REVERTED ROWS DIFFER FROM v35.4:", t); bad += 1
     if canon(strip(miss(built.get(t, [])), colset)) != canon(strip(miss(cur.get(t, [])), colset)):

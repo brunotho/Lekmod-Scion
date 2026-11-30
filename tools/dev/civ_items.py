@@ -1,0 +1,54 @@
+"""List every type that belongs to the playable civs (v35.4 and now), for the patch split's layer 3.
+
+Usage: python tools/dev/civ_items.py            one block per civ: civ, leaders, traits, unique units/buildings/
+                                                improvements, and the buildings/units/promotions their traits name
+Unique items are listed with their base class; a later step splits off values they share with the base item.
+"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xmldb, patch_layers as pl
+
+o = xmldb.load(xmldb.read_rev(xmldb.V354, pl.UNITS))
+n = xmldb.load(xmldb.read_file(pl.UNITS))
+DBS = (o, n)
+
+
+def rows(t):
+    return [r for db in DBS for r in db.get(t, [])]
+
+
+def civ_items(civ):
+    out = {civ}
+    leaders = {r["LeaderheadType"] for r in rows("Civilization_Leaders") if r.get("CivilizationType") == civ}
+    out |= leaders
+    traits = {r["TraitType"] for r in rows("Leader_Traits") if r.get("LeaderType") in leaders}
+    out |= traits
+    for r in rows("Civilization_UnitClassOverrides"):
+        if r.get("CivilizationType") == civ and r.get("UnitType"):
+            out.add(r["UnitType"])
+    for r in rows("Civilization_BuildingClassOverrides"):
+        if r.get("CivilizationType") == civ and r.get("BuildingType"):
+            out.add(r["BuildingType"])
+    for r in rows("Improvements"):
+        if r.get("CivilizationType") == civ or r.get("SpecificCivRequired") == civ:
+            out.add(r["Type"])
+    for r in rows("Buildings"):
+        if r.get("RequiredCivilization") == civ:
+            out.add(r["Type"])
+    # types a trait row names (free buildings, dummy buildings, free units, promotions)
+    for db in DBS:
+        for t, rs in db.items():
+            for r in rs:
+                if (r.get("Type") in traits) or (r.get("TraitType") in traits):
+                    for k, v in r.items():
+                        if v.startswith(("BUILDING_", "UNIT_")) and k not in ("Type",):
+                            out.add(v)
+    return out
+
+
+if __name__ == "__main__":
+    civs = sorted({r["Type"] for r in n["Civilizations"] if r.get("Playable") in ("true", "1")})
+    for c in civs:
+        print("# ---- %s" % c)
+        for t in sorted(civ_items(c)):
+            print(t)

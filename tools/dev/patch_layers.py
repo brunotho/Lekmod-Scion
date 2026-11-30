@@ -26,10 +26,10 @@ LAYER_DIR = os.path.join(xmldb.REPO, "patches")
 
 def read_layer(n):
     types, texts, defines = [], [], []
-    p = os.path.join(LAYER_DIR, "layer%d.txt" % n)
-    if not os.path.exists(p):
-        return types, texts, defines
-    for line in open(p, encoding="utf-8"):
+    import glob
+    files = sorted(glob.glob(os.path.join(LAYER_DIR, "layer%d.txt" % n)) + glob.glob(os.path.join(LAYER_DIR, "layer%d_*.txt" % n)))
+    lines = [l for p in files for l in open(p, encoding="utf-8")]
+    for line in lines:
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
@@ -42,6 +42,9 @@ def read_layer(n):
         else:
             types.append(line)
     return types, texts, defines
+
+
+KEY = re.compile(r"^[A-Z][A-Z0-9]*_[A-Z0-9_]+$")
 
 
 def esc(v):
@@ -75,13 +78,17 @@ def belongs(r, tset):
 
 
 def split_entries(types):
-    """Layer entries: TYPE (all its rows), TYPE@Table (its rows of one table), TYPE.Column (one value of
-    its own row). Returns (whole types, {table: types}, [(type, column)])."""
+    """Layer entries: TYPE (all its rows), TYPE@Table (its rows of one table), TYPE@Table=VALUE (its rows of
+    that table that also contain VALUE, e.g. one free promotion of a unit), TYPE.Column (one value of its own
+    row). Returns (whole types, {table: [(type, value or None)]}, [(type, column)])."""
     whole, tbl, col = [], {}, []
     for e in types:
         if "@" in e:
             ty, t = e.split("@", 1)
-            tbl.setdefault(t, set()).add(ty)
+            v = None
+            if "=" in t:
+                t, v = t.split("=", 1)
+            tbl.setdefault(t, []).append((ty, v))
         elif "." in e:
             col.append(tuple(e.split(".", 1)))
         else:
@@ -89,8 +96,19 @@ def split_entries(types):
     return whole, tbl, col
 
 
-def table_set(whole, tbl, t):
-    return set(whole) | tbl.get(t, set())
+def selector(whole, tbl, t):
+    """Predicate: does a row of table t belong to the entries?"""
+    tset = set(whole) | {ty for ty, v in tbl.get(t, []) if v is None}
+    pairs = [(ty, v) for ty, v in tbl.get(t, []) if v is not None]
+
+    def sel(r):
+        if belongs(r, tset):
+            return True
+        if pairs and "Type" not in r:
+            vals = set(r.values())
+            return any(ty in vals and v in vals for ty, v in pairs)
+        return False
+    return sel
 
 
 def revert_units(types, old, new):
@@ -115,14 +133,19 @@ def revert_units(types, old, new):
                 out.append('\t<%s>\n\t\t<Update>\n\t\t\t<Where Type="%s"/>\n\t\t\t<Set %s="%s"/>\n\t\t</Update>\n\t</%s>\n'
                            % (t, esc(ty), c, esc(v), t))
     for t in sorted(set(old) | set(new)):
-        tset = table_set(whole, tbl, t)
-        ro = [r for r in old.get(t, []) if belongs(r, tset)]
-        rn = [r for r in new.get(t, []) if belongs(r, tset)]
+        sel = selector(whole, tbl, t)
+        ro = [r for r in old.get(t, []) if sel(r)]
+        rn = [r for r in new.get(t, []) if sel(r)]
         if sorted(sorted(r.items()) for r in ro) == sorted(sorted(r.items()) for r in rn):
             continue
-        dels = sorted({("Type", r["Type"]) if "Type" in r else (k, v)
-                       for r in ro + rn for k, v in r.items() if "Type" in r or v in tset})
-        block = "".join('\t\t<Delete %s="%s"/>\n' % (k, esc(v)) for k, v in dels)
+        # typed rows: delete by Type; link rows: delete each current row by its type-key columns (UNIT_X,
+        # YIELD_FOOD...; numbers and booleans are left out: "true" in XML is 1 in the database)
+        dels = sorted({'Type="%s"' % esc(r["Type"]) for r in rn if "Type" in r})
+        dels += sorted({" ".join('%s="%s"' % (k, esc(v)) for k, v in sorted(r.items()) if KEY.match(v))
+                        for r in rn if "Type" not in r})
+        if "" in dels:
+            raise SystemExit("%s: a row to revert has no type-key column, refusing to write <Delete />" % t)
+        block = "".join('\t\t<Delete %s/>\n' % d for d in dels)
         block += "".join(row_xml(r) for r in ro)
         out.append("\t<%s>\n%s\t</%s>\n" % (t, block, t))
         if "ID" in (rn[0] if rn else {}) and not ro:
@@ -211,9 +234,9 @@ def main():
     whole, tbl, _ = split_entries(types)
     for db in (old_u, new_u):
         for t, rows in db.items():
-            tset = table_set(whole, tbl, t)
+            sel = selector(whole, tbl, t)
             for r in rows:
-                if belongs(r, tset):
+                if sel(r):
                     texts += [v for v in r.values() if v.startswith("TXT_KEY_")]
     # KEEPTEXT suppresses the automatic text revert; an explicit TEXT: (of a lower layer) still wins
     keep = {t[1:] for t in texts if t.startswith("-")} - set(explicit)
