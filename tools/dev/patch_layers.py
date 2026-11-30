@@ -70,12 +70,15 @@ def expand_types(types, dbs):
     # unit/building doesn't exist would be left dangling)
     if len(dbs) == 2:
         old, new = dbs
-        for tbl, ctbl, ccol in (("Units", "UnitClasses", "Class"), ("Buildings", "BuildingClasses", "BuildingClass")):
+        for tbl, ctbl, ccol, dcol in (("Units", "UnitClasses", "Class", "DefaultUnit"),
+                                      ("Buildings", "BuildingClasses", "BuildingClass", "DefaultBuilding")):
             oldtypes = {r["Type"] for r in old.get(tbl, [])}
             oldclasses = {r["Type"] for r in old.get(ctbl, [])}
+            default = {r["Type"]: r.get(dcol) for r in new.get(ctbl, [])}
             for r in new.get(tbl, []):
                 c = r.get(ccol)
-                if r["Type"] in types and r["Type"] not in oldtypes and c and c not in oldclasses and c not in types:
+                if (r["Type"] in types and r["Type"] not in oldtypes and c and c not in oldclasses and c not in types
+                        and default.get(c) == r["Type"]):  # only with the class's own default unit/building
                     types.append(c)
     return types
 
@@ -267,6 +270,11 @@ def main():
         return
     outdir = sys.argv[3]
     os.makedirs(outdir, exist_ok=True)
+    # tooltips written for exactly this patch (split items; tools/dev/split_texts.py), after the reverts
+    tp = os.path.join(LAYER_DIR, "texts_patch%d.xml" % patch)
+    if os.path.exists(tp):
+        body = re.sub(r"<!--.*?-->\n?", "", open(tp, encoding="utf-8").read(), flags=re.S)
+        xt += "\t<Language_en_US>\n" + body + "\t</Language_en_US>\n"
     # the DLL reads the patch level for rules that exist only in code (LekmodPatchLevel(), CvGlobals.h)
     xu += "\t<Defines>\n\t\t<Delete Name=\"LEKMOD_PATCH_LEVEL\"/>\n\t\t<Row>\n\t\t\t<Name>LEKMOD_PATCH_LEVEL</Name>\n" \
           "\t\t\t<Value>%d</Value>\n\t\t</Row>\n\t</Defines>\n" % patch
