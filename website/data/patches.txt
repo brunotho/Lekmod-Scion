@@ -9,7 +9,7 @@
 # Cards belong to a patch by their "Patch: N" line in changelog.txt.
 
 ## 1
-version: 0.2.1
+version: 0.2.2
 date: 2026-11-30
 title: Map, Interface, Tourism, World Congress, City-States
 Patch 1.0.0 (0.2.0 during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
