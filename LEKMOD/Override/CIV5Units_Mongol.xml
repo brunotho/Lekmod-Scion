@@ -147882,10 +147882,22 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>City screen: mark the city's tiles</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT">
-			<Text>In the city screen, every tile assigned to this city (the ones it can work, worked or not, and its own tile) is marked white. Which ones are worked is shown by the filled citizen icons.</Text>
+			<Text>In the city screen, every tile assigned to this city (the ones it can work, worked or not, and its own tile) is marked in the colour chosen below. Which ones are worked is shown by the filled citizen icons.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT">
 			<Text>Search...</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR">
+			<Text>Colour</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE">
+			<Text>White</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE">
+			<Text>Light blue</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_PURPLE">
+			<Text>Light purple</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE">
 			<Text>Research: open the tech tree</Text>

@@ -123,6 +123,32 @@ if Controls.LekmodKeyboardPullDown ~= nil then
     end )
 end
 
+-- LEKMOD (2026-11-30): colour of the city screen's tile marking (0 white, 1 light blue, 2 light purple)
+local g_LekmodTileColorNames = { [0] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE", [1] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE", [2] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_PURPLE" }
+g_LekmodTileColor = 0
+function LekmodShowTileColor()
+    if Controls.LekmodTileColorPullDown ~= nil then
+        Controls.LekmodTileColorPullDown:GetButton():LocalizeAndSetText( g_LekmodTileColorNames[g_LekmodTileColor] or g_LekmodTileColorNames[0] )
+        pcall( function() Controls.LekmodTileColorPullDown:GetButton():GetTextControl():SetFontByName( "TwCenMT16" ) end )
+    end
+end
+if Controls.LekmodTileColorPullDown ~= nil then
+    local pd = Controls.LekmodTileColorPullDown
+    pd:ClearEntries()
+    for i = 0, 2 do
+        local inst = {}
+        pd:BuildEntry( "InstanceOne", inst )
+        inst.Button:SetVoids( i, 0 )
+        inst.Button:LocalizeAndSetText( g_LekmodTileColorNames[i] )
+        pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )
+    end
+    pd:CalculateInternals()
+    pd:RegisterSelectionCallback( function( v1, v2 )
+        g_LekmodTileColor = v1
+        LekmodShowTileColor()
+    end )
+end
+
 -- LEKMOD (2026-11-28): the EUI-style pieces, one setting each (on unless switched off), and the "Base UI" box:
 -- while it is ticked, the boxes above keep their ticks but are greyed out and every screen treats them as off
 -- (LEK_UiBaseUI; user, 2026-11-28, replacing a button that unticked them)
@@ -161,6 +187,7 @@ function OnOK()
     EUI_options.SetValue( "LEK_ImportantNotificationsOnly", Controls.LekmodImportantNotifsCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_FlagPromotions", Controls.LekmodFlagPromotionsCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_KeyboardLayout", g_LekmodKeyboardLayout or 0 )
+    EUI_options.SetValue( "LEK_UiCityTileColor", g_LekmodTileColor or 0 )
     for _, entry in ipairs( g_LekmodUiPieces ) do
         EUI_options.SetValue( entry[1], Controls[entry[2]]:IsChecked() and 1 or 0 )
     end
@@ -780,6 +807,8 @@ function UpdateGameOptionsDisplay()
     LekmodApplyBaseUiState()
     g_LekmodKeyboardLayout = tonumber( EUI_options.GetValue( "LEK_KeyboardLayout" ) ) or 0
     LekmodShowKeyboardLayout()
+    g_LekmodTileColor = tonumber( EUI_options.GetValue( "LEK_UiCityTileColor" ) ) or 0
+    LekmodShowTileColor()
     --Controls.NoCitizenWarningCheckbox:SetCheck( OptionsManager.IsNoCitizenWarning() );
     Controls.AutoWorkersDontReplaceCB:SetCheck( OptionsManager.IsAutoWorkersDontReplace_Cached() );
     Controls.AutoWorkersDontRemoveFeaturesCB:SetCheck( OptionsManager.IsAutoWorkersDontRemoveFeatures_Cached() );

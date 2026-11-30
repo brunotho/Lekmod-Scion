@@ -2321,7 +2321,7 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- blue, workable but unworked cyan, blocked (enemy unit, blockade) red; tiles you don't own get nothing.
 -- (Rounds 1-7: dark/light fills, a soft outline, a fog experiment; see the changelog card.)
 -- Round 9 (user): no colour on worked tiles (the green looked bad); free tiles off-white (LekmodVacant*) instead of cyan.
-local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
+local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "LekmodTilesBlueFill", "LekmodTilesBlueOutline", "LekmodTilesPurpleFill", "LekmodTilesPurpleOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
 local function LekmodClearTileStyles()
 	for _, style in ipairs( LEKMOD_TILE_STYLES ) do
 		Events.ClearHexHighlightStyle( style );
@@ -2337,6 +2337,9 @@ function LekmodShadeOtherTiles( pCity )
 	end
 	local iOwner = pCity:GetOwner();
 	local iCityID = pCity:GetID();
+	-- Lek Options colour (round 12): 0 white, 1 light blue, 2 light purple
+	local iColor = tonumber( g_LekmodEuiStyleOptions.GetValue( "LEK_UiCityTileColor" ) ) or 0;
+	local prefix = ({ [0] = "LekmodVacant", [1] = "LekmodTilesBlue", [2] = "LekmodTilesPurple" })[iColor] or "LekmodVacant";
 	for i = 0, pCity:GetNumCityPlots() - 1 do
 		local plot = pCity:GetCityIndexPlot( i );
 		if plot ~= nil and plot:GetOwner() == iOwner then
@@ -2344,8 +2347,8 @@ function LekmodShadeOtherTiles( pCity )
 			if i == 0 or (pWorking ~= nil and pWorking:GetID() == iCityID) then
 				local hex = ToHexFromGrid( Vector2( plot:GetX(), plot:GetY() ) );
 				-- nil: the style's own colour (as EUI does)
-				Events.SerialEventHexHighlight( hex, true, nil, "LekmodVacantFill" );
-				Events.SerialEventHexHighlight( hex, true, nil, "LekmodVacantOutline" );
+				Events.SerialEventHexHighlight( hex, true, nil, prefix .. "Fill" );
+				Events.SerialEventHexHighlight( hex, true, nil, prefix .. "Outline" );
 			end
 		end
 	end
