@@ -131,9 +131,14 @@ from the sources, so it can be run any number of times (nothing gets shifted or 
   screenshot). Uncompressed, one mip.
 
 ## Main menu backgrounds
-Since 2026-10-13 there is one background: `course_of_empire_destruction_v1.jpg` (1920x1200), written as BC1 (no alpha)
-with one mip to `LEKMOD/Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` (1.2 MB):
-`texconv -f BC1_UNORM -m 1` on a PNG copy. `FrontEnd.lua` sets it directly.
+One background per topic patch (user, 2026-11-30): the patch's Thomas Cole painting, the same as on its website page.
+Patch 1 `course_of_empire_destruction_v1.jpg`, 2 `course_of_empire_savage_state_v1.jpg`, 3
+`course_of_empire_consummation_v1.jpg`, 4 `course_of_empire_desolation_v1.jpg` (all 1920x1200; the full paintings
+are on Wikimedia Commons, linked from the website's Credits page). Each is BC1 (no alpha) with one mip, 1.2 MB:
+`python art_sources/tools/build_menu_background.py <painting> <out.dds> [--keep <1920x1200 source copy>]`.
+The tree holds patch 4's as `LEKMOD/Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` (`FrontEnd.lua` sets it
+directly); patches 1-3 are `patches/menu_background_patch<P>.dds`, swapped in by `release.py package --patch P`.
+From 2026-10-13 to 2026-11-30 Destruction was the only background.
 The earlier random rotation (11 paintings, the Great Wall DDS) and the old upstream backgrounds (`oracle_background`, `pyramids_background`)
 were deleted on 2026-10-17 (user: one image only); they are in the git history if ever needed.
 

@@ -126,8 +126,15 @@ def package(version, patch=4):
         subprocess.run([sys.executable, os.path.join(REPO, "tools", "dev", "patch_verify.py"), str(patch), tmp],
                        cwd=REPO, check=True)
         swap = {"%s/Override/%s" % (mod_name, f): os.path.join(tmp, f) for f in ("CIV5Units.xml", "CIV5Units_Mongol.xml")}
+        # main menu background = the patch's Thomas Cole painting, as on its website page (user, 2026-11-30);
+        # the tree holds patch 4's (Desolation), patches/menu_background_patch<P>.dds the others
+        swap["%s/Art/Lekmod (v 1)/UI/lekmod_menu_background.dds" % mod_name] = \
+            os.path.join(REPO, "patches", "menu_background_patch%d.dds" % patch)
         new_zip = mod_zip + ".tmp"
         with zipfile.ZipFile(mod_zip) as zin, zipfile.ZipFile(new_zip, "w", zipfile.ZIP_DEFLATED) as zout:
+            missing = set(swap) - set(zin.namelist())
+            if missing:
+                sys.exit("not in the zip, nothing to swap: %s" % ", ".join(sorted(missing)))
             for item in zin.infolist():
                 data = open(swap[item.filename], "rb").read() if item.filename in swap else zin.read(item.filename)
                 zout.writestr(item, data)
