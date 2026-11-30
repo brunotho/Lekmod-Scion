@@ -24,7 +24,7 @@
     </li>
   </ul>
 </aside>
-<div class="page-art" style="background-image: url('assets/art/civilopedia.jpg')" aria-hidden="true"></div>
+<div class="page-art" style="background-image: url('<%= asset("assets/art/civilopedia.jpg") %>')" aria-hidden="true"></div>
 <main class="content" id="civilopedia">
   <h1>Civilopedia</h1>
   <p class="lead">Policies, civilizations and religious beliefs as they are in <%= h patch.label %> (Lekmod Scion <%= h patch.version %><%= patch.released? ? "" : ", upcoming" %>).</p>

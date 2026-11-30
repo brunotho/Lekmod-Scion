@@ -7,6 +7,7 @@
 #   ruby website/build.rb --out DIR             output folder (default: website/_site)
 #
 # Preview locally: python -m http.server -d website/_site 8000, then open http://localhost:8000
+require "digest"
 require "erb"
 require "fileutils"
 require "json"
@@ -44,6 +45,12 @@ module Helpers
     ["history.html", "History"],
     ["credits.html", "Credits"],
   ].freeze
+
+  # an asset's URL with a version tag from its content, so browsers load a changed file instead of a cached one
+  def asset(path)
+    file = File.join(SITE, path)
+    File.exist?(file) ? "#{path}?v=#{Digest::MD5.file(file).hexdigest[0, 8]}" : path
+  end
 
   def h(text)
     CGI.escapeHTML(text.to_s)
@@ -199,10 +206,9 @@ SECTION_LAYOUT = {
   "world wonders" => [
     [nil, ["SAME-TURN WONDERS"]],
   ],
-  "policies" => [
-    [nil, %w[TRADITION LIBERTY HONOR PIETY PATRONAGE AESTHETICS COMMERCE EXPANSIONISM RATIONALISM
-             AUTOCRACY FREEDOM ORDER]],
-  ],
+  # one sub-heading per policy tree in game order, the rule cards under "Other" (user, 2026-11-30)
+  "policies" => %w[TRADITION LIBERTY HONOR PIETY PATRONAGE AESTHETICS COMMERCE EXPANSIONISM RATIONALISM
+                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n]] },
   # City-States (user, 2026-10-28): the new concept first (its rules, then the eight City-States: auctions first),
   # then what changed per City-State type, then the rest.
   "city-states" => [
@@ -248,7 +254,8 @@ groups = groups.map do |g, list|
   # user, 2026-11-30: a section with one block has no sub-heading; with several, every card sits under one
   # ("Main changes" for the rest when its siblings are only the minor ones, else "Other")
   if merged.size == 1
-    merged[0].heading = nil
+    # a named group (Pantheons, a policy tree) keeps its name even alone (user, 2026-11-30); "Other" doesn't
+    merged[0].heading = nil if [nil, "Other"].include?(merged[0].heading)
   else
     majors = merged.reject(&:minor)
     if majors.size == 1 && [nil, "Other"].include?(majors[0].heading)
