@@ -2321,7 +2321,7 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- blue, workable but unworked cyan, blocked (enemy unit, blockade) red; tiles you don't own get nothing.
 -- (Rounds 1-7: dark/light fills, a soft outline, a fog experiment; see the changelog card.)
 -- Round 9 (user): no colour on worked tiles (the green looked bad); free tiles off-white (LekmodVacant*) instead of cyan.
-local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "LekmodTilesBlueFill", "LekmodTilesBlueOutline", "LekmodTilesBrownFill", "LekmodTilesBrownOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
+local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "LekmodTilesBlueFill", "LekmodTilesBlueOutline", "LekmodTilesGrayFill", "LekmodTilesGrayOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
 local function LekmodClearTileStyles()
 	for _, style in ipairs( LEKMOD_TILE_STYLES ) do
 		Events.ClearHexHighlightStyle( style );
@@ -2337,9 +2337,9 @@ function LekmodShadeOtherTiles( pCity )
 	end
 	local iOwner = pCity:GetOwner();
 	local iCityID = pCity:GetID();
-	-- Lek Options colour (round 12): 0 white, 1 light blue, 2 dark brown (was light purple)
+	-- Lek Options colour (round 12): 0 white, 1 light blue, 2 gray (was light purple, then dark brown)
 	local iColor = tonumber( g_LekmodEuiStyleOptions.GetValue( "LEK_UiCityTileColor" ) ) or 0;
-	local prefix = ({ [0] = "LekmodVacant", [1] = "LekmodTilesBlue", [2] = "LekmodTilesBrown" })[iColor] or "LekmodVacant";
+	local prefix = ({ [0] = "LekmodVacant", [1] = "LekmodTilesBlue", [2] = "LekmodTilesGray" })[iColor] or "LekmodVacant";
 	for i = 0, pCity:GetNumCityPlots() - 1 do
 		local plot = pCity:GetCityIndexPlot( i );
 		if plot ~= nil and plot:GetOwner() == iOwner then

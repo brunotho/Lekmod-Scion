@@ -147896,8 +147896,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE">
 			<Text>Light blue</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_BROWN">
-			<Text>Dark brown</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_GRAY">
+			<Text>Gray</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE">
 			<Text>Research: open the tech tree</Text>
