@@ -123,8 +123,8 @@ if Controls.LekmodKeyboardPullDown ~= nil then
     end )
 end
 
--- LEKMOD (2026-11-30): colour of the city screen's tile marking (0 white, 1 light blue, 2 gray)
-local g_LekmodTileColorNames = { [0] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE", [1] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE", [2] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_GRAY" }
+-- LEKMOD (2026-11-30): colour of the city screen's tile marking (0 white, 1 light blue, 2 gold)
+local g_LekmodTileColorNames = { [0] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE", [1] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE", [2] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_GOLD" }
 g_LekmodTileColor = 0
 function LekmodShowTileColor()
     if Controls.LekmodTileColorPullDown ~= nil then
