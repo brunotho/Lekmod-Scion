@@ -17,6 +17,7 @@ require_relative "lib/game_text"
 require_relative "lib/loose_list"
 require_relative "lib/policy_trees"
 require_relative "lib/wonder_tiers"
+require_relative "gen_civilopedia"
 require_relative "lib/game_refs"
 require_relative "lib/patches"
 require_relative "lib/beliefs"
@@ -282,8 +283,27 @@ end
 civs = Civs.load(File.join(ROOT, "LEKMOD", "Override"))
 policy_trees = policy_trees_by_name.values.reject { |t| t.nodes.empty? }
 beliefs = Beliefs.load(File.join(ROOT, "LEKMOD", "Override"))
-write_page(out, "civilopedia.html", "Civilopedia", render("civilopedia", trees: policy_trees, civs: civs, beliefs: beliefs),
-           page_class: "with-sidebar", searchable: true)
+# one Civilopedia page per patch (user, 2026-11-30): patch 4 = the full game, read live; patches 1-3 from the
+# snapshots of website/gen_civilopedia.rb (their Override files need the base game to build)
+pedia_hash = (CivilopediaSnapshots.input_hash rescue nil) # nil on GitHub, where the layers aren't checked out
+patches.each do |patch|
+  data = if patch.number >= 4
+           { trees: policy_trees, civs: civs, beliefs: beliefs }
+         else
+           snap = CivilopediaSnapshots.load(patch.number)
+           if snap.nil?
+             warn "no Civilopedia snapshot for patch #{patch.number} (run ruby website/gen_civilopedia.rb); showing the full game"
+             { trees: policy_trees, civs: civs, beliefs: beliefs }
+           else
+             warn "Civilopedia snapshot for patch #{patch.number} is stale (run ruby website/gen_civilopedia.rb)" if pedia_hash && CivilopediaSnapshots.stale?(snap, pedia_hash)
+             snap
+           end
+         end
+  page = render("civilopedia", trees: data[:trees], civs: data[:civs], beliefs: data[:beliefs], patch: patch, patches: patches)
+  files = ["civilopedia-#{patch.number}.html"]
+  files << "civilopedia.html" if patch == default_patch
+  files.each { |f| write_page(out, f, "Civilopedia", page, page_class: "with-sidebar", nav: "civilopedia.html", searchable: true) }
+end
 # History (user, 2026-11-30): every card, with the old version-to-version comparison, topic filters and search
 all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
 versions = [["0", "LEKMOD v35.4 (fork point)"]] + releases.map { |r| [r.index.to_s, r.title] }

@@ -82,6 +82,11 @@ def check(version):
     foreign = sorted(set(re.findall(r'<Row Tag="(TXT_KEY_EUI_[A-Z0-9_]*)"', re.sub(r"<!--.*?-->", "", read(TEXTS), flags=re.S))))
     if foreign:
         problems.append("text rows with another mod's prefix (use Replace or drop them): %s" % ", ".join(foreign))
+    # the website's Civilopedia pages for patches 1-3 come from snapshots (website/gen_civilopedia.rb)
+    ruby = r"C:\Ruby34-x64\bin\ruby.exe" if os.path.exists(r"C:\Ruby34-x64\bin\ruby.exe") else "ruby"
+    r = subprocess.run([ruby, os.path.join(REPO, "website", "gen_civilopedia.rb"), "--check"], cwd=REPO, capture_output=True, text=True)
+    if r.returncode != 0:
+        problems.append(r.stdout.strip() or "website/gen_civilopedia.rb --check failed")
     return problems
 
 

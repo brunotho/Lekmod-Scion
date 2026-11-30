@@ -145,6 +145,14 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 .rel-version { color: var(--muted); font-size: 0.88rem; margin-left: 4px; }
 .rel-date { display: block; color: var(--muted); font-size: 0.8rem; }
 .releases .download { display: block; margin-bottom: 10px; }
+/* Civilopedia: which patch the page shows */
+.pedia-patches { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; font-family: var(--ui-font); }
+.pedia-patches a { padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none;
+  background: color-mix(in srgb, var(--card) 85%, transparent); }
+.pedia-patches a span { color: var(--muted); font-size: 0.85em; margin-left: 2px; }
+.pedia-patches a.upcoming { opacity: 0.6; }
+.pedia-patches a:hover { border-color: var(--muted); opacity: 1; }
+.pedia-patches a[aria-current="page"] { border-color: var(--accent); color: var(--accent); opacity: 1; }
 .kicker { margin: 0 0 6px; font-family: var(--ui-font); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
 .intro h1 { margin-bottom: 8px; }
 .patch-date { margin: 0 0 14px; font-family: var(--ui-font); color: var(--muted); }

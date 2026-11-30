@@ -1218,7 +1218,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - New: {Order} POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
   | [COLOR_POSITIVE_TEXT]Five Year Offensive[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+100% [ICON_PRODUCTION] Production toward Refineries and Recycling Centers.[NEWLINE]Siege units trained in a city with a Refinery start with Bombardment I (Land) and Cover I.
-- Changed: {Policy Resources} strategic resources granted by policies (e.g. Oil) only count once you know the technology that reveals them; they are added when you research it
+- Changed: {Policy Resources} strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
 - Changed: {Strategic Resource Requirements} Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: {Strategic Resource Requirements} Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
 - Changed: {Strategic Resource Requirements} Chariot Archer, Horseman, Lancer: 2 Horses (was 1)
@@ -3280,7 +3280,7 @@ POLICY RESOURCES (Policy_ResourceQuantity)
 ------------------------------------------
 Tags: policies, game mechanics
 Patch: 3
-- Changed: strategic resources granted by policies (e.g. Oil) only count once you know the technology that reveals them; they are added when you research it
+- Changed: strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
 - DLL: CvPlayer::processPolicies skips them before the tech, CvTeam::processTech adds them (LEKMOD_POLICY_REWORK)
 
 AESTHETICS (POLICY_BRANCH_AESTHETICS)

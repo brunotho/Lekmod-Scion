@@ -47,9 +47,6 @@
 <% patch.intro.each do |para| -%>
     <p class="lead"><%= h para %></p>
 <% end -%>
-<% if patch.number > 1 -%>
-    <p class="patch-note">Each patch lists what it changes on top of the patches before it; all changes are compared with LEKMOD v35.4.</p>
-<% end -%>
   </section>
   <p class="empty-note" id="no-results" hidden>Nothing on this page matches the search.</p>
 <% groups.each do |group, blocks| -%>

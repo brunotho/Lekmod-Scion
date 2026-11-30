@@ -24,9 +24,15 @@
     </li>
   </ul>
 </aside>
+<div class="page-art" style="background-image: url('assets/art/civilopedia.jpg')" aria-hidden="true"></div>
 <main class="content" id="civilopedia">
   <h1>Civilopedia</h1>
-  <p class="lead">Policies, civilizations and religious beliefs as they are in the full game (all four patches).</p>
+  <p class="lead">Policies, civilizations and religious beliefs as they are in <%= h patch.label %> (Lekmod Scion <%= h patch.version %><%= patch.released? ? "" : ", upcoming" %>).</p>
+  <nav class="pedia-patches" aria-label="Patch">
+<% patches.each do |p| -%>
+    <a class="<%= p.released? ? 'released' : 'upcoming' %>" href="civilopedia-<%= p.number %>.html"<%= ' aria-current="page"' if p.number == patch.number %>><%= h p.label %> <span><%= h p.version %></span></a>
+<% end -%>
+  </nav>
   <p class="empty-note" id="no-results" hidden>Nothing on this page matches the search.</p>
 
   <section class="group" id="policies" data-section="policies">

@@ -159,14 +159,22 @@ module Civs
     out
   end
 
-  # Rows of a table in file order; <Delete/> clears the table so far, <Delete Col="v"/> removes matching rows
-  # (removed uniques, e.g. Maurya's Missionary, are deleted this way).
+  # Rows of a table in file order, as the game applies them: <Delete/> clears the table so far, <Delete Col="v"/>
+  # removes matching rows (removed uniques, e.g. Maurya's Missionary), <Update><Where .../><Set .../></Update> changes
+  # the matching rows so far. In order matters for the patch builds (tools/dev/patch_layers.py), which delete
+  # rows and add their v35.4 versions after our own updates.
   def rows(data, table)
     out = []
     data.scan(%r{<#{table}>(.*?)</#{table}>}m) do |(block)|
-      block.scan(%r{<Row>(.*?)</Row>|<Delete\b([^>]*?)/>}m) do |row, del|
+      block.scan(%r{<Row>(.*?)</Row>|<Update>(.*?)</Update>|<Delete\b([^>]*?)/>}m) do |row, upd, del|
         if row
           out << row.scan(%r{<(\w+)>([^<]*)</\1>}).to_h { |k, v| [k, v.strip] }
+        elsif upd
+          where = upd[%r{<Where\s+([^>]*?)/?>}, 1] or next
+          set = upd[%r{<Set\s+([^>]*?)/?>}, 1] or next
+          conds = where.scan(/(\w+)="([^"]*)"/)
+          values = set.scan(/(\w+)="([^"]*)"/)
+          out.each { |r| values.each { |k, v| r[k] = v } if conds.all? { |k, v| r[k] == v } }
         else
           cond = del.scan(/(\w+)="([^"]*)"/).to_h
           cond.empty? ? out.clear : out.reject! { |r| cond.all? { |k, v| r[k] == v } }
@@ -176,23 +184,8 @@ module Civs
     out
   end
 
-  # <Update><Where Type="X"/><Set Col="v" .../></Update> inside the table's blocks (applied after all rows;
-  # the Override files put their updates after the rows they change).
-  def apply_updates(data, table, by_type)
-    data.scan(%r{<#{table}>(.*?)</#{table}>}m) do |(block)|
-      block.scan(%r{<Update>(.*?)</Update>}m) do |(upd)|
-        where = upd[%r{<Where\s+([^>]*?)/?>}, 1] or next
-        set = upd[%r{<Set\s+([^>]*?)/?>}, 1] or next
-        conds = where.scan(/(\w+)="([^"]*)"/)
-        # <Where Type="X"/> or any other columns (<Where Class="UNITCLASS_CANNON"/>): every row that matches all of them
-        targets = if conds == [["Type", conds.dig(0, 1)]]
-                    [by_type[conds[0][1]]].compact
-                  else
-                    by_type.values.select { |r| conds.all? { |k, v| r[k] == v } }
-                  end
-        targets.each { |row| set.scan(/(\w+)="([^"]*)"/) { |k, v| row[k] = v } }
-      end
-    end
+  # Kept for the callers: rows() applies the updates in file order now.
+  def apply_updates(_data, _table, by_type)
     by_type
   end
 
