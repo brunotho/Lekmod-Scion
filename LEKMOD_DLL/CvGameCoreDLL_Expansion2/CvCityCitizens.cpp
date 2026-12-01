@@ -3220,6 +3220,10 @@ int CvCityCitizens::GetNumSpecialistsAllowedByBuilding(const CvBuildingEntry& kB
 int CvCityCitizens::GetNumSpecialistsAllowedByBuilding(const CvBuildingEntry& kBuilding)
 #endif
 {
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+	if (kBuilding.GetSpecialistCount() > 0)
+		return kBuilding.GetSpecialistCount() + GET_PLAYER(GetOwner()).GetPlayerPolicies()->LekmodGetBuildingClassSpecialistChange((BuildingClassTypes)kBuilding.GetBuildingClassType());
+#endif
 	return kBuilding.GetSpecialistCount();
 }
 
@@ -3242,9 +3246,9 @@ bool CvCityCitizens::IsCanAddSpecialistToBuilding(BuildingTypes eBuilding)
 
 	if(iNumSpecialistsAssigned < GetCity()->getPopulation() &&	// Limit based on Pop of City
 #ifdef AUI_WARNING_FIXES
-		iNumSpecialistsAssigned < pBuildingInfo->GetSpecialistCount() &&				// Limit for this particular Building
+		iNumSpecialistsAssigned < GetNumSpecialistsAllowedByBuilding(*pBuildingInfo) &&				// Limit for this particular Building
 #else
-	        iNumSpecialistsAssigned < GC.getBuildingInfo(eBuilding)->GetSpecialistCount() &&				// Limit for this particular Building
+	        iNumSpecialistsAssigned < GetNumSpecialistsAllowedByBuilding(*GC.getBuildingInfo(eBuilding)) &&				// Limit for this particular Building
 #endif
 	        iNumSpecialistsAssigned < GC.getMAX_SPECIALISTS_FROM_BUILDING())	// Overall Limit
 	{

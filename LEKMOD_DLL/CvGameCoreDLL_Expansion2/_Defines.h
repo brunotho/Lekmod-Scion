@@ -1693,6 +1693,10 @@ Diversify Spain and Australia's NW Discovery bonus
 // happens), no Production, no Culture, no Faith, no Gold income (upkeep is still paid); Science keeps running. Replaces the forced pick
 // and the random pick of PENALTY_FOR_DELAYING_POLICIES. CvPlayer::m_bLekmodYieldsFrozen is set only during doTurnPostDiplomacy.
 #define LEKMOD_POLICY_PICK_FREEZE
+// Policy_BuildingClassSpecialistCountChanges (PolicyType, BuildingClassType, SpecialistCountChange): a policy adds specialist
+// slots to a building class itself (Fine Arts: guilds), instead of a separate dummy building; CvPlayerPolicies::
+// LekmodGetBuildingClassSpecialistChange, used by CvCityCitizens::GetNumSpecialistsAllowedByBuilding (2026-12-02).
+#define LEKMOD_POLICY_SPECIALIST_SLOTS
 // A policy that became affordable from a Culture gain in the last 30 seconds of a timed turn doesn't freeze that turn's yields;
 // the same for a belief pick that opened then (a pantheon affordable from a Faith gain, a religion founded or enhanced by a
 // Great Prophet). The owner's machine measures the time (CvPlayer::LekmodTestLatePickGrace from setJONSCultureTimes100,

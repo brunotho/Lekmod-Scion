@@ -886,6 +886,21 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		}
 		pResults->Reset();
 	}
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+	{
+		std::string strKey("Policy_BuildingClassSpecialistCountChanges");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID, SpecialistCountChange from Policy_BuildingClassSpecialistCountChanges inner join BuildingClasses on BuildingClasses.Type = BuildingClassType where PolicyType = ?");
+		pResults->Bind(1, szPolicyType);
+		while (pResults->Step())
+		{
+			m_aiBuildingClassSpecialistChanges.push_back(pResults->GetInt(0));
+			m_aiBuildingClassSpecialistChanges.push_back(pResults->GetInt(1));
+		}
+		pResults->Reset();
+	}
+#endif
 	{
 		std::string strKey("Policy_BuildingClassFreeBuildings");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -3151,6 +3166,13 @@ const std::vector<int>& CvPolicyEntry::GetNoMaintenanceBuildingClasses() const
 {
 	return m_aiNoMaintenanceBuildingClasses;
 }
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+/// (building class, extra specialist slots) pairs (Fine Arts: guilds)
+const std::vector<int>& CvPolicyEntry::GetBuildingClassSpecialistChanges() const
+{
+	return m_aiBuildingClassSpecialistChanges;
+}
+#endif
 /// (required building class, free building) pairs: cities with the class get the building (Liberated Arts: Courthouse Great Work slots)
 const std::vector<int>& CvPolicyEntry::GetBuildingClassFreeBuildings() const
 {
@@ -4824,6 +4846,25 @@ int CvPlayerPolicies::GetBuildingClassYieldModifier(BuildingClassTypes eBuilding
 	return rtnValue;
 }
 
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+/// Extra specialist slots the player's policies give every building of this class
+int CvPlayerPolicies::LekmodGetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass)
+{
+	int iRtn = 0;
+	for (int i = 0; i < (int)m_pPolicies->GetNumPolicies(); i++)
+	{
+		if (!m_pabHasPolicy[i] || IsPolicyBlocked((PolicyTypes)i))
+			continue;
+		const std::vector<int>& aiChanges = m_pPolicies->GetPolicyEntry(i)->GetBuildingClassSpecialistChanges();
+		for (uint j = 0; j + 1 < aiChanges.size(); j += 2)
+		{
+			if (aiChanges[j] == (int)eBuildingClass)
+				iRtn += aiChanges[j + 1];
+		}
+	}
+	return iRtn;
+}
+#endif
 /// Get yield change from policies for a specific building class
 int CvPlayerPolicies::GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType)
 {

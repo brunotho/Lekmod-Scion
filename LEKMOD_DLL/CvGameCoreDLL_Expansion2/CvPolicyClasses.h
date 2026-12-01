@@ -347,6 +347,9 @@ public:
 	int GetExternalTradeRouteRangeModifier() const;
 	int GetLeagueVotesPerEraFromIndustrial() const;
 	const std::vector<int>& GetNoMaintenanceBuildingClasses() const;
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+	const std::vector<int>& GetBuildingClassSpecialistChanges() const;
+#endif
 	const std::vector<int>& GetBuildingClassFreeBuildings() const;
 	const std::vector<int>& GetGPImprovementAdjacentYields() const;
 	const std::vector<int>& GetImprovementYieldPerEra() const;
@@ -743,6 +746,9 @@ private:
 	int m_iExternalTradeRouteRangeModifier;
 	int m_iLeagueVotesPerEraFromIndustrial;
 	std::vector<int> m_aiNoMaintenanceBuildingClasses;
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+	std::vector<int> m_aiBuildingClassSpecialistChanges;
+#endif
 	std::vector<int> m_aiBuildingClassFreeBuildings;
 	std::vector<int> m_aiGPImprovementAdjacentYields;
 	std::vector<int> m_aiImprovementYieldPerEra;
@@ -1105,6 +1111,9 @@ public:
 	int GetYieldModifier(YieldTypes eYieldType);
 	int GetBuildingClassYieldModifier(BuildingClassTypes eBuildingClass, YieldTypes eYieldType);
 	int GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType);
+#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+	int LekmodGetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass);
+#endif
 #if defined(LEKMOD_POLICY_TERRAIN_FEATURE_YIELDS)
 	int GetPolicyTerrainYieldChange(TerrainTypes eTerrain, YieldTypes eYield, bool bUnimprovedPlot, bool bNoResourcePlot, bool bLakePlot);
 	int GetPolicyFeatureYieldChange(FeatureTypes eFeature, YieldTypes eYield, bool bUnimprovedPlot, bool bNoResourcePlot);

@@ -148535,18 +148535,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_COMBATMOD_CARROCCIO">
 			<Text>Carroccio nearby: {1_Num}%</Text>
 		</Row>
-		<Row Tag="TXT_KEY_BUILDING_LEKMOD_FINE_ARTS_WRITERS">
-			<Text>Fine Arts: Writers' Guild slot</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_LEKMOD_FINE_ARTS_ARTISTS">
-			<Text>Fine Arts: Artists' Guild slot</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_LEKMOD_FINE_ARTS_MUSICIANS">
-			<Text>Fine Arts: Musicians' Guild slot</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BUILDING_LEKMOD_FINE_ARTS_HELP">
-			<Text>1 more specialist slot for this city's guild, from the Fine Arts policy.</Text>
-		</Row>
 	</Language_en_US>
 	<!-- LEKMOD: Special City-States (2026-10-27, step 1) -->
 	<Language_en_US>
