@@ -481,6 +481,7 @@ function UpdateUnitActions( unit )
 	LekmodFlowReset( Controls.WorkerActionPanel:GetSizeX(), buttonPadding + buttonOffsetX, buttonSize, bLekmodKeys and promoStep or buttonSize );
 
     local lekmodConflicts = LekmodConflictingKeys( LekmodGetActionOrder(), bUnitHasMovesLeft );
+    local lekmodPrimaryRight = 0; -- LEKMOD: right edge of the widest hotkey label in the left action column
 
     -- loop over all the game actions (LEKMOD: promotions in the order of LekmodGetActionOrder)
     for _, iAction in ipairs( LekmodGetActionOrder() )
@@ -566,6 +567,7 @@ function UpdateUnitActions( unit )
                
             elseif( action.OrderPriority > 100 ) then
                 instance = g_PrimaryIM:GetInstance();
+                instance.LekmodPrimary = true;
                 numPrimaryActions = numPrimaryActions + 1;
                 
             else
@@ -585,6 +587,11 @@ function UpdateUnitActions( unit )
 					end
 				end
 				LekmodSetHotKeyLabel( instance, strMods, strKey );
+				if instance.LekmodPrimary and instance.LekmodHotKeyLabel ~= nil then
+					local labelW = math.max( instance.LekmodHotKeyLabel:GetSizeX(), instance.LekmodHotKeyModLabel:GetSizeX() );
+					if strKey == "" and strMods == "" then labelW = 0; end
+					lekmodPrimaryRight = math.max( lekmodPrimaryRight, instance.UnitActionButton:GetSizeX() + 2 + labelW );
+				end
 				-- 4 px further towards the button's middle than on promotions (these instances are only used here)
 				if instance.LekmodHotKeyLabel ~= nil and not instance.LekmodStackOffsetsSet then
 					instance.LekmodStackOffsetsSet = true;
@@ -667,6 +674,15 @@ function UpdateUnitActions( unit )
     if numBuildActions > 0 or hasPromotion then
 		Controls.WorkerActionPanel:SetHide( false );
 		g_bWorkerActionPanelOpen = true;
+		-- LEKMOD: the panel starts right of the left column's hotkey labels (they are wider in the large UI)
+		if g_LekmodWorkerPanelBaseX == nil then
+			g_LekmodWorkerPanelBaseX = Controls.WorkerActionPanel:GetOffsetX();
+		end
+		local workerX = g_LekmodWorkerPanelBaseX;
+		if lekmodPrimaryRight > 0 then
+			workerX = math.max( workerX, Controls.PrimaryStack:GetOffsetX() + lekmodPrimaryRight + 6 );
+		end
+		Controls.WorkerActionPanel:SetOffsetVal( workerX, Controls.WorkerActionPanel:GetOffsetY() );
 		stackSize = Controls.WorkerActionPanel:GetSize();
 		local rbOffset = 0;
 		if recommendedBuild then

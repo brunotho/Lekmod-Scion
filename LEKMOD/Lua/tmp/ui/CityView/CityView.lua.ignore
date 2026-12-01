@@ -2958,7 +2958,8 @@ local LEKMOD_ROW_HEIGHT = 42;
 LEKMOD_QUEUE_MAX = 5;
 LEKMOD_BOTTOM_STRIP = 30;
 LEKMOD_LIST_X = 20;		-- the list and queue start at the frame's inner left edge ...
-LEKMOD_LIST_X_SCROLL = 42;	-- ... or right of the scroll bar's lane when the list scrolls
+LEKMOD_LIST_X_SCROLL = 46;	-- ... or right of the scroll bar's lane when the list scrolls
+LEKMOD_LIST_SCROLL_GAP = 4;	-- room between the scroll bar and the rows (user, 2026-12-02: they touched)
 
 function LekmodProdColumnOn()
 	return LekmodUiOption( "LEK_UiCityProdList" );
@@ -3298,7 +3299,11 @@ local function LekmodLayoutProdColumn( qLength )
 	-- the list and the queue always start right of the scroll bar's lane (user, 2026-11-29: a full-width list without
 	-- the scroll bar looked off; a decorative strip in the lane didn't fit: the screen's own strip runs left of the frame)
 	local x = LEKMOD_LIST_X_SCROLL;
-	Controls.LekmodSelectBox:SetOffsetVal( x, 46 );
+	-- the scroll panel starts the gap earlier (its scroll bar hangs off its left edge) and its rows start at x
+	Controls.LekmodSelectBox:SetOffsetVal( x - LEKMOD_LIST_SCROLL_GAP, 46 );
+	Controls.LekmodSelectBox:SetSizeX( 340 + LEKMOD_LIST_SCROLL_GAP );
+	Controls.LekmodSelectScroll:SetSizeX( 340 + LEKMOD_LIST_SCROLL_GAP );
+	Controls.LekmodSelectStacks:SetOffsetVal( LEKMOD_LIST_SCROLL_GAP, 0 );
 	Controls.LekmodProdStack:SetOffsetVal( x, 46 );
 	Controls.LekmodQueueSlider:SetOffsetVal( x + 56, 46 );
 	-- without a scroll bar the header bars reach the frame's left edge, as the production line below does (user,
