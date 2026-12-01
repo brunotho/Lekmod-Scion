@@ -3342,7 +3342,9 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+50% yields from [ICON_GREAT_WORK] Great Works
   - now needs both Artistic Genius and Flourishing of the Arts
 - Dev: Aesthetics tooltips say "culture buildings" (Monument, Amphitheater, Opera House, Museum, Broadcast Tower) instead of listing them
+- Dev: 2026-12-02: Fine Arts adds its slot to the guild itself (new table Policy_BuildingClassSpecialistCountChanges, LEKMOD_POLICY_SPECIALIST_SLOTS, idea from Tournament Mod 12.3) instead of a separate policy-granted building per guild
 - Note: Flourishing of the Arts' World Wonder Culture and Tourism were 34.11 effects missing in 35.x (its tooltip already promised them)
+- Dev: 2026-12-02: Flourishing of the Arts gave +2 Culture and +2 Tourism per World Wonder (its 35.x table rows plus the per-wonder columns of the Aesthetics rework, which the DLL adds up); the columns are gone
 - DLL: Policies.GreatWorkYieldModifier, Resources.PolicyRevealOr (LEKMOD_POLICY_REWORK)
 - Changed: Archaeologists can dig without knowing Archaeology (only the Aesthetics finisher gives them earlier)
 - Dev: 2026-11-28 (test game report): finishing Aesthetics before anyone had Archaeology showed no Antiquity Sites, because the game only creates them when the first player learns Archaeology. LEKMOD_POLICY_CREATES_ANTIQUITY_SITES: adopting a policy that reveals them creates them (CvPlayer::processPolicies -> CvGame::TriggerArchaeologySiteCreation)

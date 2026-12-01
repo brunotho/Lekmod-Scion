@@ -281573,7 +281573,7 @@
 	<Policies>
 		<Update>
 			<Where Type="POLICY_FLOURISHING_OF_ARTS"/>
-			<Set GridX="2" GridY="2" GoldenAgeTurns="8" CulturePerWonder="1" TourismPerWonder="1"/>
+			<Set GridX="2" GridY="2" GoldenAgeTurns="8"/>
 		</Update>
 		<Update>
 			<Where Type="POLICY_ETHICS"/>
