@@ -29959,6 +29959,9 @@ bool CvPlayer::IsLekmodFreeChoicePending()
 /// What the next turn processing decides: does any pending pick freeze this player's yields (late grace counted)?
 bool CvPlayer::LekmodWillFreezeYields()
 {
+	// single player: a pick can wait without any penalty (user, 2026-12-02)
+	if (!GC.getGame().isGameMultiPlayer())
+		return false;
 #ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
 	if (IsLekmodPolicyPickPending() && !m_bLekmodLatePolicyGrace)
 		return true;

@@ -110307,12 +110307,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_NOTIFICATION_ENOUGH_CULTURE_FOR_POLICY"> 
 			<Text>
-				You have accumulated enough Culture to adopt a new Social Policy![NEWLINE][NEWLINE]Until you pick one, your empire's yields freeze at the end of each turn.
+				You have accumulated enough Culture to adopt a new Social Policy![NEWLINE][NEWLINE]In multiplayer, your empire's yields freeze at the end of each turn until you pick one.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NOTIFICATION_ENOUGH_CULTURE_FOR_POLICY_DISMISS"> 
 			<Text>
-				You have accumulated enough Culture to adopt a new Social Policy![NEWLINE][NEWLINE]Until you pick one, your empire's yields freeze at the end of each turn.
+				You have accumulated enough Culture to adopt a new Social Policy![NEWLINE][NEWLINE]In multiplayer, your empire's yields freeze at the end of each turn until you pick one.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_NOTIFICATION_ENOUGH_FAITH_FOR_MISSIONARY"> 
