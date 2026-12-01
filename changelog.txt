@@ -1764,6 +1764,7 @@ Patch: 2
 - Removed: Fishing Boats no longer get +1 Gold at Compass
 - Dev: Civilopedia pages for Coast, Lakes and Atolls show the current yields
 - Note: the spec gave Coral no unimproved Gold; it keeps 1 by the luxury minimum rule. Lakes: the lake bonus went 2 -> 1 Food so they stay at 3 (user rule)
+- Dev: patch 1 (0.2.2) had Lakes at 2 Food: the patch split took back Coast's 2 Food but not the smaller lake bonus (layer 2 now reverts YIELD_FOOD.LakeChange too)
 
 SETTLE-ON EFFECTS: SALT, STONE, CATTLE, RUBBER, MARBLE
 ------------------------------------------------------
@@ -1805,6 +1806,7 @@ Patch: 2
 - Dev: hovering a natural wonder shows its yields and special effects (the yields are listed once, at the top)
 - Dev: building-dependent wonder yields never applied at first (CvCityBuildings::HasBuildingClass reads a list upstream never fills); now checks the buildings of the class directly
 - Dev: the Kilimanjaro tooltip described the old Altitude Training effect
+- Dev: patch 1 (0.2.2) already had the new wonder effects (adjacent tiles, buildings, Holy City, nearby cities) and tooltips; layer 2 now reverts them to v35.4
 - DLL: tables Feature_BuildingClassYieldChanges, Feature_HolyCityYieldChanges, Feature_AdjacentPlotYieldChanges, Feature_AdjacentCityYieldModifiers and column Features.FirstFinderGoldPerEra (LEKMOD_NATURAL_WONDER_EFFECTS)
 
 STRATEGIC RESOURCE NODE SIZES
