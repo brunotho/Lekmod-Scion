@@ -268,13 +268,13 @@
     });
   });
 
-  // --- Dark mode switch in the arrow menu (kept in localStorage; without a choice the system setting counts) ---
-  var themeBtn = $(".theme-toggle");
+  // --- Dark mode switch in the header (kept in localStorage; without a choice the system setting counts) ---
+  var themeBtn = $(".theme-switch");
   var isDark = function () {
     var t = document.documentElement.dataset.theme;
     return t ? t === "dark" : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   };
-  var themeLabel = function () { if (themeBtn) themeBtn.textContent = isDark() ? "Light mode" : "Dark mode"; };
+  var themeLabel = function () { if (themeBtn) themeBtn.setAttribute("aria-checked", isDark() ? "true" : "false"); };
   if (themeBtn) {
     themeLabel();
     themeBtn.addEventListener("click", function () {
