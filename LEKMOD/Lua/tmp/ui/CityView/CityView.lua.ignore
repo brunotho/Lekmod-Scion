@@ -3317,10 +3317,12 @@ local function LekmodLayoutProdColumn( qLength )
 	for _, label in pairs( g_LekmodSelLabels ) do
 		label:SetOffsetVal( bScroll and 0 or -reach, 0 );
 	end
-	-- the production bar matches the list's header bars (user, 2026-11-29: it started further right)
-	Controls.LekmodProdHeader:SetOffsetVal( reach, 0 );
-	Controls.LekmodProdHeader:SetSizeX( 343 - reach );
-	Controls.LekmodProdHeaderLabel:SetOffsetVal( bScroll and 0 or -reach, 0 );
+	-- the production bar always reaches the frame's left edge: the scroll bar's lane ends above it (user, 2026-12-02:
+	-- with a scrolling list it started at the lane and left a gap to the frame)
+	local prodReach = LEKMOD_LIST_X - x;
+	Controls.LekmodProdHeader:SetOffsetVal( prodReach, 0 );
+	Controls.LekmodProdHeader:SetSizeX( 343 - prodReach );
+	Controls.LekmodProdHeaderLabel:SetOffsetVal( -prodReach, 0 );
 	-- the right border hugs the rows
 	Controls.LekmodProdColumn:SetSizeX( x + 348 );
 	Controls.LekmodProdStack:CalculateSize();
