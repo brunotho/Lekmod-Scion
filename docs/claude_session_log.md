@@ -2,6 +2,13 @@
 
 Dated session summaries, phase history and the port/old-fork notes. CLAUDE.md keeps the current state and the durable rules; this file is history: grep it for a commit, switch or column name when you need the background.
 
+## Session 34 handoff (2026-11-30, moved from CLAUDE.md on 2026-12-02)
+**Session 34 (2026-11-30), handoff (user: done for today).**
+- **State:** 0.2.2 = topic patch 1 is the live release (mod `cdb4672f`, the only release on GitHub). Installed DLL = `64782254`. Website published from `f29bef52`. Everything is pushed (`dev` = `main`).
+- **Done today (sessions 33-34):** the topic patch split (below), the website redesign, and on top: late-game hand-costed units on the era rule before their own patch, Honor's Discipline grants the Discipline promotion in patches 1-3, main menu background per patch, Great Works without era labels (`LEKMOD_NO_GREAT_WORK_ERA_LABEL`), Information techs +8% (was +11%), Colossus +5 Gold, Cristo Redentor and CN Tower slots locked, sidebar/Releases box/download button/installation page fixes. Full list: `docs/claude_session_log.md`, "Sessions 32-34".
+- **Untested in game (on "Tests"):** Great Works without era, Colossus +5, the two new locks (top of Solo tests), and the older items there. The patch 2/3 menu pictures only show in packaged patches.
+- **Next (user's plan):** multiplayer tests of patch 1 with players; fix what comes back (new 0.2.x builds); then patch 2 (0.3.0) before its planned date 2026-12-26. Open on "New Specs": only the minimap centring bug (needs a bad map). The "fewer than 6 players" map question is answered there (by reading, not tested). "Specs to refine" is empty.
+
 ## Sessions 32-34 (2026-11-29 .. 11-30)
 
 **Session 32 (2026-11-29/30), handoff (user: going to bed; no push, no release until the user asks).**
