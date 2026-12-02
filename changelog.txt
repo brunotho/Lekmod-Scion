@@ -1067,8 +1067,8 @@ BUILDING LIMITS PER EMPIRE (MaxPlayerInstances)
 Tags: ui, buildings
 Weight: minor
 Patch: 1
-- Added: the tooltip of a building you can only have a few of (Oil Refinery, Recycling Center, Ziggurat, ...) shows how many you have or are building out of the limit, and in which cities
-- Dev: LekmodEmpireLimitLine in InfoTooltipInclude (standard UI) and EUI_tooltip_library (EUI); classes with MaxPlayerInstances above 1; a city counts when it has the building or has it anywhere in its production queue
+- Added: the tooltip of a building you can only have a few of (such as the Recycling Center) shows how many you have or are building out of the limit, and in which cities
+- Dev: LekmodEmpireLimitLine in InfoTooltipInclude (standard UI) and EUI_tooltip_library (EUI); classes with MaxPlayerInstances above 1; a city counts when it has the building or has it anywhere in its production queue; 2026-12-02: the Oil Refinery (5) and Spaceship Factory (2) limits are now reverted with patch 3's class values (patch 1 still had them)
 
 TOP-LEFT PANEL HOTKEYS
 ----------------------
