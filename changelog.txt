@@ -1157,7 +1157,7 @@ Patch: 1
 - Reworked: {Aesthetics} POLICY_FLOURISHING_OF_ARTS
   | [COLOR_POSITIVE_TEXT]Flourishing of the Arts[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism from every [COLOR_POSITIVE_TEXT]World Wonder[ENDCOLOR][NEWLINE][ICON_BULLET]Starts a 6-turn [ICON_GOLDEN_AGE] Golden Age
 - Reworked: {Aesthetics} POLICY_ARTISTIC_GENIUS
-  | [COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from Great Works and culture buildings[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Festivals[ENDCOLOR] provide +1 [ICON_RESEARCH] Science per era
+  | [COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from culture buildings[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Festivals[ENDCOLOR] provide +1 [ICON_RESEARCH] Science per era
 - Reworked: {Aesthetics} POLICY_ETHICS
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]A [ICON_GREAT_WRITER] Great Writer appears[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: {Aesthetics} POLICY_FINE_ARTS
@@ -1169,13 +1169,13 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+100% [ICON_GOLD] Gold from capturing cities.[NEWLINE]Resistance in cities you capture lasts half as long.
 - Added: {Autocracy} Cult of Personality: +2 Happiness from each Great Work
 - New: {Freedom} POLICY_LEKMOD_LIBERATED_ARTS
-  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+2 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.
+  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+1 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.
 - New: {Freedom} POLICY_LEKMOD_FRUITS_OF_LIBERTY
   | [COLOR_POSITIVE_TEXT]Fruits of Liberty[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science from each Great Work and each Great Person improvement (except Holy Sites).
 - New: {Freedom} POLICY_LEKMOD_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]+2 [ICON_GOLD] Gold from each Great Work.[NEWLINE]Festivals provide +2 [ICON_GOLD] Gold per era.[NEWLINE]Concert Tours of new Great Musicians are 25% stronger.
 - New: {Freedom} POLICY_LEKMOD_BROADCAST_HEGEMONY
-  | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
+  | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
 - New: {Freedom} POLICY_LEKMOD_EMINENCE
   | [COLOR_POSITIVE_TEXT]Eminence[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist, [ICON_GREAT_WRITER] Great Writer, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_MERCHANT] Great Merchant and [ICON_GREAT_GENERAL] Great General appear.
 - New: {Order} POLICY_LEKMOD_MONUMENTS_OF_THE_PEOPLE
@@ -3231,7 +3231,7 @@ Patch: 1
 - Reworked: POLICY_CAPITALISM
   | [COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Banks and Stock Exchanges.
 - New: POLICY_LEKMOD_LIBERATED_ARTS
-  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+2 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.
+  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+1 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.
 - New: POLICY_LEKMOD_FRUITS_OF_LIBERTY
   | [COLOR_POSITIVE_TEXT]Fruits of Liberty[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science from each Great Work and each Great Person improvement (except Holy Sites).
 - New: POLICY_LEKMOD_REPUBLIC_OF_LETTERS
@@ -3245,7 +3245,7 @@ Patch: 1
 - New: POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY
   | [COLOR_POSITIVE_TEXT]Technocratic Efficiency[ENDCOLOR][NEWLINE]Rocket Artillery, Mobile SAMs, Helicopter Gunships, Missile Cruisers, Jet Fighters and Stealth Bombers need 1 less [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]Nuclear Submarines, Nuclear Missiles and Giant Death Robots need 1 less [ICON_RES_URANIUM] Uranium.
 - New: POLICY_LEKMOD_BROADCAST_HEGEMONY
-  | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
+  | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
 - New: POLICY_LEKMOD_EMINENCE
   | [COLOR_POSITIVE_TEXT]Eminence[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist, [ICON_GREAT_WRITER] Great Writer, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_MERCHANT] Great Merchant and [ICON_GREAT_GENERAL] Great General appear.
 - New: POLICY_LEKMOD_FREE_WORLD
@@ -3337,7 +3337,7 @@ Patch: 1
 - Reworked: POLICY_FLOURISHING_OF_ARTS
   | [COLOR_POSITIVE_TEXT]Flourishing of the Arts[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture and +1 [ICON_TOURISM] Tourism from every [COLOR_POSITIVE_TEXT]World Wonder[ENDCOLOR][NEWLINE][ICON_BULLET]Starts a 6-turn [ICON_GOLDEN_AGE] Golden Age
 - Reworked: POLICY_ARTISTIC_GENIUS
-  | [COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from Great Works and culture buildings[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Festivals[ENDCOLOR] provide +1 [ICON_RESEARCH] Science per era
+  | [COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from culture buildings[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Festivals[ENDCOLOR] provide +1 [ICON_RESEARCH] Science per era
 - Reworked: POLICY_ETHICS
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]A [ICON_GREAT_WRITER] Great Writer appears[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: POLICY_FINE_ARTS
