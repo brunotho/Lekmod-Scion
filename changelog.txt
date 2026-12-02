@@ -2727,11 +2727,14 @@ Patch: 1
 - Now: every great work slot accepts any Great Work: Writing, Art, Music and Artifacts alike
 - Now: a great work gives 2 Culture and no Tourism by itself; Tourism comes from buildings and policies
 - Now: many World Wonders have Great Work slots with effects of their own, e.g. the Hagia Sophia gives +10 Faith once all 3 of its slots are filled (all of them under Tourism Wonders below)
-- Removed: theming bonuses, the 2 Tourism each great work gave, and the era shown on each great work (it only mattered for theming)
+- Now: a dug-up Antiquity Site offers one Artifact, not one for each civilization involved
+- Removed: theming bonuses, the 2 Tourism each great work gave, and the era and civilization shown on each great work (they only mattered for theming)
 - Note: when a captured city's great work building is destroyed, its great works already moved to free slots of the new owner (base game); with one slot type they find any free slot
 - DLL: LEKMOD_GENERIC_GREAT_WORKS (AI no longer rearranges great works; the Royal Library's free work uses its own slot type)
 - DLL: LEKMOD_NO_GREAT_WORK_ERA_LABEL (user, 2026-11-30): the great work tooltip shows only the year; Game.GetGreatWorkEraShort/Abbreviation return an empty text (Culture Overview); the era is still stored, and dig sites still use theirs (Ancient sites can offer a Landmark)
-- Dev: 2026-12-02 (user): the great work tooltip shows only name, artist and yields; the creating civilization and the date (late in the game with a month, from the calendar's monthly turns) are gone
+- Dev: 2026-12-02 (user): the great work tooltip shows only name, artist and yields; the creating civilization and the date (late in the game with a month, from the calendar's monthly turns) are gone; the Culture Overview no longer shows the creator's civ icon (the swap list's "+0" theming text is gone too)
+- Dev: 2026-12-02 (user): the archaeology popup (Lekmod's ChooseArchaeologyPopup.lua) has one artifact choice, no civ icons or civ/era lines, and texts without the old "+2 Tourism" and slot kinds
+- Dev: 2026-12-02: dug-up writing only fit the Royal Library (the only Literature-type slot since all slots became generic); it now goes into any free slot, and the popup offers it whenever one is free
 
 TOURISM AND INFLUENCE (LEKMOD_NO_PUBLIC_OPINION)
 ------------------------------------------------

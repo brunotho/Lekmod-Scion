@@ -208,6 +208,7 @@ copy /y "%patchfolder%\Lua\tmp\ui\Popups\SocialPolicyPopup.lua.ignore" "%patchfo
 copy /y "%patchfolder%\Lua\tmp\ui\Popups\SocialPolicyPopup.xml.ignore" "%patchfolder%\Lua\UI\SocialPolicyPopup.xml" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\Popups\ChooseInternationalTradeRoutePopup.lua.ignore" "%patchfolder%\Lua\UI\ChooseInternationalTradeRoutePopup.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\Popups\TradeRouteOverview.lua.ignore" "%patchfolder%\Lua\UI\TradeRouteOverview.lua" > nul
+copy /y "%patchfolder%\Lua\tmp\ui\Popups\ChooseArchaeologyPopup.lua.ignore" "%patchfolder%\Lua\UI\ChooseArchaeologyPopup.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\ToolTips\TradeRouteHelpers.lua.ignore" "%patchfolder%\Lua\UI\TradeRouteHelpers.lua" > nul
 REM --------------------------------------------------------------------------------------------------
 EXIT

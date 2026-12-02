@@ -1561,11 +1561,12 @@ function SelectYourWork (iIndex)
 			Controls.SwapOursIcon:SetTexture(strTexture);
 		end
 
-		Controls.SwapOursCivIcon:SetHide(false);
-		Controls.SwapOursCivIconBG:SetHide(false);
-		Controls.SwapOursCivIconShadow:SetHide(false);		
-		Controls.SwapOursCivIconHighlight:SetHide(false);
-		CivIconHookup(Game.GetGreatWorkCreator(iIndex), 32, Controls.SwapOursCivIcon, Controls.SwapOursCivIconBG, Controls.SwapOursCivIconShadow, false, true, Controls.SwapOursCivIconHighlight);
+		Controls.SwapOursCivIcon:SetHide(true); -- LEKMOD: no creator icon
+		Controls.SwapOursCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+		Controls.SwapOursCivIconShadow:SetHide(true); -- LEKMOD: no creator icon		
+		Controls.SwapOursCivIconHighlight:SetHide(true); -- LEKMOD: no creator icon
+		-- LEKMOD: no creator icon (user, 2026-12-02)
+		--CivIconHookup(Game.GetGreatWorkCreator(iIndex), 32, Controls.SwapOursCivIcon, Controls.SwapOursCivIconBG, Controls.SwapOursCivIconShadow, false, true, Controls.SwapOursCivIconHighlight);
 
 		Controls.SwapOursEra:SetHide(false);
 		Controls.SwapOursEra:SetText(Locale.Lookup(Game.GetGreatWorkEraShort(iIndex)));
@@ -1636,10 +1637,10 @@ function SelectOthersWork (iIndex)
 		end
 
 		Controls.SwapTheirsOwnerName:SetHide(false);
-		Controls.SwapTheirsCivIcon:SetHide(false);
-		Controls.SwapTheirsCivIconBG:SetHide(false);
-		Controls.SwapTheirsCivIconShadow:SetHide(false);		
-		Controls.SwapTheirsCivIconHighlight:SetHide(false);
+		Controls.SwapTheirsCivIcon:SetHide(true); -- LEKMOD: no creator icon
+		Controls.SwapTheirsCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+		Controls.SwapTheirsCivIconShadow:SetHide(true); -- LEKMOD: no creator icon		
+		Controls.SwapTheirsCivIconHighlight:SetHide(true); -- LEKMOD: no creator icon
 		Controls.SwapTheirsEra:SetHide(false);
 
 		local iOwner = Game.GetGreatWorkController(iIndex);
@@ -1652,7 +1653,9 @@ function SelectOthersWork (iIndex)
 		Controls.SwapTheirIconStack:SetHide(false);
 		Controls.SwapTheirsOwnerName:SetText(tradingPlayer:GetCivilizationShortDescription());
 
-		CivIconHookup(Game.GetGreatWorkCreator(iIndex), 32, Controls.SwapTheirsCivIcon, Controls.SwapTheirsCivIconBG, Controls.SwapTheirsCivIconShadow, false, true, Controls.SwapTheirsCivIconHighlight);
+		-- LEKMOD: no creator icon (user, 2026-12-02)
+
+		--CivIconHookup(Game.GetGreatWorkCreator(iIndex), 32, Controls.SwapTheirsCivIcon, Controls.SwapTheirsCivIconBG, Controls.SwapTheirsCivIconShadow, false, true, Controls.SwapTheirsCivIconHighlight);
 
 		Controls.SwapTheirsEra:SetText(Locale.Lookup(Game.GetGreatWorkEraShort(iIndex)));
 
@@ -1734,9 +1737,13 @@ function RefreshSwappingItems()
 			local instance = {};
 			pullDown:BuildEntry( "SwapWorkPulldownInstance", instance);
 			instance.Name:SetText(Locale.Lookup(Game.GetGreatWorkName(v.Index)));
-			CivIconHookup(v.Creator, 32, instance.CivIcon, instance.CivIconBG, instance.CivIconShadow, false, true, instance.CivIconHighlight);
+			-- LEKMOD: no creator icon (user, 2026-12-02)
+			instance.CivIcon:SetHide(true);
+			instance.CivIconBG:SetHide(true);
+			instance.CivIconShadow:SetHide(true);
+			instance.CivIconHighlight:SetHide(true);
 			instance.Era:SetText(Locale.Lookup(Game.GetGreatWorkEraShort(v.Index)));
-			instance.Theming:SetText("+" .. Game.GetGreatWorkCurrentThemingBonus(v.Index));
+			instance.Theming:SetText(""); -- LEKMOD: no theming bonuses
 			instance.Button:SetVoids(iGreatWorkType, v.Index);		
 			instance.Button:SetToolTipString(Game.GetGreatWorkTooltip(v.Index, activePlayerID));
 		end		    
@@ -1759,11 +1766,12 @@ function RefreshSwappingItems()
 		Controls.YourSwapWritingIcon:SetTexture("GreatWorks_Book.dds");
 		Controls.YourSwapWritingEra:SetHide(false);
 		Controls.YourSwapWritingEra:SetText(Locale.Lookup(Game.GetGreatWorkEraShort(iWritingSwapIndex)));
-		Controls.YourSwapWritingCivIcon:SetHide(false);
-		Controls.YourSwapWritingCivIconBG:SetHide(false);
-		Controls.YourSwapWritingCivIconShadow:SetHide(false);
-		Controls.YourSwapWritingCivIconHilite:SetHide(false);
-		CivIconHookup(Game.GetGreatWorkCreator(iWritingSwapIndex), 32, Controls.YourSwapWritingCivIcon, Controls.YourSwapWritingCivIconBG, Controls.YourSwapWritingCivIconShadow, false, true, Controls.YourSwapWritingCivIconHilite);
+		Controls.YourSwapWritingCivIcon:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapWritingCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapWritingCivIconShadow:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapWritingCivIconHilite:SetHide(true); -- LEKMOD: no creator icon
+		-- LEKMOD: no creator icon (user, 2026-12-02)
+		--CivIconHookup(Game.GetGreatWorkCreator(iWritingSwapIndex), 32, Controls.YourSwapWritingCivIcon, Controls.YourSwapWritingCivIconBG, Controls.YourSwapWritingCivIconShadow, false, true, Controls.YourSwapWritingCivIconHilite);
 		strTT = strTT .. "[NEWLINE][NEWLINE]";
 		strTT = strTT .. Game.GetGreatWorkTooltip(iWritingSwapIndex, activePlayerID);
 	end
@@ -1785,11 +1793,12 @@ function RefreshSwappingItems()
 		Controls.YourSwapArtIcon:SetTexture("GreatWorks.dds");
 		Controls.YourSwapArtEra:SetHide(false);
 		Controls.YourSwapArtEra:SetText(Locale.Lookup(Game.GetGreatWorkEraShort(iArtSwapIndex)));
-		Controls.YourSwapArtCivIcon:SetHide(false);
-		Controls.YourSwapArtCivIconBG:SetHide(false);
-		Controls.YourSwapArtCivIconShadow:SetHide(false);
-		Controls.YourSwapArtCivIconHilite:SetHide(false);
-		CivIconHookup(Game.GetGreatWorkCreator(iArtSwapIndex), 32, Controls.YourSwapArtCivIcon, Controls.YourSwapArtCivIconBG, Controls.YourSwapArtCivIconShadow, false, true, Controls.YourSwapArtCivIconHilite);
+		Controls.YourSwapArtCivIcon:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapArtCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapArtCivIconShadow:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapArtCivIconHilite:SetHide(true); -- LEKMOD: no creator icon
+		-- LEKMOD: no creator icon (user, 2026-12-02)
+		--CivIconHookup(Game.GetGreatWorkCreator(iArtSwapIndex), 32, Controls.YourSwapArtCivIcon, Controls.YourSwapArtCivIconBG, Controls.YourSwapArtCivIconShadow, false, true, Controls.YourSwapArtCivIconHilite);
 		strTT = strTT .. "[NEWLINE][NEWLINE]";
 		strTT = strTT .. Game.GetGreatWorkTooltip(iArtSwapIndex, activePlayerID);
 	end
@@ -1812,11 +1821,12 @@ function RefreshSwappingItems()
 		Controls.YourSwapArtifactIcon:SetTexture("GreatWorks.dds");
 		Controls.YourSwapArtifactEra:SetText(Locale.Lookup(Game.GetGreatWorkEraShort(iArtifactSwapIndex)));
 		Controls.YourSwapArtifactEra:SetHide(false);
-		Controls.YourSwapArtifactCivIcon:SetHide(false);
-		Controls.YourSwapArtifactCivIconBG:SetHide(false);
-		Controls.YourSwapArtifactCivIconShadow:SetHide(false);
-		Controls.YourSwapArtifactCivIconHilite:SetHide(false);
-		CivIconHookup(Game.GetGreatWorkCreator(iArtifactSwapIndex), 32, Controls.YourSwapArtifactCivIcon, Controls.YourSwapArtifactCivIconBG, Controls.YourSwapArtifactCivIconShadow, false, true, Controls.YourSwapArtifactCivIconHilite);
+		Controls.YourSwapArtifactCivIcon:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapArtifactCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapArtifactCivIconShadow:SetHide(true); -- LEKMOD: no creator icon
+		Controls.YourSwapArtifactCivIconHilite:SetHide(true); -- LEKMOD: no creator icon
+		-- LEKMOD: no creator icon (user, 2026-12-02)
+		--CivIconHookup(Game.GetGreatWorkCreator(iArtifactSwapIndex), 32, Controls.YourSwapArtifactCivIcon, Controls.YourSwapArtifactCivIconBG, Controls.YourSwapArtifactCivIconShadow, false, true, Controls.YourSwapArtifactCivIconHilite);
 		strTT = strTT .. "[NEWLINE][NEWLINE]";
 		strTT = strTT .. Game.GetGreatWorkTooltip(iArtifactSwapIndex, activePlayerID);
 	end
@@ -1896,11 +1906,12 @@ function DisplayOthersWorks ()
 			-- show correct art image
 			SwapWorkLineInstance.WonderGreatWritingWork:SetTexture("GreatWorks_Book.dds");
 			-- display civ symbol
-			SwapWorkLineInstance.WritingCivIconBG:SetHide(false);
-			SwapWorkLineInstance.WritingCivIconShadow:SetHide(false);
-			SwapWorkLineInstance.WritingCivIcon:SetHide(false);
-			SwapWorkLineInstance.WritingCivIconHighlight:SetHide(false);
-			CivIconHookup(v.WritingCreator, 32, SwapWorkLineInstance.WritingCivIcon, SwapWorkLineInstance.WritingCivIconBG, SwapWorkLineInstance.WritingCivIconShadow, false, true, SwapWorkLineInstance.WritingCivIconHighlight);
+			SwapWorkLineInstance.WritingCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.WritingCivIconShadow:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.WritingCivIcon:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.WritingCivIconHighlight:SetHide(true); -- LEKMOD: no creator icon
+			-- LEKMOD: no creator icon (user, 2026-12-02)
+			--CivIconHookup(v.WritingCreator, 32, SwapWorkLineInstance.WritingCivIcon, SwapWorkLineInstance.WritingCivIconBG, SwapWorkLineInstance.WritingCivIconShadow, false, true, SwapWorkLineInstance.WritingCivIconHighlight);
 			
 			-- display era string
 			SwapWorkLineInstance.WritingEra:SetHide(false);
@@ -1939,11 +1950,12 @@ function DisplayOthersWorks ()
 			-- show correct art image
 			SwapWorkLineInstance.WonderGreatArtWork:SetTexture("GreatWorks.dds");
 			-- display civ symbol
-			SwapWorkLineInstance.ArtCivIconBG:SetHide(false);
-			SwapWorkLineInstance.ArtCivIconShadow:SetHide(false);
-			SwapWorkLineInstance.ArtCivIcon:SetHide(false);
-			SwapWorkLineInstance.ArtCivIconHighlight:SetHide(false);
-			CivIconHookup(v.ArtCreator, 32, SwapWorkLineInstance.ArtCivIcon, SwapWorkLineInstance.ArtCivIconBG, SwapWorkLineInstance.ArtCivIconShadow, false, true, SwapWorkLineInstance.ArtCivIconHighlight);
+			SwapWorkLineInstance.ArtCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.ArtCivIconShadow:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.ArtCivIcon:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.ArtCivIconHighlight:SetHide(true); -- LEKMOD: no creator icon
+			-- LEKMOD: no creator icon (user, 2026-12-02)
+			--CivIconHookup(v.ArtCreator, 32, SwapWorkLineInstance.ArtCivIcon, SwapWorkLineInstance.ArtCivIconBG, SwapWorkLineInstance.ArtCivIconShadow, false, true, SwapWorkLineInstance.ArtCivIconHighlight);
 			
 			-- display era string
 			SwapWorkLineInstance.ArtEra:SetHide(false);
@@ -1982,11 +1994,12 @@ function DisplayOthersWorks ()
 			-- show correct art image
 			SwapWorkLineInstance.WonderGreatArtifactWork:SetTexture("GreatWorks.dds");
 			-- display civ symbol
-			SwapWorkLineInstance.ArtifactCivIconBG:SetHide(false);
-			SwapWorkLineInstance.ArtifactCivIconShadow:SetHide(false);
-			SwapWorkLineInstance.ArtifactCivIcon:SetHide(false);
-			SwapWorkLineInstance.ArtifactCivIconHighlight:SetHide(false);
-			CivIconHookup(v.ArtifactCreator, 32, SwapWorkLineInstance.ArtifactCivIcon, SwapWorkLineInstance.ArtifactCivIconBG, SwapWorkLineInstance.ArtifactCivIconShadow, false, true, SwapWorkLineInstance.ArtifactCivIconHighlight);
+			SwapWorkLineInstance.ArtifactCivIconBG:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.ArtifactCivIconShadow:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.ArtifactCivIcon:SetHide(true); -- LEKMOD: no creator icon
+			SwapWorkLineInstance.ArtifactCivIconHighlight:SetHide(true); -- LEKMOD: no creator icon
+			-- LEKMOD: no creator icon (user, 2026-12-02)
+			--CivIconHookup(v.ArtifactCreator, 32, SwapWorkLineInstance.ArtifactCivIcon, SwapWorkLineInstance.ArtifactCivIconBG, SwapWorkLineInstance.ArtifactCivIconShadow, false, true, SwapWorkLineInstance.ArtifactCivIconHighlight);
 			
 			-- display era string
 			SwapWorkLineInstance.ArtifactEra:SetHide(false);

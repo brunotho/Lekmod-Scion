@@ -22154,12 +22154,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_ARTIFACT_HEADER"> 
 			<Text>
-				Create {1_String} Artifact
+				Create Artifact
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_ARTIFACT_RESULT"> 
 			<Text>
-				Artifact will be placed in nearest Great Work of Art slot. Artifact provides +2 [ICON_CULTURE] Culture and +2 [ICON_TOURISM] Tourism. Archaeologist will be consumed.
+				The Artifact goes into the nearest free [ICON_GREAT_WORK] Great Work slot.[NEWLINE]The Archaeologist is consumed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_ARTIFACT_TYPE1"> 
@@ -22244,7 +22244,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_NO_SLOTS"> 
 			<Text>
-				[COLOR_RED]No slots available for Great Works of Art![ENDCOLOR]
+				[COLOR_RED]No free Great Work slot![ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_OPTIONS"> 
@@ -22269,12 +22269,12 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_WRITING_HEADER"> 
 			<Text>
-				Create {1_String} Writing
+				Create Writing
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_ARCH_WRITTEN_ARTIFACT_RESULT"> 
 			<Text>
-				Ancient writing will be placed in nearest Great Work of Writing slot. Writing provides +2 [ICON_CULTURE] Culture and +2 [ICON_TOURISM] Tourism. Archaeologist will be consumed.
+				The writing goes into the nearest free [ICON_GREAT_WORK] Great Work slot.[NEWLINE]The Archaeologist is consumed.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CHOOSE_FAITH_GREAT_PERSON"> 

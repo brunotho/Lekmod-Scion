@@ -2186,6 +2186,11 @@ void CvPlayerCulture::DoArchaeologyChoice (ArchaeologyChoiceType eChoice)
 	{
 		GreatWorkSlotType eArtArtifactSlot = CvTypes::getGREAT_WORK_SLOT_ART_ARTIFACT();
 		GreatWorkSlotType eWritingSlot = CvTypes::getGREAT_WORK_SLOT_LITERATURE();
+#ifdef LEKMOD_GENERIC_GREAT_WORKS
+		// every slot takes any work, but only the Royal Library has the Literature type: dug-up writing goes into any free slot
+		if (GetNumAvailableGreatWorkSlots(eArtArtifactSlot) > 0)
+			eWritingSlot = eArtArtifactSlot;
+#endif
 		GreatWorkType eGreatArtifact = CultureHelpers::GetArtifact(pPlot);
 		GreatWorkClass eClass = (GreatWorkClass)GC.getInfoTypeForString("GREAT_WORK_ARTIFACT");
 
