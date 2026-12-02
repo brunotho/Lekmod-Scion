@@ -193,17 +193,16 @@ CvString CvGameCulture::GetGreatWorkTooltip(int iIndex, PlayerTypes eOwner) cons
 		szTooltip += pWork->m_szGreatPersonName;
 		szTooltip += "[NEWLINE]";
 	}
+	// LEKMOD (user, 2026-12-02): only name and artist as flavour; the creating civ, era and date have no effect any more
+#if !defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
 	szTooltip += GET_PLAYER(pWork->m_ePlayer).getCivilizationShortDescription();
 	szTooltip += "[NEWLINE]";
-#if defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
-	szTooltip += strYearString;
-#else
 	szTooltip += GC.getEraInfo(pWork->m_eEra)->GetDescription();
 	szTooltip += " (";
 	szTooltip += strYearString;
 	szTooltip += ")";
-#endif
 	szTooltip += "[NEWLINE]";
+#endif
 	CvString cultureString;
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS) // some of this is useful
 	CvPlayerCulture* pCulture = GET_PLAYER(eOwner).GetCulture();

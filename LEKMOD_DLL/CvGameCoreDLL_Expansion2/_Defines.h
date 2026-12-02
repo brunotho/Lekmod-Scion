@@ -1621,7 +1621,8 @@ Diversify Spain and Australia's NW Discovery bonus
 // Generic great work slots (one slot type for all works, data); no AI theming swaps; Royal Library free work uses its own slot type
 #define LEKMOD_GENERIC_GREAT_WORKS
 // User, 2026-11-30: a Great Work's era has no effect any more (no theming bonuses), so it is not shown: the tooltip
-// and Game.GetGreatWorkEra give only the year, GetGreatWorkEraShort/Abbreviation an empty text (Culture Overview).
+// gives only name, artist and yields (no civ, era or date, 2026-12-02), Game.GetGreatWorkEra only the year,
+// GetGreatWorkEraShort/Abbreviation an empty text (Culture Overview).
 // The era is still stored (saves) and dig sites still use theirs (Ancient sites can offer a Landmark).
 #define LEKMOD_NO_GREAT_WORK_ERA_LABEL
 // No public opinion (no dissidents, no ideology switch from influence); open borders and trade routes add no Tourism
