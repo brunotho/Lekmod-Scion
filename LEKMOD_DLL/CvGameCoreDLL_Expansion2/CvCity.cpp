@@ -13297,6 +13297,9 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	if(isCapital())
 	{
 		iTempMod = kPlayer.getCapitalYieldRateModifier(eIndex);
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+		iTempMod += kPlayer.GetPlayerPolicies()->LekmodGetCapitalBuildingYieldModifier(this, eIndex);
+#endif
 		iModifier += iTempMod;
 		if(toolTipSink)
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_CAPITAL", iTempMod);

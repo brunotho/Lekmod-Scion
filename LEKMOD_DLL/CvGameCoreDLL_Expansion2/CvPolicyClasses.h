@@ -350,6 +350,9 @@ public:
 #ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
 	const std::vector<int>& GetBuildingClassSpecialistChanges() const;
 #endif
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+	const std::vector<int>& GetCapitalBuildingClassYieldModifiers() const;
+#endif
 	const std::vector<int>& GetBuildingClassFreeBuildings() const;
 	const std::vector<int>& GetGPImprovementAdjacentYields() const;
 	const std::vector<int>& GetImprovementYieldPerEra() const;
@@ -749,6 +752,9 @@ private:
 #ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
 	std::vector<int> m_aiBuildingClassSpecialistChanges;
 #endif
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+	std::vector<int> m_aiCapitalBuildingClassYieldModifiers;
+#endif
 	std::vector<int> m_aiBuildingClassFreeBuildings;
 	std::vector<int> m_aiGPImprovementAdjacentYields;
 	std::vector<int> m_aiImprovementYieldPerEra;
@@ -1113,6 +1119,9 @@ public:
 	int GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType);
 #ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
 	int LekmodGetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass);
+#endif
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+	int LekmodGetCapitalBuildingYieldModifier(const CvCity* pCity, YieldTypes eYield);
 #endif
 #if defined(LEKMOD_POLICY_TERRAIN_FEATURE_YIELDS)
 	int GetPolicyTerrainYieldChange(TerrainTypes eTerrain, YieldTypes eYield, bool bUnimprovedPlot, bool bNoResourcePlot, bool bLakePlot);

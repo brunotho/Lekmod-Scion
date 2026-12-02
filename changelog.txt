@@ -1162,7 +1162,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]A [ICON_GREAT_WRITER] Great Writer appears[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: {Aesthetics} POLICY_FINE_ARTS
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+50% yields from [ICON_GREAT_WORK] Great Works
-  - now needs both Artistic Genius and Flourishing of the Arts
+  - now needs only Artistic Genius (no longer Literary Tradition)
 - New: {Autocracy} POLICY_LEKMOD_CULTURAL_DOMINION
   | [COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.
 - New: {Autocracy} POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION
@@ -3250,6 +3250,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Eminence[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist, [ICON_GREAT_WRITER] Great Writer, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_MERCHANT] Great Merchant and [ICON_GREAT_GENERAL] Great General appear.
 - New: POLICY_LEKMOD_FREE_WORLD
   | [COLOR_POSITIVE_TEXT]Free World[ENDCOLOR][NEWLINE]+1 World Congress vote for every two allied City-States (rounded up).
+- DLL: Policy_CapitalBuildingClassYieldModifiers: Broadcast Hegemony's capital bonus needs a Broadcast Tower there (LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS, 2026-12-02)
 - DLL: Policies.GreatWorkHappiness, CultureFromUnitDeathPercent, GreatMusicianBlastModifier, VotesPerTwoAlliedCS; Policy_BuildingClassGreatWorks, Policy_BuildingClassFreeBuildings with Buildings.LekmodPolicyGranted (no rows yet), Policy_GPImprovementAdjacentYields, Policy_ImprovementYieldPerEra (LEKMOD_POLICY_REWORK)
 
 ORDER (POLICY_BRANCH_ORDER)
@@ -3341,7 +3342,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]A [ICON_GREAT_WRITER] Great Writer appears[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: POLICY_FINE_ARTS
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+50% yields from [ICON_GREAT_WORK] Great Works
-  - now needs both Artistic Genius and Flourishing of the Arts
+  - now needs only Artistic Genius (no longer Literary Tradition)
 - Dev: Aesthetics tooltips say "culture buildings" (Monument, Amphitheater, Opera House, Museum, Broadcast Tower) instead of listing them
 - Dev: 2026-12-02: Fine Arts adds its slot to the guild itself (new table Policy_BuildingClassSpecialistCountChanges, LEKMOD_POLICY_SPECIALIST_SLOTS, idea from Tournament Mod 12.3) instead of a separate policy-granted building per guild
 - Note: Flourishing of the Arts' World Wonder Culture and Tourism were 34.11 effects missing in 35.x (its tooltip already promised them)

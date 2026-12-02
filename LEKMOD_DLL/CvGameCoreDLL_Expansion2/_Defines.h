@@ -1697,6 +1697,9 @@ Diversify Spain and Australia's NW Discovery bonus
 // slots to a building class itself (Fine Arts: guilds), instead of a separate dummy building; CvPlayerPolicies::
 // LekmodGetBuildingClassSpecialistChange, used by CvCityCitizens::GetNumSpecialistsAllowedByBuilding (2026-12-02).
 #define LEKMOD_POLICY_SPECIALIST_SLOTS
+// Policy_CapitalBuildingClassYieldModifiers (PolicyType, BuildingClassType, YieldType, Yield): a capital yield modifier that
+// only counts while the capital has a building of the class (Broadcast Hegemony: Broadcast Tower; 2026-12-02).
+#define LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
 // A policy that became affordable from a Culture gain in the last 30 seconds of a timed turn doesn't freeze that turn's yields;
 // the same for a belief pick that opened then (a pantheon affordable from a Faith gain, a religion founded or enhanced by a
 // Great Prophet). The owner's machine measures the time (CvPlayer::LekmodTestLatePickGrace from setJONSCultureTimes100,

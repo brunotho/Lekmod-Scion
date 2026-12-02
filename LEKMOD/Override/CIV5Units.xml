@@ -281606,17 +281606,7 @@
 		</Row>
 	</Policy_PrereqPolicies>
 	<Policy_GreatWorkYieldChanges>
-		<Delete PolicyType="POLICY_ARTISTIC_GENIUS"/>
-		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ARTISTIC_GENIUS</PolicyType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
+		<Delete PolicyType="POLICY_ARTISTIC_GENIUS"/> <!-- 2026-12-02: no Great Work yields any more -->
 	</Policy_GreatWorkYieldChanges>
 	<Policy_BuildingClassYieldChanges>
 		<Row>
@@ -282222,7 +282212,7 @@
 		<Row>
 			<PolicyType>POLICY_LEKMOD_LIBERATED_ARTS</PolicyType>
 			<YieldType>YIELD_TOURISM</YieldType>
-			<Yield>2</Yield>
+			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
@@ -282503,23 +282493,32 @@
 			<Change>-1</Change>
 		</Row>
 	</Policy_UnitClassResourceRequirementChanges>
-	<Policy_CapitalYieldModifiers>
+	<Table name="Policy_CapitalBuildingClassYieldModifiers"> <!-- LEKMOD: capital yield modifier while the capital has a building of the class -->
+		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)"/>
+		<Column name="YieldType" type="text" reference="Yields(Type)"/>
+		<Column name="Yield" type="integer" default="0"/>
+	</Table>
+	<Policy_CapitalBuildingClassYieldModifiers>
 		<Row>
 			<PolicyType>POLICY_LEKMOD_BROADCAST_HEGEMONY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>50</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_LEKMOD_BROADCAST_HEGEMONY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<Yield>50</Yield>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_LEKMOD_BROADCAST_HEGEMONY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>50</Yield>
 		</Row>
-	</Policy_CapitalYieldModifiers>
+	</Policy_CapitalBuildingClassYieldModifiers>
 	<Policy_YieldModifiers>
 		<Row>
 			<PolicyType>POLICY_LEKMOD_BROADCAST_HEGEMONY</PolicyType>
@@ -292947,16 +292946,10 @@
 			<IconFontTexture>ICON_FONT_TEXTURE_LEKMOD_BUILDINGS</IconFontTexture>
 		</Row>
 	</IconFontMapping>
-	<!-- LEKMOD (2026-11-05, New Specs 11): Aesthetics: Artistic Genius without its Great Artist, Fine Arts needs Artistic Genius and Flourishing of the Arts, Literary Tradition also gives 1 free Great Work -->
+	<!-- LEKMOD (2026-11-05, New Specs 11): Aesthetics: Artistic Genius without its Great Artist, Fine Arts needs Artistic Genius (until 2026-12-02 also Flourishing of the Arts), Literary Tradition also gives 1 free Great Work -->
 	<Policy_FreeUnitClasses>
 		<Delete PolicyType="POLICY_ARTISTIC_GENIUS" UnitClassType="UNITCLASS_ARTIST"/>
 	</Policy_FreeUnitClasses>
-	<Policy_PrereqPolicies>
-		<Row>
-			<PolicyType>POLICY_FINE_ARTS</PolicyType>
-			<PrereqPolicy>POLICY_FLOURISHING_OF_ARTS</PrereqPolicy>
-		</Row>
-	</Policy_PrereqPolicies>
 	<Policies>
 		<Update>
 			<Where Type="POLICY_ETHICS"/>

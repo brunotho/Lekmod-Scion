@@ -116031,7 +116031,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from Great Works and culture buildings[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Festivals[ENDCOLOR] provide +1 [ICON_RESEARCH] Science per era
+				[COLOR_POSITIVE_TEXT]Artistic Genius[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture from culture buildings[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Festivals[ENDCOLOR] provide +1 [ICON_RESEARCH] Science per era
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARTISTIC_GENIUS_TEXT"> 
@@ -120569,7 +120569,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Liberated Arts</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+2 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+1 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_FRUITS_OF_LIBERTY">
 			<Text>Fruits of Liberty</Text>
@@ -120605,7 +120605,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Broadcast Hegemony</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_BROADCAST_HEGEMONY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_EMINENCE">
 			<Text>Eminence</Text>

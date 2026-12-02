@@ -901,6 +901,22 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		pResults->Reset();
 	}
 #endif
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+	{
+		std::string strKey("Policy_CapitalBuildingClassYieldModifiers");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID, Yields.ID, Yield from Policy_CapitalBuildingClassYieldModifiers inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner join Yields on Yields.Type = YieldType where PolicyType = ?");
+		pResults->Bind(1, szPolicyType);
+		while (pResults->Step())
+		{
+			m_aiCapitalBuildingClassYieldModifiers.push_back(pResults->GetInt(0));
+			m_aiCapitalBuildingClassYieldModifiers.push_back(pResults->GetInt(1));
+			m_aiCapitalBuildingClassYieldModifiers.push_back(pResults->GetInt(2));
+		}
+		pResults->Reset();
+	}
+#endif
 	{
 		std::string strKey("Policy_BuildingClassFreeBuildings");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -3173,6 +3189,13 @@ const std::vector<int>& CvPolicyEntry::GetBuildingClassSpecialistChanges() const
 	return m_aiBuildingClassSpecialistChanges;
 }
 #endif
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+/// (building class, yield, modifier) triples: capital modifiers that need the building class in the capital
+const std::vector<int>& CvPolicyEntry::GetCapitalBuildingClassYieldModifiers() const
+{
+	return m_aiCapitalBuildingClassYieldModifiers;
+}
+#endif
 /// (required building class, free building) pairs: cities with the class get the building (Liberated Arts: Courthouse Great Work slots)
 const std::vector<int>& CvPolicyEntry::GetBuildingClassFreeBuildings() const
 {
@@ -4860,6 +4883,27 @@ int CvPlayerPolicies::LekmodGetBuildingClassSpecialistChange(BuildingClassTypes 
 		{
 			if (aiChanges[j] == (int)eBuildingClass)
 				iRtn += aiChanges[j + 1];
+		}
+	}
+	return iRtn;
+}
+#endif
+#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+/// Capital yield modifier from policies whose building class the city (the capital) has
+int CvPlayerPolicies::LekmodGetCapitalBuildingYieldModifier(const CvCity* pCity, YieldTypes eYield)
+{
+	int iRtn = 0;
+	if (pCity == NULL)
+		return 0;
+	for (int i = 0; i < (int)m_pPolicies->GetNumPolicies(); i++)
+	{
+		if (!m_pabHasPolicy[i] || IsPolicyBlocked((PolicyTypes)i))
+			continue;
+		const std::vector<int>& aiMods = m_pPolicies->GetPolicyEntry(i)->GetCapitalBuildingClassYieldModifiers();
+		for (uint j = 0; j + 2 < aiMods.size(); j += 3)
+		{
+			if (aiMods[j + 1] == (int)eYield && pCity->LekmodHasBuildingClass((BuildingClassTypes)aiMods[j]))
+				iRtn += aiMods[j + 2];
 		}
 	}
 	return iRtn;
