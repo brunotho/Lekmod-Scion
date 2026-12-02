@@ -145707,7 +145707,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_HELP"> 
 			<Text>
-				+10 resting [ICON_INFLUENCE] Influence with city-states within 8 tiles of this city.[NEWLINE][NEWLINE]Fear Aura: enemy units within 5 tiles of this city have -10% [ICON_STRENGTH] Combat Strength.[NEWLINE]Does not stack with other Fear Auras; the strongest one counts.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Comes with 1 Great Work.
+				+10 resting [ICON_INFLUENCE] Influence with city-states within 8 tiles of this city.[NEWLINE][NEWLINE]Fear Aura: enemy units within 5 tiles of this city have -10% [ICON_STRENGTH] Combat Strength.[NEWLINE]Does not stack with other Fear Auras.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Comes with 1 Great Work.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_STATUE_ZEUS_QUOTE"> 

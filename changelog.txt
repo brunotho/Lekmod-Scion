@@ -2847,6 +2847,7 @@ Patch: 1
 - Added: enemy units within 5 tiles of the city have -10% Combat Strength (Fear Aura)
 - Changed: no longer needs Honor
 - Removed: its yields, Engineer points, +10% military production and the +15% against cities for all units
+- Dev: 2026-12-02 (user): tooltip says only "Does not stack with other Fear Auras" (dropped "the strongest one counts")
 
 HANGING GARDENS (BUILDING_HANGING_GARDEN)
 -----------------------------------------
