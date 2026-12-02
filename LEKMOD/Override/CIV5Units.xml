@@ -281581,7 +281581,7 @@
 		</Update>
 		<Update>
 			<Where Type="POLICY_FINE_ARTS"/>
-			<Set NumCitiesFreeAestheticsSchools="0" GreatWorkYieldModifier="50"/>
+			<Set NumCitiesFreeAestheticsSchools="0" GreatWorkYieldModifier="20"/>
 		</Update>
 		<Update>
 			<Where Type="POLICY_AESTHETICS_FINISHER"/>
@@ -281657,31 +281657,31 @@
 	<Policy_BuildingClassYieldModifiers>
 		<Delete PolicyType="POLICY_FINE_ARTS"/>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType>
+			<PolicyType>POLICY_FINE_ARTS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MONUMENT</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldMod>20</YieldMod>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType>
+			<PolicyType>POLICY_FINE_ARTS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_AMPHITHEATER</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldMod>20</YieldMod>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType>
+			<PolicyType>POLICY_FINE_ARTS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_OPERA_HOUSE</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldMod>20</YieldMod>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType>
+			<PolicyType>POLICY_FINE_ARTS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_MUSEUM</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldMod>20</YieldMod>
 		</Row>
 		<Row>
-			<PolicyType>POLICY_AESTHETICS_FINISHER</PolicyType>
+			<PolicyType>POLICY_FINE_ARTS</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_BROADCAST_TOWER</BuildingClassType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldMod>20</YieldMod>
@@ -292953,9 +292953,14 @@
 	<Policies>
 		<Update>
 			<Where Type="POLICY_ETHICS"/>
-			<Set LekmodFreeGreatWorks="1"/>
+			<Set LekmodFreeGreatWorks="2" IncludesOneShotFreeUnits="false"/>
 		</Update>
 	</Policies>
+	<!-- LEKMOD (2026-12-02): Literary Tradition without its Great Writer, 2 Great Works (was 1); Fine Arts +20% Great Work yields (was 50%)
+	     and the finisher's +20% Tourism from culture buildings -->
+	<Policy_FreeUnitClasses>
+		<Delete PolicyType="POLICY_ETHICS" UnitClassType="UNITCLASS_WRITER"/>
+	</Policy_FreeUnitClasses>
 	<!-- LEKMOD (2026-11-18, New Specs 12): Nectar of the Gods also on Cocoa; Trade Harbour without its naval Production; Moai without
 	     its Flight Gold; Nau aura without the adjacent healing; Landwehr without Quick Study; Turkey without the Gold; Burj gets the Hotel's
 	     natural wonder Culture back; Serai at Horseback Riding like the Caravansary; Landsknecht and the Swiss Guard at the Lancer's cost

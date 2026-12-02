@@ -9,7 +9,9 @@ Format (also the source for player patch notes on the website):
   a reworked system's card says how it works now with "- Now:" lines (plain bullets), plus Removed/Fixed.
   They describe the net change compared to LEKMOD v35.4 (until 1.0.0 there is one block, renamed for each build),
   in quick-speed numbers, for players with no development knowledge. Bugs we introduced and fixed
-  before a release are not player-facing.
+  before a release are not player-facing. Changes between our own builds (0.2.2 -> 0.2.3) get no player
+  line either: there is no per-build changelog, so they are Dev lines and the card shows only the net state
+  (user, 2026-12-02: "now needs only Artistic Genius" described a 0.2.x step, not a change from v35.4).
 - Developer-only lines (skipped for patch notes): "- Note:", "- DLL:", "- Dev:".
 - Tags: tourism, world congress, espionage, policies, civs, buildings, world wonders, units, promotions, religion,
   city-states, diplomacy and trade, tiles and resources, game mechanics, ui, bugfix,
@@ -1163,7 +1165,6 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]A [ICON_GREAT_WRITER] Great Writer appears[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: {Aesthetics} POLICY_FINE_ARTS
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+50% yields from [ICON_GREAT_WORK] Great Works
-  - now needs only Artistic Genius (no longer Literary Tradition)
 - New: {Autocracy} POLICY_LEKMOD_CULTURAL_DOMINION
   | [COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.
 - New: {Autocracy} POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION
@@ -2730,6 +2731,7 @@ Patch: 1
 - Note: when a captured city's great work building is destroyed, its great works already moved to free slots of the new owner (base game); with one slot type they find any free slot
 - DLL: LEKMOD_GENERIC_GREAT_WORKS (AI no longer rearranges great works; the Royal Library's free work uses its own slot type)
 - DLL: LEKMOD_NO_GREAT_WORK_ERA_LABEL (user, 2026-11-30): the great work tooltip shows only the year; Game.GetGreatWorkEraShort/Abbreviation return an empty text (Culture Overview); the era is still stored, and dig sites still use theirs (Ancient sites can offer a Landmark)
+- Dev: 2026-12-02 (user): the great work tooltip shows only name, artist and yields; the creating civilization and the date (late in the game with a month, from the calendar's monthly turns) are gone
 
 TOURISM AND INFLUENCE (LEKMOD_NO_PUBLIC_OPINION)
 ------------------------------------------------
@@ -3343,13 +3345,14 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]A [ICON_GREAT_WRITER] Great Writer appears[NEWLINE][ICON_BULLET]A [ICON_GREAT_WORK] Great Work appears in an empty slot[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: POLICY_FINE_ARTS
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+50% yields from [ICON_GREAT_WORK] Great Works
-  - now needs only Artistic Genius (no longer Literary Tradition)
 - Dev: Aesthetics tooltips say "culture buildings" (Monument, Amphitheater, Opera House, Museum, Broadcast Tower) instead of listing them
+- Dev: 2026-12-02 (user): Fine Arts +20% Great Work yields (was 50%) and the finisher's +20% Tourism from culture buildings moved to Fine Arts; Literary Tradition 2 Great Works (was 1) and no Great Writer
+- Dev: 2026-12-02: Fine Arts needs only Artistic Genius (0.2.2: also Flourishing of the Arts); a step between our own builds, so no player line (the policy tree shows the prerequisites)
 - Dev: 2026-12-02: Fine Arts adds its slot to the guild itself (new table Policy_BuildingClassSpecialistCountChanges, LEKMOD_POLICY_SPECIALIST_SLOTS, idea from Tournament Mod 12.3) instead of a separate policy-granted building per guild
 - Note: Flourishing of the Arts' World Wonder Culture and Tourism were 34.11 effects missing in 35.x (its tooltip already promised them)
 - Dev: 2026-12-02: Flourishing of the Arts gave +2 Culture and +2 Tourism per World Wonder (its 35.x table rows plus the per-wonder columns of the Aesthetics rework, which the DLL adds up); the columns are gone
 - DLL: Policies.GreatWorkYieldModifier, Resources.PolicyRevealOr (LEKMOD_POLICY_REWORK)
-- Changed: Archaeologists can dig without knowing Archaeology (only the Aesthetics finisher gives them earlier)
+- Dev: Archaeologists can dig without knowing Archaeology (only the Aesthetics finisher gives them earlier); not a player line (user, 2026-12-02: no information players need)
 - Dev: 2026-11-28 (test game report): finishing Aesthetics before anyone had Archaeology showed no Antiquity Sites, because the game only creates them when the first player learns Archaeology. LEKMOD_POLICY_CREATES_ANTIQUITY_SITES: adopting a policy that reveals them creates them (CvPlayer::processPolicies -> CvGame::TriggerArchaeologySiteCreation)
 - Dev: Cultural Centers: +1 Happiness from each Guild is gone (not a player line: Aesthetics is rebuilt from scratch, user 2026-10-29)
 - Dev: opener 25% -> 20% and the finisher text without "even before Archaeology" (2026-10-22) show in the branch text above
