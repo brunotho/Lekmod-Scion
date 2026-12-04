@@ -9,7 +9,7 @@
 -- template sends one message (-31 / -32) and the DLL gives the unit as many of its promotions as it can pick.
 --
 -- Visibility: the panel opens by itself when the selected unit can pick a promotion and its type has no Auto
--- template (the X closes it for that unit until its state changes). "Always show" (Alt+T, or Map Options >
+-- template (the X closes it for that unit until its state changes). "Always show" (Shift+T, or Map Options >
 -- Promotion templates; option LEK_PromoTemplatesShown) keeps it open, also without a selected unit.
 include( "IconSupport" );
 include( "InstanceManager" );
@@ -485,7 +485,7 @@ local function ClosePanel()
 end
 Controls.CloseButton:RegisterCallback( Mouse.eLClick, ClosePanel );
 
--- Alt+T and Map Options: "Always show" on/off
+-- Shift+T and Map Options: "Always show" on/off
 local function ToggleAlwaysShown()
 	local bOn = not LekmodPTAlwaysShown();
 	SetAlwaysShown( bOn );
@@ -497,7 +497,7 @@ local function ToggleAlwaysShown()
 	LekmodPTRefresh();
 end
 LuaEvents.LekmodPromoTemplatesShownChanged.Add( function() LekmodPTRefresh(); end );
-LuaEvents.LekmodPromoTemplatesToggle.Add( ToggleAlwaysShown );   -- Alt+T (InGame.lua InputHandler)
+LuaEvents.LekmodPromoTemplatesToggle.Add( ToggleAlwaysShown );   -- Shift+T (InGame.lua InputHandler)
 
 ----------------------------------------------------------------
 -- Auto: the cities on template 1 and 2, in a frame right of the panel (like the city screen's production column).
@@ -773,7 +773,7 @@ end );
 Controls.CancelButton:RegisterCallback( Mouse.eLClick, CloseBuilder );
 
 ----------------------------------------------------------------
--- input: Shift+1 / Shift+2 apply a template; Esc closes the builder (Alt+T is in InGame.lua)
+-- input: Shift+1 / Shift+2 apply a template; Esc closes the builder (Shift+T is in InGame.lua)
 ----------------------------------------------------------------
 ContextPtr:SetInputHandler( function( uiMsg, wParam, lParam )
 	if uiMsg ~= KeyEvents.KeyDown then

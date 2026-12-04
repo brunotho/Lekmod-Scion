@@ -600,7 +600,7 @@ function LekmodFlagPromotionsBaseUi()
 	Controls.LekmodFlagPromotions:SetAlpha( bBase and 0.5 or 1 );
 end
 
--- LEKMOD (2026-11-05): promotion templates kept open (option LEK_PromoTemplatesShown; Alt+T in LekmodPromotionTemplates.lua)
+-- LEKMOD (2026-11-05): promotion templates kept open (option LEK_PromoTemplatesShown; Shift+T in LekmodPromotionTemplates.lua)
 function LekmodUpdatePromoTemplatesCheck()
 	if Controls.LekmodPromoTemplates ~= nil then
 		LekmodSetCheckLabel( Controls.LekmodPromoTemplates, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAP_OPTIONS_PROMO_TEMPLATES" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_PROMO_TEMPLATES" ) .. ")" );

@@ -29,7 +29,7 @@
 	     (Grid9DetailSix140, 70 px corners) draws its border about 35 px inside the control's top and bottom edge, so the
 	     control is 70 px taller than the visible frame (screenshots 2026-11-05).
 	     The Lua places it right above the unit panel's action box (LekmodPTPosition).
-	     Opens by itself when the selected unit can pick a promotion and its type has no Auto template; Alt+T or
+	     Opens by itself when the selected unit can pick a promotion and its type has no Auto template; Shift+T or
 	     Map Options keep it open. -->
 	<Grid Anchor="L,B" Offset="72,345" Size="364,269" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1" ID="Panel">
 		<Stack Anchor="C,C" StackGrowth="Bottom" Padding="10" ID="PanelStack">

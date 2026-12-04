@@ -148852,7 +148852,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The unit type whose templates are shown.[NEWLINE]Selecting a unit switches to its type.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_CLOSE_TT">
-			<Text>Close the templates.[NEWLINE]They open by themselves when a unit can pick a promotion and its type has no Auto template.[NEWLINE]Alt+T or Map Options > Promotion templates keep them open.</Text>
+			<Text>Close the templates.[NEWLINE]They open by themselves when a unit can pick a promotion and its type has no Auto template.[NEWLINE]Shift+T or Map Options > Promotion templates keep them open.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_KEY_MOD">
 			<Text>Shift</Text>
@@ -148861,7 +148861,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Promotion templates</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PROMO_TEMPLATES">
-			<Text>Alt+T</Text>
+			<Text>Shift+T</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PROMO_TEMPLATES_TT">
 			<Text>Keep the promotion templates open, also without a selected unit.[NEWLINE]When off, they open by themselves when a unit can pick a promotion and its type has no Auto template.</Text>

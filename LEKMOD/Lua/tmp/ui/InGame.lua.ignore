@@ -495,8 +495,8 @@ function InputHandler( uiMsg, wParam, lParam )
 		end
 		return true;
 	end
-	-- LEKMOD (2026-11-05): Alt+T keeps the promotion templates open or closes them (Lua/LekmodPromotionTemplates.lua)
-	if bLekmodKeyDown and wParam == Keys.T and UIManager:GetAlt() and not UIManager:GetControl() and not UIManager:GetShift() then
+	-- LEKMOD (2026-11-05; Shift+T since 2026-12-04, was Alt+T): Shift+T keeps the promotion templates open or closes them (Lua/LekmodPromotionTemplates.lua)
+	if bLekmodKeyDown and wParam == Keys.T and UIManager:GetShift() and not UIManager:GetControl() and not UIManager:GetAlt() then
 		LuaEvents.LekmodPromoTemplatesToggle();
 		return true;
 	end
