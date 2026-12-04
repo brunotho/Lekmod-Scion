@@ -345,6 +345,8 @@ function LekmodPTPosition()
 	end
 	-- our visible bottom = the visible top below it + the gap
 	Controls.Panel:SetOffsetVal( x, top + PANEL_GAP - PANEL_INSET );
+	-- the cities' frame (Auto) stands right of the panel, bottoms level
+	Controls.CityFrame:SetOffsetVal( Controls.Panel:GetOffsetX() + Controls.Panel:GetSizeX() + 4, Controls.Panel:GetOffsetY() );
 end
 
 function LekmodPTRefresh()
@@ -374,6 +376,7 @@ function LekmodPTRefresh()
 	Controls.Panel:SetHide( not bShown );
 	if not bShown then
 		g_CityZonesShown = false;
+		Controls.CityFrame:SetHide( true );
 		return;
 	end
 
@@ -498,23 +501,26 @@ LuaEvents.LekmodPromoTemplatesShownChanged.Add( function() LekmodPTRefresh(); en
 LuaEvents.LekmodPromoTemplatesToggle.Add( ToggleAlwaysShown );   -- Alt+T (InGame.lua InputHandler)
 
 ----------------------------------------------------------------
--- Auto: the cities on template 1 and 2, right of the panel. Fixed-size plates in rows as far as the minimap;
--- template 1's extra rows grow upward, template 2's downward. Dragging works like the city screen's production
--- queue: a Slider over both zones tracks the held left button, the plates' and zones' MouseEnter tell where it is.
+-- Auto: the cities on template 1 and 2, in a frame right of the panel (like the city screen's production column).
+-- Two areas, template 1 above template 2; each lists its cities by age (founding turn). The frame grows sideways as
+-- far as the minimap, then the areas get more rows (the frame grows upward). Dragging works as EUI's production
+-- queue: a Slider over both areas tracks the held left button, and MouseEnter on a plate or an area of the other
+-- template moves the held city there.
 ----------------------------------------------------------------
-local PLATE_W, PLATE_H = 104, 28;
-local STEP_X, STEP_Y = 108, 32;
-local ZONE_X = 356;          -- zone left edge in row coordinates (the rows start 24 px inside the panel control)
-local ROW_DIST = 46;         -- Row1 centre to Row2 centre (row height 36 + stack padding 10)
+local PLATE_W, PLATE_H = 116, 30;
+local STEP_X, STEP_Y = 120, 34;
+local PAD_X = 24;            -- content inside the frame's visible border (left/right)
+local INSET_Y = 35;          -- Grid9DetailSix140 draws its border this far inside the control's top and bottom
+local PAD_Y = 18;            -- content inside the visible border (top/bottom)
+local HEAD_H, HEAD_GAP, AREA_GAP = 27, 4, 10;
 local MINIMAP_SPACE = 375;   -- the minimap frame (355 wide, 8 px off the right edge) plus a gap
-local MAX_ROWS = 6;
+local FRAME_GAP = 4;         -- between the template panel and this frame
+local MAX_ROWS = 8;
 local g_PlateIM = { InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates1 ),
                     InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates2 ) };
 g_CityZonesShown = false;
 local g_Plates = {};         -- city ID -> { inst, zone }
-local g_HoverCity = nil;     -- city under the mouse (MouseEnter)
-local g_HoverZone = nil;     -- zone (1/2) the mouse last entered
-local g_DragCity = nil;      -- city held with the left button
+local g_DragCity = nil;      -- the city under the mouse before the button went down = the one being dragged
 
 local function CityTemplate( pPlayer, cityID )
 	if g_CityPending[cityID] ~= nil then
@@ -531,13 +537,12 @@ local function SetCityTemplate( cityID, slot )
 	if pPlayer == nil or CityTemplate( pPlayer, cityID ) == slot then
 		return;
 	end
-	if Network.HasSentNetTurnComplete() then
-		g_CityPending[cityID] = slot;   -- sent at the next turn start (a message now would un-end the turn)
-	else
-		g_CityPending[cityID] = nil;
+	if not Network.HasSentNetTurnComplete() then
 		Network.SendGiftUnit( cityID * 2 + slot - 1, -35 );
-		g_CityPending[cityID] = slot;   -- shown at once; the game has it a moment later
 	end
+	-- shown at once (the game has it a moment later); while the turn is ended it is sent at the next turn start,
+	-- because any message now would un-end the turn
+	g_CityPending[cityID] = slot;
 end
 
 local function SetPlateName( inst, name )
@@ -551,12 +556,24 @@ local function SetPlateName( inst, name )
 	end
 end
 
+-- the held city moves into this template's area (called from MouseEnter of a plate or an area)
+local function DragInto( zone )
+	if g_DragCity == nil or not Controls.CitySlider:IsTrackingLeftMouseButton() then
+		return false;
+	end
+	local plate = g_Plates[g_DragCity];
+	if plate == nil or plate.zone == zone then
+		return true;
+	end
+	SetCityTemplate( g_DragCity, zone );
+	LekmodPTLayoutCities( true );
+	return true;
+end
+
 function LekmodPTLayoutCities( bAuto )
 	local pPlayer = Players[Game.GetActivePlayer()];
 	local bShow = bAuto and pPlayer ~= nil and pPlayer.LekmodGetCityPromotionTemplate ~= nil;
-	Controls.Zone1:SetHide( not bShow );
-	Controls.Zone2:SetHide( not bShow );
-	Controls.CitySlider:SetHide( not bShow );
+	Controls.CityFrame:SetHide( not bShow );
 	g_CityZonesShown = bShow;
 	g_PlateIM[1]:ResetInstances();
 	g_PlateIM[2]:ResetInstances();
@@ -566,98 +583,97 @@ function LekmodPTLayoutCities( bAuto )
 		return;
 	end
 
-	-- the cities (not puppets), in founding order; the game has their template, a fresh move may still be on its way
+	-- the cities (not puppets), oldest first
 	local lists = { {}, {} };
 	for pCity in pPlayer:Cities() do
 		if not pCity:IsPuppet() then
 			local id = pCity:GetID();
-			local slot = CityTemplate( pPlayer, id );
-			if g_CityPending[id] ~= nil and pPlayer:LekmodGetCityPromotionTemplate( id ) == g_CityPending[id] then
+			if g_CityPending[id] ~= nil and not Network.HasSentNetTurnComplete() and pPlayer:LekmodGetCityPromotionTemplate( id ) == g_CityPending[id] then
 				g_CityPending[id] = nil;
 			end
-			table.insert( lists[slot], pCity );
+			table.insert( lists[CityTemplate( pPlayer, id )], { city = pCity, turn = pCity:GetGameTurnFounded(), id = id } );
 		end
 	end
+	for zone = 1, 2 do
+		table.sort( lists[zone], function( a, b )
+			if a.turn ~= b.turn then return a.turn < b.turn; end
+			return a.id < b.id;
+		end );
+	end
 
-	-- columns: from the zone to the minimap
-	local zoneLeft = Controls.Panel:GetOffsetX() + 24 + ZONE_X;
+	-- columns: as many as fit between the panel and the minimap (at least 2), no more than the larger area needs
+	local frameX = Controls.Panel:GetOffsetX() + Controls.Panel:GetSizeX() + FRAME_GAP;
 	local right = Controls.FullScreen:GetSizeX() - MINIMAP_SPACE;
-	local cols = math.max( 1, math.floor( (right - zoneLeft + (STEP_X - PLATE_W)) / STEP_X ) );
-	local most = math.max( #lists[1], #lists[2], 1 );
-	local usedCols = math.min( cols, most );
-	local width = usedCols * STEP_X - (STEP_X - PLATE_W);
+	local maxCols = math.max( 2, math.floor( (right - frameX - 2 * PAD_X + (STEP_X - PLATE_W)) / STEP_X ) );
+	local cols = math.max( 2, math.min( maxCols, math.max( #lists[1], #lists[2] ) ) );
+	local innerW = cols * STEP_X - (STEP_X - PLATE_W) + 6;
 
-	local rows = {};
+	-- top to bottom: header 1, area 1, header 2, area 2
+	local y = INSET_Y + PAD_Y;
+	local areaTop = {};
 	for zone = 1, 2 do
 		local list = lists[zone];
-		rows[zone] = math.min( MAX_ROWS, math.max( 1, math.ceil( #list / cols ) ) );
-		local sign = (zone == 1) and -1 or 1;
-		for i, pCity in ipairs( list ) do
+		local rows = math.min( MAX_ROWS, math.max( 1, math.ceil( #list / cols ) ) );
+		local head = Controls["Head" .. zone];
+		head:SetOffsetVal( PAD_X, y );
+		head:SetSizeVal( innerW, HEAD_H );
+		Controls["Head" .. zone .. "Label"]:LocalizeAndSetText( "TXT_KEY_LEKMOD_PT_ZONE_HEAD", zone );
+		y = y + HEAD_H + HEAD_GAP;
+		local areaH = rows * STEP_Y - (STEP_Y - PLATE_H) + 6;
+		local area = Controls["Area" .. zone];
+		area:SetOffsetVal( PAD_X, y );
+		area:SetSizeVal( innerW, areaH );
+		Controls["Area" .. zone .. "Tint"]:SetSizeVal( innerW, areaH );
+		Controls["Plates" .. zone]:SetSizeVal( innerW - 6, areaH - 6 );
+		area:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_ZONE_TT", zone ) );
+		areaTop[zone] = y;
+		for i, e in ipairs( list ) do
 			local col = (i - 1) % cols;
 			local row = math.floor( (i - 1) / cols );
 			if row < MAX_ROWS then
 				local inst = g_PlateIM[zone]:GetInstance();
-				inst.Plate:SetOffsetVal( col * STEP_X, sign * row * STEP_Y );
-				SetPlateName( inst, Locale.ConvertTextKey( pCity:GetNameKey() ) );
+				inst.Plate:SetOffsetVal( col * STEP_X, row * STEP_Y );
+				SetPlateName( inst, Locale.ConvertTextKey( e.city:GetNameKey() ) );
 				inst.Grab:SetHide( true );
-				local id, z = pCity:GetID(), zone;
+				local id, z = e.id, zone;
 				inst.Plate:RegisterCallback( Mouse.eMouseEnter, function()
-					g_HoverCity = id;
-					g_HoverZone = z;
+					if not DragInto( z ) then
+						g_DragCity = id;
+					end
 				end );
 				g_Plates[id] = { inst = inst, zone = zone };
 			end
 		end
-		-- the zone's backdrop: the drop target, also when the zone is empty
-		local h = rows[zone] * STEP_Y - (STEP_Y - PLATE_H);
-		local cy = sign * (rows[zone] - 1) * STEP_Y / 2;
-		Controls["Zone" .. zone]:SetSizeVal( width, 36 );
-		Controls["Plates" .. zone]:SetSizeVal( width, 36 );
-		Controls["Zone" .. zone .. "Bg"]:SetSizeVal( width + 6, h + 6 );
-		Controls["Zone" .. zone .. "Bg"]:SetOffsetVal( -3, cy );
-		Controls["Zone" .. zone .. "Tint"]:SetSizeVal( width + 6, h + 6 );
-		Controls["Zone" .. zone .. "Bg"]:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_ZONE_TT", zone ) );
+		y = y + areaH + AREA_GAP;
 	end
+	local contentBottom = y - AREA_GAP;
 
-	-- the drag tracker covers both zones (it sits in Row2: Row1's centre is ROW_DIST above)
-	local top = -ROW_DIST - (rows[1] - 1) * STEP_Y - PLATE_H / 2 - 3;
-	local bottom = (rows[2] - 1) * STEP_Y + PLATE_H / 2 + 3;
-	Controls.CitySlider:SetSizeVal( width + 6, bottom - top );
-	Controls.CitySlider:SetOffsetVal( ZONE_X - 3, (top + bottom) / 2 );
+	-- the frame: bottom level with the template panel's, grows upward
+	local frameH = contentBottom + PAD_Y + INSET_Y;
+	Controls.CityFrame:SetSizeVal( innerW + 2 * PAD_X, frameH );
+	Controls.CityFrame:SetOffsetVal( frameX, Controls.Panel:GetOffsetY() );
+
+	-- the drag tracker over both areas
+	Controls.CitySlider:SetOffsetVal( PAD_X, areaTop[1] );
+	Controls.CitySlider:SetSizeVal( innerW, contentBottom - areaTop[1] );
 	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
 end
 
-local function OnZoneEnter( zone )
-	g_HoverZone = zone;
-	g_HoverCity = nil;
-end
-Controls.Zone1Bg:RegisterCallback( Mouse.eMouseEnter, function() OnZoneEnter( 1 ); end );
-Controls.Zone2Bg:RegisterCallback( Mouse.eMouseEnter, function() OnZoneEnter( 2 ); end );
+Controls.Area1:RegisterCallback( Mouse.eMouseEnter, function() DragInto( 1 ); end );
+Controls.Area2:RegisterCallback( Mouse.eMouseEnter, function() DragInto( 2 ); end );
 
--- every frame while the zones show: start, show and finish a drag
+-- every frame while the frame shows: the held city looks picked up (as the city screen's queue)
+local g_GrabShown = nil;
 function LekmodPTDragUpdate()
-	local bHeld = not Controls.CitySlider:IsHidden() and Controls.CitySlider:IsTrackingLeftMouseButton();
-	if bHeld and g_DragCity == nil and g_HoverCity ~= nil and g_Plates[g_HoverCity] ~= nil then
-		g_DragCity = g_HoverCity;
-		g_Plates[g_DragCity].inst.Grab:SetHide( false );
+	local show = nil;
+	if g_DragCity ~= nil and Controls.CitySlider:IsTrackingLeftMouseButton() and g_Plates[g_DragCity] ~= nil then
+		show = g_DragCity;
 	end
-	if g_DragCity ~= nil then
-		local from = g_Plates[g_DragCity] and g_Plates[g_DragCity].zone or nil;
-		local bOther = (from ~= nil and g_HoverZone ~= nil and g_HoverZone ~= from);
-		Controls.Zone1Tint:SetColorVal( 1, 1, 200 / 255, (bOther and g_HoverZone == 1) and 0.35 or 0.12 );
-		Controls.Zone2Tint:SetColorVal( 1, 1, 200 / 255, (bOther and g_HoverZone == 2) and 0.35 or 0.12 );
-		if not bHeld then
-			local city = g_DragCity;
-			g_DragCity = nil;
-			Controls.Zone1Tint:SetColorVal( 1, 1, 200 / 255, 0.12 );
-			Controls.Zone2Tint:SetColorVal( 1, 1, 200 / 255, 0.12 );
-			if bOther then
-				SetCityTemplate( city, g_HoverZone );
-			end
-			LekmodPTRefresh();
-		end
+	for id, plate in pairs( g_Plates ) do
+		plate.inst.Grab:SetHide( id ~= show );
 	end
+	g_GrabShown = show;
 end
 
 ----------------------------------------------------------------
@@ -774,7 +790,7 @@ Events.SerialEventEnterCityScreen.Add( LekmodPTRefresh );
 Events.SerialEventCityCreated.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
 Events.SerialEventCityDestroyed.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
 Events.SerialEventCityCaptured.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
-Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and g_DragCity == nil then LekmodPTRefresh(); end end );
+Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and not Controls.CitySlider:IsTrackingLeftMouseButton() then LekmodPTRefresh(); end end );
 Events.SerialEventExitCityScreen.Add( LekmodPTRefresh );
 Events.ActivePlayerTurnStart.Add( function()
 	LekmodPTSync();
