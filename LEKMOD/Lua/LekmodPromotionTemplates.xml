@@ -92,10 +92,44 @@
 		</Button>
 		<!-- continues the template panel's line between template 1 and 2 -->
 		<Box Anchor="L,T" Size="252,1" Color="255,255,200,110" ID="CitySeparator"/>
-		<Slider Anchor="L,T" Size="252,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" ID="CitySlider">
-			<!-- the Lua gives slider and shuttle the same size (both areas). Never make the shuttle wider than the slider: it
-			     sits centred on it, and a wider one reached over the template panel and took the delete buttons' clicks (2026-12-04) -->
-			<Shuttle Vertical="1" Texture="Blank.dds" Size="252,30" ID="CityShuttle"/>
+		<!-- the drag trackers, one per column: a Slider keeps the width it has here whatever the Lua sets (only its height
+		     follows SetSizeVal; the Shuttle can't be looked up by ID), so a single wide one is impossible (Lua.log 2026-12-04).
+		     The shuttle sits centred on its slider: never make it wider than the slider. -->
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider1">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider2">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider3">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider4">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider5">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider6">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider7">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider8">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider9">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider10">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider11">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
+		</Slider>
+		<Slider Anchor="L,T" Size="120,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider12">
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="120,30"/>
 		</Slider>
 	</Grid>
 

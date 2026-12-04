@@ -519,6 +519,7 @@ local PANEL_SEP_FROM_BOTTOM = INSET_Y + PAD_Y + 36 + 5;
 local MINIMAP_SPACE = 375;   -- the minimap frame (355 wide, 8 px off the right edge) plus a gap
 local FRAME_GAP = -12;       -- the two frames' borders just touch (user 2026-12-04; -3 still left a gap: the frame texture has a margin on the sides too)
 local MAX_ROWS = 8;
+local CITY_SLIDERS = 12;     -- drag trackers in the XML, one per column: at most this many columns
 local g_PlateIM = { InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates1 ),
                     InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates2 ) };
 g_CityZonesShown = false;
@@ -567,9 +568,20 @@ local function SetPlateName( inst, name )
 	end
 end
 
+-- is the left button held down on one of the city columns?
+function LekmodPTDragging()
+	for c = 1, CITY_SLIDERS do
+		local slider = Controls["CitySlider" .. c];
+		if not slider:IsHidden() and slider:IsTrackingLeftMouseButton() then
+			return true;
+		end
+	end
+	return false;
+end
+
 -- the held city moves into this template's area (called from MouseEnter of a plate or an area)
 local function DragInto( zone )
-	if g_DragCity == nil or not Controls.CitySlider:IsTrackingLeftMouseButton() then
+	if g_DragCity == nil or not LekmodPTDragging() then
 		return false;
 	end
 	local plate = g_Plates[g_DragCity];
@@ -616,7 +628,7 @@ function LekmodPTLayoutCities( bAuto )
 	local frameX = Controls.Panel:GetOffsetX() + Controls.Panel:GetSizeX() + FRAME_GAP;
 	local right = Controls.FullScreen:GetSizeX() - MINIMAP_SPACE;
 	local maxCols = math.max( 2, math.floor( (right - frameX - 2 * PAD_X + (STEP_X - PLATE_W)) / STEP_X ) );
-	local cols = math.max( 2, math.min( maxCols, math.max( #lists[1], #lists[2] ) ) );
+	local cols = math.max( 2, math.min( maxCols, CITY_SLIDERS, math.max( #lists[1], #lists[2] ) ) );
 	local innerW = cols * STEP_X - (STEP_X - PLATE_W) + 2 * AREA_PAD;
 
 	-- top to bottom: area 1, the line, area 2; no headers (the panel's rows on the left say which is which)
@@ -663,20 +675,18 @@ function LekmodPTLayoutCities( bAuto )
 	g_FrameBelow = frameH - sepY;
 	LekmodPTPlaceCityFrame();
 
-	-- the drag tracker over both areas
-	Controls.CitySlider:SetOffsetVal( PAD_X, top1 );
-	Controls.CitySlider:SetSizeVal( innerW, top2 + h2 - top1 );
-	-- the shuttle covers both areas: it can't move, and the held button is tracked wherever it went down (2026-12-04: a
-	-- one-row shuttle stayed where the last city was dropped, and elsewhere only the slider's first 252 px reacted)
-	if Controls.CityShuttle ~= nil then
-		Controls.CityShuttle:SetSizeVal( innerW, top2 + h2 - top1 );
+	-- the drag trackers: one per column, over both areas
+	local tip = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" );
+	for c = 1, CITY_SLIDERS do
+		local slider = Controls["CitySlider" .. c];
+		slider:SetHide( c > cols );
+		if c <= cols then
+			slider:SetOffsetVal( PAD_X + (c - 1) * STEP_X, top1 );
+			slider:SetSizeVal( STEP_X, top2 + h2 - top1 );
+			slider:SetValue( 0 );
+			slider:SetToolTipString( tip );
+		end
 	end
-	Controls.CitySlider:SetValue( 0 );
-	-- TEMP diagnostic (2026-12-04): where the drag area really is; remove once the drag is confirmed
-	print( "LEKPT slider", Controls.CitySlider:GetOffsetX(), Controls.CitySlider:GetOffsetY(), Controls.CitySlider:GetSizeX(), Controls.CitySlider:GetSizeY(),
-		"shuttle", Controls.CityShuttle and Controls.CityShuttle:GetOffsetX(), Controls.CityShuttle and Controls.CityShuttle:GetOffsetY(),
-		Controls.CityShuttle and Controls.CityShuttle:GetSizeX(), Controls.CityShuttle and Controls.CityShuttle:GetSizeY(), "innerW", innerW );
-	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
 end
 
@@ -687,7 +697,7 @@ Controls.Area2:RegisterCallback( Mouse.eMouseEnter, function() DragInto( 2 ); en
 local g_GrabShown = nil;
 function LekmodPTDragUpdate()
 	local show = nil;
-	if g_DragCity ~= nil and Controls.CitySlider:IsTrackingLeftMouseButton() and g_Plates[g_DragCity] ~= nil then
+	if g_DragCity ~= nil and LekmodPTDragging() and g_Plates[g_DragCity] ~= nil then
 		show = g_DragCity;
 	end
 	for id, plate in pairs( g_Plates ) do
@@ -810,7 +820,7 @@ Events.SerialEventEnterCityScreen.Add( LekmodPTRefresh );
 Events.SerialEventCityCreated.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
 Events.SerialEventCityDestroyed.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
 Events.SerialEventCityCaptured.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
-Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and not Controls.CitySlider:IsTrackingLeftMouseButton() then LekmodPTRefresh(); end end );
+Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and not LekmodPTDragging() then LekmodPTRefresh(); end end );
 Events.SerialEventExitCityScreen.Add( LekmodPTRefresh );
 Events.ActivePlayerTurnStart.Add( function()
 	LekmodPTSync();
