@@ -291352,6 +291352,8 @@
 			<FreeStartEra>ERA_INDUSTRIAL</FreeStartEra>
 			<GreatWorkSlotType>GREAT_WORK_SLOT_ART_ARTIFACT</GreatWorkSlotType>
 			<GreatWorkCount>1</GreatWorkCount>
+			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
+			<GreatPeopleRateChange>1</GreatPeopleRateChange>
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>LEKMOD_WATER_PUPPET_THEATRE_ATLAS</IconAtlas>
 		</Row>
