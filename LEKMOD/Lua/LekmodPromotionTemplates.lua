@@ -517,7 +517,7 @@ local SEP_GAP = 5;           -- area edge to the line between the templates (as 
 -- row 2 (36) + half the row gap (see the XML: content 163 high, centred, row 2 last)
 local PANEL_SEP_FROM_BOTTOM = INSET_Y + PAD_Y + 36 + 5;
 local MINIMAP_SPACE = 375;   -- the minimap frame (355 wide, 8 px off the right edge) plus a gap
-local FRAME_GAP = -3;        -- the two frames' borders just touch (user 2026-12-04)
+local FRAME_GAP = -12;       -- the two frames' borders just touch (user 2026-12-04; -3 still left a gap: the frame texture has a margin on the sides too)
 local MAX_ROWS = 8;
 local g_PlateIM = { InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates1 ),
                     InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates2 ) };
@@ -666,6 +666,9 @@ function LekmodPTLayoutCities( bAuto )
 	-- the drag tracker over both areas
 	Controls.CitySlider:SetOffsetVal( PAD_X, top1 );
 	Controls.CitySlider:SetSizeVal( innerW, top2 + h2 - top1 );
+	if Controls.CityShuttle ~= nil then
+		Controls.CityShuttle:SetSizeVal( innerW, PLATE_H );
+	end
 	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
 end
