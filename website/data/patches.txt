@@ -6,28 +6,29 @@
 #             from that day on (by the date the site is built) "Released <date>" and a working download of v<version>.
 #             Empty = "Release date to be announced". If a release slips, change the date.
 #   title:    a few words on what the patch is about
+# "{version}" in the intro is replaced by the version line.
 # Cards belong to a patch by their "Patch: N" line in changelog.txt.
 
 ## 1
 version: 0.2.4
 date: 2026-11-30
 title: Map, Interface, Tourism, World Congress, City-States
-Patch 1.0.0 (0.2.0 during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
+Patch 1.0.0 ({version} during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
 
 ## 2
 version: 0.3.0
 date: 2026-12-26
 title: Coast, Navy, Promotions, Tile Yields
-Patch 1.1.0 (0.3.0 during development) brings with it a rework of coastal play and trade; a reworked navy with new upgrade paths; new and reworked promotions; and new tile yields for resources and natural wonders.
+Patch 1.1.0 ({version} during development) brings with it a rework of coastal play and trade; a reworked navy with new upgrade paths; new and reworked promotions; and new tile yields for resources and natural wonders.
 
 ## 3
 version: 0.4.0
 date: 2027-01-15
 title: Civilizations, Strategic Resources, Units, Space
-Patch 1.2.0 (0.4.0 during development) brings with it reworks to the civilizations; a new strategic resource economy; changes to the remaining units; a reworked space race; and an early-game start at war.
+Patch 1.2.0 ({version} during development) brings with it reworks to the civilizations; a new strategic resource economy; changes to the remaining units; a reworked space race; and an early-game start at war.
 
 ## 4
 version: 0.5.0
 date: 2027-02-01
 title: Policy Trees, Religion, Buildings, City Defense
-Patch 1.3.0 (0.5.0 during development) completes the set with reworks to the remaining policy trees; changes to the religious beliefs and the remaining buildings; and reworked city defense.
+Patch 1.3.0 ({version} during development) completes the set with reworks to the remaining policy trees; changes to the religious beliefs and the remaining buildings; and reworked city defense.

@@ -654,7 +654,7 @@ TRADE ROUTE DURATION (TRADE_ROUTE_DURATION)
 -------------------------------------------
 Tags: diplomacy and trade
 Patch: 1
-- Changed: trade routes last 15 turns (was as many full round trips as fit into 20 turns, at least 2)
+- Changed: trade routes last 15 turns
 - Dev: new define TRADE_ROUTE_DURATION (15, not speed-scaled); LEKMOD_TRADE_ROUTE_FIXED_DURATION sets m_iTurnRouteComplete = start + 15 and expires by turn in CvPlayerTrade::MoveUnits (circuits unlimited)
 
 FORTS AND DEFENSIVE UNIQUE IMPROVEMENTS (IMPROVEMENT_FORT)

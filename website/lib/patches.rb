@@ -55,6 +55,8 @@ module Patches
         cur.intro << line
       end
     end
+    # "{version}" in an intro = the patch's version line, so the text always names the current download
+    patches.each { |p| p.intro = p.intro.map { |l| l.gsub("{version}", p.version.to_s) } }
     patches.each { |p| warn "data/patches.txt: patch #{p.number}: date #{p.date.inspect} is not YYYY-MM-DD" if !p.date.to_s.empty? && p.parsed_date.nil? }
     patches
   end
