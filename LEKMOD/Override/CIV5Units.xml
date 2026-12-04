@@ -289975,10 +289975,8 @@
 		</Update>
 	</Traits>
 	<Trait_FreeResourceCityYieldChanges>
-		<Update>
-			<Where TraitType="TRAIT_SPICE" YieldType="YIELD_GOLD"/>
-			<Set Yield="1"/>
-		</Update>
+		<!-- user 2026-12-04: no Gold on the city tile (the luxury itself already yields Gold) -->
+		<Delete TraitType="TRAIT_SPICE"/>
 	</Trait_FreeResourceCityYieldChanges>
 	<Buildings>
 		<Update>
