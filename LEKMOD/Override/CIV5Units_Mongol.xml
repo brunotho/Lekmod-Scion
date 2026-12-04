@@ -148803,6 +148803,54 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Cooldown: ready again in {1_Num} turns.</Text>
 		</Row>
 		<!-- LEKMOD: promotion templates (2026-11-05, Lua/LekmodPromotionTemplates.lua) -->
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_RECON">
+			<Text>Recon</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_ARCHER">
+			<Text>Archery</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_MOUNTED">
+			<Text>Mounted</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_MELEE">
+			<Text>Melee</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_SIEGE">
+			<Text>Siege</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_GUN">
+			<Text>Gunpowder</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_ARMOR">
+			<Text>Armored</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_HELICOPTER">
+			<Text>Helicopter</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_NAVALRANGED">
+			<Text>Naval Ranged</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_FIGHTER">
+			<Text>Fighter</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_BOMBER">
+			<Text>Bomber</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_NAVALMELEE">
+			<Text>Naval Melee</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_SUBMARINE">
+			<Text>Submarine</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_CARRIER">
+			<Text>Carrier</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_PARADROPPER">
+			<Text>Paratrooper</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_MOUNTED_RANGED">
+			<Text>Mounted Ranged</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_NEW">
 			<Text>Assign Promotions</Text>
 		</Row>

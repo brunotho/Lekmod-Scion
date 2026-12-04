@@ -264,13 +264,21 @@ end
 ----------------------------------------------------------------
 -- unit type dropdown
 ----------------------------------------------------------------
+-- short names for this panel (user 2026-12-04: no "Units" everywhere); the game's own names elsewhere stay
+function LekmodPTCombatName( combat )
+	local key = "TXT_KEY_LEKMOD_PT_" .. combat.Type;
+	if Locale.HasTextKey( key ) then
+		return Locale.ConvertTextKey( key );
+	end
+	return Locale.ConvertTextKey( combat.Description );
+end
 local function BuildTypePullDown()
 	local pd = Controls.TypePullDown;
 	pd:ClearEntries();
 	local entries = {};
 	for combat in GameInfo.UnitCombatInfos() do
 		if #LekmodPTReachable( combat, {} ) > 0 then
-			table.insert( entries, { ID = combat.ID, Name = Locale.ConvertTextKey( combat.Description ) } );
+			table.insert( entries, { ID = combat.ID, Name = LekmodPTCombatName( combat ) } );
 		end
 	end
 	table.sort( entries, function( a, b ) return Locale.Compare( a.Name, b.Name ) == -1; end );
@@ -380,7 +388,7 @@ function LekmodPTRefresh()
 	end
 
 	local combat = g_ViewCombat;
-	local combatName = Locale.ConvertTextKey( combat.Description );
+	local combatName = LekmodPTCombatName( combat );
 	Controls.TypePullDown:GetButton():SetText( combatName );
 	-- the template buttons work on the selected unit when it is of the shown type and can pick a promotion
 	local bCanApply = bReady and unitCombat.ID == combat.ID;
@@ -766,7 +774,7 @@ function LekmodPTOpenBuilder( slot )
 	if g_ViewCombat == nil then return; end
 	g_BuilderSlot = slot;
 	g_BuilderSeq = {};
-	Controls.BuilderTitle:LocalizeAndSetText( "TXT_KEY_LEKMOD_PT_BUILDER_TITLE", Locale.ConvertTextKey( g_ViewCombat.Description ) );
+	Controls.BuilderTitle:LocalizeAndSetText( "TXT_KEY_LEKMOD_PT_BUILDER_TITLE", LekmodPTCombatName( g_ViewCombat ) );
 	Controls.Builder:SetHide( false );
 	LekmodPTBuilderRefresh();
 end
