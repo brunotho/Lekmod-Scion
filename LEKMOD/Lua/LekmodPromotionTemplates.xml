@@ -93,8 +93,9 @@
 		<!-- continues the template panel's line between template 1 and 2 -->
 		<Box Anchor="L,T" Size="252,1" Color="255,255,200,110" ID="CitySeparator"/>
 		<Slider Anchor="L,T" Size="252,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" ID="CitySlider">
-			<!-- the shuttle decides how wide the drag area is (2026-12-04: only the first 252 px reacted); the Lua sizes it, the wide default is a fallback -->
-			<Shuttle Vertical="1" Texture="Blank.dds" Size="840,30" ID="CityShuttle"/>
+			<!-- the Lua gives slider and shuttle the same size (both areas). Never make the shuttle wider than the slider: it
+			     sits centred on it, and a wider one reached over the template panel and took the delete buttons' clicks (2026-12-04) -->
+			<Shuttle Vertical="1" Texture="Blank.dds" Size="252,30" ID="CityShuttle"/>
 		</Slider>
 	</Grid>
 

@@ -672,6 +672,10 @@ function LekmodPTLayoutCities( bAuto )
 		Controls.CityShuttle:SetSizeVal( innerW, top2 + h2 - top1 );
 	end
 	Controls.CitySlider:SetValue( 0 );
+	-- TEMP diagnostic (2026-12-04): where the drag area really is; remove once the drag is confirmed
+	print( "LEKPT slider", Controls.CitySlider:GetOffsetX(), Controls.CitySlider:GetOffsetY(), Controls.CitySlider:GetSizeX(), Controls.CitySlider:GetSizeY(),
+		"shuttle", Controls.CityShuttle and Controls.CityShuttle:GetOffsetX(), Controls.CityShuttle and Controls.CityShuttle:GetOffsetY(),
+		Controls.CityShuttle and Controls.CityShuttle:GetSizeX(), Controls.CityShuttle and Controls.CityShuttle:GetSizeY(), "innerW", innerW );
 	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
 end
