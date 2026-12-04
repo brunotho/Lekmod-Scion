@@ -13575,6 +13575,10 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 	}
 	// Sum up yield rate
 	int iBaseYield = getBaseYieldRate(eIndex) * 100;
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+	// the base yield holds the Great Works' whole part: add their hundredths (user 2026-12-04)
+	iBaseYield += GetCityBuildings()->GetYieldFromGreatWorksTimes100(eIndex) % 100;
+#endif
 #ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
 	iBaseYield += GetYieldFromMinorCivsTimes100(eIndex);
 #endif
@@ -13733,6 +13737,13 @@ int CvCity::GetBaseYieldRateFromGreatWorks(YieldTypes eIndex) const
 #endif
 	return GetCityBuildings()->GetYieldFromGreatWorks(eIndex);
 }
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+/// Base yield rate from Great Works in hundredths (for the screens)
+int CvCity::GetBaseYieldRateFromGreatWorksTimes100(YieldTypes eIndex) const
+{
+	return GetBaseYieldRateFromGreatWorks(eIndex) * 100 + GetCityBuildings()->GetYieldFromGreatWorksTimes100(eIndex) % 100;
+}
+#endif
 
 //	--------------------------------------------------------------------------------
 /// Base yield rate from Terrain

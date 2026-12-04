@@ -143,15 +143,22 @@ function UpdateData()
 			-----------------------------
 
 			local strCultureStr;
+			-- LEKMOD: per-turn numbers keep their decimals (Great Works give fractions): "7", "7.2", "7.25"
+			local function LekmodNum(iTimes100)
+				local s = string.format("%.2f", iTimes100 / 100);
+				s = string.gsub(s, "0+$", "");
+				s = string.gsub(s, "%.$", "");
+				return s;
+			end
 			
 			if (Game.IsOption(GameOptionTypes.GAMEOPTION_NO_POLICIES)) then
 				strCultureStr = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_POLICIES_OFF");
 			else
 			
 				if (pPlayer:GetNextPolicyCost() > 0) then
-					strCultureStr = string.format("%i/%i (+%i)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), pPlayer:GetYield(YieldTypes.YIELD_CULTURE));
+					strCultureStr = string.format("%i/%i (+%s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)));
 				else
-					strCultureStr = string.format("%i (+%i)", pPlayer:GetJONSCulture(), pPlayer:GetYield(YieldTypes.YIELD_CULTURE));
+					strCultureStr = string.format("%i (+%s)", pPlayer:GetJONSCulture(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)));
 				end
 			
 				strCultureStr = "[ICON_CULTURE][COLOR:255:0:255:255]" .. strCultureStr .. "[/COLOR]";
@@ -167,7 +174,7 @@ function UpdateData()
 			-- Update Tourism
 			-----------------------------
 			local strTourism;
-			strTourism = string.format("[ICON_TOURISM] +%i", pPlayer:GetTourism());
+			strTourism = "[ICON_TOURISM] +" .. LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_TOURISM));
 			Controls.TourismString:SetText(strTourism);
 			
 			-----------------------------

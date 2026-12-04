@@ -1634,6 +1634,8 @@ Diversify Spain and Australia's NW Discovery bonus
 // Buildings.GreatWorkYieldModifier: % more yield from great works held in the building (Museum); great work yields are kept in hundredths
 // (CvGreatWork::m_viYield is Times100) and truncated once per city. Also fixes Building_GreatWorkYieldChanges rows without a class being dropped.
 #define LEKMOD_GREAT_WORK_YIELD_MODIFIER
+// Great Work yields keep their hundredths in the city's yield rate (user 2026-12-04; needs LEKMOD_GREAT_WORK_YIELD_EFFECTS)
+#define LEKMOD_GREAT_WORK_FRACTIONS
 // Wonder effects for the great work rework: Building_GreatWorkFilledYields (yields when all slots are filled or per filled slot, optionally per era),
 // Buildings.GreatWorkFilledGPRateModifier (National Epic), GreatWorkFilledNearbyTourismMod/Range (CN Tower), NearbyMinorRestingInfluence/Range and
 // NearbyEnemyCombatMod/Range (Statue of Zeus), ClosestCoastalMinorInfluence (Colossus, once), Building_EraHappiness (Eiffel Tower, cumulative),

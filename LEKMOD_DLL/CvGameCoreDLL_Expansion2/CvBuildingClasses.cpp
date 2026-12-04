@@ -5260,7 +5260,16 @@ int CvCityBuildings::GetThemingBonuses() const
 	return iBonus;
 }
 #else
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
 int CvCityBuildings::GetYieldFromGreatWorks(YieldTypes eIndex) const
+{
+	return GetYieldFromGreatWorksTimes100(eIndex) / 100;
+}
+// LEKMOD 2026-12-04 (user): the city's Great Work yield in hundredths (with the +20% of Fine Arts, Museum +50% etc.)
+int CvCityBuildings::GetYieldFromGreatWorksTimes100(YieldTypes eIndex) const
+#else
+int CvCityBuildings::GetYieldFromGreatWorks(YieldTypes eIndex) const
+#endif
 {
 	int iTotalYield = 0;
 	int thisWork = 0;
@@ -5283,7 +5292,10 @@ int CvCityBuildings::GetYieldFromGreatWorks(YieldTypes eIndex) const
 			iTotalYield += thisWork;
 		}
 	}
-#ifdef LEKMOD_GREAT_WORK_YIELD_MODIFIER
+#if defined(LEKMOD_GREAT_WORK_YIELD_MODIFIER) && defined(LEKMOD_GREAT_WORK_FRACTIONS)
+	// the works' yields are hundredths (GetYieldFromGreatWorks truncates them once for the whole city)
+	return iTotalYield;
+#elif defined(LEKMOD_GREAT_WORK_YIELD_MODIFIER)
 	// the works' yields are hundredths: truncate once for the whole city
 	return iTotalYield / 100;
 #else

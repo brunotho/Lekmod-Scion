@@ -741,6 +741,11 @@ function GetYieldTooltipHelper(pCity, iYieldType, strIcon)
 		iBaseYield = iBaseYield + pCity:GetYieldFromMinorCivsTimes100(iYieldType) / 100;
 	end
 
+	-- LEKMOD: the hundredths of Great Work yields (the base yield holds only their whole part)
+	if (pCity.GetBaseYieldRateFromGreatWorksTimes100) then
+		iBaseYield = iBaseYield + (pCity:GetBaseYieldRateFromGreatWorksTimes100(iYieldType) - 100 * pCity:GetBaseYieldRateFromGreatWorks(iYieldType)) / 100;
+	end
+
 	-- Total Yield
 	local iTotalYield;
 	
@@ -822,6 +827,9 @@ function GetYieldTooltip(pCity, iYieldType, iBase, iTotal, strIconString, strMod
 
 	-- NQMP GJS: Artistic Genius add support for Science from Great Works
 	local iYieldFromGreatWorks = pCity:GetBaseYieldRateFromGreatWorks(iYieldType);
+	if (pCity.GetBaseYieldRateFromGreatWorksTimes100) then
+		iYieldFromGreatWorks = pCity:GetBaseYieldRateFromGreatWorksTimes100(iYieldType) / 100;
+	end
 	if (iYieldFromGreatWorks ~= 0) then
 		strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_GREAT_WORKS", iYieldFromGreatWorks, strIconString);
 		strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";

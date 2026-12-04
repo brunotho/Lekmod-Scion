@@ -374,6 +374,9 @@ protected:
 	static int lGetBaseYieldRate(lua_State* L);
 
 	static int lGetBaseYieldRateFromGreatWorks(lua_State* L); // NQMP GJS - Artistic Genius add support for Science from Great Works
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+	static int lGetBaseYieldRateFromGreatWorksTimes100(lua_State* L);
+#endif
 
 	static int lGetBaseYieldRateFromTerrain(lua_State* L);
 	static int lChangeBaseYieldRateFromTerrain(lua_State* L);

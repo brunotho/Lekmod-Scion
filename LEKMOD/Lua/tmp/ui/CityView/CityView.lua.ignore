@@ -1757,7 +1757,7 @@ function OnCityViewUpdate()
 		end
 		--Controls.ScienceBox:SetToolTipString(strToolTip);
 		
-		local iCulturePerTurn = pCity:GetJONSCulturePerTurn();
+		local iCulturePerTurn = pCity:GetJONSCulturePerTurnTimes100() / 100;
 		Controls.CulturePerTurnLabel:SetText( Locale.ConvertTextKey("TXT_KEY_CITYVIEW_PERTURN_TEXT", iCulturePerTurn) );
 		--Controls.CultureBox:SetToolTipString(strToolTip);
 		local cultureStored = pCity:GetJONSCultureStored();
@@ -1786,7 +1786,7 @@ function OnCityViewUpdate()
 		local iGoldenAgePointsPerTurn = pCity:GetYieldRateTimes100(YieldTypes.YIELD_GOLDEN_AGE_POINTS) / 100;
 		Controls.GoldenAgePointsPerTurnLabel:SetText( Locale.ConvertTextKey("TXT_KEY_CITYVIEW_PERTURN_TEXT", iGoldenAgePointsPerTurn) );
 		
-		local iTourismPerTurn = pCity:GetBaseTourism();
+		local iTourismPerTurn = pCity:GetYieldRateTimes100(YieldTypes.YIELD_TOURISM) / 100;
 		Controls.TourismPerTurnLabel:SetText( Locale.ConvertTextKey("TXT_KEY_CITYVIEW_PERTURN_TEXT", iTourismPerTurn) );
 	
 

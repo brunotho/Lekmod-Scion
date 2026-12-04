@@ -1198,6 +1198,9 @@ public:
 #endif
 
 	int GetYieldFromGreatWorks(YieldTypes eIndex) const; // NQMP GJS - Artistic Genius fix to add science to Great Works
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+	int GetYieldFromGreatWorksTimes100(YieldTypes eIndex) const;
+#endif
 	int GetCultureFromGreatWorks() const;
 #if !defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS)
 	int GetThemingBonuses() const;

@@ -705,6 +705,9 @@ public:
 #endif
 
 	int GetBaseYieldRateFromGreatWorks(YieldTypes eIndex) const; // NQMP GJS - Artistic Genius fix to add science to Great Works
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+	int GetBaseYieldRateFromGreatWorksTimes100(YieldTypes eIndex) const;
+#endif
 
 	int GetBaseYieldRateFromTerrain(YieldTypes eIndex) const;
 	void ChangeBaseYieldRateFromTerrain(YieldTypes eIndex, int iChange);

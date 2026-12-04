@@ -370,6 +370,9 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBaseYieldRate);
 
 	Method(GetBaseYieldRateFromGreatWorks);
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+	Method(GetBaseYieldRateFromGreatWorksTimes100);
+#endif
 
 	Method(GetBaseYieldRateFromTerrain);
 	Method(ChangeBaseYieldRateFromTerrain);
@@ -3055,6 +3058,13 @@ int CvLuaCity::lGetBaseYieldRateFromGreatWorks(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetBaseYieldRateFromGreatWorks);
 }
+#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+//------------------------------------------------------------------------------
+int CvLuaCity::lGetBaseYieldRateFromGreatWorksTimes100(lua_State* L)
+{
+	return BasicLuaMethod(L, &CvCity::GetBaseYieldRateFromGreatWorksTimes100);
+}
+#endif
 
 //------------------------------------------------------------------------------
 int CvLuaCity::lGetBaseYieldRateFromTerrain(lua_State* L)
