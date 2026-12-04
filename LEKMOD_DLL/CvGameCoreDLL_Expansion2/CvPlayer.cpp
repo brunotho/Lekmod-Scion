@@ -1439,6 +1439,7 @@ void CvPlayer::reset(PlayerTypes eID, bool bConstructorCall)
 	m_iLekmodFirstPledgeMinor = -1;
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	m_aiLekmodPromoTemplates.clear();
+	m_aiLekmodPromoTemplateCities2.clear();
 #endif
 	m_iLekmodCoupGoldUsed0 = 0;
 	m_iLekmodCoupGoldUsed1 = 0;
@@ -32739,6 +32740,7 @@ void CvPlayer::Read(FDataStream& kStream)
 	kStream >> m_iLekmodDoFBetrayers;
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	kStream >> m_aiLekmodPromoTemplates;
+	kStream >> m_aiLekmodPromoTemplateCities2;
 #endif
 #ifdef LEKMOD_PORTUGAL
 	kStream >> m_iLekmodTradePartnerUsed0;
@@ -33335,6 +33337,7 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iLekmodDoFBetrayers;
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	kStream << m_aiLekmodPromoTemplates;
+	kStream << m_aiLekmodPromoTemplateCities2;
 #endif
 #ifdef LEKMOD_PORTUGAL
 	kStream << m_iLekmodTradePartnerUsed0;
@@ -33416,22 +33419,67 @@ bool CvPlayer::LekmodApplyPromotionTemplate(CvUnit* pUnit, int iSlot)
 }
 
 //	--------------------------------------------------------------------------------
-// a unit was trained, bought or gifted by a City-State: apply the slot marked Auto for its combat type, if any
-void CvPlayer::LekmodApplyAutoPromotionTemplate(CvUnit* pUnit)
+// a unit was trained, bought or gifted by a City-State: when Auto is on for its combat type, apply the template its
+// city is assigned to (user 2026-12-04: one Auto toggle per type; every city is on template 1 or 2). A unit without
+// a city (City-State gift) uses the nearest city that isn't a puppet.
+void CvPlayer::LekmodApplyAutoPromotionTemplate(CvUnit* pUnit, const CvCity* pCity)
 {
 	if (pUnit == NULL || !isHuman())
 		return;
 	const int iCombat = (int)pUnit->getUnitCombatType();
 	if (iCombat < 0)
 		return;
+	// the Auto toggle sits on slot 1's Auto field (older games may have it on slot 2)
+	bool bAuto = false;
 	for (int iSlot = 0; iSlot < LEKMOD_PROMOTION_TEMPLATE_SLOTS; iSlot++)
-	{
 		if (LekmodGetPromotionTemplateEntry(iCombat, iSlot, LEKMOD_PROMOTION_TEMPLATE_FIELDS - 1) == 1)
+			bAuto = true;
+	if (!bAuto)
+		return;
+	if (pCity == NULL && pUnit->plot() != NULL)
+	{
+		int iBest = MAX_INT;
+		int iLoop;
+		for (const CvCity* pLoopCity = firstCity(&iLoop); pLoopCity != NULL; pLoopCity = nextCity(&iLoop))
 		{
-			LekmodApplyPromotionTemplate(pUnit, iSlot);
-			return;
+			if (pLoopCity->IsPuppet())
+				continue;
+			const int iDist = plotDistance(pUnit->getX(), pUnit->getY(), pLoopCity->getX(), pLoopCity->getY());
+			if (iDist < iBest)
+			{
+				iBest = iDist;
+				pCity = pLoopCity;
+			}
 		}
 	}
+	const int iSlot = (pCity != NULL) ? LekmodGetCityPromotionTemplate(pCity->GetID()) : 0;
+	LekmodApplyPromotionTemplate(pUnit, iSlot);
+}
+
+//	--------------------------------------------------------------------------------
+// the template (0 or 1) a city's new units get under Auto
+int CvPlayer::LekmodGetCityPromotionTemplate(int iCityID) const
+{
+	for (uint i = 0; i < m_aiLekmodPromoTemplateCities2.size(); i++)
+		if (m_aiLekmodPromoTemplateCities2[i] == iCityID)
+			return 1;
+	return 0;
+}
+
+//	--------------------------------------------------------------------------------
+void CvPlayer::LekmodSetCityPromotionTemplate(int iCityID, int iSlot)
+{
+	for (uint i = 0; i < m_aiLekmodPromoTemplateCities2.size(); i++)
+	{
+		if (m_aiLekmodPromoTemplateCities2[i] == iCityID)
+		{
+			m_aiLekmodPromoTemplateCities2.erase(m_aiLekmodPromoTemplateCities2.begin() + i);
+			break;
+		}
+	}
+	// only own cities; the list never grows past the city count
+	if (iSlot == 1 && getCity(iCityID) != NULL)
+		m_aiLekmodPromoTemplateCities2.push_back(iCityID);
 }
 
 #endif

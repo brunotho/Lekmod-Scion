@@ -148813,7 +148813,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Auto</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_AUTO_TT">
-			<Text>Auto: new {1_Combat} units you train, buy or receive from City-States get this template's promotions right away, as many as their experience allows.[NEWLINE][NEWLINE]Click again to switch Auto off.[NEWLINE]Only one template per unit type can be Auto.[NEWLINE]Promotions earned later are always picked by hand.</Text>
+			<Text>Auto: new {1_Combat} units you train, buy or receive from City-States get their city's template right away, as many promotions as their experience allows.[NEWLINE]A City-State's unit uses the nearest city.[NEWLINE][NEWLINE]While Auto is on, your cities are listed next to the templates: drag a city to the other template to change it. New cities start on template 1.[NEWLINE][NEWLINE]Promotions earned later are always picked by hand.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_APPLY_TT">
 			<Text>Template {1_Num} (Shift+{1_Num}):[NEWLINE]{2_List}[NEWLINE][NEWLINE]Click to give the unit these promotions, as many as its experience allows.[NEWLINE]Promotions it already has or can't take are skipped.</Text>
@@ -148838,6 +148838,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_COL_KEY">
 			<Text>Key</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_ZONE_TT">
+			<Text>New units of these cities get template {1_Num}.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PT_CITIES_TT">
+			<Text>Top: cities whose new units get template 1.[NEWLINE]Bottom: template 2.[NEWLINE][NEWLINE]Hold the left mouse button on a city and let go over the other group to move it.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_AUTO_COL_TT">
 			<Text>The marked template is given to every new unit of this type right away.</Text>

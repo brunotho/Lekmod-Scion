@@ -1,5 +1,8 @@
 -- LEKMOD (2026-11-05, New Specs 10): promotion templates.
--- Per unit combat type (Armor, Gun, Melee, ...) two templates of up to 4 promotions. One of them may be Auto.
+-- Per unit combat type (Armor, Gun, Melee, ...) two templates of up to 4 promotions and one Auto toggle.
+-- Auto (user 2026-12-04): every city (not puppets) is on template 1 or 2; a new unit of a type with Auto on gets the
+-- template of the city it comes from (a City-State's gift: the nearest city). The cities are listed right of the
+-- panel while Auto is on and are dragged from one template's zone to the other's (network -35 per city).
 -- The templates live on this PC (Modding.OpenUserData "LekmodPromotionTemplates") and are sent to the game once
 -- (Network -30, only entries that differ from what the game already has); the DLL keeps them in the save and applies
 -- the Auto one itself when a unit is trained, bought or gifted by a City-State. A click (or Shift+1 / Shift+2) on a
@@ -26,6 +29,7 @@ local g_IconIM = { InstanceManager:new( "TemplateIconInstance", "Icon", Controls
 local g_PickIM = InstanceManager:new( "PickInstance", "Button", Controls.PickArea );
 
 local g_PendingSync = false;
+g_CityPending = {};            -- city ID -> template (1/2) chosen while the turn was ended (sent at the next turn start)
 local g_ViewCombat = nil;      -- UnitCombatInfos row the panel shows (follows the selected unit, or the dropdown)
 local g_LastUnit = nil;        -- ID of the unit the view last followed
 local g_BuilderSlot = nil;
@@ -62,13 +66,17 @@ function LekmodPTLoad( combatType, slot )
 	end
 	return list;
 end
-local g_AutoSlot = {};   -- combat type -> slot marked Auto in this game (read from the game at load, then kept here)
-function LekmodPTAutoSlot( combatType )
-	local v = g_AutoSlot[combatType] or 0;
-	if v >= 1 and v <= NUM_SLOTS and #LekmodPTLoad( combatType, v ) > 0 then
-		return v;
+local g_AutoOn = {};   -- combat type -> Auto on in this game (read from the game at load, then kept here)
+local function AnyTemplate( combatType )
+	for slot = 1, NUM_SLOTS do
+		if #LekmodPTLoad( combatType, slot ) > 0 then
+			return true;
+		end
 	end
-	return 0;
+	return false;
+end
+function LekmodPTAutoOn( combatType )
+	return g_AutoOn[combatType] == true and AnyTemplate( combatType );
 end
 local function SaveTemplate( combatType, slot, list )
 	local types = {};
@@ -76,8 +84,8 @@ local function SaveTemplate( combatType, slot, list )
 		table.insert( types, promo.Type );
 	end
 	SetValue( combatType .. "_" .. slot, table.concat( types, "," ) );
-	if #list == 0 and LekmodPTAutoSlot( combatType ) == slot then
-		g_AutoSlot[combatType] = 0;
+	if not AnyTemplate( combatType ) then
+		g_AutoOn[combatType] = false;
 	end
 end
 
@@ -110,7 +118,7 @@ function LekmodPTSync()
 	end
 	g_PendingSync = false;
 	for combat in GameInfo.UnitCombatInfos() do
-		local autoSlot = LekmodPTAutoSlot( combat.Type );
+		local autoSlot = LekmodPTAutoOn( combat.Type ) and 1 or 0;
 		for slot = 1, NUM_SLOTS do
 			local list = LekmodPTLoad( combat.Type, slot );
 			local cur = { pPlayer:LekmodGetPromotionTemplate( combat.ID, slot - 1 ) };
@@ -127,6 +135,15 @@ function LekmodPTSync()
 			end
 		end
 	end
+	-- cities moved to the other template while the turn was ended
+	if pPlayer.LekmodGetCityPromotionTemplate ~= nil then
+		for cityID, slot in pairs( g_CityPending ) do
+			if pPlayer:GetCityByID( cityID ) ~= nil and pPlayer:LekmodGetCityPromotionTemplate( cityID ) ~= slot then
+				Network.SendGiftUnit( cityID * 2 + slot - 1, -35 );
+			end
+		end
+	end
+	g_CityPending = {};
 end
 
 ----------------------------------------------------------------
@@ -292,7 +309,10 @@ function LekmodPTOnUpdate()
 			LekmodPTRefresh();   -- sets g_RepositionPending again: handled next frame
 		end
 	end
-	if not g_RepositionPending and g_PollUnit == nil then
+	if g_CityZonesShown then
+		LekmodPTDragUpdate();
+	end
+	if not g_RepositionPending and g_PollUnit == nil and not g_CityZonesShown then
 		ContextPtr:ClearUpdate();
 	end
 end
@@ -349,10 +369,11 @@ function LekmodPTRefresh()
 	if g_DismissUnit ~= unitID or g_DismissReady ~= bReady then
 		g_DismissUnit = nil;
 	end
-	local bAutoOpen = bReady and LekmodPTAutoSlot( unitCombat.Type ) == 0 and g_DismissUnit == nil;
+	local bAutoOpen = bReady and not LekmodPTAutoOn( unitCombat.Type ) and g_DismissUnit == nil;
 	local bShown = (LekmodPTAlwaysShown() or bAutoOpen) and not UI.IsCityScreenUp() and g_ViewCombat ~= nil;
 	Controls.Panel:SetHide( not bShown );
 	if not bShown then
+		g_CityZonesShown = false;
 		return;
 	end
 
@@ -361,9 +382,11 @@ function LekmodPTRefresh()
 	Controls.TypePullDown:GetButton():SetText( combatName );
 	-- the template buttons work on the selected unit when it is of the shown type and can pick a promotion
 	local bCanApply = bReady and unitCombat.ID == combat.ID;
-	local autoSlot = LekmodPTAutoSlot( combat.Type );
+	local bAuto = LekmodPTAutoOn( combat.Type );
+	Controls.Auto:SetCheck( bAuto );
+	Controls.AutoBox:SetHide( not AnyTemplate( combat.Type ) );
+	Controls.AutoClick:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_AUTO_TT", combatName ) );
 	for slot = 1, NUM_SLOTS do
-		Controls["Auto" .. slot]:SetCheck( autoSlot == slot );
 		local list = LekmodPTLoad( combat.Type, slot );
 		local im = g_IconIM[slot];
 		im:ResetInstances();
@@ -371,7 +394,6 @@ function LekmodPTRefresh()
 		local bEmpty = (#list == 0);
 		Controls["New" .. slot]:SetHide( not bEmpty );
 		Controls["Key" .. slot]:SetHide( bEmpty );
-		Controls["AutoBox" .. slot]:SetHide( bEmpty );
 		Controls["Delete" .. slot]:SetHide( bEmpty );
 		if bEmpty then
 			apply:SetDisabled( false );
@@ -391,12 +413,12 @@ function LekmodPTRefresh()
 			apply:SetToolTipString( tt );
 			apply:SetDisabled( not bCanApply );
 			apply:SetAlpha( bCanApply and 1 or 0.55 );
-			Controls["AutoClick" .. slot]:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_AUTO_TT", combatName ) );
 		end
 	end
 	Controls.PanelStack:CalculateSize();
 	Controls.PanelStack:ReprocessAnchoring();
 	LekmodPTPosition();
+	LekmodPTLayoutCities( bAuto );
 	-- the unit panel resizes its action box on the same events: place the panel again on the next frame
 	g_RepositionPending = true;
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
@@ -430,13 +452,13 @@ local function OnApply( slot )
 		ApplyTemplate( slot );
 	end
 end
-local function OnAuto( slot )
-	if g_ViewCombat == nil then return; end
-	local cur = LekmodPTAutoSlot( g_ViewCombat.Type );
-	g_AutoSlot[g_ViewCombat.Type] = (cur == slot) and 0 or slot;
+local function OnAuto()
+	if g_ViewCombat == nil or not AnyTemplate( g_ViewCombat.Type ) then return; end
+	g_AutoOn[g_ViewCombat.Type] = not LekmodPTAutoOn( g_ViewCombat.Type );
 	LekmodPTSync();
 	LekmodPTRefresh();
 end
+Controls.AutoClick:RegisterCallback( Mouse.eLClick, OnAuto );
 local function OnDelete( slot )
 	if g_ViewCombat == nil then return; end
 	SaveTemplate( g_ViewCombat.Type, slot, {} );
@@ -446,7 +468,6 @@ end
 for slot = 1, NUM_SLOTS do
 	local s = slot;
 	Controls["Apply" .. s]:RegisterCallback( Mouse.eLClick, function() OnApply( s ); end );
-	Controls["AutoClick" .. s]:RegisterCallback( Mouse.eLClick, function() OnAuto( s ); end );
 	Controls["Delete" .. s]:RegisterCallback( Mouse.eLClick, function() OnDelete( s ); end );
 end
 
@@ -475,6 +496,169 @@ local function ToggleAlwaysShown()
 end
 LuaEvents.LekmodPromoTemplatesShownChanged.Add( function() LekmodPTRefresh(); end );
 LuaEvents.LekmodPromoTemplatesToggle.Add( ToggleAlwaysShown );   -- Alt+T (InGame.lua InputHandler)
+
+----------------------------------------------------------------
+-- Auto: the cities on template 1 and 2, right of the panel. Fixed-size plates in rows as far as the minimap;
+-- template 1's extra rows grow upward, template 2's downward. Dragging works like the city screen's production
+-- queue: a Slider over both zones tracks the held left button, the plates' and zones' MouseEnter tell where it is.
+----------------------------------------------------------------
+local PLATE_W, PLATE_H = 104, 28;
+local STEP_X, STEP_Y = 108, 32;
+local ZONE_X = 356;          -- zone left edge in row coordinates (the rows start 24 px inside the panel control)
+local ROW_DIST = 46;         -- Row1 centre to Row2 centre (row height 36 + stack padding 10)
+local MINIMAP_SPACE = 375;   -- the minimap frame (355 wide, 8 px off the right edge) plus a gap
+local MAX_ROWS = 6;
+local g_PlateIM = { InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates1 ),
+                    InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates2 ) };
+g_CityZonesShown = false;
+local g_Plates = {};         -- city ID -> { inst, zone }
+local g_HoverCity = nil;     -- city under the mouse (MouseEnter)
+local g_HoverZone = nil;     -- zone (1/2) the mouse last entered
+local g_DragCity = nil;      -- city held with the left button
+
+local function CityTemplate( pPlayer, cityID )
+	if g_CityPending[cityID] ~= nil then
+		return g_CityPending[cityID];
+	end
+	if pPlayer.LekmodGetCityPromotionTemplate == nil then
+		return 1;
+	end
+	return pPlayer:LekmodGetCityPromotionTemplate( cityID );
+end
+
+local function SetCityTemplate( cityID, slot )
+	local pPlayer = Players[Game.GetActivePlayer()];
+	if pPlayer == nil or CityTemplate( pPlayer, cityID ) == slot then
+		return;
+	end
+	if Network.HasSentNetTurnComplete() then
+		g_CityPending[cityID] = slot;   -- sent at the next turn start (a message now would un-end the turn)
+	else
+		g_CityPending[cityID] = nil;
+		Network.SendGiftUnit( cityID * 2 + slot - 1, -35 );
+		g_CityPending[cityID] = slot;   -- shown at once; the game has it a moment later
+	end
+end
+
+local function SetPlateName( inst, name )
+	inst.Name:SetText( name );
+	inst.Name:SetHide( false );
+	inst.NameSmall:SetHide( true );
+	if inst.Name:GetSizeX() > PLATE_W - 8 then
+		inst.Name:SetHide( true );
+		inst.NameSmall:SetText( name );
+		inst.NameSmall:SetHide( false );
+	end
+end
+
+function LekmodPTLayoutCities( bAuto )
+	local pPlayer = Players[Game.GetActivePlayer()];
+	local bShow = bAuto and pPlayer ~= nil and pPlayer.LekmodGetCityPromotionTemplate ~= nil;
+	Controls.Zone1:SetHide( not bShow );
+	Controls.Zone2:SetHide( not bShow );
+	Controls.CitySlider:SetHide( not bShow );
+	g_CityZonesShown = bShow;
+	g_PlateIM[1]:ResetInstances();
+	g_PlateIM[2]:ResetInstances();
+	g_Plates = {};
+	if not bShow then
+		g_DragCity = nil;
+		return;
+	end
+
+	-- the cities (not puppets), in founding order; the game has their template, a fresh move may still be on its way
+	local lists = { {}, {} };
+	for pCity in pPlayer:Cities() do
+		if not pCity:IsPuppet() then
+			local id = pCity:GetID();
+			local slot = CityTemplate( pPlayer, id );
+			if g_CityPending[id] ~= nil and pPlayer:LekmodGetCityPromotionTemplate( id ) == g_CityPending[id] then
+				g_CityPending[id] = nil;
+			end
+			table.insert( lists[slot], pCity );
+		end
+	end
+
+	-- columns: from the zone to the minimap
+	local zoneLeft = Controls.Panel:GetOffsetX() + 24 + ZONE_X;
+	local right = Controls.FullScreen:GetSizeX() - MINIMAP_SPACE;
+	local cols = math.max( 1, math.floor( (right - zoneLeft + (STEP_X - PLATE_W)) / STEP_X ) );
+	local most = math.max( #lists[1], #lists[2], 1 );
+	local usedCols = math.min( cols, most );
+	local width = usedCols * STEP_X - (STEP_X - PLATE_W);
+
+	local rows = {};
+	for zone = 1, 2 do
+		local list = lists[zone];
+		rows[zone] = math.min( MAX_ROWS, math.max( 1, math.ceil( #list / cols ) ) );
+		local sign = (zone == 1) and -1 or 1;
+		for i, pCity in ipairs( list ) do
+			local col = (i - 1) % cols;
+			local row = math.floor( (i - 1) / cols );
+			if row < MAX_ROWS then
+				local inst = g_PlateIM[zone]:GetInstance();
+				inst.Plate:SetOffsetVal( col * STEP_X, sign * row * STEP_Y );
+				SetPlateName( inst, Locale.ConvertTextKey( pCity:GetNameKey() ) );
+				inst.Grab:SetHide( true );
+				local id, z = pCity:GetID(), zone;
+				inst.Plate:RegisterCallback( Mouse.eMouseEnter, function()
+					g_HoverCity = id;
+					g_HoverZone = z;
+				end );
+				g_Plates[id] = { inst = inst, zone = zone };
+			end
+		end
+		-- the zone's backdrop: the drop target, also when the zone is empty
+		local h = rows[zone] * STEP_Y - (STEP_Y - PLATE_H);
+		local cy = sign * (rows[zone] - 1) * STEP_Y / 2;
+		Controls["Zone" .. zone]:SetSizeVal( width, 36 );
+		Controls["Plates" .. zone]:SetSizeVal( width, 36 );
+		Controls["Zone" .. zone .. "Bg"]:SetSizeVal( width + 6, h + 6 );
+		Controls["Zone" .. zone .. "Bg"]:SetOffsetVal( -3, cy );
+		Controls["Zone" .. zone .. "Tint"]:SetSizeVal( width + 6, h + 6 );
+		Controls["Zone" .. zone .. "Bg"]:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_ZONE_TT", zone ) );
+	end
+
+	-- the drag tracker covers both zones (it sits in Row2: Row1's centre is ROW_DIST above)
+	local top = -ROW_DIST - (rows[1] - 1) * STEP_Y - PLATE_H / 2 - 3;
+	local bottom = (rows[2] - 1) * STEP_Y + PLATE_H / 2 + 3;
+	Controls.CitySlider:SetSizeVal( width + 6, bottom - top );
+	Controls.CitySlider:SetOffsetVal( ZONE_X - 3, (top + bottom) / 2 );
+	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
+	ContextPtr:SetUpdate( LekmodPTOnUpdate );
+end
+
+local function OnZoneEnter( zone )
+	g_HoverZone = zone;
+	g_HoverCity = nil;
+end
+Controls.Zone1Bg:RegisterCallback( Mouse.eMouseEnter, function() OnZoneEnter( 1 ); end );
+Controls.Zone2Bg:RegisterCallback( Mouse.eMouseEnter, function() OnZoneEnter( 2 ); end );
+
+-- every frame while the zones show: start, show and finish a drag
+function LekmodPTDragUpdate()
+	local bHeld = not Controls.CitySlider:IsHidden() and Controls.CitySlider:IsTrackingLeftMouseButton();
+	if bHeld and g_DragCity == nil and g_HoverCity ~= nil and g_Plates[g_HoverCity] ~= nil then
+		g_DragCity = g_HoverCity;
+		g_Plates[g_DragCity].inst.Grab:SetHide( false );
+	end
+	if g_DragCity ~= nil then
+		local from = g_Plates[g_DragCity] and g_Plates[g_DragCity].zone or nil;
+		local bOther = (from ~= nil and g_HoverZone ~= nil and g_HoverZone ~= from);
+		Controls.Zone1Tint:SetColorVal( 1, 1, 200 / 255, (bOther and g_HoverZone == 1) and 0.35 or 0.12 );
+		Controls.Zone2Tint:SetColorVal( 1, 1, 200 / 255, (bOther and g_HoverZone == 2) and 0.35 or 0.12 );
+		if not bHeld then
+			local city = g_DragCity;
+			g_DragCity = nil;
+			Controls.Zone1Tint:SetColorVal( 1, 1, 200 / 255, 0.12 );
+			Controls.Zone2Tint:SetColorVal( 1, 1, 200 / 255, 0.12 );
+			if bOther then
+				SetCityTemplate( city, g_HoverZone );
+			end
+			LekmodPTRefresh();
+		end
+	end
+end
 
 ----------------------------------------------------------------
 -- the builder (always from a fresh unit's point of view)
@@ -587,6 +771,10 @@ SetAlwaysShown( false );
 Events.SerialEventUnitInfoDirty.Add( LekmodPTRefresh );
 Events.UnitSelectionChanged.Add( function() LekmodPTRefresh(); end );
 Events.SerialEventEnterCityScreen.Add( LekmodPTRefresh );
+Events.SerialEventCityCreated.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
+Events.SerialEventCityDestroyed.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
+Events.SerialEventCityCaptured.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
+Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and g_DragCity == nil then LekmodPTRefresh(); end end );
 Events.SerialEventExitCityScreen.Add( LekmodPTRefresh );
 Events.ActivePlayerTurnStart.Add( function()
 	LekmodPTSync();
@@ -603,7 +791,7 @@ Events.LoadScreenClose.Add( function()
 			for slot = 1, NUM_SLOTS do
 				local values = { pPlayer:LekmodGetPromotionTemplate( combat.ID, slot - 1 ) };
 				if values[MAX_PROMOS + 1] == 1 then
-					g_AutoSlot[combat.Type] = slot;
+					g_AutoOn[combat.Type] = true;
 				end
 			end
 		end

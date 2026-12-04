@@ -6,6 +6,14 @@
 	<Instance Name="TemplateIconInstance">
 		<Image Anchor="L,C" Size="32,32" ID="Icon"/>
 	</Instance>
+	<!-- a city on template 1 or 2 (Auto): fixed size; the name shrinks to 14 pt, then is cut -->
+	<Instance Name="CityPlateInstance">
+		<GridButton Anchor="L,C" Size="104,28" Style="SmallButton" ID="Plate">
+			<Box Anchor="C,C" Size="102,26" Color="255,255,200,90" Hidden="1" ID="Grab"/>
+			<Label Anchor="C,C" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Name"/>
+			<Label Anchor="C,C" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" TruncateWidth="96" Hidden="1" ID="NameSmall"/>
+		</GridButton>
+	</Instance>
 	<Instance Name="PickInstance">
 		<Button Anchor="L,T" Size="45,45" ID="Button">
 			<Image Anchor="C,C" Size="45,45" ID="Icon"/>
@@ -29,7 +37,12 @@
 			<Container Anchor="L,T" Size="316,18">
 				<Label Anchor="L,B" Offset="6,0" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_PT_COL_PROMOTIONS"/>
 				<Label Anchor="L,B" Offset="170,0" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_PT_COL_KEY"/>
-				<Label Anchor="L,B" Offset="221,0" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_PT_AUTO" ToolTip="TXT_KEY_LEKMOD_PT_AUTO_COL_TT"/>
+				<!-- one Auto toggle per unit type (user 2026-12-04): the circle only shows the state; the invisible button on top takes the clicks -->
+				<Container Anchor="L,B" Offset="212,-2" Size="90,22" ID="AutoBox">
+					<RadioButton Anchor="L,C" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" IsChecked="0" String="" ID="Auto"/>
+					<Label Anchor="L,C" Offset="30,0" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_PT_AUTO"/>
+					<Button Anchor="L,C" Size="90,22" ID="AutoClick"/>
+				</Container>
 			</Container>
 			<Box Anchor="L,T" Size="316,1" Color="255,255,200,70"/>
 			<Container Anchor="L,T" Size="316,36" ID="Row1">
@@ -42,13 +55,13 @@
 					<Label Anchor="C,T" Offset="0,3" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_PT_KEY_MOD"/>
 					<Label Anchor="C,B" Offset="0,4" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="1"/>
 				</Container>
-				<!-- Auto: the circle only shows the state; the invisible button on top takes the clicks (a radio button can't be clicked off) -->
-				<Container Anchor="L,C" Offset="214,0" Size="40,36" ID="AutoBox1">
-					<RadioButton Anchor="C,C" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" IsChecked="0" String="" ID="Auto1"/>
-					<Button Anchor="C,C" Size="36,34" ID="AutoClick1"/>
-				</Container>
 				<!-- delete: the red kick icon of the multiplayer screens, so it doesn't look like the panel's close button -->
 				<Button Anchor="L,C" Offset="276,0" Size="24,24" Texture="IconFrame24Delete.DDS" ToolTip="TXT_KEY_LEKMOD_PT_DELETE_TT" ID="Delete1"/>
+				<!-- Auto: the cities whose new units get template 1 (extra rows grow upward) -->
+				<Container Anchor="L,C" Offset="356,0" Size="104,36" Hidden="1" ID="Zone1">
+					<Button Anchor="L,C" Size="104,30" NoStateChange="1" ID="Zone1Bg"><Box Anchor="C,C" Size="104,30" Color="255,255,200,30" ID="Zone1Tint"/></Button>
+					<Container Anchor="L,C" Size="104,36" ID="Plates1"/>
+				</Container>
 			</Container>
 			<Container Anchor="L,T" Size="316,36" ID="Row2">
 				<GridButton Anchor="L,C" Size="148,36" Style="SmallButton" ID="Apply2">
@@ -60,16 +73,23 @@
 					<Label Anchor="C,T" Offset="0,3" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_PT_KEY_MOD"/>
 					<Label Anchor="C,B" Offset="0,4" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="2"/>
 				</Container>
-				<!-- Auto: the circle only shows the state; the invisible button on top takes the clicks (a radio button can't be clicked off) -->
-				<Container Anchor="L,C" Offset="214,0" Size="40,36" ID="AutoBox2">
-					<RadioButton Anchor="C,C" ButtonTexture="Assets/UI/Art/Controls/CheckBox.dds" IsChecked="0" String="" ID="Auto2"/>
-					<Button Anchor="C,C" Size="36,34" ID="AutoClick2"/>
-				</Container>
 				<!-- delete: the red kick icon of the multiplayer screens, so it doesn't look like the panel's close button -->
 				<Button Anchor="L,C" Offset="276,0" Size="24,24" Texture="IconFrame24Delete.DDS" ToolTip="TXT_KEY_LEKMOD_PT_DELETE_TT" ID="Delete2"/>
+				<!-- Auto: the cities whose new units get template 2 (extra rows grow downward) -->
+				<Container Anchor="L,C" Offset="356,0" Size="104,36" Hidden="1" ID="Zone2">
+					<Button Anchor="L,C" Size="104,30" NoStateChange="1" ID="Zone2Bg"><Box Anchor="C,C" Size="104,30" Color="255,255,200,30" ID="Zone2Tint"/></Button>
+					<Container Anchor="L,C" Size="104,36" ID="Plates2"/>
+				</Container>
+				<!-- drag tracker over both city zones (as the city screen's production queue): plates are moved by holding
+				     the left button on one and letting go over the other template's zone. Last, so it lies on top. -->
+				<Slider Anchor="L,C" Offset="356,0" Size="104,1" Length="100" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" Hidden="1" ID="CitySlider">
+					<Shuttle Vertical="1" Texture="Blank.dds" Size="104,28"/>
+				</Slider>
 			</Container>
 		</Stack>
 	</Grid>
+
+	<Container Size="Full,Full" Hidden="1" ID="FullScreen"/>
 
 	<!-- the template builder -->
 	<Box Color="Black.150" Size="Full.Full" ConsumeMouse="1" Hidden="1" ID="Builder">

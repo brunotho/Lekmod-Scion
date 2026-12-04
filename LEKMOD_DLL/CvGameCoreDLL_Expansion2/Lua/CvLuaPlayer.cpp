@@ -1001,6 +1001,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	Method(LekmodGetPromotionTemplate);
+	Method(LekmodGetCityPromotionTemplate);
 #endif
 	Method(GetEspionageCityStatus);
 	Method(GetNumSpies);
@@ -11984,6 +11985,13 @@ int CvLuaPlayer::lLekmodGetPromotionTemplate(lua_State* L)
 	for (int iField = 0; iField < LEKMOD_PROMOTION_TEMPLATE_FIELDS; iField++)
 		lua_pushinteger(L, pkThisPlayer->LekmodGetPromotionTemplateEntry(iCombat, iSlot, iField));
 	return LEKMOD_PROMOTION_TEMPLATE_FIELDS;
+}
+// int LekmodGetCityPromotionTemplate(int iCityID): the template (1 or 2) the city's new units get under Auto
+int CvLuaPlayer::lLekmodGetCityPromotionTemplate(lua_State* L)
+{
+	CvPlayerAI* pkThisPlayer = GetInstance(L);
+	lua_pushinteger(L, pkThisPlayer->LekmodGetCityPromotionTemplate(lua_tointeger(L, 2)) + 1);
+	return 1;
 }
 #endif
 // table LekmodGetCaughtSpies(): enemy spies this player caught and has to judge {Entry, OwnerID, Name, CityName}

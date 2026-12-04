@@ -19311,7 +19311,7 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 	}
 #endif
 #ifdef LEKMOD_PROMOTION_TEMPLATES
-	thisPlayer.LekmodApplyAutoPromotionTemplate(pUnit);
+	thisPlayer.LekmodApplyAutoPromotionTemplate(pUnit, this);
 #endif
 
 	CvPlot* pRallyPlot = getRallyPlot();

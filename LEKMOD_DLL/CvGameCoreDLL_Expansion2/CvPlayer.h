@@ -314,7 +314,9 @@ public:
 	int LekmodGetPromotionTemplateEntry(int iCombat, int iSlot, int iField) const;
 	void LekmodSetPromotionTemplateEntry(int iCombat, int iSlot, int iField, int iValue);
 	bool LekmodApplyPromotionTemplate(CvUnit* pUnit, int iSlot);
-	void LekmodApplyAutoPromotionTemplate(CvUnit* pUnit);
+	void LekmodApplyAutoPromotionTemplate(CvUnit* pUnit, const CvCity* pCity = NULL);
+	int LekmodGetCityPromotionTemplate(int iCityID) const;
+	void LekmodSetCityPromotionTemplate(int iCityID, int iSlot);
 #endif
 #ifdef LEKMOD_PORTUGAL
 	bool IsLekmodTradePartnerUsed(PlayerTypes ePlayer) const { const int i = (int)ePlayer; if (i < 0 || i >= 64) return true; return ((i < 32 ? m_iLekmodTradePartnerUsed0 : m_iLekmodTradePartnerUsed1) & (1 << (i % 32))) != 0; }
@@ -2525,6 +2527,7 @@ protected:
 	int m_iLekmodCoupGoldUsed1; // minor index 32-63
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	std::vector<int> m_aiLekmodPromoTemplates; // (combat * SLOTS + slot) * FIELDS + field: 4 promotions (-1 = empty), then Auto 0/1
+	std::vector<int> m_aiLekmodPromoTemplateCities2; // IDs of the cities whose new units get template 2 under Auto (all others: template 1)
 #endif
 	int m_iLekmodDoFBetrayers; // New Zealand: bit per major player who declared war on us during a Declaration of Friendship
 #ifdef LEKMOD_PORTUGAL

@@ -1001,6 +1001,7 @@ protected:
 
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	static int lLekmodGetPromotionTemplate(lua_State* L);
+	static int lLekmodGetCityPromotionTemplate(lua_State* L);
 #endif
 	//Espionage Methods
 	static int lGetEspionageCityStatus(lua_State* L);
