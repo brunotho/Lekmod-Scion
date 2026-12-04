@@ -9,7 +9,6 @@
 	<!-- a city on template 1 or 2 (Auto): fixed size, like a production queue row; the name shrinks to 14 pt, then is cut -->
 	<Instance Name="CityPlateInstance">
 		<Button Anchor="L,T" Size="116,30" ID="Plate">
-			<Box Anchor="L,T" Size="116,30" Color="0,0,0,110"/>
 			<Box Anchor="L,T" Size="116,30" Color="0,0,0,0" Hidden="1" ID="Grab">
 				<Grid Anchor="L,T" Offset="-1,-2" Size="118,35" Padding="0,0" Style="Grid9FrameTurnsHL"/>
 			</Box>
