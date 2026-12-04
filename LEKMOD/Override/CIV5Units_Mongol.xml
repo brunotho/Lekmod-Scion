@@ -148804,7 +148804,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- LEKMOD: promotion templates (2026-11-05, Lua/LekmodPromotionTemplates.lua) -->
 		<Row Tag="TXT_KEY_LEKMOD_PT_NEW">
-			<Text>+ New template</Text>
+			<Text>Assign Promotions</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_NEW_TT">
 			<Text>Create a template for {1_Combat} units.[NEWLINE]Pick up to 4 promotions in the order they should be taken.</Text>
@@ -148838,9 +148838,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_COL_KEY">
 			<Text>Key</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_PT_ZONE_HEAD">
-			<Text>Template {1_Num}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_ZONE_TT">
 			<Text>New units of these cities get template {1_Num}.</Text>

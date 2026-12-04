@@ -345,8 +345,7 @@ function LekmodPTPosition()
 	end
 	-- our visible bottom = the visible top below it + the gap
 	Controls.Panel:SetOffsetVal( x, top + PANEL_GAP - PANEL_INSET );
-	-- the cities' frame (Auto) stands right of the panel, bottoms level
-	Controls.CityFrame:SetOffsetVal( Controls.Panel:GetOffsetX() + Controls.Panel:GetSizeX() + 4, Controls.Panel:GetOffsetY() );
+	LekmodPTPlaceCityFrame();
 end
 
 function LekmodPTRefresh()
@@ -512,13 +511,25 @@ local STEP_X, STEP_Y = 120, 34;
 local PAD_X = 24;            -- content inside the frame's visible border (left/right)
 local INSET_Y = 35;          -- Grid9DetailSix140 draws its border this far inside the control's top and bottom
 local PAD_Y = 18;            -- content inside the visible border (top/bottom)
-local HEAD_H, HEAD_GAP, AREA_GAP = 27, 4, 10;
+local AREA_PAD = 3;          -- plates inside their area
+local SEP_GAP = 5;           -- area edge to the line between the templates (as the panel's rows: 10 apart, line in the middle)
+-- the panel's line between its template rows, measured from the panel control's bottom edge: bottom inset + padding +
+-- row 2 (36) + half the row gap (see the XML: content 163 high, centred, row 2 last)
+local PANEL_SEP_FROM_BOTTOM = INSET_Y + PAD_Y + 36 + 5;
 local MINIMAP_SPACE = 375;   -- the minimap frame (355 wide, 8 px off the right edge) plus a gap
-local FRAME_GAP = 4;         -- between the template panel and this frame
+local FRAME_GAP = -3;        -- the two frames' borders just touch (user 2026-12-04)
 local MAX_ROWS = 8;
 local g_PlateIM = { InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates1 ),
                     InstanceManager:new( "CityPlateInstance", "Plate", Controls.Plates2 ) };
 g_CityZonesShown = false;
+local g_FrameBelow = PANEL_SEP_FROM_BOTTOM;   -- the city frame's height below its line
+
+-- right of the panel, its line level with the panel's line between template 1 and 2: template 1's rows grow upward,
+-- template 2's downward
+function LekmodPTPlaceCityFrame()
+	Controls.CityFrame:SetOffsetVal( Controls.Panel:GetOffsetX() + Controls.Panel:GetSizeX() + FRAME_GAP,
+		Controls.Panel:GetOffsetY() - (g_FrameBelow - PANEL_SEP_FROM_BOTTOM) );
+end
 local g_Plates = {};         -- city ID -> { inst, zone }
 local g_DragCity = nil;      -- the city under the mouse before the button went down = the one being dragged
 
@@ -606,28 +617,27 @@ function LekmodPTLayoutCities( bAuto )
 	local right = Controls.FullScreen:GetSizeX() - MINIMAP_SPACE;
 	local maxCols = math.max( 2, math.floor( (right - frameX - 2 * PAD_X + (STEP_X - PLATE_W)) / STEP_X ) );
 	local cols = math.max( 2, math.min( maxCols, math.max( #lists[1], #lists[2] ) ) );
-	local innerW = cols * STEP_X - (STEP_X - PLATE_W) + 6;
+	local innerW = cols * STEP_X - (STEP_X - PLATE_W) + 2 * AREA_PAD;
 
-	-- top to bottom: header 1, area 1, header 2, area 2
-	local y = INSET_Y + PAD_Y;
-	local areaTop = {};
+	-- top to bottom: area 1, the line, area 2; no headers (the panel's rows on the left say which is which)
+	local function AreaH( n )
+		local rows = math.min( MAX_ROWS, math.max( 1, math.ceil( n / cols ) ) );
+		return rows * STEP_Y - (STEP_Y - PLATE_H) + 2 * AREA_PAD;
+	end
+	local h1, h2 = AreaH( #lists[1] ), AreaH( #lists[2] );
+	local top1 = INSET_Y + PAD_Y;
+	local sepY = top1 + h1 + SEP_GAP;
+	local top2 = sepY + SEP_GAP;
+	local frameH = top2 + h2 + PAD_Y + INSET_Y;
+	local areaTop = { top1, top2 };
 	for zone = 1, 2 do
-		local list = lists[zone];
-		local rows = math.min( MAX_ROWS, math.max( 1, math.ceil( #list / cols ) ) );
-		local head = Controls["Head" .. zone];
-		head:SetOffsetVal( PAD_X, y );
-		head:SetSizeVal( innerW, HEAD_H );
-		Controls["Head" .. zone .. "Label"]:LocalizeAndSetText( "TXT_KEY_LEKMOD_PT_ZONE_HEAD", zone );
-		y = y + HEAD_H + HEAD_GAP;
-		local areaH = rows * STEP_Y - (STEP_Y - PLATE_H) + 6;
+		local areaH = (zone == 1) and h1 or h2;
 		local area = Controls["Area" .. zone];
-		area:SetOffsetVal( PAD_X, y );
+		area:SetOffsetVal( PAD_X, areaTop[zone] );
 		area:SetSizeVal( innerW, areaH );
-		Controls["Area" .. zone .. "Tint"]:SetSizeVal( innerW, areaH );
-		Controls["Plates" .. zone]:SetSizeVal( innerW - 6, areaH - 6 );
-		area:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_ZONE_TT", zone ) );
-		areaTop[zone] = y;
-		for i, e in ipairs( list ) do
+		Controls["Plates" .. zone]:SetOffsetVal( AREA_PAD, AREA_PAD );
+		Controls["Plates" .. zone]:SetSizeVal( innerW - 2 * AREA_PAD, areaH - 2 * AREA_PAD );
+		for i, e in ipairs( lists[zone] ) do
 			local col = (i - 1) % cols;
 			local row = math.floor( (i - 1) / cols );
 			if row < MAX_ROWS then
@@ -644,18 +654,18 @@ function LekmodPTLayoutCities( bAuto )
 				g_Plates[id] = { inst = inst, zone = zone };
 			end
 		end
-		y = y + areaH + AREA_GAP;
 	end
-	local contentBottom = y - AREA_GAP;
+	-- the line runs from border to border, like the panel's
+	Controls.CitySeparator:SetOffsetVal( PAD_X - 17, sepY );
+	Controls.CitySeparator:SetSizeVal( innerW + 34, 1 );
 
-	-- the frame: bottom level with the template panel's, grows upward
-	local frameH = contentBottom + PAD_Y + INSET_Y;
 	Controls.CityFrame:SetSizeVal( innerW + 2 * PAD_X, frameH );
-	Controls.CityFrame:SetOffsetVal( frameX, Controls.Panel:GetOffsetY() );
+	g_FrameBelow = frameH - sepY;
+	LekmodPTPlaceCityFrame();
 
 	-- the drag tracker over both areas
-	Controls.CitySlider:SetOffsetVal( PAD_X, areaTop[1] );
-	Controls.CitySlider:SetSizeVal( innerW, contentBottom - areaTop[1] );
+	Controls.CitySlider:SetOffsetVal( PAD_X, top1 );
+	Controls.CitySlider:SetSizeVal( innerW, top2 + h2 - top1 );
 	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
 end

@@ -63,6 +63,8 @@
 				<Button Anchor="L,C" Offset="276,0" Size="24,24" Texture="IconFrame24Delete.DDS" ToolTip="TXT_KEY_LEKMOD_PT_DELETE_TT" ID="Delete1"/>
 			</Container>
 			<Container Anchor="L,T" Size="316,36" ID="Row2">
+				<!-- the line between template 1 and 2: across the whole inner width; the cities' frame (Auto) continues it -->
+				<Box Anchor="L,T" Offset="-17,-5" Size="350,1" Color="255,255,200,110" ID="RowSeparator"/>
 				<GridButton Anchor="L,C" Size="148,36" Style="SmallButton" ID="Apply2">
 					<Stack Anchor="L,C" Offset="6,0" StackGrowth="Right" Padding="2" ID="Icons2"/>
 					<Label Anchor="C,C" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black" String="TXT_KEY_LEKMOD_PT_NEW" ID="New2"/>
@@ -82,21 +84,15 @@
 	     production column). Two areas, template 1 above template 2; a city is dragged into the other area anywhere.
 	     The Lua sizes everything; the slider lies last, over both areas, so it gets the held mouse button (as EUI's QueueSlider). -->
 	<Grid Anchor="L,B" Offset="440,345" Size="300,269" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1" ID="CityFrame">
-		<Button Anchor="L,T" Offset="24,53" Size="252,27" Texture="CivilopediaButtons272x27.dds" NoStateChange="1" ID="Head1">
-			<Label Anchor="L,C" Offset="10,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Head1Label"/>
+		<Button Anchor="L,T" Size="252,40" NoStateChange="1" ID="Area1">
+			<Container Anchor="L,T" Size="252,40" ID="Plates1"/>
 		</Button>
-		<Button Anchor="L,T" Offset="24,84" Size="252,40" NoStateChange="1" ID="Area1">
-			<Box Anchor="L,T" Size="252,40" Color="0,0,0,90" ID="Area1Tint"/>
-			<Container Anchor="L,T" Offset="3,3" Size="246,34" ID="Plates1"/>
+		<Button Anchor="L,T" Size="252,40" NoStateChange="1" ID="Area2">
+			<Container Anchor="L,T" Size="252,40" ID="Plates2"/>
 		</Button>
-		<Button Anchor="L,T" Offset="24,134" Size="252,27" Texture="CivilopediaButtons272x27.dds" NoStateChange="1" ID="Head2">
-			<Label Anchor="L,C" Offset="10,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Head2Label"/>
-		</Button>
-		<Button Anchor="L,T" Offset="24,165" Size="252,40" NoStateChange="1" ID="Area2">
-			<Box Anchor="L,T" Size="252,40" Color="0,0,0,90" ID="Area2Tint"/>
-			<Container Anchor="L,T" Offset="3,3" Size="246,34" ID="Plates2"/>
-		</Button>
-		<Slider Anchor="L,T" Offset="24,84" Size="252,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" ID="CitySlider">
+		<!-- continues the template panel's line between template 1 and 2 -->
+		<Box Anchor="L,T" Size="252,1" Color="255,255,200,110" ID="CitySeparator"/>
+		<Slider Anchor="L,T" Size="252,1" Length="200" Vertical="1" Texture="Blank.dds" BranchAlpha="0" ConsumeMouseWheel="0" ID="CitySlider">
 			<Shuttle Vertical="1" Texture="Blank.dds" Size="252,30"/>
 		</Slider>
 	</Grid>
