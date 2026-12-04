@@ -1647,7 +1647,7 @@ ANCIENT RUINS OVERHAUL (GOODY_*)
 --------------------------------
 Tags: game mechanics, ruins, religion
 Patch: 1
-Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical Era on) and the turn.
+Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical Era on) and the turn (counted up to turn 20).
 - Now: popping a ruin lets you choose between 2 different random rewards, with the exact amounts shown
 - Now: rewards of your previous 3 ruins are not offered again (counted by what they give: a Food ruin also blocks trades that gain Food), and rewards you can't use right now are left out
 - Now: the choices are short texts with the exact numbers: what you gain first, in its yield color, then what you lose, in red (e.g. "Gain 30 Science - Lose 40 Gold")
@@ -1674,6 +1674,7 @@ Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical 
 - Dev: 3-ruin cooldown (LEKMOD_POST_CHANGES): saved m_iLekmodRecentRuinMasks (yield masks of the last 3 rewards, 8 bits each) and m_iLekmodLastRuinGoody now packs their goody types; recorded after receiveGoody in LekmodChooseRuinOffer
 - Dev: 2026-10-17 balance (user): plain rewards smaller, trades a bit better: LekmodRuinFood/LekmodRuinCulture/LekmodScienceRuinGold (second value mixed from the offer roll), LekmodGetRuinTradeAmount pay discount for gains 3/4; GOODY_EXPERIENCE_MOVE removed from HandicapInfo_Goodies
 - DLL: LekmodRuinCulture = max(1, turn x era - 3); CvPlayer::LekmodGetRuinTradeAmount gain kind 2 = LekmodRuinCulture x 5/4 + (2 + roll x 3/1000) x era; pedia ruin pages updated
+- DLL: LekmodRuinTurn() = min(20, elapsed turns) is the turn factor of the Culture and Faith ruins and the Culture trade (user, 2026-12-04)
 - DLL: LEKMOD_RUIN_ERA_BUCKETS (user, 2026-11-29): LekmodRuinEra10 = 10 Ancient / 15 later replaces 10 x era number in every ruin formula (receiveGoody, offer texts, trade amounts); caps unchanged; Gold totals rounded to 5 (LekmodRuinRound5); barbarian 50/50 per bucket
 
 GLUTTON (NEW) (PROMOTION_GLUTTON)

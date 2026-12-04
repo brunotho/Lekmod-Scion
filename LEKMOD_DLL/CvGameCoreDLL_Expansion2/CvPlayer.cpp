@@ -8123,10 +8123,16 @@ static int LekmodRuinFood(int iEra10, int iCapitalPop)
 	return 5 + (int)(2.0 * iEra10 / 10.0 * 1.1 * iCapitalPop);
 }
 
+// Turn factor of the ruin formulas: the elapsed turns, at most 20 (user 2026-12-04: later ruins grew too much)
+static int LekmodRuinTurn()
+{
+	return std::min(20, GC.getGame().getElapsedGameTurns());
+}
+
 // Culture ruin: turn x era - 3 (at least 1; user 2026-10-27, was - 2)
 static int LekmodRuinCulture(int iEra10)
 {
-	return std::max(1, GC.getGame().getElapsedGameTurns() * iEra10 / 10 - 3);
+	return std::max(1, LekmodRuinTurn() * iEra10 / 10 - 3);
 }
 
 // Gold of the science ruin: not always there and not tied to the Science. A second value is mixed from the
@@ -8491,7 +8497,7 @@ void CvPlayer::receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit)
 	// Faith era-turn: faith = turn * 2 * era, heal unit to full
 	if(kGoodyInfo.isFaithEraTurn())
 	{
-		int iFaithAmount = GC.getGame().getElapsedGameTurns() * 2 * iEra / 10;
+		int iFaithAmount = LekmodRuinTurn() * 2 * iEra / 10;
 		if(iFaithAmount > 0)
 		{
 			ChangeFaith(iFaithAmount);
@@ -9513,7 +9519,7 @@ int CvPlayer::LekmodGetRuinTradeAmount(int iKind, bool bGain, int iRoll, int iGa
 		case 1: return (27 + iRoll * 11 / 1000) * iEra / 10;
 		// Always more than the free Culture ruin, so the trade is never strictly worse, but small early
 		// (user 2026-10-27: 15 Culture on turn 5 was too much; was turn x era + 10-15 x era)
-		case 2: return std::max(1, GC.getGame().getElapsedGameTurns() * iEra / 10 - 3) * 5 / 4 + (2 + iRoll * 3 / 1000) * iEra / 10;
+		case 2: return std::max(1, LekmodRuinTurn() * iEra / 10 - 3) * 5 / 4 + (2 + iRoll * 3 / 1000) * iEra / 10;
 		}
 	}
 	return 0;
@@ -9707,7 +9713,7 @@ CvString CvPlayer::LekmodGetRuinOfferText(GoodyTypes eGoody, int iRoll, int iPay
 		return "";
 	}
 	const int iEra = LekmodRuinEra10(GetCurrentEra());	// era factor in tenths
-	const int iTurn = GC.getGame().getElapsedGameTurns();
+	const int iTurn = LekmodRuinTurn();
 
 	if (kGoodyInfo.isLekmodTrade())
 	{
