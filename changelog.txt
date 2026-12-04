@@ -1633,7 +1633,7 @@ Patch: 3
 MAIZE (RESOURCE_MAIZE)
 ----------------------
 Tags: tiles and resources
-Patch: 2
+Patch: 1
 - Changed: Farms can be built on Maize on Hills without fresh water
 - DLL: Resources.ImprovementIgnoresFreshWater (LEKMOD_RESOURCE_CITY_EFFECTS, CvPlot::canHaveImprovement)
 
