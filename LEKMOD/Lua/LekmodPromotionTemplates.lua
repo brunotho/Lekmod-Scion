@@ -666,9 +666,12 @@ function LekmodPTLayoutCities( bAuto )
 	-- the drag tracker over both areas
 	Controls.CitySlider:SetOffsetVal( PAD_X, top1 );
 	Controls.CitySlider:SetSizeVal( innerW, top2 + h2 - top1 );
+	-- the shuttle covers both areas: it can't move, and the held button is tracked wherever it went down (2026-12-04: a
+	-- one-row shuttle stayed where the last city was dropped, and elsewhere only the slider's first 252 px reacted)
 	if Controls.CityShuttle ~= nil then
-		Controls.CityShuttle:SetSizeVal( innerW, PLATE_H );
+		Controls.CityShuttle:SetSizeVal( innerW, top2 + h2 - top1 );
 	end
+	Controls.CitySlider:SetValue( 0 );
 	Controls.CitySlider:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" ) );
 	ContextPtr:SetUpdate( LekmodPTOnUpdate );
 end
