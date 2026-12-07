@@ -16,7 +16,7 @@
   --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --art-opacity: 0.45;
 }
-/* dark mode (user, 2026-11-30): the arrow menu's switch sets data-theme; without a choice the system setting counts */
+/* dark mode (user, 2026-11-30): the arrow menu's switch sets data-theme; dark without a choice (user, 2026-12-07; set in layout.html.erb) */
 :root[data-theme="dark"] {
   --bg: #1d1b18;
   --card: #26231f;

@@ -934,10 +934,14 @@ Patch: 1
 - Added: aircraft are always shown as their own flags (with health, clickable) in an arc above the city or airbase tile they are based on, or above their carrier
 - Dev: LekmodLayoutAir in UnitFlagManager.lua (arc radius 100 around the tile, above the ground unit flags, and 45 around a carrier flag; the aircraft layer is drawn above the ground unit layers, a selected unit still on top; after EUI's airbase fan; the AirCraftFlags container is no longer hidden); the count and pull-down list above the banner stay. A first version showed them only while one was selected (development step)
 
-UNIT AND PROJECT TOOLTIPS
--------------------------
+TOOLTIPS
+--------
 Tags: ui
 Patch: 1
+- Changed: tooltips were rewritten in one plain layout, one effect or sentence per line: policies, ideologies, civilization abilities, units and technologies
+- Dev: (user, 2026-12-07) the POLICY TEXTS and CIVILIZATION ABILITY TEXTS cards were folded into this one general line; tenets are listed alphabetically when choosing one
+- Dev: some unit and building texts showed a gap where an icon was missing (icon/text fix, not in the player notes)
+- Dev: 54 texts changed (2026-10-16 POST list); wording unchanged except small fixes (missing final periods, "newly founded cities")
 - Changed: unit tooltips say plainly what each unit does (its role, starting promotions with their effects, limits such as Ocean or setting up) instead of flavor text; unique units list only how they differ from the unit they replace
 - Dev: (user, 2026-11-27) rewritten from the loaded data (free promotions, unique vs base unit stats); stats the tooltip already shows (cost, strength, movement, range, resources) are not repeated, no era words
 - Dev: Troopship is named only on the Quinquereme (the first ship with it) and on early unique ships that add it; Blind Spot and Docked only on the Galley (the first ranged ship); Ocean limits on every ship that has them
@@ -2734,9 +2738,9 @@ Patch: 1
 - Now: every great work slot accepts any Great Work: Writing, Art, Music and Artifacts alike
 - Now: a great work gives 2 Culture and no Tourism by itself; Tourism comes from buildings and policies
 - Now: many World Wonders have Great Work slots with effects of their own, e.g. the Hagia Sophia gives +10 Faith once all 3 of its slots are filled (all of them under Tourism Wonders below)
-- Now: a dug-up Antiquity Site offers one Artifact, not one for each civilization involved
-- Now: Great Work yields keep their fractions (2.4 Culture counts as 2.4); the city screen and the top bar show Culture and Tourism with decimals
-- Removed: theming bonuses, the 2 Tourism each great work gave, and the era and civilization shown on each great work (they only mattered for theming)
+- Removed: theming bonuses (and with them the era and civilization shown on each great work) and the 2 Tourism each great work gave
+- Dev: a dug-up Antiquity Site offers one Artifact, not one for each civilization involved (user, 2026-12-07: Dev only)
+- Dev: Great Work yields keep their fractions (2.4 Culture counts as 2.4); the city screen and the top bar show Culture and Tourism with decimals (user, 2026-12-07: Dev only)
 - Note: when a captured city's great work building is destroyed, its great works already moved to free slots of the new owner (base game); with one slot type they find any free slot
 - DLL: LEKMOD_GENERIC_GREAT_WORKS (AI no longer rearranges great works; the Royal Library's free work uses its own slot type)
 - DLL: LEKMOD_NO_GREAT_WORK_ERA_LABEL (user, 2026-11-30): the great work tooltip shows only the year; Game.GetGreatWorkEraShort/Abbreviation return an empty text (Culture Overview); the era is still stored, and dig sites still use theirs (Ancient sites can offer a Landmark)
@@ -2764,7 +2768,7 @@ Patch: 1
 - Removed: building requirements of the Museum (Amphitheater) and the Broadcast Tower (Opera House), including their unique replacements; the Amphitheater still needs a Monument and the Opera House an Amphitheater
 - Dev: the Amphitheater and Opera House requirements were removed too and came back (user, 2026-11-18); their tooltips name them
 - Dev: Cuba's Dance Hall now really gives +4 Culture when its Great Work slot is filled (the bonus was described but never applied)
-- Changed: great work yields keep fractions until they are added up for the city
+- Dev: great work yields keep fractions until they are added up for the city
 - DLL: Buildings.GreatWorkYieldModifier, great work yields in hundredths, Building_GreatWorkYieldChanges rows without a GreatWorkClassType load now (LEKMOD_GREAT_WORK_YIELD_MODIFIER)
 
 GREAT WRITER, ARTIST AND MUSICIAN (UNIT_WRITER, UNIT_ARTIST, UNIT_MUSICIAN)
@@ -3143,14 +3147,6 @@ Patch: 4
 - Reworked: POLICY_BRANCH_PIETY
   | Adopting Piety:[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+100% [ICON_PRODUCTION] Production toward [ICON_BUILDING_SHRINE] Shrines and [ICON_BUILDING_TEMPLE] Temples[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_MOSQUE_OF_DJENNE] Great Mosque of Djenne[NEWLINE][NEWLINE]Completing the Piety tree:[NEWLINE][ICON_BULLET]A [ICON_PROPHET] Great Prophet appears[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture[NEWLINE][ICON_BULLET]A free [ICON_BUILDING_GARDEN] Garden in your first 5 cities[NEWLINE][ICON_BULLET]Buy 1 [ICON_GREAT_PEOPLE] Great Person of each kind (not the [ICON_GREAT_SCIENTIST] Great Scientist) with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on
 - Dev: Religious Tolerance: tooltip lists Temple Science, Grand Temple Science, then the second Pantheon belief
-
-POLICY TEXTS (POLICY_BRANCH_*)
-------------------------------
-Tags: policies, ui
-Patch: 1
-- Changed: policy and ideology tooltips list their effects as bullet points, one effect per line
-- Changed: when choosing a tenet, the tenets are listed alphabetically
-- Dev: some unit and building texts showed a gap where an icon was missing (icon/text fix, not in the player notes)
 
 RATIONALISM (POLICY_BRANCH_RATIONALISM)
 ---------------------------------------
@@ -4698,14 +4694,6 @@ Tags: civs, ui
 - Dev: not in the player notes (user, 2026-10-23): Chile (coast and mountain Culture), Maurya (connected cities Culture), Khmer (capital Food and Faith), Mughals (border Culture, Faith and Science) and Greece (Shrine next to a mountain Faith) show their yields on the city tile instead of "from buildings"; the amounts are unchanged
 - Note: the Mughals' Golden Age points stay a city yield (tiles can't hold them)
 - DLL: Buildings.LekmodYieldsOnCityTile on the UA dummy buildings; CvCity::GetLekmodConditionalBuildingYield(eYield, bCityTile) split, added in CvPlot::calculateYield; the city tile refreshes every turn, when such a building changes and when a tech is learned
-
-CIVILIZATION ABILITY TEXTS (TXT_KEY_TRAIT_*)
---------------------------------------------
-Tags: ui, civs
-Weight: minor
-Patch: 1
-- Changed: all civilization ability texts use the same layout: one sentence per line, an empty line between unrelated effects
-- Dev: 54 texts changed (2026-10-16 POST list); wording unchanged except small fixes (missing final periods, "newly founded cities")
 
 COMBAT SOUNDS (LEKMOD_COMBAT_SOUNDS)
 ------------------------------------

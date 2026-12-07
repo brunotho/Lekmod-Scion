@@ -268,7 +268,7 @@
     });
   });
 
-  // --- Dark mode switch in the header (kept in localStorage; without a choice the system setting counts) ---
+  // --- Dark mode switch in the header (kept in localStorage; dark without a choice, user 2026-12-07) ---
   var themeBtn = $(".theme-switch");
   var isDark = function () {
     var t = document.documentElement.dataset.theme;
