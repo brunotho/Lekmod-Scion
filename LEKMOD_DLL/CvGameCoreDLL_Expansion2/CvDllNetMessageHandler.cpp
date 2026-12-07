@@ -979,11 +979,11 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 				GET_PLAYER(ePlayer).LekmodApplyPromotionTemplate(pUnit, (iUnitID == -31) ? 0 : 1);
 		}
 		return;
-	case -35: // a city's template under Auto: eMinor = city ID * 2 + slot (0/1)
+	case -35: // a city's template under Auto for one unit combat type: eMinor = (city ID * 64 + combat) * 2 + slot (0/1)
 		{
 			const int iData = (int)eMinor;
 			if (iData >= 0)
-				GET_PLAYER(ePlayer).LekmodSetCityPromotionTemplate(iData / 2, iData % 2);
+				GET_PLAYER(ePlayer).LekmodSetCityPromotionTemplate(iData / 128, (iData / 2) % 64, iData % 2);
 		}
 		return;
 #endif

@@ -12014,11 +12014,11 @@ int CvLuaPlayer::lLekmodGetPromotionTemplate(lua_State* L)
 		lua_pushinteger(L, pkThisPlayer->LekmodGetPromotionTemplateEntry(iCombat, iSlot, iField));
 	return LEKMOD_PROMOTION_TEMPLATE_FIELDS;
 }
-// int LekmodGetCityPromotionTemplate(int iCityID): the template (1 or 2) the city's new units get under Auto
+// int LekmodGetCityPromotionTemplate(int iCityID, int iCombat): the template (1 or 2) the city's new units of that type get under Auto
 int CvLuaPlayer::lLekmodGetCityPromotionTemplate(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
-	lua_pushinteger(L, pkThisPlayer->LekmodGetCityPromotionTemplate(lua_tointeger(L, 2)) + 1);
+	lua_pushinteger(L, pkThisPlayer->LekmodGetCityPromotionTemplate(lua_tointeger(L, 2), lua_tointeger(L, 3)) + 1);
 	return 1;
 }
 #endif

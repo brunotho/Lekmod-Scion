@@ -32741,6 +32741,21 @@ void CvPlayer::Read(FDataStream& kStream)
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	kStream >> m_aiLekmodPromoTemplates;
 	kStream >> m_aiLekmodPromoTemplateCities2;
+	// per unit type since 2026-12-07 (user): the list starts with -2 and holds (city, combat) pairs; older saves held city IDs
+	// for all types, which become one pair per unit combat type
+	if (!m_aiLekmodPromoTemplateCities2.empty() && m_aiLekmodPromoTemplateCities2[0] == -2)
+		m_aiLekmodPromoTemplateCities2.erase(m_aiLekmodPromoTemplateCities2.begin());
+	else
+	{
+		std::vector<int> aiOld = m_aiLekmodPromoTemplateCities2;
+		m_aiLekmodPromoTemplateCities2.clear();
+		for (uint i = 0; i < aiOld.size(); i++)
+			for (int iCombat = 0; iCombat < GC.getNumUnitCombatClassInfos(); iCombat++)
+			{
+				m_aiLekmodPromoTemplateCities2.push_back(aiOld[i]);
+				m_aiLekmodPromoTemplateCities2.push_back(iCombat);
+			}
+	}
 #endif
 #ifdef LEKMOD_PORTUGAL
 	kStream >> m_iLekmodTradePartnerUsed0;
@@ -33337,7 +33352,12 @@ void CvPlayer::Write(FDataStream& kStream) const
 	kStream << m_iLekmodDoFBetrayers;
 #ifdef LEKMOD_PROMOTION_TEMPLATES
 	kStream << m_aiLekmodPromoTemplates;
-	kStream << m_aiLekmodPromoTemplateCities2;
+	{
+		std::vector<int> aiSaved;
+		aiSaved.push_back(-2);
+		aiSaved.insert(aiSaved.end(), m_aiLekmodPromoTemplateCities2.begin(), m_aiLekmodPromoTemplateCities2.end());
+		kStream << aiSaved;
+	}
 #endif
 #ifdef LEKMOD_PORTUGAL
 	kStream << m_iLekmodTradePartnerUsed0;
@@ -33452,34 +33472,37 @@ void CvPlayer::LekmodApplyAutoPromotionTemplate(CvUnit* pUnit, const CvCity* pCi
 			}
 		}
 	}
-	const int iSlot = (pCity != NULL) ? LekmodGetCityPromotionTemplate(pCity->GetID()) : 0;
+	const int iSlot = (pCity != NULL) ? LekmodGetCityPromotionTemplate(pCity->GetID(), iCombat) : 0;
 	LekmodApplyPromotionTemplate(pUnit, iSlot);
 }
 
 //	--------------------------------------------------------------------------------
-// the template (0 or 1) a city's new units get under Auto
-int CvPlayer::LekmodGetCityPromotionTemplate(int iCityID) const
+// the template (0 or 1) a city's new units of a unit combat type get under Auto (user 2026-12-07: per city and type)
+int CvPlayer::LekmodGetCityPromotionTemplate(int iCityID, int iCombat) const
 {
-	for (uint i = 0; i < m_aiLekmodPromoTemplateCities2.size(); i++)
-		if (m_aiLekmodPromoTemplateCities2[i] == iCityID)
+	for (uint i = 0; i + 1 < m_aiLekmodPromoTemplateCities2.size(); i += 2)
+		if (m_aiLekmodPromoTemplateCities2[i] == iCityID && m_aiLekmodPromoTemplateCities2[i + 1] == iCombat)
 			return 1;
 	return 0;
 }
 
 //	--------------------------------------------------------------------------------
-void CvPlayer::LekmodSetCityPromotionTemplate(int iCityID, int iSlot)
+void CvPlayer::LekmodSetCityPromotionTemplate(int iCityID, int iCombat, int iSlot)
 {
-	for (uint i = 0; i < m_aiLekmodPromoTemplateCities2.size(); i++)
+	for (uint i = 0; i + 1 < m_aiLekmodPromoTemplateCities2.size(); i += 2)
 	{
-		if (m_aiLekmodPromoTemplateCities2[i] == iCityID)
+		if (m_aiLekmodPromoTemplateCities2[i] == iCityID && m_aiLekmodPromoTemplateCities2[i + 1] == iCombat)
 		{
-			m_aiLekmodPromoTemplateCities2.erase(m_aiLekmodPromoTemplateCities2.begin() + i);
+			m_aiLekmodPromoTemplateCities2.erase(m_aiLekmodPromoTemplateCities2.begin() + i, m_aiLekmodPromoTemplateCities2.begin() + i + 2);
 			break;
 		}
 	}
-	// only own cities; the list never grows past the city count
-	if (iSlot == 1 && getCity(iCityID) != NULL)
+	// only own cities and real unit types; the list never grows past cities x types
+	if (iSlot == 1 && getCity(iCityID) != NULL && iCombat >= 0 && iCombat < GC.getNumUnitCombatClassInfos())
+	{
 		m_aiLekmodPromoTemplateCities2.push_back(iCityID);
+		m_aiLekmodPromoTemplateCities2.push_back(iCombat);
+	}
 }
 
 #endif

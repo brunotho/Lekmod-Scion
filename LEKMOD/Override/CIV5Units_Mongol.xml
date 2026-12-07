@@ -148912,7 +148912,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Auto</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_AUTO_TT">
-			<Text>Auto: new {1_Combat} units you train, buy or receive from City-States get their city's template right away, as many promotions as their experience allows.[NEWLINE]A City-State's unit uses the nearest city.[NEWLINE][NEWLINE]While Auto is on, your cities are listed next to the templates: drag a city to the other template to change it. New cities start on template 1.[NEWLINE][NEWLINE]Promotions earned later are always picked by hand.</Text>
+			<Text>Auto: new {1_Combat} units you train, buy or receive from City-States get their city's template right away, as many promotions as their experience allows.[NEWLINE]A City-State's unit uses the nearest city.[NEWLINE][NEWLINE]While Auto is on, your cities are listed next to the templates: drag a city to the other template to change it for {1_Combat} units. Each unit type has its own assignment. New cities start on template 1.[NEWLINE][NEWLINE]Promotions earned later are always picked by hand.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_APPLY_TT">
 			<Text>Template {1_Num} (Shift+{1_Num}):[NEWLINE]{2_List}[NEWLINE][NEWLINE]Click to give the unit these promotions, as many as its experience allows.[NEWLINE]Promotions it already has or can't take are skipped.</Text>
@@ -148939,10 +148939,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Key</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_ZONE_TT">
-			<Text>New units of these cities get template {1_Num}.</Text>
+			<Text>New units of this type from these cities get template {1_Num}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_CITIES_TT">
-			<Text>New units of each city get the template of its group.[NEWLINE][NEWLINE]Hold the left mouse button on a city and move it into the other group.</Text>
+			<Text>New units of this type from each city get the template of its group.[NEWLINE][NEWLINE]Hold the left mouse button on a city and move it into the other group.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PT_AUTO_COL_TT">
 			<Text>The marked template is given to every new unit of this type right away.</Text>

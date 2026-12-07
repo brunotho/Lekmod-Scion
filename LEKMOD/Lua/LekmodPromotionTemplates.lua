@@ -1,8 +1,9 @@
 -- LEKMOD (2026-11-05, New Specs 10): promotion templates.
 -- Per unit combat type (Armor, Gun, Melee, ...) two templates of up to 4 promotions and one Auto toggle.
--- Auto (user 2026-12-04): every city (not puppets) is on template 1 or 2; a new unit of a type with Auto on gets the
--- template of the city it comes from (a City-State's gift: the nearest city). The cities are listed right of the
--- panel while Auto is on and are dragged from one template's zone to the other's (network -35 per city).
+-- Auto (user 2026-12-04): every city (not puppets) is on template 1 or 2, separately for each unit type (user 2026-12-07);
+-- a new unit of a type with Auto on gets that type's template of the city it comes from (a City-State's gift: the nearest
+-- city). The cities are listed right of the panel while Auto is on, for the type the panel shows, and are dragged from
+-- one template's zone to the other's (network -35 per city and type).
 -- The templates live on this PC (Modding.OpenUserData "LekmodPromotionTemplates") and are sent to the game once
 -- (Network -30, only entries that differ from what the game already has); the DLL keeps them in the save and applies
 -- the Auto one itself when a unit is trained, bought or gifted by a City-State. A click (or Shift+1 / Shift+2) on a
@@ -29,7 +30,7 @@ local g_IconIM = { InstanceManager:new( "TemplateIconInstance", "Icon", Controls
 local g_PickIM = InstanceManager:new( "PickInstance", "Button", Controls.PickArea );
 
 local g_PendingSync = false;
-g_CityPending = {};            -- city ID -> template (1/2) chosen while the turn was ended (sent at the next turn start)
+g_CityPending = {};            -- city ID * 64 + unit combat ID -> template (1/2) chosen while the turn was ended (sent at the next turn start)
 local g_ViewCombat = nil;      -- UnitCombatInfos row the panel shows (follows the selected unit, or the dropdown)
 local g_LastUnit = nil;        -- ID of the unit the view last followed
 local g_BuilderSlot = nil;
@@ -137,9 +138,10 @@ function LekmodPTSync()
 	end
 	-- cities moved to the other template while the turn was ended
 	if pPlayer.LekmodGetCityPromotionTemplate ~= nil then
-		for cityID, slot in pairs( g_CityPending ) do
-			if pPlayer:GetCityByID( cityID ) ~= nil and pPlayer:LekmodGetCityPromotionTemplate( cityID ) ~= slot then
-				Network.SendGiftUnit( cityID * 2 + slot - 1, -35 );
+		for key, slot in pairs( g_CityPending ) do
+			local cityID, combatID = math.floor( key / 64 ), key % 64;
+			if pPlayer:GetCityByID( cityID ) ~= nil and pPlayer:LekmodGetCityPromotionTemplate( cityID, combatID ) ~= slot then
+				Network.SendGiftUnit( key * 2 + slot - 1, -35 );
 			end
 		end
 	end
@@ -542,27 +544,32 @@ end
 local g_Plates = {};         -- city ID -> { inst, zone }
 local g_DragCity = nil;      -- the city under the mouse before the button went down = the one being dragged
 
+-- the assignment is per city and unit type: the type the panel shows
+local function CityKey( cityID )
+	return cityID * 64 + ((g_ViewCombat ~= nil) and g_ViewCombat.ID or 0);
+end
+
 local function CityTemplate( pPlayer, cityID )
-	if g_CityPending[cityID] ~= nil then
-		return g_CityPending[cityID];
+	if g_CityPending[CityKey( cityID )] ~= nil then
+		return g_CityPending[CityKey( cityID )];
 	end
-	if pPlayer.LekmodGetCityPromotionTemplate == nil then
+	if pPlayer.LekmodGetCityPromotionTemplate == nil or g_ViewCombat == nil then
 		return 1;
 	end
-	return pPlayer:LekmodGetCityPromotionTemplate( cityID );
+	return pPlayer:LekmodGetCityPromotionTemplate( cityID, g_ViewCombat.ID );
 end
 
 local function SetCityTemplate( cityID, slot )
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer == nil or CityTemplate( pPlayer, cityID ) == slot then
+	if pPlayer == nil or g_ViewCombat == nil or CityTemplate( pPlayer, cityID ) == slot then
 		return;
 	end
 	if not Network.HasSentNetTurnComplete() then
-		Network.SendGiftUnit( cityID * 2 + slot - 1, -35 );
+		Network.SendGiftUnit( CityKey( cityID ) * 2 + slot - 1, -35 );
 	end
 	-- shown at once (the game has it a moment later); while the turn is ended it is sent at the next turn start,
 	-- because any message now would un-end the turn
-	g_CityPending[cityID] = slot;
+	g_CityPending[CityKey( cityID )] = slot;
 end
 
 local function SetPlateName( inst, name )
@@ -619,8 +626,9 @@ function LekmodPTLayoutCities( bAuto )
 	for pCity in pPlayer:Cities() do
 		if not pCity:IsPuppet() then
 			local id = pCity:GetID();
-			if g_CityPending[id] ~= nil and not Network.HasSentNetTurnComplete() and pPlayer:LekmodGetCityPromotionTemplate( id ) == g_CityPending[id] then
-				g_CityPending[id] = nil;
+			local key = CityKey( id );
+			if g_CityPending[key] ~= nil and g_ViewCombat ~= nil and not Network.HasSentNetTurnComplete() and pPlayer:LekmodGetCityPromotionTemplate( id, g_ViewCombat.ID ) == g_CityPending[key] then
+				g_CityPending[key] = nil;
 			end
 			table.insert( lists[CityTemplate( pPlayer, id )], { city = pCity, turn = pCity:GetGameTurnFounded(), id = id } );
 		end
