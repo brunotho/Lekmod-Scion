@@ -49,6 +49,7 @@ Tags: religion
 QUEUED ORDERS (MISSION_QUEUE)
 -----------------------------
 Tags: game mechanics, movement
+Weight: minor
 Patch: 1
 - Removed: Shift + click no longer queues an order behind a unit's current one (shift-moves, which the No Quitters rules forbid); the new order replaces the old one
 - DLL: LEKMOD_NO_QUEUED_ORDERS in CvUnitMission::PushMission (manual orders of human players never append)
@@ -70,6 +71,7 @@ Tags: ui
 CAPTURED CITIES (CITY_CAPTURE_POPUP)
 ------------------------------------
 Tags: game mechanics, combat
+Weight: minor
 Patch: 1
 - Changed: a conquered city that can't be liberated becomes a puppet right away, without the choice popup. The popup still comes when the city can be given back to its earlier owner (a City-State or another player)
 - Added: clicking one of your puppets offers Raze next to Annex
@@ -570,7 +572,6 @@ Patch: 2
 GREAT GENERALS (UNITCLASS_GREAT_GENERAL)
 ----------------------------------------
 Tags: game mechanics, units
-Weight: minor
 Patch: 1
 - Changed: Great Generals from combat experience appear in the capital instead of a random city
 - Dev: LEKMOD_GREAT_GENERAL_SPAWN_CAPITAL in CvPlayer::setCombatExperience; the old city ranking is the fallback when there is no capital
@@ -602,7 +603,6 @@ Patch: 4
 BARBARIAN ENCAMPMENTS (BarbCampGold)
 ------------------------------------
 Tags: game mechanics
-Weight: minor
 Patch: 1
 - Changed: gold from clearing an encampment 16 -> 40
 - Dev: HandicapInfos BarbCampGold 60 on all difficulties (x67% quick speed = 40)
@@ -707,7 +707,6 @@ Patch: 1
 SPOILS OF WAR (CAPTURED CITY-STATE CITIES)
 ------------------------------------------
 Tags: game mechanics, combat
-Weight: minor
 Patch: 1
 - Changed: capturing a city that was originally a city-state's, from another civilization (not from the city-state itself), now gives spoils of war, as long as it wasn't a puppet
 - Dev: LEKMOD_SPOILS_OF_WAR_FROM_CAPTURED_CITY_STATES in CvPlayer::acquireCity (NQ_SPOILS_OF_WAR condition)
@@ -869,6 +868,7 @@ Patch: 1
 LOBBY: CIV COLORS (HIGH CONTRAST)
 ---------------------------------
 Tags: ui
+Weight: minor
 Patch: 1
 - Added: a Civ Colors choice in the lobby: High Contrast gives the players six easy-to-tell-apart color schemes instead of their civilizations' colors (also in single player's Advanced Setup)
 - Dev: LEKMOD_HIGH_CONTRAST_CIV_COLORS in CvGame::InitPlayers; GameOptions ID 68 GAMEOPTION_HIGH_CONTRAST_CIV_COLORS. Deterministic shuffle seeded by CvPreGame::syncRandomSeed() (same on every client); 2026-11-29 (user): Switzerland's scheme instead of Greece's
@@ -923,7 +923,6 @@ Patch: 1
 CITY SCREEN: GREAT PEOPLE TURNS
 -------------------------------
 Tags: ui
-Weight: minor
 Patch: 1
 - Added: the city screen's Great People meters show how many turns until each great person appears, and a meter appears as soon as the city earns points for that type
 - Dev: CityView.lua (standard UI), like EUI's meters; text TXT_KEY_LEKMOD_GP_APPEARS_IN
@@ -938,7 +937,6 @@ Patch: 1
 UNIT AND PROJECT TOOLTIPS
 -------------------------
 Tags: ui
-Weight: minor
 Patch: 1
 - Changed: unit tooltips say plainly what each unit does (its role, starting promotions with their effects, limits such as Ocean or setting up) instead of flavor text; unique units list only how they differ from the unit they replace
 - Dev: (user, 2026-11-27) rewritten from the loaded data (free promotions, unique vs base unit stats); stats the tooltip already shows (cost, strength, movement, range, resources) are not repeated, no era words
@@ -957,6 +955,7 @@ Patch: 1
 CIVILOPEDIA BELIEF SEARCH
 -------------------------
 Tags: ui, religion
+Weight: minor
 Patch: 1
 - Added: the Civilopedia's Religion tab opens with a search box that finds pantheons and beliefs by name or effect text while you type; a click opens the belief
 - Dev: 2026-11-29 (screenshot): the search page kept the article picture's 260 px as an empty gap and showed the previous page's text blocks; it now starts right below the title and clears them (ClearArticle restores the usual layout for articles)
@@ -1077,6 +1076,7 @@ Patch: 1
 TOP-LEFT PANEL HOTKEYS
 ----------------------
 Tags: ui
+Weight: minor
 Patch: 1
 - Added: hotkeys for the three panel buttons in the top bar, from left to right: Shift+3 Research Info, Shift+4 Unit List, Shift+5 Great Person List (press again to close)
 - Dev: first Shift+F2/F3/F4/F6/F9 (after the screens on the same F-keys); moved to Shift+F1-F5 so one hand reaches them (user, 2026-11-18; no Shift+F-key is used by the game); 2026-11-28 (user): only the three top bar panels keep a hotkey, Shift+F1-F3 from left to right (City and Resource List: none); 2026-11-29 (user): Shift+3/4/5 instead (Shift+F-keys clash with system shortcuts)
@@ -1128,6 +1128,7 @@ Cities claim plain water tiles as readily as plain flat land when their borders 
 ANNOUNCEMENT BANNER (LEKMOD_ANNOUNCEMENT_BANNER)
 ------------------------------------------------
 Tags: ui
+Weight: minor
 Patch: 1
 - Added: big announcements also appear for a few seconds as a banner at the top of the screen: events of City-States with unique abilities, world wonders other civilizations complete, and declarations of war (click it to close it; the notification stays)
 - Dev: Lua/LekmodAnnouncementBanner.lua/.xml (own context, loaded by InGame.lua); special City-State notifications carry iExtraGameData LEKMOD_ANNOUNCEMENT_BANNER_MARKER (4242, CvGame::LekmodAuctionNotify); 5 seconds each with a 0.6 s fade, queued; notifications rebroadcast while loading are skipped (ready after LoadScreenClose); text only with a dark outline, no frame (user, 2026-10-28)
@@ -1135,6 +1136,7 @@ Patch: 1
 DISMISS ALL NOTIFICATIONS
 -------------------------
 Tags: ui
+Weight: minor
 Patch: 1
 - Added: a "Dismiss all" button for the notifications (Shift+D)
 - Note: standard UI only
@@ -1147,6 +1149,7 @@ Patch: 1
 TILE TOOLTIP: UNIMPROVED RESOURCES
 ----------------------------------
 Tags: ui
+Weight: minor
 Patch: 1
 - Added: hovering an unimproved resource shows which improvement connects it, how long it takes to build and the tile's yields with it
 - Changed: the tile info box at the bottom right is wider and no longer runs off the screen
@@ -1351,7 +1354,6 @@ Patch: 1
 ROADS AT RAILROAD (BUILD_ROAD)
 -----------------------------
 Tags: game mechanics
-Weight: minor
 Patch: 1
 - Changed: building a road takes 1 turn once you know Railroad (was 2 turns)
 - Dev: moved from the Tech Tree card (patch 3), whose other lines ship in patch 3 (Build_TechTimeChanges is not in a layer)
@@ -1365,7 +1367,6 @@ Patch: 1
 GREAT WORKS SCREEN SELECTION
 ----------------------------
 Tags: ui, tourism
-Weight: minor
 Patch: 1
 - Fixed: a great work selected for moving stayed selected only until any player changed a great work; the screen then refreshed and dropped the selection. It now stays selected (unless that great work itself is gone)
 - Added: Shift + left click picks several Great Works; a left click on a building then moves them into its empty slots, as many as fit
@@ -1453,6 +1454,7 @@ Patch: 1
 CIVILOPEDIA
 -----------
 Tags: ui
+Weight: minor
 Patch: 1
 - Changed: many Civilopedia pages show the current rules and numbers instead of history: City-States, ancient ruins, resources, natural wonders, coast and lakes, victories, city defense and healing
 - Added: new pages for all City-State rules (Influence, bonuses by era, Pledge to Protect, quests, war standings, personalities)
@@ -3024,6 +3026,7 @@ Patch: 1
 VICTORY: NO AI WINNERS (VICTORY_TIME)
 -------------------------------------
 Tags: game mechanics
+Weight: minor
 Patch: 1
 - Added: in multiplayer games AI players can't win: no victory of any type goes to them, a World Leader vote they would win counts as undecided, and their score doesn't count for the Time Victory
 - DLL: CvGame::LekmodIsVictoryBlocked (isGameMultiPlayer and not a human team): testVictory, the score and Victory Point tallies, the conquest check and LekmodResolveWorldLeaderVote (LEKMOD_SPECS_2026_11_18)
@@ -4806,6 +4809,7 @@ Unique buildings cost the same Gold maintenance as the building they replace, so
 UNIQUE BUILDING TOOLTIPS (Civilization_BuildingClassOverrides)
 --------------------------------------------------------------
 Tags: ui, buildings, civs
+Weight: minor
 Patch: 1
 - Changed: all unique building tooltips say what the building replaces, what it shares with it and what it adds
 - Dev: several unique building tooltips missed or misstated effects
@@ -4815,6 +4819,7 @@ Patch: 1
 MULTIPLAYER MENU (MAIN MENU)
 ----------------------------
 Tags: ui
+Weight: minor
 Patch: 1
 - Changed: Multiplayer goes straight to New Game (an online lobby with the Tournament settings) and Load Game; the other multiplayer modes are under Main Menu > Other
 - Note: the map is Lekmap Scion's Fractal Pangaea, found by its file name (LekmapScion_FractalPangaea.lua); without it the game's default map stays

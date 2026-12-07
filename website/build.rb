@@ -294,7 +294,10 @@ policy_trees_by_name = PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override"))
 (cards.map(&:patch).uniq - patches.map(&:number)).each { |n| warn "changelog: cards with Patch #{n.inspect} but no such patch in data/patches.txt" }
 # one changelog page per topic patch (user, 2026-11-30); the map ships with patch 1
 patches.each do |patch|
-  groups = build_groups.(cards.select { |c| c.patch == patch.number })
+  # the "Minor changes" split only on patch 1's page; later patches have too few cards for it (user, 2026-12-07)
+  patch_cards = cards.select { |c| c.patch == patch.number }
+  patch_cards = patch_cards.map { |c| c.minor ? c.dup.tap { |d| d.minor = false } : c } if patch.number > 1
+  groups = build_groups.(patch_cards)
   map_html = patch.number == 1 && map_text ? LooseList.to_html(map_text) : nil
   page = render("patch", patch: patch, patches: patches, groups: groups, policy_trees: policy_trees_by_name,
                          map_html: map_html, map_search: (map_text || "").downcase)
