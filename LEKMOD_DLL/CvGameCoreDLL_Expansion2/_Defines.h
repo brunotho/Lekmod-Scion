@@ -1531,6 +1531,9 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_CS_QUESTS_OVER_TIME
 #define LEKMOD_CS_QUEST_OVER_TIME_TURNS 10
 #define LEKMOD_CS_QUEST_OVER_TIME_PER_TURN 2
+// City-State Influence tooltip (New Specs, user 2026-12-07): GetFriendshipChangePerTurnTimes100 also fills a list of the parts
+// of the per-turn rate (Lua Player:LekmodGetInfluenceRateParts(iMajor): {Kind, Value, Extra} rows, kinds = LekmodInfluencePart)
+#define LEKMOD_CS_INFLUENCE_BREAKDOWN
 // Improvements.LekmodNoFeature: can't be built on a feature unless Improvement_ValidFeatures lists it (Kasbah: Flood Plains only)
 #define LEKMOD_IMPROVEMENT_NO_FEATURE
 // Improvements.LekmodCountsAsFort: Forts and the defensive unique improvements count as one group for NoTwoAdjacent

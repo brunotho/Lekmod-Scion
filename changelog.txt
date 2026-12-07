@@ -1355,6 +1355,14 @@ Patch: 1
 - Added: City-State banners show who has pledged to protect them
 - Added: City-State banners show the icons of their quests for you, with the quest list as a tooltip
 
+CITY-STATE INFLUENCE RATE TOOLTIP
+---------------------------------
+Tags: ui, city-states
+Weight: minor
+Patch: 1
+- Added: the City-State Influence tooltip lists where the per-turn change comes from: base decay or recovery, the percentages from policies, religion, your diplomat, the pledge and Alienated, spies, and quests paying out over time
+- DLL: LEKMOD_CS_INFLUENCE_BREAKDOWN (New Specs, user 2026-12-07): GetFriendshipChangePerTurnTimes100 fills an optional parts list (LekmodInfluencePart); Lua Player:LekmodGetInfluenceRateParts; CityStateStatusHelper LekmodInfluenceRateBreakdown (numbers after game speed)
+
 ROADS AT RAILROAD (BUILD_ROAD)
 -----------------------------
 Tags: game mechanics
@@ -3486,7 +3494,7 @@ Patch: 1
 - Added: Import Tariffs (Modern Era): luxuries give half the Happiness for 3 turns
 - Added: Diplomatic Transparency (Modern Era): every civilization has live vision of the other civilizations' cities and the tiles within 2 of them; spies take 50% longer per steal
 - Added: Blackout (Information Era): the Demographics screen shows only the word BLACKOUT instead of its table; all diplomats in other civilizations' capitals are sent home and can't be placed there while it is active; ends Diplomatic Transparency
-- Added: Rotating Presidency (Modern Era): no host votes; the host and the second proposer rotate through the human players in alphabetical order of their civilizations (fixed the first time it passes); each session takes the next two places, and with an even number of players the second round swaps each pair (A/B, C/D, E/F, then B/A, D/C, F/E); civilizations that are gone drop out
+- Added: Rotating Presidency (Modern Era): no host votes; the host and the second proposer rotate through the human players in alphabetical order of their civilizations (fixed the first time it passes); each session takes the next two places, and with an even number of players the second round swaps each pair (A/B, C/D, E/F, then B/A, D/C, F/E); with an odd number the pairs run on around the list (A/B, C/D, E/A, B/C, D/E), so everyone hosts and seconds equally often; civilizations that are gone drop out
 - Dev: Voice for the Voiceless (fewest Delegates hosts, host +1 Delegate) was replaced by Rotating Presidency before release (user, 2026-10-29); its row stays, disabled
 - DLL: Resolutions.LekmodRotatingPresidency (LRC_ROTATION), CvLeague::LekmodPickRotationHost, m_aiLekmodRotation (next session, second proposer, player order by civilization type key, so every machine agrees whatever the language); league save version 20
 - Added: War Games (Modern Era): +50% Experience (air units +25%), double unit maintenance, for 8 turns

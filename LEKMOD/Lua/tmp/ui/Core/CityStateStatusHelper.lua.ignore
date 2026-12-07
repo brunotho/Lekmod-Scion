@@ -223,6 +223,55 @@ function GetCityStateStatusText(iMajor, iMinor)
 	return strStatusText;
 end
 
+-- Lekmod (user, 2026-12-07): how the per-turn Influence rate comes together, one line per part (DLL LEKMOD_CS_INFLUENCE_BREAKDOWN)
+local function LekmodSignedNumber(fValue)
+	local sText = string.format("%.2f", math.abs(fValue)):gsub("0+$", ""):gsub("%.$", "");
+	return ((fValue < 0) and "-" or "+") .. sText;
+end
+function LekmodInfluenceRateBreakdown(iMajor, pMinor)
+	if (pMinor == nil or pMinor.LekmodGetInfluenceRateParts == nil) then
+		return "";
+	end
+	local tParts = pMinor:LekmodGetInfluenceRateParts(iMajor);
+	if (tParts == nil or #tParts == 0) then
+		return "";
+	end
+	-- kinds as in CvMinorCivAI::LekmodInfluencePart
+	local tModKeys = { [1] = "POLICIES", [2] = "TRAIT", [3] = "RELIGION", [4] = "BELIEF", [5] = "ALIENATED", [6] = "DIPLOMAT", [7] = "PLEDGE" };
+	local tShiftKeys = { [8] = "DIPLOMAT", [9] = "SPIES", [10] = "TRADE", [11] = "AFRAID" };
+	local iSpeed = 100;
+	local bDecay = false;
+	for _, tPart in ipairs(tParts) do
+		if (tPart.Kind == 12) then
+			iSpeed = tPart.Value;
+		elseif (tPart.Kind == 0) then
+			bDecay = tPart.Value < 0;
+		end
+	end
+	local sWord = Locale.ConvertTextKey(bDecay and "TXT_KEY_LEKMOD_CS_RATE_DECAY" or "TXT_KEY_LEKMOD_CS_RATE_RECOVERY");
+	local tLines = {};
+	for _, tPart in ipairs(tParts) do
+		local iKind, iValue, iExtra = tPart.Kind, tPart.Value, tPart.Extra;
+		local sLine = nil;
+		if (iKind == 0) then
+			sLine = Locale.ConvertTextKey(bDecay and "TXT_KEY_LEKMOD_CS_RATE_BASE_DECAY" or "TXT_KEY_LEKMOD_CS_RATE_BASE_RECOVERY", LekmodSignedNumber(iValue * iSpeed / 10000));
+		elseif (tModKeys[iKind] ~= nil) then
+			sLine = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_MOD_" .. tModKeys[iKind], ((iValue > 0) and "+" or "") .. iValue, sWord, iExtra);
+		elseif (tShiftKeys[iKind] ~= nil) then
+			sLine = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_SHIFT_" .. tShiftKeys[iKind], LekmodSignedNumber(iValue * iSpeed / 10000), iExtra);
+		elseif (iKind == 13) then
+			sLine = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_QUESTS", LekmodSignedNumber(iValue / 100));
+		end
+		if (sLine ~= nil) then
+			table.insert(tLines, "[ICON_BULLET]" .. sLine);
+		end
+	end
+	if (#tLines == 0) then
+		return "";
+	end
+	return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_HEADER") .. "[NEWLINE]" .. table.concat(tLines, "[NEWLINE]");
+end
+
 function GetCityStateStatusToolTip(iMajor, iMinor, bFullInfo)
 	local pMajor = Players[iMajor];
 	local pMinor = Players[iMinor];
@@ -331,6 +380,7 @@ function GetCityStateStatusToolTip(iMajor, iMinor, bFullInfo)
 	if (iInfluence ~= iInfluenceAnchor) then
 		strStatusTT = strStatusTT .. "[NEWLINE][NEWLINE]";
 		strStatusTT = strStatusTT .. Locale.ConvertTextKey("TXT_KEY_CSTATE_INFLUENCE_RATE", iInfluenceChangeThisTurn, iInfluenceAnchor);
+		strStatusTT = strStatusTT .. LekmodInfluenceRateBreakdown(iMajor, pMinor);
 	end
 
 	-- War declaration penalties (LEKMOD_CS_WAR_DECLARATION_PENALTIES)

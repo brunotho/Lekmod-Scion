@@ -591,6 +591,9 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(IsPlayerHasOpenBorders);
 	Method(IsPlayerHasOpenBordersAutomatically);
 	Method(GetFriendshipChangePerTurnTimes100);
+#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+	Method(LekmodGetInfluenceRateParts);
+#endif
 	Method(GetMinorCivFriendshipWithMajor);
 #ifdef NQ_SHOW_BASE_INFLUENCE_WHILE_AT_WAR_IN_CS_TOOLTIP
 	Method(GetMinorCivBaseFriendshipWithMajor);
@@ -7019,6 +7022,31 @@ int CvLuaPlayer::lGetFriendshipChangePerTurnTimes100(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
+#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+//------------------------------------------------------------------------------
+// The parts of this City-State's per-turn Influence rate with a major: a list of {Kind, Value, Extra} (CvMinorCivAI::LekmodInfluencePart)
+int CvLuaPlayer::lLekmodGetInfluenceRateParts(lua_State* L)
+{
+	CvPlayerAI* pkPlayer = GetInstance(L);
+	const PlayerTypes ePlayer = (PlayerTypes) lua_tointeger(L, 2);
+	std::vector<int> aParts;
+	if (pkPlayer->isMinorCiv() && ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS)
+		pkPlayer->GetMinorCivAI()->GetFriendshipChangePerTurnTimes100(ePlayer, &aParts);
+	lua_createtable(L, (int)aParts.size() / 3, 0);
+	for (uint i = 0; i + 2 < aParts.size(); i += 3)
+	{
+		lua_createtable(L, 0, 3);
+		lua_pushinteger(L, aParts[i]);
+		lua_setfield(L, -2, "Kind");
+		lua_pushinteger(L, aParts[i + 1]);
+		lua_setfield(L, -2, "Value");
+		lua_pushinteger(L, aParts[i + 2]);
+		lua_setfield(L, -2, "Extra");
+		lua_rawseti(L, -2, (int)(i / 3) + 1);
+	}
+	return 1;
+}
+#endif
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetMinorCivFriendshipWithMajor(lua_State* L)
 {

@@ -6399,7 +6399,16 @@ void CvMinorCivAI::DoFriendship()
 /// How much does friendship drop per turn with ePlayer?
 /// Note that this does not pay attention to whether ePlayer is at war
 /// with this minor, in which case there is no friendship change per turn.
+#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+#define LEKMOD_LIP(kind, value, extra) if (pParts && (value) != 0) { pParts->push_back(kind); pParts->push_back(value); pParts->push_back(extra); }
+#else
+#define LEKMOD_LIP(kind, value, extra)
+#endif
+#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer, std::vector<int>* pParts)
+#else
 int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
+#endif
 {
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	int iChangeThisTurn = 0;
@@ -6490,6 +6499,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		else
 			iChangeThisTurn += /*-100*/ GC.getMINOR_FRIENDSHIP_DROP_PER_TURN();
 #endif
+		LEKMOD_LIP(LIP_BASE, iChangeThisTurn, 0);
 
 		// Decay modified (Trait, policies, shared religion, etc.)
 		int iDecayMod = 100;
@@ -6498,7 +6508,11 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		iDecayMod += (-1) * (iReligionMod / 2);
 #ifdef LEKMOD_BELIEF_CITY_STATE_FOLLOWING_RELIGION_INFLUENCE
 		iDecayMod += (-1) * (iBeliefDecayMod / 2);
+		LEKMOD_LIP(LIP_MOD_BELIEF, (-1) * (iBeliefDecayMod / 2), 0);
 #endif
+		LEKMOD_LIP(LIP_MOD_POLICIES, GET_PLAYER(ePlayer).GetMinorFriendshipDecayMod(), 0);
+		LEKMOD_LIP(LIP_MOD_TRAIT, (-1) * (iTraitMod / 2), 0);
+		LEKMOD_LIP(LIP_MOD_RELIGION, (-1) * (iReligionMod / 2), 0);
 		if (iDecayMod < 0)
 			iDecayMod = 0;
 
@@ -6513,6 +6527,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		// Alienated: faster decay after war declarations
 		iDecayMod *= 100 + GetAlienatedLevel(ePlayer) * /*50*/ GC.getMINOR_ALIENATED_DECAY_PER_LEVEL();
 		iDecayMod /= 100;
+		LEKMOD_LIP(LIP_MOD_ALIENATED, GetAlienatedLevel(ePlayer) * GC.getMINOR_ALIENATED_DECAY_PER_LEVEL(), GetAlienatedLevel(ePlayer));
 #endif
 
 		iChangeThisTurn *= iDecayMod;
@@ -6521,23 +6536,34 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 	else
 	{
 		iChangeThisTurn += /*100*/ GC.getMINOR_FRIENDSHIP_NEGATIVE_INCREASE_PER_TURN();
+		LEKMOD_LIP(LIP_BASE, iChangeThisTurn, 0);
 
 		// Recovery modified (Trait, policies, shared religion, etc.)
 		int iRecoveryMod = 100;
 		iRecoveryMod += iTraitMod;
 		iRecoveryMod += iReligionMod;
+		LEKMOD_LIP(LIP_MOD_TRAIT, iTraitMod, 0);
+		LEKMOD_LIP(LIP_MOD_RELIGION, iReligionMod, 0);
 #ifdef LEKMOD_BELIEF_CITY_STATE_FOLLOWING_RELIGION_INFLUENCE
 		iRecoveryMod += iBeliefRecoveryMod;
+		LEKMOD_LIP(LIP_MOD_BELIEF, iBeliefRecoveryMod, 0);
 #endif
 #ifdef LEKMOD_SPY_REWORK
 		// our diplomat here: recovery below the resting point +50% per level
 		if (GetPlayer()->getCapitalCity() != NULL)
-			iRecoveryMod += 50 * kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(GetPlayer()->getCapitalCity());
+		{
+			const int iLekDiplomatLevel = kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(GetPlayer()->getCapitalCity());
+			iRecoveryMod += 50 * iLekDiplomatLevel;
+			LEKMOD_LIP(LIP_MOD_DIPLOMAT, 50 * iLekDiplomatLevel, iLekDiplomatLevel);
+		}
 #endif
 #ifdef LEKMOD_PLEDGE_REWORK
 		// An active pledge speeds up recovery towards the anchor
 		if (IsProtectedByMajor(ePlayer))
+		{
 			iRecoveryMod += /*50*/ GC.getMINOR_PLEDGE_RECOVERY_BONUS_PERCENT();
+			LEKMOD_LIP(LIP_MOD_PLEDGE, GC.getMINOR_PLEDGE_RECOVERY_BONUS_PERCENT(), 0);
+		}
 #endif
 		
 		if (iRecoveryMod < 0)
@@ -6565,11 +6591,15 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		{
 			// our diplomat: +0.33 per level; every other civ's spy here: -0.2 per level (unnamed)
 			iShift += 33 * kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(pLekmodCapital);
+			LEKMOD_LIP(LIP_SHIFT_DIPLOMAT, 33 * kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(pLekmodCapital), kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(pLekmodCapital));
+			int iLekSpies = 0;
 			for (int iOther = 0; iOther < MAX_MAJOR_CIVS; iOther++)
 			{
 				if ((PlayerTypes)iOther != ePlayer && GET_PLAYER((PlayerTypes)iOther).isAlive())
-					iShift -= 20 * GET_PLAYER((PlayerTypes)iOther).GetEspionage()->LekmodGetSpyLevelIn(pLekmodCapital);
+					iLekSpies -= 20 * GET_PLAYER((PlayerTypes)iOther).GetEspionage()->LekmodGetSpyLevelIn(pLekmodCapital);
 			}
+			iShift += iLekSpies;
+			LEKMOD_LIP(LIP_SHIFT_SPIES, iLekSpies, 0);
 		}
 #endif
 
@@ -6578,6 +6608,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 			if (GC.getGame().GetGameTrade()->IsPlayerConnectedToPlayer(ePlayer, GetPlayer()->GetID()))
 			{
 				iShift += kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_PROTECTED_MINOR_INFLUENCE);
+				LEKMOD_LIP(LIP_SHIFT_TRADE, kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_PROTECTED_MINOR_INFLUENCE), 0);
 			}
 		}
 
@@ -6585,6 +6616,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		{
 			iShift += kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_AFRAID_INFLUENCE);
 			iShift += kPlayer.GetPlayerTraits()->GetAfraidMinorPerTurnInfluence();
+			LEKMOD_LIP(LIP_SHIFT_AFRAID, kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_AFRAID_INFLUENCE) + kPlayer.GetPlayerTraits()->GetAfraidMinorPerTurnInfluence(), 0);
 		}
 		
 		if (iShift != 0)
@@ -6596,8 +6628,10 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 	// Mod everything by game speed
 	iChangeThisTurn *= GC.getGame().getGameSpeedInfo().getGoldGiftMod();
 	iChangeThisTurn /= 100;
+	LEKMOD_LIP(LIP_GAME_SPEED, GC.getGame().getGameSpeedInfo().getGoldGiftMod(), 0);
 #ifdef LEKMOD_CS_QUESTS_OVER_TIME
 	iChangeThisTurn += LekmodGetQuestOverTimeTimes100(ePlayer);
+	LEKMOD_LIP(LIP_QUESTS, LekmodGetQuestOverTimeTimes100(ePlayer), 0);
 #endif
 
 	return iChangeThisTurn;

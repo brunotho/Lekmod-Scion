@@ -358,7 +358,29 @@ public:
 
 	void DoFriendship();
 
+#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+	// parts of the per-turn rate, as (kind, value, extra) triples in pParts; Lua formats them (CityStateStatusHelper)
+	enum LekmodInfluencePart
+	{
+		LIP_BASE,            // value x100 before modifiers and game speed (negative = decay above the resting point)
+		LIP_MOD_POLICIES,    // value = % change of the base (decay or recovery)
+		LIP_MOD_TRAIT,
+		LIP_MOD_RELIGION,    // the City-State follows your religion
+		LIP_MOD_BELIEF,
+		LIP_MOD_ALIENATED,   // extra = Alienated level
+		LIP_MOD_DIPLOMAT,    // extra = diplomat level
+		LIP_MOD_PLEDGE,
+		LIP_SHIFT_DIPLOMAT,  // value x100 before game speed; extra = diplomat level
+		LIP_SHIFT_SPIES,
+		LIP_SHIFT_TRADE,
+		LIP_SHIFT_AFRAID,
+		LIP_GAME_SPEED,      // value = % (quick 125)
+		LIP_QUESTS,          // value x100, after game speed
+	};
+	int GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer, std::vector<int>* pParts = NULL);
+#else
 	int GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer);
+#endif
 
 	int GetEffectiveFriendshipWithMajorTimes100(PlayerTypes ePlayer);
 	int GetBaseFriendshipWithMajorTimes100(PlayerTypes ePlayer) const;

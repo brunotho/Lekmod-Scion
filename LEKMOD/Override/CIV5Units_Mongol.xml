@@ -101322,6 +101322,57 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_CS_QUEST_OVER_TIME_RESOURCE_ENDS">
 			<Text>Resource quest done: [COLOR_NEGATIVE_TEXT]the resource is no longer connected, the +{1_Num} [ICON_INFLUENCE] Influence per turn ends.[ENDCOLOR]</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_HEADER">
+			<Text>Where this comes from:</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_BASE_DECAY">
+			<Text>{1_Value}: base decay while above the resting point</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_BASE_RECOVERY">
+			<Text>{1_Value}: base recovery while below the resting point</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_POLICIES">
+			<Text>{1_Value}% {2_Word}: policies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_TRAIT">
+			<Text>{1_Value}% {2_Word}: your civilization's ability</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_RELIGION">
+			<Text>{1_Value}% {2_Word}: it follows your religion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_BELIEF">
+			<Text>{1_Value}% {2_Word}: your religion's beliefs</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_ALIENATED">
+			<Text>{1_Value}% {2_Word}: Alienated after your war declarations</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_DIPLOMAT">
+			<Text>{1_Value}% {2_Word}: your diplomat (level {3_Level})</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_MOD_PLEDGE">
+			<Text>{1_Value}% {2_Word}: your Pledge to Protect</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_SHIFT_DIPLOMAT">
+			<Text>{1_Value}: your diplomat (level {2_Level})</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_SHIFT_SPIES">
+			<Text>{1_Value}: other civilizations' spies in it</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_SHIFT_TRADE">
+			<Text>{1_Value}: policies (trade route to it)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_SHIFT_AFRAID">
+			<Text>{1_Value}: it is afraid of you (policies and abilities)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_QUESTS">
+			<Text>{1_Value}: completed quests paying out over time</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_DECAY">
+			<Text>decay</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_RATE_RECOVERY">
+			<Text>recovery</Text>
+		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LEKMOD_CS_QUESTS_DESCRIPTION">
 			<Text>Quests and Rewards</Text>
 		</Row>

@@ -574,6 +574,9 @@ protected:
 	static int lIsPlayerHasOpenBorders(lua_State* L);
 	static int lIsPlayerHasOpenBordersAutomatically(lua_State* L);
 	static int lGetFriendshipChangePerTurnTimes100(lua_State* L);
+#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+	static int lLekmodGetInfluenceRateParts(lua_State* L);
+#endif
 	static int lGetMinorCivFriendshipWithMajor(lua_State* L);
 #ifdef NQ_SHOW_BASE_INFLUENCE_WHILE_AT_WAR_IN_CS_TOOLTIP
 	static int lGetMinorCivBaseFriendshipWithMajor(lua_State* L);
