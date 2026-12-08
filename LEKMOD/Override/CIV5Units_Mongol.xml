@@ -148853,6 +148853,10 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_BERLIN_BUTTON_WAIT">
 			<Text>Cooldown: ready again in {1_Num} turns.</Text>
 		</Row>
+		<!-- LEKMOD: unit type line in unit tooltips (2026-12-08, InfoTooltipInclude.lua); the type names are the TXT_KEY_LEKMOD_PT_ ones below -->
+		<Row Tag="TXT_KEY_LEKMOD_UNIT_TYPE_LINE">
+			<Text>Unit type: {1_Type}</Text>
+		</Row>
 		<!-- LEKMOD: promotion templates (2026-11-05, Lua/LekmodPromotionTemplates.lua) -->
 		<Row Tag="TXT_KEY_LEKMOD_PT_UNITCOMBAT_RECON">
 			<Text>Recon</Text>
