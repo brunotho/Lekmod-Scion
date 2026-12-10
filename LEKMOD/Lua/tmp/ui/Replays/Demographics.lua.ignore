@@ -236,33 +236,56 @@ end
 
 
 ----------------------------------------------------------------
--- The Standings cell: one icon per player, best on the left; spread over the cell, overlapping when crowded
+-- The Standings cell: one icon per player, best on the left. Tied players' icons overlap (user, 2026-12-10);
+-- different places are a gap apart. When a row needs more room than the column has, the whole screen gets wider.
 ----------------------------------------------------------------
 local PEARL_SIZE = 32;
-local PEARL_GAP = 4;
+local PEARL_GAP = 4;       -- between different places
+local PEARL_TIE_STEP = 14; -- tied icons: each next one shifted this far (they overlap)
+local STANDINGS_WIDTH = 260; -- the column's width in Demographics.xml
+local STANDINGS_MARGIN = 8;  -- kept free at both ends of the column
+local BASE_FRAME_WIDTH = 990;
+local BASE_TABLE_WIDTH = 956;
 
-function BuildStandings( instance, row, values, knowledge )
-    local order = GetOrder( values );
-    local n = #order;
-    local width = instance.Standings:GetSizeX();
-    local step = PEARL_SIZE + PEARL_GAP;
-    if( n > 1 and n * PEARL_SIZE + (n - 1) * PEARL_GAP > width ) then
-        step = math.floor( (width - PEARL_SIZE) / (n - 1) );
+-- Icon offsets from the first icon, and the width they need
+function GetPearlLayout( order, values )
+    local offsets = {};
+    local x = 0;
+    for i, iPlayer in ipairs( order ) do
+        if( i > 1 ) then
+            if( values[ iPlayer ] == values[ order[ i - 1 ] ] ) then
+                x = x + PEARL_TIE_STEP;
+            else
+                x = x + PEARL_SIZE + PEARL_GAP;
+            end
+        end
+        offsets[ i ] = x;
     end
-    local total = PEARL_SIZE + (n - 1) * step;
-    local x = math.floor( (width - total) / 2 );
+    return offsets, ( #order > 0 ) and ( x + PEARL_SIZE ) or 0;
+end
+
+function BuildStandings( instance, row, values, knowledge, width )
+    local order = GetOrder( values );
+    local offsets, total = GetPearlLayout( order, values );
+    -- only when the screen couldn't grow enough: squeeze everything to fit
+    local scale = 1;
+    local room = width - 2 * STANDINGS_MARGIN;
+    if( total > room and total > PEARL_SIZE ) then
+        scale = (room - PEARL_SIZE) / (total - PEARL_SIZE);
+        total = room;
+    end
+    local x0 = math.floor( (width - total) / 2 );
     local strHint = nil;
 
     -- Population is open information elsewhere, so its icons also name the value of each place
-    for _, iPlayer in ipairs( order ) do
+    for i, iPlayer in ipairs( order ) do
         local strValue = "";
         if( row.ShowValues ) then
             strValue = ": " .. row.Icon .. " " .. row.Format( values[ iPlayer ] );
         end
         local pearl = {};
         ContextPtr:BuildInstanceForControl( "Pearl", pearl, instance.Standings );
-        pearl.Root:SetOffsetVal( x, 0 );
-        x = x + step;
+        pearl.Root:SetOffsetVal( x0 + math.floor( offsets[ i ] * scale ), 0 );
 
         local k = knowledge[ iPlayer ];
         if( IsRevealed( row, k ) ) then
@@ -278,21 +301,55 @@ function BuildStandings( instance, row, values, knowledge )
     end
 end
 
+-- How much wider than its normal size the screen must be so every row's icons fit (0 with 6 players)
+function GetExtraWidth()
+    local need = 0;
+    for i = 1, #m_Rows do
+        local values = m_Tables[ i ];
+        local _, total = GetPearlLayout( GetOrder( values ), values );
+        need = math.max( need, total + 2 * STANDINGS_MARGIN );
+    end
+    local extra = math.max( 0, need - STANDINGS_WIDTH );
+    -- never wider than the screen (BGBlock covers it, also in a window)
+    local maxExtra = math.max( 0, Controls.BGBlock:GetSizeX() - BASE_FRAME_WIDTH - 40 );
+    return math.min( extra, maxExtra );
+end
+
+function ApplyWidth( extra )
+    Controls.InGameSet:SetSizeX( BASE_FRAME_WIDTH + extra );
+    Controls.TableContainer:SetSizeX( BASE_TABLE_WIDTH + extra );
+    Controls.HeaderGrid:SetSizeX( BASE_TABLE_WIDTH + extra );
+    Controls.HeaderStandings:SetSizeX( STANDINGS_WIDTH + extra );
+    Controls.HeaderStack:CalculateSize();
+    Controls.HeaderStack:ReprocessAnchoring();
+    Controls.BottomBar:SetSizeX( BASE_FRAME_WIDTH - 30 + extra );
+    Controls.InGameSet:ReprocessAnchoring();
+    Controls.TableContainer:ReprocessAnchoring();
+end
+
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-function BuildEntry( iPlayer, i, knowledge )
+function BuildEntry( iPlayer, i, knowledge, extra )
     local row = m_Rows[ i ];
     local values = m_Tables[ i ];
     local instance = {};
     ContextPtr:BuildInstanceForControl( "Entry", instance, Controls.MainStack );
+
+    if( extra > 0 ) then
+        instance.Row:SetSizeX( BASE_TABLE_WIDTH + extra );
+        instance.RowTrim:SetSizeX( BASE_TABLE_WIDTH + extra );
+        instance.Standings:SetSizeX( STANDINGS_WIDTH + extra );
+        instance.RowStack:CalculateSize();
+        instance.RowStack:ReprocessAnchoring();
+    end
 
     instance.Name:SetText( row.Icon .. " " .. Locale.ConvertTextKey( row.Key ) );
     instance.Value:SetText( row.Format( values[ iPlayer ] or 0 ) );
     instance.Best:SetText( row.Format( GetBest( values, iPlayer ) ) );
     instance.Worst:SetText( row.Format( GetWorst( values, iPlayer ) ) );
     instance.Rank:SetText( Locale.ToNumber( GetRank( values, iPlayer ), "#" ) );
-    BuildStandings( instance, row, values, knowledge );
+    BuildStandings( instance, row, values, knowledge, STANDINGS_WIDTH + extra );
 end
 
 
@@ -301,9 +358,12 @@ end
 function BuildList( iPlayer )
     Controls.MainStack:DestroyAllChildren();
 
+    local extra = GetExtraWidth();
+    ApplyWidth( extra );
+
     local knowledge = GetKnowledge( iPlayer );
     for i = 1, #m_Rows do
-        BuildEntry( iPlayer, i, knowledge );
+        BuildEntry( iPlayer, i, knowledge, extra );
     end
 
     Controls.MainStack:CalculateSize();

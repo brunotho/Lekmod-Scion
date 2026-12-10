@@ -1776,11 +1776,11 @@ Patch: 1
 - Changed: the Demographics screen:
   - plain, comparable numbers (citizens, Gold per turn, excess Happiness, researched techs), with the rows named Population, Food, Production, GPT, Army, Happiness and Science; the Land row is gone
   - Best and Worst show only the number, no longer who holds it
-  - the Average column is replaced by Standings: every civilization still in the game in rank order, each shown as unknown until you learn its place; your own place is always shown
+  - the Average column is replaced by Standings: every civilization still in the game in rank order (tied civilizations' icons overlap), each shown as unknown until you learn its place; your own place is always shown
   - Population places are shown for every civilization you have met, and each Population icon shows its value when you point at it; the other rows need Open Borders, a diplomat or enough spy levels in its cities (listed on the card "Demographics: what shows a rival's place")
   - the end-of-game screen shows all places
 - Dev: Lua/tmp/ui/Replays/Demographics.lua.ignore
-- Dev: (New Specs 27, user 2026-12-10) Standings = the old Average column (the spec left the title open; "Standings" was chosen in implementation); teammates count as known; spy levels = each placed (not travelling) spy's own level, without strength bonuses; diplomats don't count toward them (user 2026-12-10); the flavour tooltips ("Million Bushels") are gone
+- Dev: (New Specs 27, user 2026-12-10) Standings = the old Average column (the spec left the title open; "Standings" was chosen in implementation); teammates count as known; ties overlap (14 px steps, user 2026-12-10) and the screen widens when a row's icons need more than the 260 px column (from 8 untied players on; never wider than the screen, then squeezed); spy levels = each placed (not travelling) spy's own level, without strength bonuses; diplomats don't count toward them (user 2026-12-10); the flavour tooltips ("Million Bushels") are gone
 
 DEMOGRAPHICS: WHAT SHOWS A RIVAL'S PLACE (COLLECTION_DEMOGRAPHICS)
 ------------------------------------------------------------------
