@@ -121151,7 +121151,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Shown while you have Open Borders with them or a Diplomat in their capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_SPIES">
-			<Text>Shown while your Spies and Diplomats in their cities add up to {1_Num} levels or more.</Text>
+			<Text>Shown while your spies and diplomats in their cities together have at least {1_Num} levels.[NEWLINE]Every spy and every diplomat counts with its level, whatever it is doing there.[NEWLINE]Agents still travelling don't count.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_RESOLUTION_TURNS_LEFT">
 			<Text>({1_Num} {1_Num: plural 1?turn; other?turns;} left)</Text>
