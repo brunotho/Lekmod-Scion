@@ -1791,6 +1791,15 @@ Patch: 1
 - Now: {Spies and Diplomats} a diplomat in a civilization's capital shows where it stands in Food, Production, GPT and Happiness on the Demographics screen
 - Now: {Spies and Diplomats} spies and diplomats in one civilization's cities that add up to 5 levels show where it stands in Science on the Demographics screen; 8 levels also show Soldiers
 
+SCORE (NO LONGER SHOWN)
+-----------------------
+Tags: ui
+Weight: minor
+Patch: 1
+- Removed: score from the player lists: the diplomacy list and the multiplayer player list no longer show it
+- Changed: the multiplayer player list keeps the lobby's player order and never reorders (it sorted by score)
+- Dev: (New Specs 27, user 2026-12-10) MPList.lua/.xml are now Lekmod templates (Lua/tmp/ui/WorldView, copied by ui_check.bat): score labels hidden, players and teams sorted by player ID (a team by its first player); DiploList.xml hides its score labels (it already listed by player ID). Score itself still exists for the Time Victory and the end-of-game screens
+
 WATER YIELDS AND SEA RESOURCES
 ------------------------------
 Tags: tiles and resources, naval

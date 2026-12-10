@@ -13,7 +13,8 @@
 					<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_STATUS" ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow"/>
 				</Button>
 				<Button Anchor="L,C" Size="100,24" ID="ScoreBox">
-					<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_POP_SCORE" ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow"/>
+					<!-- LEKMOD (New Specs 27): no score -->
+					<Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_POP_SCORE" ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow" Hidden="1"/>
 				</Button>
 			</Stack>
 			<Image Anchor="L,B" Offset="0,-5" Texture="HorizontalTrim.dds" Size="503.5"/>
@@ -34,7 +35,7 @@
 							<Image ID="CivIconShadow" Size="24.24" Anchor="C,C" Offset="1,1" Texture="CivSymbolAtlas16.dds" Color="Black.128"/>
 							<Image ID="MyCivIcon" Size="24.24" Offset="0,0" Anchor="C,C" Texture="CivSymbolsColor256.dds"/>
 						</Box>
-						<Label Anchor="R,C" Offset="28,0" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="00" ID="MyScore"/>
+						<Label Anchor="R,C" Offset="28,0" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="00" ID="MyScore" Hidden="1"/>
 					</Box>
 				</Stack>
 				<Image Anchor="L,B" Offset="0,0" Texture="HorizontalTrim.dds" Size="503.5"/>
@@ -121,7 +122,7 @@
 						<Image ID="CivIconShadow" Size="24.24" Anchor="C,C" Offset="0,1" Texture="CivSymbolAtlas16.dds" Color="Black.128"/>
 						<Image ID="CivSymbol" Size="24.24" Offset="-1,0" Anchor="C,C" Texture="CivSymbolsColor256.dds"/>
 					</Box>
-					<Label Anchor="R,C" Offset="28,0" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="00" ID="Score"/>
+					<Label Anchor="R,C" Offset="28,0" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="00" ID="Score" Hidden="1"/>
 				</Box>
 			</Stack>
 		</Button>
