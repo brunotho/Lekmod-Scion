@@ -62555,7 +62555,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_ARMY"> 
 			<Text>
-				Soldiers
+				Army
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_ARMY_MEASURE"> 
@@ -121139,13 +121139,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>A civilization you haven't met keeps the world's statistics from you with its Ministry of Truth.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_UNKNOWN">
-			<Text>A civilization whose place here you don't know.</Text>
+			<Text>Unknown civilization</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_MEET">
 			<Text>Shown once you have met them.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB">
-			<Text>Shown while you have Open Borders with them.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_DIPLOMAT">
 			<Text>Shown while you have a Diplomat in their capital.</Text>

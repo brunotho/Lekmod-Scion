@@ -647,7 +647,7 @@ Patch: 1
   - new: a 10-turn option and an "until war" option, which ends only when the two players go to war (only one of the two can be in a deal)
   - both can be traded without an embassy
   - always both ways: putting one side's Open Borders into a deal adds the other side's too, and removing one removes both
-- Added: while you have Open Borders with a civilization, the Demographics screen shows where it stands in Food and Land
+- Added: while you have Open Borders with a civilization, the Demographics screen shows where it stands in Food
 - Dev: (New Specs 27, user 2026-12-10) two-way open borders are enforced in the trade screen only, like the Defensive Pact (TradeLogic LekmodAddOpenBordersBothWays; the pocket is enabled only when both sides can give them); deals the AI makes in single player can still be one-way
 - DLL: LEKMOD_SPECS_2026_11_18: CvDeal::IsPossibleToTradeItem skips the embassy check for TRADE_ITEM_OPEN_BORDERS
 - Dev: new define OPEN_BORDERS_DURATION (10, not speed-scaled), LEKMOD_OPEN_BORDERS_FIXED_DURATION in CvDeal::AddOpenBorders (same approach as the defensive pact's fixed 10 turns). TradeLogic templates (ui and eui) read GameDefines.OPEN_BORDERS_DURATION.
@@ -1774,10 +1774,10 @@ DEMOGRAPHICS SCREEN
 Tags: game mechanics, ui, espionage
 Patch: 1
 - Changed: the Demographics screen:
-  - plain, comparable numbers (citizens, Gold per turn, owned tiles, excess Happiness, researched techs), with the rows named Population, Food, Production, GPT, Land, Soldiers, Happiness and Science
+  - plain, comparable numbers (citizens, Gold per turn, excess Happiness, researched techs), with the rows named Population, Food, Production, GPT, Army, Happiness and Science; the Land row is gone
   - Best and Worst show only the number, no longer who holds it
   - the Average column is replaced by Standings: every civilization still in the game in rank order, each shown as unknown until you learn its place; your own place is always shown
-  - Population places are shown for every civilization you have met; the other rows need Open Borders, a diplomat or enough spy levels in its cities (listed on the card "Demographics: what shows a rival's place")
+  - Population places are shown for every civilization you have met, and each Population icon shows its value when you point at it; the other rows need Open Borders, a diplomat or enough spy levels in its cities (listed on the card "Demographics: what shows a rival's place")
   - the end-of-game screen shows all places
 - Dev: Lua/tmp/ui/Replays/Demographics.lua.ignore
 - Dev: (New Specs 27, user 2026-12-10) Standings = the old Average column (the spec left the title open; "Standings" was chosen in implementation); teammates count as known; spy levels = each placed (not travelling) spy's or diplomat's own level, without strength bonuses; the flavour tooltips ("Million Bushels") are gone
@@ -1787,9 +1787,9 @@ DEMOGRAPHICS: WHAT SHOWS A RIVAL'S PLACE (COLLECTION_DEMOGRAPHICS)
 Tags: game mechanics, espionage, diplomacy and trade
 Collects: diplomacy and trade, espionage
 Patch: 1
-- Added: {Open Borders} while you have Open Borders with a civilization, the Demographics screen shows where it stands in Food and Land
+- Added: {Open Borders} while you have Open Borders with a civilization, the Demographics screen shows where it stands in Food
 - Now: {Spies and Diplomats} a diplomat in a civilization's capital shows where it stands in Food, Production, GPT and Happiness on the Demographics screen
-- Now: {Spies and Diplomats} spies and diplomats in one civilization's cities that add up to 5 levels show where it stands in Science on the Demographics screen; 8 levels also show Soldiers
+- Now: {Spies and Diplomats} spies and diplomats in one civilization's cities that add up to 5 levels show where it stands in Science on the Demographics screen; 8 levels also show Army
 
 SCORE (NO LONGER SHOWN)
 -----------------------
@@ -3594,7 +3594,7 @@ Spies and diplomats are reworked: spies steal on a timer and risk getting caught
   - after Breakdown of International Relations, diplomats can't stay in other civilizations' capitals
   - when two civilizations each have a diplomat in the other's capital, each also sees what the other's level 3+ spies see in third civilizations' cities
 - Now: a diplomat in a civilization's capital shows where it stands in Food, Production, GPT and Happiness on the Demographics screen
-- Now: spies and diplomats in one civilization's cities that add up to 5 levels show where it stands in Science on the Demographics screen; 8 levels also show Soldiers
+- Now: spies and diplomats in one civilization's cities that add up to 5 levels show where it stands in Science on the Demographics screen; 8 levels also show Army
 - Now: the Espionage screen has a Rules tab, and agent tooltips explain timers, catch chances and levels
 - Removed: City-State elections (Rig Election), the Tourism bonus from diplomats, and the Potential column in the city lists
 - Dev: agent tooltips describe the current rules: a spying agent shows its steal timer, its catch chance from buildings (and what a hidden guard would add) and what makes up its strength and the city's visible defense; guards show the catch chance against each spy strength and the part from defense buildings; diplomats show their actual Science, Gold and Influence bonuses

@@ -34,10 +34,6 @@ function GetGoldValue( iPlayer )
     return Players[iPlayer]:CalculateGoldRate();
 end
 
-function GetLandValue( iPlayer )
-    return Players[iPlayer]:GetNumPlots();
-end
-
 function GetArmyValue( iPlayer )
     return math.sqrt( Players[iPlayer]:GetMilitaryMight() ) * 2000;
 end
@@ -68,7 +64,7 @@ end
 -- Science counts techs once a player has Writing; 0 means no Writing yet
 function FormatLiteracy( value )
     if( value == 0 ) then
-        return "??";
+        return "?";
     end
     return Locale.ToNumber( value, "#" );
 end
@@ -78,11 +74,10 @@ end
 -- The rows, in screen order. Reveal: which knowledge shows a rival's place in the Standings column.
 ----------------------------------------------------------------
 local m_Rows = {
-    { Key = "TXT_KEY_DEMOGRAPHICS_POPULATION", Icon = "[ICON_CITIZEN]",     Value = GetPopulationValue, Format = FormatNumber,   Reveal = { Always = true } },
+    { Key = "TXT_KEY_DEMOGRAPHICS_POPULATION", Icon = "[ICON_CITIZEN]",     Value = GetPopulationValue, Format = FormatNumber,   Reveal = { Always = true }, ShowValues = true },
     { Key = "TXT_KEY_DEMOGRAPHICS_FOOD",       Icon = "[ICON_FOOD]",        Value = GetFoodValue,       Format = FormatNumber,   Reveal = { OpenBorders = true, Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_PRODUCTION", Icon = "[ICON_PRODUCTION]",  Value = GetProductionValue, Format = FormatNumber,   Reveal = { Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_GOLD",       Icon = "[ICON_GOLD]",        Value = GetGoldValue,       Format = FormatNumber,   Reveal = { Diplomat = true } },
-    { Key = "TXT_KEY_DEMOGRAPHICS_LAND",       Icon = "[ICON_CAPITAL]",     Value = GetLandValue,       Format = FormatNumber,   Reveal = { OpenBorders = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_ARMY",       Icon = "[ICON_STRENGTH]",    Value = GetArmyValue,       Format = FormatNumber,   Reveal = { SpyLevels = LEKMOD_SPY_LEVELS_SOLDIERS } },
     { Key = "TXT_KEY_DEMOGRAPHICS_APPROVAL",   Icon = "[ICON_HAPPINESS_1]", Value = GetApprovalValue,   Format = FormatNumber,   Reveal = { Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_LITERACY",   Icon = "[ICON_RESEARCH]",    Value = GetLiteracyValue,   Format = FormatLiteracy, Reveal = { SpyLevels = LEKMOD_SPY_LEVELS_SCIENCE } },
@@ -229,8 +224,6 @@ end
 function GetRevealHint( row )
     if( row.Reveal.OpenBorders and row.Reveal.Diplomat ) then
         return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB_DIPLOMAT" );
-    elseif( row.Reveal.OpenBorders ) then
-        return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB" );
     elseif( row.Reveal.Diplomat ) then
         return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_DIPLOMAT" );
     elseif( row.Reveal.SpyLevels ~= nil ) then
@@ -258,7 +251,12 @@ function BuildStandings( instance, row, values, knowledge )
     local x = math.floor( (width - total) / 2 );
     local strHint = nil;
 
+    -- Population is open information elsewhere, so its icons also name the value of each place
     for _, iPlayer in ipairs( order ) do
+        local strValue = "";
+        if( row.ShowValues ) then
+            strValue = ": " .. row.Icon .. " " .. row.Format( values[ iPlayer ] );
+        end
         local pearl = {};
         ContextPtr:BuildInstanceForControl( "Pearl", pearl, instance.Standings );
         pearl.Root:SetOffsetVal( x, 0 );
@@ -267,13 +265,13 @@ function BuildStandings( instance, row, values, knowledge )
         local k = knowledge[ iPlayer ];
         if( IsRevealed( row, k ) ) then
             CivIconHookup( iPlayer, 32, pearl.Icon, pearl.IconBG, pearl.IconShadow, false, true );
-            pearl.Root:SetToolTipString( Locale.ConvertTextKey( Players[iPlayer]:GetCivilizationShortDescriptionKey() ) );
+            pearl.Root:SetToolTipString( Locale.ConvertTextKey( Players[iPlayer]:GetCivilizationShortDescriptionKey() ) .. strValue );
         else
             CivIconHookup( -1, 32, pearl.Icon, pearl.IconBG, pearl.IconShadow, false, true );
             if( strHint == nil ) then
-                strHint = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_UNKNOWN" ) .. "[NEWLINE][NEWLINE]" .. GetRevealHint( row );
+                strHint = GetRevealHint( row );
             end
-            pearl.Root:SetToolTipString( strHint );
+            pearl.Root:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_UNKNOWN" ) .. strValue .. "[NEWLINE][NEWLINE]" .. strHint );
         end
     end
 end
