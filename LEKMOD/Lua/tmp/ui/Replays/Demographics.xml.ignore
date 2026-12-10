@@ -81,29 +81,29 @@
 
   <Instance Name="Entry" >
 
-    <Box Anchor="L,T" Offset="0,0"   Size="956,54" Color="White.0" ID="Row" >
+    <Box Anchor="L,T" Offset="0,0"   Size="956,61" Color="White.0" ID="Row" >
       <Stack Anchor="L,T" StackGrowth="Right" Offset="0,0" Padding="0" ID="RowStack" >
 
-        <Container Anchor="L,C" Size="196,54" >
+        <Container Anchor="L,C" Size="196,61" >
           <Label Anchor="L,C" Offset="24,0" ID="Name" WrapWidth="170" />
         </Container>
 
-        <Container Anchor="L,C" Size="120,54" >
+        <Container Anchor="L,C" Size="120,61" >
           <Label Anchor="C,C" ColorSet="Beige_Black" Font="TwCenMT24" FontStyle="Shadow" ID="Rank" WrapWidth="120" />
         </Container>
 
-        <Container Anchor="L,C" Size="140,54" >
+        <Container Anchor="L,C" Size="140,61" >
           <Label Anchor="C,C" Offset="0,0" ID="Value" WrapWidth="140"/>
         </Container>
 
-        <Container Anchor="L,C" Size="120,54" >
+        <Container Anchor="L,C" Size="120,61" >
           <Label Anchor="C,C" ID="Best" WrapWidth="120" Color0="0.200.0.255" Color1="Black" />
         </Container>
 
         <!-- LEKMOD: Standings, filled by BuildStandings with Pearl instances -->
-        <Container Anchor="L,C" Size="260,54" ID="Standings" />
+        <Container Anchor="L,C" Size="260,61" ID="Standings" />
 
-        <Container Anchor="L,C" Size="120,54" >
+        <Container Anchor="L,C" Size="120,61" >
           <Label Anchor="C,C" ID="Worst" WrapWidth="120" Color0="200.0.0.255" Color1="Black" />
         </Container>
 
