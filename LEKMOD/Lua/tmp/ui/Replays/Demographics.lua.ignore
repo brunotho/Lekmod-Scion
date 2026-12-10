@@ -277,8 +277,10 @@ function BuildStandings( instance, row, values, knowledge, width )
     local x0 = math.floor( (width - total) / 2 );
     local strHint = nil;
 
-    -- Population is open information elsewhere, so its icons also name the value of each place
-    for i, iPlayer in ipairs( order ) do
+    -- Population is open information elsewhere, so its icons also name the value of each place.
+    -- Built right to left: a later control draws on top, so of tied (overlapping) icons the leftmost shows whole.
+    for i = #order, 1, -1 do
+        local iPlayer = order[ i ];
         local strValue = "";
         if( row.ShowValues ) then
             strValue = ": " .. row.Icon .. " " .. row.Format( values[ iPlayer ] );
