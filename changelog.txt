@@ -646,6 +646,8 @@ Patch: 1
   - the 25-turn option is gone
   - new: a 10-turn option and an "until war" option, which ends only when the two players go to war (only one of the two can be in a deal)
   - both can be traded without an embassy
+  - always both ways: putting one side's Open Borders into a deal adds the other side's too, and removing one removes both
+- Dev: (New Specs 27, user 2026-12-10) two-way open borders are enforced in the trade screen only, like the Defensive Pact (TradeLogic LekmodAddOpenBordersBothWays; the pocket is enabled only when both sides can give them); deals the AI makes in single player can still be one-way
 - DLL: LEKMOD_SPECS_2026_11_18: CvDeal::IsPossibleToTradeItem skips the embassy check for TRADE_ITEM_OPEN_BORDERS
 - Dev: new define OPEN_BORDERS_DURATION (10, not speed-scaled), LEKMOD_OPEN_BORDERS_FIXED_DURATION in CvDeal::AddOpenBorders (same approach as the defensive pact's fixed 10 turns). TradeLogic templates (ui and eui) read GameDefines.OPEN_BORDERS_DURATION.
 - Dev: LEKMOD_OPEN_BORDERS_INDEFINITE: define OPEN_BORDERS_INDEFINITE_DURATION (1000 turns); CvDeal::AddOpenBorders keeps that duration when requested, everything else stays 10. New buttons *OpenBordersIndef in SimpleDiploTrade.xml (human trades, used by both UIs); TradeLogic (ui and eui) mirrors the 10-turn button's state onto them (LekmodSyncOpenBordersIndef). The AI trade screen (base DiploTrade.xml) has no such buttons and keeps only the 10-turn item

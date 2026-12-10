@@ -1318,57 +1318,27 @@ function ResetDisplay()
     -- pocket Open Borders
     ---------------------------------------------------------------------------------- 
     
-    local bOpenBordersAllowed = g_Deal:IsPossibleToTradeItem(g_iUs, g_iThem, TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iDealDuration);
-    
-    -- Are we not allowed to give Open Borders? (don't have tech)
-    strTooltip = Locale.ConvertTextKey("TXT_KEY_DIPLO_OPEN_BORDERS_TT", GameDefines.OPEN_BORDERS_DURATION or g_iDealDuration );
+    -- LEKMOD (New Specs 27): open borders always go both ways, like the defensive pact; both sides must be able to give them
+    local bOpenBordersAllowed = g_Deal:IsPossibleToTradeItem(g_iUs, g_iThem, TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iDealDuration)
+		and g_Deal:IsPossibleToTradeItem(g_iThem, g_iUs, TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iDealDuration);
+
+    strTooltip = Locale.ConvertTextKey("TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_TT", GameDefines.OPEN_BORDERS_DURATION or g_iDealDuration );
+    local strReason = "";
     if (not bOpenBordersAllowed) then
 		if (not g_pUsTeam:IsOpenBordersTradingAllowed() and not g_pThemTeam:IsOpenBordersTradingAllowed()) then
-			strTooltip = strTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_OPEN_BORDERS_NO_TECH" ) .. "[ENDCOLOR]";
+			strReason = " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_OPEN_BORDERS_NO_TECH" ) .. "[ENDCOLOR]";
+		elseif (g_pUsTeam:IsAllowsOpenBordersToTeam(g_iThemTeam) or g_pThemTeam:IsAllowsOpenBordersToTeam(g_iUsTeam)) then
+			strReason = " " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_ALREADY" );
 		end
 	end
-    
-    local strOurTooltip = strTooltip;
-    local strTheirTooltip = strTooltip;
-    
-    -- Are we not allowed to give OB? (don't have tech, or are already providing it to them)
-    if (not bOpenBordersAllowed) then
-		Controls.UsPocketOpenBorders:SetDisabled(true);
-		Controls.UsPocketOpenBorders:GetTextControl():SetColorByName("Gray_Black");
 
-		if (g_pUsTeam:IsAllowsOpenBordersToTeam(g_iThemTeam)) then
-			strOurTooltip = strOurTooltip .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_HAVE" );
-		elseif (not g_pUsTeam:HasEmbassyAtTeam(g_iThemTeam)) then
-			strOurTooltip = strOurTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_YOU_NEED_EMBASSY_TT" ) .. "[ENDCOLOR]";
-		end
-		
-	else
-		Controls.UsPocketOpenBorders:SetDisabled(false);
-		Controls.UsPocketOpenBorders:GetTextControl():SetColorByName("Beige_Black");
-    end
-    
-	Controls.UsPocketOpenBorders:SetToolTipString(strOurTooltip);
-	LekmodUpdateOpenBordersIndefPocket( Controls.UsPocketOpenBordersIndef, bOpenBordersAllowed, string.sub( strOurTooltip, #strTooltip + 1 ) );
-
-    bOpenBordersAllowed = g_Deal:IsPossibleToTradeItem(g_iThem, g_iUs, TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iDealDuration);
-    
-    -- Are they not allowed to give OB? (don't have tech, or are already providing it to us)
-    if (not bOpenBordersAllowed) then
-		Controls.ThemPocketOpenBorders:SetDisabled(true);
-		Controls.ThemPocketOpenBorders:GetTextControl():SetColorByName("Gray_Black");
-
-		if (g_pUsTeam:IsAllowsOpenBordersToTeam(g_iThemTeam)) then
-			strTheirTooltip = strTheirTooltip .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_THEY_HAVE" );
-		elseif (not g_pThemTeam:HasEmbassyAtTeam(g_iUsTeam)) then
-			strTheirTooltip = strTheirTooltip .. " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_THEY_NEED_EMBASSY_TT" ) .. "[ENDCOLOR]";
-		end
-	else
-		Controls.ThemPocketOpenBorders:SetDisabled(false);
-		Controls.ThemPocketOpenBorders:GetTextControl():SetColorByName("Beige_Black");
-    end
-
-	Controls.ThemPocketOpenBorders:SetToolTipString(strTheirTooltip);
-	LekmodUpdateOpenBordersIndefPocket( Controls.ThemPocketOpenBordersIndef, bOpenBordersAllowed, string.sub( strTheirTooltip, #strTooltip + 1 ) );
+	for _, pocket in ipairs( { Controls.UsPocketOpenBorders, Controls.ThemPocketOpenBorders } ) do
+		pocket:SetDisabled( not bOpenBordersAllowed );
+		pocket:GetTextControl():SetColorByName( bOpenBordersAllowed and "Beige_Black" or "Gray_Black" );
+		pocket:SetToolTipString( strTooltip .. strReason );
+	end
+	LekmodUpdateOpenBordersIndefPocket( Controls.UsPocketOpenBordersIndef, bOpenBordersAllowed, strReason );
+	LekmodUpdateOpenBordersIndefPocket( Controls.ThemPocketOpenBordersIndef, bOpenBordersAllowed, strReason );
         
     ---------------------------------------------------------------------------------- 
     -- pocket Defensive Pact
@@ -2679,22 +2649,27 @@ function LekmodSyncOpenBordersIndef()
 	end
 end
 
+-- Open borders always go both ways (New Specs 27): add and remove both sides' items together
+function LekmodAddOpenBordersBothWays( iDuration )
+	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iUs );
+	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iThem );
+	g_Deal:AddOpenBorders( g_iUs, iDuration );
+	g_Deal:AddOpenBorders( g_iThem, iDuration );
+end
+
+function LekmodRemoveOpenBordersBothWays()
+	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iUs );
+	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iThem );
+end
+
 function PocketOpenBordersIndefHandler( isUs )
-	if( isUs == 1 ) then
-		g_Deal:AddOpenBorders( g_iUs, GameDefines.OPEN_BORDERS_INDEFINITE_DURATION );
-	else
-		g_Deal:AddOpenBorders( g_iThem, GameDefines.OPEN_BORDERS_INDEFINITE_DURATION );
-	end
+	LekmodAddOpenBordersBothWays( GameDefines.OPEN_BORDERS_INDEFINITE_DURATION );
 	DisplayDeal();
 	DoUIDealChangedByHuman();
 end
 
 function TableOpenBordersIndefHandler( isUs )
-	if( isUs == 1 ) then
-		g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iUs );
-	else
-		g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iThem );
-	end
+	LekmodRemoveOpenBordersBothWays();
 	DoClearTable();
 	DisplayDeal();
 	DoUIDealChangedByHuman();
@@ -2724,11 +2699,7 @@ end
 -----------------------------------------------------------------------------------------------------------------------
 function PocketOpenBordersHandler( isUs )
 
-    if( isUs == 1 ) then
-        g_Deal:AddOpenBorders( g_iUs, g_iDealDuration );
-    else
-        g_Deal:AddOpenBorders( g_iThem, g_iDealDuration );
-    end
+    LekmodAddOpenBordersBothWays( g_iDealDuration );
     DisplayDeal();
     DoUIDealChangedByHuman();
 end
@@ -2739,15 +2710,7 @@ Controls.ThemPocketOpenBorders:SetVoid1( 0 );
 
 function TableOpenBordersHandler( isUs )
 
-    if( isUs == 1 ) then
-        print( "remove: us " .. g_iUs );
-        g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iUs );
-    else
-        print( "remove: them " .. g_iThem );
-        g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iThem );
-    end
-       
-       
+    LekmodRemoveOpenBordersBothWays();
     DoClearTable();
     DisplayDeal();
     DoUIDealChangedByHuman();

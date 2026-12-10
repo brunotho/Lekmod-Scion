@@ -101446,7 +101446,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>OPEN BORDERS (UNTIL WAR)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_INDEFINITE_TT">
-			<Text>Allows the other player's military or civilian Units to pass through one's territory until the two of you go to war.[NEWLINE][NEWLINE]Note: Units belonging to different players may never stack.</Text>
+			<Text>Both of you allow the other's military and civilian units to pass through your territory.[NEWLINE]Lasts until the two of you go to war.[NEWLINE][NEWLINE]Units of different players can never stack.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_TT">
+			<Text>Both of you allow the other's military and civilian units to pass through your territory.[NEWLINE]Lasts {1_Num} turns.[NEWLINE][NEWLINE]Units of different players can never stack.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_ALREADY">
+			<Text>[NEWLINE][NEWLINE][COLOR_NEGATIVE_TEXT]Open Borders between you are already in place.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PROMOTION_LOST_ON_UPGRADE">
 			<Text>[COLOR_NEGATIVE_TEXT]Lost when the unit is upgraded.[ENDCOLOR]</Text>
