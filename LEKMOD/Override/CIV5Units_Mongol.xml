@@ -121145,10 +121145,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Shown once you have met them.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_DIPLOMAT">
-			<Text>Shown while you have a diplomat of any level in their capital.</Text>
+			<Text>Shown while you have a diplomat in their capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB_DIPLOMAT">
-			<Text>Shown while you have Open Borders with them or a diplomat of any level in their capital.</Text>
+			<Text>Shown while you have Open Borders with them or a diplomat in their capital.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_SPIES">
 			<Text>Shown while your spies in their cities together have at least {1_Num} levels.</Text>
