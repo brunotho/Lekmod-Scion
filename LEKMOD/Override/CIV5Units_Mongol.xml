@@ -62550,7 +62550,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_APPROVAL"> 
 			<Text>
-				Approval
+				Happiness
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_ARMY"> 
@@ -62565,7 +62565,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_FOOD"> 
 			<Text>
-				Crop Yield
+				Food
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_FOOD_MEASURE"> 
@@ -62575,7 +62575,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_GOLD"> 
 			<Text>
-				GNP
+				GPT
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_GOLD_MEASURE"> 
@@ -62595,7 +62595,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_LITERACY"> 
 			<Text>
-				Literacy
+				Science
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_POPULATION"> 
@@ -62610,7 +62610,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_PRODUCTION"> 
 			<Text>
-				Manufactured Goods
+				Production
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_PRODUCTION_MEASURE"> 
@@ -62625,7 +62625,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_RIVAL_AVERAGE"> 
 			<Text>
-				Average
+				Standings
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_DEMOGRAPHICS_RIVAL_BEST"> 
@@ -121137,6 +121137,24 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_TRUTH_UNKNOWN">
 			<Text>A civilization you haven't met keeps the world's statistics from you with its Ministry of Truth.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_UNKNOWN">
+			<Text>A civilization whose place here you don't know.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_MEET">
+			<Text>Shown once you have met them.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB">
+			<Text>Shown while you have Open Borders with them.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_DIPLOMAT">
+			<Text>Shown while you have a Diplomat in their capital.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB_DIPLOMAT">
+			<Text>Shown while you have Open Borders with them or a Diplomat in their capital.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_SPIES">
+			<Text>Shown while your Spies and Diplomats in their cities add up to {1_Num} levels or more.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_RESOLUTION_TURNS_LEFT">
 			<Text>({1_Num} {1_Num: plural 1?turn; other?turns;} left)</Text>
