@@ -190,10 +190,12 @@ function GetKnowledge( iViewer )
                 local k = pCity and knowledge[ pCity:GetOwner() ];
                 if( k ~= nil ) then
                     -- spy.Rank is TXT_KEY_SPY_RANK_<level - 1>
-                    local iLevel = (tonumber( string.match( spy.Rank or "", "(%d+)$" ) ) or 0) + 1;
-                    k.SpyLevels = k.SpyLevels + iLevel;
+                    -- diplomats reveal their own rows at any level; only spies count toward the level totals
                     if( spy.IsDiplomat ) then
                         k.Diplomat = true;
+                    else
+                        local iLevel = (tonumber( string.match( spy.Rank or "", "(%d+)$" ) ) or 0) + 1;
+                        k.SpyLevels = k.SpyLevels + iLevel;
                     end
                 end
             end
