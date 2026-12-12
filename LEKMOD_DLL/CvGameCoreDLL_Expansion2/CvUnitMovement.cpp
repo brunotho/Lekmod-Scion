@@ -22,6 +22,13 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	CvPlayerAI& kPlayer = GET_PLAYER(pUnit->getOwner());
 	CvPlayerTraits* pTraits = kPlayer.GetPlayerTraits();
 	bool bFasterAlongRiver = pTraits->IsFasterAlongRiver();
+#ifdef LEKMOD_SPECS_2026_12_12
+	// Songhai (patch 3): crossing a river no longer ends movement, but moving between river tiles costs the normal terrain cost
+	// (was 1); before patch 3 the v35.4 rule stays
+	const bool bRiverTilesCostOne = bFasterAlongRiver && LekmodPatchLevel() < 3;
+#else
+	const bool bRiverTilesCostOne = bFasterAlongRiver;
+#endif
 	bool bFasterInHills = pTraits->IsFasterInHills();
 #ifdef LEKMOD_CIV_TRAIT_FLAGS
 	if (bFasterInHills && pUnit->IsCombatUnit() && pTraits->IsLekmodFasterInHillsCiviliansOnly())
@@ -50,7 +57,7 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	
 
 
-	if(bIgnoreTerrainCost || (bFasterAlongRiver && pToPlot->isRiver() && pFromPlot->isRiver()) || (bFasterInHills && pToPlot->isHills()))
+	if(bIgnoreTerrainCost || (bRiverTilesCostOne && pToPlot->isRiver() && pFromPlot->isRiver()) || (bFasterInHills && pToPlot->isHills()))
 	{
 		iRegularCost = 1;
 	}

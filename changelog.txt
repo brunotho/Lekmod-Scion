@@ -4242,6 +4242,7 @@ Patch: 3
 - Reworked: UNIT_SONGHAI_MUSLIMCAVALRY
   | 20 Strength · 4 Movement · costs 80 · needs 3 Horses and 1 Iron[NEWLINE]Replaces the Knight.[NEWLINE]Pillages without spending movement.[NEWLINE]+2 [ICON_MOVES] Movement after killing a unit.[NEWLINE]+20% [ICON_STRENGTH] Combat Strength when more than 3 tiles away from your nearest city.
 - DLL: UnitPromotions.MovesAfterKill (promotion 385) and FarFromCityMod/FarFromCityDistance (promotion 386)
+- DLL: river movement (New Specs 28, 2026-12-12): from patch 3 crossing a river doesn't end movement, but river tiles cost their normal terrain (was 1 between river tiles); CvUnitMovement::GetCostsForMove, LEKMOD_SPECS_2026_12_12
 
 YUGOSLAVIA (CIVILIZATION_YUGOSLAVIA)
 ------------------------------------
