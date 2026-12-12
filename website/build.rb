@@ -42,9 +42,9 @@ module Helpers
     ["civilopedia.html", "Civilopedia"],
   ].freeze
   MORE_PAGES = [
-    ["history.html", "History"],
-    ["credits.html", "Credits"],
     ["report.html", "Report a bug"],
+    ["credits.html", "Credits"],
+    ["history.html", "History"],
   ].freeze
   # Web3Forms access key of the bug report form (report.html; it e-mails the reports). Public by design: it can only
   # send to the address it was made for.
