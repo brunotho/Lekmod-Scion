@@ -142,3 +142,5 @@ TEXT:TXT_KEY_SOCIALPOLICY_EXPLORATION_HEADING3_BODY
 
 # ---- Tower of Belem: needs the Rowboat and Nelayan (user, 2026-11-30)
 BUILDING_TOWER_OF_BELEM
+# ---- world wonders / COLOSSUS: all its changes (user, 2026-12-12)
+BUILDING_COLOSSUS

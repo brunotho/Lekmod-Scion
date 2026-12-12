@@ -2825,7 +2825,6 @@ Patch: 1
 - Changed: {Great Library} each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 - Added: {Statue of Zeus} 1 Great Work slot that comes filled
 - Changed: {Hanging Gardens} 2 slots, both filled: +2 Food
-- Changed: {Colossus} 1 slot, filled: +5 Gold
 - Added: {Great Mosque of Djenne} 2 Great Work slots, both come filled
 - Changed: {Parthenon} 2 slots, 1 comes filled; both filled: +3 Culture
 - Changed: {Hagia Sophia} 3 empty Great Work slots; all filled: +10 Faith
@@ -2849,12 +2848,12 @@ LOCKED GREAT WORK SLOTS (LEKMOD_LOCKED_GREAT_WORK_SLOTS)
 --------------------------------------------------------
 Tags: tourism, wonders
 Patch: 1
-- Added: a Great Work placed in the Hanging Gardens, the Colossus, Hagia Sophia, the Alhambra, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
+- Added: a Great Work placed in the Hanging Gardens, Hagia Sophia, the Alhambra, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
 - Added: the Great Works screen marks these slots with a padlock
 - Added: a new Great Work goes into one of them only when no other slot is free in any of your cities
 - Dev: 2026-10-28 (user): the padlock also shows on empty locked slots, which say so in their tooltip
 - Dev: (user, 2026-11-05) moved out of the Great Works card, which now introduces the rules; "it can't be offered for a swap either" dropped from the player line (still true in game)
-- Dev: (user, 2026-11-26) no "(NEW)" in the title, like the other Tourism cards; Hanging Gardens and Colossus locked too; (user, 2026-11-30) Cristo Redentor and CN Tower too
+- Dev: (user, 2026-11-26) no "(NEW)" in the title, like the other Tourism cards; Hanging Gardens and Colossus locked too (the Colossus moved to patch 2 on 2026-12-12 and is on its own card); (user, 2026-11-30) Cristo Redentor and CN Tower too
 - Note: when a captured duplicate wonder is destroyed (same-turn rule "Both"), its great works still move to free slots of the new owner
 - DLL: Buildings.LekmodLockedGreatWorkSlots (CvGameCulture::MoveGreatWorks, ResponseSetSwappableGreatWork); LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST: two passes in CvCityBuildings::GetNextAvailableGreatWorkSlot and CvPlayerCulture::GetClosestAvailableGreatWorkSlot
 
@@ -2910,10 +2909,11 @@ Patch: 1
 COLOSSUS (BUILDING_COLOSSUS)
 ----------------------------
 Tags: world wonders, tourism, wonders
-Patch: 1
-- Changed: costs 250 (like the Oracle, was 185)
-- Changed: 1 slot, filled: +5 Gold
-- Added: its slot is locked (see Locked Great Work Slots)
+Patch: 2
+- Changed: costs 167 (like the Oracle, was 123)
+- Added: 1 Great Work slot; filled: +5 Gold
+- Added: its slot is locked: a Great Work placed in it can't be moved out again
+- Dev: moved from patch 1 to patch 2 (user, 2026-12-12); the card used to give the standard-speed cost (250, was 185)
 - Added: when built, +30 Influence with the closest coastal city-state you are at peace with
 
 GREAT MOSQUE OF DJENNE (BUILDING_MOSQUE_OF_DJENNE)
