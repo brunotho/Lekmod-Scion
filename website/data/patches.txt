@@ -14,6 +14,9 @@ version: 0.2.6
 date: 2026-11-30
 title: Map, Interface, Tourism, World Congress, City-States
 Patch 1.0.0 ({version} during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
+Lekmod Scion comes in four patches, a few weeks apart, so there's less to get used to at once. Depending on how people take to it, the next ones might come sooner or later than planned. The downside of splitting it up: some changes are tied to others that only come in a later patch, so until then a few things will be more out of balance than they're meant to be.
+A lot of this is about trying new things. Some of it will turn out broken, useless or just not fun to play, and those parts will simply be taken out again. If something feels off, tell us on the Report a bug page.
+All numbers on this site are for Quick speed.
 
 ## 2
 version: 0.3.0
@@ -31,4 +34,4 @@ Patch 1.2.0 ({version} during development) brings with it reworks to the civiliz
 version: 0.5.0
 date: 2027-02-01
 title: Policy Trees, Religion, Buildings, City Defense
-Patch 1.3.0 ({version} during development) completes the set with reworks to the remaining policy trees; changes to the religious beliefs and the remaining buildings; and reworked city defense.
+Patch 1.3.0 ({version} during development) completes the set with reworks to the remaining policy trees (the ideologies were already reworked in patch 1); changes to the religious beliefs and the remaining buildings; and reworked city defense.

@@ -334,10 +334,10 @@ end
 civs = Civs.load(File.join(ROOT, "LEKMOD", "Override"))
 policy_trees = policy_trees_by_name.values.reject { |t| t.nodes.empty? }
 beliefs = Beliefs.load(File.join(ROOT, "LEKMOD", "Override"))
-# one Civilopedia page per patch (user, 2026-11-30): patch 4 = the full game, read live; patches 1-3 from the
-# snapshots of website/gen_civilopedia.rb (their Override files need the base game to build)
+# one Civilopedia page, for the current download (user, 2026-12-12: no patch selector; was one page per patch):
+# patch 4 = the full game, read live; patches 1-3 from the snapshots of website/gen_civilopedia.rb
 pedia_hash = (CivilopediaSnapshots.input_hash rescue nil) # nil on GitHub, where the layers aren't checked out
-patches.each do |patch|
+[default_patch].each do |patch|
   data = if patch.number >= 4
            { trees: policy_trees, civs: civs, beliefs: beliefs }
          else
@@ -351,9 +351,7 @@ patches.each do |patch|
            end
          end
   page = render("civilopedia", trees: data[:trees], civs: data[:civs], beliefs: data[:beliefs], patch: patch, patches: patches)
-  files = ["civilopedia-#{patch.number}.html"]
-  files << "civilopedia.html" if patch == default_patch
-  files.each { |f| write_page(out, f, "Civilopedia", page, page_class: "with-sidebar", nav: "civilopedia.html", searchable: true) }
+  write_page(out, "civilopedia.html", "Civilopedia", page, page_class: "with-sidebar", nav: "civilopedia.html", searchable: true)
 end
 # History (user, 2026-11-30): every card, with the old version-to-version comparison, topic filters and search
 all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
