@@ -33,19 +33,25 @@ def wrap(text):
             out.append(line)
     return '[NEWLINE]'.join(out)
 
-t = open(T, 'rb').read().decode('utf-8')
-for b in ['TRADITION', 'LIBERTY', 'HONOR', 'PIETY', 'PATRONAGE', 'AESTHETICS', 'COMMERCE', 'RATIONALISM', 'EXPLORATION']:
-    tag = 'TXT_KEY_POLICY_BRANCH_%s_HELP' % b
-    assert t.count('Tag="%s"' % tag) == 1, tag
-    i = t.index('Tag="%s"' % tag)
-    a = t.index('<Text>', i) + len('<Text>')
-    e = t.index('</Text>', a)
-    body = ' '.join(t[a:e].split())
-    # undo an earlier pre-wrap so the script can be rerun
-    body = re.sub(r'\[NEWLINE\] +', ' ', body)
-    new = wrap(body)
-    t = t[:a] + '\n\t\t\t\t' + new + '\n\t\t\t' + t[e:]
-    print(b)
-    for l in new.split('[NEWLINE]'):
-        print('  ', re.sub(r'\[COLOR_\w+\]|\[ENDCOLOR\]', '', l))
-open(T, 'wb').write(t.encode('utf-8'))
+
+def main():
+    t = open(T, 'rb').read().decode('utf-8')
+    for b in ['TRADITION', 'LIBERTY', 'HONOR', 'PIETY', 'PATRONAGE', 'AESTHETICS', 'COMMERCE', 'RATIONALISM', 'EXPLORATION']:
+        tag = 'TXT_KEY_POLICY_BRANCH_%s_HELP' % b
+        assert t.count('Tag="%s"' % tag) == 1, tag
+        i = t.index('Tag="%s"' % tag)
+        a = t.index('<Text>', i) + len('<Text>')
+        e = t.index('</Text>', a)
+        body = ' '.join(t[a:e].split())
+        # undo an earlier pre-wrap so the script can be rerun
+        body = re.sub(r'\[NEWLINE\] +', ' ', body)
+        new = wrap(body)
+        t = t[:a] + '\n\t\t\t\t' + new + '\n\t\t\t' + t[e:]
+        print(b)
+        for l in new.split('[NEWLINE]'):
+            print('  ', re.sub(r'\[COLOR_\w+\]|\[ENDCOLOR\]', '', l))
+    open(T, 'wb').write(t.encode('utf-8'))
+
+
+if __name__ == '__main__':
+    main()

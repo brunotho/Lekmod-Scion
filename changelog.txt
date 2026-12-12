@@ -945,6 +945,7 @@ Tags: ui
 Patch: 1
 - Changed: tooltips were rewritten in one plain layout, one effect or sentence per line: policies, ideologies, civilization abilities, units and technologies
 - Dev: (user, 2026-12-07) the POLICY TEXTS and CIVILIZATION ABILITY TEXTS cards were folded into this one general line; tenets are listed alphabetically when choosing one
+- Dev: (user, 2026-12-12) patches 1-3: the trees reworked later (Tradition, Liberty, Honor, Piety, Patronage, Commerce, Rationalism; Exploration in patch 1) keep their v35.4 effects with texts in the bullet layout, same claims (tools/dev/policy_texts_v354.py via split_texts.py)
 - Dev: some unit and building texts showed a gap where an icon was missing (icon/text fix, not in the player notes)
 - Dev: 54 texts changed (2026-10-16 POST list); wording unchanged except small fixes (missing final periods, "newly founded cities")
 - Changed: unit tooltips say plainly what each unit does (its role, starting promotions with their effects, limits such as Ocean or setting up) instead of flavor text; unique units list only how they differ from the unit they replace

@@ -66,6 +66,12 @@ def main():
     for p in (1, 2, 3):
         out[p]["TXT_KEY_POLICY_DISCIPLINE_HELP"] = disc.replace(
             xp, "All non-air military units get the [COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR] promotion (+50% Experience).")
+    # patches 1-3: the seven policy trees reworked in patch 4 keep v35.4 effects with bullet-style tooltips
+    # (tools/dev/policy_texts_v354.py; user, 2026-12-12). Includes Discipline's text above.
+    import policy_texts_v354
+    for p in (1, 2, 3):
+        out[p].update(policy_texts_v354.TEXTS)
+    out[1].update(policy_texts_v354.EXPLORATION)
     # patches 1-2: Cuba's v35.4 UA without its Ideology pressure sentence (patches/data_upto2_cuba.xml; user, 2026-12-12)
     cuba = old_texts["TXT_KEY_TRAIT_CL_UC_REVOLUTION"]
     ideo = " Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure."
