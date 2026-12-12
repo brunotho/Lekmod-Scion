@@ -302,6 +302,15 @@
     status.hidden = false;
     status.classList.toggle("error", !!isError);
   }
+  // the text box's label and hint follow the chosen kind (none chosen: the bug wording)
+  var text = form.querySelector("#report-text");
+  var label = form.querySelector(".report-text-label");
+  form.querySelectorAll("input[name=kind]").forEach(function (r) {
+    r.addEventListener("change", function () {
+      if (r.dataset.placeholder) text.placeholder = r.dataset.placeholder;
+      if (r.dataset.label) label.textContent = r.dataset.label;
+    });
+  });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (/HERE$/.test(form.dataset.key || "")) {
