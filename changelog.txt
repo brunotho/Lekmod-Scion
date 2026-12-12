@@ -3260,6 +3260,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.
 - New: POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION
   | [COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+100% [ICON_GOLD] Gold from capturing cities.[NEWLINE]Resistance in cities you capture lasts half as long.
+- Dev: Imperialism (New Specs 28, user 2026-12-12): +50% Gold from captures (was +100%), no shorter resistance; the frozen text above updates with the next release
 - New: POLICY_LEKMOD_ADVANCED_INTERROGATION
   | [COLOR_POSITIVE_TEXT]Advanced Interrogation Techniques[ENDCOLOR][NEWLINE]Capturing a city gives 10% more of a technology (Spoils of War).[NEWLINE]Catching an enemy [ICON_SPY] Spy steals a random technology from its owner.
 - Reworked: POLICY_THIRD_ALTERNATIVE
@@ -3326,7 +3327,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - New: POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
   | [COLOR_POSITIVE_TEXT]Five Year Offensive[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+100% [ICON_PRODUCTION] Production toward Refineries and Recycling Centers.[NEWLINE]Siege units trained in a city with a Refinery start with Bombardment I (Land) and Cover I.
-- Changed: shorter resistance from Colonial Administration, Re-Education and Imperialism adds up (two of them: no resistance beyond the minimum of 1 turn)
+- Changed: shorter resistance from Colonial Administration and Re-Education adds up (both: no resistance beyond the minimum of 1 turn)
 - Reworked: POLICY_DICTATORSHIP_PROLETARIAT
   | [COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE][ICON_GREAT_SCIENTIST] The [ICON_RESEARCH] bulb value of Great Scientists you keep decays at a third of the usual rate.
 - Reworked: POLICY_IRON_CURTAIN

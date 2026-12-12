@@ -282585,8 +282585,7 @@
 			<PortraitIndex>11</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<CaptureGoldModifier>100</CaptureGoldModifier>
-			<ResistanceTimeModifier>-50</ResistanceTimeModifier>
+			<CaptureGoldModifier>50</CaptureGoldModifier>
 		</Row>
 		<Row>
 			<ID>152</ID>

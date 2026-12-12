@@ -121193,7 +121193,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Imperialism</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+100% [ICON_GOLD] Gold from capturing cities.[NEWLINE]Resistance in cities you capture lasts half as long.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+50% [ICON_GOLD] Gold from capturing cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_ADVANCED_INTERROGATION">
 			<Text>Advanced Interrogation Techniques</Text>
