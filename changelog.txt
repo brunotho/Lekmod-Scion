@@ -1221,8 +1221,8 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   - Oil 18 / 8 (was 7 / 4)
   - Aluminum 24 / 12 (was 8 / 3)
   - Uranium 6 / 2 (was 2 / 1)
-- Added: {Castle: Horses} Castle and its unique replacements provide 3 Horses
-- Removed: {Caravansary} Caravansary and its unique replacements no longer provide 2 Horses
+- Added: {Castle (and its unique replacements)} 3 Horses
+- Removed: {Caravansary (and its unique replacements)} the 2 Horses
 - Added: {Ironworks} Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
 - Changed: {Industrial Buildings} Oil Refinery:
   - no longer needs improved Oil nearby
@@ -2288,12 +2288,12 @@ Subsection: Buildings
 Patch: 4
 - Added: Snow +3 Science
 
-CASTLE: HORSES (BUILDING_CASTLE)
---------------------------------
+CASTLE (AND ITS UNIQUE REPLACEMENTS) (BUILDING_CASTLE)
+------------------------------------------------------
 Tags: buildings
 Subsection: Buildings
 Patch: 3
-- Added: Castle and its unique replacements provide 3 Horses
+- Added: 3 Horses
 
 FACTORY: COAL AND IRON (BUILDING_FACTORY)
 -----------------------------------------
@@ -2302,18 +2302,18 @@ Subsection: Buildings
 Patch: 3
 - Changed: Factory needs 2 Coal (was 1) and 1 Iron
 
-CARAVANSARY (BUILDING_CARAVANSARY)
-----------------------------------
+CARAVANSARY (AND ITS UNIQUE REPLACEMENTS) (BUILDING_CARAVANSARY)
+----------------------------------------------------------------
 Tags: buildings
 Subsection: Buildings
 Patch: 3
-- Removed: Caravansary and its unique replacements no longer provide 2 Horses
+- Removed: the 2 Horses
 
-HOTEL (BUILDING_HOTEL)
-----------------------
+HOTEL (AND ITS UNIQUE REPLACEMENTS) (BUILDING_HOTEL)
+----------------------------------------------------
 Tags: buildings, tourism
 Patch: 1
-- Added: Hotel and its unique replacements: natural wonders worked by the city give +10 Culture
+- Added: natural wonders worked by the city give +10 Culture
 - Removed: +1 Culture from Lakes and Oases
 
 LIGHTHOUSE (BUILDING_LIGHTHOUSE)
