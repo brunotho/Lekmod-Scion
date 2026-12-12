@@ -310,6 +310,8 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 .report-kind { border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; display: flex; gap: 24px; flex-wrap: wrap; }
 .report-kind legend { color: var(--muted); padding: 0 6px; }
 .report-kind label { cursor: pointer; }
+.report-kind input[type=radio] { accent-color: var(--accent); }
+.report-kind input[type=radio]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .report-text-label { color: var(--muted); }
 .report-form textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 4px;
   background: var(--card); color: var(--text); font: inherit; resize: vertical; }
