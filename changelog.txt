@@ -1050,13 +1050,13 @@ PROMOTION TEMPLATES (UNIT_PANEL)
 --------------------------------
 Tags: ui, promotions
 Patch: 1
-- Added: promotion templates: a small panel holds two templates of up to 4 promotions per unit type (Armored, Gunpowder, Melee, ...); it shows the selected unit's type, and a dropdown switches to any other type, also without a selected unit
-- Added: "Assign Promotions" picks the promotions in order, as for a fresh unit (only those the type can reach, so civ-only lines such as Prussia's appear only for that civ's units)
-- Added: one click on a template (or Shift+1 / Shift+2, shown next to it) gives the selected unit its promotions, as many as its experience allows; promotions it already has or can't take are skipped
-- Added: Auto: with it on for a unit type, every new unit of that type you train, buy or receive from a City-State gets the template of its city right away, as many promotions as its experience allows; promotions earned later are always picked by hand
-- Added: while Auto is on, all your cities (not puppets) are listed next to the two templates, oldest first; drag a city into the other template's group to change which one its units of that type get; each unit type has its own assignment (new cities start on template 1, a City-State's unit uses the nearest city)
-- Added: the panel opens by itself when the selected unit can pick a promotion and Auto is off for its type; Shift+T or Map Options > Promotion templates keep it open (every game starts with it closed)
-- Added: templates are kept on your computer and carry over to every game; Auto and the cities' templates belong to the game (saved with it) and every new game starts with Auto off
+- Now: a small panel holds two templates of up to 4 promotions per unit type (Armored, Gunpowder, Melee, ...); it shows the selected unit's type, and a dropdown switches to any other type, also without a selected unit
+- Now: "Assign Promotions" picks the promotions in order, as for a fresh unit (only those the type can reach, so civ-only lines such as Prussia's appear only for that civ's units)
+- Now: one click on a template (or Shift+1 / Shift+2, shown next to it) gives the selected unit its promotions, as many as its experience allows; promotions it already has or can't take are skipped
+- Now: Auto: with it on for a unit type, every new unit of that type you train, buy or receive from a City-State gets the template of its city right away, as many promotions as its experience allows; promotions earned later are always picked by hand
+- Now: while Auto is on, all your cities (not puppets) are listed next to the two templates, oldest first; drag a city into the other template's group to change which one its units of that type get; each unit type has its own assignment (new cities start on template 1, a City-State's unit uses the nearest city)
+- Now: the panel opens by itself when the selected unit can pick a promotion and Auto is off for its type; Shift+T or Map Options > Promotion templates keep it open (every game starts with it closed)
+- Now: templates are kept on your computer and carry over to every game; Auto and the cities' templates belong to the game (saved with it) and every new game starts with Auto off
 - DLL: LEKMOD_PROMOTION_TEMPLATES: CvPlayer m_aiLekmodPromoTemplates (saved; per combat type 2 slots x 4 promotions + Auto flag), Lekmod*PromotionTemplate*; Auto applied in CvCity::CreateUnit (trained and bought, after the policy promotions) and CvMinorCivAI::DoSpawnUnit (after the gift's experience); network -30 sets one entry, -31/-32 apply slot 1/2 to a unit; Lua Player:LekmodGetPromotionTemplate(combat, slot)
 - DLL: 2026-12-04 (user): one Auto toggle per unit type (slot 1's Auto field); CvPlayer m_aiLekmodPromoTemplateCities2 (saved: IDs of the cities on template 2), LekmodGet/SetCityPromotionTemplate, network -35 (city ID x 2 + slot), Lua Player:LekmodGetCityPromotionTemplate; 2026-12-07 (user, Specs to Refine): per city and unit type, (city, combat) pairs after a -2 marker in the save (older saves: each city for every type), network -35 = (city x 64 + combat) x 2 + slot, Lua LekmodGetCityPromotionTemplate(city, combat); CreateUnit passes its city, City-State gifts use the nearest non-puppet city
 - Dev: the type list uses short names without "Units" (Recon, Mounted Ranged, Paratrooper; own texts, the game's class names elsewhere are unchanged)
@@ -2931,9 +2931,9 @@ LOCKED GREAT WORK SLOTS (LEKMOD_LOCKED_GREAT_WORK_SLOTS)
 --------------------------------------------------------
 Tags: tourism, wonders
 Patch: 1
-- Added: a Great Work placed in the Hanging Gardens, Hagia Sophia, the Alhambra, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
-- Added: the Great Works screen marks these slots with a padlock
-- Added: a new Great Work goes into one of them only when no other slot is free in any of your cities
+- Now: a Great Work placed in the Hanging Gardens, Hagia Sophia, the Alhambra, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
+- Now: the Great Works screen marks these slots with a padlock
+- Now: a new Great Work goes into one of them only when no other slot is free in any of your cities
 - Dev: 2026-10-28 (user): the padlock also shows on empty locked slots, which say so in their tooltip
 - Dev: (user, 2026-11-05) moved out of the Great Works card, which now introduces the rules; "it can't be offered for a swap either" dropped from the player line (still true in game)
 - Dev: (user, 2026-11-26) no "(NEW)" in the title, like the other Tourism cards; Hanging Gardens and Colossus locked too (the Colossus moved to patch 2 on 2026-12-12 and is on its own card); (user, 2026-11-30) Cristo Redentor and CN Tower too
@@ -3436,14 +3436,14 @@ PENDING BELIEF PICK (LEKMOD_SAME_TURN_BELIEFS)
 ----------------------------------------------
 Tags: religion, game mechanics
 Patch: 1
-- Changed: a belief another player picks stays open to everyone else until the end of that turn, so several players can found pantheons or religions with the same beliefs on the same turn (you still can't take a belief twice for your own religion, e.g. when founding and enhancing on one turn)
-- Changed: you are never forced to pick a pantheon, the beliefs of a religion you found or enhance, or a Reformation belief before ending the turn
-- Added: in multiplayer, while such a pick is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
-- Added: a pick that opens in the last 30 seconds of a timed turn (Faith for a pantheon, a Great Prophet founding or enhancing a religion) doesn't freeze that turn
-- Added: the top panel warns while a belief pick is waiting
+- Now: a belief another player picks stays open to everyone else until the end of that turn, so several players can found pantheons or religions with the same beliefs on the same turn (you still can't take a belief twice for your own religion, e.g. when founding and enhancing on one turn)
+- Now: you are never forced to pick a pantheon, the beliefs of a religion you found or enhance, or a Reformation belief before ending the turn
+- Now: in multiplayer, while such a pick is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
+- Now: a pick that opens in the last 30 seconds of a timed turn (Faith for a pantheon, a Great Prophet founding or enhancing a religion) doesn't freeze that turn
+- Now: the top panel warns while a belief pick is waiting
 - DLL: LEKMOD_SAME_TURN_BELIEFS: CvGameReligions::LekmodIsBeliefTaken / m_aiLekmodBeliefFirstTurn (saved, game religions version 5); the GetAvailable*Beliefs functions take the asking player (Lua: the active player); CvPlayer::IsLekmodBeliefPickPending joins the policy pick freeze; the four belief notifications no longer block the end of the turn; Lua Player:LekmodIsBeliefPickPending()
 - Note: AI players still use the old rule (a belief anyone took is gone)
-- Added: while you can found a pantheon, clicking the Faith number in the top panel opens the pantheon choice, and the pantheon notification is sent again every turn
+- Now: while you can found a pantheon, clicking the Faith number in the top panel opens the pantheon choice, and the pantheon notification is sent again every turn
 - Dev: the Lua Game.GetAvailable*Beliefs read their optional player after creating the result table, so every call without an argument errored (Lua.log: "number expected, got table", seen in EUI's tile hover, 2026-11-26); the pick screens would have failed too. The player is now read first
 - Dev: EUI top panel: the pending text was appended with FaithString:GetText(), which that label lacks in EUI; the error stopped every top panel refresh while a pick was waiting (no warning, Faith icon and Great People not updated). The text is now built before SetText
 - Dev: 2026-11-26 (0.1.8 test game): an EUI player closed the pantheon screen and the prompt never came back, not even the next turn (cause not found in the code: the notification can't be dismissed by players and is re-added each turn unless one is still active). Now the old notification is replaced by a fresh one every turn (LEKMOD_PANTHEON_NOTIFICATION_EACH_TURN, CvNotifications::LekmodDismissType) and the Faith text opens the choice (both UIs)
@@ -3452,13 +3452,13 @@ PENDING POLICY PICK (game mechanics)
 ------------------------------------
 Tags: policies, game mechanics, ui
 Patch: 1
-- Changed: you are never forced to pick a policy, ideology or free tenet before ending the turn, and nothing is picked for you at random
-- Added: in multiplayer, while a pick is waiting at the end of a turn, your empire's yields freeze: no growth, Production, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve); Science, Golden Age progress, Great Person points and Tourism keep running
-- Added: a policy that becomes affordable from Culture gained in the last 30 seconds of a timed turn doesn't freeze that turn
-- Added: the top panel warns while a pick is waiting
-- Added: while your yields would freeze at the end of the turn (a policy, belief, free technology or free Great Person waiting), a note at the bottom of the screen (above the streamer panel) says what is waiting (click it to choose), and the end turn button reads "Next turn (no yields)" once nothing else needs your attention
+- Now: you are never forced to pick a policy, ideology or free tenet before ending the turn, and nothing is picked for you at random
+- Now: in multiplayer, while a pick is waiting at the end of a turn, your empire's yields freeze: no growth, Production, Gold income, Culture or Faith (upkeep is still paid, and cities working too little Food still starve); Science, Golden Age progress, Great Person points and Tourism keep running
+- Now: a policy that becomes affordable from Culture gained in the last 30 seconds of a timed turn doesn't freeze that turn
+- Now: the top panel warns while a pick is waiting
+- Now: while your yields would freeze at the end of the turn (a policy, belief, free technology or free Great Person waiting), a note at the bottom of the screen (above the streamer panel) says what is waiting (click it to choose), and the end turn button reads "Next turn (no yields)" once nothing else needs your attention
 - Dev: 2026-11-29 first version: a pulsing red line below the top bar and "Yields freeze!" in red on the button (user: too loud, looked off)
-- Added: the "choose an ideology" prompt appears as soon as you can choose one, also in the middle of a turn (e.g. after buying your third Factory)
+- Now: the "choose an ideology" prompt appears as soon as you can choose one, also in the middle of a turn (e.g. after buying your third Factory)
 - DLL: LEKMOD_POLICY_PICK_FREEZE (human players only); Lua Player:LekmodIsPolicyPickPending(); LEKMOD_POLICY_FREEZE_LATE_GRACE (the owner's machine checks its turn timer in CvPlayer::LekmodTestLatePickGrace and sends network code -33 for policies, -34 for beliefs, so all machines agree)
 - Dev: 2026-11-28 (test game report): a Factory bought mid-turn froze the yields at the end of that turn although the ideology prompt only came the turn after (the notification was added at the turn change, after the freeze check). LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION: CvPlayer::LekmodTestMidTurnIdeologyNotification from CvCity::processBuilding (buildings with XBuiltTriggersIdeologyChoice) and CvTeam::SetCurrentEra
 - Dev: fixed: Culture still accumulated during a pending pick in games without a turn timer (the hook sat in a compiled-out branch: NQM_PRUNING is only inside a comment in _Defines.h)
@@ -3615,23 +3615,23 @@ WORLD CONGRESS: NEW PROPOSALS (RESOLUTIONS_NEW)
 -----------------------------------------------
 Tags: world congress
 Patch: 1
-- Added: Payload Controls (Information Era): spaceship parts cost 50% more Production (also when hurried with Great Engineers)
+- Now: Payload Controls (Information Era): spaceship parts cost 50% more Production (also when hurried with Great Engineers)
 - DLL: Resolutions.LekmodNukeCostModifier (cost of nuclear weapons, like LekmodSpaceshipCostModifier); the old LekmodNukeProductionModifier is unused
-- Added: Clausewitz Doctrine (Modern Era): +25% attack strength (melee) for everyone for 8 turns; doesn't stack with Clausewitz's Legacy
-- Added: International Development Fund (Modern Era): a free Social Policy for everyone except the civilization(s) with the most policies; everyone not in the most advanced era gets one of the cheapest technologies they can research that another civilization knows
-- Added: Breakdown of International Relations (every human player in the Information Era, Nuclear Fusion known): everyone at war, no peace, all other resolutions end, all diplomats in other civilizations' capitals go home for good, no further sessions, -33% Tourism, next World Leader vote 3 turns later
-- Added: Right of Conquest (Atomic Era): +1 Delegate per other civilization's original capital you hold
-- Added: Import Tariffs (Modern Era): luxuries give half the Happiness for 3 turns
-- Added: Diplomatic Transparency (Modern Era): every civilization has live vision of the other civilizations' cities and the tiles within 2 of them; spies take 50% longer per steal
-- Added: Blackout (Information Era): the Demographics screen shows only the word BLACKOUT instead of its table; all diplomats in other civilizations' capitals are sent home and can't be placed there while it is active; ends Diplomatic Transparency
-- Added: Rotating Presidency (Modern Era): no host votes; the host and the second proposer rotate through the human players in alphabetical order of their civilizations (fixed the first time it passes); each session takes the next two places, and with an even number of players the second round swaps each pair (A/B, C/D, E/F, then B/A, D/C, F/E); with an odd number the pairs run on around the list (A/B, C/D, E/A, B/C, D/E), so everyone hosts and seconds equally often; civilizations that are gone drop out
+- Now: Clausewitz Doctrine (Modern Era): +25% attack strength (melee) for everyone for 8 turns; doesn't stack with Clausewitz's Legacy
+- Now: International Development Fund (Modern Era): a free Social Policy for everyone except the civilization(s) with the most policies; everyone not in the most advanced era gets one of the cheapest technologies they can research that another civilization knows
+- Now: Breakdown of International Relations (every human player in the Information Era, Nuclear Fusion known): everyone at war, no peace, all other resolutions end, all diplomats in other civilizations' capitals go home for good, no further sessions, -33% Tourism, next World Leader vote 3 turns later
+- Now: Right of Conquest (Atomic Era): +1 Delegate per other civilization's original capital you hold
+- Now: Import Tariffs (Modern Era): luxuries give half the Happiness for 3 turns
+- Now: Diplomatic Transparency (Modern Era): every civilization has live vision of the other civilizations' cities and the tiles within 2 of them; spies take 50% longer per steal
+- Now: Blackout (Information Era): the Demographics screen shows only the word BLACKOUT instead of its table; all diplomats in other civilizations' capitals are sent home and can't be placed there while it is active; ends Diplomatic Transparency
+- Now: Rotating Presidency (Modern Era): no host votes; the host and the second proposer rotate through the human players in alphabetical order of their civilizations (fixed the first time it passes); each session takes the next two places, and with an even number of players the second round swaps each pair (A/B, C/D, E/F, then B/A, D/C, F/E); with an odd number the pairs run on around the list (A/B, C/D, E/A, B/C, D/E), so everyone hosts and seconds equally often; civilizations that are gone drop out
 - Dev: Voice for the Voiceless (fewest Delegates hosts, host +1 Delegate) was replaced by Rotating Presidency before release (user, 2026-10-29); its row stays, disabled
 - DLL: Resolutions.LekmodRotatingPresidency (LRC_ROTATION), CvLeague::LekmodPickRotationHost, m_aiLekmodRotation (next session, second proposer, player order by civilization type key, so every machine agrees whatever the language); league save version 20
-- Added: War Games (Modern Era): +50% Experience (air units +25%), double unit maintenance, for 8 turns
-- Added: Pariah (Atomic Era): nobody can trade with the chosen civilization (peace still possible), its deals and foreign Trade Routes end, it has 2 Delegates less and +15% Combat Strength
-- Added: Brain Trust: the first civilization with a technology gets 10% of its cost in Gold; technologies other civilizations know are 5% faster per civilization that knows them
-- Added: Green Deal (every civilization in the Modern Era): 200 Gold per Factory paid once (not below 0); +1 Happiness per Factory; +30% Production toward Hydro, Nuclear and Solar Plants
-- Added: Charter of Civil Liberties (Modern Era):
+- Now: War Games (Modern Era): +50% Experience (air units +25%), double unit maintenance, for 8 turns
+- Now: Pariah (Atomic Era): nobody can trade with the chosen civilization (peace still possible), its deals and foreign Trade Routes end, it has 2 Delegates less and +15% Combat Strength
+- Now: Brain Trust: the first civilization with a technology gets 10% of its cost in Gold; technologies other civilizations know are 5% faster per civilization that knows them
+- Now: Green Deal (every civilization in the Modern Era): 200 Gold per Factory paid once (not below 0); +1 Happiness per Factory; +30% Production toward Hydro, Nuclear and Solar Plants
+- Now: Charter of Civil Liberties (Modern Era):
   - public opinion returns while it is active; influence still never forces an ideology switch
   - dissatisfaction: for each civilization of another ideology, the influence levels it is ahead of you (its level over you minus yours over it), minus the same for civilizations of your own ideology; counted from 1 to 5 (0 or less: no unhappiness)
   - 1 Dissidents: 0.5 Unhappiness per city, +1 per 18 citizens
