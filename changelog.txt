@@ -2884,9 +2884,8 @@ WORLD WONDER CULTURE
 --------------------
 Tags: world wonders, wonders
 Patch: 1
-- Removed: the +1 Culture of every world wonder that had exactly 1 (except Stonehenge and the Great Library): Pyramids, Mausoleum of Halicarnassus, Great Lighthouse, Hanging Gardens, Terracotta Army, Oracle, Petra, Great Wall, Colossus, Chichen Itza, Althing, Alhambra, Sistine Chapel, Forbidden Palace, Leaning Tower of Pisa, Himeji Castle, Porcelain Tower, Taj Mahal, Big Ben, Brandenburg Gate, Eiffel Tower, Statue of Liberty, Kremlin, Pentagon
-- Dev: France's own Eiffel Tower lost its +2 Culture too (user, 2026-11-28)
-- Dev: New Specs 22 (2026-11-28); Building_YieldChanges deletes in the "New Specs 22" block at the end of CIV5Units.xml
+- Added: +1 Culture for every world wonder that had none: Statue of Zeus, Hagia Sophia, Borobudur, Huey Teocalli, Machu Picchu, Tower of Belem, Angkor Wat, Notre Dame, Globe Theatre, Broadway, Prora, CN Tower, Sydney Opera House, Great Firewall, Hubble Space Telescope, and the new Ministry of Truth and Extraordinary Session
+- Dev: New Specs 22 (2026-11-28) had removed the +1 Culture of every wonder with exactly 1 (France's Eiffel Tower its +2); reverted by New Specs 28 (user, 2026-12-12). The Tower of Belem's +1 comes with patch 2 (the whole wonder is patch 2)
 
 STATUE OF ZEUS (BUILDING_STATUE_ZEUS)
 -------------------------------------
@@ -3017,8 +3016,7 @@ CHICHEN ITZA (BUILDING_CHICHEN_ITZA)
 Tags: world wonders, wonders
 Patch: 1
 - Added: its city loses 1 Population whenever you enter a Golden Age
-- Removed: its Great Engineer point
-- Dev: during development it had a Scientist point instead and lost its 4 Happiness
+- Dev: during development it had a Scientist point instead, then none (its Great Engineer point came back, user 2026-12-12), and lost its 4 Happiness
 
 ANGKOR WAT (BUILDING_ANGKOR_WAT)
 --------------------------------

@@ -292010,7 +292010,7 @@
 	<Buildings>
 		<Update>
 			<Where Type="BUILDING_CHICHEN_ITZA"/>
-			<Set Happiness="4" GreatPeopleRateChange="0"/>
+			<Set Happiness="4" SpecialistType="SPECIALIST_ENGINEER" GreatPeopleRateChange="1"/>
 		</Update>
 	</Buildings>
 	<Building_FeatureYieldChanges>
@@ -293648,35 +293648,10 @@
 			<Set Cost="127"/>
 		</Update>
 	</Buildings>
-	<!-- LEKMOD: New Specs 22 (2026-11-28): world wonders lose their flat +1 Culture; Machu Picchu, Gemcutter, Oil Refinery,
+	<!-- LEKMOD: New Specs 22 (2026-11-28): Machu Picchu, Gemcutter, Oil Refinery,
 	     England's Fulling Mill. After every earlier block, so these values win. -->
 	<Building_YieldChanges>
 		<Delete BuildingType="BUILDING_GREAT_LIBRARY" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_PYRAMID" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_MAUSOLEUM_HALICARNASSUS" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_GREAT_LIGHTHOUSE" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_HANGING_GARDEN" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_TERRACOTTA_ARMY" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_ORACLE" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_PETRA" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_GREAT_WALL" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_COLOSSUS" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_CHICHEN_ITZA" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_ALTHING" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_ALHAMBRA" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_SISTINE_CHAPEL" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_FORBIDDEN_PALACE" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_LEANING_TOWER" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_HIMEJI_CASTLE" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_PORCELAIN_TOWER" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_TAJ_MAHAL" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_BIG_BEN" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_BRANDENBURG_GATE" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_EIFFEL_TOWER" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_STATUE_OF_LIBERTY" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_KREMLIN" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_PENTAGON" YieldType="YIELD_CULTURE"/>
-		<Delete BuildingType="BUILDING_LEKMOD_EIFFEL_TOWER_FRANCE" YieldType="YIELD_CULTURE"/>
 		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_GOLD"/>
 		<Delete BuildingType="BUILDING_MACHU_PICHU" YieldType="YIELD_FAITH"/>
 		<Delete BuildingType="BUILDING_REFINERY" YieldType="YIELD_GOLD"/>
@@ -293698,6 +293673,92 @@
 			<BuildingType>BUILDING_GREAT_LIBRARY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
+		</Row>
+		<!-- New Specs 28 (user, 2026-12-12): every world wonder without Culture gets +1 -->
+		<Row>
+			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HAGIA_SOPHIA</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BOROBUDUR</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_LAKE_WONDER</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MACHU_PICHU</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TOWER_OF_BELEM</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_ANGKOR_WAT</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_NOTRE_DAME</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GLOBE_THEATER</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_BROADWAY</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_PRORA_RESORT</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_CN_TOWER</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_SYDNEY_OPERA_HOUSE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_GREAT_FIREWALL</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_HUBBLE</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_LEKMOD_MINISTRY_OF_TRUTH</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_LEKMOD_EXTRAORDINARY_SESSION</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
 		</Row>
 	</Building_YieldChanges>
 	<Building_ResourceYieldChanges>
