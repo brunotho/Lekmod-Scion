@@ -108450,7 +108450,7 @@
 		</Row>
 		<Row>
 			<FeatureType>FEATURE_MESA</FeatureType>
-			<YieldType>YIELD_CULTURE</YieldType>
+			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>3</Yield>
 		</Row>
 		<Row>
@@ -109589,6 +109589,10 @@
 			<Where Type="FEATURE_MT_KAILASH"/>
 			<Set Help="TXT_KEY_LEKMOD_FEATURE_KAILASH_HELP"/>
 		</Update>
+		<Update>
+			<Where Type="FEATURE_MESA"/>
+			<Set Help="TXT_KEY_LEKMOD_FEATURE_MESA_HELP"/>
+		</Update>
 	</Features>
 	<Table name="Feature_BuildingClassYieldChanges">
 		<Column name="FeatureType" type="text" reference="Features(Type)"/>
@@ -109597,6 +109601,25 @@
 		<Column name="Yield" type="integer" default="0"/>
 	</Table>
 	<Feature_BuildingClassYieldChanges>
+		<!-- New Specs 28 (user, 2026-12-12): Grand Mesa worked by a city with a Granary: 3 Production 3 Gold 3 Faith instead of 3 Food 3 Production -->
+		<Row>
+			<FeatureType>FEATURE_MESA</FeatureType>
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>-3</Yield>
+		</Row>
+		<Row>
+			<FeatureType>FEATURE_MESA</FeatureType>
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>3</Yield>
+		</Row>
+		<Row>
+			<FeatureType>FEATURE_MESA</FeatureType>
+			<BuildingClassType>BUILDINGCLASS_GRANARY</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<Yield>3</Yield>
+		</Row>
 		<Row>
 			<FeatureType>FEATURE_CRATER</FeatureType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>

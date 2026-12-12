@@ -54,6 +54,9 @@ FEATURE_FUJI@Feature_YieldChanges
 FEATURE_GEYSER@Feature_YieldChanges
 FEATURE_LAKE_VICTORIA@Feature_YieldChanges
 FEATURE_MESA@Feature_YieldChanges
+FEATURE_MESA@Feature_BuildingClassYieldChanges
+FEATURE_MESA.Help
+TEXT:TXT_KEY_LEKMOD_FEATURE_MESA_HELP
 FEATURE_MT_SINAI@Feature_YieldChanges
 FEATURE_POTOSI@Feature_YieldChanges
 FEATURE_SOLOMONS_MINES@Feature_YieldChanges

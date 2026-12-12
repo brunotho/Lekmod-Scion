@@ -1840,7 +1840,7 @@ Tags: tiles and resources
 Patch: 2
 - Changed: King Solomon's Mines: 6 -> 5 Production
 - Changed: Lake Victoria: no longer yields 2 Gold (6 Food)
-- Changed: Grand Mesa: 3 Production 3 Culture (was 3 Food 3 Production 3 Gold)
+- Changed: Grand Mesa: 3 Food 3 Production (was 3 Food 3 Production 3 Gold); worked by a city with a Granary: 3 Production 3 Gold 3 Faith instead
 - Changed: Cerro de Potosi: 1 Production 5 Gold (was 10 Gold); tiles next to it yield +1 Gold
 - Changed: Barringer Crater: 2 Production 3 Science (was 2 Production 3 Gold 5 Science); +4 Science when worked by a city with a Library
 - Changed: El Dorado: 4 Culture 4 Gold (was 5 Culture); the first player to discover it gets 100 Gold per era (was 150 Gold before difficulty scaling)

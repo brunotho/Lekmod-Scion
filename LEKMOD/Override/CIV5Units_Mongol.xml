@@ -101685,6 +101685,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_FEATURE_CRATER_HELP">
 			<Text>2 [ICON_PRODUCTION] Production, 3 [ICON_RESEARCH] Science[NEWLINE][NEWLINE]+4 [ICON_RESEARCH] Science if the city has[NEWLINE]a Library</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_FEATURE_MESA_HELP">
+			<Text>3 [ICON_FOOD] Food, 3 [ICON_PRODUCTION] Production[NEWLINE][NEWLINE]If the city has a Granary instead:[NEWLINE]3 [ICON_PRODUCTION] Production, 3 [ICON_GOLD] Gold, 3 [ICON_PEACE] Faith</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_FEATURE_FUJI_HELP">
 			<Text>3 [ICON_CULTURE] Culture, 1 [ICON_PEACE] Faith[NEWLINE][NEWLINE]+7 [ICON_CULTURE] Culture if the city has[NEWLINE]the National Epic[NEWLINE][NEWLINE]Forests next to it: +1 [ICON_CULTURE] Culture</Text>
 		</Row>
