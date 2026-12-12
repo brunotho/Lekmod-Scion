@@ -290435,24 +290435,22 @@
 	</Building_TerrainYieldChanges>
 	<Building_ImprovementYieldChanges>
 		<Delete BuildingType="BUILDING_TEMPLE_ARTEMIS"/>
+		<!-- New Specs 28 (user, 2026-12-12): +1 Culture and +1 Gold from Camps worked by the city -->
+		<Row>
+			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
+			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
+			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType>
+			<YieldType>YIELD_GOLD</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_ImprovementYieldChanges>
 	<Building_YieldChanges>
 		<Delete BuildingType="BUILDING_TEMPLE_ARTEMIS"/>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
-			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>3</Yield>
-		</Row>
 	</Building_YieldChanges>
 	<Building_UnitCombatFreeExperiences>
 		<Delete BuildingType="BUILDING_TEMPLE_ARTEMIS"/>
@@ -290469,26 +290467,6 @@
 	</Building_UnitCombatFreeExperiences>
 	<Building_UnitCombatProductionModifiers>
 		<Delete BuildingType="BUILDING_TEMPLE_ARTEMIS"/>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
-			<Modifier>15</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
-			<Modifier>15</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<UnitCombatType>UNITCOMBAT_NAVALRANGED</UnitCombatType>
-			<Modifier>15</Modifier>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
-			<UnitCombatType>UNITCOMBAT_SUBMARINE</UnitCombatType>
-			<Modifier>15</Modifier>
-		</Row>
 	</Building_UnitCombatProductionModifiers>
 	<Building_TechEnhancedYieldChanges>
 		<Delete BuildingType="BUILDING_STONE_MASON"/>
