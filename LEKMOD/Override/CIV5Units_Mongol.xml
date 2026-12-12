@@ -138256,12 +138256,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_EFFECT"> 
 			<Text>
-				While in a [ICON_GOLDEN_AGE] Golden Age, every tile in your empire that produces at least 1 [ICON_GOLD] Gold produces 1 extra. Cities gain +20% [ICON_PRODUCTION] Production and empire-wide [ICON_CULTURE] Culture is increased by 20%.
+				While in a [ICON_GOLDEN_AGE] Golden Age:[NEWLINE][ICON_BULLET]+1 [ICON_GOLD] Gold on every tile that yields at least 1 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]+20% [ICON_PRODUCTION] Production in every city[NEWLINE][ICON_BULLET]+20% [ICON_CULTURE] Culture in your empire
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_EFFECT_NO_CULTURE"> 
 			<Text>
-				While in a [ICON_GOLDEN_AGE] Golden Age, every tile in your empire that produces at least 1 [ICON_GOLD] Gold produces 1 extra. Cities gain +20% [ICON_PRODUCTION] Production.
+				While in a [ICON_GOLDEN_AGE] Golden Age:[NEWLINE][ICON_BULLET]+1 [ICON_GOLD] Gold on every tile that yields at least 1 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]+20% [ICON_PRODUCTION] Production in every city
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TP_GOLDEN_AGE_NOW"> 
