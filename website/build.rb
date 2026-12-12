@@ -48,7 +48,7 @@ module Helpers
   ].freeze
   # Web3Forms access key of the bug report form (report.html; it e-mails the reports). Public by design: it can only
   # send to the address it was made for.
-  WEB3FORMS_KEY = "WEB3FORMS_ACCESS_KEY_HERE".freeze
+  WEB3FORMS_KEY = "1b66773d-0194-42ef-8643-218ff9ea269f".freeze
 
   # Sections whose cards are listed one by one in the contents column, without sub-headings in the page
   # (user, 2026-11-30: World Congress)
