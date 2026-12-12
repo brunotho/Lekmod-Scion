@@ -1,0 +1,9 @@
+<!-- HAND-WRITTEN, appended to the builds of patches 1-2 by tools/dev/patch_layers.py.
+     New Specs 28 (2026-12-12): Siam's Wat costs 160 from patch 3 (its civ patch); before that it keeps v35.4's 120,
+     so its Jesuit Education Faith price stays 130% of that. -->
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_WAT"/>
+			<Set FaithCost="156"/>
+		</Update>
+	</Buildings>

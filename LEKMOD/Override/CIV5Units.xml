@@ -293958,4 +293958,13 @@
 			<Yield>2</Yield>
 		</Row>
 	</Building_YieldChanges>
+	<!-- LEKMOD: New Specs 28 (user, 2026-12-12): Siam's Wat costs as much as the University, comes with a free Temple and can
+	     always be bought with Faith at Jesuit Education's price (130% of the Production cost; like Madagascar's Rova it is not
+	     UnlockedByBelief, so no belief or religion is needed) -->
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_WAT"/>
+			<Set Cost="160" FaithCost="208" UnlockedByBelief="false" FreeBuildingThisCity="BUILDINGCLASS_TEMPLE"/>
+		</Update>
+	</Buildings>
 </GameData>

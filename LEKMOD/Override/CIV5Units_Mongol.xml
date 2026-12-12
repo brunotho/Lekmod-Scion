@@ -21442,7 +21442,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_HELP"> 
-			<Text>Replaces the University. Costs less.[NEWLINE][NEWLINE]Like the University:[NEWLINE]+33% [ICON_RESEARCH] Science.[NEWLINE]2 Scientist specialist slots.[NEWLINE]Jungle tiles worked by this city yield +2 [ICON_RESEARCH] Science.[NEWLINE]Allows Archaeologists to be built in this city.[NEWLINE]City must have a Library.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture.</Text>
+			<Text>Replaces the University.[NEWLINE][NEWLINE]Like the University:[NEWLINE]+33% [ICON_RESEARCH] Science.[NEWLINE]2 Scientist specialist slots.[NEWLINE]Jungle tiles worked by this city yield +2 [ICON_RESEARCH] Science.[NEWLINE]Allows Archaeologists to be built in this city.[NEWLINE]City must have a Library.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture.[NEWLINE]A free Temple in this city.[NEWLINE]Can always be bought with [ICON_PEACE] Faith (130% of its [ICON_PRODUCTION] Production cost).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_WAT_PEDIA"> 
 			<Text>

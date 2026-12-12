@@ -3977,6 +3977,9 @@ Patch: 3
 - Added: start bias towards rivers
 - Reworked: UNIT_SIAMESE_WARELEPHANT
   | 25 Strength · 3 Movement · costs 90 · needs 3 Iron[NEWLINE]Replaces the Knight. Slower, but stronger, with a bonus against other Mounted units.[NEWLINE]Starts with Feared Elephant.[NEWLINE]Costs more.
+- Reworked: BUILDING_WAT
+  | costs 107 · 2 Gold maintenance[NEWLINE]Replaces the University.[NEWLINE][NEWLINE]Like the University:[NEWLINE]+33% [ICON_RESEARCH] Science.[NEWLINE]2 Scientist specialist slots.[NEWLINE]Jungle tiles worked by this city yield +2 [ICON_RESEARCH] Science.[NEWLINE]Allows Archaeologists to be built in this city.[NEWLINE]City must have a Library.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture.[NEWLINE]A free Temple in this city.[NEWLINE]Can always be bought with [ICON_PEACE] Faith (130% of its [ICON_PRODUCTION] Production cost).
+- Dev: Wat (New Specs 28, 2026-12-12): costs 160 like the University (was 120), a free Temple, always buyable with Faith for 208 (Jesuit Education's 130%); patches 1-2 keep 156 Faith (patches/data_upto2_wat.xml)
 - DLL: Traits.LekmodClosestMinorAnchor
 
 MONGOLIA (CIVILIZATION_MONGOL)
