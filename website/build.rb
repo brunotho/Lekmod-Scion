@@ -42,7 +42,7 @@ module Helpers
     ["civilopedia.html", "Civilopedia"],
   ].freeze
   MORE_PAGES = [
-    ["report.html", "Report a bug"],
+    ["report.html", "Report a Bug"],
     ["credits.html", "Credits"],
     ["history.html", "History"],
   ].freeze
@@ -362,7 +362,7 @@ write_page(out, "history.html", "History",
 write_page(out, "install.html", "Installation", render("install"))
 write_page(out, "credits.html", "Credits", render("credits"))
 # bug reports and feedback (New Specs 28, user 2026-12-12); the in-game Civilopedia opens this page too
-write_page(out, "report.html", "Report a bug", render("report", web3forms_key: Helpers::WEB3FORMS_KEY, version: default_patch.version.to_s))
+write_page(out, "report.html", "Report a Bug", render("report", web3forms_key: Helpers::WEB3FORMS_KEY, version: default_patch.version.to_s))
 # old pages (links in chats and forums) lead to their new place
 { "civs.html" => "civilopedia.html#civilizations", "policies.html" => "civilopedia.html#policies",
   "map.html" => "patch-1.html#map" }.each do |file, target|

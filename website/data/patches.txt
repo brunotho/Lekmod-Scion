@@ -15,7 +15,7 @@ date: 2026-11-30
 title: Map, Interface, Tourism, World Congress, City-States
 Patch 1.0.0 ({version} during development) brings with it a new map; reworks to the tourism and diplomacy win condition, spies, diplomats and ruins; special City-States with unique abilities; adjustments to game speed (both time and turns) via lategame technology and production costs; UI improvements; and some polishing of game mechanics.
 Lekmod Scion comes in four patches, a few weeks apart, so there's less to get used to at once. Depending on how people take to it, the next ones might come sooner or later than planned. The downside of splitting it up: some changes are tied to others that only come in a later patch, so until then a few things will be more out of balance than they're meant to be.
-A lot of this is about trying new things. Some of it will turn out broken, useless or just not fun to play, and those parts will simply be taken out again. If something feels off, tell us on the Report a bug page.
+A lot of this is about trying new things. Some of it will turn out broken, useless or just not fun to play, and those parts will simply be taken out again. If something feels off, tell us on the Report a Bug page.
 
 ## 2
 version: 0.3.0
