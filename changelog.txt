@@ -728,6 +728,8 @@ Patch: 2
 - Changed: available at Construction (was Engineering), and count as a road from the start
 - Changed: build time 3 turns, 2 turns after Railroad (was 5)
 - Changed: units on a pontoon bridge have -20% defense (was -15%); with land and naval units on the same tile, -100% (was -50%)
+- Changed: Workers remove a pontoon bridge the way they remove a road: the "Remove Pontoon Bridge" action (Alt+Ctrl+R), on your own or one you built outside all borders
+- Dev: BUILD_REMOVE_WATER_CROSSING (already in v35.4 with Time 0, Remove Water Crossing): Time 100, the Remove Route icon and hotkey (New Specs 28, 2026-12-12)
 - Dev: the improvement and build texts describe all pontoon bridge rules
 - Dev: Builds Time 700 -> 400 and PrereqTech CONSTRUCTION (also the Brunei build), Build_TechTimeChanges RAILROAD -200, ActsAsRouteTech CONSTRUCTION, DefenseModifierGlobal -20, StackedDomainDefensePenalty 80
 

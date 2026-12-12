@@ -293967,4 +293967,11 @@
 			<Set Cost="160" FaithCost="208" UnlockedByBelief="false" FreeBuildingThisCity="BUILDINGCLASS_TEMPLE"/>
 		</Update>
 	</Buildings>
+	<!-- LEKMOD: New Specs 28 (user, 2026-12-12): Workers remove pontoon bridges like roads (same time, icon and Alt+Ctrl+R) -->
+	<Builds>
+		<Update>
+			<Where Type="BUILD_REMOVE_WATER_CROSSING"/>
+			<Set Time="100" HotKey="KB_R" AltDown="true" CtrlDown="true" OrderPriority="0" IconIndex="42" IconAtlas="UNIT_ACTION_ATLAS" EntityEvent="ENTITY_EVENT_BUILD" ShowInPedia="true"/>
+		</Update>
+	</Builds>
 </GameData>

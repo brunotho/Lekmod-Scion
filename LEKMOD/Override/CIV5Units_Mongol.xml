@@ -67,10 +67,10 @@
 			<Text>Shallows are natural fords and shoals where the water is shallow enough for armies to cross on foot.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_REMOVE_WATER_CROSSING">
-			<Text>Remove Water Crossing</Text>
+			<Text>Remove Pontoon Bridge</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILD_REMOVE_WATER_CROSSING_HELP">
-			<Text>Removes a pontoon bridge or water polder from this tile.</Text>
+			<Text>Removes the pontoon bridge or water polder on this tile.[NEWLINE]Works in your territory, and outside all borders on one you built.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_ATTACKMOD_DOMAIN">
 			<Text>Attack VS {1_DomainTypeName}</Text>
