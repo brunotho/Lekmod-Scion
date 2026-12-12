@@ -12,22 +12,15 @@ All changes relative to Lekmap 5.2.
 ## Map shape and islands
 - A less stretched pangaea (the map is taller).
 - Islands are reworked: spread more evenly and closer to the mainland.
-- Rows of mountain islets off the coast are rarer.
-
-## Terrain
-- On about one map in five, one polar side is colder: its snow reaches further towards the middle, sometimes onto the mainland.
 
 ## Resources
 - Regional luxuries sit closer to the capital, and neighbouring City-States and regions repeat luxuries less often.
 - No luxuries on flat desert, so desert starts are less extreme.
-- Salt is a rarer luxury found in small groups a few tiles inland, never next to another luxury.
-- More varied resource spots: Sugar sometimes on marsh, Spices on forested hills, Deer and Fur on open tundra, Maize also on plains hills.
-- Fewer Fish, except near capitals.
 - Strategic resources are spread more evenly, and every capital gets a guaranteed set nearby: Iron and Horses close by, Coal, Oil and Aluminum within a few tiles, more Horses, Iron, Oil, Aluminum and Uranium a bit further out. How big each deposit is follows the mod's rules.
 
 ## Installation
 - Lekmap Scion comes with Lekmod Scion: there is no separate map download any more. The mod puts the map into Assets/Maps/Lekmap Scion itself; the first start after installing asks for one restart so the game lists it; updates need no restart.
 
 ## Notes
-- The design and all testing were done on Small maps with 6 players; on other sizes odd things may happen.
 - Various other terrain, graphics and resource adjustments.
+- The design and all testing were done on Small maps with 6 players; on other sizes odd things may happen.
