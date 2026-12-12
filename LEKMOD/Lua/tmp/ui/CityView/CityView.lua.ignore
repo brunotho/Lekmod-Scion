@@ -2941,15 +2941,46 @@ local g_LekmodSelIM = {
 	buildings = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelBuildingsStack ),
 	wonders = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelWondersStack ),
 	other = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelOtherStack ),
+	hidden = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelHiddenStack ),
 };
 local g_LekmodSelStacks = { units = Controls.LekmodSelUnitsStack, buildings = Controls.LekmodSelBuildingsStack,
-	wonders = Controls.LekmodSelWondersStack, other = Controls.LekmodSelOtherStack };
+	wonders = Controls.LekmodSelWondersStack, other = Controls.LekmodSelOtherStack, hidden = Controls.LekmodSelHiddenStack };
 local g_LekmodSelHeaders = { units = Controls.LekmodSelUnitsHeader, buildings = Controls.LekmodSelBuildingsHeader,
-	wonders = Controls.LekmodSelWondersHeader, other = Controls.LekmodSelOtherHeader };
+	wonders = Controls.LekmodSelWondersHeader, other = Controls.LekmodSelOtherHeader, hidden = Controls.LekmodSelHiddenHeader };
 local g_LekmodSelLabels = { units = Controls.LekmodSelUnitsLabel, buildings = Controls.LekmodSelBuildingsLabel,
-	wonders = Controls.LekmodSelWondersLabel, other = Controls.LekmodSelOtherLabel };
-local g_LekmodSelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_POP_BUILDINGS", wonders = "TXT_KEY_POP_WONDERS", other = "TXT_KEY_CITYVIEW_OTHER" };
-local g_LekmodSelCollapsed = {};
+	wonders = Controls.LekmodSelWondersLabel, other = Controls.LekmodSelOtherLabel, hidden = Controls.LekmodSelHiddenLabel };
+local g_LekmodSelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_POP_BUILDINGS", wonders = "TXT_KEY_POP_WONDERS", other = "TXT_KEY_CITYVIEW_OTHER",
+	hidden = "TXT_KEY_LEKMOD_PROD_HIDDEN_ITEMS" };
+-- the Hidden Items section starts folded; while it is open every row offers Hide (or Unhide) instead of its prices
+local g_LekmodSelCollapsed = { hidden = true };
+-- items hidden from the list (user, New Specs 28, 2026-12-12): kept in the player's profile, for every city and game
+local g_LekmodHiddenData = Modding.OpenUserData( "LEKMOD Production List", 1 );
+local g_LekmodHiddenCache = {};
+local function LekmodItemKey( orderID, itemID )
+	local t = nil;
+	if orderID == OrderTypes.ORDER_TRAIN then t = GameInfo.Units[itemID];
+	elseif orderID == OrderTypes.ORDER_CONSTRUCT then t = GameInfo.Buildings[itemID];
+	elseif orderID == OrderTypes.ORDER_CREATE then t = GameInfo.Projects[itemID];
+	elseif orderID == OrderTypes.ORDER_MAINTAIN then t = GameInfo.Processes[itemID]; end
+	return t ~= nil and ( "H_" .. t.Type ) or nil;
+end
+local function LekmodIsHidden( orderID, itemID )
+	local key = LekmodItemKey( orderID, itemID );
+	if key == nil then return false; end
+	if g_LekmodHiddenCache[key] == nil then
+		g_LekmodHiddenCache[key] = g_LekmodHiddenData.GetValue( key ) == 1;
+	end
+	return g_LekmodHiddenCache[key];
+end
+local function LekmodSetHidden( orderID, itemID, bHidden )
+	local key = LekmodItemKey( orderID, itemID );
+	if key == nil then return; end
+	g_LekmodHiddenCache[key] = bHidden;
+	g_LekmodHiddenData.SetValue( key, bHidden and 1 or 0 );
+	OnCityViewUpdate();
+end
+function LekmodHideClick( orderID, itemID ) LekmodSetHidden( orderID, itemID, true ); end
+function LekmodUnhideClick( orderID, itemID ) LekmodSetHidden( orderID, itemID, false ); end
 local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Controls.LekmodQueueStack );
 local g_LekmodDragFrom = nil;
 local g_LekmodQueueGrab = {};	-- queue index -> its "held" tint (LekmodPQgrab / PQgrab)
@@ -3110,6 +3141,7 @@ local function LekmodShowSelection( key, list, pCity )
 	local pPlayer = Players[pCity:GetOwner()];
 	local iCash = pPlayer:GetGold();
 	local iFaithHave = pPlayer:GetFaith();
+	local bHideMode = not g_LekmodSelCollapsed.hidden;
 	for _, e in ipairs( list ) do
 		local inst = im:GetInstance();
 		local itemID = e.item.ID;
@@ -3139,7 +3171,19 @@ local function LekmodShowSelection( key, list, pCity )
 		-- an item with a Faith price but no Gold price keeps an empty Gold slot, so the Faith button always
 		-- sits in the same place (user, 2026-11-29)
 		inst.GoldButton:SetHide( e.gold == nil and e.faith == nil );
-		if e.gold == nil then
+		if bHideMode then
+			inst.GoldButton:SetHide( false );
+			inst.GoldButton:SetDisabled( false );
+			inst.GoldButton:SetAlpha( 1 );
+			inst.GoldButton:SetVoids( e.order, itemID );
+			if key == "hidden" then
+				inst.GoldButton:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PROD_UNHIDE" ) );
+				inst.GoldButton:RegisterCallback( Mouse.eLClick, LekmodUnhideClick );
+			else
+				inst.GoldButton:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PROD_HIDE" ) );
+				inst.GoldButton:RegisterCallback( Mouse.eLClick, LekmodHideClick );
+			end
+		elseif e.gold == nil then
 			inst.GoldButton:SetDisabled( true );
 			inst.GoldButton:SetAlpha( 0 );
 			inst.GoldButton:SetText( "" );
@@ -3151,8 +3195,8 @@ local function LekmodShowSelection( key, list, pCity )
 			-- what is still missing when you can't afford it, as EUI
 			inst.GoldButton:SetText( ( iCash >= e.gold and tostring( e.gold ) or ( "[COLOR_WARNING_TEXT]" .. ( e.gold - iCash ) .. "[ENDCOLOR]" ) ) .. "[ICON_GOLD]" );
 		end
-		inst.FaithButton:SetHide( e.faith == nil );
-		if e.faith ~= nil then
+		inst.FaithButton:SetHide( e.faith == nil or bHideMode );
+		if e.faith ~= nil and not bHideMode then
 			inst.FaithButton:SetDisabled( not e.canFaith );
 			inst.FaithButton:SetAlpha( e.canFaith and 1 or 0.5 );
 			inst.FaithButton:SetVoids( e.order, itemID );
@@ -3160,7 +3204,8 @@ local function LekmodShowSelection( key, list, pCity )
 			inst.FaithButton:SetText( ( iFaithHave >= e.faith and tostring( e.faith ) or ( "[COLOR_WARNING_TEXT]" .. ( e.faith - iFaithHave ) .. "[ENDCOLOR]" ) ) .. "[ICON_PEACE]" );
 		end
 	end
-	g_LekmodSelHeaders[key]:SetHide( #list == 0 );
+	-- the Hidden Items header always shows, so the list can be opened to hide something
+	g_LekmodSelHeaders[key]:SetHide( #list == 0 and key ~= "hidden" );
 	-- header as in the base production window: [-] open, [+] folded
 	g_LekmodSelLabels[key]:SetText( ( g_LekmodSelCollapsed[key] and "[ICON_PLUS] " or "[ICON_MINUS] " ) .. Locale.ConvertTextKey( g_LekmodSelTitles[key] ) );
 	g_LekmodSelStacks[key]:SetHide( #list == 0 or g_LekmodSelCollapsed[key] == true );
@@ -3168,7 +3213,7 @@ local function LekmodShowSelection( key, list, pCity )
 end
 
 local function LekmodUpdateSelection( pCity, queued )
-	local lists = { units = {}, buildings = {}, wonders = {}, other = {} };
+	local lists = { units = {}, buildings = {}, wonders = {}, other = {}, hidden = {} };
 	local o = OrderTypes.ORDER_CONSTRUCT;
 	for item in GameInfo.Buildings() do
 		if not queued[o .. ":" .. item.ID] then
@@ -3196,6 +3241,13 @@ local function LekmodUpdateSelection( pCity, queued )
 		end
 	end
 	for _, key in ipairs( { "units", "buildings", "wonders", "other" } ) do
+		local kept = {};
+		for _, e in ipairs( lists[key] ) do
+			table.insert( LekmodIsHidden( e.order, e.item.ID ) and lists.hidden or kept, e );
+		end
+		lists[key] = kept;
+	end
+	for _, key in ipairs( { "units", "buildings", "wonders", "other", "hidden" } ) do
 		LekmodShowSelection( key, lists[key], pCity );
 	end
 end
@@ -3208,6 +3260,7 @@ Controls.LekmodSelUnitsHeader:RegisterCallback( Mouse.eLClick, function() Lekmod
 Controls.LekmodSelBuildingsHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "buildings" ); end );
 Controls.LekmodSelWondersHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "wonders" ); end );
 Controls.LekmodSelOtherHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "other" ); end );
+Controls.LekmodSelHiddenHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "hidden" ); end );
 
 -- queue: remove, and drag an entry onto another to move it there (EUI's QueueSlider tracks the held mouse button)
 function LekmodQueueRemove( n )

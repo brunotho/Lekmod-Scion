@@ -217,6 +217,11 @@
             <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelOtherLabel"/>
           </Button>
           <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelOtherStack"/>
+          <!-- LEKMOD (New Specs 28, 2026-12-12): items hidden from the list; open = Hide / Unhide buttons on every row -->
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelHiddenHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelHiddenLabel"/>
+          </Button>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelHiddenStack"/>
         </Stack>
       </ScrollPanel>
     </Box>

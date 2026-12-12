@@ -101873,6 +101873,16 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_YIELD_FROM_CITY_STATES">
 			<Text>{1_Num} {2_IconString} from City-States</Text>
 		</Row>
+		<!-- LEKMOD (New Specs 28, 2026-12-12): city screen production list, Hidden Items -->
+		<Row Tag="TXT_KEY_LEKMOD_PROD_HIDDEN_ITEMS">
+			<Text>Hidden Items</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PROD_HIDE">
+			<Text>Hide</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PROD_UNHIDE">
+			<Text>Unhide</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PRODMOD_FUTURE_TECH">
 			<Text>[NEWLINE][ICON_BULLET]Future Tech: {1_Num}%</Text>
 		</Row>
