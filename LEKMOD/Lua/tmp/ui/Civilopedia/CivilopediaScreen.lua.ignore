@@ -197,6 +197,13 @@ if Controls.LekmodChangelogLink ~= nil then
 	end );
 end
 
+-- LEKMOD (New Specs 28, 2026-12-12): the last tab opens the website's bug report form
+if Controls.LekmodReportBugTab ~= nil then
+	Controls.LekmodReportBugTab:RegisterCallback( Mouse.eLClick, function()
+		pcall( function() Steam.ActivateGameOverlayToWebPage( "http://brunotho.github.io/Lekmod-Scion/report.html" ); end );
+	end );
+end
+
 for i = 1, numCategories, 1 do
 	CivilopediaCategory[i] = {};
 	CivilopediaCategory[i].tag = i;

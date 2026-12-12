@@ -101873,6 +101873,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_YIELD_FROM_CITY_STATES">
 			<Text>{1_Num} {2_IconString} from City-States</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_PEDIA_REPORT_BUG">
+			<Text>Report a bug or give feedback[NEWLINE]Opens the form on the website (brunotho.github.io/Lekmod-Scion/report.html) in the Steam overlay.</Text>
+		</Row>
 		<!-- LEKMOD (New Specs 28, 2026-12-12): city screen production list, Hidden Items -->
 		<Row Tag="TXT_KEY_LEKMOD_PROD_HIDDEN_ITEMS">
 			<Text>Hidden Items</Text>

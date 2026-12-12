@@ -304,3 +304,19 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
   .lines li { display: block; }
   .kind { margin-right: 4px; line-height: inherit; }
 }
+
+/* Report a bug (report.html, New Specs 28): Web3Forms form, sent by site.js without leaving the page */
+.report-form { display: flex; flex-direction: column; gap: 14px; font-family: var(--ui-font); }
+.report-kind { border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; display: flex; gap: 24px; flex-wrap: wrap; }
+.report-kind legend { color: var(--muted); padding: 0 6px; }
+.report-kind label { cursor: pointer; }
+.report-text-label { color: var(--muted); }
+.report-form textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--card); color: var(--text); font: inherit; resize: vertical; }
+.report-form textarea:focus { outline: none; border-color: var(--accent); }
+.report-form .button { align-self: flex-start; background: none; cursor: pointer; }
+.report-form .button:hover { background: var(--accent); color: var(--card); }
+.report-form .button:disabled { opacity: 0.5; cursor: default; }
+.report-trap { display: none; }
+.report-status { margin: 0; }
+.report-status.error { color: var(--removed); }

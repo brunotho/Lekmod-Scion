@@ -44,7 +44,11 @@ module Helpers
   MORE_PAGES = [
     ["history.html", "History"],
     ["credits.html", "Credits"],
+    ["report.html", "Report a bug"],
   ].freeze
+  # Web3Forms access key of the bug report form (report.html; it e-mails the reports). Public by design: it can only
+  # send to the address it was made for.
+  WEB3FORMS_KEY = "WEB3FORMS_ACCESS_KEY_HERE".freeze
 
   # Sections whose cards are listed one by one in the contents column, without sub-headings in the page
   # (user, 2026-11-30: World Congress)
@@ -340,6 +344,8 @@ write_page(out, "history.html", "History",
            page_class: "with-sidebar")
 write_page(out, "install.html", "Installation", render("install"))
 write_page(out, "credits.html", "Credits", render("credits"))
+# bug reports and feedback (New Specs 28, user 2026-12-12); the in-game Civilopedia opens this page too
+write_page(out, "report.html", "Report a bug", render("report", web3forms_key: Helpers::WEB3FORMS_KEY, version: default_patch.version.to_s))
 # old pages (links in chats and forums) lead to their new place
 { "civs.html" => "civilopedia.html#civilizations", "policies.html" => "civilopedia.html#policies",
   "map.html" => "patch-1.html#map" }.each do |file, target|

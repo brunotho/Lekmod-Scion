@@ -112,7 +112,7 @@ from the sources, so it can be run any number of times (nothing gets shifted or 
   templates directly; our replacements are plain square textures in a 1x1 atlas (`Missions.IconAtlas`).
 
 ## Civilopedia tabs
-- Sources: `civilopedia/` (2026-10-23: `nq_silver_letters_v2.png`, silver-white "NQ" letters on transparency, 1254 px; the NQ tab. The first, gold version is in `old/`).
+- Sources: `civilopedia/` (2026-10-23: `nq_silver_letters_v2.png`, silver-white "NQ" letters on transparency, 1254 px; the NQ tab. The first, gold version is in `old/`). 2026-12-12: `bug_silver_letters_v1.png` (the user's "Bug" letters, 1774x887 on transparency): the Report a bug tab `LekmodPediaTabBug` (not a category: it opens the website form; its 256 px page picture isn't used and isn't kept).
   `reference_tab_row_2026-10-22.png`: the user's in-game screenshot of the tab row at 1:1 scale, the template for the tab.
 - `python art_sources/tools/build_pedia_tab.py <source> <name> [--preview out.png]`: a 64x256 sheet of 46x50 tab frames
   stacked at 50 px steps (normal, mouseover = the selected tab, pressed, disabled), uncompressed, plus `<name>256.dds` (the

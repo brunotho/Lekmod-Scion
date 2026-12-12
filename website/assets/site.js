@@ -290,3 +290,37 @@
     $$(".more-menu[open]").forEach(function (d) { if (!d.contains(e.target)) d.removeAttribute("open"); });
   });
 })();
+
+// Report a bug (report.html): send the form to Web3Forms in the background and say whether it arrived
+(function () {
+  var form = document.getElementById("report-form");
+  if (!form) return;
+  var status = form.querySelector(".report-status");
+  var button = form.querySelector("button[type=submit]");
+  function say(text, isError) {
+    status.textContent = text;
+    status.hidden = false;
+    status.classList.toggle("error", !!isError);
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (/HERE$/.test(form.dataset.key || "")) {
+      say("The form isn't connected yet. Please try again later.", true);
+      return;
+    }
+    button.disabled = true;
+    say("Sending...");
+    fetch(form.action, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && data.success) {
+          form.reset();
+          say("Thank you! Your report was sent.");
+        } else {
+          say("Sending failed: " + ((data && data.message) || "unknown error") + ". Please try again.", true);
+        }
+      })
+      .catch(function () { say("Sending failed (no connection?). Please try again.", true); })
+      .then(function () { button.disabled = false; });
+  });
+})();
