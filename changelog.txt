@@ -2875,6 +2875,7 @@ Patch: 1
 - Now: only the World Ideology proposal can make you switch ideology
 - Now: Tourism toward other civs keeps fractions until the end, so small amounts and modifiers don't get rounded away
 - Removed: dissidents (public opinion unhappiness from ideologies), other civs' influence pushing you to switch ideology, and the +25% Tourism each from open borders, trade routes and diplomats
+- Removed: Cuba's 50% less Unhappiness from Ideology pressure (also while Charter of Civil Liberties brings public opinion back)
 - DLL: LEKMOD_NO_PUBLIC_OPINION, LEKMOD_INFLUENCE_COMBAT_BONUS, LEKMOD_TOURISM_DECIMALS
 
 GREAT WORK BUILDINGS (BUILDING_AMPHITHEATER, BUILDING_OPERA_HOUSE, BUILDING_MUSEUM, BUILDING_BROADCAST_TOWER)
@@ -4524,6 +4525,7 @@ Patch: 3
   | costs 100 · 1 Gold maintenance[NEWLINE]Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.
 - DLL: Buildings.GreatWorkFilledTourismModifier
 - DLL: Traits.LekmodUnhappinessCap; old UA Lua (Lekmod_cuba.lua) no longer registered
+- Dev: (user, 2026-12-12) the ideology pressure part is gone in every patch (patches 1-2: patches/data_upto2_cuba.xml and split_texts.py); the UA text above updates with the next release
 - DLL: CvCity::addResourceLocally never places a resource on a city tile, stays within 3 tiles and prefers a fitting tile next to the city (LEKMOD_POST_CHANGES); also used for relocated hidden resources
 
 AKSUM (CIVILIZATION_AKSUM)

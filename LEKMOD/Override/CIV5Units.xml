@@ -286745,11 +286745,11 @@
 			<Set LekmodGoldModifierAtPeace="-25"/>
 		</Update>
 	</Traits>
-	<!-- Cuba (new UA): unaffected by ideological pressure, acts at most 9 unhappy, one Tobacco near the capital -->
+	<!-- Cuba (new UA): acts at most 9 unhappy, one Tobacco near the capital -->
 	<Traits>
 		<Update>
 			<Where Type="TRAIT_UC_BATISTA"/>
-			<Set IdeologyPressureUnhappinessModifier="-100" LekmodUnhappinessCap="9"/>
+			<Set IdeologyPressureUnhappinessModifier="0" LekmodUnhappinessCap="9"/>
 		</Update>
 	</Traits>
 	<Trait_FreeResourceCities>

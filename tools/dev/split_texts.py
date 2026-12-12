@@ -66,6 +66,13 @@ def main():
     for p in (1, 2, 3):
         out[p]["TXT_KEY_POLICY_DISCIPLINE_HELP"] = disc.replace(
             xp, "All non-air military units get the [COLOR_POSITIVE_TEXT]Discipline[ENDCOLOR] promotion (+50% Experience).")
+    # patches 1-2: Cuba's v35.4 UA without its Ideology pressure sentence (patches/data_upto2_cuba.xml; user, 2026-12-12)
+    cuba = old_texts["TXT_KEY_TRAIT_CL_UC_REVOLUTION"]
+    ideo = " Receive 50% less [ICON_HAPPINESS_4] Unhappiness from Ideology pressure."
+    if ideo not in cuba:
+        raise SystemExit("TXT_KEY_TRAIT_CL_UC_REVOLUTION (v35.4): the Ideology pressure sentence was not found")
+    for p in (1, 2):
+        out[p]["TXT_KEY_TRAIT_CL_UC_REVOLUTION"] = cuba.replace(ideo, "").strip()
     for p, rows in out.items():
         body = "".join('\t\t<Replace Tag="%s">\n\t\t\t<Text>%s</Text>\n\t\t</Replace>\n' % (t, pl.esc(x)) for t, x in sorted(rows.items()))
         open(os.path.join(pl.LAYER_DIR, "texts_patch%d.xml" % p), "w", encoding="utf-8", newline="\n").write(

@@ -1,0 +1,9 @@
+<!-- HAND-WRITTEN, appended to the builds of patches 1-2 by tools/dev/patch_layers.py.
+     2026-12-12 (user): Cuba's v35.4 UA loses its 50% less Unhappiness from Ideology pressure already in patch 1
+     (the tourism rules rework); the rest of the v35.4 UA stays until Cuba's patch 3. Tooltip: tools/dev/split_texts.py. -->
+	<Traits>
+		<Update>
+			<Where Type="TRAIT_UC_BATISTA"/>
+			<Set IdeologyPressureUnhappinessModifier="0"/>
+		</Update>
+	</Traits>

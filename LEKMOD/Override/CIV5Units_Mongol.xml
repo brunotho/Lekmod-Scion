@@ -147723,7 +147723,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The [ICON_CAPITAL] Capital receives +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production, +2 [ICON_GOLD] Gold, +2 [ICON_RESEARCH] Science, +2 [ICON_CULTURE] Culture, and +2 [ICON_PEACE] Faith upon the discovery of [ICON_TECH_DRAMA] [COLOR_CYAN]Drama and Poetry[ENDCOLOR], and +1 of those yields for every Era you advance to after the Classical Era.[NEWLINE][NEWLINE]Units trained in a city next to a mountain start with Altitude Training.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_CL_UC_REVOLUTION">
-			<Text>Unaffected by [ICON_HAPPINESS_4] Unhappiness from Ideology pressure.[NEWLINE]Unhappiness never acts worse than 9 (the penalties stop growing there; the shown number is real).[NEWLINE][NEWLINE]One [ICON_RES_TOBACCO] Tobacco appears near the [ICON_CAPITAL] Capital when it is founded.</Text>
+			<Text>Unhappiness never acts worse than 9 (the penalties stop growing there; the shown number is real).[NEWLINE][NEWLINE]One [ICON_RES_TOBACCO] Tobacco appears near the [ICON_CAPITAL] Capital when it is founded.</Text>
 		</Replace>
 		<!-- Phase 6 C++ batch D -->
 		<Row Tag="TXT_KEY_BUILDING_LEKMOD_AUSTRALIA_UB_HELP">
