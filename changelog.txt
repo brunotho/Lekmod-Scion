@@ -1454,7 +1454,8 @@ DEMOGRAPHICS SCREEN (TURN END)
 ------------------------------
 Tags: bugfix, ui
 Patch: 1
-- Fixed: opening Demographics after ending your turn cancelled the turn end. The screen sent a hidden network message (a replay statistic counting how often it is opened), and any network message un-ends a finished turn
+- Fixed: opening Demographics after ending your turn no longer cancels the turn end
+- Dev: the screen sent a hidden network message (a replay statistic counting how often it is opened), and any network message un-ends a finished turn
 - Dev: Demographics.lua (template Replays): LekmodCountDemographicsOpened skips Network.SendGiftUnit(-1, -8) once Network.HasSentNetTurnComplete(); the open count misses those openings
 
 LOBBY: DEFAULT DIFFICULTY
