@@ -622,6 +622,13 @@ Patch: 1
 - Changed: a captured Great Prophet (including Tibet's Dalai Lama) is destroyed instead of changing sides
 - Dev: removed Capture=UNITCLASS_PROPHET from UNIT_PROPHET, UNIT_FAKEPROPHET, UNIT_MABA, UNIT_DALAILAMA. Missionaries can still be captured.
 
+RELIGIOUS PRESSURE IN CAPTURED CITIES
+-------------------------------------
+Tags: religion
+Patch: 4
+- Changed: a captured city keeps its religious mix, but its religious pressure shrinks with the population the capture cost, so Missionaries and Prophets convert as many citizens there as in any other city of its size (before, a captured city that lost half its population needed about twice as many spreads)
+- DLL: LEKMOD_CAPTURE_SCALES_PRESSURE: CvPlayer::acquireCity (conquest only, LekmodPatchLevel() >= 4) calls CvCityReligions::LekmodScalePressure(new pop, old pop) after copying the old city's religion status; v35.4 copied the full pressure table while the population dropped
+
 NAVAL ZONE OF CONTROL (ZOC)
 ---------------------------
 Tags: game mechanics, naval, movement

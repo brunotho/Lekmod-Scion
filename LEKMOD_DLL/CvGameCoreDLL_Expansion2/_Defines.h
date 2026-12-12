@@ -1736,6 +1736,10 @@ Diversify Spain and Australia's NW Discovery bonus
 // Beliefs.WLTKDAtPopulation: a city with the belief that grows to that size starts We Love the King Day (Goddess of Love)
 // Traits.FasterAlongRiver from patch 3 (Songhai): only the river crossing stops ending movement; river tiles cost their terrain
 #define LEKMOD_SPECS_2026_12_12
+// Patch 4 (user, 2026-12-12): a captured city keeps its religious mix, but every religion's pressure shrinks with the
+// population the capture cost (CvCityReligions::LekmodScalePressure), so a Missionary converts as many citizens there as in
+// any other city of its size (before, the old pressure stayed and a halved city needed about twice as many spreads).
+#define LEKMOD_CAPTURE_SCALES_PRESSURE
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
 // ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
 // religion are never offered again. Pending pantheon, founding, enhancing and reformation picks no longer block the end of the

@@ -3112,6 +3112,10 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift, bool bP
 
 	pNewCity->SetJONSCultureLevel(iOldCultureLevel);
 	pNewCity->GetCityReligions()->Copy(&tempReligions);
+#ifdef LEKMOD_CAPTURE_SCALES_PRESSURE
+	if (bConquest && LekmodPatchLevel() >= 4 && iOldPopulation > 0 && iPopulation < iOldPopulation)
+		pNewCity->GetCityReligions()->LekmodScalePressure(iPopulation, iOldPopulation);
+#endif
 	pNewCity->GetCityReligions()->RemoveFormerPantheon();
 
 	if(bCapital)

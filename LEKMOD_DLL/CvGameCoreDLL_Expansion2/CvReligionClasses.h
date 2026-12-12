@@ -417,6 +417,10 @@ public:
 	bool LekmodIsExtraPantheon(BeliefTypes eBelief);
 	void LekmodGetExtraPantheons(std::vector<BeliefTypes>& aeBeliefs);
 #endif
+#ifdef LEKMOD_CAPTURE_SCALES_PRESSURE
+	// every religion's pressure x iNumerator / iDenominator (followers keep their shares)
+	void LekmodScalePressure(int iNumerator, int iDenominator);
+#endif
 	bool HasPaidAdoptionBonus() const
 	{
 		return m_bHasPaidAdoptionBonus;

@@ -3484,6 +3484,21 @@ void CvCityReligions::Copy(CvCityReligions* pOldCity)
 	}
 }
 
+#ifdef LEKMOD_CAPTURE_SCALES_PRESSURE
+/// Scale every religion's pressure (after a capture shrank the city); followers are recomputed from the new totals
+void CvCityReligions::LekmodScalePressure(int iNumerator, int iDenominator)
+{
+	if (iDenominator <= 0 || iNumerator >= iDenominator || iNumerator < 0)
+		return;
+	ReligionTypes eOldMajority = GetReligiousMajority();
+	for (ReligionInCityList::iterator it = m_ReligionStatus.begin(); it != m_ReligionStatus.end(); ++it)
+	{
+		it->m_iPressure = (int)((long long)it->m_iPressure * iNumerator / iDenominator);
+	}
+	RecomputeFollowers(FOLLOWER_CHANGE_CONQUEST, eOldMajority);
+}
+
+#endif
 /// How many citizens here are following this religion?
 #ifdef AUI_CONSTIFY
 int CvCityReligions::GetNumFollowers(ReligionTypes eReligion) const
