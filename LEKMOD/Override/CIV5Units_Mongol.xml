@@ -116736,7 +116736,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]+10% Combat Bonus to all [COLOR_POSITIVE_TEXT]Military Units[ENDCOLOR] and each gain an extra 10 HP when healing.
+				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]+5% [ICON_STRENGTH] Combat Strength for all military units.[NEWLINE]Military units heal 10 more HP per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_TEXT"> 
@@ -122430,7 +122430,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ELITE_FORCES_HELP"> 
 			<Text>
-				+10% Combat damage and gain an extra 5 HP when healing.
+				+5% [ICON_STRENGTH] Combat Strength.[NEWLINE]Heals 10 more HP per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_EMBARKATION"> 
