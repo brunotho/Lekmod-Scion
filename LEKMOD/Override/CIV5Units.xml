@@ -30876,6 +30876,7 @@
 		<Column name="StarvationCapitalPlots" type="integer" default="0"/> <!-- LEKMOD: the capital claims tiles when another city with the belief starves -->
 		<Column name="FirstGrowthBuildingClass" type="text" default="NULL"/> <!-- LEKMOD: a city reaching 2 citizens drops back to 1 and gets this building (once) -->
 		<Column name="FirstGrowthFaith" type="integer" default="0"/> <!-- LEKMOD: Faith for that -->
+		<Column name="WLTKDAtPopulation" type="integer" default="0"/> <!-- LEKMOD: growing to this size starts We Love the King Day -->
 		<Column name="NoProphetSpawn" type="boolean" default="false"/> <!-- LEKMOD: Great Prophets no longer spawn from Faith -->
 		<Column name="ExtraSpyEra" type="text" default="NULL"/> <!-- LEKMOD: one more spy when the founder reaches this era -->
 		<Column name="InvisibleMissionaries" type="boolean" default="false"/> <!-- LEKMOD: missionaries hidden like submarines -->
@@ -293865,4 +293866,96 @@
 			<Set Cost="299"/>
 		</Update>
 	</Units>
+	<!-- LEKMOD: New Specs 28 (user, 2026-12-12), religion: City of God and Starlight Guidance removed; Unity of the Prophets,
+	     The Hungering Throne, Charter of Settlement, Goddess of Love; follower yields and faith buildings cleaned up -->
+	<Beliefs>
+		<Delete Type="BELIEF_CITY_OF_GOD"/>
+		<Delete Type="BELIEF_STARLIGHT"/>
+		<Update>
+			<Where Type="BELIEF_LEKMOD_HUNGERING_THRONE"/>
+			<Set StarvationCapitalPlots="0"/>
+		</Update>
+		<Update>
+			<Where Type="BELIEF_LEKMOD_CHARTER"/>
+			<Set OnAdoptCulture="120" OnAdoptGold="120"/>
+		</Update>
+		<Update>
+			<Where Type="BELIEF_LOVE"/>
+			<Set WLTKDAtPopulation="5"/>
+		</Update>
+	</Beliefs>
+	<Belief_ImprovementYieldChanges>
+		<Delete BeliefType="BELIEF_CITY_OF_GOD"/>
+		<Update>
+			<Where BeliefType="BELIEF_UNITY_OF_PROPHETS" YieldType="YIELD_FAITH"/>
+			<Set Yield="3"/>
+		</Update>
+		<Update>
+			<Where BeliefType="BELIEF_UNITY_OF_PROPHETS" YieldType="YIELD_PRODUCTION"/>
+			<Set Yield="3"/>
+		</Update>
+	</Belief_ImprovementYieldChanges>
+	<Belief_BuildingClassHappiness>
+		<Delete BeliefType="BELIEF_STARLIGHT"/>
+	</Belief_BuildingClassHappiness>
+	<Belief_BuildingClassYieldChanges>
+		<Delete BeliefType="BELIEF_STARLIGHT"/>
+		<Delete BeliefType="BELIEF_REFINED_CRAFTS" YieldType="YIELD_FAITH"/>
+		<Update>
+			<Where BeliefType="BELIEF_REFINED_CRAFTS" YieldType="YIELD_GOLD"/>
+			<Set YieldChange="3"/>
+		</Update>
+		<Update>
+			<Where BeliefType="BELIEF_REFINED_CRAFTS" YieldType="YIELD_CULTURE"/>
+			<Set YieldChange="2"/>
+		</Update>
+		<Delete BeliefType="BELIEF_LITURGICAL_DRAMA" YieldType="YIELD_GOLD"/>
+		<Delete BeliefType="BELIEF_SANCTIFIED_INNOVATIONS" YieldType="YIELD_FAITH"/>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_FAITH</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+		<Row>
+			<BeliefType>BELIEF_UNITY_OF_PROPHETS</BeliefType>
+			<BuildingClassType>BUILDINGCLASS_GRAND_TEMPLE</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>3</YieldChange>
+		</Row>
+	</Belief_BuildingClassYieldChanges>
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_GURDWARA"/>
+			<Set FaithCost="254"/>
+		</Update>
+		<Update>
+			<Where Type="BUILDING_VIHARA"/>
+			<Set FaithCost="180" Happiness="0"/>
+		</Update>
+		<Update>
+			<!-- 220 Faith at quick speed, as its belief text says (330 gave 221) -->
+			<Where Type="BUILDING_LEKMOD_SANCTUARY"/>
+			<Set FaithCost="329"/>
+		</Update>
+	</Buildings>
+	<Building_YieldChanges>
+		<Delete BuildingType="BUILDING_PAGODA" YieldType="YIELD_FAITH"/>
+		<Update>
+			<Where BuildingType="BUILDING_PAGODA" YieldType="YIELD_CULTURE"/>
+			<Set Yield="2"/>
+		</Update>
+		<Delete BuildingType="BUILDING_SYNAGOGUE" YieldType="YIELD_CULTURE"/>
+		<Update>
+			<Where BuildingType="BUILDING_SYNAGOGUE" YieldType="YIELD_FAITH"/>
+			<Set Yield="3"/>
+		</Update>
+		<Delete BuildingType="BUILDING_GURDWARA" YieldType="YIELD_CULTURE"/>
+		<Delete BuildingType="BUILDING_VIHARA" YieldType="YIELD_FAITH"/>
+		<Row>
+			<BuildingType>BUILDING_VIHARA</BuildingType>
+			<YieldType>YIELD_FOOD</YieldType>
+			<Yield>2</Yield>
+		</Row>
+	</Building_YieldChanges>
 </GameData>

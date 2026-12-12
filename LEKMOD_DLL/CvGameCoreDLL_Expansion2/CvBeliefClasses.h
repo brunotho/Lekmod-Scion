@@ -115,6 +115,7 @@ public:
 	int GetStarvationCapitalPlots() const { return m_iLekmodStarvationCapitalPlots; }
 	int GetFirstGrowthBuildingClass() const { return m_iLekmodFirstGrowthBuildingClass; }
 	int GetFirstGrowthFaith() const { return m_iLekmodFirstGrowthFaith; }
+	int GetWLTKDAtPopulation() const { return m_iLekmodWLTKDAtPopulation; }
 	bool IsNoProphetSpawn() const { return m_bLekmodNoProphetSpawn; }
 	int GetExtraSpyEra() const { return m_iLekmodExtraSpyEra; }
 	bool IsInvisibleMissionaries() const { return m_bLekmodInvisibleMissionaries; }
@@ -366,6 +367,7 @@ protected:
 	int m_iLekmodStarvationCapitalPlots;
 	int m_iLekmodFirstGrowthBuildingClass;
 	int m_iLekmodFirstGrowthFaith;
+	int m_iLekmodWLTKDAtPopulation;
 	bool m_bLekmodNoProphetSpawn;
 	int m_iLekmodExtraSpyEra;
 	bool m_bLekmodInvisibleMissionaries;

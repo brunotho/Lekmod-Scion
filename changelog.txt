@@ -2384,13 +2384,14 @@ Patch: 3
 - DLL: LEKMOD_BUILDING_OBSOLETE_NO_CONSTRUCT (Buildings.ObsoleteTech blocks construction)
 - Dev: icon sources in art_sources/buildings/uranium_mapping_project (user art via the Notion page "ART FOR CLAUDE")
 
-REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART)
--------------------------------------------------------------------------------------------------------------------------------------
+REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART, BELIEF_STARLIGHT, BELIEF_CITY_OF_GOD)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Tags: religion
 Patch: 4
 - Removed: beliefs Devout Performers and Religious Art
-- Removed: pantheons Spirit Trees, Goddess of Protection and Goddess of Festivals
+- Removed: pantheons Goddess of Festivals, Goddess of Protection, Spirit Trees and Starlight Guidance (+1 Happiness, +1 Culture and +1 Faith from Lighthouses)
 - Removed: founder belief Promised Land
+- Removed: Reformation belief City of God (a free Settler; +2 Food and +1 Science from Holy Sites)
 - Note: Initiation Rites was already gone in v35.4 (only its text was left)
 
 GOD OF THE SEA (BELIEF_GOD_SEA)
@@ -2420,7 +2421,7 @@ DIVINE JUDGEMENT (BELIEF_DIVINE_JUDGEMENT)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+2 Faith from Barracks. +3 Happiness from the Palace.
++3 Happiness from the Palace. +2 Faith from Barracks.
 - Removed: no more Faith from Courthouses
 
 EARTH MOTHER (BELIEF_EARTH_MOTHER)
@@ -2431,12 +2432,21 @@ Patch: 4
 +2 Faith from Iron. +1 Faith from Mines on a resource.
 - Changed: was +1 Faith from Iron and +1 Faith from every Mine
 
+GODDESS OF LOVE (BELIEF_LOVE)
+-----------------------------
+Tags: religion
+Subsection: Pantheons
+Patch: 4
++1 Happiness in cities with 3 or more Population; a city that grows to 5 Population starts We Love the King Day.
+- Added: a city that grows to 5 Population starts We Love the King Day
+- DLL: Beliefs.WLTKDAtPopulation (LEKMOD_SPECS_2026_12_12, CvCity::LekmodOnGrowth); the usual We Love the King Day length, longer only if one is already running
+
 GODDESS OF THE FIELDS (BELIEF_WIND)
 -----------------------------------
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+2 Faith from Cotton, Tea and Coffee.
++2 Faith from Coffee, Cotton and Tea.
 - Changed: no longer on Sugar
 
 KIN FORGED IN BLOOD (NEW) (BELIEF_LEKMOD_KIN_BLOOD)
@@ -2452,7 +2462,7 @@ MANGROVE MYSTERIES (NEW) (BELIEF_LEKMOD_MANGROVE)
 Tags: religion
 Subsection: Pantheons
 Patch: 2
-+1 Faith from Forests and Fish; Coral, Pearls and Atolls next to a city and a Forest yield +1 Production and +2 Science.
++1 Faith from Fish and Forests; Atolls, Coral and Pearls next to a city and a Forest yield +1 Production and +2 Science.
 
 MIDAS TOUCH (NEW) (BELIEF_LEKMOD_MIDAS_TOUCH)
 ---------------------------------------------
@@ -2466,7 +2476,7 @@ MYSTIC RITUALS (BELIEF_MYSTIC_RITUALS)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+1 Food and +1 Culture from Silk, Dyes, Perfume, Tobacco and Incense.
++1 Culture and +1 Food from Dyes, Incense, Perfume, Silk and Tobacco.
 - Changed: Incense also gives +1 Food and +1 Culture
 
 NECTAR OF THE GODS (NEW) (BELIEF_LEKMOD_NECTAR_GODS)
@@ -2474,7 +2484,7 @@ NECTAR OF THE GODS (NEW) (BELIEF_LEKMOD_NECTAR_GODS)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+1 Food and +1 Gold from Wine, Sugar, Spices and Cocoa.
++1 Food and +1 Gold from Cocoa, Spices, Sugar and Wine.
 
 MESSENGER OF THE GODS (BELIEF_MESSENGER_GODS)
 ---------------------------------------------
@@ -2498,7 +2508,7 @@ OFFERING OF PLENTY (NEW) (BELIEF_LEKMOD_OFFERING_PLENTY)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+1 Culture and +1 Faith from Fish, Wheat, Granaries and Lighthouses; Granaries and Lighthouses -1 Food.
++1 Culture and +1 Faith from Fish, Granaries, Lighthouses and Wheat; Granaries and Lighthouses -1 Food.
 
 PILLARS OF HEAVEN (NEW) (BELIEF_LEKMOD_PILLARS_HEAVEN)
 ------------------------------------------------------
@@ -2512,7 +2522,7 @@ RELIGIOUS IDOLS (BELIEF_FORMAL_LITURGY)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+2 Culture from Copper, Silver and Gold.
++2 Culture from Copper, Gold and Silver.
 - Changed: was +1 Faith and +1 Culture
 
 RITE OF THE FIRST-BORN (NEW) (BELIEF_LEKMOD_FIRST_BORN)
@@ -2520,14 +2530,14 @@ RITE OF THE FIRST-BORN (NEW) (BELIEF_LEKMOD_FIRST_BORN)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-When a city first grows to 2 citizens it drops back to 1, you gain 20 Faith, and the city gets a Rite of the First-Born building (+1 Production, +1 Culture, listed in the city screen, kept on capture).
+When a city first grows to 2 citizens it drops back to 1, you gain 20 Faith, and the city gets a Rite of the First-Born building (+1 Culture, +1 Production, listed in the city screen, kept on capture).
 
 RITUAL SACRIFICE (BELIEF_RITUAL_SACRIFICE)
 ------------------------------------------
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+1 Gold, +1 Faith and +1 Culture from Ivory, Furs and Truffles.
++1 Culture, +1 Faith and +1 Gold from Furs, Ivory and Truffles.
 - Changed: was +2 Culture and +1 Gold
 
 SACRED CRAFTWORK (NEW) (BELIEF_LEKMOD_SACRED_CRAFTWORK)
@@ -2535,14 +2545,14 @@ SACRED CRAFTWORK (NEW) (BELIEF_LEKMOD_SACRED_CRAFTWORK)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+1 Production and +1 Culture from Hardwood; +1 Faith from Forests, Coral and Pearls.
++1 Culture and +1 Production from Hardwood; +1 Faith from Coral, Forests and Pearls.
 
 SALT AND STARS (NEW) (BELIEF_LEKMOD_SALT_STARS)
 -----------------------------------------------
 Tags: religion
 Subsection: Pantheons
 Patch: 2
-+2 Production from Salt; +1 Faith from Fish, Whales, Coral, Pearls and Crabs; embarked units have +1 sight.
++2 Production from Salt; +1 Faith from Coral, Crabs, Fish, Pearls and Whales; embarked units have +1 sight.
 
 SEAFOOD RITUALS (BELIEF_SEAFOOD)
 --------------------------------
@@ -2564,7 +2574,7 @@ TEARS OF THE GODS (BELIEF_TEARS_OF_NOOBS)
 Tags: religion
 Subsection: Pantheons
 Patch: 2
-+1 Faith and +2 Gold from Gems, Amber, Lapis Lazuli, Jade and Pearls.
++1 Faith and +2 Gold from Amber, Gems, Jade, Lapis Lazuli and Pearls.
 - Changed: Pearls also give +1 Faith and +2 Gold
 
 THE HUNGERING THRONE (NEW) (BELIEF_LEKMOD_HUNGERING_THRONE)
@@ -2572,7 +2582,7 @@ THE HUNGERING THRONE (NEW) (BELIEF_LEKMOD_HUNGERING_THRONE)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-Cities other than the capital -1 Food; the capital's tile gets +1 Production, +1 Science and +1 Faith per other city with the pantheon; when such a city starves, the capital claims 2 tiles.
+Cities other than the capital -1 Food; the capital's tile gets +1 Faith, +1 Production and +1 Science per other city with the pantheon.
 
 THE TIDE'S CALLING (NEW) (BELIEF_LEKMOD_TIDES_CALLING)
 ------------------------------------------------------
@@ -2586,7 +2596,7 @@ CHARTER OF SETTLEMENT (NEW) (BELIEF_LEKMOD_CHARTER)
 Tags: religion
 Subsection: Founder beliefs
 Patch: 4
-When adopted +150 Culture, +150 Gold and every city claims 2 tiles.
+When adopted +120 Culture, +120 Gold and every city claims 2 tiles.
 
 SALAT (BELIEF_SALATT)
 ---------------------
@@ -2604,12 +2614,65 @@ Patch: 4
 +3 Culture from Temples. Finishing the Grand Temple gives a free Great Musician.
 - Added: finishing the Grand Temple gives a free Great Musician
 
+FOLLOWERS OF THE REFINED CRAFTS (BELIEF_REFINED_CRAFTS)
+-------------------------------------------------------
+Tags: religion
+Subsection: Follower beliefs
+Patch: 4
++2 Culture and +3 Gold from Breweries, Censer Makers, Gem Cutters, Groceries, Mints and Textile Mills.
+- Changed: was +1 Culture, +2 Faith and +2 Gold
+
+LITURGICAL DRAMA (BELIEF_LITURGICAL_DRAMA)
+------------------------------------------
+Tags: religion
+Subsection: Follower beliefs
+Patch: 4
++1 Culture and +2 Faith from Amphitheaters and Opera Houses.
+- Removed: +1 Gold
+
+GURDWARAS (BELIEF_GURDWARAS)
+----------------------------
+Tags: religion, buildings
+Subsection: Follower beliefs
+Patch: 4
+Buy Gurdwaras with 170 Faith (+1 Happiness; each religion in the city adds +2 Faith and +2 Science).
+- Changed: cost 170 Faith (was 180)
+- Removed: +1 Culture
+
+PAGODAS (BELIEF_PAGODAS)
+------------------------
+Tags: religion, buildings
+Subsection: Follower beliefs
+Patch: 4
+Buy Pagodas with 134 Faith (+1 Happiness, +2 Culture; 10% of Food is kept after a city grows).
+- Changed: +2 Culture (was +1)
+- Removed: +2 Faith
+
+SYNAGOGUES (BELIEF_SYNAGOGUES)
+------------------------------
+Tags: religion, buildings
+Subsection: Follower beliefs
+Patch: 4
+Buy Synagogues with 134 Faith (+3 Faith, +1 Production; +15% Production when constructing buildings).
+- Changed: +3 Faith (was +2)
+- Removed: +1 Culture
+
+VIHARAS (BELIEF_VIHARAS)
+------------------------
+Tags: religion, buildings
+Subsection: Follower beliefs
+Patch: 4
+Buy Viharas with 120 Faith (+2 Food; +15% Gold; +1 Merchant slot).
+- Changed: cost 120 Faith (was 100)
+- Added: +2 Food
+- Removed: +1 Happiness and +1 Faith
+
 PEACE GARDENS (BELIEF_PEACE_GARDENZ)
 ------------------------------------
 Tags: religion
 Subsection: Follower beliefs
 Patch: 4
-+2 Food and +2 Culture from Gardens.
++2 Culture and +2 Food from Gardens.
 - Changed: was +1 Happiness from Gardens, +2 Gold and +1 Production from Water Mills
 
 RELIGIOUS CENTER (BELIEF_RELIGIOUS_CENTER)
@@ -2625,7 +2688,7 @@ SACRED WATERS (BELIEF_SACRED_WATERS)
 Tags: religion
 Subsection: Follower beliefs
 Patch: 4
-+2 Faith and +2 Gold from Water Mills and Gardens.
++2 Faith and +2 Gold from Gardens and Water Mills.
 - Changed: was +1 Happiness in river cities, +2 Faith and +1 Food from Gardens
 
 SANCTUARIES (NEW) (BELIEF_LEKMOD_SANCTUARY)
@@ -2640,14 +2703,14 @@ STUPAS (NEW) (BELIEF_LEKMOD_STUPA)
 Tags: religion, buildings
 Subsection: Follower beliefs
 Patch: 4
-Buy Stupas with 100 Faith (+2 Food, +1 Happiness).
+Buy Stupas with 100 Faith (+1 Happiness, +2 Food).
 
 ZAMZAM (NEW) (BELIEF_LEKMOD_ZAMZAM)
 -----------------------------------
 Tags: religion
 Subsection: Follower beliefs
 Patch: 4
-+2 Food and +2 Faith in cities without fresh water.
++2 Faith and +2 Food in cities without fresh water.
 
 JUST WAR (BELIEF_JUST_WAR)
 --------------------------
@@ -2671,15 +2734,25 @@ PILGRIMAGE (BELIEF_PILGRIMAGE)
 Tags: religion
 Subsection: Enhancer beliefs
 Patch: 4
-+3 Faith and +3 Culture from every foreign city following your religion.
++3 Culture and +3 Faith from every foreign city following your religion.
 - Changed: Faith was +4
+
+SANCTIFIED INNOVATIONS (BELIEF_SANCTIFIED_INNOVATIONS)
+------------------------------------------------------
+Tags: religion
+Subsection: Enhancer beliefs
+Patch: 4
++1 Production and +1 Science from National Wonders; National Wonders can be bought with Faith.
+- Removed: +1 Faith from National Wonders
 
 UNITY OF THE PROPHETS (BELIEF_UNITY_OF_PROPHETS)
 ------------------------------------------------
 Tags: religion
 Subsection: Enhancer beliefs
 Patch: 4
-+4 Faith and +2 Production from Holy Sites.
++3 Faith and +3 Production from Holy Sites and the Grand Temple.
+- Changed: Holy Sites +3 Faith and +3 Production (was +4 Faith and +2 Production)
+- Added: +3 Faith and +3 Production from the Grand Temple (Lithuania's Vilnius counts, Krivis holy sites don't)
 - Changed: Inquisitors and Great Prophets remove this religion fully again (was only half)
 
 XIAN (NEW) (BELIEF_LEKMOD_XIAN)
@@ -2694,8 +2767,8 @@ JESUIT EDUCATION (BELIEF_JESUIT_EDUCATION)
 Tags: religion
 Subsection: Reformation beliefs
 Patch: 4
-May buy Libraries, Universities, Observatories, Public Schools and Research Labs with Faith (130% of the Production cost) These buildings yield +2 Faith, Academies +10 Faith. Once your religion is enhanced, Great Prophets no longer appear from Faith.
-- Added: Libraries, Universities, Observatories, Public Schools and Research Labs yield +2 Faith; Academies +10 Faith
+May buy Libraries, Observatories, Public Schools, Research Labs and Universities with Faith (130% of the Production cost). These buildings yield +2 Faith, Academies +10 Faith. Once your religion is enhanced, Great Prophets no longer appear from Faith.
+- Added: Libraries, Observatories, Public Schools, Research Labs and Universities yield +2 Faith; Academies +10 Faith
 - Changed: buildings and Workers cost 130% of their Production cost in Faith, unique replacements included
 - Changed: once your religion is enhanced, Great Prophets no longer appear from Faith (as in the Industrial Era)
 - DLL: CvGameReligions::LekmodIsProphetSpawnBlocked needs the founded religion to be enhanced
@@ -2705,7 +2778,7 @@ SACRED SITES (BELIEF_SACRED_SITES)
 Tags: religion
 Subsection: Reformation beliefs
 Patch: 4
-+2 Culture, +2 Gold and +2 Faith from buildings unlocked by Religious Beliefs.
++2 Culture, +2 Faith and +2 Gold from buildings unlocked by Religious Beliefs.
 - Added: also from the new Sanctuary and Stupa
 - Dev: 2026-10-23 (user): back to its v35.4 effect (it was +3 Gold +3 Faith and a free Vihara in the capital in the first 1.0.0)
 
@@ -2714,7 +2787,7 @@ WORK ETHIC (BELIEF_WORK_ETHIC)
 Tags: religion
 Subsection: Reformation beliefs
 Patch: 4
-May buy Workshops, Windmills, Factories, Hydro Plants and Workers with Faith (130% of the Production cost) Once your religion is enhanced, Great Prophets no longer appear from Faith.
+May buy Factories, Hydro Plants, Windmills, Workers and Workshops with Faith (130% of the Production cost). Once your religion is enhanced, Great Prophets no longer appear from Faith.
 - Added: Workers can be bought with Faith
 - Changed: buildings and Workers cost 130% of their Production cost in Faith, unique replacements included
 - Changed: once your religion is enhanced, Great Prophets no longer appear from Faith (as in the Industrial Era)
@@ -2751,9 +2824,9 @@ Subsection: Reformation beliefs
 Patch: 4
 - Now: lets you buy an Art Hall, a Writing Auditorium and a Vocal Chamber with Faith: 100 each (80 with Organized Religion)
 - Now: the first house in a city gives +4 Culture, the second +2, the third none
-- Now: Art Hall: +2 Production, -1 Happiness
-- Now: Writing Auditorium: +2 Science, +1 Happiness, 4 Gold maintenance
-- Now: Vocal Chamber: +2 Food, -4 Faith
+- Now: Art Hall: -1 Happiness, +2 Production
+- Now: Writing Auditorium: +1 Happiness, +2 Science, 4 Gold maintenance
+- Now: Vocal Chamber: -4 Faith, +2 Food
 - Removed: the old house yields (Art Hall +1 Culture +4 Faith +3 Tourism; Writing Auditorium +2 Culture +1 Science; Vocal Chamber +3 Culture +1 Happiness and a Great Musician slot)
 - Dev: buildings with negative Happiness didn't reduce Happiness (only reachable with the new Art Hall); fixed
 - DLL: Buildings.WorshipHouse, Culture added in CvCity::processBuilding (LEKMOD_DEFENSE_BUILDINGS group)
@@ -2763,7 +2836,7 @@ UNDERGROUND SECT (BELIEF_UNDERGROUND_SECT)
 Tags: religion
 Subsection: Reformation beliefs
 Patch: 4
-- Changed: +2 Science and +2 Gold for your empire for every city (anyone's) with followers of your religion where it is not the main religion (was +1 Science per 4 followers)
+- Changed: +2 Gold and +2 Science for your empire for every city (anyone's) with followers of your religion where it is not the main religion (was +1 Science per 4 followers)
 - Added: your Missionaries are hidden until a unit is next to them (like submarines)
 - Added: one extra Spy when you reach the Renaissance Era (right away if you adopt it later)
 - Note: ships that can see submarines also see these Missionaries within their sight

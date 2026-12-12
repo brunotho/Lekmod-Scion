@@ -100,6 +100,7 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_iLekmodStarvationCapitalPlots(0),
 	m_iLekmodFirstGrowthBuildingClass(-1),
 	m_iLekmodFirstGrowthFaith(0),
+	m_iLekmodWLTKDAtPopulation(0),
 	m_bLekmodNoProphetSpawn(false),
 	m_iLekmodExtraSpyEra(-1),
 	m_bLekmodInvisibleMissionaries(false),
@@ -966,6 +967,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iLekmodStarvationCapitalPlots = kResults.GetInt("StarvationCapitalPlots");
 	m_iLekmodFirstGrowthBuildingClass = GC.getInfoTypeForString(kResults.GetText("FirstGrowthBuildingClass"), true);
 	m_iLekmodFirstGrowthFaith = kResults.GetInt("FirstGrowthFaith");
+	m_iLekmodWLTKDAtPopulation = kResults.GetInt("WLTKDAtPopulation");
 	m_bLekmodNoProphetSpawn = kResults.GetBool("NoProphetSpawn");
 	m_iLekmodExtraSpyEra = GC.getInfoTypeForString(kResults.GetText("ExtraSpyEra"), true);
 	m_bLekmodInvisibleMissionaries = kResults.GetBool("InvisibleMissionaries");

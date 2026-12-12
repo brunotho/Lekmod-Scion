@@ -16027,6 +16027,24 @@ void CvCity::LekmodOnStarvation()
 /// the city reached 2 citizens (Rite of the First-Born: back to 1, Faith, and a permanent building marks the city)
 void CvCity::LekmodOnGrowth()
 {
+#ifdef LEKMOD_SPECS_2026_12_12
+	// Goddess of Love: growing to the belief's size starts We Love the King Day (the usual length, 10 turns at quick speed)
+	{
+		CvBeliefXMLEntries* pkLoveBeliefs = GC.GetGameBeliefs();
+		for (int iBelief = 0; iBelief < pkLoveBeliefs->GetNumBeliefs(); iBelief++)
+		{
+			CvBeliefEntry* pkBelief = pkLoveBeliefs->GetEntry(iBelief);
+			if (pkBelief == NULL || pkBelief->GetWLTKDAtPopulation() <= 0 || pkBelief->GetWLTKDAtPopulation() != getPopulation())
+				continue;
+			if (!LekmodCityHasBelief((BeliefTypes)iBelief))
+				continue;
+			int iTurns = GC.getCITY_RESOURCE_WLTKD_TURNS() * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
+			if (GetWeLoveTheKingDayCounter() < iTurns)
+				SetWeLoveTheKingDayCounter(iTurns);
+			break;
+		}
+	}
+#endif
 	if (getPopulation() != 2)
 		return;
 	CvPlayer& kOwner = GET_PLAYER(getOwner());
