@@ -188,6 +188,7 @@ wonder_tiers = WonderTiers.load(File.join(ROOT, "LEKMOD", "Override"))
 # Cards not listed follow alphabetically, wonders after the other cards in the order they become available
 # (WonderTiers; "Other" when the section has headings); "Weight: minor" cards always
 # come last under "Minor changes". The big reworks read rules first, wonders late (user, 2026-10-18).
+POLICY_LATER_TENETS = { "FREEDOM" => ["TECHNOCRATIC EFFICIENCY"], "ORDER" => ["FIVE YEAR OFFENSIVE"] }.freeze
 SECTION_LAYOUT = {
   "world congress" => [
     [nil, ["WORLD CONGRESS: NEW PROPOSALS", "WORLD CONGRESS: CHANGED PROPOSALS", "WORLD CONGRESS SESSIONS",
@@ -228,8 +229,9 @@ SECTION_LAYOUT = {
     [nil, ["SAME-TURN WONDERS"]],
   ],
   # one sub-heading per policy tree in game order, the rule cards under "Other" (user, 2026-11-30)
+  # a tenet that comes with a later patch than its tree has its own card, under the tree's heading (user, 2026-12-12)
   "policies" => %w[TRADITION LIBERTY HONOR PIETY PATRONAGE AESTHETICS COMMERCE EXPANSIONISM RATIONALISM
-                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n]] },
+                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n] + POLICY_LATER_TENETS.fetch(n, [])] },
   # City-States (user, 2026-10-28): the new concept first (its rules, then the eight City-States: auctions first),
   # then what changed per City-State type, then the rest.
   "city-states" => [
@@ -295,6 +297,23 @@ warn "map changelog not found: #{options[:map]}" unless map_text
 patches = Patches.load(File.join(SITE, "data", "patches.txt"))
 default_patch = Patches.default(patches)
 policy_trees_by_name = PolicyTrees.load(File.join(ROOT, "LEKMOD", "Override"))
+# A patch page's trees leave out the policies a later patch adds (a whole-type line in patches/layer<N>*.txt);
+# their texts stay the full game's.
+later_policies = lambda do |p|
+  ((p + 1)..4).flat_map { |n| Dir[File.join(ROOT, "patches", "layer#{n}*.txt")] }
+              .flat_map { |f| File.readlines(f, encoding: "UTF-8").map(&:strip) }
+              .grep(/\APOLICY_[A-Z0-9_]+\z/)
+end
+policy_trees_for = lambda do |p|
+  gone = later_policies.(p)
+  return policy_trees_by_name if gone.empty?
+  policy_trees_by_name.transform_values do |t|
+    t.dup.tap do |c|
+      c.nodes = t.nodes.reject { |n| gone.include?(n.type) }
+      c.links = t.links.reject { |a, b| gone.include?(a) || gone.include?(b) }
+    end
+  end
+end
 (cards.map(&:patch).uniq - patches.map(&:number)).each { |n| warn "changelog: cards with Patch #{n.inspect} but no such patch in data/patches.txt" }
 # one changelog page per topic patch (user, 2026-11-30); the map ships with patch 1
 patches.each do |patch|
@@ -303,7 +322,7 @@ patches.each do |patch|
   patch_cards = patch_cards.map { |c| c.minor ? c.dup.tap { |d| d.minor = false } : c } if patch.number > 1
   groups = build_groups.(patch_cards)
   map_html = patch.number == 1 && map_text ? LooseList.to_html(map_text) : nil
-  page = render("patch", patch: patch, patches: patches, groups: groups, policy_trees: policy_trees_by_name,
+  page = render("patch", patch: patch, patches: patches, groups: groups, policy_trees: policy_trees_for.(patch.number),
                          map_html: map_html, map_search: (map_text || "").downcase)
   files = [patch.file]
   files << "index.html" if patch == default_patch

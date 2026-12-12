@@ -1239,11 +1239,11 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   | Adopting Rationalism:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_SCIENTIST] Great Scientists 20% faster[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_PORCELAIN_TOWER] Porcelain Tower[NEWLINE][NEWLINE]Completing the Rationalism tree:[NEWLINE][ICON_BULLET]+10% [ICON_RESEARCH] Science in all cities[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Academies[ENDCOLOR] on strategic resources provide double the resource
 - Reworked: {Autocracy} POLICY_THIRD_ALTERNATIVE
   | [COLOR_POSITIVE_TEXT]Third Alternative[ENDCOLOR][NEWLINE]Double the [ICON_RES_OIL] Oil, [ICON_RES_ALUMINUM] Aluminum and [ICON_RES_URANIUM] Uranium you own.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Military Academies.
-- New: {Freedom} POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY
+- New: {Technocratic Efficiency} POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY
   | [COLOR_POSITIVE_TEXT]Technocratic Efficiency[ENDCOLOR][NEWLINE]Rocket Artillery, Mobile SAMs, Helicopter Gunships, Missile Cruisers, Jet Fighters and Stealth Bombers need 1 less [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]Nuclear Submarines, Nuclear Missiles and Giant Death Robots need 1 less [ICON_RES_URANIUM] Uranium.
 - New: {Order} POLICY_LEKMOD_ATOMIC_PROGRAM
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
-- New: {Order} POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
+- New: {Five Year Offensive} POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
   | [COLOR_POSITIVE_TEXT]Five Year Offensive[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+100% [ICON_PRODUCTION] Production toward Refineries and Recycling Centers.[NEWLINE]Siege units trained in a city with a Refinery start with Bombardment I (Land) and Cover I.
 - Changed: {Policy Resources} strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
 - Changed: {Strategic Resource Requirements} Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
@@ -3375,8 +3375,6 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Thoughts and Prayers[ENDCOLOR][NEWLINE]When one of your military units is killed, gain [ICON_CULTURE] Culture equal to half its [ICON_STRENGTH] Strength.[NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).
 - New: POLICY_LEKMOD_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]+2 [ICON_GOLD] Gold from each Great Work.[NEWLINE]Festivals provide +2 [ICON_GOLD] Gold per era.[NEWLINE]Concert Tours of new Great Musicians are 25% stronger.
-- New: POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY
-  | [COLOR_POSITIVE_TEXT]Technocratic Efficiency[ENDCOLOR][NEWLINE]Rocket Artillery, Mobile SAMs, Helicopter Gunships, Missile Cruisers, Jet Fighters and Stealth Bombers need 1 less [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]Nuclear Submarines, Nuclear Missiles and Giant Death Robots need 1 less [ICON_RES_URANIUM] Uranium.
 - New: POLICY_LEKMOD_BROADCAST_HEGEMONY
   | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
 - New: POLICY_LEKMOD_EMINENCE
@@ -3405,14 +3403,30 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Re-Education[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Constabulary and Courthouse.[NEWLINE]Resistance in cities you capture lasts half as long.
 - New: POLICY_LEKMOD_ATOMIC_PROGRAM
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
-- New: POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
-  | [COLOR_POSITIVE_TEXT]Five Year Offensive[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+100% [ICON_PRODUCTION] Production toward Refineries and Recycling Centers.[NEWLINE]Siege units trained in a city with a Refinery start with Bombardment I (Land) and Cover I.
 - Changed: shorter resistance from Colonial Administration and Re-Education adds up (both: no resistance beyond the minimum of 1 turn)
 - Reworked: POLICY_DICTATORSHIP_PROLETARIAT
   | [COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE][ICON_GREAT_SCIENTIST] The [ICON_RESEARCH] bulb value of Great Scientists you keep decays at a third of the usual rate.
 - Reworked: POLICY_IRON_CURTAIN
   | [COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]Internal Trade Routes provide +10 [ICON_FOOD] Food or [ICON_PRODUCTION] Production, +1 more for each era after the Industrial Era.[NEWLINE]All your running [ICON_INTERNATIONAL_TRADE] Trade Routes end when you adopt it (the trade units return home).[NEWLINE]No more Trade Routes with other civilizations or City-States.[NEWLINE]Enemy [ICON_SPY] Spies steal technologies 50% slower in your cities.
 - DLL: Policies.TourismModPerAlliedCS, NoExternalTradeRoutes, GreatScientistDecayModifier, TradeYieldPerEraTimes100/TradeYieldEraType; Policy_UnitClassResourceRequirementChanges, Policy_BuildingClassResourceRequirementChanges, Policy_UnitCombatPromotionsIfBuilding, Policy_ImprovementYieldModifiers (LEKMOD_POLICY_REWORK)
+
+TECHNOCRATIC EFFICIENCY (NEW) (POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY)
+---------------------------------------------------------------------
+Tags: policies
+Patch: 3
+A new tier 2 tenet in Freedom.
+- New: POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY
+  | [COLOR_POSITIVE_TEXT]Technocratic Efficiency[ENDCOLOR][NEWLINE]Rocket Artillery, Mobile SAMs, Helicopter Gunships, Missile Cruisers, Jet Fighters and Stealth Bombers need 1 less [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]Nuclear Submarines, Nuclear Missiles and Giant Death Robots need 1 less [ICON_RES_URANIUM] Uranium.
+- Dev: (user, 2026-12-12) moved from patch 1 to patch 3 with the strategic resources (patches/layer3.txt); patches 1-2 have 5 tier-2 tenets in this tree
+
+FIVE YEAR OFFENSIVE (NEW) (POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE)
+-------------------------------------------------------------
+Tags: policies
+Patch: 3
+A new tier 2 tenet in Order.
+- New: POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
+  | [COLOR_POSITIVE_TEXT]Five Year Offensive[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+100% [ICON_PRODUCTION] Production toward Refineries and Recycling Centers.[NEWLINE]Siege units trained in a city with a Refinery start with Bombardment I (Land) and Cover I.
+- Dev: (user, 2026-12-12) moved from patch 1 to patch 3 with the strategic resources (patches/layer3.txt); patches 1-2 have 5 tier-2 tenets in this tree
 
 PENDING BELIEF PICK (LEKMOD_SAME_TURN_BELIEFS)
 ----------------------------------------------
