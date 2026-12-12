@@ -1,6 +1,6 @@
 # Lekmap Scion 0.2.7 (compared with Lekmap 5.2)
 
-Test builds are numbered 0.1.x; this list always shows everything that differs from Lekmap 5.2.
+All changes relative to Lekmap 5.2.
 
 ## Start placement
 - Fairer distances between players: no extreme isolation and no cramped spawns in the middle; most players get two neighbours at a medium distance. A map that can't manage this is generated again.
