@@ -1190,7 +1190,7 @@ Patch: 1
 - New: {Autocracy} POLICY_LEKMOD_CULTURAL_DOMINION
   | [COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.
 - New: {Autocracy} POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION
-  | [COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+100% [ICON_GOLD] Gold from capturing cities.[NEWLINE]Resistance in cities you capture lasts half as long.
+  | [COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+50% [ICON_GOLD] Gold from capturing cities.
 - Added: {Autocracy} Cult of Personality: +2 Happiness from each Great Work
 - New: {Freedom} POLICY_LEKMOD_LIBERATED_ARTS
   | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+1 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.
@@ -3341,7 +3341,7 @@ Patch: 1
 - New: POLICY_LEKMOD_CULTURAL_DOMINION
   | [COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.
 - New: POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION
-  | [COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+100% [ICON_GOLD] Gold from capturing cities.[NEWLINE]Resistance in cities you capture lasts half as long.
+  | [COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+50% [ICON_GOLD] Gold from capturing cities.
 - Dev: Imperialism (New Specs 28, user 2026-12-12): +50% Gold from captures (was +100%), no shorter resistance; the frozen text above updates with the next release
 - New: POLICY_LEKMOD_ADVANCED_INTERROGATION
   | [COLOR_POSITIVE_TEXT]Advanced Interrogation Techniques[ENDCOLOR][NEWLINE]Capturing a city gives 10% more of a technology (Spoils of War).[NEWLINE]Catching an enemy [ICON_SPY] Spy steals a random technology from its owner.
@@ -3857,7 +3857,7 @@ BYZANTIUM (CIVILIZATION_BYZANTIUM)
 Tags: civs, units, buildings
 Patch: 3
 - Reworked: BUILDING_HIPPODROME
-  | costs 67 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_PEACE] Faith.
+  | costs 67 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_PEACE] Faith.
 - Reworked: UNIT_BYZANTINE_CATAPHRACT
   | 15 Strength · 3 Movement · costs 50 · needs 2 Horses and 1 Iron[NEWLINE]Replaces the Horseman. Slower, but has a higher [ICON_STRENGTH] Combat Strength and keeps its defensive terrain bonuses.
 
@@ -4262,7 +4262,7 @@ SONGHAI (CIVILIZATION_SONGHAI)
 Tags: civs, units, promotions
 Patch: 3
 - Reworked: UA
-  | Receive double [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities.[NEWLINE][NEWLINE]Land units ignore terrain costs when traveling along or across rivers.
+  | Receive double [ICON_GOLD] Gold from Barbarian encampments and pillaging Cities.[NEWLINE][NEWLINE]Crossing a river does not end a land unit's movement.
 - Reworked: UNIT_SONGHAI_MUSLIMCAVALRY
   | 20 Strength · 4 Movement · costs 80 · needs 3 Horses and 1 Iron[NEWLINE]Replaces the Knight.[NEWLINE]Pillages without spending movement.[NEWLINE]+2 [ICON_MOVES] Movement after killing a unit.[NEWLINE]+20% [ICON_STRENGTH] Combat Strength when more than 3 tiles away from your nearest city.
 - DLL: UnitPromotions.MovesAfterKill (promotion 385) and FarFromCityMod/FarFromCityDistance (promotion 386)
@@ -4468,7 +4468,7 @@ Patch: 3
 - Reworked: UA
   | Roads can be built from the start of the game.[NEWLINE]Workers that start their turn on a Road or Railroad get +1 [ICON_MOVES] Movement.[NEWLINE][NEWLINE]Cities connected to the [ICON_CAPITAL] Capital yield +1 [ICON_CULTURE] Culture.
 - New: BUILDING_LEKMOD_MAHAMATRAS_OFFICE
-  | costs 80 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater. Costs more.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE]When built, the city starts an 8-turn 'We Love the King Day'.
+  | costs 80 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater. Costs more.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE]When built, the city starts an 8-turn 'We Love the King Day'.
 - Removed: unique Missionary
 - Dev: own icon from the user's art since 2026-10-16 (art_sources/buildings/mahamatras_office/)
 - Dev: the tooltip said "Cheaper" (it costs more: 80 vs 67); now lists the Amphitheater's effects apart from its own (2026-10-16)
@@ -4522,9 +4522,9 @@ CUBA (CIVILIZATION_CUBA)
 Tags: civs, buildings
 Patch: 3
 - Reworked: UA
-  | Unaffected by [ICON_HAPPINESS_4] Unhappiness from Ideology pressure.[NEWLINE]Unhappiness never acts worse than 9 (the penalties stop growing there; the shown number is real).[NEWLINE][NEWLINE]One [ICON_RES_TOBACCO] Tobacco appears near the [ICON_CAPITAL] Capital when it is founded.
+  | Unhappiness never acts worse than 9 (the penalties stop growing there; the shown number is real).[NEWLINE][NEWLINE]One [ICON_RES_TOBACCO] Tobacco appears near the [ICON_CAPITAL] Capital when it is founded.
 - Reworked: BUILDING_DANCE_HALL
-  | costs 100 · 1 Gold maintenance[NEWLINE]Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.
+  | costs 100 · 1 Gold maintenance[NEWLINE]Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.
 - DLL: Buildings.GreatWorkFilledTourismModifier
 - DLL: Traits.LekmodUnhappinessCap; old UA Lua (Lekmod_cuba.lua) no longer registered
 - Dev: (user, 2026-12-12) the ideology pressure part is gone in every patch (patches 1-2: patches/data_upto2_cuba.xml and split_texts.py); the UA text above updates with the next release
@@ -4873,7 +4873,7 @@ Patch: 3
 - Changed: start bias: Jungle only (was Jungle and Wetlands)
 - Removed: Vo Khi (unique Armory)
 - New: BUILDING_LEKMOD_WATER_PUPPET_THEATRE
-  | costs 67 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater. Available earlier, at Calendar.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_GREAT_PEOPLE] Great Musician point per turn.[NEWLINE]Flood Plains, Marsh and Lake tiles next to the city yield +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]While a Festival (Great Musician) is next to the city, these tiles also yield +1 [ICON_FOOD] Food.
+  | costs 67 · 1 Gold maintenance[NEWLINE]Replaces the Amphitheater. Available earlier, at Calendar.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_GREAT_PEOPLE] Great Musician point per turn.[NEWLINE]Flood Plains, Marsh and Lake tiles next to the city yield +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]While a Festival (Great Musician) is next to the city, these tiles also yield +1 [ICON_FOOD] Food.
 - Reworked: UNIT_VIETNAM_INFANTRY
   | 72 Strength · 3 Movement · costs 300[NEWLINE]Replaces the Infantry.[NEWLINE]+1 [ICON_MOVES] Movement.[NEWLINE]Performs a ranged attack (40% of its [ICON_STRENGTH] Strength) before each melee attack.
 - DLL: Traits.LekmodKeepFeatureOnBuild (CvPlayer::LekmodKeepsFeatureOnBuild: build time, feature tech, removal on completion); Building_AdjacentCityPlotYieldChanges.LakeOnly and CityAdjacentImprovementType (tiles around a city refresh when an improvement next to it changes or is pillaged); building 303
