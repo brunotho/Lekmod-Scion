@@ -800,17 +800,17 @@ WAR ON CITY-STATES
 Tags: city-states, ui
 Patch: 1
 Declaring war on city-states now escalates through four standings, with lasting penalties on Influence.
-- Changed: each declaration of war on a city-state counts (also repeat declarations on the same one). Your standing: 1 Antagonist, 2 Provocateur, 3 Aggressor, 4+ Warmonger
-- Added: Wary city-states have a lower resting Influence with you: -10, -20 or -30
-- Added: Alienated city-states lose Influence with you faster: +50% or +100% decay
-- Added: Antagonist: the city-state you declared war on becomes Wary (-10) and Alienated (+50%)
-- Added: Provocateur: every city-state you declared war on becomes Wary (-30) and Alienated (+100%); the two other city-states closest to your capital that you have met become Wary (-20)
-- Added: Aggressor: as Provocateur, and all other city-states become Wary (-20) and Alienated (+50%)
-- Added: Warmonger: all city-states become Wary (-30) and Alienated (+100%)
-- Added: city-states allied with you when you declare war are not affected; penalties never decrease
-- Added: Nemesis: a city-state you declare war on 3 times never makes peace with you
+- Now: each declaration of war on a city-state counts (also repeat declarations on the same one). Your standing: 1 Antagonist, 2 Provocateur, 3 Aggressor, 4+ Warmonger
+- Now: Wary city-states have a lower resting Influence with you: -10, -20 or -30
+- Now: Alienated city-states lose Influence with you faster: +50% or +100% decay
+- Now: Antagonist: the city-state you declared war on becomes Wary (-10) and Alienated (+50%)
+- Now: Provocateur: every city-state you declared war on becomes Wary (-30) and Alienated (+100%); the two other city-states closest to your capital that you have met become Wary (-20)
+- Now: Aggressor: as Provocateur, and all other city-states become Wary (-20) and Alienated (+50%)
+- Now: Warmonger: all city-states become Wary (-30) and Alienated (+100%)
+- Now: city-states allied with you when you declare war are not affected; penalties never decrease
+- Now: Nemesis: a city-state you declare war on 3 times never makes peace with you
+- Now: the City-State screen shows your standing and what declaring war would do
 - Removed: the old Aggressor/Warmonger rules (double Influence decay after 2 declarations, random city-states becoming wary)
-- Added: the City-State screen shows your standing and what declaring war would do
 - Dev: LEKMOD_CS_WAR_DECLARATION_PENALTIES: CvMinorCivAI::DoTeamDeclaredWarOnMe (levels from CvTeam::GetNumMinorCivsAttacked), anchor in GetFriendshipAnchorWithMajor, decay multiplier in GetFriendshipChangePerTurnTimes100, nemesis in IsPeaceBlocked. New saved members m_aiWaryLevel, m_aiAlienatedLevel, m_aiWarDeclarationsByMajor. Defines MINOR_WARY_ANCHOR_PER_LEVEL 10, MINOR_ALIENATED_DECAY_PER_LEVEL 50, MINOR_NEMESIS_WAR_DECLARATIONS 3. Lua: GetMinorCivWaryLevel, GetMinorCivAlienatedLevel, GetMinorCivWarDeclarations, IsMinorCivNemesis (on the city-state), GetCityStateWarDeclarations (on the major)
 - Note: city-state personalities with BlocksWarDeclarationPenalty (none at the moment) still skip all of this
 
@@ -4818,12 +4818,12 @@ CITY-STATE IMPROVEMENTS (Lekmod_MinorCivImprovements)
 Tags: city-states, tiles and resources
 Patch: 1
 One in five City-States builds a special improvement of its type inside its borders.
-- Added: each City-State has a 20% chance to get one improvement type of its kind, picked at random (Terrace Farm and Monastery only with a mountain within 2 tiles of the city); from the listed era (the City-State's own era) it then has a 5% chance each turn to build one on a fitting tile, up to the maximum
-- Added: Maritime (up to 2): Terrace Farm (needs 2+ mountains within 2 tiles), Tipi or Pa from the Classical Era; Polder from the Medieval Era
-- Added: Militaristic (up to 2): Caer or Motte and Bailey from the Medieval Era
-- Added: Cultured (up to 2): Monastery from the Classical Era (needs Hills next to a Mountain); Chateau from the Medieval Era
-- Added: Mercantile (up to 2): Kasbah or Brazilwood Camp from the Medieval Era
-- Added: Religious: up to 2 Monasteries from the Classical Era (needs Hills next to a Mountain), or 1 Holy Site next to the city from the Medieval Era
+- Now: each City-State has a 20% chance to get one improvement type of its kind, picked at random (Terrace Farm and Monastery only with a mountain within 2 tiles of the city); from the listed era (the City-State's own era) it then has a 5% chance each turn to build one on a fitting tile, up to the maximum
+- Now: Maritime (up to 2): Terrace Farm (needs 2+ mountains within 2 tiles), Tipi or Pa from the Classical Era; Polder from the Medieval Era
+- Now: Militaristic (up to 2): Caer or Motte and Bailey from the Medieval Era
+- Now: Cultured (up to 2): Monastery from the Classical Era (needs Hills next to a Mountain); Chateau from the Medieval Era
+- Now: Mercantile (up to 2): Kasbah or Brazilwood Camp from the Medieval Era
+- Now: Religious: up to 2 Monasteries from the Classical Era (needs Hills next to a Mountain), or 1 Holy Site next to the city from the Medieval Era
 - DLL: CvMinorCivAI::LekmodDoBuildImprovements (LEKMOD_POST_CHANGES; defines LEKMOD_CS_IMPROVEMENT_CHANCE 20, LEKMOD_CS_IMPROVEMENT_TURN_CHANCE 5); saved fields m_iLekmodImprovementRow / m_iLekmodImprovementNextTurn (appended to the City-State save data; the second is unused since 2026-10-16); the improvement is placed directly, not by a Worker; the usual placement rules of the improvement apply
 
 RANGED DEFENSE OF SHIPS
