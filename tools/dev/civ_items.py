@@ -38,13 +38,20 @@ def civ_items(civ):
     for r in rows("Builds"):  # the builds that make the civ's unique improvements
         if r.get("ImprovementType") in out:
             out.add(r["Type"])
-    # types a trait row names (free buildings, dummy buildings, free units, promotions)
+    # types a trait row names (free buildings, dummy buildings, free units, promotions); a building everyone can
+    # build (the default of its class, buildable, no RequiredCivilization: e.g. Georgia's trait names the faith buildings)
+    # is not the civ's (2026-12-12: those reverted with patch 3 although Georgia is unchanged)
+    buildable = {r["Type"] for r in rows("Buildings") if int(r.get("Cost") or -1) > 0 or int(r.get("FaithCost") or 0) > 0}
+    shared = {r.get("DefaultBuilding") for r in rows("BuildingClasses")} & buildable
+    civonly = {r["Type"] for r in rows("Buildings") if r.get("RequiredCivilization")}
     for db in DBS:
         for t, rs in db.items():
             for r in rs:
                 if (r.get("Type") in traits) or (r.get("TraitType") in traits):
                     for k, v in r.items():
                         if v.startswith(("BUILDING_", "UNIT_")) and k not in ("Type",):
+                            if v in shared and v not in civonly:
+                                continue
                             out.add(v)
     return out
 

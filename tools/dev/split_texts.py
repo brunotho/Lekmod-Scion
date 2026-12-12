@@ -4,6 +4,7 @@ Writes patches/texts_patch<P>.xml (Replace rows, appended by patch_layers.py bui
 - patch 3: unique Castles and Walls lose the patch-4 lines (healing, adjacent damage, Hill/Mountain strength; the
   v35.4 Walls give +5 City Strength and +50 HP); unique Mints/Forges lose the patch-4 Mountain yield line.
 - patch 2: the Cothon: the patch-2 Lighthouse effects with its v35.4 bonus (+1 Food, +1 Production).
+- patches 1-2: Royal Library and Dance Hall with their v35.4 effects in the one slot type.
 - patches 1-2: the Hubble Space Telescope without the +15 XP for Spaceship Parts (patch 3, with military parts).
 Usage: python tools/dev/split_texts.py
 """
@@ -42,6 +43,17 @@ def main():
     put(2, "BUILDING_COTHON", lambda s: s.replace(" Costs less. Can also be built in a city next to a lake.", "")
         .replace("[NEWLINE][NEWLINE]In addition:[NEWLINE]",
                  "[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_FOOD] Food and +1 [ICON_PRODUCTION] Production.[NEWLINE]"))
+    # patches 1-2: Assyria and Cuba are patch 3, but patch 1's one great work slot type reaches them (user, 2026-12-12)
+    for p in (1, 2):
+        put(p, "BUILDING_ROYAL_LIBRARY", lambda s: s.replace(
+            "Your first Royal Library comes with a free Great Work of Writing in its slot.",
+            "Your first Royal Library comes with a free Great Work of Writing in its slot."
+            "[NEWLINE]Its Great Work slot filled: units trained in this city start with +15 XP."))
+        put(p, "BUILDING_DANCE_HALL", lambda s: s.replace(
+            "+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism "
+            "in this city.[NEWLINE]Units trained in this city start with +15 XP.",
+            "Its Great Work slot filled: +1 [ICON_HAPPINESS_1] Happiness and +15% [ICON_PRODUCTION] Production when "
+            "building military units."))
     for p in (1, 2):
         put(p, "BUILDING_HUBBLE", lambda s: s.replace("[NEWLINE]+15 XP for Spaceship Parts.", ""))
     # patches 1-3: the v35.4 Honor policy Discipline grants the Discipline promotion (patches/data_upto3_discipline.xml)

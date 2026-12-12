@@ -2776,6 +2776,7 @@ Patch: 1
 - Now: many World Wonders have Great Work slots with effects of their own, e.g. the Hagia Sophia gives +10 Faith once all 3 of its slots are filled (all of them under Tourism Wonders below)
 - Removed: theming bonuses (and with them the era and civilization shown on each great work) and the 2 Tourism each great work gave
 - Dev: a dug-up Antiquity Site offers one Artifact, not one for each civilization involved (user, 2026-12-07: Dev only)
+- Dev: Assyria's Royal Library and Cuba's Dance Hall have the one slot type from patch 1 on, with their v35.4 effects worded for it until their patch-3 reworks (user, 2026-12-12); unique building tooltips say "1 Great Work slot" (was "a Great Work of Art or an Artifact")
 - Dev: Great Work yields keep their fractions (2.4 Culture counts as 2.4); the city screen and the top bar show Culture and Tourism with decimals (user, 2026-12-07: Dev only)
 - Note: when a captured city's great work building is destroyed, its great works already moved to free slots of the new owner (base game); with one slot type they find any free slot
 - DLL: LEKMOD_GENERIC_GREAT_WORKS (AI no longer rearranges great works; the Royal Library's free work uses its own slot type)

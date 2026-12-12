@@ -13,6 +13,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xmldb, patch_layers as pl, civ_items as ci
 
 SKIP = ("Description", "Help", "Civilopedia", "Strategy", "PortraitIndex", "IconAtlas", "ShortDescription")
+# values of a patch-3 civ that come with patch 1 anyway (user, 2026-12-12: patch 1's one great work slot type; the
+# v35.4 Writing slot of the Royal Library would take no other work). Their patch 1-2 tooltips: split_texts.py.
+PATCH1 = {"BUILDING_ROYAL_LIBRARY.GreatWorkSlotType"}
 
 
 def hand_layer_of(entries_by_layer, ty, table=None, col=None):
@@ -74,7 +77,7 @@ def main():
                     L = hand_layer_of(hand, base, "Buildings", col) if col in bcols else 3
                     if L in (2, 4):
                         shared[L].append("%s.%s" % (t, col))  # shared with the base building: follows it
-                    elif L == 3:
+                    elif L == 3 and "%s.%s" % (t, col) not in PATCH1:
                         out3.append("%s.%s" % (t, col)); own = True
                 for tb in sorted(tabs):
                     L = hand_layer_of(hand, base, tb) if tb in btabs else 3

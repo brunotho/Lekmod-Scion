@@ -2969,7 +2969,7 @@
 		Yugoslav president Josip Broz Tito commissioned several memorial sites and monuments in the 1960s and 1970s dedicated to World War II battles, and Nazi concentration camp sites. They were designed by notable sculptors, including Dušan Džamonja, Vojin Bakić, Miodrag Živković, Jordan and Iskra Grabul, and architects, including Bogdan Bogdanović and Gradimir Medaković. After Tito's death, a small number were built, and the monuments were popular visitor attractions in the 1980s as patriotic sites, and since the Yugoslav Wars and the dissolution of Yugoslavia, the sites are mostly abandoned.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_YUGO_SPOMENIK_HELP">			
-		<Text>Replaces the Museum. Costs more.[NEWLINE][NEWLINE]Like the Museum:[NEWLINE]+2 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE][NEWLINE]In addition:[NEWLINE]+20% [ICON_RESEARCH] Science.</Text>
+		<Text>Replaces the Museum. Costs more.[NEWLINE][NEWLINE]Like the Museum:[NEWLINE]+2 [ICON_CULTURE] Culture and +10% [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE][NEWLINE]In addition:[NEWLINE]+20% [ICON_RESEARCH] Science.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_YUGO_SPOMENIK_STRATEGY">			
 		<Text>The Spomenik is an incredible late-game boon for research but is tempered by its availability at Archaeology, making it unwise to rush toward (lest you find yourself at the wrong end of an Artillery attack). Pick it up on your way to strike [ICON_RES_OIL] Oil after finishing more essential Industrial technologies. </Text>
@@ -3374,7 +3374,7 @@
 		In the 1950s the theatre was cleared from the sand and subsequently underwent restoration works.[8] The theatre hosted folk music performances for the annual Palmyra festival.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_PALMYRA_FORUM_HELP">			
-		<Text>Replaces the Amphitheater. Needs no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_GOLD] Gold.[NEWLINE]Oasis tiles worked by this city yield +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]Lake tiles worked by this city yield +1 [ICON_PRODUCTION] Production.</Text>
+		<Text>Replaces the Amphitheater. Needs no [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_GOLD] Gold.[NEWLINE]Oasis tiles worked by this city yield +1 [ICON_PRODUCTION] Production, +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]Lake tiles worked by this city yield +1 [ICON_PRODUCTION] Production.</Text>
 	</Row>
 	<Row Tag="TXT_KEY_BUILDING_PALMYRA_FORUM_STRATEGY">			
 		<Text>Build this in cities with lakes and oases to get extra yields.</Text>
@@ -5874,7 +5874,7 @@ Many individual cacicazgos have been studied in colonial Mexico, showing that en
 			<Text>Unique building for Cuba. Replaces the Opera House. It is Cheaper. When a Great Work of Music slot is filled, this building yields an additional +1 [ICON_HAPPINESS_1] Happiness, +4 [ICON_CULTURE] Culture and +15% [ICON_PRODUCTION] Military Production.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
+			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_DAWN_OF_MAN_CL_UC_CUBA">
 			<Text>
@@ -18471,7 +18471,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BASIL_HELP"> 
-			<Text>Replaces the Museum. Costs less; available with Industrialization (instead of Archaeology).[NEWLINE][NEWLINE]Like the Museum:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE][NEWLINE]In addition:[NEWLINE]+15% [ICON_CULTURE] Culture (instead of +10%).[NEWLINE]+20% [ICON_GREAT_PEOPLE] Great People generation in this city.[NEWLINE]2 Artist specialist slots and +2 Great Artist points.</Text>
+			<Text>Replaces the Museum. Costs less; available with Industrialization (instead of Archaeology).[NEWLINE][NEWLINE]Like the Museum:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE][NEWLINE]In addition:[NEWLINE]+15% [ICON_CULTURE] Culture (instead of +10%).[NEWLINE]+20% [ICON_GREAT_PEOPLE] Great People generation in this city.[NEWLINE]2 Artist specialist slots and +2 Great Artist points.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_BAZAAR_DESC"> 
 			<Text>
@@ -18726,7 +18726,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CEILIDH_HALL_HELP"> 
-			<Text>Replaces the Opera House.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_HAPPINESS_1] Happiness.</Text>
+			<Text>Replaces the Opera House.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_HAPPINESS_1] Happiness.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CEILIDH_HALL_STRATEGY"> 
 			<Text>
@@ -20362,7 +20362,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ODEON_HELP"> 
-			<Text>Replaces the Amphitheater. Available with Writing (instead of Drama).[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]1 Writer specialist slot.</Text>
+			<Text>Replaces the Amphitheater. Available with Writing (instead of Drama).[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]1 Writer specialist slot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OPERA_HOUSE"> 
 			<Text>
@@ -20396,7 +20396,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ORSZ_HELP"> 
-			<Text>Replaces the Palace. A second Palace can be built in another city to move the [ICON_CAPITAL] Capital there, and it may be sold. Available with Mathematics; 1 [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Palace:[NEWLINE]Marks the city as your [ICON_CAPITAL] Capital.[NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE][ICON_CONNECTED] Cities connected to the [ICON_CAPITAL] Capital by road produce extra [ICON_GOLD] Gold.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_GOLD] Gold (instead of +3).[NEWLINE]+25% [ICON_GREAT_PEOPLE] Great People generation.[NEWLINE]+10% [ICON_PRODUCTION] Production towards buildings.</Text>
+			<Text>Replaces the Palace. A second Palace can be built in another city to move the [ICON_CAPITAL] Capital there, and it may be sold. Available with Mathematics; 1 [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Palace:[NEWLINE]Marks the city as your [ICON_CAPITAL] Capital.[NEWLINE]+3 [ICON_PRODUCTION] Production, +3 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE][ICON_CONNECTED] Cities connected to the [ICON_CAPITAL] Capital by road produce extra [ICON_GOLD] Gold.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_GOLD] Gold (instead of +3).[NEWLINE]+25% [ICON_GREAT_PEOPLE] Great People generation.[NEWLINE]+10% [ICON_PRODUCTION] Production towards buildings.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_OUTREMER"> 
 			<Text>
@@ -20746,7 +20746,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Gender>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_HELP"> 
-			<Text>Replaces the Library.[NEWLINE][NEWLINE]Like the Library:[NEWLINE]+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this city.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Your first Royal Library comes with a free Great Work of Writing in its slot.</Text>
+			<Text>Replaces the Library.[NEWLINE][NEWLINE]Like the Library:[NEWLINE]+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this city.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Your first Royal Library comes with a free Great Work of Writing in its slot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_STRATEGY"> 
 			<Text>
@@ -20876,7 +20876,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAATSMUSEUM_HELP"> 
-			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]1 Artist specialist slot.</Text>
+			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]1 Artist specialist slot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_STAATSMUSEUM_STRATEGY"> 
 			<Text>
@@ -101263,7 +101263,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Pledging to protect a City-State tells everyone that you will defend it from attacks and tribute demands.[NEWLINE][NEWLINE]While you protect it:[NEWLINE]Your resting [ICON_INFLUENCE] Influence with it is 10 higher.[NEWLINE]Your [ICON_INFLUENCE] Influence recovers 50% faster while below the resting point.[NEWLINE][NEWLINE]Your obligations:[NEWLINE]For 10 turns after another player demands tribute from it, you lose 3 [ICON_INFLUENCE] Influence per turn with it.[NEWLINE]The same happens every turn another player is at war with it.[NEWLINE]If you are at war with that player yourself, you gain 1 [ICON_INFLUENCE] Influence per turn instead.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]Demanding tribute from a City-State you protect breaks your pledge.[ENDCOLOR][NEWLINE]You cannot pledge to it again for 20 turns.[NEWLINE][NEWLINE]Every tribute demand is announced to all players who know the City-State.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BUILDING_HIPPODROME_HELP">
-			<Text>Replaces the Amphitheater.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_PEACE] Faith.</Text>
+			<Text>Replaces the Amphitheater.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2) and +3 [ICON_PEACE] Faith.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BUILDING_CANTON_HELP">
 			<Text>Replaces the Bank. Costs half as much.[NEWLINE][NEWLINE]Like the Bank:[NEWLINE]+2 [ICON_GOLD] Gold.[NEWLINE]Trade routes other players make to this city give you +1 [ICON_GOLD] Gold and the route's owner +1 [ICON_GOLD] Gold.[NEWLINE]City must have a Market.[NEWLINE][NEWLINE]In addition:[NEWLINE]+35% [ICON_GOLD] Gold (instead of +25%).[NEWLINE]2 Merchant specialist slots (instead of 1).</Text>
@@ -147349,7 +147349,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_FOOD] Food, +1 [ICON_PEACE] Faith.[NEWLINE]+1 [ICON_CULTURE] Culture when adjacent to a city.[NEWLINE]+1 [ICON_FOOD] Food with Civil Service.[NEWLINE]+1 [ICON_GOLD] Gold with Economics when next to a river.[NEWLINE][NEWLINE]Can only be built on flat plains or flat [ICON_RES_DEER] Deer and [ICON_RES_BISON] Bison, and must be adjacent to a luxury.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ODEON_HELP">
-			<Text>Replaces the Amphitheater. Available with Writing (instead of Drama).[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]1 Writer specialist slot.</Text>
+			<Text>Replaces the Amphitheater. Available with Writing (instead of Drama).[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have a [ICON_BUILDING_MONUMENT] Monument.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]1 Writer specialist slot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_SPAIN_TERCIO_HELP">
 			<Text>Replaces the Musketman. Stronger.[NEWLINE]+50% [ICON_STRENGTH] Combat Strength against mounted units.</Text>
@@ -147534,7 +147534,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Replaces the Hotel. Available with Radio (instead of Refrigeration).[NEWLINE][NEWLINE]Like the Hotel:[NEWLINE]50% of the [ICON_CULTURE] Culture from World Wonders, Natural Wonders and worked tiles with any improvement in this city is added to its [ICON_TOURISM] Tourism.[NEWLINE][ICON_TOURISM] Tourism from Great Works +50%.[NEWLINE]Natural Wonders worked by this city yield +10 [ICON_CULTURE] Culture.[NEWLINE][NEWLINE]In addition:[NEWLINE]+7 [ICON_GOLD] Gold and +7 [ICON_CULTURE] Culture.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
+			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ASKUM_NATIONAL_EPIC_HELP">
 			<Text>Replaces the National Epic.[NEWLINE][NEWLINE]Like the National Epic:[NEWLINE][ICON_GREAT_WORK] 3 Great Work slots, 2 of them come filled.[NEWLINE]All 3 slots filled: +25% [ICON_GREAT_PEOPLE] Great People generation in this city.[NEWLINE]Must have built a Monument in all cities.[NEWLINE]The cost goes up the more cities there are in the empire.[NEWLINE][NEWLINE]In addition:[NEWLINE]+4 [ICON_PEACE] Faith.[NEWLINE]Every Monument in the empire yields +1 [ICON_FOOD] Food, +1 [ICON_PRODUCTION] Production, +1 [ICON_PEACE] Faith and +1 [ICON_GOLD] Gold.</Text>
@@ -147767,7 +147767,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>+1 [ICON_PRODUCTION] Production from [ICON_PLANTATION] Plantations.[NEWLINE][NEWLINE]Once you have built the East India Company, [COLOR_POSITIVE_TEXT]Strategic[ENDCOLOR] Resources produce +1 [ICON_GOLD] Gold.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
+			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_UNIT_YUGO_M84_HELP">
 			<Text>Replaces the Tank and is cheaper (costs as much as a Landship).[NEWLINE][NEWLINE]When trained, it gets a promotion from your Ideology: Freedom: Foreign Lands. Autocracy: Mobility. Order: Drill I.</Text>
@@ -147789,7 +147789,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Replaces the Composite Bowman.[NEWLINE]+30% [ICON_RANGE_STRENGTH] Ranged Combat Strength when attacking an adjacent target (Point Blank, lost on upgrade).[NEWLINE]Starts with Woodsman.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_CL_UC_DANCE_HALL_HELP">
-			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
+			<Text>Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.</Text>
 		</Replace>
 		<!-- Phase 6 C++ batch F -->
 		<Row Tag="TXT_KEY_PROMOTION_LEKMOD_GADRAUHT_AURA">
@@ -148044,13 +148044,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Water Puppet Theatre</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_LEKMOD_WATER_PUPPET_THEATRE_HELP">
-			<Text>Replaces the Amphitheater. Available earlier, at Calendar.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_GREAT_PEOPLE] Great Musician point per turn.[NEWLINE]Flood Plains, Marsh and Lake tiles next to the city yield +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]While a Festival (Great Musician) is next to the city, these tiles also yield +1 [ICON_FOOD] Food.</Text>
+			<Text>Replaces the Amphitheater. Available earlier, at Calendar.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_GREAT_PEOPLE] Great Musician point per turn.[NEWLINE]Flood Plains, Marsh and Lake tiles next to the city yield +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold.[NEWLINE]While a Festival (Great Musician) is next to the city, these tiles also yield +1 [ICON_FOOD] Food.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_LEKMOD_MAHAMATRAS_OFFICE">
 			<Text>Mahamatras' Office</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_LEKMOD_MAHAMATRAS_OFFICE_HELP">
-			<Text>Replaces the Amphitheater. Costs more.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE]When built, the city starts an 8-turn 'We Love the King Day'.</Text>
+			<Text>Replaces the Amphitheater. Costs more.[NEWLINE][NEWLINE]Like the Amphitheater:[NEWLINE]+2 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_FOOD] Food and +1 [ICON_HAPPINESS_1] Happiness.[NEWLINE]When built, the city starts an 8-turn 'We Love the King Day'.</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_BUILDING_DOJO_HELP">
 			<Text>Unique to Japan; does not replace a building.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the city for each military unit trained here after it is built (not recon units), up to 3.[NEWLINE][NEWLINE]Always destroyed when the city is captured.</Text>
@@ -148103,7 +148103,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Earn [ICON_GREAT_MERCHANT] Great Merchants, [ICON_GREAT_WRITER] Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 20% faster.[NEWLINE]A Merchant of Venice appears after researching [ICON_TECH_CURRENCY] Currency.[NEWLINE][NEWLINE]Great Works yield +2 [ICON_GOLD] Gold and +1 [ICON_TOURISM] Tourism.[NEWLINE][NEWLINE]One extra [ICON_SPY] Spy when entering the Renaissance.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_ROYAL_LIBRARY_HELP">
-			<Text>Replaces the Library.[NEWLINE][NEWLINE]Like the Library:[NEWLINE]+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this city.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture.[NEWLINE]1 slot for a Great Work of Art or an Artifact.[NEWLINE]Your first Royal Library comes with a free Great Work of Writing in its slot.</Text>
+			<Text>Replaces the Library.[NEWLINE][NEWLINE]Like the Library:[NEWLINE]+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this city.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture.[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Your first Royal Library comes with a free Great Work of Writing in its slot.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_HANSE_HELP">
 			<Text>Replaces the Bank.[NEWLINE][NEWLINE]Like the Bank:[NEWLINE]+2 [ICON_GOLD] Gold and +25% [ICON_GOLD] Gold.[NEWLINE]1 Merchant specialist slot.[NEWLINE]Trade routes other players make to this city give you +1 [ICON_GOLD] Gold and the route's owner +1 [ICON_GOLD] Gold.[NEWLINE]City must have a Market.[NEWLINE][NEWLINE]In addition:[NEWLINE]Whoever receives a [ICON_INTERNATIONAL_TRADE] Trade Route from this city gets +2 [ICON_GOLD] Gold per era (2 in the Ancient Era).[NEWLINE][ICON_INTERNATIONAL_TRADE] Trade Routes from this city to your own cities yield +50% for each foreign civilization or City-State that receives a Trade Route from one of your cities with a Hanse.</Text>
