@@ -43356,6 +43356,7 @@
     	<Column name="LekmodTimedBuilding" type="text" reference="Buildings(Type)" default="NULL"/>
     	<Column name="LekmodTimedBuildingTurns" type="integer" default="0"/>
     	<Column name="LekmodWLTKDTurnsOnBuild" type="integer" default="0"/>
+    	<Column name="LekmodFreeFoundedReligionMissionaries" type="integer" default="0"/>
     	<Column name="LekmodTrainedUnitStackBuilding" type="text" reference="Buildings(Type)" default="NULL"/>
     	<Column name="LekmodTrainedUnitStackMax" type="integer" default="0"/>
     	<Column name="LekmodSpreadCapitalReligionOnBuild" type="boolean" default="false"/>
@@ -49583,7 +49584,7 @@
 		</Update>
 		<Update>
 			<Where Type="BUILDING_MOSQUE_OF_DJENNE"/>
-			<Set GreatWorkSlotType="GREAT_WORK_SLOT_ART_ARTIFACT" GreatWorkCount="3" FreeGreatWorkCount="1" Happiness="2" FreeBuildingThisCity="BUILDINGCLASS_MOSQUE"/>
+			<Set GreatWorkSlotType="GREAT_WORK_SLOT_ART_ARTIFACT" GreatWorkCount="2" FreeGreatWorkCount="2" Happiness="0" ExtraMissionarySpreads="0" LekmodFreeFoundedReligionMissionaries="1"/>
 		</Update>
 		<Update>
 			<Where Type="BUILDING_HAGIA_SOPHIA"/>
@@ -49679,13 +49680,6 @@
 			<YieldType>YIELD_TOURISM</YieldType>
 			<Yield>3</Yield>
 			<PerSlot>true</PerSlot>
-			<PerEra>false</PerEra>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_MOSQUE_OF_DJENNE</BuildingType>
-			<YieldType>YIELD_TOURISM</YieldType>
-			<Yield>10</Yield>
-			<PerSlot>false</PerSlot>
 			<PerEra>false</PerEra>
 		</Row>
 		<Row>
@@ -293655,6 +293649,11 @@
 		<!-- New Specs 28 (user, 2026-12-12): every world wonder without Culture gets +1 -->
 		<Row>
 			<BuildingType>BUILDING_STATUE_ZEUS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
+		<Row>
+			<BuildingType>BUILDING_MOSQUE_OF_DJENNE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
 		</Row>

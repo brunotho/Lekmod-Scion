@@ -144971,7 +144971,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_HELP"> 
 			<Text>
-				Requires Piety.[NEWLINE]Missionaries born in this city can spread religion one extra time.[NEWLINE]Provides a free Mosque in the city.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Comes with 1 Great Work.[NEWLINE]All 3 Great Work slots filled: +10 [ICON_TOURISM] Tourism.
+				Requires Piety.[NEWLINE][NEWLINE][ICON_GREAT_WORK] Comes with 2 Great Works.[NEWLINE][NEWLINE]If you founded a religion, a Missionary of it appears in your [ICON_CAPITAL] Capital.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOSQUE_OF_DJENNE_QUOTE"> 

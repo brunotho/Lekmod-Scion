@@ -615,6 +615,7 @@ public:
 	int GetLekmodTimedBuilding() const;
 	int GetLekmodTimedBuildingTurns() const;
 	int GetLekmodWLTKDTurnsOnBuild() const;
+	int GetLekmodFreeFoundedReligionMissionaries() const;
 	int GetLekmodTrainedUnitStackBuilding() const;
 	int GetLekmodTrainedUnitStackMax() const;
 #endif
@@ -1041,6 +1042,7 @@ private:
 	int m_iLekmodTimedBuilding;
 	int m_iLekmodTimedBuildingTurns;
 	int m_iLekmodWLTKDTurnsOnBuild;
+	int m_iLekmodFreeFoundedReligionMissionaries;
 	int m_iLekmodTrainedUnitStackBuilding;
 	int m_iLekmodTrainedUnitStackMax;
 #endif

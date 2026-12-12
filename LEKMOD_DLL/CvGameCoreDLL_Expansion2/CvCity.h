@@ -917,6 +917,7 @@ public:
 #endif
 #ifdef LEKMOD_CIV_TRAIT_FLAGS
 	void LekmodProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer);
+	void LekmodSpawnFoundedReligionMissionaries(int iCount);
 #endif
 #ifdef LEKMOD_CITY_TIMED_BUILDINGS
 	void LekmodOnBuildingAdded(const CvBuildingEntry* pkBuilding);

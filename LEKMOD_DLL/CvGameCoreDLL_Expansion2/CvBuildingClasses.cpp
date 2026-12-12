@@ -1347,6 +1347,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iLekmodTimedBuilding = GC.getInfoTypeForString(kResults.GetText("LekmodTimedBuilding"), true);
 	m_iLekmodTimedBuildingTurns = kResults.GetInt("LekmodTimedBuildingTurns");
 	m_iLekmodWLTKDTurnsOnBuild = kResults.GetInt("LekmodWLTKDTurnsOnBuild");
+	m_iLekmodFreeFoundedReligionMissionaries = kResults.GetInt("LekmodFreeFoundedReligionMissionaries");
 	m_iLekmodTrainedUnitStackBuilding = GC.getInfoTypeForString(kResults.GetText("LekmodTrainedUnitStackBuilding"), true);
 	m_iLekmodTrainedUnitStackMax = kResults.GetInt("LekmodTrainedUnitStackMax");
 #endif
@@ -3677,6 +3678,10 @@ int CvBuildingEntry::GetLekmodTimedBuildingTurns() const
 	return m_iLekmodTimedBuildingTurns;
 }
 /// We Love the King Day turns (standard speed) when built (Mahamatras' Office)
+int CvBuildingEntry::GetLekmodFreeFoundedReligionMissionaries() const
+{
+	return m_iLekmodFreeFoundedReligionMissionaries;
+}
 int CvBuildingEntry::GetLekmodWLTKDTurnsOnBuild() const
 {
 	return m_iLekmodWLTKDTurnsOnBuild;

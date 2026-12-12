@@ -1731,6 +1731,9 @@ Diversify Spain and Australia's NW Discovery bonus
 // Lobby (user, 2026-11-29): changing the map size no longer resets human players' difficulty (CvPreGame::resetSlots set every
 // human slot to MULTIPLAYER_HANDICAP, Prince); new slots still get that define, which is Immortal since the same day.
 #define LEKMOD_KEEP_HUMAN_HANDICAP
+// New Specs 28 (user, 2026-12-12): Buildings.LekmodFreeFoundedReligionMissionaries: when the building is built or bought
+// (not captured), that many Missionaries of the religion the owner founded appear in the capital (Great Mosque of Djenne).
+#define LEKMOD_SPECS_2026_12_12
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
 // ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
 // religion are never offered again. Pending pantheon, founding, enhancing and reformation picks no longer block the end of the

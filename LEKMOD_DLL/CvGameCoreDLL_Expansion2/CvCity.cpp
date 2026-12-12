@@ -9246,6 +9246,10 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 		if (iChange > 0)
 			LekmodOnBuildingAdded(pBuildingInfo);
 #endif
+#ifdef LEKMOD_SPECS_2026_12_12
+		if (iChange > 0 && bFirst && pBuildingInfo->GetLekmodFreeFoundedReligionMissionaries() > 0)
+			LekmodSpawnFoundedReligionMissionaries(pBuildingInfo->GetLekmodFreeFoundedReligionMissionaries());
+#endif
 #if defined(LEKMOD_GARRISON_YIELD_EFFECTS) // Add the garrison strength bonus NOTE: this is not inside of a if(GetGarrisonedUnit()) since that would make it only apply if the city is garrisoned on construction
 		m_pCityBuildings->ChangeGarrisonStrengthBonus(pBuildingInfo->GetGarrisonStrengthBonus() * iChange);
 		m_pCityBuildings->ChangeGarrisonMaintenanceFreeCount(pBuildingInfo->IsGarrisonMaintenanceFree() * iChange);
@@ -16121,6 +16125,37 @@ void CvCity::LekmodProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsib
 #ifdef LEKMOD_CITY_TIMED_BUILDINGS
 //	--------------------------------------------------------------------------------
 /// A building was added: start its timed dummy building and/or We Love the King Day (turn columns are standard speed)
+// Missionaries of the religion the owner founded, in the owner's capital (Great Mosque of Djenne; New Specs 28)
+void CvCity::LekmodSpawnFoundedReligionMissionaries(int iCount)
+{
+	CvPlayer& kPlayer = GET_PLAYER(getOwner());
+	const ReligionTypes eReligion = kPlayer.GetReligions()->GetReligionCreatedByPlayer();
+	CvCity* pCapital = kPlayer.getCapitalCity();
+	if (eReligion <= RELIGION_PANTHEON || pCapital == NULL)
+		return;
+	const UnitClassTypes eClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_MISSIONARY", true);
+	if (eClass == NO_UNITCLASS)
+		return;
+	const UnitTypes eUnit = (UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits(eClass);
+	if (eUnit == NO_UNIT)
+		return;
+	const CvReligion* pReligion = GC.getGame().GetGameReligions()->GetReligion(eReligion, getOwner());
+	for (int i = 0; i < iCount; i++)
+	{
+		CvUnit* pUnit = kPlayer.initUnit(eUnit, pCapital->getX(), pCapital->getY());
+		if (pUnit == NULL)
+			continue;
+		pUnit->GetReligionData()->SetReligion(eReligion);
+		int iSpreads = pUnit->getUnitInfo().GetReligionSpreads() + pCapital->GetCityBuildings()->GetMissionaryExtraSpreads();
+		if (pReligion != NULL)
+			iSpreads += pReligion->m_Beliefs.GetMissionaryExtraSpreads();
+		pUnit->GetReligionData()->SetSpreadsLeft(iSpreads);
+		pUnit->GetReligionData()->SetReligiousStrength(pUnit->getUnitInfo().GetReligiousStrength());
+		if (!pUnit->jumpToNearestValidPlot())
+			pUnit->kill(false);
+	}
+}
+
 void CvCity::LekmodOnBuildingAdded(const CvBuildingEntry* pkBuilding)
 {
 	if (pkBuilding == NULL)

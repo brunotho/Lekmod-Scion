@@ -2826,7 +2826,7 @@ Patch: 1
 - Added: {Statue of Zeus} 1 Great Work slot that comes filled
 - Changed: {Hanging Gardens} 2 slots, both filled: +2 Food
 - Changed: {Colossus} 1 slot, filled: +5 Gold
-- Changed: {Great Mosque of Djenne} 3 slots, 1 comes filled; all filled: +10 Tourism
+- Added: {Great Mosque of Djenne} 2 Great Work slots, both come filled
 - Changed: {Parthenon} 2 slots, 1 comes filled; both filled: +3 Culture
 - Changed: {Hagia Sophia} 3 empty Great Work slots; all filled: +10 Faith
 - Changed: {Notre Dame} 2 slots, 1 comes filled; both filled: +4 Faith
@@ -2920,10 +2920,12 @@ GREAT MOSQUE OF DJENNE (BUILDING_MOSQUE_OF_DJENNE)
 --------------------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Removed: its Culture and Faith
-- Changed: 2 Happiness (was 3)
-- Added: a free Mosque in the city
-- Changed: 3 slots, 1 comes filled; all filled: +10 Tourism
+- Changed: +1 Culture (was +3)
+- Removed: its Faith, Happiness and the extra spread for Missionaries born in its city
+- Added: 2 Great Work slots, both come filled
+- Added: when built, a Missionary of the religion you founded appears in your capital (if you founded one)
+- Dev: rebuilt from scratch by New Specs 28 (user, 2026-12-12); before it had 2 Happiness, a free Mosque, 3 slots (1 filled) and +10 Tourism with all filled. The +1 Culture is the "every world wonder has Culture" rule of the same specs (the Djenne spec named no Culture)
+- DLL: Buildings.LekmodFreeFoundedReligionMissionaries (LEKMOD_SPECS_2026_12_12; not when the city is captured)
 
 PARTHENON (BUILDING_PARTHENON)
 ------------------------------
