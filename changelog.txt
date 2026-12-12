@@ -176,7 +176,7 @@ ALHAMBRA (BUILDING_ALHAMBRA)
 ----------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Added: 3 Great Work slots (empty); each filled one gives +10% Culture in the city; its slots are locked (see Locked Great Work Slots)
+- Added: 3 Great Work slots; each filled one gives +10% Culture in the city; its slots are locked (see Locked Great Work Slots)
 - Removed: +20% Culture in the city
 - DLL: Building_GreatWorkFilledYields.Modifier (CvCity::getBaseYieldRateModifier, tooltip line "Great Works in wonders")
 
@@ -184,7 +184,7 @@ FORBIDDEN PALACE (BUILDING_FORBIDDEN_PALACE)
 --------------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Added: 5 Great Work slots (empty); all 5 filled: +9 Science, +9 Culture, +9 Gold and +9 Tourism on the city tile; its slots are locked (see Locked Great Work Slots)
+- Added: 5 Great Work slots; if all 5 are filled: +9 Science, +9 Culture, +9 Gold and +9 Tourism on the city tile; its slots are locked (see Locked Great Work Slots)
 - DLL: Building_GreatWorkFilledYields.CityTile (CvPlot::calculateYield; the city tile refreshes when a slot changes); the Great Works screen got a fifth wonder slot
 
 IDEOLOGY TENETS AND POLICY COSTS (LEKMOD_CIV_FLAG_IDEOLOGY_COST_PENALTY)
@@ -581,7 +581,7 @@ TILE PURCHASE DISCOUNTS (PLOT_BUY_MAX_DISCOUNT)
 Tags: game mechanics
 Weight: minor
 Patch: 1
-- Changed: combined tile purchase discounts (from policies, traits, buildings) are capped at 75%
+- Added: combined tile purchase discounts (from policies, traits, buildings) are capped at 75%
 - Dev: new define PLOT_BUY_MAX_DISCOUNT (75). Player and city modifiers are combined multiplicatively in CvCity::GetBuyPlotCost and floored at 100 - cap; new CvPlayer::GetBuyPlotCostWithoutMod.
 
 CAPTURED CITY RESISTANCE (RESISTANCE TURNS)
@@ -978,7 +978,7 @@ Tags: ui
 Patch: 1
 - Added: three buttons in the top bar, next to Faith, open Research Info, the Unit List and the Great Person List with one click (a second click closes them)
 - Dev: (user, 2026-11-27) 24 px copies of the top-left panel icons, built by art_sources/tools/build_topbar_icons.py from the game's .fpk textures (Civ V can't scale textures down); TopPanel.xml/.lua (Events.OpenInfoCorner, like the Shift+F hotkeys)
-- Changed: they can be hidden in Lek Options ("Panel buttons in the top bar")
+- Added: they can be hidden in Lek Options ("Panel buttons in the top bar")
 - Added: OPTIONS in the top bar, between Help and Menu, opens the Options directly (still also in the Menu)
 - Changed: the top bar's HELP is called CIVILOPEDIA
 - Dev: (user, 2026-11-28) TopPanel.xml LekmodOptionsButton; the in-game OptionsMenu queues itself on LuaEvents.LekmodOpenOptionsDirect, as on the game's EventOpenOptionsScreen; a first version went through the game menu, which hung the game and crashed it on Esc (same day)
@@ -1486,7 +1486,7 @@ Patch: 1
 - Added: a No Quitters Rules tab with the community's full multiplayer rule set
 - Dev: NQ tab = category 17 in the second place of the tab bar; texts from the No Quitters Google Doc by tools/sync_pedia_nq.py (rerun when the doc changes); the layout is overridden too (CivilopediaScreen.xml.ignore: the extra button and a 48 px narrower search box, since 16 tabs already filled the bar); tab art from art_sources/civilopedia/ by build_pedia_tab.py; the NQ page hides the article list and its text boxes use the full width
 - Dev: 2026-11-29 (user): the home page and the NQ tab no longer show the article title plate under the frame's title bar (it doubled the title); the NQ tab has no picture any more and its intro is the first full-width box, like the home page
-- Changed: the Canal Project's page links to the Canal improvement it unlocks
+- Added: the Canal Project's page links to the Canal improvement it unlocks
 - Dev: the home page has no picture any more; its boxes use the full width from the top
 - Dev: SelectBuildingOrWonderArticle shows the Improvements frame for Builds.PrereqBuildingClass of the building's class
 
@@ -1661,7 +1661,7 @@ MAIZE (RESOURCE_MAIZE)
 ----------------------
 Tags: tiles and resources
 Patch: 1
-- Changed: Farms can be built on Maize on Hills without fresh water
+- Added: Farms can be built on Maize on Hills without fresh water
 - DLL: Resources.ImprovementIgnoresFreshWater (LEKMOD_RESOURCE_CITY_EFFECTS, CvPlot::canHaveImprovement)
 
 EMBARKATION WITH DEFENSE (PROMOTION_DEFENSIVE_EMBARKATION)
@@ -2899,20 +2899,20 @@ Collects: world wonders
 Patch: 1
 - Changed: {Great Library} each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 - Added: {Statue of Zeus} 1 Great Work slot that comes filled
-- Changed: {Hanging Gardens} 2 slots, both filled: +2 Food
+- Added: {Hanging Gardens} 2 Great Work slots; if both are filled: +2 Food
 - Added: {Great Mosque of Djenne} 2 Great Work slots, both come filled
-- Changed: {Parthenon} 2 slots, 1 comes filled; both filled: +3 Culture
-- Changed: {Hagia Sophia} 3 empty Great Work slots; all filled: +10 Faith
-- Changed: {Notre Dame} 2 slots, 1 comes filled; both filled: +4 Faith
-- Changed: {Globe Theater} 2 slots, 1 comes filled; each Great Work in it gives +1 Culture and +1 Tourism per era (Renaissance Era 4)
+- Changed: {Parthenon} 2 Great Work slots (was 1), 1 comes filled; if both are filled: +3 Culture
+- Added: {Hagia Sophia} 3 Great Work slots; if all 3 are filled: +10 Faith
+- Added: {Notre Dame} 2 Great Work slots, 1 comes filled; if both are filled: +4 Faith
+- Changed: {Globe Theater} 2 Great Work slots, 1 comes filled; each Great Work in it gives +1 Culture and +1 Tourism per era (Renaissance Era 4)
 - Changed: {Sistine Chapel} Great Works in it yield double
 - Removed: {Red Fort} its Tourism from Flight
-- Changed: {Red Fort} 3 slots, each Great Work in it gives +6 Tourism
+- Added: {Red Fort} 3 Great Work slots; each Great Work in it gives +6 Tourism
 - Changed: {Broadway} 3 Great Work slots, 1 comes filled; each Great Work in it gives +3 Tourism per era (Modern Era 18)
 - Changed: {Eiffel Tower} +15 Tourism and +3 Happiness in the Modern Era, +30 and +6 in the Atomic Era, +60 and +12 in the Information Era (was 12 Tourism and 5 Happiness)
-- Changed: {Cristo Redentor} 3 slots; all filled: +40 Faith
-- Changed: {CN Tower} 3 slots; all filled: +50% Tourism toward civs with territory within 10 tiles of the city
-- Added: {Angkor Wat} 4 Great Work slots, 2 come filled; all 4 filled: +1 Food in every city
+- Added: {Cristo Redentor} 3 Great Work slots; if all 3 are filled: +40 Faith
+- Added: {CN Tower} 3 Great Work slots; if all 3 are filled: +50% Tourism toward civs with territory within 10 tiles of the city
+- Added: {Angkor Wat} 4 Great Work slots, 2 come filled; if all 4 are filled: +1 Food in every city
 - Dev: the combat preview calls every enemy aura "Fear Aura" with its source in brackets, e.g. "Fear Aura (Zeus)" (was "Nearby Reverse Great General"); auras don't stack, only the strongest counts
 - Dev: in the Great Works screen, hovering a building or wonder icon shows what Great Works inside it do
 - Note: Petra had no Tourism to remove. Colossus trade texts were already right (+2 Gold to you, +1 to the route owner)
@@ -2936,7 +2936,7 @@ NATIONAL EPIC (BUILDING_NATIONAL_EPIC)
 --------------------------------------
 Tags: tourism, buildings, wonders
 Patch: 1
-- Changed: 3 Great Work slots, 2 come filled; with all 3 filled, +25% Great People in the city (was always +25%)
+- Changed: 3 Great Work slots (was 1), 2 come filled; if all 3 are filled: +25% Great People in the city (was always +25%)
 - Removed: its Culture
 - Changed: 4 Gold maintenance (was 0)
 - DLL: Buildings.GreatWorkFilledGPRateModifier
@@ -2978,7 +2978,7 @@ HANGING GARDENS (BUILDING_HANGING_GARDEN)
 -----------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Changed: 2 slots, both filled: +2 Food
+- Added: 2 Great Work slots; if both are filled: +2 Food
 - Added: its slots are locked (see Locked Great Work Slots)
 
 COLOSSUS (BUILDING_COLOSSUS)
@@ -2986,7 +2986,7 @@ COLOSSUS (BUILDING_COLOSSUS)
 Tags: world wonders, tourism, wonders
 Patch: 2
 - Changed: costs 167 (like the Oracle, was 123)
-- Added: 1 Great Work slot; filled: +5 Gold
+- Added: 1 Great Work slot; if it is filled: +5 Gold
 - Added: its slot is locked: a Great Work placed in it can't be moved out again
 - Dev: moved from patch 1 to patch 2 (user, 2026-12-12); the card used to give the standard-speed cost (250, was 185)
 - Added: when built, +30 Influence with the closest coastal city-state you are at peace with
@@ -3006,14 +3006,14 @@ PARTHENON (BUILDING_PARTHENON)
 ------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Changed: 2 slots, 1 comes filled; both filled: +3 Culture
+- Changed: 2 Great Work slots (was 1), 1 comes filled; if both are filled: +3 Culture
 
 HAGIA SOPHIA (BUILDING_HAGIA_SOPHIA)
 ------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Removed: the free Temple and its Faith
-- Changed: 3 empty Great Work slots; all filled: +10 Faith
+- Added: 3 Great Work slots; if all 3 are filled: +10 Faith
 - Added: its slots are locked (see Locked Great Work Slots)
 
 NOTRE DAME (BUILDING_NOTRE_DAME)
@@ -3021,14 +3021,14 @@ NOTRE DAME (BUILDING_NOTRE_DAME)
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Removed: its Faith and Artist points
-- Changed: 2 slots, 1 comes filled; both filled: +4 Faith
+- Added: 2 Great Work slots, 1 comes filled; if both are filled: +4 Faith
 
 GLOBE THEATER (BUILDING_GLOBE_THEATER)
 --------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Removed: its Culture and Writer points
-- Changed: 2 slots, 1 comes filled; each Great Work in it gives +1 Culture and +1 Tourism per era (Renaissance Era 4)
+- Changed: 2 Great Work slots, 1 comes filled; each Great Work in it gives +1 Culture and +1 Tourism per era (Renaissance Era 4)
 
 SISTINE CHAPEL (BUILDING_SISTINE_CHAPEL)
 ----------------------------------------
@@ -3043,7 +3043,7 @@ RED FORT (BUILDING_RED_FORT)
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Removed: its Tourism from Flight
-- Changed: 3 slots, each Great Work in it gives +6 Tourism
+- Added: 3 Great Work slots; each Great Work in it gives +6 Tourism
 
 BROADWAY (BUILDING_BROADWAY)
 ----------------------------
@@ -3063,14 +3063,14 @@ CRISTO REDENTOR (BUILDING_CRISTO_REDENTOR)
 ------------------------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Changed: 3 slots; all filled: +40 Faith
+- Added: 3 Great Work slots; if all 3 are filled: +40 Faith
 - Added: its slots are locked (see Locked Great Work Slots)
 
 CN TOWER (BUILDING_CN_TOWER)
 ----------------------------
 Tags: world wonders, tourism, wonders
 Patch: 1
-- Changed: 3 slots; all filled: +50% Tourism toward civs with territory within 10 tiles of the city
+- Added: 3 Great Work slots; if all 3 are filled: +50% Tourism toward civs with territory within 10 tiles of the city
 - Added: its slots are locked (see Locked Great Work Slots)
 
 GREAT LIGHTHOUSE (BUILDING_GREAT_LIGHTHOUSE)
@@ -3104,7 +3104,7 @@ Patch: 1
 - Changed: 1 Engineer point (was 1 Scientist point)
 - Dev: 2026-11-26: the tooltip no longer says the free Baray has no Gold maintenance ("free" says it)
 - Added: a free Baray (the Khmer Garden: +25% Great People instead of +20%, +2 Food, +2 Faith, no maintenance); it replaces the city's Garden, and the city can't build a Garden next to it
-- Added: 4 Great Work slots, 2 come filled; all 4 filled: +1 Food in every city
+- Added: 4 Great Work slots, 2 come filled; if all 4 are filled: +1 Food in every city
 - Removed: the free University, 5 Culture and 5 Science
 - DLL: Buildings.LekmodFreeBuildingThisCityType (this exact building, not the civ's version of the class; CvCity::canConstruct rules out a second building of the same class); Building_GreatWorkFilledYields.Global
 
