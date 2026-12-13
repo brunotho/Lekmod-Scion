@@ -309,7 +309,15 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 
 /* Report a bug (report.html, New Specs 28): Web3Forms form, sent by site.js without leaving the page */
 .report-form { display: flex; flex-direction: column; gap: 14px; font-family: var(--ui-font); }
-.report-kind { border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; display: flex; gap: 24px; flex-wrap: wrap; }
+.report-kind { border: 1px solid var(--line); border-radius: 4px; padding: 10px 14px; display: flex; gap: 24px; flex-wrap: wrap; position: relative;
+  width: fit-content; padding-right: 22px; }
+/* "Please choose one": centred under the choice box, its arrow pointing up at the box's frame */
+.report-kind-hint { position: absolute; top: calc(100% + 9px); left: 50%; transform: translateX(-50%); z-index: 2; margin: 0;
+  padding: 6px 12px; white-space: nowrap; background: var(--card); color: var(--text); border: 1px solid var(--accent); border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+.report-kind-hint::before, .report-kind-hint::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); border: 7px solid transparent; border-top: 0; }
+.report-kind-hint::before { top: -7px; border-bottom-color: var(--accent); }
+.report-kind-hint::after { top: -6px; border-bottom-color: var(--card); }
 .report-kind legend { color: var(--muted); padding: 0 6px; }
 .report-kind label { cursor: pointer; }
 .report-kind input[type=radio] { accent-color: var(--accent); }

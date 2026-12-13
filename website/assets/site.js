@@ -305,8 +305,17 @@
   // the text box's label and hint follow the chosen kind (none chosen: the bug wording)
   var text = form.querySelector("#report-text");
   var label = form.querySelector(".report-text-label");
+  // nothing chosen: our own hint under the choice box (the browser's bubble pointed at the first option; user, 2026-12-13)
+  var kindHint = form.querySelector(".report-kind-hint");
+  button.addEventListener("click", function (e) {
+    if (!form.querySelector("input[name=kind]:checked")) {
+      e.preventDefault();
+      kindHint.hidden = false;
+    }
+  });
   form.querySelectorAll("input[name=kind]").forEach(function (r) {
     r.addEventListener("change", function () {
+      kindHint.hidden = true;
       if (r.dataset.placeholder) text.placeholder = r.dataset.placeholder;
       if (r.dataset.label) label.textContent = r.dataset.label;
     });

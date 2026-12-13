@@ -9,8 +9,9 @@
     <input type="checkbox" name="botcheck" class="report-trap" tabindex="-1" autocomplete="off">
     <fieldset class="report-kind">
       <legend>What is it?</legend>
-      <label><input type="radio" name="kind" value="Bug" required data-label="What happened?" data-placeholder="What you did, what you expected, and what happened instead."> Bug</label>
+      <label><input type="radio" name="kind" value="Bug" data-label="What happened?" data-placeholder="What you did, what you expected, and what happened instead."> Bug</label>
       <label><input type="radio" name="kind" value="Feedback or complaint" data-label="What would you like to tell us?" data-placeholder="What you like or don't like, and why."> Feedback or complaint</label>
+      <p class="report-kind-hint" role="alert" hidden>Please choose one of these.</p>
     </fieldset>
     <label class="report-text-label" for="report-text">What happened?</label>
     <textarea id="report-text" name="message" rows="9" required placeholder="What you did, what you expected, and what happened instead."></textarea>
