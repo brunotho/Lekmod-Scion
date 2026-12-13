@@ -117116,7 +117116,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_BULLET]+2 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET]Every city you own claims 2 extra tiles at once (not cities founded later; later border growth costs don't rise)
+				[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_BULLET]+3 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET]Every city you own claims 2 extra tiles at once (not cities founded later)
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MARITIME_INFRASTRUCTURE"> 
@@ -117423,7 +117423,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORGANIZED_RELIGION_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [ICON_BUILDING_SHRINE] Shrines and [ICON_BUILDING_TEMPLE] Temples[NEWLINE][ICON_BULLET]20% discount on [ICON_PEACE] Faith purchases of religious units and buildings
+				[COLOR_POSITIVE_TEXT]Organized Religion[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture from [ICON_BUILDING_SHRINE] Shrines and [ICON_BUILDING_TEMPLE] Temples
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_OVERSEAS_EMPIRE"> 

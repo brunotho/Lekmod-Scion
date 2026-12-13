@@ -2839,7 +2839,7 @@ HOUSES OF WORSHIP (BELIEF_HOUSES_OF_WORSHIP)
 Tags: religion, buildings
 Subsection: Reformation beliefs
 Patch: 4
-- Now: lets you buy an Art Hall, a Writing Auditorium and a Vocal Chamber with Faith: 100 each (80 with Organized Religion)
+- Now: lets you buy an Art Hall, a Writing Auditorium and a Vocal Chamber with Faith: 100 each
 - Now: the first house in a city gives +4 Culture, the second +2, the third none
 - Now: Art Hall: -1 Happiness, +2 Production
 - Now: Writing Auditorium: +1 Happiness, +2 Science, 4 Gold maintenance
@@ -3272,7 +3272,7 @@ Patch: 4
   | [COLOR_POSITIVE_TEXT]Sacred Duty[ENDCOLOR][NEWLINE][ICON_BULLET][ICON_BUILDING_TEMPLE] Temples cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]5 units cost no [ICON_GOLD] Gold maintenance[NEWLINE][ICON_BULLET]Clearing a [COLOR_POSITIVE_TEXT]Barbarian Encampment[ENDCOLOR] gives +20 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]Cities with a garrisoned unit (not Recon) get +1 [ICON_PEACE] Faith and +1 [ICON_CULTURE] Culture; from the Renaissance Era on, every city gets this, also without a garrisoned unit[NEWLINE][ICON_BULLET]The [ICON_BUILDING_GRAND_TEMPLE] Grand Temple: +25% [ICON_GOLD] Gold in its city
 - Reworked: POLICY_MANDATE_OF_HEAVEN
   | [COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_BULLET]+2 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET]Every city you own claims 2 extra tiles at once (not cities founded later; later border growth costs don't rise)
-- Changed: Organized Religion: 20% discount on Faith purchases of religious units and buildings; +25% Production toward religious buildings (moved from Mandate of Heaven; it only matters for Georgia, who builds them with Production)
+- Dev: 2026-12-13 (user): Organized Religion lost the 20% Faith purchase discount and the hidden +25% Production toward religious buildings (Georgia) it had taken over from Mandate of Heaven; Mandate of Heaven's Palace Faith 2 -> 3
 - Removed: Reformation: border growth bonus
 - Reworked: POLICY_BRANCH_PIETY
   | Adopting Piety:[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+100% [ICON_PRODUCTION] Production toward [ICON_BUILDING_SHRINE] Shrines and [ICON_BUILDING_TEMPLE] Temples[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_MOSQUE_OF_DJENNE] Great Mosque of Djenne[NEWLINE][NEWLINE]Completing the Piety tree:[NEWLINE][ICON_BULLET]A [ICON_PROPHET] Great Prophet appears[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture[NEWLINE][ICON_BULLET]A free [ICON_BUILDING_GARDEN] Garden in your first 5 cities[NEWLINE][ICON_BULLET]Buy 1 [ICON_GREAT_PEOPLE] Great Person of each kind (not the [ICON_GREAT_SCIENTIST] Great Scientist) with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on

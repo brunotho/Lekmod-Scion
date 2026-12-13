@@ -280984,7 +280984,7 @@
 			<PolicyType>POLICY_MANDATE_OF_HEAVEN</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_PALACE</BuildingClassType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldChange>2</YieldChange>
+			<YieldChange>3</YieldChange>
 		</Row>
 		<Row>
 			<PolicyType>POLICY_HONOR_FINISHER</PolicyType>
@@ -282070,7 +282070,7 @@
 		<Delete CivilizationType="CIVILIZATION_ARMENIA" CityName="TXT_KEY_CITY_NAME_ARMAVIR"/>
 		<Delete CivilizationType="CIVILIZATION_VENEZ" CityName="TXT_KEY_CITY_NAME_VEROZ"/>
 	</Civilization_CityNames>
-	<!-- Georgia: the +25% Production toward religious buildings (Georgia builds them with Production) follows the Faith discount from Mandate of Heaven to Organized Religion (user, 2026-10-18; was Reformation before release); not in the tooltips -->
+	<!-- Piety: Mandate of Heaven's +25% Production toward religious buildings is gone (moved to Organized Religion on 2026-10-18, removed there on 2026-12-13, user) -->
 	<Policy_BuildingClassProductionModifiers>
 		<Delete PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_CATHEDRAL"/>
 		<Delete PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_MOSQUE"/>
@@ -282079,41 +282079,6 @@
 		<Delete PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_SYNAGOGUE"/>
 		<Delete PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_VIHARA"/>
 		<Delete PolicyType="POLICY_MANDATE_OF_HEAVEN" BuildingClassType="BUILDINGCLASS_MANDIR"/>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CATHEDRAL</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MOSQUE</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_PAGODA</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_GURDWARA</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_SYNAGOGUE</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_VIHARA</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_ORGANIZED_RELIGION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MANDIR</BuildingClassType>
-			<ProductionModifier>25</ProductionModifier>
-		</Row>
 	</Policy_BuildingClassProductionModifiers>
 	<!-- Freedom: Covert Action, Volunteer Army, Creative Expression, Universal Healthcare, Free Mind, New Deal, Media Culture removed (no branch);
 	     Capitalism; NEW Liberated Arts, Fruits of Liberty, Republic of Letters (tier 1); Arsenal of Democracy (from scratch); NEW Thoughts and Prayers,
@@ -282869,10 +282834,6 @@
 		<Update>
 			<Where Type="POLICY_REFORMATION"/>
 			<Set FaithCostModifier="0"/>
-		</Update>
-		<Update>
-			<Where Type="POLICY_ORGANIZED_RELIGION"/>
-			<Set FaithCostModifier="-20"/>
 		</Update>
 		<Update>
 			<Where Type="POLICY_CARAVANS"/>
