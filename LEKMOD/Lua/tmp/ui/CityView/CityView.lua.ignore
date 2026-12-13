@@ -2953,8 +2953,9 @@ local g_LekmodSelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_PO
 	hidden = "TXT_KEY_LEKMOD_PROD_HIDDEN_ITEMS" };
 -- the Hidden Items section starts folded; while it is open every row offers Hide (or Unhide) instead of its prices
 local g_LekmodSelCollapsed = { hidden = true };
--- items hidden from the list (user, New Specs 28, 2026-12-12): kept in the player's profile, for every city and game
-local g_LekmodHiddenData = Modding.OpenUserData( "LEKMOD Production List", 1 );
+-- items hidden from the list (user, New Specs 28, 2026-12-12): for every city of this game. Kept in the game's save
+-- data, per player: a new game starts with none (user, 2026-12-13: the profile store carried them into the next game)
+local g_LekmodHiddenData = Modding.OpenSaveData();
 local g_LekmodHiddenCache = {};
 local function LekmodItemKey( orderID, itemID )
 	local t = nil;
@@ -2962,7 +2963,7 @@ local function LekmodItemKey( orderID, itemID )
 	elseif orderID == OrderTypes.ORDER_CONSTRUCT then t = GameInfo.Buildings[itemID];
 	elseif orderID == OrderTypes.ORDER_CREATE then t = GameInfo.Projects[itemID];
 	elseif orderID == OrderTypes.ORDER_MAINTAIN then t = GameInfo.Processes[itemID]; end
-	return t ~= nil and ( "H_" .. t.Type ) or nil;
+	return t ~= nil and ( "LEK_HIDDEN_" .. Game.GetActivePlayer() .. "_" .. t.Type ) or nil;
 end
 local function LekmodIsHidden( orderID, itemID )
 	local key = LekmodItemKey( orderID, itemID );
