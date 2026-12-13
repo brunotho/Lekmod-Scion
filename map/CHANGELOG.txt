@@ -16,11 +16,11 @@ All changes relative to Lekmap 5.2.
 ## Resources
 - Regional luxuries sit closer to the capital, and neighbouring City-States and regions repeat luxuries less often.
 - No luxuries on flat desert, so desert starts are less extreme.
-- Strategic resources are spread more evenly, and every capital gets a guaranteed set nearby: Iron and Horses close by, Coal, Oil and Aluminum within a few tiles, more Horses, Iron, Oil, Aluminum and Uranium a bit further out. How big each deposit is follows the mod's rules.
+- Strategic resources are spread more evenly, and every capital gets a guaranteed set nearby: Iron and Horses close by, Coal, Oil and Aluminum within a few tiles, more Horses, Iron, Oil, Aluminum and Uranium a bit further out.
 
 ## Installation
 - Lekmap Scion comes with Lekmod Scion: there is no separate map download any more. The mod puts the map into Assets/Maps/Lekmap Scion itself; the first start after installing asks for one restart so the game lists it; updates need no restart.
 
 ## Notes
 - Various other terrain, graphics and resource adjustments.
-- The design and all testing were done on Small maps with 6 players; on other sizes odd things may happen.
+- The design and all testing were done on Small maps with 6 players and the preset settings; on other map sizes or with custom settings odd things may happen.

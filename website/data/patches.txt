@@ -27,7 +27,7 @@ Patch 1.1.0 ({version} during development) brings with it a rework of coastal pl
 version: 0.4.0
 date: 2027-01-15
 title: Civilizations, Strategic Resources, Units, Space
-Patch 1.2.0 ({version} during development) brings with it reworks to the civilizations; a new strategic resource economy; changes to the remaining units; a reworked space race; and an early-game start at war.
+Patch 1.2.0 ({version} during development) brings with it reworks to the civilizations; a new strategic resource economy; a few new units and changes to old ones.
 
 ## 4
 version: 0.5.0
