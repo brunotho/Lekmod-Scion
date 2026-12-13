@@ -53,6 +53,12 @@
   <Container ID="LekmodFreezeConfirm" Size="320,36" Anchor="R,B" Offset="16,200" Hidden="1" >
     <GridButton ID="LekmodFreezeConfirmYes" Size="214,36" Anchor="L,C" Offset="0,0" ConsumeMouse="1" ToolTip="TXT_KEY_LEKMOD_END_TURN_FREEZE_TT" >
       <GridData Style="Grid9DarkBlue8Button" />
+      <!-- arming: a light fill sweeps left to right over LEKMOD_FREEZE_CONFIRM_DELAY; a click before it is full flashes it;
+           when it is full the button glows once (ActionInfoPanel.lua LekmodUpdateFreezeConfirm) -->
+      <Box ID="LekmodFreezeConfirmFill" Anchor="L,C" Offset="3,0" Size="0,30" Color="255,255,200,40" />
+      <AlphaAnim ID="LekmodFreezeConfirmReady" Anchor="C,C" Offset="0,0" Size="214,36" Pause="0" Cycle="Once" Speed="2.5" AlphaStart="0.9" AlphaEnd="0" Hidden="1" >
+        <Grid Size="214,36" Anchor="C,C" Offset="0,0" Style="Grid9Highlight8" />
+      </AlphaAnim>
       <Label ID="LekmodFreezeConfirmYesText" Anchor="C,C" Offset="0,-2" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_YES" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT20" FontStyle="SoftShadow" />
       <Grid Anchor="C,C" Offset="0,0" Size="218,40" Padding="0,0" Style="Grid9Frame" />
       <ShowOnMouseOver>

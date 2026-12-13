@@ -216,14 +216,19 @@ function LekmodIsFreezeEndTurn( player )
 end
 
 LEKMOD_FREEZE_CONFIRM_DELAY = 0.6;
+LEKMOD_FREEZE_FILL_WIDTH = 208;
 local g_LekmodConfirmShownFor = nil;	-- seconds since the split button appeared (nil = not shown)
+local g_LekmodFillFlash = 0;			-- seconds left of the flash after a too-early click
 function LekmodShowFreezeConfirm()
 	if not Controls.LekmodFreezeConfirm:IsHidden() then
 		return;
 	end
 	g_LekmodConfirmShownFor = 0;
-	Controls.LekmodFreezeConfirmYes:SetDisabled( true );
+	g_LekmodFillFlash = 0;
 	Controls.LekmodFreezeConfirmYesText:SetAlpha( 0.5 );
+	Controls.LekmodFreezeConfirmFill:SetSizeX( 0 );
+	Controls.LekmodFreezeConfirmFill:SetHide( false );
+	Controls.LekmodFreezeConfirmReady:SetHide( true );
 	Controls.LekmodFreezeConfirm:SetHide( false );
 	Controls.EndTurnButton:SetHide( true );
 end
@@ -234,19 +239,35 @@ function LekmodHideFreezeConfirm()
 	Controls.EndTurnButton:SetHide( false );
 end
 
+function LekmodIsFreezeConfirmArmed()
+	return g_LekmodConfirmShownFor ~= nil and g_LekmodConfirmShownFor >= LEKMOD_FREEZE_CONFIRM_DELAY;
+end
+
 function LekmodUpdateFreezeConfirm( fDeltaTime )
 	if g_LekmodConfirmShownFor == nil or g_LekmodConfirmShownFor >= LEKMOD_FREEZE_CONFIRM_DELAY then
 		return;
 	end
 	g_LekmodConfirmShownFor = g_LekmodConfirmShownFor + fDeltaTime;
-	if g_LekmodConfirmShownFor >= LEKMOD_FREEZE_CONFIRM_DELAY then
-		Controls.LekmodFreezeConfirmYes:SetDisabled( false );
+	g_LekmodFillFlash = math.max( 0, g_LekmodFillFlash - fDeltaTime );
+	local f = math.min( 1, g_LekmodConfirmShownFor / LEKMOD_FREEZE_CONFIRM_DELAY );
+	Controls.LekmodFreezeConfirmFill:SetSizeX( math.floor( LEKMOD_FREEZE_FILL_WIDTH * f ) );
+	-- brighter while a too-early click flashes it
+	Controls.LekmodFreezeConfirmFill:SetColorVal( 1, 1, 200/255, (g_LekmodFillFlash > 0) and 0.45 or 0.16 );
+	if f >= 1 then
+		Controls.LekmodFreezeConfirmFill:SetHide( true );
 		Controls.LekmodFreezeConfirmYesText:SetAlpha( 1 );
+		Controls.LekmodFreezeConfirmReady:SetHide( false );
+		Controls.LekmodFreezeConfirmReady:SetToBeginning();
+		Controls.LekmodFreezeConfirmReady:Play();
 	end
 end
 
 Controls.LekmodFreezeConfirmNo:RegisterCallback( Mouse.eLClick, LekmodHideFreezeConfirm );
 Controls.LekmodFreezeConfirmYes:RegisterCallback( Mouse.eLClick, function()
+	if not LekmodIsFreezeConfirmArmed() then
+		g_LekmodFillFlash = 0.15;	-- too early (a double click on the end turn button): flash the fill, do nothing
+		return;
+	end
 	LekmodHideFreezeConfirm();
 	local player = Players[Game.GetActivePlayer()];
 	-- the state may have changed while the box was open (a choice made, a unit woken up): then the button decides again
