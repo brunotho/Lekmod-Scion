@@ -248,6 +248,9 @@ SUBSECTION_ORDER = {
   "buildings" => ["Buildings", "Wonders and projects"],
 }.freeze
 Block = Struct.new(:heading, :minor, :cards)
+# Per patch page: a section moved behind another one (section => the section it follows). Patch 3's policy cards are a
+# small side topic, not the patch's main subject (user, 2026-12-13).
+PATCH_SECTION_AFTER = { 3 => { "policies" => "units" } }.freeze
 build_groups = lambda do |card_list|
 groups = card_list.group_by(&:group).sort_by { |g, _| [order.index(g) || order.size, g.to_s] }
 groups = groups.map do |g, list|
@@ -321,6 +324,13 @@ patches.each do |patch|
   patch_cards = cards.select { |c| c.patch == patch.number }
   patch_cards = patch_cards.map { |c| c.minor ? c.dup.tap { |d| d.minor = false } : c } if patch.number > 1
   groups = build_groups.(patch_cards)
+  (PATCH_SECTION_AFTER[patch.number] || {}).each do |moved, after|
+    item = groups.find { |g, _| g == moved }
+    anchor = groups.index { |g, _| g == after }
+    next unless item && anchor
+    groups.delete(item)
+    groups.insert(groups.index { |g, _| g == after } + 1, item)
+  end
   map_html = patch.number == 1 && map_text ? LooseList.to_html(map_text) : nil
   page = render("patch", patch: patch, patches: patches, groups: groups, policy_trees: policy_trees_for.(patch.number),
                          map_html: map_html, map_search: (map_text || "").downcase)
