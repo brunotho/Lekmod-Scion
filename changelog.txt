@@ -3137,7 +3137,9 @@ ARSENAL OF VENICE (BUILDING_ARSENAL_OF_VENICE)
 ----------------------------------------------
 Tags: world wonders, wonders
 Patch: 1
-- Removed: Arsenal of Venice (can no longer be built)
+- Changed: 1 Engineer point (was 2)
+- Removed: +5 City Strength
+- Dev: 2026-12-13 (user): buildable again after being removed in 0.2.x; its Navigation requirement, lost from the data row, is set again
 
 TOWER OF BELEM (BUILDING_TOWER_OF_BELEM)
 ----------------------------------------

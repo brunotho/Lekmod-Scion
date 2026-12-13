@@ -49847,7 +49847,7 @@
 		</Update>
 		<Update>
 			<Where Type="BUILDING_ARSENAL_OF_VENICE"/>
-			<Set Cost="-1"/>
+			<Set PrereqTech="TECH_NAVIGATION" Defense="0" GreatPeopleRateChange="1"/>
 		</Update>
 	</Buildings>
 	<Building_YieldChanges>
