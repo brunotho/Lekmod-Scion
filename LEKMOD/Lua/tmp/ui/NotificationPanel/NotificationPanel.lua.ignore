@@ -599,7 +599,11 @@ Events.GameplaySetActivePlayer.Add(OnNotificationPanelActivePlayerChanged);
 function LekmodIsDismissable( type )
 	return type ~= NotificationTypes.NOTIFICATION_TECH and type ~= NotificationTypes.NOTIFICATION_PRODUCTION;
 end
+-- (user, 2026-12-13) once used (click or Shift+D), the button stays hidden for the rest of that turn: notifications
+-- that can't be dismissed (picks that are waiting) used to keep it on screen
+local g_LekmodDismissAllTurn = -1;
 function LekmodDismissAll()
+	g_LekmodDismissAllTurn = Game.GetGameTurn();
 	local ids = {};
 	for id, type in pairs( g_ActiveNotifications ) do
 		if LekmodIsDismissable( type ) then
@@ -609,6 +613,7 @@ function LekmodDismissAll()
 	for _, id in ipairs( ids ) do
 		UI.RemoveNotification( id );
 	end
+	ProcessStackSizes();
 end
 Controls.LekmodDismissAll:RegisterCallback( Mouse.eLClick, LekmodDismissAll );
 LuaEvents.LekmodDismissAllNotifications.Add( LekmodDismissAll ); -- Shift+D (InGame.lua)
@@ -622,6 +627,9 @@ function ProcessStackSizes()
             bAnyDismissable = true;
             break;
         end
+    end
+    if g_LekmodDismissAllTurn == Game.GetGameTurn() then
+        bAnyDismissable = false;
     end
     Controls.LekmodDismissAll:SetHide( not bAnyDismissable );
 

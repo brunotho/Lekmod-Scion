@@ -1164,7 +1164,8 @@ DISMISS ALL NOTIFICATIONS
 Tags: ui
 Weight: minor
 Patch: 1
-- Added: a "Dismiss all" button for the notifications (Shift+D)
+- Added: a "Dismiss all" button for the notifications (Shift+D); once used, it stays hidden for the rest of the turn
+- Dev: 2026-12-13 (user): choices that can't be dismissed kept the button on screen after use; g_LekmodDismissAllTurn in NotificationPanel.lua
 - Note: standard UI only
 - Added: a Lek Options switch "Only important notifications": the other notifications are dismissed right away (they stay in the notification log)
 - Changed: City-State alliance changes stand out among the notifications
