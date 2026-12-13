@@ -835,14 +835,18 @@ function LekmodUpdateFreezeUrgency( fPercentComplete )
 	end
 	if fLeft == nil or fLeft > LEKMOD_FREEZE_URGENT_SECONDS or Controls.LekmodFreezeWarning:IsHidden() then
 		Controls.LekmodFreezeWarningUrgent:SetHide( true );
-		Controls.LekmodFreezeWarningBox:SetAlpha( 1 );
 		return;
 	end
 	local u = 1 - math.max( 0, fLeft ) / LEKMOD_FREEZE_URGENT_SECONDS;   -- 0 at 30 s left, 1 at 0 s
-	-- the black box fades while the red takes its place
-	Controls.LekmodFreezeWarningBox:SetAlpha( 1 - 0.9 * u );
-	Controls.LekmodFreezeWarningRed:SetAlpha( 0.3 + 0.7 * u );
-	Controls.LekmodFreezeWarningUrgent:SetHide( false );
+	Controls.LekmodFreezeWarningRed:SetAlpha( 0.4 + 0.6 * u );
+	if Controls.LekmodFreezeWarningUrgent:IsHidden() then
+		-- one rhythm: restart the text's pulse together with the red one
+		Controls.LekmodFreezeWarningUrgent:SetHide( false );
+		Controls.LekmodFreezeWarningUrgent:SetToBeginning();
+		Controls.LekmodFreezeWarningUrgent:Play();
+		Controls.LekmodFreezeWarningAnim:SetToBeginning();
+		Controls.LekmodFreezeWarningAnim:Play();
+	end
 end
 Events.EndTurnTimerUpdate.Add( LekmodUpdateFreezeUrgency );
 function LekmodUpdateFreezeWarning()

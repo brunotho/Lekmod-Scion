@@ -30,19 +30,19 @@
     <Instance Name="PlayerEntry" >
 	    <Box Anchor="R,T" Size="232,28" Color="0,0,0,128" ID="Root" ConsumeMouse="1" >
         <BoxButton Anchor="R,T" Size="232,28" Color="0,0,0,0" ID="ClickEntry"/>
+        <!-- LEKMOD (user, 2026-12-13): the ping toggle: from the row's left edge over the empty kick space, the host and the
+             connection icons (width set in MPList.lua LekmodSizePingToggle); the kick button above it keeps its clicks -->
+        <BoxButton Anchor="L,T" Size="48,28" Color="0,0,0,0" ID="LekmodPingToggle" ToolTip="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE"/>
         <Stack ID="PlayerDataStack" StackGrowth="Right">
           <!-- LEKMOD (user, 2026-12-13): narrower row (margins 4/6, host 18, connection 26, name 120; were 10/10, 24, 32, 140) -->
           <Box ID="LeftMarginBox" Color="0,0,255,0" Anchor="L,C" Offset="0,0" Size="4,32"/>
           <Box ID="KickBox" Color="0,0,255,0" Anchor="L,C" Offset="0,0" Size="24,32">
             <Button ID="KickButton" Anchor="R,C" Size="24,24" Offset="0,0" Texture="IconFrame24Delete.DDS" ToolTip="TXT_KEY_MP_KICK_PLAYER" />
           </Box>
-          <!-- LEKMOD (user, 2026-12-13): a click on the host and connection area shows or hides the pings (the rest of the row trades) -->
           <Box ID="HostBox" Color="0,0,255,0" Anchor="L,C" Offset="0,0" Size="18,32">
-            <BoxButton Anchor="L,C" Size="18,28" Color="0,0,0,0" ID="LekmodPingToggleHost" ToolTip="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE"/>
             <Label Anchor="R,C"  Offset="0,0" String="[ICON_CAPITAL]" ID="HostIcon" ToolTip="TXT_KEY_HOST" hidden="1" />
           </Box>
           <Box ID="ConnectedBox" Color="0,255,0,0" Anchor="L,C" Offset="0,0" Size="26,32">
-            <BoxButton Anchor="L,C" Size="26,28" Color="0,0,0,0" ID="LekmodPingToggleConn" ToolTip="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE"/>
             <Image Anchor="C,C"  Offset="0,0" ID="ConnectionStatus" Size="32,32" Texture="assets/UI/Art/Icons/MarcPips.DDS" ToolTip="TXT_KEY_MP_PLAYER_CONNECTED" hidden="1" />
           </Box>
           <Box ID="DiploBox" Color="250,0,0,0" Anchor="L,C" Offset="0,0" Size="24,32">

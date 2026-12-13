@@ -193,6 +193,7 @@ function UpdatePlayerData( pPlayer, controlTable )
 	-- Update click entry.
 	controlTable.ClickEntry:SetSizeX(controlTable.PlayerDataStack:GetSizeX());
 	controlTable.ClickEntry:SetHide( not bIsNetworkMP );
+	LekmodSizePingToggle( controlTable, bIsNetworkMP );
 	
 	-- Update seperator size
 	controlTable.Seperator:SetSizeX( controlTable.PlayerDataStack:GetSizeX() - SEPARATOR_MARGIN);
@@ -389,9 +390,19 @@ function LekmodHookPlayerEntry( controlTable, pPlayer )
 	controlTable.ClickEntry:SetVoid1( iPlayer );
 	controlTable.ClickEntry:SetToolTipType( "LekmodMPListTooltip" );
 	controlTable.ClickEntry:SetToolTipCallback( function() LekmodPlayerTipHandler( iPlayer ); end );
-	-- the host and connection icons left of the name toggle the pings (user, 2026-12-13)
-	controlTable.LekmodPingToggleHost:RegisterCallback( Mouse.eLClick, MPListEntryClick );
-	controlTable.LekmodPingToggleConn:RegisterCallback( Mouse.eLClick, MPListEntryClick );
+	-- the row's left part (edge, empty kick space, host and connection icons) toggles the pings (user, 2026-12-13)
+	controlTable.LekmodPingToggle:RegisterCallback( Mouse.eLClick, MPListEntryClick );
+end
+
+function LekmodSizePingToggle( controlTable, bIsNetworkMP )
+	local w = controlTable.LeftMarginBox:GetSizeX();
+	for _, box in ipairs( { controlTable.KickBox, controlTable.HostBox, controlTable.ConnectedBox } ) do
+		if not box:IsHidden() then
+			w = w + box:GetSizeX();
+		end
+	end
+	controlTable.LekmodPingToggle:SetSizeX( w );
+	controlTable.LekmodPingToggle:SetHide( not bIsNetworkMP );
 end
 
 -------------------------------------------------------------------------------
