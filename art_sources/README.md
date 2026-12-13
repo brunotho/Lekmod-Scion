@@ -167,3 +167,7 @@ were deleted on 2026-10-17 (user: one image only); they are in the git history i
 
 - `CityStateScientific.dds` (32x32, B8G8R8A8, `LEKMOD/Art/Lekmod (v 1)/Art/CityStates/`): the flask of the base Research Info button (`main_tech_button_base_45.png`, extracted from `Resource/DX9/Expansion2UITextures.fpk`), keyed out of its dark disc by brightness. Rebuild: `python art_sources/tools/build_cs_scientific_icon.py`.
 - The base trait icons (`CityStateReligious.dds` etc.) are stored in a Firaxis-compressed form in the `.fpk` and can't be read for reference (2026-10-28).
+
+## UI frames
+- `ui_frames/grid9black8_base.dds`: the base game's `Grid9Black8.dds` (style GridBlack8), extracted from `Resource/DX9/UITextures.fpk`.
+- `python art_sources/tools/build_red_frame.py` builds `LEKMOD/Art/Lekmod (v 1)/Art/UI/LekmodGrid9Red8.dds`, a red copy with the same alpha and shading (the pending-pick note's last 30 seconds, MiniMapPanel). A Grid uses it with an inline `Texture=` and GridBlack8's slice attributes (8 px border, 28 px centre).
