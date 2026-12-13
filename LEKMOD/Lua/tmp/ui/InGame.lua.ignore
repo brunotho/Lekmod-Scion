@@ -500,6 +500,15 @@ function InputHandler( uiMsg, wParam, lParam )
 		LuaEvents.LekmodPromoTemplatesToggle();
 		return true;
 	end
+	-- LEKMOD (user, 2026-12-13): Enter (Shift+Enter) at "Next turn (no yields)" opens the confirmation above the end
+	-- turn button instead of ending the turn (ActionInfoPanel.lua)
+	if uiMsg == KeyEvents.KeyDown and wParam == Keys.VK_RETURN and not UIManager:GetControl() and not UIManager:GetAlt() then
+		local result = { bHandled = false };
+		LuaEvents.LekmodEndTurnKey( result );
+		if result.bHandled then
+			return true;
+		end
+	end
 	if uiMsg == KeyEvents.KeyDown and wParam == Keys.D and UIManager:GetShift() and not UIManager:GetControl() and not UIManager:GetAlt() then
 		LuaEvents.LekmodDismissAllNotifications();
 		return true;

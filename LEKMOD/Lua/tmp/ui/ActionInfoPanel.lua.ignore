@@ -192,6 +192,56 @@ local function HasPendingSoftPrompt()
 end
 
 -------------------------------------------------
+-- LEKMOD (user, 2026-12-13): confirmation before a turn ends with no yields. The end turn button works as always until
+-- it reads "Next turn (no yields)" (nothing else to do, a choice waiting); then a click (or Enter, InGame.lua) opens a
+-- small box right above the button. "Back" closes it, a new click opens it again; only "Next turn (no yields)" in it
+-- ends the turn (or the turn timer running out).
+-------------------------------------------------
+function LekmodIsFreezeEndTurn( player )
+	if player == nil or player.LekmodWillFreezeYields == nil or not player:LekmodWillFreezeYields() then
+		return false;
+	end
+	if not player:IsTurnActive() or Game.IsProcessingMessages() then
+		return false;
+	end
+	if PreGame.IsMultiplayerGame() and Network.HasSentNetTurnComplete() then
+		return false;
+	end
+	if player:GetEndTurnBlockingType() ~= EndTurnBlockingTypes.NO_ENDTURN_BLOCKING_TYPE then
+		return false;
+	end
+	return not HasPendingSoftPrompt();
+end
+
+function LekmodShowFreezeConfirm()
+	Controls.LekmodFreezeConfirm:SetHide( false );
+end
+
+function LekmodHideFreezeConfirm()
+	Controls.LekmodFreezeConfirm:SetHide( true );
+end
+
+Controls.LekmodFreezeConfirmNo:RegisterCallback( Mouse.eLClick, LekmodHideFreezeConfirm );
+Controls.LekmodFreezeConfirmYes:RegisterCallback( Mouse.eLClick, function()
+	LekmodHideFreezeConfirm();
+	local player = Players[Game.GetActivePlayer()];
+	-- the state may have changed while the box was open (a choice made, a unit woken up): then the button decides again
+	if not LekmodIsFreezeEndTurn( player ) or not UI.CanEndTurn() then
+		OnEndTurnClicked();
+		return;
+	end
+	Game.DoControl( GameInfoTypes.CONTROL_ENDTURN );
+end );
+
+-- Enter / Shift+Enter (InGame.lua): true when the key must not end the turn (the box is opened instead)
+LuaEvents.LekmodEndTurnKey.Add( function( result )
+	if LekmodIsFreezeEndTurn( Players[Game.GetActivePlayer()] ) then
+		LekmodShowFreezeConfirm();
+		result.bHandled = true;
+	end
+end );
+
+-------------------------------------------------
 -- End Turn Button Handler
 -------------------------------------------------
 
@@ -301,7 +351,14 @@ function OnEndTurnClicked()
 		if (not UI.CanEndTurn()) then
 			print("UI thinks that we can't end turn, but the notification system disagrees");
 		end
-	
+
+		-- LEKMOD (user, 2026-12-13): the button reads "Next turn (no yields)": ask first; only "Next turn (no yields)" in
+		-- that box (or the turn timer) ends the turn
+		if LekmodIsFreezeEndTurn( player ) then
+			LekmodShowFreezeConfirm();
+			return;
+		end
+
 		local iEndTurnControl = GameInfoTypes.CONTROL_ENDTURN;
 		Game.DoControl(iEndTurnControl)	
 	end
@@ -387,6 +444,7 @@ end
 Controls.EndTurnButton:RegisterCallback( Mouse.eRClick, OnEndTurnRightClicked );
 
 function setEndTurnWaiting()
+	LekmodHideFreezeConfirm();
 	-- If the active player has sent the AllComplete message, disable the button
 	if Network.HasSentNetTurnAllComplete() and PreGame.IsMultiplayerGame() then
 		Controls.EndTurnButton:SetDisabled( true );
@@ -669,8 +727,12 @@ function OnEndTurnDirty()
 	Controls.EndTurnButton:SetDisabled( buttonDisabled );
 	Controls.EndTurnText:SetText( strEndTurnMessage );
 	Controls.EndTurnButton:SetToolTipString( strButtonToolTip );
-	
+
 	SetEndTurnFlashing(iFlashingState);
+	-- LEKMOD: the confirmation box only stays while the button still reads "Next turn (no yields)"
+	if not LekmodIsFreezeEndTurn( player ) then
+		LekmodHideFreezeConfirm();
+	end
 end
 Events.SerialEventEndTurnDirty.Add( OnEndTurnDirty );
 -- LEKMOD: a policy or belief pick can open without an end turn change (Culture or Faith gained mid-turn)

@@ -47,8 +47,21 @@
 
   </GridButton>
 
-
   <LuaContext FileName="Assets/UI/InGame/WorldView/NotificationPanel" ID="NotificationPanel" />
+
+  <!-- LEKMOD (user, 2026-12-13): ending the turn with no yields needs a confirmation; it opens right above the end turn
+       button when the button (or Enter) would end the turn while a choice is waiting (ActionInfoPanel.lua LekmodShowFreezeConfirm) -->
+  <Grid ID="LekmodFreezeConfirm" Size="320,96" Anchor="R,B" Offset="16,242" Style="GridBlack8" ConsumeMouse="1" Hidden="1" >
+    <Label ID="LekmodFreezeConfirmText" Anchor="C,T" Offset="0,12" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+    <Stack Anchor="C,B" Offset="0,12" StackGrowth="Right" Padding="10" >
+      <GridButton ID="LekmodFreezeConfirmYes" Style="SmallButton" Size="190,32" >
+        <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_YES" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+      </GridButton>
+      <GridButton ID="LekmodFreezeConfirmNo" Style="SmallButton" Size="100,32" >
+        <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_NO" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
+      </GridButton>
+    </Stack>
+  </Grid>
 
 
 </Context>
