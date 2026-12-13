@@ -292297,17 +292297,11 @@
 			<Yield>10</Yield>
 		</Row>
 	</Policy_YieldModifiers>
-	<!-- LEKMOD: Oct 24 list (2026-10-24): Angkor Wat (from scratch), Alhambra, Forbidden Palace, locked Great Work slots -->
+	<!-- LEKMOD: Oct 24 list (2026-10-24): Angkor Wat (from scratch), Forbidden Palace, locked Great Work slots (Alhambra back to v35.4 on 2026-12-13, user) -->
 	<Buildings>
 		<Update>
 			<Where Type="BUILDING_ANGKOR_WAT"/>
 			<Set PrereqTech="TECH_EDUCATION" Cost="400" SpecialistType="SPECIALIST_ENGINEER" GreatPeopleRateChange="1" GreatWorkSlotType="GREAT_WORK_SLOT_ART_ARTIFACT" GreatWorkCount="4" FreeGreatWorkCount="2" LekmodFreeBuildingThisCityType="BUILDING_BARAY"/>
-		</Update>
-	</Buildings>
-	<Buildings>
-		<Update>
-			<Where Type="BUILDING_ALHAMBRA"/>
-			<Set GreatWorkSlotType="GREAT_WORK_SLOT_ART_ARTIFACT" GreatWorkCount="3" FreeGreatWorkCount="0" LekmodLockedGreatWorkSlots="true"/>
 		</Update>
 	</Buildings>
 	<Buildings>
@@ -292357,22 +292351,12 @@
 	<Building_FreshWaterImprovementYieldChanges>
 		<Delete BuildingType="BUILDING_ANGKOR_WAT"/>
 	</Building_FreshWaterImprovementYieldChanges>
-	<Building_YieldModifiers>
-		<Delete BuildingType="BUILDING_ALHAMBRA"/>
-	</Building_YieldModifiers>
 	<Building_GreatWorkFilledYields>
 		<Row>
 			<BuildingType>BUILDING_ANGKOR_WAT</BuildingType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<Yield>1</Yield>
 			<Global>true</Global>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_ALHAMBRA</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>10</Yield>
-			<PerSlot>true</PerSlot>
-			<Modifier>true</Modifier>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_FORBIDDEN_PALACE</BuildingType>

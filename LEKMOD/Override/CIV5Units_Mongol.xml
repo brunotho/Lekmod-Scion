@@ -144520,7 +144520,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ALHAMBRA_HELP"> 
-			<Text>All newly-trained non-air units in this city receive the [COLOR_POSITIVE_TEXT]Drill I[ENDCOLOR] promotion.[NEWLINE]A free Castle in the city.[NEWLINE][NEWLINE]+10% [ICON_CULTURE] Culture in the city for each Great Work in its 3 slots.[NEWLINE][ICON_LEKMOD_LOCK] Great Works placed here can't be moved out again.</Text>
+			<Text>All newly-trained non-air units in this city receive the [COLOR_POSITIVE_TEXT]Drill I[ENDCOLOR] promotion.[NEWLINE]A free Castle in the city.[NEWLINE][NEWLINE]+20% [ICON_CULTURE] Culture in the city.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_ALHAMBRA_QUOTE"> 
 			<Text>

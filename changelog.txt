@@ -172,14 +172,6 @@ Patch: 1
 - Added: your trade routes to a Mercantile City-State you are friends or allies with yield double Gold
 - DLL: CvPlayerTrade::GetTradeConnectionValueTimes100 doubles the origin's Gold after all modifiers (LEKMOD_SPECS_2026_10_24)
 
-ALHAMBRA (BUILDING_ALHAMBRA)
-----------------------------
-Tags: world wonders, tourism, wonders
-Patch: 1
-- Added: 3 Great Work slots; each filled one gives +10% Culture in the city; its slots are locked (see Locked Great Work Slots)
-- Removed: +20% Culture in the city
-- DLL: Building_GreatWorkFilledYields.Modifier (CvCity::getBaseYieldRateModifier, tooltip line "Great Works in wonders")
-
 NEUSCHWANSTEIN (BUILDING_NEUSCHWANSTEIN)
 ----------------------------------------
 Tags: world wonders, wonders
@@ -2945,7 +2937,7 @@ LOCKED GREAT WORK SLOTS (LEKMOD_LOCKED_GREAT_WORK_SLOTS)
 --------------------------------------------------------
 Tags: tourism, wonders
 Patch: 1
-- Now: a Great Work placed in the Hanging Gardens, Hagia Sophia, the Alhambra, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
+- Now: a Great Work placed in the Hanging Gardens, Hagia Sophia, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
 - Now: the Great Works screen marks these slots with a padlock
 - Now: a new Great Work goes into one of them only when no other slot is free in any of your cities
 - Dev: 2026-10-28 (user): the padlock also shows on empty locked slots, which say so in their tooltip
