@@ -47,21 +47,34 @@
 
   </GridButton>
 
+  <!-- LEKMOD (user, 2026-12-13): ending the turn with no yields takes a second click. The first click on "Next turn (no
+       yields)" splits the button in place into "Proceed (no yields)" and "Back" (ActionInfoPanel.lua
+       LekmodShowFreezeConfirm); Proceed only takes clicks after a short moment, so a double click can't end the turn -->
+  <Container ID="LekmodFreezeConfirm" Size="320,36" Anchor="R,B" Offset="16,200" Hidden="1" >
+    <GridButton ID="LekmodFreezeConfirmYes" Size="214,36" Anchor="L,C" Offset="0,0" ConsumeMouse="1" ToolTip="TXT_KEY_LEKMOD_END_TURN_FREEZE_TT" >
+      <GridData Style="Grid9DarkBlue8Button" />
+      <Label ID="LekmodFreezeConfirmYesText" Anchor="C,C" Offset="0,-2" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_YES" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT20" FontStyle="SoftShadow" />
+      <Grid Anchor="C,C" Offset="0,0" Size="218,40" Padding="0,0" Style="Grid9Frame" />
+      <ShowOnMouseOver>
+        <AlphaAnim Anchor="C,C" Offset="0,0" Size="214,36" Pause="0" Cycle="Bounce" Speed="1" AlphaStart=".25" AlphaEnd=".6" >
+          <Grid Size="214,36" Anchor="C,C" Offset="0,0" Style="Grid9Highlight8" />
+        </AlphaAnim>
+      </ShowOnMouseOver>
+    </GridButton>
+    <GridButton ID="LekmodFreezeConfirmNo" Size="100,36" Anchor="R,C" Offset="0,0" ConsumeMouse="1" >
+      <GridData Style="Grid9DarkBlue8Button" />
+      <Label Anchor="C,C" Offset="0,-2" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_NO" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT20" FontStyle="SoftShadow" />
+      <Grid Anchor="C,C" Offset="0,0" Size="104,40" Padding="0,0" Style="Grid9Frame" />
+      <ShowOnMouseOver>
+        <AlphaAnim Anchor="C,C" Offset="0,0" Size="100,36" Pause="0" Cycle="Bounce" Speed="1" AlphaStart=".25" AlphaEnd=".6" >
+          <Grid Size="100,36" Anchor="C,C" Offset="0,0" Style="Grid9Highlight8" />
+        </AlphaAnim>
+      </ShowOnMouseOver>
+    </GridButton>
+  </Container>
+
   <LuaContext FileName="Assets/UI/InGame/WorldView/NotificationPanel" ID="NotificationPanel" />
 
-  <!-- LEKMOD (user, 2026-12-13): ending the turn with no yields needs a confirmation; it opens right above the end turn
-       button when the button (or Enter) would end the turn while a choice is waiting (ActionInfoPanel.lua LekmodShowFreezeConfirm) -->
-  <Grid ID="LekmodFreezeConfirm" Size="320,96" Anchor="R,B" Offset="16,242" Style="GridBlack8" ConsumeMouse="1" Hidden="1" >
-    <Label ID="LekmodFreezeConfirmText" Anchor="C,T" Offset="0,12" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
-    <Stack Anchor="C,B" Offset="0,12" StackGrowth="Right" Padding="10" >
-      <GridButton ID="LekmodFreezeConfirmYes" Style="SmallButton" Size="190,32" >
-        <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_YES" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
-      </GridButton>
-      <GridButton ID="LekmodFreezeConfirmNo" Style="SmallButton" Size="100,32" >
-        <Label Anchor="C,C" Offset="0,0" String="TXT_KEY_LEKMOD_FREEZE_CONFIRM_NO" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" />
-      </GridButton>
-    </Stack>
-  </Grid>
 
 
 </Context>

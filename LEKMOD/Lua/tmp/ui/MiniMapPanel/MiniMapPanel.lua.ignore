@@ -835,10 +835,13 @@ function LekmodUpdateFreezeUrgency( fPercentComplete )
 	end
 	if fLeft == nil or fLeft > LEKMOD_FREEZE_URGENT_SECONDS or Controls.LekmodFreezeWarning:IsHidden() then
 		Controls.LekmodFreezeWarningUrgent:SetHide( true );
+		Controls.LekmodFreezeWarningBox:SetAlpha( 1 );
 		return;
 	end
 	local u = 1 - math.max( 0, fLeft ) / LEKMOD_FREEZE_URGENT_SECONDS;   -- 0 at 30 s left, 1 at 0 s
-	Controls.LekmodFreezeWarningRed:SetColorVal( 170/255, 20/255, 15/255, 0.25 + 0.65 * u );
+	-- the black box fades while the red takes its place
+	Controls.LekmodFreezeWarningBox:SetAlpha( 1 - 0.9 * u );
+	Controls.LekmodFreezeWarningRed:SetColorVal( 170/255, 20/255, 15/255, 0.3 + 0.65 * u );
 	Controls.LekmodFreezeWarningUrgent:SetHide( false );
 end
 Events.EndTurnTimerUpdate.Add( LekmodUpdateFreezeUrgency );
@@ -891,7 +894,7 @@ function LekmodUpdateFreezeWarning()
 	Controls.LekmodFreezeWarningBox:SetSizeX( w );
 	Controls.LekmodFreezeWarningAnim:SetSizeX( w );
 	Controls.LekmodFreezeWarningUrgent:SetSizeX( w );
-	Controls.LekmodFreezeWarningRed:SetSizeX( w - 6 );
+	Controls.LekmodFreezeWarningRed:SetSizeX( w );
 	-- bottom-anchored offsets count upwards from the bottom edge: in the streamer panel's place while it is closed,
 	-- else above it with a 6 px gap (its own offset + its height + 6)
 	local _, iPanelY = Controls.StreamerPanel:GetOffsetVal();

@@ -174,7 +174,7 @@ function UpdateData()
 					-- LEKMOD (user, 2026-12-13): the turns until the next Golden Age (Lek Options, EUI-style)
 					local strTurns = LekmodUiOption( "LEK_UiTopBarTurns" ) and LekmodTopTurnsText( iGoldenAgeThreshold - iGoldenAgeProgress, iTotalGoldenAgePointsPerTurn );
 					if strTurns then
-						strGoldenAgeStr = string.format("%i/%i (+%i, %s)", iGoldenAgeProgress, iGoldenAgeThreshold, iTotalGoldenAgePointsPerTurn, strTurns);
+						strGoldenAgeStr = string.format("%i/%i (+%i | %s)", iGoldenAgeProgress, iGoldenAgeThreshold, iTotalGoldenAgePointsPerTurn, strTurns);
 					end
 				end	
 				strGoldenAgeStr = "[ICON_GOLDEN_AGE]" .. strGoldenAgeStr;
@@ -204,7 +204,7 @@ function UpdateData()
 					-- LEKMOD (user, 2026-12-13): the turns until the next policy (Lek Options, EUI-style)
 					local strTurns = LekmodUiOption( "LEK_UiTopBarTurns" ) and LekmodTopTurnsText( (pPlayer:GetNextPolicyCost() * 100 - pPlayer:GetJONSCultureTimes100()), pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE) );
 					if strTurns and pPlayer:GetJONSCulture() < pPlayer:GetNextPolicyCost() then
-						strCultureStr = string.format("%i/%i (+%s, %s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)), strTurns);
+						strCultureStr = string.format("%i/%i (+%s | %s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)), strTurns);
 					end
 				else
 					strCultureStr = string.format("%i (+%s)", pPlayer:GetJONSCulture(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)));
@@ -242,7 +242,7 @@ function UpdateData()
 					local iNeed = pPlayer:GetMinimumFaithNextGreatProphet();
 					local strTurns = LekmodTopTurnsText( iNeed - pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH) );
 					if strTurns and pPlayer:GetFaith() < iNeed then
-						strFaithStr = string.format("%i (+%i, %s)", pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH), strTurns);
+						strFaithStr = string.format("%i (+%i | %s)", pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH), strTurns);
 					end
 				end
 				strFaithStr = "[ICON_PEACE]" .. strFaithStr;

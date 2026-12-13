@@ -120579,11 +120579,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_END_TURN_FREEZE_TT">
 			<Text>Ends the turn, but a choice is waiting (see the note at the bottom of the screen).[NEWLINE][NEWLINE]Until you choose, your empire gets no [ICON_FOOD] growth, [ICON_PRODUCTION] Production, [ICON_GOLD] Gold income, [ICON_CULTURE] Culture or [ICON_PEACE] Faith at the end of each turn.[NEWLINE][ICON_RESEARCH] Science keeps running.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_FREEZE_CONFIRM">
-			<Text>End the turn with no yields?</Text>
-		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_FREEZE_CONFIRM_YES">
-			<Text>Next turn (no yields)</Text>
+			<Text>Proceed (no yields)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_FREEZE_CONFIRM_NO">
 			<Text>Back</Text>
@@ -147964,6 +147961,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS_TT">
 			<Text>Hovering the current research in the top left shows what is stored, the turns with the excess, and what is missing for one turn less.[NEWLINE][NEWLINE]Off: the base game's text.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE">
+			<Text>Click to show or hide the pings.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MPLIST_CLICK_TRADE">
 			<Text>Click to trade with them.</Text>
