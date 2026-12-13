@@ -2462,7 +2462,8 @@ GODDESS OF THE FIELDS (BELIEF_WIND)
 Tags: religion
 Subsection: Pantheons
 Patch: 4
-+2 Faith from Coffee, Cotton and Tea.
++1 Food and +1 Faith from Coffee, Cotton and Tea.
+- Changed: Coffee, Cotton and Tea: +1 Food and +1 Faith (was +2 Faith)
 - Changed: no longer on Sugar
 
 KIN FORGED IN BLOOD (NEW) (BELIEF_LEKMOD_KIN_BLOOD)

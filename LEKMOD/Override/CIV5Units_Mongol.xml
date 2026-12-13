@@ -17933,7 +17933,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WIND"> 
 			<Text>
-				+2 [ICON_PEACE] Faith from [ICON_RES_COFFEE] Coffee, [ICON_RES_COTTON] Cotton and [ICON_RES_TEA] Tea
+				+1 [ICON_FOOD] Food and +1 [ICON_PEACE] Faith from [ICON_RES_COFFEE] Coffee, [ICON_RES_COTTON] Cotton and [ICON_RES_TEA] Tea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_WIND_SHORT"> 
