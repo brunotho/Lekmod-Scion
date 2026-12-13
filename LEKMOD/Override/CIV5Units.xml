@@ -293971,4 +293971,11 @@
 			<Set Time="100" HotKey="KB_R" AltDown="true" CtrlDown="true" OrderPriority="0" IconIndex="42" IconAtlas="UNIT_ACTION_ATLAS" EntityEvent="ENTITY_EVENT_BUILD" ShowInPedia="true"/>
 		</Update>
 	</Builds>
+	<!-- LEKMOD: New Specs 29 (user, 2026-12-13): Neuschwanstein comes with a free Castle -->
+	<Buildings>
+		<Update>
+			<Where Type="BUILDING_NEUSCHWANSTEIN"/>
+			<Set FreeBuildingThisCity="BUILDINGCLASS_CASTLE"/>
+		</Update>
+	</Buildings>
 </GameData>

@@ -180,6 +180,12 @@ Patch: 1
 - Removed: +20% Culture in the city
 - DLL: Building_GreatWorkFilledYields.Modifier (CvCity::getBaseYieldRateModifier, tooltip line "Great Works in wonders")
 
+NEUSCHWANSTEIN (BUILDING_NEUSCHWANSTEIN)
+----------------------------------------
+Tags: world wonders, wonders
+Patch: 1
+- Added: a free Castle in the city
+
 FORBIDDEN PALACE (BUILDING_FORBIDDEN_PALACE)
 --------------------------------------------
 Tags: world wonders, tourism, wonders
