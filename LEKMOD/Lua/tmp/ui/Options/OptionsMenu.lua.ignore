@@ -154,7 +154,11 @@ end
 -- (LEK_UiBaseUI; user, 2026-11-28, replacing a button that unticked them)
 g_LekmodUiPieces = {
     { "LEK_UiBannerNumbers", "LekmodUiBannerNumbersCheckbox" },
+    { "LEK_UiBannerFocus", "LekmodUiBannerFocusCheckbox" },
     { "LEK_UiForeignCityInfo", "LekmodUiForeignCityCheckbox" },
+    { "LEK_UiTopBarTurns", "LekmodUiTopBarTurnsCheckbox" },
+    { "LEK_UiResearchTurns", "LekmodUiResearchCheckbox" },
+    { "LEK_UiPlayerList", "LekmodUiPlayerListCheckbox" },
     { "LEK_UiGreatPersonTurns", "LekmodUiGreatPersonCheckbox" },
     { "LEK_UiAircraftArc", "LekmodUiAircraftCheckbox" },
     { "LEK_UiCityScreen", "LekmodUiCityScreenCheckbox" },

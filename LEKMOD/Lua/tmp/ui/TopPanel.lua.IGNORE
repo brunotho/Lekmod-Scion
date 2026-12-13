@@ -2,6 +2,45 @@
 -- TopPanel.lua
 -------------------------------
 
+-- LEKMOD (user, 2026-12-13): EUI-style pieces, one Lek Options setting each (on unless switched off; Lek Options
+-- "Base UI" turns them all off). Each GetValue is a database read and the top bar refreshes on every city change of
+-- any player, so the answers are kept until the options are saved (LekmodEuiStyleChanged).
+local g_LekmodUiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_LekmodUiOptionCache = {};
+function LekmodUiOption( key )
+	local cached = g_LekmodUiOptionCache[key];
+	if cached ~= nil then
+		return cached;
+	end
+	local bOn = true;
+	if g_LekmodUiOptions ~= nil then
+		if g_LekmodUiOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+			bOn = false;
+		else
+			local v = g_LekmodUiOptions.GetValue( key );
+			if v == nil then
+				v = g_LekmodUiOptions.GetValue( "LEK_EuiStyleUI" );
+			end
+			bOn = v ~= 0;
+		end
+	end
+	g_LekmodUiOptionCache[key] = bOn;
+	return bOn;
+end
+LuaEvents.LekmodEuiStyleChanged.Add( function()
+	g_LekmodUiOptionCache = {};
+	UpdateData();
+end );
+
+-- turns until what is missing is reached at this rate ("2 turns"), or nil when it never is (no gain)
+function LekmodTopTurnsText( iMissing, iRate )
+	if iRate == nil or iRate <= 0 or iMissing == nil then
+		return nil;
+	end
+	local iTurns = math.max( 0, math.ceil( iMissing / iRate ) );
+	return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_TOPPANEL_TURNS", iTurns );
+end
+
 function UpdateData()
 
 	local iPlayerID = Game.GetActivePlayer();
@@ -132,6 +171,11 @@ function UpdateData()
 				else
 					-- Transformed into a TXT_KEY with 3 parameters 1_GoldenAgeProgress 2_GoldenAgeThreshold and 3_GoldenAgePointsPerTurn GoldenAgePointsPerTurn changes color if it is negative
 					strGoldenAgeStr = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_GOLDEN_AGE", iGoldenAgeProgress, iGoldenAgeThreshold, iTotalGoldenAgePointsPerTurn);
+					-- LEKMOD (user, 2026-12-13): the turns until the next Golden Age (Lek Options, EUI-style)
+					local strTurns = LekmodUiOption( "LEK_UiTopBarTurns" ) and LekmodTopTurnsText( iGoldenAgeThreshold - iGoldenAgeProgress, iTotalGoldenAgePointsPerTurn );
+					if strTurns then
+						strGoldenAgeStr = string.format("%i/%i (+%i, %s)", iGoldenAgeProgress, iGoldenAgeThreshold, iTotalGoldenAgePointsPerTurn, strTurns);
+					end
 				end	
 				strGoldenAgeStr = "[ICON_GOLDEN_AGE]" .. strGoldenAgeStr;
 			end
@@ -157,6 +201,11 @@ function UpdateData()
 			
 				if (pPlayer:GetNextPolicyCost() > 0) then
 					strCultureStr = string.format("%i/%i (+%s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)));
+					-- LEKMOD (user, 2026-12-13): the turns until the next policy (Lek Options, EUI-style)
+					local strTurns = LekmodUiOption( "LEK_UiTopBarTurns" ) and LekmodTopTurnsText( (pPlayer:GetNextPolicyCost() * 100 - pPlayer:GetJONSCultureTimes100()), pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE) );
+					if strTurns and pPlayer:GetJONSCulture() < pPlayer:GetNextPolicyCost() then
+						strCultureStr = string.format("%i/%i (+%s, %s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)), strTurns);
+					end
 				else
 					strCultureStr = string.format("%i (+%s)", pPlayer:GetJONSCulture(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)));
 				end
@@ -185,6 +234,17 @@ function UpdateData()
 				strFaithStr = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_RELIGION_OFF");
 			else
 				strFaithStr = string.format("%i (+%i)", pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH));
+				-- LEKMOD (user, 2026-12-13): the turns until the Faith for the next Great Prophet (Lek Options, EUI-style;
+				-- only while one can still come from Faith, as the Faith tooltip says)
+				if LekmodUiOption( "LEK_UiTopBarTurns" ) and pPlayer:HasCreatedPantheon()
+					and (Game.GetNumReligionsStillToFound() > 0 or pPlayer:HasCreatedReligion())
+					and pPlayer:GetCurrentEra() < GameInfo.Eras["ERA_INDUSTRIAL"].ID then
+					local iNeed = pPlayer:GetMinimumFaithNextGreatProphet();
+					local strTurns = LekmodTopTurnsText( iNeed - pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH) );
+					if strTurns and pPlayer:GetFaith() < iNeed then
+						strFaithStr = string.format("%i (+%i, %s)", pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH), strTurns);
+					end
+				end
 				strFaithStr = "[ICON_PEACE]" .. strFaithStr;
 				-- LEKMOD: a pending belief pick (pantheon, religion, enhancement, Reformation) freezes the empire's yields at turn end
 				if pPlayer.LekmodIsBeliefPickPending and pPlayer:LekmodIsBeliefPickPending() then

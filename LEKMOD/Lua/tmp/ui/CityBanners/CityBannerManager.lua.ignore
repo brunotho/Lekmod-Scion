@@ -622,6 +622,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 	end
 
 	LekmodUpdateDemandIcon(controls, city, isActivePlayerCity);
+	LekmodUpdateFocusIcon(controls, city, isActivePlayerCity);
 
 	controls.IconsStack:CalculateSize();
 	controls.IconsStack:ReprocessAnchoring();
@@ -706,81 +707,9 @@ function LekmodForeignCityInfo( city, player )
 	table.insert( lines, LekmodForeignCivSummary( player ) );
 	return table.concat( lines, "[NEWLINE]" ) .. "[NEWLINE][NEWLINE]";
 end
--- LEKMOD (2026-11-29, multiplayer stutter): the banners are refreshed for every city change of any player, which in
--- multiplayer happens all through your turn. The summary walked the Policies and Buildings tables for every foreign
--- city each time; now the lists are built once and one civilization's summary is reused for a second.
-local g_LekmodPolicyBranches = nil;	-- { {name, {policy IDs}} }
-local g_LekmodWonderIDs = nil;
-local g_LekmodCivSummaryCache = {};	-- player ID -> { time, text }
-local function LekmodBuildSummaryLists()
-	g_LekmodPolicyBranches = {};
-	local byBranch = {};
-	for branch in GameInfo.PolicyBranchTypes() do
-		local entry = { Locale.ConvertTextKey( branch.Description ), {} };
-		table.insert( g_LekmodPolicyBranches, entry );
-		byBranch[branch.Type] = entry[2];
-	end
-	for policy in GameInfo.Policies() do
-		local list = policy.PolicyBranchType and byBranch[policy.PolicyBranchType];
-		if list ~= nil then
-			table.insert( list, policy.ID );
-		end
-	end
-	g_LekmodWonderIDs = {};
-	for building in GameInfo.Buildings() do
-		local class = GameInfo.BuildingClasses[building.BuildingClass];
-		if class ~= nil and class.MaxGlobalInstances > 0 then
-			table.insert( g_LekmodWonderIDs, building.ID );
-		end
-	end
-end
-function LekmodForeignCivSummary( player )
-	local iPlayer = player:GetID();
-	local now = os.clock();
-	local cached = g_LekmodCivSummaryCache[iPlayer];
-	if cached ~= nil and now - cached[1] < 1 then
-		return cached[2];
-	end
-	if g_LekmodPolicyBranches == nil then
-		LekmodBuildSummaryLists();
-	end
-	local lines = {};
-	-- the civilization: era, technologies, policies, population, cities, wonders, Gold
-	local era = GameInfo.Eras[player:GetCurrentEra()];
-	table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_HEAD", player:GetCivilizationShortDescriptionKey(), player:GetName(), era and era.Description or "" ) );
-	local parts = { Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_TECHS", Teams[player:GetTeam()]:GetTeamTechs():GetNumTechsKnown() ) };
-	for _, entry in ipairs( g_LekmodPolicyBranches ) do
-		local n = 0;
-		for _, iPolicy in ipairs( entry[2] ) do
-			if player:HasPolicy( iPolicy ) then n = n + 1; end
-		end
-		if n > 0 then
-			table.insert( parts, entry[1] .. " " .. n );	-- "Honor 2" (user, 2026-11-28)
-		end
-	end
-	table.insert( lines, table.concat( parts, ", " ) );
-	local s = player:GetTotalPopulation() .. " [ICON_CITIZEN]";
-	if player:GetLateGamePolicyTree() ~= -1 then
-		local iHappy = player:GetExcessHappiness();
-		s = s .. ", " .. iHappy .. (iHappy >= 0 and " [ICON_HAPPINESS_1]" or " [ICON_HAPPINESS_4]");
-	end
-	s = s .. ", " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_CITIES", player:GetNumCities() );
-	local wonders = {};
-	for _, iBuilding in ipairs( g_LekmodWonderIDs ) do
-		if player:CountNumBuildings( iBuilding ) > 0 then
-			table.insert( wonders, Locale.ConvertTextKey( GameInfo.Buildings[iBuilding].Description ) );
-		end
-	end
-	s = s .. ", " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_WONDERS", #wonders );
-	if #wonders > 0 then
-		s = s .. ": " .. table.concat( wonders, ", " );
-	end
-	table.insert( lines, s );
-	table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_GOLD", player:GetGold(), string.format( "%+d", player:CalculateGoldRate() ) ) );
-	local text = table.concat( lines, "[NEWLINE]" );
-	g_LekmodCivSummaryCache[iPlayer] = { now, text };
-	return text;
-end
+-- the civilization summary (era, technologies, policies, ...) lives in Lua/LekmodCivSummary.lua, shared with the
+-- multiplayer player list (MPList.lua)
+include( "LekmodCivSummary" );
 -- hover tooltip of another civilization's city banner: summary (built now) + the text the last refresh kept
 local g_LekmodBannerTip = {};
 TTManager:GetTypeControlTable( "LekmodCityBannerTooltip", g_LekmodBannerTip );
@@ -798,7 +727,7 @@ end
 -- options saved: forget the cached answers and redraw the banners
 LuaEvents.LekmodEuiStyleChanged.Add( function()
 	g_LekmodUiOptionCache = {};
-	g_LekmodCivSummaryCache = {};
+	LekmodResetCivSummaryCache();
 	OnCityUpdate();
 end );
 -- turns until a starving city loses a citizen: the first turn the stock is at -1.00 or less
@@ -831,6 +760,42 @@ function LekmodTurnStepText(stored100, rate100, need100, turns, icon, kind, gold
 		s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STEP_FASTER", LekmodFmt(remaining100), LekmodFmt(faster100), icon, turns - 1, LekmodFmt(math.max(0, faster100 - rate100)));
 	end
 	return s;
+end
+
+-- LEKMOD (user, 2026-12-13): your city's citizen focus as an icon below its banner, next to the We Love the King Day
+-- icon (EUI-style; Lek Options "City focus under your city banners"); none for the default focus
+local g_LekmodFocusIcons = nil;
+function LekmodUpdateFocusIcon( controls, city, isActivePlayerCity )
+	if (controls.LekmodFocusIcon == nil) then
+		return;
+	end
+	if (not isActivePlayerCity or city == nil or not LekmodUiOption( "LEK_UiBannerFocus" )) then
+		controls.LekmodFocusIcon:SetHide(true);
+		return;
+	end
+	if (g_LekmodFocusIcons == nil) then
+		g_LekmodFocusIcons = {};
+		local function add( name, icon, key )
+			local eFocus = CityAIFocusTypes[name];
+			if (eFocus ~= nil) then
+				g_LekmodFocusIcons[eFocus] = { icon, key };
+			end
+		end
+		add( "CITY_AI_FOCUS_TYPE_FOOD", "[ICON_FOOD]", "TXT_KEY_CITYVIEW_FOCUS_FOOD_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_PRODUCTION", "[ICON_PRODUCTION]", "TXT_KEY_CITYVIEW_FOCUS_PROD_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_GOLD", "[ICON_GOLD]", "TXT_KEY_CITYVIEW_FOCUS_GOLD_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_SCIENCE", "[ICON_RESEARCH]", "TXT_KEY_CITYVIEW_FOCUS_RESEARCH_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_CULTURE", "[ICON_CULTURE]", "TXT_KEY_CITYVIEW_FOCUS_CULTURE_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_GREAT_PEOPLE", "[ICON_GREAT_PEOPLE]", "TXT_KEY_CITYVIEW_FOCUS_GREAT_PERSON_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_FAITH", "[ICON_PEACE]", "TXT_KEY_CITYVIEW_FOCUS_FAITH_TEXT" );
+		add( "CITY_AI_FOCUS_TYPE_GOLDEN_AGE_POINTS", "[ICON_GOLDEN_AGE]", "TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TEXT" );
+	end
+	local entry = g_LekmodFocusIcons[city:GetFocusType()];
+	controls.LekmodFocusIcon:SetHide(entry == nil);
+	if (entry ~= nil) then
+		controls.LekmodFocusIcon:SetText(entry[1]);
+		controls.LekmodFocusIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_FOCUS", city:GetName(), Locale.ConvertTextKey(entry[2])));
+	end
 end
 
 -- LEKMOD: the luxury your own city demands (We Love the King Day) as an icon below its name, like City-State quests;

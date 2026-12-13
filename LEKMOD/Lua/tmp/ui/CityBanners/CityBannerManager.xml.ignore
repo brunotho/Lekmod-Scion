@@ -96,6 +96,8 @@
 			<Stack ID="IconsStack" Anchor="C,C" Offset="0,30" StackGrowth="Right" Padding="3">
 				<!-- LEKMOD: the luxury your city demands for We Love the King Day -->
 				<Label ID="LekmodWLTKDIcon" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
+				<!-- LEKMOD (user, 2026-12-13): the city's citizen focus (EUI-style; Lek Options) -->
+				<Label ID="LekmodFocusIcon" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<Label ID="RazingIcon" Anchor="C,C" Offset="0,0" String="[ICON_RAZING]" Hidden="1"/>
 				<Label ID="ResistanceIcon" Anchor="C,C" Offset="0,0" String="[ICON_RESISTANCE]" Hidden="1"/>
 				<Label ID="ConnectedIcon" Anchor="C,C" Offset="0,0" String="[ICON_CONNECTED]" Hidden="1"/>
@@ -167,7 +169,9 @@
 				<Label Anchor="C,C" Offset="0,-22" Color0="219,110,38,255" Color1="0,0,0,200" Font="TwCenMT14" FontStyle="Stroke" ID="BuildGrowth" Hidden="1"/>
 			</Button>
 			<!-- List of Icons -->
-			<Stack ID="IconsStack" Anchor="C,C" Offset="0,30" StackGrowth="Right" Padding="3">
+			<!-- LEKMOD (user, 2026-12-13): 4 px higher than on your own banners, so quest and pledge icons sit as close under
+			     the banner as your cities' We Love the King Day icon -->
+			<Stack ID="IconsStack" Anchor="C,C" Offset="0,26" StackGrowth="Right" Padding="3">
 				<!-- LEKMOD: the city-state's quests for you, the icons of the City-State screen -->
 				<Label ID="LekmodQuestIcons" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<Label ID="RazingIcon" Anchor="C,C" Offset="0,0" String="[ICON_RAZING]" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>

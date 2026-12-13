@@ -4,6 +4,7 @@
 include( "IconSupport" );
 include( "SupportFunctions"  );
 include( "InstanceManager" );
+include( "LekmodCivSummary" );
 
 local g_pLocalTeam = Teams[ Players[ Game.GetActivePlayer() ]:GetTeam() ];
 local g_bRebuildMPList = false;
@@ -315,6 +316,77 @@ function MPListEntryClick()
 end
 
 -------------------------------------------------------------------------------
+-- LEKMOD (user, 2026-12-13; EUI's leader icons, done in the player list instead): hovering another player shows the
+-- summary of their civilization that their city banners show (Lua/LekmodCivSummary.lua); clicking them opens a trade
+-- with them, as a click on their city banner does. Lek Options "Player list: civilization summary and trade" (on
+-- unless switched off); off, or on your own row, a click toggles the pings as before.
+-------------------------------------------------------------------------------
+local g_LekmodUiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_LekmodUiOptionCache = {};
+function LekmodUiOption( key )
+	local cached = g_LekmodUiOptionCache[key];
+	if cached ~= nil then
+		return cached;
+	end
+	local bOn = true;
+	if g_LekmodUiOptions ~= nil then
+		if g_LekmodUiOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+			bOn = false;
+		else
+			local v = g_LekmodUiOptions.GetValue( key );
+			if v == nil then
+				v = g_LekmodUiOptions.GetValue( "LEK_EuiStyleUI" );
+			end
+			bOn = v ~= 0;
+		end
+	end
+	g_LekmodUiOptionCache[key] = bOn;
+	return bOn;
+end
+LuaEvents.LekmodEuiStyleChanged.Add( function()
+	g_LekmodUiOptionCache = {};
+	LekmodResetCivSummaryCache();
+end );
+
+-- another living civilization you have met (not your team, not an observer)
+function LekmodIsOtherMetPlayer( iPlayer )
+	local pPlayer = Players[iPlayer];
+	if pPlayer == nil or iPlayer == Game.GetActivePlayer() or not pPlayer:IsAlive() or pPlayer:IsObserver() or pPlayer:IsMinorCiv() then
+		return false;
+	end
+	local iTeam = pPlayer:GetTeam();
+	return iTeam ~= Game.GetActiveTeam() and g_pLocalTeam:IsHasMet( iTeam );
+end
+
+local g_LekmodMPTip = {};
+TTManager:GetTypeControlTable( "LekmodMPListTooltip", g_LekmodMPTip );
+function LekmodPlayerTipHandler( iPlayer )
+	local s = "";
+	if LekmodUiOption( "LEK_UiPlayerList" ) and LekmodIsOtherMetPlayer( iPlayer ) then
+		s = LekmodForeignCivSummary( Players[iPlayer] ) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MPLIST_CLICK_TRADE" );
+	end
+	g_LekmodMPTip.LekmodMPTipLabel:SetText( s );
+	g_LekmodMPTip.LekmodMPTipBox:SetHide( s == "" );
+	g_LekmodMPTip.LekmodMPTipBox:DoAutoSize();
+end
+
+function LekmodPlayerEntryClick( iPlayer )
+	if LekmodUiOption( "LEK_UiPlayerList" ) and LekmodIsOtherMetPlayer( iPlayer ) then
+		OnDiploWaiting( iPlayer );
+	else
+		MPListEntryClick();
+	end
+end
+
+function LekmodHookPlayerEntry( controlTable, pPlayer )
+	local iPlayer = pPlayer:GetID();
+	controlTable.ClickEntry:RegisterCallback( Mouse.eLClick, LekmodPlayerEntryClick );
+	controlTable.ClickEntry:SetVoid1( iPlayer );
+	controlTable.ClickEntry:SetToolTipType( "LekmodMPListTooltip" );
+	controlTable.ClickEntry:SetToolTipCallback( function() LekmodPlayerTipHandler( iPlayer ); end );
+end
+
+-------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 function OnKickPlayer( selectionIndex )
 	local pPlayer = Players[selectionIndex];
@@ -382,6 +454,7 @@ function BuildControls()
 								controlTable.KickButton:SetVoid1(pPlayer:GetID());
 								controlTable.DiploWaiting:RegisterCallback( Mouse.eLClick, OnDiploWaiting );
 								controlTable.DiploWaiting:SetVoid1(pPlayer:GetID());
+								LekmodHookPlayerEntry( controlTable, pPlayer );
 
                 UpdatePlayerData( pPlayer, controlTable );
             end
@@ -401,6 +474,7 @@ function BuildControls()
 										controlTable.KickButton:SetVoid1(pPlayer:GetID());
 										controlTable.DiploWaiting:RegisterCallback( Mouse.eLClick, OnDiploWaiting );
 										controlTable.DiploWaiting:SetVoid1(pPlayer:GetID());
+										LekmodHookPlayerEntry( controlTable, pPlayer );
 																		
                     UpdatePlayerData( pPlayer, controlTable );
                 end

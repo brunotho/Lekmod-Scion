@@ -311,7 +311,11 @@
         <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_INTERFACE" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannerNumbersCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannerFocusCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiForeignCityCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTopBarTurnsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiResearchCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiPlayerListCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiGreatPersonCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityScreenCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityProdCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT" />

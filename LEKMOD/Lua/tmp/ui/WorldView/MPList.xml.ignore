@@ -65,6 +65,14 @@
       </Box>
     </Instance>
 
+    <!-- LEKMOD (user, 2026-12-13): hovering another player: the summary of their civilization, as on their city banners
+         (MPList.lua LekmodPlayerTipHandler) -->
+    <ToolTipType Name="LekmodMPListTooltip" >
+        <Grid Size="330,90" Offset="8.0" Padding="8,8" Style="GridBlack8" ID="LekmodMPTipBox" NoClip="1" >
+            <Label Offset="12,12" Font="TwCenMT16" ID="LekmodMPTipLabel" String="" LeadingOffset="-5" WrapWidth="300" />
+        </Grid>
+    </ToolTipType>
+
     <Label ID="HotJoinNotice" Anchor ="C,C" Font="TwCenMT24" ColorSet="Beige_Black_Alpha" FontStyle="Stroke" String="TXT_KEY_MP_HOT_JOIN_NOTICE" Hidden="1" />
 
     <LuaContext FileName="Assets/DLC/Shared/UI/InGame/Popups/ConfirmKick" ID="ConfirmKick" Hidden="1" />

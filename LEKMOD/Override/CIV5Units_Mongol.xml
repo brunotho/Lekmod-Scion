@@ -147941,6 +147941,39 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS_TT">
 			<Text>Hovering growth or production on your city banner shows what is stored, the turns with the excess, and what is missing for one turn less.[NEWLINE]A starving city shows the turns until it shrinks.[NEWLINE][NEWLINE]Off: the base game's texts.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS">
+			<Text>City banners: citizen focus</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS_TT">
+			<Text>An icon under each of your city banners shows the city's citizen focus (none for the default focus).[NEWLINE][NEWLINE]Off: no icon.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_BANNER_FOCUS">
+			<Text>Citizen focus of {1_City}: {2_Focus}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_TURNS">
+			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS">
+			<Text>Top bar: turns to the next policy, Golden Age and Great Prophet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS_TT">
+			<Text>The top bar shows the turns until your next policy (after [ICON_CULTURE] Culture), your next Golden Age (after [ICON_GOLDEN_AGE]) and your next Great Prophet (after [ICON_PEACE] Faith).[NEWLINE][NEWLINE]Off: the base game's top bar.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS">
+			<Text>Research: turns and what is missing</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS_TT">
+			<Text>Hovering the current research in the top left shows what is stored, the turns with the excess, and what is missing for one turn less.[NEWLINE][NEWLINE]Off: the base game's text.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_MPLIST_CLICK_TRADE">
+			<Text>Click to trade with them.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST">
+			<Text>Player list: civilization summary and trade</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT">
+			<Text>Hovering another player in the multiplayer player list shows the summary of their civilization that their city banners show.[NEWLINE]Clicking them opens a trade with them.[NEWLINE][NEWLINE]Off: the base game's list.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY">
 			<Text>City banners: other civilizations</Text>
 		</Row>
