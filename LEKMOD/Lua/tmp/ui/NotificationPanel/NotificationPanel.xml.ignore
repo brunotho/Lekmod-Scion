@@ -1536,5 +1536,5 @@
 			<Stack Anchor="R,B" StackGrowth="Top" Offset="0,0" Padding="-6" ID="SmallStack"/>
 		</ScrollPanel>
 	</Stack>
-	<LuaContext ID="ProposalChartPopup" FileName="ProposalChartPopup" Hidden="1"/>
+	<!-- LEKMOD: ProposalChartPopup (MP votes) is loaded by InGame.lua, so EUI players (EUI replaces this panel) have it too -->
 </Context>
