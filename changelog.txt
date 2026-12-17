@@ -4911,6 +4911,7 @@ Patch: 1
 - Added: when two things a unit can do right now share a hotkey (e.g. two builds on "D"), their buttons show a number 1-9 instead, which picks them
 - Changed: promotions are sorted by when they become available
 - Added: a keyboard setting in Lek Options (English, German QWERTZ, French AZERTY): the game's own hotkeys work by the key's place on a US keyboard, so with a German or French keyboard the hotkey labels now show the letter printed on the key that works (German: Y and Z swap)
+- Added: the hotkey settings show a key in red when it clashes: with a key that works everywhere (screens, camera), with one of Lekmod's fixed keys (Tab while choosing an air strike target, Alt+P, Shift+T, Shift+D, Shift+3/4/5), or when a key you set is also used by another action; hovering it lists what else uses it
 - Added: an option to mute the chat message sound
 - Changed: Route To sits with the other unit actions on the left instead of among the worker builds
 - Removed: the "Recommended" build suggestion in the worker panel
@@ -4921,6 +4922,7 @@ Patch: 1
 - Dev: standard UI only; settings in the "Enhanced User Interface Options" user data (LEK_PromotionHotkeys, LEK_MuteChatSound); Lekmod's own UnitPanel.xml (a hotkey label on the action buttons)
 - Dev: 2026-12-02 (screenshot from another player, large interface): the worker build panel covered the hotkey labels of the action column (wider in the large interface); it now starts right of the widest label
 - Dev: 2026-12-02 (screenshot, 0.2.3, large interface): the large unit portrait still covered the worker build panel's buttons; the large layout's panel is back at the base game's place (x 200; moved to 90 on 2026-10-18 for the small interface only, which keeps 72)
+- Dev: key clashes (user, 2026-12-17, after a Tab binding clashed in a multiplayer game): LekmodMarkHotkeyConflicts in OptionsMenu; keys shared by default between unit actions stay unmarked (by design only one applies), g_LekmodFixedKeys lists the keys InGame.lua and DiploCorner handle in Lua
 - Dev: keyboard layout option LEK_KeyboardLayout (0/1/2), LekmodLayoutKey in UnitPanel (button labels and the action tooltip) and MiniMapPanel (option labels); Lua key handlers get layout-aware key codes and need no mapping; the Options hotkey manager is not mapped (user, 2026-11-05)
 
 MULTIPLAYER LOBBY: CIVILIZATION INFO

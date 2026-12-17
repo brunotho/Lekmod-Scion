@@ -149068,6 +149068,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_MAP_OPTIONS_PROMO_TEMPLATES">
 			<Text>Promotion templates</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_CONFLICT">
+			<Text>[COLOR_NEGATIVE_TEXT]This key is also used by:[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_FIXED_TAB">
+			<Text>Next plane that can strike (while choosing an air strike target)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_FIXED_CHAT">
+			<Text>Chat box (while the chat is open)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_FIXED_DISMISS">
+			<Text>Dismiss all notifications</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_FIXED_PANELS">
+			<Text>Top bar panels (Shift+3, Shift+4, Shift+5)</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PROMO_TEMPLATES">
 			<Text>Shift+T</Text>
 		</Row>

@@ -2550,6 +2550,7 @@ function OnConfirmEditClick( Cat, Id )
         if storeName ~= nil then
             WriteHotkeyRow(storeName, Cat, Id, key, bCtrl, bAlt, bShift, 0, actionType);
         end
+        LekmodMarkHotkeyConflicts();
     end
 
 end
@@ -2565,6 +2566,7 @@ function OnCancelEditClick( Cat, Id )
         g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
         g_CurrentEditable.HotkeyOuterBox:SetColorVal(255/255, 255/255, 200/255, 255/255);  -- COLOR_BEIGE
+        LekmodMarkHotkeyConflicts();
     end
 end
 
@@ -2584,6 +2586,7 @@ function OnResetHotkeyClick( Cat, Id )
         g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
         g_CurrentEditable.HotkeyOuterBox:SetColorVal(255/255, 255/255, 200/255, 255/255);  -- COLOR_BEIGE
+        LekmodMarkHotkeyConflicts();
     end
 end
 
@@ -2625,6 +2628,7 @@ function OnResetAllHotkeysClick()
         SendUpdateHotkey(action[1], action[2], HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown, 0);
     end
     Controls.ConfirmResetAllHotkeysPopup:SetHide(true);
+    LekmodMarkHotkeyConflicts();
 end
 
 -------------------------------------------------
@@ -2874,6 +2878,86 @@ function InitHotkeys()
 end
 
 -------------------------------------------------
+-- LEKMOD (user, 2026-12-17): key conflicts. Many default keys are shared on purpose (actions of different units never
+-- apply together), so a shared key is only marked when it can really clash: with a Controls key (works everywhere),
+-- with one of Lekmod's fixed keys, or when one of the bindings was changed by the player. Marked keys are red; their
+-- tooltip lists what else uses them.
+-------------------------------------------------
+local g_LekmodFixedKeys = {
+    { "KB_TAB", false, false, false, "TXT_KEY_LEKMOD_HOTKEY_FIXED_TAB" },
+    { "KB_TAB", false, false, false, "TXT_KEY_LEKMOD_HOTKEY_FIXED_CHAT" },
+    { "KB_P", false, true, false, "TXT_KEY_LEKMOD_MAP_OPTIONS_FLAG_PROMOTIONS" },
+    { "KB_T", false, false, true, "TXT_KEY_LEKMOD_MAP_OPTIONS_PROMO_TEMPLATES" },
+    { "KB_D", false, false, true, "TXT_KEY_LEKMOD_HOTKEY_FIXED_DISMISS" },
+    { "KB_3", false, false, true, "TXT_KEY_LEKMOD_HOTKEY_FIXED_PANELS" },
+    { "KB_4", false, false, true, "TXT_KEY_LEKMOD_HOTKEY_FIXED_PANELS" },
+    { "KB_5", false, false, true, "TXT_KEY_LEKMOD_HOTKEY_FIXED_PANELS" },
+};
+local function LekmodKeySeq( key, bCtrl, bAlt, bShift )
+    if key == nil or key == '' or g_KeyMap[key] == nil or g_KeyMap[key][3] == nil then
+        return nil;
+    end
+    return key .. (ToBool01(bCtrl) and "C" or "") .. (ToBool01(bAlt) and "A" or "") .. (ToBool01(bShift) and "S" or "");
+end
+function LekmodMarkHotkeyConflicts()
+    local users = {};    -- key sequence -> list of { name, strong, entry }
+    local function add( seq, item )
+        if seq ~= nil then
+            users[seq] = users[seq] or {};
+            table.insert( users[seq], item );
+        end
+    end
+    for cat, list in pairs( g_StackChildren ) do
+        local data = GameInfo[Categories[cat]];
+        for id, entry in pairs( list ) do
+            entry.LekmodKeySeq = nil;
+            if entry.LekmodHidden ~= true then
+                local HK = GetHotkey( cat, id );
+                local seq = LekmodKeySeq( HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown );
+                if seq ~= nil then
+                    local B = GetHotkey( cat, id, true );
+                    local bChanged = seq ~= LekmodKeySeq( B.HotKey, B.CtrlDown, B.AltDown, B.ShiftDown );
+                    entry.LekmodKeySeq = seq;
+                    entry.LekmodKeyText = KeySequenceToString( g_KeyMap[HK.HotKey][3], HK.CtrlDown, HK.AltDown, HK.ShiftDown );
+                    add( seq, { name = Locale.ConvertTextKey( data[id].Description or data[id].Type or '' ), strong = (Categories[cat] == 'Controls') or bChanged, entry = entry } );
+                end
+            end
+        end
+    end
+    for _, k in ipairs( g_LekmodFixedKeys ) do
+        add( LekmodKeySeq( k[1], k[2], k[3], k[4] ), { name = Locale.ConvertTextKey( k[5] ), strong = true } );
+    end
+    for seq, list in pairs( users ) do
+        for _, item in ipairs( list ) do
+            if item.entry ~= nil then
+                local others = {};
+                local bConflict = false;
+                for _, other in ipairs( list ) do
+                    if other ~= item then
+                        table.insert( others, "[ICON_BULLET]" .. other.name );
+                        bConflict = bConflict or item.strong or other.strong;
+                    end
+                end
+                if bConflict then
+                    item.entry.HotkeyEditFrontLabel:SetText( "[COLOR_NEGATIVE_TEXT]" .. item.entry.LekmodKeyText .. "[ENDCOLOR]" );
+                    item.entry.HotkeyEditButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_CONFLICT" ) .. "[NEWLINE]" .. table.concat( others, "[NEWLINE]" ) );
+                else
+                    item.entry.HotkeyEditFrontLabel:SetText( item.entry.LekmodKeyText );
+                    item.entry.HotkeyEditButton:SetToolTipString( nil );
+                end
+            end
+        end
+    end
+    for cat, list in pairs( g_StackChildren ) do
+        for id, entry in pairs( list ) do
+            if entry.LekmodKeySeq == nil then
+                entry.HotkeyEditButton:SetToolTipString( nil );
+            end
+        end
+    end
+end
+
+-------------------------------------------------
 -------------------------------------------------
 function BuildHotkeyManagerControls()
     g_bShowInvalidActions = 0;	-- LEKMOD: unusable actions always hidden (the tick was removed)
@@ -2989,6 +3073,7 @@ function BuildHotkeyManagerControls()
     if g_LekmodFirstHotkeyCat ~= nil then
         OnCategoryButtonClick( g_LekmodFirstHotkeyCat );
     end
+    LekmodMarkHotkeyConflicts();
 
 end
 
