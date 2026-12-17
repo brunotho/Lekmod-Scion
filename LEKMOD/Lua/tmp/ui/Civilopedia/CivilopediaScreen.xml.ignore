@@ -484,7 +484,7 @@
 	<Box Anchor="C,C" Size="Full,Full" Color="0,0,0,160" ConsumeMouse="1" ID="BackDrop"/>
 	<Box Anchor="C,C" Size="1024,Full" Color="0,0,0,0">
 		<Image Anchor="C,T" Texture="FancyTrim1024.dds" Size="1024,64"/>
-		<Label Anchor="C,T" Offset="0,4" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_CIVILOPEDIA"/>
+		<Label ID="LekmodText1" Anchor="C,T" Offset="0,4" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_CIVILOPEDIA"/>
 		<Grid Size="1024,full" Anchor="C,T" Offset="0,82" Padding="0,0" Style="Grid9DetailFive140">
 			<Image Anchor="C,T" Offset="0.5" Texture="CivilopediaTopTitleDark.dds" Size="360,39">
 				<Image Anchor="L,C" Offset="0.0" AnchorSide="I.O" Texture="CivilopediaTopTitleDivider.dds" Size="3,32"/>
@@ -493,14 +493,14 @@
 				<Button Offset="-305,3" Style="BackButton" Anchor="L,C" ID="BackButton">
 					<ShowOnMouseOver>
 						<AlphaAnim Anchor="L,C" Offset="0,0" Size="48,48" TextureOffset="0.0" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd=".5" Hidden="0">
-							<Label Anchor="R,C" AnchorSide="O.I" Offset="-10,-2" Font="TwCenMT20" FontStyle="SoftShadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_BACK_BUTTON"/>
+							<Label ID="LekmodText2" Anchor="R,C" AnchorSide="O.I" Offset="-10,-2" Font="TwCenMT20" FontStyle="SoftShadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_BACK_BUTTON"/>
 						</AlphaAnim>
 					</ShowOnMouseOver>
 				</Button>
 				<Button Offset="-36,3" Style="ForwardButton" Anchor="L,C" ID="ForwardButton">
 					<ShowOnMouseOver>
 						<AlphaAnim Anchor="L,C" Offset="0,0" Size="48,48" TextureOffset="0.0" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1" AlphaEnd=".5" Hidden="0">
-							<Label Anchor="L,C" AnchorSide="O.I" Offset="4,-2" Font="TwCenMT20" FontStyle="SoftShadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_FORWARD_BUTTON"/>
+							<Label ID="LekmodText3" Anchor="L,C" AnchorSide="O.I" Offset="4,-2" Font="TwCenMT20" FontStyle="SoftShadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_FORWARD_BUTTON"/>
 						</AlphaAnim>
 					</ShowOnMouseOver>
 				</Button>
@@ -537,7 +537,7 @@
 			<!--
 
 		  -->
-			<!--<Label Anchor="C,C" Offset="0,-2"  Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_SEARCH_BUTTON"  />-->
+			<!--<Label ID="LekmodText4" Anchor="C,C" Offset="0,-2"  Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_SEARCH_BUTTON"  />-->
 			<!--
 		  <Image Anchor="C,C" Offset="0,0" Size="30,30" Texture="Civilopedia_SearchIcon.dds" ToolTip="TXT_KEY_SEARCH_BUTTON" />
 		  
@@ -600,7 +600,7 @@
 					</Image>
 					<!-- Game Info -->
 					<Grid Anchor="R,T" Offset="0,0" Size="436,180" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="GameInfoFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GAME_INFO_LABEL"/>
+						<Label ID="LekmodText5" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GAME_INFO_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,184" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="GameInfoInnerFrame">
 							<Stack Anchor="L,T" Offset="0,0" Size="64,64" StackGrowth="Bottom" Padding="0">
 								<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="GameInfoLabel" String="text goes here"/>
@@ -617,49 +617,49 @@
 					</Grid>
 					<!-- Quote -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,150" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="QuoteFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_QUOTE_LABEL"/>
+						<Label ID="LekmodText6" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_QUOTE_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,154" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="QuoteInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="quote goes here" ID="QuoteLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Special Abilities -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,60" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="AbilitiesFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_ABILITIES_LABEL"/>
+						<Label ID="LekmodText7" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_ABILITIES_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,64" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="AbilitiesInnerFrame">
 							<Label Anchor="L,T" Offset="12,12" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="AbilitiesLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Silent Quote -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="SilentQuoteFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_QUOTE_LABEL"/>
+						<Label ID="LekmodText8" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_QUOTE_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="SilentQuoteInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="420" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="SilentQuoteLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Strategy -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="StrategyFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_STRATEGY_LABEL"/>
+						<Label ID="LekmodText9" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_STRATEGY_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="StrategyInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="StrategyLabel"/>
 						</Grid>
 					</Grid>
 					<!-- History -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="HistoryFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HISTORICAL_LABEL"/>
+						<Label ID="LekmodText10" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HISTORICAL_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="HistoryInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="HistoryLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Summary -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="SummaryFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_SUMMARY_LABEL"/>
+						<Label ID="LekmodText11" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_SUMMARY_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="SummaryInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="SummaryLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Extended -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="ExtendedFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_EXTENDED_LABEL"/>
+						<Label ID="LekmodText12" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_EXTENDED_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="ExtendedInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="ExtendedLabel"/>
 						</Grid>
@@ -667,14 +667,14 @@
 					<Stack Anchor="L,T" Offset="440,0" Size="64,64" StackGrowth="Bottom" Padding="12" ID="FFTextStack"/>
 					<!-- Designer's Notes -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="DNotesFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_DNOTES_LABEL"/>
+						<Label ID="LekmodText13" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_DNOTES_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="DNotesInnerFrame">
 							<Label Anchor="L,T" Offset="15,15" WrapWidth="415" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="DNotesLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Related Images -->
 					<Grid Anchor="R,T" Offset="0,24" Size="436,200" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RelatedImagesFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RELATED_IMAGES_LABEL"/>
+						<Label ID="LekmodText14" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RELATED_IMAGES_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="440,204" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RelatedImagesInnerFrame">
 						</Grid>
 					</Grid>
@@ -685,7 +685,7 @@
 				<Stack Anchor="L,T" Offset="320,260" Size="64,64" StackGrowth="Bottom" Padding="12" ID="SuperWideStack">
 					<!-- Wide Text Block Help Info -->
 					<Grid Anchor="R,T" Offset="0,18" Size="636,180" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="WideTextBlockFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HOME_PAGE_HELP_LABEL"/>
+						<Label ID="LekmodText15" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HOME_PAGE_HELP_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="640,184" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="WideTextBlockInnerFrame">
 							<Stack Anchor="L,T" Offset="12,0" Size="64,64" StackGrowth="Bottom" Padding="0">
 								<Label Anchor="L,T" Offset="0,12" WrapWidth="600" LeadingOffset="-5" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="WideTextBlockLabel" String="text goes here"/>
@@ -694,7 +694,7 @@
 					</Grid>
 					<!-- LEKMOD (2026-11-27): belief search on the Religion tab's first page (name and effect text, while typing) -->
 					<Container Anchor="L,T" Size="640,36" Hidden="1" ID="LekmodBeliefSearchFrame">
-						<Label Anchor="L,C" Offset="4,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_LEKMOD_BELIEF_SEARCH"/>
+						<Label ID="LekmodText16" Anchor="L,C" Offset="4,0" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_LEKMOD_BELIEF_SEARCH"/>
 						<Grid Anchor="L,C" Offset="90,0" Size="420,30" Padding="0,0" Style="GridBlackIndent8">
 						  <!-- LEKMOD (2026-11-29): faint light outline so the search box stands out on the dark background -->
 						  <Box Anchor="L,T" Size="420,1" Color="255,255,255,70"/>
@@ -705,58 +705,58 @@
 						</Grid>
 					</Container>
 					<!-- LEKMOD (user, 2026-12-17): the NQ tab is a start page with three links that open in the Steam overlay -->
-					<Container Anchor="L,T" Size="936,230" Hidden="1" ID="LekmodNQLinks">
-						<Label Anchor="L,T" Offset="2,6" WrapWidth="930" LeadingOffset="-4" Font="TwCenMT18" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" String="TXT_KEY_LEKMOD_PEDIA_NQ_INTRO"/>
-						<Button Anchor="L,T" Offset="0,46" Size="300,150" ID="LekmodNQRulesCard">
-							<Box Anchor="L,T" Size="300,150" Color="10,12,16,200"/>
+					<Container Anchor="L,T" Size="936,160" Hidden="1" ID="LekmodNQLinks">
+						<Label Anchor="L,T" Offset="2,6" WrapWidth="930" Font="TwCenMT18" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" String="TXT_KEY_LEKMOD_PEDIA_NQ_INTRO" ID="LekmodNQIntro"/>
+						<Button Anchor="L,T" Offset="0,40" Size="300,112" ID="LekmodNQRulesCard">
+							<Box Anchor="L,T" Size="300,112" Color="10,12,16,200"/>
 							<Box Anchor="L,T" Size="300,1" Color="201,162,94,80"/>
 							<Box Anchor="L,B" Size="300,1" Color="201,162,94,80"/>
-							<Box Anchor="L,T" Size="1,150" Color="201,162,94,80"/>
-							<Box Anchor="R,T" Size="1,150" Color="201,162,94,80"/>
+							<Box Anchor="L,T" Size="1,112" Color="201,162,94,80"/>
+							<Box Anchor="R,T" Size="1,112" Color="201,162,94,80"/>
 							<ShowOnMouseOver>
-								<Box Anchor="L,T" Size="300,150" Color="201,162,94,26"/>
+								<Box Anchor="L,T" Size="300,112" Color="201,162,94,26"/>
 								<Box Anchor="L,T" Size="300,1" Color="201,162,94,230"/>
 								<Box Anchor="L,B" Size="300,1" Color="201,162,94,230"/>
-								<Box Anchor="L,T" Size="1,150" Color="201,162,94,230"/>
-								<Box Anchor="R,T" Size="1,150" Color="201,162,94,230"/>
+								<Box Anchor="L,T" Size="1,112" Color="201,162,94,230"/>
+								<Box Anchor="R,T" Size="1,112" Color="201,162,94,230"/>
 							</ShowOnMouseOver>
-							<Label Anchor="L,T" Offset="24,22" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="LekmodNQRulesCardTitle"/>
-							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255"/>
-							<Label Anchor="L,T" Offset="24,72" WrapWidth="252" LeadingOffset="-4" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQRulesCardText"/>
+							<Label Anchor="L,T" Offset="24,24" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="LekmodNQRulesCardTitle"/>
+							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255" ID="LekmodNQRulesCardLine"/>
+							<Label Anchor="L,T" Offset="24,68" WrapWidth="252" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQRulesCardText"/>
 						</Button>
-						<Button Anchor="L,T" Offset="318,46" Size="300,150" ID="LekmodNQChangelogCard">
-							<Box Anchor="L,T" Size="300,150" Color="10,12,16,200"/>
+						<Button Anchor="L,T" Offset="318,40" Size="300,112" ID="LekmodNQChangelogCard">
+							<Box Anchor="L,T" Size="300,112" Color="10,12,16,200"/>
 							<Box Anchor="L,T" Size="300,1" Color="201,162,94,80"/>
 							<Box Anchor="L,B" Size="300,1" Color="201,162,94,80"/>
-							<Box Anchor="L,T" Size="1,150" Color="201,162,94,80"/>
-							<Box Anchor="R,T" Size="1,150" Color="201,162,94,80"/>
+							<Box Anchor="L,T" Size="1,112" Color="201,162,94,80"/>
+							<Box Anchor="R,T" Size="1,112" Color="201,162,94,80"/>
 							<ShowOnMouseOver>
-								<Box Anchor="L,T" Size="300,150" Color="201,162,94,26"/>
+								<Box Anchor="L,T" Size="300,112" Color="201,162,94,26"/>
 								<Box Anchor="L,T" Size="300,1" Color="201,162,94,230"/>
 								<Box Anchor="L,B" Size="300,1" Color="201,162,94,230"/>
-								<Box Anchor="L,T" Size="1,150" Color="201,162,94,230"/>
-								<Box Anchor="R,T" Size="1,150" Color="201,162,94,230"/>
+								<Box Anchor="L,T" Size="1,112" Color="201,162,94,230"/>
+								<Box Anchor="R,T" Size="1,112" Color="201,162,94,230"/>
 							</ShowOnMouseOver>
-							<Label Anchor="L,T" Offset="24,22" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="LekmodNQChangelogCardTitle"/>
-							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255"/>
-							<Label Anchor="L,T" Offset="24,72" WrapWidth="252" LeadingOffset="-4" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQChangelogCardText"/>
+							<Label Anchor="L,T" Offset="24,24" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="LekmodNQChangelogCardTitle"/>
+							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255" ID="LekmodNQChangelogCardLine"/>
+							<Label Anchor="L,T" Offset="24,68" WrapWidth="252" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQChangelogCardText"/>
 						</Button>
-						<Button Anchor="L,T" Offset="636,46" Size="300,150" ID="LekmodNQBugCard">
-							<Box Anchor="L,T" Size="300,150" Color="10,12,16,200"/>
+						<Button Anchor="L,T" Offset="636,40" Size="300,112" ID="LekmodNQBugCard">
+							<Box Anchor="L,T" Size="300,112" Color="10,12,16,200"/>
 							<Box Anchor="L,T" Size="300,1" Color="201,162,94,80"/>
 							<Box Anchor="L,B" Size="300,1" Color="201,162,94,80"/>
-							<Box Anchor="L,T" Size="1,150" Color="201,162,94,80"/>
-							<Box Anchor="R,T" Size="1,150" Color="201,162,94,80"/>
+							<Box Anchor="L,T" Size="1,112" Color="201,162,94,80"/>
+							<Box Anchor="R,T" Size="1,112" Color="201,162,94,80"/>
 							<ShowOnMouseOver>
-								<Box Anchor="L,T" Size="300,150" Color="201,162,94,26"/>
+								<Box Anchor="L,T" Size="300,112" Color="201,162,94,26"/>
 								<Box Anchor="L,T" Size="300,1" Color="201,162,94,230"/>
 								<Box Anchor="L,B" Size="300,1" Color="201,162,94,230"/>
-								<Box Anchor="L,T" Size="1,150" Color="201,162,94,230"/>
-								<Box Anchor="R,T" Size="1,150" Color="201,162,94,230"/>
+								<Box Anchor="L,T" Size="1,112" Color="201,162,94,230"/>
+								<Box Anchor="R,T" Size="1,112" Color="201,162,94,230"/>
 							</ShowOnMouseOver>
-							<Label Anchor="L,T" Offset="24,22" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="LekmodNQBugCardTitle"/>
-							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255"/>
-							<Label Anchor="L,T" Offset="24,72" WrapWidth="252" LeadingOffset="-4" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQBugCardText"/>
+							<Label Anchor="L,T" Offset="24,24" Font="TwCenMT24" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="LekmodNQBugCardTitle"/>
+							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255" ID="LekmodNQBugCardLine"/>
+							<Label Anchor="L,T" Offset="24,68" WrapWidth="252" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQBugCardText"/>
 						</Button>
 					</Container>
 					<Stack Anchor="L,T" Offset="0,0" Size="64,64" StackGrowth="Bottom" Padding="12" ID="BBTextStack"/>
@@ -770,98 +770,98 @@
 					<!-- Cost -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="CostFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COST_LABEL"/>
+							<Label ID="LekmodText17" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COST_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="60 Science" ID="CostLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Lived -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="LivedFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LIVED_LABEL"/>
+							<Label ID="LekmodText18" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LIVED_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="???-???" ID="LivedLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Titles etc. -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="TitlesFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="TitlesInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_TITLES_LABEL"/>
+							<Label ID="LekmodText19" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_TITLES_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="190" LeadingOffset="-5" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="???" ID="TitlesLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Maintenance -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="MaintenanceFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MAINT_LABEL"/>
+							<Label ID="LekmodText20" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MAINT_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="60 Gold" ID="MaintenanceLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Happiness -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="HappinessFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HAPPINESS_LABEL"/>
+							<Label ID="LekmodText21" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HAPPINESS_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="HappinessLabel"/>
 						</Grid>
 					</Grid>
 					<!-- UnmoddedHappiness -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UnmoddedHappinessFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HAPPINESS_LABEL"/>
+							<Label ID="LekmodText22" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_HAPPINESS_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="UnmoddedHappinessLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Culture -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="CultureFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_CULTURE_LABEL"/>
+							<Label ID="LekmodText23" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_CULTURE_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="CultureLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Faith -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="FaithFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FAITH_LABEL"/>
+							<Label ID="LekmodText24" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FAITH_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="FaithLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Defense -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="DefenseFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_DEFENSE_LABEL"/>
+							<Label ID="LekmodText25" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_DEFENSE_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="DefenseLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Food Change -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="FoodFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FOOD_LABEL"/>
+							<Label ID="LekmodText26" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FOOD_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="FoodLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Gold Change -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="GoldChangeFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GOLD_LABEL"/>
+							<Label ID="LekmodText27" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GOLD_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="GoldChangeLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Gold -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="GoldFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GOLD_LABEL"/>
+							<Label ID="LekmodText28" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GOLD_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="GoldLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Science -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="ScienceFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_SCIENCE_LABEL"/>
+							<Label ID="LekmodText29" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_SCIENCE_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="ScienceLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Production -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="ProductionFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PRODUCTION_LABEL"/>
+							<Label ID="LekmodText30" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PRODUCTION_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="ProductionLabel"/>
 						</Grid>
 					</Grid>
@@ -875,139 +875,139 @@
 					<!-- Combat Type -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="CombatTypeFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COMBATTYPE_LABEL"/>
+							<Label ID="LekmodText31" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COMBATTYPE_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="CombatTypeLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Combat Strength -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="CombatFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COMBAT_LABEL"/>
+							<Label ID="LekmodText32" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COMBAT_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.3" ID="CombatLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Ranged Combat Strength -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RangedCombatFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RANGEDCOMBAT_LABEL"/>
+							<Label ID="LekmodText33" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RANGEDCOMBAT_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.4" ID="RangedCombatLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Ranged Combat Range -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RangedCombatRangeFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RANGE_LABEL"/>
+							<Label ID="LekmodText34" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RANGE_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.5" ID="RangedCombatRangeLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Movement Range -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="MovementFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MOVEMENT_LABEL"/>
+							<Label ID="LekmodText35" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MOVEMENT_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.5" ID="MovementLabel"/>
 						</Grid>
 					</Grid>
 					<!-- City Yield -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="YieldFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_YIELD_LABEL"/>
+							<Label ID="LekmodText36" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_YIELD_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="YieldLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Mountain Adjacency Yield -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="MountainYieldFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MOUNTAINADJYIELD_LABEL"/>
+							<Label ID="LekmodText37" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MOUNTAINADJYIELD_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="MountainYieldLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Movement Cost -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="MovementCostFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MOVECOST_LABEL"/>
+							<Label ID="LekmodText38" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_MOVECOST_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="MovementCostLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Combat Modifier -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="CombatModFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COMBATMOD_LABEL"/>
+							<Label ID="LekmodText39" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_COMBATMOD_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" ID="CombatModLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Policy Branch -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="PolicyBranchFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_POLICYBRANCH_LABEL"/>
+							<Label ID="LekmodText40" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_POLICYBRANCH_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.8" ID="PolicyBranchLabel"/>
 						</Grid>
 					</Grid>
           <!-- Tenet Level -->
           <Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="1" ID="TenetLevelFrame">
             <Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-              <Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="{TXT_KEY_PEDIA_TENET_LEVEL}:"/>
+              <Label ID="LekmodText41" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="{TXT_KEY_PEDIA_TENET_LEVEL}:"/>
               <Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.8" ID="TenetLevelLabel"/>
             </Grid>
           </Grid>
 					<!-- Prereq Era -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,36" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="PrereqEraFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,40" Padding="0,0" Style="Grid9Frame" Hidden="0">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PREREQ_ERA_LABEL"/>
+							<Label ID="LekmodText42" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PREREQ_ERA_LABEL"/>
 							<Label Anchor="L,C" Offset="8,-2" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="11.7" ID="PrereqEraLabel"/>
 						</Grid>
 					</Grid>
 					<!-- Leaders -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="LeadersFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="LeadersInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LEADERS_LABEL"/>
+							<Label ID="LekmodText43" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LEADERS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Civs -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="CivilizationsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="CivilizationsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_CIVILIZATIONS_LABEL"/>
+							<Label ID="LekmodText44" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_CIVILIZATIONS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Trait -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="TraitsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="TraitsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_TRAITS_LABEL"/>
+							<Label ID="LekmodText45" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_TRAITS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Unique Units -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UniqueUnitsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UniqueUnitsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIQUEUNIT_LABEL"/>
+							<Label ID="LekmodText46" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIQUEUNIT_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Unique Buildings -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UniqueBuildingsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UniqueBuildingsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIQUEBLDG_LABEL"/>
+							<Label ID="LekmodText47" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIQUEBLDG_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Unique Improvements -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UniqueImprovementsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UniqueImprovementsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIQUEIMPRV_LABEL"/>
+							<Label ID="LekmodText48" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIQUEIMPRV_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Required Policies -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RequiredPoliciesFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RequiredPoliciesInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PREREQ_POLICY_LABEL"/>
+							<Label ID="LekmodText49" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PREREQ_POLICY_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Promotions -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="FreePromotionsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="FreePromotionsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FREEPROMOTIONS_LABEL"/>
+							<Label ID="LekmodText50" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FREEPROMOTIONS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Required Promotions -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RequiredPromotionsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RequiredPromotionsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REQ_PROMOTIONS_LABEL"/>
+							<Label ID="LekmodText51" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REQ_PROMOTIONS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Resources Required -->
@@ -1019,103 +1019,103 @@
 					<!-- Local Resources Required -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="LocalResourcesFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="LocalResourcesInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LOCAL_RESRC_LABEL"/>
+							<Label ID="LekmodText52" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LOCAL_RESRC_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Prerequisite Techs -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="PrereqTechFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="PrereqTechInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PREREQ_TECH_LABEL"/>
+							<Label ID="LekmodText53" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PREREQ_TECH_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Leads to Techs  -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="LeadsToTechFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="LeadsToTechInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LEADS_TO_TECH_LABEL"/>
+							<Label ID="LekmodText54" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_LEADS_TO_TECH_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Obsolete Techs  -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="ObsoleteTechFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="ObsoleteTechInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_OBSOLETE_TECH_LABEL"/>
+							<Label ID="LekmodText55" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_OBSOLETE_TECH_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Upgrade -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UpgradeFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UpgradeInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_COMMAND_UPGRADE"/>
+							<Label ID="LekmodText56" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_COMMAND_UPGRADE"/>
 						</Grid>
 					</Grid>
 					<!-- Units Unlocked  -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UnlockedUnitsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UnlockedUnitsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIT_UNLOCK_LABEL"/>
+							<Label ID="LekmodText57" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_UNIT_UNLOCK_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Buildings Unlocked -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UnlockedBuildingsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UnlockedBuildingsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_BLDG_UNLOCK_LABEL"/>
+							<Label ID="LekmodText58" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_BLDG_UNLOCK_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Buildings Required -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RequiredBuildingsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RequiredBuildingsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REQ_BLDG_LABEL"/>
+							<Label ID="LekmodText59" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REQ_BLDG_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Projects Unlocked -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="UnlockedProjectsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="UnlockedProjectsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PROJ_UNLOCK_LABEL"/>
+							<Label ID="LekmodText60" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_PROJ_UNLOCK_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Resources Revealed -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RevealedResourcesFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RevealedResourcesInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RESRC_RVL_LABEL"/>
+							<Label ID="LekmodText61" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RESRC_RVL_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Specialists -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="SpecialistsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="SpecialistsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_SPEC_LABEL"/>
+							<Label ID="LekmodText62" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_SPEC_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Great Works -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="GreatWorksFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="GreatWorksInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GREAT_WORKS_LABEL"/>
+							<Label ID="LekmodText63" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_GREAT_WORKS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Worker Actions -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="WorkerActionsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="WorkerActionsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_WORKER_ACTION_LABEL"/>
+							<Label ID="LekmodText64" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_WORKER_ACTION_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Replaces -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="ReplacesFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="ReplacesInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REPLACES_LABEL"/>
+							<Label ID="LekmodText65" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REPLACES_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Reveal Techs  -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RevealTechsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RevealTechsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REVEAL_TECH_LABEL"/>
+							<Label ID="LekmodText66" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_REVEAL_TECH_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Features -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="FeaturesFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="FeaturesInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FEATURES_LABEL"/>
+							<Label ID="LekmodText67" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FEATURES_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Terrains -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="TerrainsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="TerrainsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FEATURES_LABEL"/>
+							<Label ID="LekmodText68" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_FEATURES_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Resources Found on this (terrain/feature) -->
@@ -1127,12 +1127,12 @@
 					<!-- Improvements -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,136" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="ImprovementsFrame">
 						<Grid Anchor="C,C" Offset="0,0" Size="208,140" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="ImprovementsInnerFrame">
-							<Label Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_IMPROVEMENTS_LABEL"/>
+							<Label ID="LekmodText69" Anchor="L,T" Offset="4,-16" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_IMPROVEMENTS_LABEL"/>
 						</Grid>
 					</Grid>
 					<!-- Related Articles -->
 					<Grid Anchor="L,T" Offset="0,24" Size="204,150" Padding="0,0" Style="GridBlackIndent8" Hidden="0" ID="RelatedArticlesFrame">
-						<Label Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RELATED_ARTICLES_LABEL"/>
+						<Label ID="LekmodText70" Anchor="L,T" Offset="4,-18" Anchorside="I.O" WrapWidth="600" LeadingOffset="0" Font="TwCenMT20" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RELATED_ARTICLES_LABEL"/>
 						<Grid Anchor="C,C" Offset="0,0" Size="208,154" Padding="0,0" Style="Grid9Frame" Hidden="0" ID="RelatedArticlesInnerFrame">
 						</Grid>
 						<Stack Anchor="C,T" Offset="0,14" Size="64,64" StackGrowth="Bottom" Padding="12">
@@ -1148,7 +1148,7 @@
 									<Image Anchor="R,C" Offset="-24,1" TextureOffset="0.0" AnchorSide="O.O" Texture="buttonsides.dds" Size="32,32"/>
 									<Image Anchor="L,C" Offset="-24,1" TextureOffset="0.0" AnchorSide="O.O" Texture="buttonsides_left.dds" Size="32,32"/>
 								</ShowOnMouseOver>
-								<Label Anchor="C,C" Offset="0,-2" Font="TwCenMT16" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RESEARCH_LABEL"/>
+								<Label ID="LekmodText71" Anchor="C,C" Offset="0,-2" Font="TwCenMT16" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="TXT_KEY_PEDIA_RESEARCH_LABEL"/>
 							</GridButton>
 							<GridButton Anchor="C,T" Size="180,32" Color="255,255,255,200" Offset="0,0" StateOffsetIncrement="0,0">
 								<GridData Style="Grid9DarkBlue8Button"/>
@@ -1162,7 +1162,7 @@
 									<Image Anchor="R,C" Offset="-24,1" TextureOffset="0.0" AnchorSide="O.O" Texture="buttonsides.dds" Size="32,32"/>
 									<Image Anchor="L,C" Offset="-24,1" TextureOffset="0.0" AnchorSide="O.O" Texture="buttonsides_left.dds" Size="32,32"/>
 								</ShowOnMouseOver>
-								<Label Anchor="C,C" Offset="0,-2" Font="TwCenMT16" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="Ancient Era"/>
+								<Label ID="LekmodText72" Anchor="C,C" Offset="0,-2" Font="TwCenMT16" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="Ancient Era"/>
 							</GridButton>
 							<GridButton Anchor="C,T" Size="180,32" Color="255,255,255,200" Offset="0,0" StateOffsetIncrement="0,0">
 								<GridData Style="Grid9DarkBlue8Button"/>
@@ -1176,7 +1176,7 @@
 									<Image Anchor="R,C" Offset="-24,1" TextureOffset="0.0" AnchorSide="O.O" Texture="buttonsides.dds" Size="32,32"/>
 									<Image Anchor="L,C" Offset="-24,1" TextureOffset="0.0" AnchorSide="O.O" Texture="buttonsides_left.dds" Size="32,32"/>
 								</ShowOnMouseOver>
-								<Label Anchor="C,C" Offset="0,-2" Font="TwCenMT16" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="Blah Blah Blah"/>
+								<Label ID="LekmodText73" Anchor="C,C" Offset="0,-2" Font="TwCenMT16" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" String="Blah Blah Blah"/>
 							</GridButton>
 						</Stack>
 					</Grid>
@@ -1213,7 +1213,7 @@
 			<Stack Anchor="C,B" Offset="0,80" Padding="24" StackGrowth="Bottom" ID="ButtonStack">
 				<!-- Yes Button  -->
 				<GridButton Style="BaseButton" ID="OK" Size="400,42" Anchor="C,T" Offset="0,0" Hidden="0">
-					<Label Anchor="C,C" Offset="0,0" String="TXT_KEY_OK_BUTTON" ColorSet="Beige_Black" Font="TwCenMT24" FontStyle="Shadow"/>
+					<Label ID="LekmodText74" Anchor="C,C" Offset="0,0" String="TXT_KEY_OK_BUTTON" ColorSet="Beige_Black" Font="TwCenMT24" FontStyle="Shadow"/>
 				</GridButton>
 			</Stack>
 		</Grid>

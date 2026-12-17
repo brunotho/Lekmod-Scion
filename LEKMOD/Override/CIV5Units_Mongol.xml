@@ -147899,23 +147899,32 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_INTERFACE">
 			<Text>Interface</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_READING">
-			<Text>Reading</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_ACCESSIBILITY">
+			<Text>Accessibility</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT">
 			<Text>Civilopedia text</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT">
-			<Text>How bright the Civilopedia's text is.[NEWLINE]Headings keep the game's colour.[NEWLINE][NEWLINE]Bright: the game's colour.[NEWLINE]Soft and Dim: less glare, for example in a dark room.</Text>
+			<Text>The colour of all Civilopedia text.[NEWLINE][NEWLINE]Bright: the game's colour.[NEWLINE]Dim: less glare, for example in a dark room.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT">
 			<Text>Bright</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_SOFT">
-			<Text>Soft</Text>
-		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM">
 			<Text>Dim</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE">
+			<Text>Civilopedia text size</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_TT">
+			<Text>The size of the Civilopedia's article text.[NEWLINE]Titles, headings and lists keep their size.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_NORMAL">
+			<Text>Normal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_LARGE">
+			<Text>Large</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_CHAT">
 			<Text>Chat</Text>
@@ -148518,31 +148527,31 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- LEKMOD: the NQ Civilopedia tab, a start page with links (user, 2026-12-17) -->
 		<Row Tag="TXT_KEY_PEDIA_CATEGORY_17_LABEL">
-			<Text>No Quitters Rules</Text>
+			<Text>Lekmod Scion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_TITLE">
 			<Text>Lekmod Scion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_INTRO">
-			<Text>Multiplayer games are played by the No Quitters rules. These links open in the Steam overlay.</Text>
+			<Text>These links open in the Steam overlay.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_RULES">
 			<Text>No Quitters Rules</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_RULES_TEXT">
-			<Text>Leaving games, trading, warfare and conduct.[NEWLINE]Always the current version of the rules.</Text>
+			<Text>Google Doc, always up to date</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG">
 			<Text>Changelog</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG_TEXT">
-			<Text>Everything Lekmod Scion changes, by patch.</Text>
+			<Text>Website, sorted by patch</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_BUG">
 			<Text>Report a Bug</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_BUG_TEXT">
-			<Text>Tell us about a bug or send feedback.[NEWLINE]No account needed.</Text>
+			<Text>No account needed</Text>
 		</Row>
 		<!-- LEKMOD (2026-10-23): NEW SPECS AGAIN, third list -->
 		<Row Tag="TXT_KEY_LEKMOD_MAP_OPTIONS_TT">

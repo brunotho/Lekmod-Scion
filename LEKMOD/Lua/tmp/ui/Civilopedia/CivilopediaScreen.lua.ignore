@@ -107,46 +107,82 @@ local g_FreeFormTextManager = InstanceManager:new( "FreeFormTextInstance", "FFTe
 local g_BBTextManager = InstanceManager:new( "BBTextInstance", "BBTextFrame", Controls.BBTextStack );
 local g_LekmodFullTextManager = InstanceManager:new( "LekmodFullTextInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: NQ tab
 local g_LekmodEssentialsManager = InstanceManager:new( "LekmodEssentialsInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: home page sections
--- LEKMOD (user, 2026-12-17): the body text's brightness from Lek Options (LEK_PediaTextColor: 0 the game's Beige
--- 255,255,200, 1 soft, 2 dim); headings keep the game's colour. Fixed labels are tinted when the screen opens, labels
--- of text-block instances when an instance is handed out.
+-- LEKMOD (user, 2026-12-17/18): Lek Options > Accessibility. LEK_PediaTextColor: 0 bright (the game's Beige
+-- 255,255,200), 1 dim; it applies to every beige text of this screen (articles, headings, lists, titles).
+-- LEK_PediaTextSize: 0 normal, 1 large (the body text two font sizes up). Fixed labels are set when the screen opens,
+-- labels of instances when an instance is handed out. The label lists come from the XML (every label with the
+-- Beige colour; the ones without an ID got LekmodText<n> / LekmodInstText<n>, 2026-12-18): a new beige label
+-- needs its ID in one of them.
 local g_LekmodPediaOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 local g_LekmodPediaTextColors = {
 	[0] = { x = 1, y = 1, z = 200/255, w = 1 },
-	[1] = { x = 225/255, y = 220/255, z = 190/255, w = 1 },
-	[2] = { x = 195/255, y = 190/255, z = 165/255, w = 1 },
+	[1] = { x = 218/255, y = 206/255, z = 166/255, w = 1 },
 };
 g_LekmodPediaTextColor = g_LekmodPediaTextColors[0];
-local g_LekmodPediaFixedLabels = { "WideTextBlockLabel", "SummaryLabel", "StrategyLabel", "SilentQuoteLabel", "QuoteLabel",
-	"HomePageBlurbLabel", "HistoryLabel", "GameInfoLabel", "ExtendedLabel", "DNotesLabel", "AbilitiesLabel" };
+g_LekmodPediaLargeText = false;
+local g_LekmodPediaFixedLabels = {
+	"LekmodText1", "CategoryLabel", "LekmodText2", "LekmodText3", "LekmodText4", "ArticleID", "SubtitleLabel",
+	"LekmodText5", "GameInfoLabel", "HomePageBlurbLabel", "LekmodText6", "QuoteLabel", "LekmodText7", "AbilitiesLabel",
+	"LekmodText8", "SilentQuoteLabel", "LekmodText9", "StrategyLabel", "LekmodText10", "HistoryLabel", "LekmodText11",
+	"SummaryLabel", "LekmodText12", "ExtendedLabel", "LekmodText13", "DNotesLabel", "LekmodText14", "LekmodText15",
+	"WideTextBlockLabel", "LekmodText16", "LekmodNQRulesCardTitle", "LekmodNQChangelogCardTitle",
+	"LekmodNQBugCardTitle", "LekmodText17", "CostLabel", "LekmodText18", "LivedLabel", "LekmodText19", "TitlesLabel",
+	"LekmodText20", "MaintenanceLabel", "LekmodText21", "HappinessLabel", "LekmodText22", "UnmoddedHappinessLabel",
+	"LekmodText23", "CultureLabel", "LekmodText24", "FaithLabel", "LekmodText25", "DefenseLabel", "LekmodText26",
+	"FoodLabel", "LekmodText27", "GoldChangeLabel", "LekmodText28", "GoldLabel", "LekmodText29", "ScienceLabel",
+	"LekmodText30", "ProductionLabel", "GPTitle", "GreatPeopleLabel", "LekmodText31", "CombatTypeLabel", "LekmodText32",
+	"CombatLabel", "LekmodText33", "RangedCombatLabel", "LekmodText34", "RangedCombatRangeLabel", "LekmodText35",
+	"MovementLabel", "LekmodText36", "YieldLabel", "LekmodText37", "MountainYieldLabel", "LekmodText38",
+	"MovementCostLabel", "LekmodText39", "CombatModLabel", "LekmodText40", "PolicyBranchLabel", "LekmodText41",
+	"TenetLevelLabel", "LekmodText42", "PrereqEraLabel", "LekmodText43", "LekmodText44", "LekmodText45", "LekmodText46",
+	"LekmodText47", "LekmodText48", "LekmodText49", "LekmodText50", "LekmodText51", "RequiredResourcesLabel",
+	"LekmodText52", "LekmodText53", "LekmodText54", "LekmodText55", "LekmodText56", "LekmodText57", "LekmodText58",
+	"LekmodText59", "LekmodText60", "LekmodText61", "LekmodText62", "LekmodText63", "LekmodText64", "LekmodText65",
+	"LekmodText66", "LekmodText67", "LekmodText68", "ResourcesFoundLabel", "LekmodText69", "LekmodText70",
+	"LekmodText71", "LekmodText72", "LekmodText73", "SearchNotFoundText", "LekmodText74"
+};
+local g_LekmodPediaInstanceLabels = {
+	"BBTextHeader", "BBTextLabel", "FFTextHeader", "FFTextLabel", "ListHeadingLabel", "ListItemLabel", "ResultName",
+	"ResultText"
+};
+-- body text: its normal font size
+local g_LekmodPediaBodyFonts = { WideTextBlockLabel = 18, SummaryLabel = 18, StrategyLabel = 18, SilentQuoteLabel = 18,
+	QuoteLabel = 18, HomePageBlurbLabel = 18, HistoryLabel = 18, GameInfoLabel = 18, ExtendedLabel = 18, DNotesLabel = 18,
+	AbilitiesLabel = 18, FFTextLabel = 18, BBTextLabel = 18, ResultText = 16 };
+function LekmodStylePediaLabel( name, label )
+	label:SetColor( g_LekmodPediaTextColor, 0 );
+	local size = g_LekmodPediaBodyFonts[name];
+	if size ~= nil then
+		label:SetFontByName( "TwCenMT" .. (g_LekmodPediaLargeText and (size + 2) or size) );
+	end
+end
 function LekmodReadPediaTextColor()
-	local v = 0;
-	pcall( function() v = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextColor" ) ) or 0; end );
-	g_LekmodPediaTextColor = g_LekmodPediaTextColors[v] or g_LekmodPediaTextColors[0];
+	local iColor, iSize = 0, 0;
+	pcall( function()
+		iColor = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextColor" ) ) or 0;
+		iSize = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextSize" ) ) or 0;
+	end );
+	g_LekmodPediaTextColor = (iColor ~= 0) and g_LekmodPediaTextColors[1] or g_LekmodPediaTextColors[0];
+	g_LekmodPediaLargeText = (iSize ~= 0);
 	for _, id in ipairs( g_LekmodPediaFixedLabels ) do
 		if Controls[id] ~= nil then
-			Controls[id]:SetColor( g_LekmodPediaTextColor, 0 );
+			LekmodStylePediaLabel( id, Controls[id] );
 		end
 	end
 end
-function LekmodTintInstances( manager, labels )
-	local getInstance = manager.GetInstance;
-	manager.GetInstance = function( self, ... )
-		local instance = getInstance( self, ... );
-		if instance ~= nil then
-			for _, name in ipairs( labels ) do
-				if instance[name] ~= nil then
-					instance[name]:SetColor( g_LekmodPediaTextColor, 0 );
-				end
+-- every instance manager of this screen
+local LekmodGetInstance = InstanceManager.GetInstance;
+InstanceManager.GetInstance = function( self, ... )
+	local instance = LekmodGetInstance( self, ... );
+	if instance ~= nil then
+		for _, name in ipairs( g_LekmodPediaInstanceLabels ) do
+			if instance[name] ~= nil then
+				LekmodStylePediaLabel( name, instance[name] );
 			end
 		end
-		return instance;
 	end
+	return instance;
 end
-LekmodTintInstances( g_FreeFormTextManager, { "FFTextLabel" } );
-LekmodTintInstances( g_BBTextManager, { "BBTextLabel" } );
-LekmodTintInstances( g_LekmodFullTextManager, { "BBTextLabel" } );
-LekmodTintInstances( g_LekmodEssentialsManager, { "BBTextLabel" } );
 LekmodReadPediaTextColor();
 
 local g_LeadersManager = InstanceManager:new( "LeaderInstance", "LeaderButton", Controls.LeadersInnerFrame );
@@ -241,6 +277,7 @@ for _, link in ipairs( g_LekmodNQLinks ) do
 	if Controls[id] ~= nil then
 		Controls[id .. "Title"]:LocalizeAndSetText( key );
 		Controls[id .. "Text"]:LocalizeAndSetText( key .. "_TEXT" );
+		Controls[id .. "Line"]:SetSizeX( Controls[id .. "Title"]:GetSizeX() );	-- the accent line under the whole title
 		Controls[id]:SetToolTipString( url );
 		Controls[id]:RegisterCallback( Mouse.eLClick, function()
 			pcall( function() Steam.ActivateGameOverlayToWebPage( url ); end );
@@ -2031,7 +2068,6 @@ end;
 -- LEKMOD (2026-11-27): the Religion tab's first page is a belief search: it lists the pantheons and beliefs whose
 -- name or effect text contains the search text (all of them while it is empty); a click opens the article.
 local g_LekmodBeliefResultManager = InstanceManager:new( "LekmodBeliefResultInstance", "ResultButton", Controls.BBTextStack );
-LekmodTintInstances( g_LekmodBeliefResultManager, { "ResultText" } );
 local g_LekmodBeliefIndex = nil;
 local function LekmodPlainText( s )
 	s = string.gsub( s or "", "%[NEWLINE%]", " " );
