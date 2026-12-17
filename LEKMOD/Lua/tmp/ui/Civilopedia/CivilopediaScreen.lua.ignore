@@ -266,9 +266,10 @@ end
 -- setup generic stuff for each category
 -------------------------------------------------------------------------------
 -- LEKMOD (user, 2026-12-17): the NQ tab's three links, opened in the Steam overlay (the rules live in the No Quitters
--- Google Doc, so they are always current; the changelog and the bug form on the website)
+-- Google Doc, so they are always current; the changelog and the bug form on the website). Only http: links: the game
+-- refuses https ("This schema is not permitted", Lua.log 2026-12-18); Google forwards to https itself.)
 g_LekmodNQLinks = {
-	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "https://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
+	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "http://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
 	{ "LekmodNQChangelogCard", "TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
 	{ "LekmodNQBugCard", "TXT_KEY_LEKMOD_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
 };

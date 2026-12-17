@@ -95,70 +95,6 @@ function SetDefaultAudioVolumes()
 	SetVolumeKnobValue(iAmbienceVolumeKnobID, 1);
 end
 
--------------------------------------------------
--- LEKMOD (2026-11-05): keyboard layout for hotkey labels (0 US / QWERTY, 1 German / QWERTZ, 2 French / AZERTY)
--------------------------------------------------
-local g_LekmodKeyboardNames = { [0] = "TXT_KEY_LEKMOD_OPT_KEYBOARD_US", [1] = "TXT_KEY_LEKMOD_OPT_KEYBOARD_DE", [2] = "TXT_KEY_LEKMOD_OPT_KEYBOARD_FR" }
-g_LekmodKeyboardLayout = 0
-function LekmodShowKeyboardLayout()
-    if Controls.LekmodKeyboardPullDown ~= nil then
-        Controls.LekmodKeyboardPullDown:GetButton():LocalizeAndSetText( g_LekmodKeyboardNames[g_LekmodKeyboardLayout] or g_LekmodKeyboardNames[0] )
-        pcall( function() Controls.LekmodKeyboardPullDown:GetButton():GetTextControl():SetFontByName( "TwCenMT16" ) end )
-    end
-end
-if Controls.LekmodKeyboardPullDown ~= nil then
-    local pd = Controls.LekmodKeyboardPullDown
-    pd:ClearEntries()
-    for i = 0, 2 do
-        local inst = {}
-        pd:BuildEntry( "InstanceOne", inst )
-        inst.Button:SetVoids( i, 0 )
-        inst.Button:LocalizeAndSetText( g_LekmodKeyboardNames[i] )
-        pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )   -- the style's font is too large here
-    end
-    pd:CalculateInternals()
-    pd:RegisterSelectionCallback( function( v1, v2 )
-        g_LekmodKeyboardLayout = v1
-        LekmodShowKeyboardLayout()
-    end )
-end
-
--- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour (LEK_PediaTextColor: 0 bright, 1 dim)
--- and size (LEK_PediaTextSize: 0 normal, 1 large); each entry: list control, names, current value, setting
-g_LekmodPediaChoices = {
-    { "LekmodPediaTextPullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM" }, 0, "LEK_PediaTextColor" },
-    { "LekmodPediaSizePullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_NORMAL", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_LARGE" }, 0, "LEK_PediaTextSize" },
-}
-function LekmodShowPediaChoices()
-    for _, c in ipairs( g_LekmodPediaChoices ) do
-        local pd = Controls[c[1]]
-        if pd ~= nil then
-            pd:GetButton():LocalizeAndSetText( c[2][c[3]] or c[2][0] )
-            pcall( function() pd:GetButton():GetTextControl():SetFontByName( "TwCenMT16" ) end )
-        end
-    end
-end
-for _, c in ipairs( g_LekmodPediaChoices ) do
-    local pd = Controls[c[1]]
-    if pd ~= nil then
-        pd:ClearEntries()
-        for i = 0, 1 do
-            local inst = {}
-            pd:BuildEntry( "InstanceOne", inst )
-            inst.Button:SetVoids( i, 0 )
-            inst.Button:LocalizeAndSetText( c[2][i] )
-            pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )
-        end
-        pd:CalculateInternals()
-        local choice = c
-        pd:RegisterSelectionCallback( function( v1, v2 )
-            choice[3] = v1
-            LekmodShowPediaChoices()
-            LekmodApplyOptTextColor()   -- the colour shows at once on this screen
-        end )
-    end
-end
-
 -- LEKMOD (user, 2026-12-18): Accessibility > Text colour also dims this screen. Every text control of the XML is
 -- listed here (labels without an ID got LekmodOptText<n>); the hotkey rows are coloured as they are built.
 local g_LekmodOptColors = {
@@ -204,22 +140,35 @@ local g_LekmodOptPullDowns = {
 	"LekmodPediaTextPullDown", "LekmodPediaSizePullDown"
 }
 function LekmodOptTextColor()
+    if g_LekmodPediaChoices == nil then return g_LekmodOptColors[0] end   -- lists built before the settings are read
     return g_LekmodOptColors[ (g_LekmodPediaChoices[1][3] or 0) ~= 0 and 1 or 0 ]
 end
+-- A button's text is its text control (GetTextControl; this is what worked on the lists' selected value, 2026-12-18);
+-- a checkbox's text is a button of its own (GetTextButton). Where a control has no text control, the control itself.
 function LekmodColorOptControl( control, kind )
     if control == nil then return end
     local c = LekmodOptTextColor()
-    pcall( function()
-        if kind == "check" then
-            control:GetTextButton():SetColor( c, 0 )
-        elseif kind == "pull" then
-            control:GetButton():GetTextControl():SetColor( c, 0 )
-        elseif kind == "button" then
-            control:GetTextControl():SetColor( c, 0 )
-        else
-            control:SetColor( c, 0 )
+    local target = control
+    if kind == "check" then
+        pcall( function() target = control:GetTextButton() end )
+    elseif kind == "pull" then
+        pcall( function() target = control:GetButton() end )
+    end
+    if kind ~= "label" then
+        local text = nil
+        pcall( function() text = target:GetTextControl() end )
+        if text ~= nil then
+            target = text
         end
-    end )
+    end
+    pcall( function() target:SetColor( c, 0 ) end )
+end
+g_LekmodOptEntries = {}   -- the entries of the lists, added as they are built
+function LekmodAddOptEntry( button )
+    if button ~= nil then
+        table.insert( g_LekmodOptEntries, button )
+        LekmodColorOptControl( button, "button" )
+    end
 end
 g_LekmodOptRowLabels = {}   -- labels of the hotkey rows, added as they are built
 function LekmodAddOptRowLabel( control )
@@ -229,12 +178,80 @@ function LekmodAddOptRowLabel( control )
     end
 end
 function LekmodApplyOptTextColor()
+    for _, button in ipairs( g_LekmodOptEntries ) do LekmodColorOptControl( button, "button" ) end
     for _, control in ipairs( g_LekmodOptRowLabels ) do LekmodColorOptControl( control, "label" ) end
     for _, id in ipairs( g_LekmodOptLabels ) do LekmodColorOptControl( Controls[id], "label" ) end
     for _, id in ipairs( g_LekmodOptChecks ) do LekmodColorOptControl( Controls[id], "check" ) end
     for _, id in ipairs( g_LekmodOptButtons ) do LekmodColorOptControl( Controls[id], "button" ) end
     for _, id in ipairs( g_LekmodOptPullDowns ) do LekmodColorOptControl( Controls[id], "pull" ) end
 end
+
+-------------------------------------------------
+-- LEKMOD (2026-11-05): keyboard layout for hotkey labels (0 US / QWERTY, 1 German / QWERTZ, 2 French / AZERTY)
+-------------------------------------------------
+local g_LekmodKeyboardNames = { [0] = "TXT_KEY_LEKMOD_OPT_KEYBOARD_US", [1] = "TXT_KEY_LEKMOD_OPT_KEYBOARD_DE", [2] = "TXT_KEY_LEKMOD_OPT_KEYBOARD_FR" }
+g_LekmodKeyboardLayout = 0
+function LekmodShowKeyboardLayout()
+    if Controls.LekmodKeyboardPullDown ~= nil then
+        Controls.LekmodKeyboardPullDown:GetButton():LocalizeAndSetText( g_LekmodKeyboardNames[g_LekmodKeyboardLayout] or g_LekmodKeyboardNames[0] )
+        pcall( function() Controls.LekmodKeyboardPullDown:GetButton():GetTextControl():SetFontByName( "TwCenMT16" ) end )
+    end
+end
+if Controls.LekmodKeyboardPullDown ~= nil then
+    local pd = Controls.LekmodKeyboardPullDown
+    pd:ClearEntries()
+    for i = 0, 2 do
+        local inst = {}
+        pd:BuildEntry( "InstanceOne", inst )
+        LekmodAddOptEntry( inst.Button )
+        inst.Button:SetVoids( i, 0 )
+        inst.Button:LocalizeAndSetText( g_LekmodKeyboardNames[i] )
+        pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )   -- the style's font is too large here
+    end
+    pd:CalculateInternals()
+    pd:RegisterSelectionCallback( function( v1, v2 )
+        g_LekmodKeyboardLayout = v1
+        LekmodShowKeyboardLayout()
+    end )
+end
+
+-- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour (LEK_PediaTextColor: 0 bright, 1 dim)
+-- and size (LEK_PediaTextSize: 0 normal, 1 large); each entry: list control, names, current value, setting
+g_LekmodPediaChoices = {
+    { "LekmodPediaTextPullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM" }, 0, "LEK_PediaTextColor" },
+    { "LekmodPediaSizePullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_NORMAL", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_LARGE" }, 0, "LEK_PediaTextSize" },
+}
+function LekmodShowPediaChoices()
+    for _, c in ipairs( g_LekmodPediaChoices ) do
+        local pd = Controls[c[1]]
+        if pd ~= nil then
+            pd:GetButton():LocalizeAndSetText( c[2][c[3]] or c[2][0] )
+            pcall( function() pd:GetButton():GetTextControl():SetFontByName( "TwCenMT16" ) end )
+        end
+    end
+end
+for _, c in ipairs( g_LekmodPediaChoices ) do
+    local pd = Controls[c[1]]
+    if pd ~= nil then
+        pd:ClearEntries()
+        for i = 0, 1 do
+            local inst = {}
+            pd:BuildEntry( "InstanceOne", inst )
+            LekmodAddOptEntry( inst.Button )
+            inst.Button:SetVoids( i, 0 )
+            inst.Button:LocalizeAndSetText( c[2][i] )
+            pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )
+        end
+        pd:CalculateInternals()
+        local choice = c
+        pd:RegisterSelectionCallback( function( v1, v2 )
+            choice[3] = v1
+            LekmodShowPediaChoices()
+            LekmodApplyOptTextColor()   -- the colour shows at once on this screen
+        end )
+    end
+end
+
 
 -- LEKMOD (2026-11-30): the city screen's tile marking. Since 2026-12-17 (user: fewer rows) one list:
 -- 0 off, 1 white, 2 light blue, 3 gold; stored as before in LEK_UiCityTileShade (on/off) and LEK_UiCityTileColor (0-2)
@@ -253,6 +270,7 @@ if Controls.LekmodTileColorPullDown ~= nil then
     for i = 0, 3 do
         local inst = {}
         pd:BuildEntry( "InstanceOne", inst )
+        LekmodAddOptEntry( inst.Button )
         inst.Button:SetVoids( i, 0 )
         inst.Button:LocalizeAndSetText( g_LekmodTileColorNames[i] )
         pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )
@@ -1704,6 +1722,7 @@ function BuildSinglePulldown( pulldown, textTable )
     for i = 0, #textTable do
         controlTable = {};
         pulldown:BuildEntry( "InstanceOne", controlTable );
+        LekmodAddOptEntry( controlTable.Button )
         controlTable.Button:LocalizeAndSetText( textTable[i] );
         controlTable.Button:SetVoid1( i );
     end
@@ -1726,6 +1745,7 @@ function BuildLeaderQualityPulldown()
     
         controlTable = {};
         Controls.LeaderPull:BuildEntry( "InstanceOne", controlTable );
+        LekmodAddOptEntry( controlTable.Button )
         controlTable.Button:LocalizeAndSetText( m_LeaderText[i] );
         controlTable.Button:SetVoid1( i );
         
@@ -1748,6 +1768,7 @@ function BuildMSAAPulldown()
     for i = 0, #m_MSAAText do
         controlTable = {};
 		Controls.MSAAPull:BuildEntry( "InstanceOne", controlTable );
+		LekmodAddOptEntry( controlTable.Button )
 		controlTable.Button:LocalizeAndSetText( m_MSAAText[i] );
 		controlTable.Button:SetVoid1( i );
 		if not OptionsManager.IsAALevelSupported(m_MSAAMap[i]) then
@@ -1838,6 +1859,7 @@ function BuildWResPulldown()
             
             local controlTable = {};
             Controls.WResolutionPull:BuildEntry( "InstanceOne", controlTable );
+            LekmodAddOptEntry( controlTable.Button )
             
             controlTable.Button:SetText( kResInfo.x .. "x" .. kResInfo.y );
             controlTable.Button:SetVoid1( i );
@@ -1871,6 +1893,7 @@ function BuildFSResPulldown()
             
             local controlTable = {};
             Controls.FSResolutionPull:BuildEntry( "InstanceOne", controlTable );
+            LekmodAddOptEntry( controlTable.Button )
             
             controlTable.Button:SetText( kResInfo.Width .. "x" .. kResInfo.Height .. "   " .. kResInfo.Refresh .. " Hz" );
             controlTable.Button:SetVoid1( i );
