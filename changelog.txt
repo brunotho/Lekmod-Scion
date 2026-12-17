@@ -2848,6 +2848,8 @@ Tags: ui, religion
 Patch: 1
 - Changed: the religion screens show full belief texts, one effect per line, and have a search box
 - Dev: ChooseReligionPopup.lua/.xml are now Lekmod overrides (Lua/tmp/ui/Religion, copied by ui_check.bat for both UIs)
+- Changed: the Beliefs list of the Religion Overview shows each belief on one line (cut off if long) with the full text as a tooltip; beliefs with several lines ran into the row above
+- Dev: ReligionOverview.lua is a Lekmod override since 2026-12-17 (user screenshot; LekmodOneLine joins the text's lines)
 
 HOUSES OF WORSHIP (BELIEF_HOUSES_OF_WORSHIP)
 --------------------------------------------
