@@ -1380,7 +1380,8 @@ Tags: ui, city-states
 Weight: minor
 Patch: 1
 - Added: City-State banners show who has pledged to protect them
-- Added: City-State banners show the icons of their quests for you, with the quest list as a tooltip
+- Added: City-State banners show the icons of their quests for you, with the quest list as a tooltip; clicking them looks at the camp of a barbarian camp quest (as in the City-State screen), otherwise opens the City-State screen
+- Dev: 2026-12-17 (user): the click first went through to the map; LekmodQuestButton around the label
 - Dev: 2026-12-13 (user): the icon row under other players' banners 4 px higher (IconsStack offset 26, own banners 30), so quest and pledge icons sit as close under the banner as your cities' We Love the King Day icon
 
 CITY-STATE INFLUENCE RATE TOOLTIP

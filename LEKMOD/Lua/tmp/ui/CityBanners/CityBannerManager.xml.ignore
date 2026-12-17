@@ -173,7 +173,10 @@
 			     the banner as your cities' We Love the King Day icon -->
 			<Stack ID="IconsStack" Anchor="C,C" Offset="0,26" StackGrowth="Right" Padding="3">
 				<!-- LEKMOD: the city-state's quests for you, the icons of the City-State screen -->
-				<Label ID="LekmodQuestIcons" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
+				<!-- a button (user, 2026-12-17): a click went through to the map; it now jumps to the camp of a camp quest like the City-State screen -->
+				<Button ID="LekmodQuestButton" Anchor="C,C" Size="24,24" Hidden="1">
+					<Label ID="LekmodQuestIcons" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow"/>
+				</Button>
 				<Label ID="RazingIcon" Anchor="C,C" Offset="0,0" String="[ICON_RAZING]" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<Label ID="ResistanceIcon" Anchor="C,C" Offset="0,0" String="[ICON_RESISTANCE]" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<Label ID="ConnectedIcon" Anchor="C,C" Offset="0,0" String="[ICON_CONNECTED]" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>

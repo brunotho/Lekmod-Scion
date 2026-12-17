@@ -573,8 +573,8 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					controls.PledgeMineBox:SetHide( true );
 					controls.PledgeOthersBox:SetHide( true );
 				end
-				if (controls.LekmodQuestIcons ~= nil) then
-					controls.LekmodQuestIcons:SetHide( true );
+				if (controls.LekmodQuestButton ~= nil) then
+					controls.LekmodQuestButton:SetHide( true );
 				end
 				controls.StatusIcon:SetOffsetX( 0 );
 				controls.StatusIconBG:SetHide( true );
@@ -883,9 +883,35 @@ function LekmodUpdateQuestIcons( controls, pMinor, iActivePlayer )
 		end
 	end
 	controls.LekmodQuestIcons:SetText(sIcons);
-	controls.LekmodQuestIcons:SetHide(sIcons == "");
+	controls.LekmodQuestButton:SetHide(sIcons == "");
 	if (sIcons ~= "") then
-		controls.LekmodQuestIcons:SetToolTipString(GetActiveQuestToolTip(iActivePlayer, pMinor:GetID()));
+		controls.LekmodQuestButton:SetSizeVal(controls.LekmodQuestIcons:GetSizeX() + 4, 24);
+		controls.LekmodQuestButton:SetToolTipString(GetActiveQuestToolTip(iActivePlayer, pMinor:GetID()));
+		controls.LekmodQuestButton:SetVoid1(pMinor:GetID());
+		controls.LekmodQuestButton:RegisterCallback(Mouse.eLClick, LekmodOnQuestIconsClicked);
+	end
+end
+
+-- A click on the quest icons: with a camp quest, look at the camp (as in the City-State screen); otherwise open the City-State screen
+function LekmodOnQuestIconsClicked( iMinor )
+	local pMinor = Players[iMinor];
+	local iActivePlayer = Game.GetActivePlayer();
+	if (pMinor == nil) then
+		return;
+	end
+	local eCamp = MinorCivQuestTypes.MINOR_CIV_QUEST_KILL_CAMP;
+	if (pMinor:IsMinorCivDisplayedQuestForPlayer(iActivePlayer, eCamp)) then
+		local pPlot = Map.GetPlot(pMinor:GetQuestData1(iActivePlayer, eCamp), pMinor:GetQuestData2(iActivePlayer, eCamp));
+		if (pPlot ~= nil) then
+			UI.LookAt(pPlot, 0);
+			local hex = ToHexFromGrid(Vector2(pPlot:GetX(), pPlot:GetY()));
+			Events.GameplayFX(hex.x, hex.y, -1);
+			return;
+		end
+	end
+	local pCity = pMinor:GetCapitalCity();
+	if (pCity ~= nil) then
+		UI.DoSelectCityAtPlot(pCity:Plot());
 	end
 end
 
