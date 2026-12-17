@@ -319,23 +319,16 @@
         <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CityAdvisorCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR_TT" Hidden="1" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="AutoCloseCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE_TT" Hidden="1" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_CLOCK" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="ClockCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_CLOCK_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannerNumbersCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannerFocusCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiForeignCityCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTopBarTurnsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiResearchCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiPlayerListCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiGreatPersonCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNERS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannersCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNERS_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TOPBAR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTopBarCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityScreenCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityProdCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityTilesCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" />
         <Container Anchor="R,C" Size="350,30" ID="LekmodTileColorRow">
-            <Label ID="LekmodTileColorLabel" Anchor="L,C" Offset="30,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_TILE_COLOR" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT"/>
-            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" ID="LekmodTileColorPullDown"/>
+            <Label ID="LekmodTileColorLabel" Anchor="L,C" Offset="30,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT"/>
+            <PullDown Anchor="R,C" Size="130,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" ID="LekmodTileColorPullDown"/>
         </Container>
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTechTreeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiPlayerListCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiAircraftCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_TOPBAR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodTopBarCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_TOPBAR_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodFlagPromotionsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodImportantNotifsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_BASE_UI" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodBaseUICheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_BASE_UI_TT" />

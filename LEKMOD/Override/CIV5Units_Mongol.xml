@@ -147929,41 +147929,23 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_MAPS_OLD_FOLDER">
 			<Text>An old Lekmap Scion download is still installed: {1_Folder}[NEWLINE]Delete that folder (Lekmod Scion brings its own copy in Assets/Maps/Lekmap Scion), then restart the game.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_TOPBAR">
-			<Text>Panel buttons in the top bar</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNERS">
+			<Text>City banners</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_TOPBAR_TT">
-			<Text>Three buttons next to Faith open Research Info, the Unit List and the Great Person List with one click.</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNERS_TT">
+			<Text>Hovering growth or production on your city banner shows what is stored, the turns with the excess, and what is missing for one turn less.[NEWLINE]A starving city shows the turns until it shrinks.[NEWLINE][NEWLINE]An icon under each of your city banners shows the city's citizen focus (none for the default focus).[NEWLINE][NEWLINE]Hovering the banner of another civilization's city shows the resources on its tiles and a summary of that civilization: era, technologies, policies, population, cities, wonders and Gold.[NEWLINE][NEWLINE]Off: the base game's city banners.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS">
-			<Text>City banners: growth and production numbers</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TOPBAR">
+			<Text>Top bar</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_NUMBERS_TT">
-			<Text>Hovering growth or production on your city banner shows what is stored, the turns with the excess, and what is missing for one turn less.[NEWLINE]A starving city shows the turns until it shrinks.[NEWLINE][NEWLINE]Off: the base game's texts.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS">
-			<Text>City banners: citizen focus</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNER_FOCUS_TT">
-			<Text>An icon under each of your city banners shows the city's citizen focus (none for the default focus).[NEWLINE][NEWLINE]Off: no icon.</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TT">
+			<Text>The top bar shows the turns until your next policy (after [ICON_CULTURE] Culture), your next Golden Age (after [ICON_GOLDEN_AGE]) and your next Great Prophet (after [ICON_PEACE] Faith).[NEWLINE][NEWLINE]Hovering Science shows the current research first: what is stored, what is left over when it is done, and how much is short for one turn less.[NEWLINE][NEWLINE]Three buttons next to Faith open Research Info, the Unit List and the Great Person List with one click.[NEWLINE][NEWLINE]Off: the base game's top bar.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_FOCUS">
 			<Text>Citizen focus of {1_City}: {2_Focus}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TOPPANEL_TURNS">
 			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS">
-			<Text>Top bar: turns to the next policy, Golden Age and Great Prophet</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TURNS_TT">
-			<Text>The top bar shows the turns until your next policy (after [ICON_CULTURE] Culture), your next Golden Age (after [ICON_GOLDEN_AGE]) and your next Great Prophet (after [ICON_PEACE] Faith).[NEWLINE][NEWLINE]Off: the base game's top bar.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS">
-			<Text>Research progress in the Science tooltip</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS_TT">
-			<Text>Hovering Science in the top bar shows the current research first: what is stored, what is left over when it is done, and how much is short for one turn less.[NEWLINE][NEWLINE]Off: the base game's text.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_TP_RESEARCHING">
 			<Text>Researching [COLOR_POSITIVE_TEXT]{1_Tech}[ENDCOLOR]</Text>
@@ -148019,35 +148001,17 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT">
 			<Text>Hovering another player in the multiplayer player list shows the summary of their civilization that their city banners show.[NEWLINE]Clicking them opens a trade with them.[NEWLINE][NEWLINE]Off: the base game's list.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY">
-			<Text>City banners: other civilizations</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_FOREIGN_CITY_TT">
-			<Text>Hovering the banner of another civilization's city shows the resources on its tiles and a summary of that civilization: era, technologies, policies, population, cities, wonders and Gold.[NEWLINE][NEWLINE]Off: the base game's text.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS">
-			<Text>City screen: Great People turns</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_GP_TURNS_TT">
-			<Text>Each Great Person meter on the city screen shows the turns until the Great Person.[NEWLINE][NEWLINE]Off: the base game's meters.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD">
-			<Text>City screen: production list</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_PROD_TT">
-			<Text>The city screen lists everything the city can make on the left, with turns and Gold and Faith prices.[NEWLINE]Click an item to add it behind the current production; Shift+click replaces the queue; click a price to buy.[NEWLINE]Drag a queue entry to move it.[NEWLINE][NEWLINE]Off: the base game's production panel and production window.</Text>
-		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES">
-			<Text>City screen: mark the city's tiles</Text>
+			<Text>City screen tiles</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT">
-			<Text>In the city screen, every tile assigned to this city (the ones it can work, worked or not, and its own tile) is marked in the colour chosen below. Which ones are worked is shown by the filled citizen icons.</Text>
+			<Text>In the city screen, every tile assigned to this city (the ones it can work, worked or not, and its own tile) is marked in the chosen colour.[NEWLINE]Which ones are worked is shown by the filled citizen icons.[NEWLINE][NEWLINE]Off: no marking.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT">
 			<Text>Search...</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR">
-			<Text>Colour</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_OFF">
+			<Text>Off</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE">
 			<Text>White</Text>
@@ -148065,10 +148029,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Clicking the research panel in the top left corner opens the full tech tree.[NEWLINE][NEWLINE]Off: it opens the base game's list of technologies you can research now.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN">
-			<Text>City screen: specialists</Text>
+			<Text>City screen</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN_TT">
-			<Text>Specialist buildings are grouped by specialist (Engineer, Merchant, Scientist, Writer, Artist, Musician), then by name.[NEWLINE]Empty slots show their specialist faintly.[NEWLINE]Slot tooltips show what a specialist adds after the city's modifiers.[NEWLINE][NEWLINE]Off: the base game's list.</Text>
+			<Text>The city screen lists everything the city can make on the left, with turns and Gold and Faith prices.[NEWLINE]Click an item to add it behind the current production; Shift+click replaces the queue; click a price to buy.[NEWLINE]Drag a queue entry to move it.[NEWLINE][NEWLINE]Specialist buildings are grouped by specialist (Engineer, Merchant, Scientist, Writer, Artist, Musician), then by name.[NEWLINE]Empty slots show their specialist faintly.[NEWLINE]Slot tooltips show what a specialist adds after the city's modifiers.[NEWLINE][NEWLINE]Each Great Person meter shows the turns until the Great Person.[NEWLINE][NEWLINE]Off: the base game's city screen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT">
 			<Text>Aircraft shown around their base</Text>
