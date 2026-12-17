@@ -182,6 +182,38 @@ function LekmodApplyBaseUiState()
 end
 Controls.LekmodBaseUICheckbox:RegisterCheckHandler( function() LekmodApplyBaseUiState() end )
 
+-- LEKMOD (user, 2026-12-17): EUI is allowed again. ui_check.bat writes LekmodEuiInstalled = true into
+-- LekmodUiConfigured.lua when it found EUI; then EUI's screens replace ours (city banners, city screen, top bar,
+-- unit panel, notifications, ...), so the settings for pieces of those screens are hidden, and EUI's own six
+-- settings (from EUI's options screen, which this one replaces) are shown instead, stored where EUI reads them.
+LekmodEuiInstalled = nil
+pcall( function() include( "LekmodUiConfigured" ) end )
+g_LekmodEui = (LekmodEuiInstalled == true)
+g_LekmodEuiChecks = { "CivRibbonCheckbox", "CityRibbonCheckbox", "UnitRibbonCheckbox", "CityAdvisorCheckbox", "AutoCloseCheckbox", "ClockCheckbox" }
+-- settings that still work with EUI (their screens are ours in both cases)
+local g_LekmodKeptWithEui = { LekmodUiPlayerListCheckbox = true }
+function LekmodApplyEuiLayout()
+    local bEui = g_LekmodEui
+    Controls.LekmodEuiNote:SetHide( not bEui )
+    for _, id in ipairs( g_LekmodEuiChecks ) do
+        Controls[id]:SetHide( not bEui )
+    end
+    local ids = { "LekmodTileColorRow", "LekmodTopBarCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox",
+        "LekmodBaseUICheckbox", "LekmodPromoHotkeysCheckbox", "LekmodBuildHotkeysCheckbox", "LekmodActionHotkeysCheckbox",
+        "LekmodChatGap", "LekmodChatHeader", "LekmodChatTrim", "LekmodMuteChatCheckbox" }
+    for _, entry in ipairs( g_LekmodUiPieces ) do
+        if not g_LekmodKeptWithEui[ entry[2] ] then
+            table.insert( ids, entry[2] )
+        end
+    end
+    for _, id in ipairs( ids ) do
+        Controls[id]:SetHide( bEui )
+    end
+    Controls.LekmodInterfaceStack:CalculateSize()
+    Controls.LekmodRightStack:CalculateSize()
+end
+LekmodApplyEuiLayout()
+
 -------------------------------------------------
 -------------------------------------------------
 function OnOK()
@@ -200,6 +232,15 @@ function OnOK()
     end
     EUI_options.SetValue( "LEK_TopBarPanelButtons", Controls.LekmodTopBarCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_UiBaseUI", Controls.LekmodBaseUICheckbox:IsChecked() and 1 or 0 )
+    if g_LekmodEui then
+        -- as EUI's own options screen saves them
+        EUI_options.SetValue( "AutoClose", Controls.AutoCloseCheckbox:IsChecked() )
+        EUI_options.SetValue( "CityAdvisor", Controls.CityAdvisorCheckbox:IsChecked() )
+        EUI_options.SetValue( "Clock", Controls.ClockCheckbox:IsChecked() )
+        EUI_options.SetValue( "CityRibbon", Controls.CityRibbonCheckbox:IsChecked() )
+        EUI_options.SetValue( "UnitRibbon", Controls.UnitRibbonCheckbox:IsChecked() )
+        EUI_options.SetValue( "CivRibbon", Controls.CivRibbonCheckbox:IsChecked() )
+    end
     LuaEvents.LekmodFlagPromotionsChanged()
     LuaEvents.LekmodEuiStyleChanged()
     LuaEvents.LekmodTopBarButtonsChanged()
@@ -818,6 +859,15 @@ function UpdateGameOptionsDisplay()
     Controls.LekmodTopBarCheckbox:SetCheck( EUI_options.GetValue( "LEK_TopBarPanelButtons" ) ~= 0 )
     Controls.LekmodBaseUICheckbox:SetCheck( EUI_options.GetValue( "LEK_UiBaseUI" ) == 1 )
     LekmodApplyBaseUiState()
+    if g_LekmodEui then
+        -- as EUI's own options screen reads them (unset: on, except the clock)
+        Controls.AutoCloseCheckbox:SetCheck( EUI_options.GetValue( "AutoClose" ) ~= 0 )
+        Controls.CityAdvisorCheckbox:SetCheck( EUI_options.GetValue( "CityAdvisor" ) ~= 0 )
+        Controls.ClockCheckbox:SetCheck( EUI_options.GetValue( "Clock" ) == 1 )
+        Controls.CityRibbonCheckbox:SetCheck( EUI_options.GetValue( "CityRibbon" ) ~= 0 )
+        Controls.UnitRibbonCheckbox:SetCheck( EUI_options.GetValue( "UnitRibbon" ) ~= 0 )
+        Controls.CivRibbonCheckbox:SetCheck( EUI_options.GetValue( "CivRibbon" ) ~= 0 )
+    end
     g_LekmodKeyboardLayout = tonumber( EUI_options.GetValue( "LEK_KeyboardLayout" ) ) or 0
     LekmodShowKeyboardLayout()
     g_LekmodTileColor = tonumber( EUI_options.GetValue( "LEK_UiCityTileColor" ) ) or 0

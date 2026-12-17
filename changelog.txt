@@ -76,7 +76,7 @@ Patch: 1
 - Changed: a conquered city that can't be liberated becomes a puppet right away, without the choice popup. The popup still comes when the city can be given back to its earlier owner (a City-State or another player)
 - Added: clicking one of your puppets offers Raze next to Annex
 - DLL: CvPlayer::acquireCity puppets in the synced code when bConquest and no liberation target (eLiberatedPlayer); City-State buyouts keep the popup
-- Dev: the puppet popup is Lua/LekmodAnnexCityPopup.lua, included by Lekmod's GenericPopup.lua override (standard UI only; ui_check skips it with EUI)
+- Dev: the puppet popup is Lua/LekmodAnnexCityPopup.lua, included by Lekmod's GenericPopup.lua override (also used with EUI, which has no GenericPopup)
 
 CITY-STATE FIRST MEETING GOLD (MINOR_CIV_CONTACT_GOLD)
 ------------------------------------------------------
@@ -284,7 +284,7 @@ Patch: 1
 - Now: the heir, while holding Berlin, can use Clausewitz's Legacy with a button in Berlin's city screen: +25% Combat Strength for melee attacks for 3 turns, with a 20-turn cooldown (the cooldown belongs to the city and keeps running while someone else holds it)
 - Now: it is the same bonus as the Clausewitz's Legacy policy, so they don't add up in strength, only in turns; with the Clausewitz Doctrine the higher bonus counts
 - DLL: CvGame::LekmodDoBerlin / LekmodUseBerlinLegacy (saved in CvGame, m_aiLekmodBerlin), network code -27; the ability adds CvPlayer::ChangeAttackBonusTurns(3)
-- Dev: city screen button LekmodBerlinButton (standard UI only) with the round portrait LekmodClausewitz45.dds (art_sources/tools/build_clausewitz_icon.py, gold rim) and the cooldown in its label
+- Dev: city screen button LekmodBerlinButton (since 2026-12-17 in its own context Lua/LekmodCityButtons.lua over the city screen, so it also works with EUI's) with the round portrait LekmodClausewitz45.dds (art_sources/tools/build_clausewitz_icon.py, gold rim) and the cooldown in its label
 
 CAMBRIDGE (NEW) (MINOR_CIV_LEKMOD_CAMBRIDGE)
 --------------------------------------------
@@ -343,7 +343,7 @@ Patch: 1
 - Added: the city screen of a City-State's city you hold has a Liberate button (above Raze): the city becomes an independent City-State again, also when you conquered it yourself
 - Added: liberating a City-State you conquered yourself gives no Influence; liberating one that another player conquered still does
 - DLL: CvPlayer::DoLiberatePlayer detects self-liberation (the City-State was conquered by the liberator or its team) and passes it to CvMinorCivAI::DoLiberationByMajor, which then skips the liberator's Influence; the button sends the existing liberate message
-- Dev: standard UI only for now (EUI's city screen has no button yet); two clicks to confirm; the confirmation resets when the city screen opens or closes and at turn start (user, 2026-10-28: it stayed armed)
+- Dev: since 2026-12-17 in Lua/LekmodCityButtons.lua (its own context over the city screen, also with EUI's), before in CityView; two clicks to confirm; the confirmation resets when the city screen opens or closes and at turn start (user, 2026-10-28: it stayed armed)
 
 MARITIME CITY-STATES (BUILDING_LEKMOD_APPLETREE)
 ------------------------------------------------
@@ -369,7 +369,7 @@ LEK OPTIONS (OPTIONS_MENU)
 Tags: ui
 Patch: 1
 - Added: the Options screen has a "Lek Options" tab with all of Lekmod's own settings (promotion and build hotkey letters, muting the chat sound); it takes the place of the Multiplayer tab (turn notification e-mails)
-- Dev: standard UI only (EUI has its own OptionsMenu); the Multiplayer panel stays in the XML, its tab button is hidden
+- Dev: the Multiplayer panel stays in the XML, its tab button is hidden. With EUI (2026-12-17) this OptionsMenu is kept (LEKKEEP in ui_check.bat): settings for pieces of screens EUI replaces are hidden and EUI's own six settings (AutoClose, CityAdvisor, Clock, City/Unit/CivRibbon, stored as EUI's options screen stores them) shown instead (LekmodApplyEuiLayout, LekmodEuiInstalled from LekmodUiConfigured.lua)
 - Added: your units show small icons of the promotions you picked under their flag on the map; other players' units show Expanded ZOC when they have it. Switch it with Alt+P, in Lek Options or in the map options next to the minimap
 - Dev: the City-State screen's unique unit and trait building icons were made larger during development
 - Changed: a greyed-out build button says when the improvement can only be built on Hills (Malagasy Holy Site)
@@ -1007,11 +1007,11 @@ Patch: 1
 - DLL: LekmodRemoveOtherCopies in LekmodSyncMapScripts (only .lua files with the names of our map scripts, in Assets\Maps and its direct subfolders other than "Lekmap Scion"; counted in LEKMOD_MAPS_CHANGED), user 2026-11-29
 - Dev: smoke test 2026-11-27 (DB-verified): the DLL copied the changed map script once (xml.log logs the same line for both database passes of one launch), the map generated, costs/Textile Mill/Solar/Nuclear Plant/Hero Cult/Stadium/Trebuchet/Simbahan rows are as intended
 
-EUI SUPPORT REMOVED
--------------------
+EUI AND EUI-STYLE FEATURES
+--------------------------
 Tags: ui
 Patch: 1
-- Removed: support for the interface mod EUI (Enhanced User Interface). With EUI installed, the game now always uses Lekmod Scion's own screens; the EUI folder can stay where it is for other mods
+- Changed: with the interface mod EUI (Enhanced User Interface) installed, ui_check.bat leaves EUI its own screens; Lekmod Scion's additions to those screens are then missing, while the trade screen, the City-State screen, the policy screen, the city screen's Lekmod buttons and Lek Options (with EUI's own settings) stay Lekmod Scion's. EUI is not supported: it isn't tested with the mod
 - Added: the EUI features players missed most, in our own screens: growth and production numbers on city banners, turns on the Great People meters, aircraft shown around their city or carrier
 - Added: an icon under each of your city banners shows the city's citizen focus
 - Added: the top bar shows the turns until your next policy, your next Golden Age and your next Great Prophet
@@ -1035,7 +1035,7 @@ Patch: 1
 - Dev: 2026-12-02 (screenshot, 0.2.3): with a scrolling list the queue's Production bar started at the scroll bar's lane and left a gap to the frame; it now always reaches the frame's left edge (the lane ends above it)
 - Dev: 2026-11-28: policies per branch read "Honor 2" (was "2 Honor"), user
 - Dev: LekmodForeignCityInfo in CityBannerManager (short version of EUI's GetMoodInfo, user 2026-11-28); the text is set when the banner refreshes, like the base tooltip, so numbers can lag behind until the next refresh
-- Dev: ui_check.bat no longer looks for EUI and always installs the standard screens (Lua/tmp/eui removed). Lekmod Scion's package loads with priority 300, EUI's BNW package with 250, so a file of the same name is ours; 14 base-game screens that EUI replaces and we didn't override are shipped as plain copies (Lua/tmp/ui/BaseGame: TopPanel.xml, WorldView.xml, DiploTrade.lua, PlotHelpManager, LeaderHeadRoot, ...). EUI's own files (EUI_context, EUI_utilities, ...) are only loaded by EUI screens that are now ours, so none of them runs. Only 3 EUI images share a name with base images (Blank.dds, MarcPips)
+- Dev: 2026-12-17 (user: EUI back, unsupported; players dislike losing their UI more than missing our pieces): ui_check.bat finds an EUI folder (DLC\UI_bc1*) and routes every copy through :ui, which skips a screen when EUI has a .lua or .xml of its name (without _small), except LEKKEEP (TradeLogic, SimpleDiploTrade, DiploTrade, CityStateDiploPopup, OptionsMenu, SocialPolicyPopup: scrollable tenet levels, FrontEnd); with EUI 1.28 56 of our 141 files step aside (sandbox run, not yet seen in game). Moved out so they work with EUI: Berlin/Liberate buttons (Lua/LekmodCityButtons.lua, loaded by InGame), the City-State nemesis/war texts (Lua/LekmodCityStateHelper.lua). Lost with EUI: our banner/city screen/top bar/unit panel/notification/minimap pieces, chat emotes and mute (DiploCorner), dismiss-all, the pending-pick note; the auction popup still opens itself. The stale Override/CityStateDiploPopup.xml (upstream leftover) was removed. Before (2026-11-26..12-17): ui_check.bat no longer looked for EUI and always installed the standard screens (Lua/tmp/eui removed). Lekmod Scion's package loads with priority 300, EUI's BNW package with 250, so a file of the same name is ours; 14 base-game screens that EUI replaces and we didn't override are shipped as plain copies (Lua/tmp/ui/BaseGame: TopPanel.xml, WorldView.xml, DiploTrade.lua, PlotHelpManager, LeaderHeadRoot, ...). EUI's own files (EUI_context, EUI_utilities, ...) are only loaded by EUI screens that are now ours, so none of them runs. Only 3 EUI images share a name with base images (Blank.dds, MarcPips)
 - Note: LekmodInstaller (upstream's installer program, not used by our install page) still has its EUI option; it is not maintained
 
 AIRCRAFT COUNT ON CITY BANNERS

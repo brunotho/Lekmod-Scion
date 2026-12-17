@@ -147965,6 +147965,45 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_TP_RESEARCHING">
 			<Text>Researching [COLOR_POSITIVE_TEXT]{1_Tech}[ENDCOLOR]</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_NOTE">
+			<Text>EUI is installed, so its screens are used. These are EUI's own settings.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CIV_RIBBON">
+			<Text>EUI: leader icons of the other civilizations</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CIV_RIBBON_TT">
+			<Text>EUI's list of the civilizations you have met, along the right edge of the screen.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CITY_RIBBON">
+			<Text>EUI: list of your cities</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CITY_RIBBON_TT">
+			<Text>EUI's list of your cities.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_UNIT_RIBBON">
+			<Text>EUI: list of your units</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_UNIT_RIBBON_TT">
+			<Text>EUI's list of your units.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR">
+			<Text>EUI: advisor icons in the city screen</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR_TT">
+			<Text>The advisors' recommendations next to buildings and units in the city screen.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE">
+			<Text>EUI: close the city screen and tech tree after a choice</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE_TT">
+			<Text>Choosing a production or a technology closes the city screen or the tech tree.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CLOCK">
+			<Text>EUI: clock in the top bar</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CLOCK_TT">
+			<Text>Shows the time of day in the top bar.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE">
 			<Text>Click to show or hide the pings.</Text>
 		</Row>

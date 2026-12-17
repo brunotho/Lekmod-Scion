@@ -16,6 +16,7 @@ print("Peace Block part 2 loaded");
 include( "IconSupport" );
 include( "InfoTooltipInclude" );
 include( "CityStateStatusHelper" );
+include( "LekmodCityStateHelper" ); -- LEKMOD: nemesis and war preview texts (EUI's CityStateStatusHelper has none)
 include( "CityStatePersonalityHelper" );
 
 local g_iMinorCivID = -1;
