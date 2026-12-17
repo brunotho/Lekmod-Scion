@@ -1968,7 +1968,7 @@ Diversify Spain and Australia's NW Discovery bonus
 // (Lua plays a sound for the owner), Belief_CityConditionYieldChanges condition CAPITAL, Trait_LekmodPlotYields.River,
 // 1-3 special City-States
 #define LEKMOD_SPECS_2026_11_18
-// user 2026-12-17: Lua score functions return 0 in multiplayer (CvLuaPlayer / CvLuaTeam)
+// user 2026-12-17: Lua score functions return 0 in multiplayer until the game is over (CvLuaPlayer / CvLuaTeam)
 #define LEKMOD_NO_SCORE_IN_MP
 #define LEKMOD_SPECIAL_CITY_STATES
 // iExtraGameData of the special City-State notifications: Lua/LekmodAnnouncementBanner.lua also shows them as a banner

@@ -1832,12 +1832,11 @@ Tags: ui
 Weight: minor
 Patch: 1
 - Removed: score from the player lists: the diplomacy list and the multiplayer player list no longer show it
-- Removed: in multiplayer, score is shown nowhere: not in Victory Progress (your score and the score list; the turns left for the Time Victory stay), not in the Diplomacy Overview's Global Relations, and not in the Ranking at the end of the game
-- Removed: the replay graphs have no Score graph any more
-- Changed: with EUI, its player list shows 0 as everyone's score in multiplayer
+- Removed: in multiplayer, score is shown nowhere while the game runs: not in Victory Progress (your score and the score list; the turns left for the Time Victory stay) and not in the Diplomacy Overview's Global Relations; once the game is over, the end screens show it as before
+- Changed: with EUI, its player list shows 0 as everyone's score in multiplayer while the game runs
 - Changed: the multiplayer player list keeps the lobby's player order and never reorders (it sorted by score)
 - Dev: (New Specs 27, user 2026-12-10) MPList.lua/.xml are now Lekmod templates (Lua/tmp/ui/WorldView, copied by ui_check.bat): score labels hidden, players and teams sorted by player ID (a team by its first player); DiploList.xml hides its score labels (it already listed by player ID). Score itself still exists for the Time Victory and the end-of-game screens
-- Dev: 2026-12-17 (user: no visible score anywhere in multiplayer, EUI may get a dummy number): LEKMOD_NO_SCORE_IN_MP makes the Lua functions Player GetScore / GetScoreFrom* / GetScoreHistory and Team GetScore return 0 in multiplayer (the game's own score, the Time Victory, is unchanged); VictoryProgress hides its score parts, DiploRelationships.lua is a Lekmod template (Lua/tmp/ui/Popups), ReplayViewer skips REPLAYDATASET_SCORE, EndGameMenu hides the Ranking button in multiplayer
+- Dev: 2026-12-17 (user: no visible score anywhere in multiplayer, EUI may get a dummy number): LEKMOD_NO_SCORE_IN_MP makes the Lua functions Player GetScore / GetScoreFrom* / GetScoreHistory and Team GetScore return 0 in multiplayer while the game state is GAMESTATE_ON (the game's own score, the Time Victory, is unchanged); VictoryProgress hides its score parts, DiploRelationships.lua is a Lekmod template (Lua/tmp/ui/Popups); the end screens (Ranking, replay Score graph) were hidden for a moment and are back (user: only during the game)
 
 WATER YIELDS AND SEA RESOURCES
 ------------------------------

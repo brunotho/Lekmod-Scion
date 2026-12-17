@@ -288,8 +288,8 @@ function PopulateScoreBreakdown()
 		
 		Controls.TimeVictoryDisabledBox:SetHide(false);
 	end
-	-- LEKMOD (user, 2026-12-17): no score in multiplayer; the panel keeps the turns left for the time victory
-	if Game.IsGameMultiPlayer() then
+	-- LEKMOD (user, 2026-12-17): no score in multiplayer while the game runs; the panel keeps the turns left for the time victory
+	if Game.IsGameMultiPlayer() and Game.GetGameState() == GameplayGameStateTypes.GAMESTATE_ON then
 		Controls.ScoreDetails:SetHide(true);
 		Controls.ScoreLabelStack:SetHide(true);
 		Controls.ScoreDetailsStack:SetHide(true);

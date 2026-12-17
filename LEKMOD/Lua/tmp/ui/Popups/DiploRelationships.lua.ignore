@@ -199,8 +199,8 @@ function InitMajorCivList()
 				
 				controlTable.DiploState:SetText(strDiploState);
 				
-				-- LEKMOD (user, 2026-12-17): no score in multiplayer
-				if Game.IsGameMultiPlayer() then
+				-- LEKMOD (user, 2026-12-17): no score in multiplayer while the game runs
+				if Game.IsGameMultiPlayer() and Game.GetGameState() == GameplayGameStateTypes.GAMESTATE_ON then
 					controlTable.Score:SetText("");
 					controlTable.Score:SetHide(true);
 				else

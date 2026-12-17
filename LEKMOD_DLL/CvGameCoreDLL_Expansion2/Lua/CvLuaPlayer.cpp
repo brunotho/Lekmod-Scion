@@ -6756,11 +6756,12 @@ int CvLuaPlayer::lGetTotalTimePlayed(lua_State* L)
 }
 //------------------------------------------------------------------------------
 #if defined(LEKMOD_NO_SCORE_IN_MP)
-// LEKMOD (user, 2026-12-17): no score anywhere in multiplayer: every score read from Lua
-// (our screens, EUI, other UI mods) gets 0. The game itself still uses the real score.
+// LEKMOD (user, 2026-12-17): no score in multiplayer while the game runs: every score read from Lua
+// (our screens, EUI, other UI mods) gets 0; once the game is over the real score shows again (end screens).
+// The game itself always uses the real score.
 static bool LekmodScoreHidden(lua_State* L)
 {
-	if(GC.getGame().isGameMultiPlayer())
+	if(GC.getGame().isGameMultiPlayer() && GC.getGame().getGameState() == GAMESTATE_ON)
 	{
 		lua_pushinteger(L, 0);
 		return true;
