@@ -367,7 +367,8 @@ end
 all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
 versions = [["0", "LEKMOD v35.4 (fork point)"]] + releases.map { |r| [r.index.to_s, r.title] }
 write_page(out, "history.html", "History",
-           render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: policy_trees_by_name),
+           render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: policy_trees_by_name,
+                  previous: patches.select { |p| p.released? && !p.previous.to_s.empty? }.max_by(&:number)),
            page_class: "with-sidebar")
 write_page(out, "install.html", "Installation", render("install"))
 write_page(out, "credits.html", "Credits", render("credits"))
