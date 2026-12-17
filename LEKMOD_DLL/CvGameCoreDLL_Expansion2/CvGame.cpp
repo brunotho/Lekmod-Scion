@@ -8914,6 +8914,17 @@ void CvGame::LekmodMarkWonderTie(BuildingClassTypes eClass)
 	if((int)s_aiLekmodWonderTieTurn.size() < GC.getNumBuildingClassInfos())
 		s_aiLekmodWonderTieTurn.resize(GC.getNumBuildingClassInfos(), -1);
 	s_aiLekmodWonderTieTurn[eClass] = getGameTurn();
+	// Nobody gets it, and nobody can build it afterwards (user, 2026-12-17): the wonder counts as created, which the save keeps.
+	// Cities of other players that hold production toward it lose it like any beaten wonder (doCheckProduction: gold for the
+	// stored production, this turn's production goes to their next item).
+	CvBuildingClassInfo* pkTieClass = GC.getBuildingClassInfo(eClass);
+	if(pkTieClass && m_paiBuildingClassCreatedCount[eClass] < pkTieClass->getMaxGlobalInstances())
+		m_paiBuildingClassCreatedCount[eClass] = pkTieClass->getMaxGlobalInstances();
+}
+
+bool CvGame::LekmodIsWonderTieMarkedThisTurn(BuildingClassTypes eClass)
+{
+	return eClass >= 0 && eClass < (int)s_aiLekmodWonderTieTurn.size() && s_aiLekmodWonderTieTurn[eClass] == getGameTurn();
 }
 
 /// "Neither": is another player's city finishing this world wonder in the same production pass?

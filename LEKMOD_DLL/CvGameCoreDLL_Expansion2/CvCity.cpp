@@ -20734,7 +20734,12 @@ bool CvCity::doCheckProduction()
 
 						if(getOwner() == GC.getGame().getActivePlayer())
 						{
+#ifdef LEKMOD_WONDER_TIE_RULES
+							// a wonder that went to nobody this turn ("Neither") says so
+							Localization::String localizedText = Localization::Lookup(GC.getGame().LekmodIsWonderTieMarkedThisTurn(eExpiredBuildingClass) ? "TXT_KEY_LEKMOD_WONDER_TIE_NEITHER" : "TXT_KEY_MISC_LOST_WONDER_PROD_CONVERTED");
+#else
 							Localization::String localizedText = Localization::Lookup("TXT_KEY_MISC_LOST_WONDER_PROD_CONVERTED");
+#endif
 							localizedText << getNameKey() << pkExpiredBuildingInfo->GetTextKey() << iProductionGold;
 							DLLUI->AddCityMessage(0, GetIDInfo(), getOwner(), false, GC.getEVENT_MESSAGE_TIME(), localizedText.toUTF8());
 						}
@@ -20961,10 +20966,18 @@ void CvCity::doProduction(bool bAllowNoProduction)
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 		changeProductionTimes100(getCachedProductionT100ForThisTurn());
 #else
+#ifdef LEKMOD_WONDER_TIE_RULES
+		int iLekmodTurnProductionT100 = 0;
+#endif
 #ifdef LEKMOD_POLICY_PICK_FREEZE
 		if (!GET_PLAYER(getOwner()).IsLekmodYieldsFrozen())
 #endif
+		{
+#ifdef LEKMOD_WONDER_TIE_RULES
+		iLekmodTurnProductionT100 = getCurrentProductionDifferenceTimes100(false, true);
+#endif
 		changeProductionTimes100(getCurrentProductionDifferenceTimes100(false, true));
+		}
 #endif
 
 		setOverflowProduction(0);
@@ -20979,7 +20992,11 @@ void CvCity::doProduction(bool bAllowNoProduction)
 			if(pkTieInfo && isWorldWonderClass(pkTieInfo->GetBuildingClassInfo()) && GC.getGame().LekmodIsWonderTiedThisTurn(eTieBuilding, this))
 			{
 				GC.getGame().LekmodMarkWonderTie((BuildingClassTypes)pkTieInfo->GetBuildingClassType());
-				const int iProductionGold = (m_pCityBuildings->GetBuildingProduction(eTieBuilding) * GC.getMAXED_BUILDING_GOLD_PERCENT()) / 100;
+				// This turn's own production is kept for the next item, like a city beaten to a wonder (user, 2026-12-17);
+				// only what was stored before (Great Engineer hurries included) becomes gold
+				const int iLekmodKeptT100 = std::max(0, std::min(iLekmodTurnProductionT100, m_pCityBuildings->GetBuildingProductionTimes100(eTieBuilding)));
+				changeOverflowProductionTimes100(iLekmodKeptT100);
+				const int iProductionGold = ((m_pCityBuildings->GetBuildingProductionTimes100(eTieBuilding) - iLekmodKeptT100) / 100 * GC.getMAXED_BUILDING_GOLD_PERCENT()) / 100;
 				if(iProductionGold > 0)
 				{
 					GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(iProductionGold);

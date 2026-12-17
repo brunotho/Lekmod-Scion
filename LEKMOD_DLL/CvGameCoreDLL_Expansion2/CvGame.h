@@ -493,6 +493,7 @@ public:
 	bool LekmodUseBerlinLegacy(PlayerTypes ePlayer, int iCityID);
 #endif
 	void LekmodMarkWonderTie(BuildingClassTypes eClass);
+	bool LekmodIsWonderTieMarkedThisTurn(BuildingClassTypes eClass);
 	static void LekmodResetWonderTieData();
 	static std::vector<int> s_aiLekmodWonderMaxedTurn;
 	static std::vector<int> s_aiLekmodWonderTieTurn;
