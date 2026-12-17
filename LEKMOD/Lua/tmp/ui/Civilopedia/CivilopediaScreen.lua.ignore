@@ -157,9 +157,6 @@ function SetSelectedCategory( thisCategory )
 	if thisCategory == CategoryHomePage then
 		thisCategory = CategoryLekmodNQ; -- LEKMOD (user, 2026-11-30): no Home tab
 	end
-	if Controls.LekmodChangelogLink ~= nil then
-		Controls.LekmodChangelogLink:SetHide( thisCategory ~= CategoryLekmodNQ );
-	end
 	-- LEKMOD: the home page (Essentials, user 2026-10-23) and the NQ tab have no article list
 	LekmodSetFullWidth( thisCategory == CategoryLekmodNQ or thisCategory == CategoryHomePage, thisCategory == CategoryHomePage );
 	if selectedCategory ~= thisCategory then
@@ -190,11 +187,23 @@ end
 -------------------------------------------------------------------------------
 -- setup generic stuff for each category
 -------------------------------------------------------------------------------
--- LEKMOD (user, 2026-11-30): the NQ page links to the website changelog, like the main menu
-if Controls.LekmodChangelogLink ~= nil then
-	Controls.LekmodChangelogLink:RegisterCallback( Mouse.eLClick, function()
-		pcall( function() Steam.ActivateGameOverlayToWebPage( "http://brunotho.github.io/Lekmod-Scion/index.html" ); end );
-	end );
+-- LEKMOD (user, 2026-12-17): the NQ tab's three links, opened in the Steam overlay (the rules live in the No Quitters
+-- Google Doc, so they are always current; the changelog and the bug form on the website)
+g_LekmodNQLinks = {
+	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "https://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit" },
+	{ "LekmodNQChangelogCard", "TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
+	{ "LekmodNQBugCard", "TXT_KEY_LEKMOD_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
+};
+for _, link in ipairs( g_LekmodNQLinks ) do
+	local id, key, url = link[1], link[2], link[3];
+	if Controls[id] ~= nil then
+		Controls[id .. "Title"]:LocalizeAndSetText( key );
+		Controls[id .. "Text"]:LocalizeAndSetText( key .. "_TEXT" );
+		Controls[id]:SetToolTipString( url );
+		Controls[id]:RegisterCallback( Mouse.eLClick, function()
+			pcall( function() Steam.ActivateGameOverlayToWebPage( url ); end );
+		end );
+	end
 end
 
 -- LEKMOD (New Specs 28, 2026-12-12): the last tab opens the website's bug report form
@@ -2101,39 +2110,13 @@ CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage = function()
 	ClearArticle();
 	Controls.ArticleID:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_TITLE" ));
 
-	-- like the home page (user, 2026-11-29): no picture, the intro is the first full-width box
+	-- LEKMOD (user, 2026-12-17): a start page with three links (rules, changelog, bug report); no picture, full width
 	Controls.PortraitFrame:SetHide( true );
 	LekmodSetFullWidth( true, false );
 
 	g_BBTextManager:ResetInstances();
 	g_LekmodFullTextManager:ResetInstances();
-	local introInstance = g_LekmodFullTextManager:GetInstance();
-	if introInstance then
-		introInstance.BBTextHeader:SetText( "" );
-		introInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_INTRO" ) );
-		local introHeight = introInstance.BBTextLabel:GetSize().y;
-		introInstance.BBTextInnerFrame:SetSize( { x = 940; y = introHeight + textPaddingFromInnerFrame; } );
-		introInstance.BBTextFrame:SetSize( { x = 936; y = introHeight + textPaddingFromInnerFrame - offsetsBetweenFrames; } );
-		introInstance.BBTextFrame:SetHide( false );
-	end
-
-	-- full-width boxes (LekmodFullTextInstance, 936/940 wide), since this tab hides the article list
-	for iSection = 1, 50 do
-		local strHeaderKey = "TXT_KEY_LEKMOD_PEDIA_NQ_" .. iSection .. "_HEADER";
-		local strHeader = Locale.ConvertTextKey( strHeaderKey );
-		if strHeader == nil or strHeader == strHeaderKey then
-			break;
-		end
-		local sectionInstance = g_LekmodFullTextManager:GetInstance();
-		if sectionInstance then
-			sectionInstance.BBTextHeader:SetText( strHeader );
-			sectionInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_" .. iSection .. "_TEXT" ) );
-			local textHeight = sectionInstance.BBTextLabel:GetSize().y;
-			sectionInstance.BBTextInnerFrame:SetSize( { x = 940; y = textHeight + textPaddingFromInnerFrame; } );
-			sectionInstance.BBTextFrame:SetSize( { x = 936; y = textHeight + textPaddingFromInnerFrame - offsetsBetweenFrames; } );
-			sectionInstance.BBTextFrame:SetHide( false );
-		end
-	end
+	Controls.LekmodNQLinks:SetHide( false );
 	Controls.BBTextStack:SetHide( false );
 	ResizeEtc();
 end;
@@ -7222,6 +7205,9 @@ function ClearArticle()
 	-- LEKMOD: the belief search of the Religion tab's first page
 	if Controls.LekmodBeliefSearchFrame ~= nil then
 		Controls.LekmodBeliefSearchFrame:SetHide( true );
+	end
+	if Controls.LekmodNQLinks ~= nil then
+		Controls.LekmodNQLinks:SetHide( true );
 	end
 	if g_LekmodBeliefResultManager ~= nil then
 		g_LekmodBeliefResultManager:ResetInstances();
