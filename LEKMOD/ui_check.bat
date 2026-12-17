@@ -104,8 +104,6 @@ copy /y "%patchfolder%\Lua\tmp\ui\MiniMapPanel\MiniMapPanel.xml.ignore" "%patchf
 REM --------------------------------------------------------------------------------------------------
 copy /y "%patchfolder%\Lua\tmp\ui\MPTurnPanel\MPTurnPanel.lua.ignore" "%patchfolder%\Lua\UI\MPTurnPanel.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\MPTurnPanel\MPTurnPanel.xml.ignore" "%patchfolder%\Lua\UI\MPTurnPanel.xml" > nul
-REM LEKMOD (2026-12-13): the research panel in the top left (hover: what is stored, turns, what is missing)
-copy /y "%patchfolder%\Lua\tmp\ui\TechTree\TechPanel.lua.ignore" "%patchfolder%\Lua\UI\TechPanel.lua" > nul
 REM LEKMOD (2026-12-10): multiplayer player list without score, in lobby order
 copy /y "%patchfolder%\Lua\tmp\ui\WorldView\MPList.lua.ignore" "%patchfolder%\Lua\UI\MPList.lua" > nul
 copy /y "%patchfolder%\Lua\tmp\ui\WorldView\MPList.xml.ignore" "%patchfolder%\Lua\UI\MPList.xml" > nul

@@ -121118,16 +121118,16 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>{1_Have} {2_Icon} stored ({3_Rate} per turn)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STOCK">
-			<Text>{1_Have}/{2_Need} {3_Icon} (+{4_Rate} per turn)</Text>
+			<Text>{1_Have}/{2_Need} {3_Icon}, +{4_Rate} per turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STEP_NOW">
-			<Text>{1_Left}/{2_Rate} {3_Icon} = {4_Num} {4_Num: plural 1?turn; other?turns;}; excess: {5_Excess} {3_Icon}</Text>
+			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}: {2_Excess} {3_Icon} left over</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STEP_LOST">
 			<Text>[COLOR_WARNING_TEXT]{1_Num} {2_Icon} over the limit[ENDCOLOR] (the cost or one turn's Production) become {3_Gold} [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STEP_FASTER">
-			<Text>{1_Left}/{2_Rate} {3_Icon} = {4_Num} {4_Num: plural 1?turn; other?turns;}; missing: {5_Missing} {3_Icon}</Text>
+			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}: {2_Short} {3_Icon} short</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_WLTKD">
 			<Text>{1_City} celebrates We Love the King Day: {2_Num} turns left.</Text>
@@ -147957,10 +147957,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The top bar shows the turns until your next policy (after [ICON_CULTURE] Culture), your next Golden Age (after [ICON_GOLDEN_AGE]) and your next Great Prophet (after [ICON_PEACE] Faith).[NEWLINE][NEWLINE]Off: the base game's top bar.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS">
-			<Text>Research: turns and what is missing</Text>
+			<Text>Research progress in the Science tooltip</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_RESEARCH_TURNS_TT">
-			<Text>Hovering the current research in the top left shows what is stored, the turns with the excess, and what is missing for one turn less.[NEWLINE][NEWLINE]Off: the base game's text.</Text>
+			<Text>Hovering Science in the top bar shows the current research first: what is stored, what is left over when it is done, and how much is short for one turn less.[NEWLINE][NEWLINE]Off: the base game's text.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_TP_RESEARCHING">
+			<Text>Researching [COLOR_POSITIVE_TEXT]{1_Tech}[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE">
 			<Text>Click to show or hide the pings.</Text>
