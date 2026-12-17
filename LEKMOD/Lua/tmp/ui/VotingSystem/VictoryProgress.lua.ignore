@@ -288,6 +288,13 @@ function PopulateScoreBreakdown()
 		
 		Controls.TimeVictoryDisabledBox:SetHide(false);
 	end
+	-- LEKMOD (user, 2026-12-17): no score in multiplayer; the panel keeps the turns left for the time victory
+	if Game.IsGameMultiPlayer() then
+		Controls.ScoreDetails:SetHide(true);
+		Controls.ScoreLabelStack:SetHide(true);
+		Controls.ScoreDetailsStack:SetHide(true);
+		Controls.LekmodScoreHeader:SetText(Locale.ConvertTextKey(GameInfo.Victories["VICTORY_TIME"].Description));
+	end
 end
 
 ----------------------------------------------------------------

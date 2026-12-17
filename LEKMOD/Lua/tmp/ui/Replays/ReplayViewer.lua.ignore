@@ -1092,8 +1092,10 @@ function Refresh()
 	-- Get First Dataset Type
 	local firstDataSet;
 	for row in GameInfo.ReplayDataSets() do
-		firstDataSet = row.Type;
-		break;
+		if row.Type ~= "REPLAYDATASET_SCORE" then	-- LEKMOD: no score graph (user, 2026-12-17)
+			firstDataSet = row.Type;
+			break;
+		end
 	end
 	
 	SetCurrentGraphDataSet(firstDataSet);
@@ -1185,7 +1187,10 @@ function RefreshGraphDataSets()
 	
 	local graphEntries = {};
 	for row in GameInfo.ReplayDataSets() do
-		table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		-- LEKMOD (user, 2026-12-17): no score in multiplayer; a replay doesn't say whether it was one, so never
+		if row.Type ~= "REPLAYDATASET_SCORE" then
+			table.insert(graphEntries, {Locale.Lookup(row.Description), row.Type});
+		end
 	end	
 	
 	table.sort(graphEntries, function(a,b) return Locale.Compare(a[1], b[1]) == -1; end);

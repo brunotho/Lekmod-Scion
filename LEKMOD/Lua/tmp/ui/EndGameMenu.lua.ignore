@@ -240,7 +240,7 @@ function OnDisplay( type, team )
 		m_strAudio = "AS2D_VICTORY_SPEECH_LOSS";
 	end 
 
-	Controls.RankingButton:SetHide( bTutorialGame );
+	Controls.RankingButton:SetHide( bTutorialGame or Game.IsGameMultiPlayer() );	-- LEKMOD: the Ranking compares scores (no score in multiplayer, user 2026-12-17)
 	Controls.ReplayButton:SetHide( bTutorialGame );
 	Controls.DemographicsButton:SetHide( bTutorialGame );
 	

@@ -6755,38 +6755,72 @@ int CvLuaPlayer::lGetTotalTimePlayed(lua_State* L)
 	return BasicLuaMethod(L, &CvPlayerAI::getTotalTimePlayed);
 }
 //------------------------------------------------------------------------------
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+// LEKMOD (user, 2026-12-17): no score anywhere in multiplayer: every score read from Lua
+// (our screens, EUI, other UI mods) gets 0. The game itself still uses the real score.
+static bool LekmodScoreHidden(lua_State* L)
+{
+	if(GC.getGame().isGameMultiPlayer())
+	{
+		lua_pushinteger(L, 0);
+		return true;
+	}
+	return false;
+}
+#endif
 int CvLuaPlayer::lGetScore(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScore);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromCities(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromCities);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromPopulation(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromPopulation);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromLand(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromLand);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromWonders(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromWonders);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromTechs(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromTechs);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromFutureTech(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromFutureTech);
 }
 //------------------------------------------------------------------------------
@@ -6802,6 +6836,9 @@ int CvLuaPlayer::lChangeScoreFromFutureTech(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario1(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario1);
 }
 //------------------------------------------------------------------------------
@@ -6817,6 +6854,9 @@ int CvLuaPlayer::lChangeScoreFromScenario1(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario2(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario2);
 }
 //------------------------------------------------------------------------------
@@ -6832,6 +6872,9 @@ int CvLuaPlayer::lChangeScoreFromScenario2(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario3(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario3);
 }
 //------------------------------------------------------------------------------
@@ -6847,6 +6890,9 @@ int CvLuaPlayer::lChangeScoreFromScenario3(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario4(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario4);
 }
 //------------------------------------------------------------------------------
@@ -6862,16 +6908,25 @@ int CvLuaPlayer::lChangeScoreFromScenario4(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromPolicies(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromPolicies);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromGreatWorks(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromGreatWorks);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromReligion(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromReligion);
 }
 
@@ -8500,6 +8555,9 @@ int CvLuaPlayer::lAI_foundValue(lua_State* L)
 //int getScoreHistory(int iTurn) const;
 int CvLuaPlayer::lGetScoreHistory(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	unsigned int uiTurn = (unsigned int)luaL_checkint(L, 2);
 	unsigned int uiDataSet = pkPlayer->getReplayDataSetIndex("REPLAYDATASET_SCORE");

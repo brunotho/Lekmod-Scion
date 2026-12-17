@@ -223,6 +223,7 @@ call :ui "ui\Popups\SocialPolicyPopup.xml.ignore" "SocialPolicyPopup.xml"
 call :ui "ui\Popups\ChooseInternationalTradeRoutePopup.lua.ignore" "ChooseInternationalTradeRoutePopup.lua"
 call :ui "ui\Popups\TradeRouteOverview.lua.ignore" "TradeRouteOverview.lua"
 call :ui "ui\Popups\ChooseArchaeologyPopup.lua.ignore" "ChooseArchaeologyPopup.lua"
+call :ui "ui\Popups\DiploRelationships.lua.ignore" "DiploRelationships.lua"
 call :ui "ui\ToolTips\TradeRouteHelpers.lua.ignore" "TradeRouteHelpers.lua"
 REM --------------------------------------------------------------------------------------------------
 EXIT

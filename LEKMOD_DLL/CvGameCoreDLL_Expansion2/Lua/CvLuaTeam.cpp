@@ -331,9 +331,25 @@ int CvLuaTeam::lMeet(lua_State* L)
 	return 0;
 }
 //------------------------------------------------------------------------------
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+// LEKMOD (user, 2026-12-17): no score anywhere in multiplayer: every score read from Lua
+// (our screens, EUI, other UI mods) gets 0. The game itself still uses the real score.
+static bool LekmodScoreHidden(lua_State* L)
+{
+	if(GC.getGame().isGameMultiPlayer())
+	{
+		lua_pushinteger(L, 0);
+		return true;
+	}
+	return false;
+}
+#endif
 //int getScore();
 int CvLuaTeam::lGetScore(lua_State* L)
 {
+#if defined(LEKMOD_NO_SCORE_IN_MP)
+	if(LekmodScoreHidden(L)) return 1;
+#endif
 	return BasicLuaMethod(L, &CvTeam::GetScore);
 }
 
