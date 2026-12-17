@@ -489,3 +489,7 @@ BuildControls();
 
 Controls.VoteYesButton:RegisterCallback( Mouse.eLClick, function() Network.SendGiftUnit(g_MPVotingSystemLastId, -5); end );  -- Yes
 Controls.VoteNoButton:RegisterCallback( Mouse.eLClick, function() Network.SendGiftUnit(g_MPVotingSystemLastId, -6); end );  -- No
+
+-- LEKMOD (2026-12-17): loaded by InGame.lua now (was a Hidden="1" child of NotificationPanel.xml), so it starts hidden
+-- itself; it opens as a popup (OnPopup -> QueuePopup), which also gives its buttons the input
+ContextPtr:SetHide(true);
