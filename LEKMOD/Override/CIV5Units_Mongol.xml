@@ -148704,7 +148704,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Petersburger</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_STPETERSBURG_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_SHANGHAI">
 			<Text>Shanghai</Text>
@@ -148713,7 +148713,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Shanghainese</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_SHANGHAI_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_FLORENCE">
 			<Text>Florence</Text>
@@ -148722,7 +148722,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Florentine</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_FLORENCE_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_SPARTA">
 			<Text>Sparta</Text>
@@ -148731,7 +148731,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Spartan</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_SPARTA_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_BERLIN">
 			<Text>Berlin</Text>
@@ -148740,7 +148740,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Berliner</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_BERLIN_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_CAMBRIDGE">
 			<Text>Cambridge</Text>
@@ -148749,7 +148749,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Cantabrigian</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_CAMBRIDGE_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_BAIKONUR">
 			<Text>Baikonur</Text>
@@ -148758,7 +148758,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Baikonur</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_BAIKONUR_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_LUBECK">
 			<Text>Lübeck</Text>
@@ -148767,7 +148767,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Lübeck</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYSTATE_LEKMOD_LUBECK_TEXT">
-			<Text>A City-State with a unique ability. Each game has 0, 1 or 2 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
+			<Text>A City-State with a unique ability. Each game has 1, 2 or 3 City-States with a unique ability (25% / 50% / 25%), drawn from St. Petersburg, Shanghai, Florence, Sparta, Berlin, Cambridge, Baikonur and Lübeck. Each takes the place of a regular City-State and is placed among the players' starting locations.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MINOR_TRAIT_SCIENTIFIC">
 			<Text>Scientific City-States</Text>
@@ -148902,7 +148902,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[ICON_LEKMOD_SPECIAL_CS][NEWLINE]Baikonur Cosmodrome: +10% [ICON_GREAT_PEOPLE] Great Scientist points and +30% [ICON_PRODUCTION] Production towards spaceship parts.[NEWLINE]For whoever holds Baikonur, or its ally while it is independent.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_SPECIAL_CS_BANNER_FLORENCE">
-			<Text>[ICON_LEKMOD_SPECIAL_CS][NEWLINE]Florence has the Medici Collection, a building with 5 Great Work of Art slots; from the Renaissance Era Florence fills one every 10 turns.[NEWLINE]While all 5 slots are filled, the Medici Collection gives its holder +10% [ICON_GREAT_PEOPLE] Great Writer, Artist and Musician points.</Text>
+			<Text>[ICON_LEKMOD_SPECIAL_CS][NEWLINE]Florence has the Medici Collection, a building with 5 Great Work of Art slots.[NEWLINE]While Florence is independent, it adds a Great Work of Art every 10 turns once City-States are in the Renaissance Era.[NEWLINE]Whoever captures Florence keeps the collected Great Works, but the collecting stops.[NEWLINE]While all 5 slots are filled, the Medici Collection gives its holder +10% [ICON_GREAT_PEOPLE] Great Writer, Artist and Musician points.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_SPECIAL_CS_BANNER_LUBECK">
 			<Text>[ICON_LEKMOD_SPECIAL_CS][NEWLINE]Hanseatic Diet (from the Renaissance Era): the regional luxuries of whoever holds Lübeck give +1 [ICON_HAPPINESS_1] Happiness to everyone who has them; all other regional luxuries give -1.</Text>

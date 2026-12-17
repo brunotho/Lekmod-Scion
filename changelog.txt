@@ -237,7 +237,7 @@ Patch: 1
 - Now: while an auction runs that you have not bid on, a big notification (like Choose Production) shows it; it can't be dismissed and goes away once you bid or the turn ends
 - Now: the auctions, Berlin's announcement and Florence's collecting follow the City-State era (City-States are in the era of the most advanced civilization with up to 4 players, the second most advanced with 5-7, the third with 8); buildings in the city (Lübeck's Hanseatic Diet, like the War College) follow the era of whoever holds it
 - Dev: the City-State screen's building icons say when the City-State gets the building and whose era City-States follow (LekmodCityStateEraText; an Era row was tried and dropped, user 2026-10-28)
-- DLL: LEKMOD_SPECIAL_CITY_STATES: MinorCivilizations.LekmodSpecial (IDs 59-66); CvGame::init swaps specials the engine drew for unused regular ones, then draws 0/1/2 into random slots (CvRandom seeded from the pregame map and sync seeds); CvPlayer::isCityNameValid keeps majors off their names
+- DLL: LEKMOD_SPECIAL_CITY_STATES: MinorCivilizations.LekmodSpecial (IDs 59-66); CvGame::init swaps specials the engine drew for unused regular ones, then draws 1/2/3 into random slots (0/1/2 before LEKMOD_SPECS_2026_11_18; the pedia texts said 0, 1 or 2 until 2026-12-17) (CvRandom seeded from the pregame map and sync seeds); CvPlayer::isCityNameValid keeps majors off their names
 - Dev: the map (Lekmap Scion, AssignStartingPlots:LekPlaceSpecialCityStates) places them first: centre = the land plot whose farthest start is nearest, sites within 80% of that radius, at least 5 tiles from every start, most equally far from the two nearest starts; Lua.log line "### LekSpecialCS"
 - Dev: star and ability tooltip on the city banner: standard UI only (CityBannerManager, LekmodSpecialCityStateKey; texts TXT_KEY_LEKMOD_SPECIAL_CS_BANNER_*, headed by the star as font icon [ICON_LEKMOD_SPECIAL_CS] (IconFontTextures/IconFontMapping rows at the end of CIV5Units.xml, glyph file LekmodSpecialCityStateStarFontIcon_22.ggxml); star art art_sources/tools/build_cs_special_star.py)
 - Dev: MINOR_CIV_FLORENCE was Ljubljana in game, so Florence is a new City-State (MINOR_CIV_LEKMOD_FLORENCE)
@@ -315,6 +315,7 @@ Patch: 1
 - Dev: building 310 (class 212), LekmodCollectArtTurns 10, LekmodCollectArtEra ERA_RENAISSANCE, LekmodGlobalGreatArtsRate 10; icon borrowed from the Uffizi
 - Dev: the standard city screen had only 4 Great Work slot icons per building (the 5th raised a Lua error); BuildingFilledGreatWorkSlot5 added to CityView.xml and CityView_small.xml
 - DLL: the Great Person bonus counts only Medici Collections with every slot filled (CvPlayer::LekmodSpecialCSGreatPersonRate, refreshed every turn)
+- Dev: 2026-12-17 (user): the name tag tooltip says the collecting happens only while Florence is independent and stops when it is captured
 
 LÜBECK (NEW) (MINOR_CIV_LEKMOD_LUBECK)
 --------------------------------------
