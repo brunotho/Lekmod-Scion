@@ -1660,6 +1660,8 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_CULTURED_CS_CAPTURE_GREAT_WORK
 // The same great work also comes with a buyout of the City-State (Austria's marriage, Venice's Great Merchant; user, 2026-12-17)
 #define LEKMOD_CS_BUYOUT_GREAT_WORK
+// Barbarian camps spawn only on landmasses of at least this many tiles (was: more than 1)
+#define LEKMOD_BARBARIAN_CAMP_MIN_LAND 5
 // Policy rework (Phase 5): Policy_GarrisonYieldChanges (yields per city with a non-recon garrison; from the garrison attach turn in every city),
 // Policies.NonCapitalSettlerProductionModifier, free walls (NumCitiesFreeWalls) only count cities without walls and are maintenance-free,
 // Policies.CampClearGold (extra Gold for clearing a barbarian camp, speed-scaled), Policies.FreeTilesExistingCities (on adoption every owned city claims N tiles),

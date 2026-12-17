@@ -417,8 +417,13 @@ void CvBarbarians::DoCamps()
 							// JON: NO RESOURCES FOR NOW, MAY REPLACE WITH SOMETHING COOLER
 							if(pLoopPlot->getResourceType() == NO_RESOURCE)
 							{
+#ifdef LEKMOD_BARBARIAN_CAMP_MIN_LAND
+								// No camps on landmasses smaller than LEKMOD_BARBARIAN_CAMP_MIN_LAND tiles (user, 2026-12-17)
+								if(kMap.getArea(pLoopPlot->getArea())->getNumTiles() >= LEKMOD_BARBARIAN_CAMP_MIN_LAND)
+#else
 								// No camps on 1-tile islands
 								if(kMap.getArea(pLoopPlot->getArea())->getNumTiles() > 1)
+#endif
 								{
 									if(pLoopPlot->isCoastalLand() || !bWantsCoastal)
 									{

@@ -603,7 +603,9 @@ BARBARIAN ENCAMPMENTS (BarbCampGold)
 Tags: game mechanics
 Patch: 1
 - Changed: gold from clearing an encampment 16 -> 40
+- Changed: encampments only appear on landmasses of 5 or more tiles (was: 2 or more)
 - Dev: HandicapInfos BarbCampGold 60 on all difficulties (x67% quick speed = 40)
+- DLL: LEKMOD_BARBARIAN_CAMP_MIN_LAND 5 in CvBarbarians::DoCamps (2026-12-17)
 
 MARSH CLEARING (FEATURE_MARSH)
 ------------------------------
