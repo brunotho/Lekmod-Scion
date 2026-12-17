@@ -430,7 +430,7 @@ function OnPopupMessage(popupInfo)
 	g_PopupInfo = popupInfo;
 	
 	-- Data 2 parameter holds desired tab to open on
-	if (g_PopupInfo.Data2 == 2) then
+	if (g_PopupInfo.Data2 == 2 and not Game.IsGameMultiPlayer()) then
 		TabSelect("SwapGreatWorks");
 	elseif (g_PopupInfo.Data2 == 3) then
 		TabSelect("CultureVictory");
@@ -500,6 +500,12 @@ function TabSelect(tab)
 end
 Controls.TabButtonYourCulture:RegisterCallback( Mouse.eLClick, function() TabSelect("YourCulture"); end);
 Controls.TabButtonSwapGreatWorks:RegisterCallback( Mouse.eLClick, function() TabSelect("SwapGreatWorks"); end);
+-- LEKMOD (user, 2026-12-18): Great Works are only swapped with AI players, so multiplayer has no Swap tab
+if Game.IsGameMultiPlayer() then
+	Controls.TabButtonSwapGreatWorks:SetHide(true);
+	Controls.LekmodTabStack:CalculateSize();
+	Controls.LekmodTabStack:ReprocessAnchoring();
+end
 Controls.TabButtonCultureVictory:RegisterCallback( Mouse.eLClick, function() TabSelect("CultureVictory"); end );
 Controls.TabButtonPlayerInfluence:RegisterCallback( Mouse.eLClick, function() TabSelect("PlayerInfluence"); end );
 
