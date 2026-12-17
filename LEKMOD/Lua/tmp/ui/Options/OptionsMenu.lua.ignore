@@ -154,8 +154,86 @@ for _, c in ipairs( g_LekmodPediaChoices ) do
         pd:RegisterSelectionCallback( function( v1, v2 )
             choice[3] = v1
             LekmodShowPediaChoices()
+            LekmodApplyOptTextColor()   -- the colour shows at once on this screen
         end )
     end
+end
+
+-- LEKMOD (user, 2026-12-18): Accessibility > Text colour also dims this screen. Every text control of the XML is
+-- listed here (labels without an ID got LekmodOptText<n>); the hotkey rows are coloured as they are built.
+local g_LekmodOptColors = {
+    [0] = { x = 1, y = 1, z = 200/255, w = 1 },
+    [1] = { x = 218/255, y = 206/255, z = 166/255, w = 1 },
+}
+local g_LekmodOptLabels = {
+	"TitleLabel", "LekmodOptText1", "Tooltip1TimerLength", "LekmodOptText2", "LekmodOptText3", "LekmodOptText4",
+	"LekmodOptText5", "LekmodOptText6", "LekmodOptText7", "LekmodOptText8", "DragSpeedValue", "PinchSpeedValue",
+	"LekmodOptText9", "LekmodOptText10", "LekmodOptText11", "LekmodOptText12", "LekmodOptText13", "LekmodOptText14",
+	"LekmodOptText15", "LekmodOptText16", "LekmodOptText17", "LekmodOptText18", "LekmodOptText19", "LekmodOptText20",
+	"LekmodOptText21", "LekmodOptText22", "MusicVolumeSliderValue", "EffectsVolumeSliderValue",
+	"AmbienceVolumeSliderValue", "SpeechVolumeSliderValue", "LekmodOptText23", "LekmodEuiNote", "LekmodTileColorLabel",
+	"LekmodOptText24", "LekmodOptText25", "LekmodChatHeader", "LekmodOptText26", "LekmodOptText27", "LekmodOptText28",
+	"LekmodOptText29", "LekmodOptText30", "LekmodOptText31", "LekmodOptText32", "LekmodOptText33", "LekmodOptText34",
+	"LekmodOptText35", "LekmodOptText36", "LekmodOptText37", "StmpPasswordMatchLabel", "LekmodOptText38",
+	"LekmodOptText39", "LekmodOptText40", "LekmodOptText41", "LekmodOptText42", "GraphicsChangedMessage",
+	"LekmodOptText43", "CountdownMessage", "CountdownTimer", "LekmodOptText44", "LekmodOptText45", "LekmodOptText46",
+	"LekmodOptText47", "LekmodOptText48"
+}
+local g_LekmodOptChecks = {
+	"SinglePlayerAutoEndTurnCheckBox", "MultiplayerAutoEndTurnCheckbox", "SPQuickCombatCheckBox",
+	"SPQuickMovementCheckBox", "MPQuickCombatCheckbox", "MPQuickMovementCheckbox", "RightButtonRebaseCheckbox",
+	"AutoWorkersDontReplaceCB", "AutoWorkersDontRemoveFeaturesCB", "NoRewardPopupsCheckbox",
+	"NoTileRecommendationsCheckbox", "CivilianYieldsCheckbox", "NoBasicHelpCheckbox", "QuickSelectionAdvCheckbox",
+	"ZoomCheck", "PolicyInfo", "AutoUnitCycleCheck", "ScoreListCheck", "MPScoreListCheck", "EnableMapInertiaCheck",
+	"SkipIntroVideoCheck", "AutoUIAssetsCheck", "SmallUIAssetsCheck", "FullscreenCheck", "VSyncCheck", "HDStratCheck",
+	"GPUDecodeCheck", "MinimizeGrayTilesCheck", "FadeShadowsCheck", "CivRibbonCheckbox", "CityRibbonCheckbox",
+	"UnitRibbonCheckbox", "CityAdvisorCheckbox", "AutoCloseCheckbox", "ClockCheckbox", "LekmodUiBannersCheckbox",
+	"LekmodUiTopBarCheckbox", "LekmodUiCityScreenCheckbox", "LekmodUiTechTreeCheckbox", "LekmodUiPlayerListCheckbox",
+	"LekmodUiAircraftCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox", "LekmodBaseUICheckbox",
+	"LekmodPromoHotkeysCheckbox", "LekmodBuildHotkeysCheckbox", "LekmodActionHotkeysCheckbox", "LekmodMuteChatCheckbox",
+	"TurnNotifySteamInviteCheckbox", "TurnNotifyEmailCheckbox", "TurnNotifySmtpTLS"
+}
+local g_LekmodOptButtons = {
+	"ResetTutorialButton", "ApplyResButton", "ResetAllHotkeysButton", "CancelButton", "DefaultButton", "AcceptButton",
+	"GraphicsChangedOK", "CountYes", "CountNo", "ConfirmResetAllHotkeysYes", "ConfirmResetAllHotkeysNo"
+}
+local g_LekmodOptPullDowns = {
+	"TutorialPull", "BindMousePull", "LanguagePull", "SpokenLanguagePull", "FSResolutionPull", "WResolutionPull",
+	"MSAAPull", "LeaderPull", "OverlayPull", "ShadowPull", "FOWPull", "TerrainDetailPull", "TerrainTessPull",
+	"TerrainShadowPull", "WaterPull", "TextureQualityPull", "LekmodTileColorPullDown", "LekmodKeyboardPullDown",
+	"LekmodPediaTextPullDown", "LekmodPediaSizePullDown"
+}
+function LekmodOptTextColor()
+    return g_LekmodOptColors[ (g_LekmodPediaChoices[1][3] or 0) ~= 0 and 1 or 0 ]
+end
+function LekmodColorOptControl( control, kind )
+    if control == nil then return end
+    local c = LekmodOptTextColor()
+    pcall( function()
+        if kind == "check" then
+            control:GetTextButton():SetColor( c, 0 )
+        elseif kind == "pull" then
+            control:GetButton():GetTextControl():SetColor( c, 0 )
+        elseif kind == "button" then
+            control:GetTextControl():SetColor( c, 0 )
+        else
+            control:SetColor( c, 0 )
+        end
+    end )
+end
+g_LekmodOptRowLabels = {}   -- labels of the hotkey rows, added as they are built
+function LekmodAddOptRowLabel( control )
+    if control ~= nil then
+        table.insert( g_LekmodOptRowLabels, control )
+        LekmodColorOptControl( control, "label" )
+    end
+end
+function LekmodApplyOptTextColor()
+    for _, control in ipairs( g_LekmodOptRowLabels ) do LekmodColorOptControl( control, "label" ) end
+    for _, id in ipairs( g_LekmodOptLabels ) do LekmodColorOptControl( Controls[id], "label" ) end
+    for _, id in ipairs( g_LekmodOptChecks ) do LekmodColorOptControl( Controls[id], "check" ) end
+    for _, id in ipairs( g_LekmodOptButtons ) do LekmodColorOptControl( Controls[id], "button" ) end
+    for _, id in ipairs( g_LekmodOptPullDowns ) do LekmodColorOptControl( Controls[id], "pull" ) end
 end
 
 -- LEKMOD (2026-11-30): the city screen's tile marking. Since 2026-12-17 (user: fewer rows) one list:
@@ -921,6 +999,7 @@ function UpdateGameOptionsDisplay()
         c[3] = ((tonumber( EUI_options.GetValue( c[4] ) ) or 0) ~= 0) and 1 or 0   -- a former Soft / Dim (1, 2) is Dim
     end
     LekmodShowPediaChoices()
+    LekmodApplyOptTextColor()
     g_LekmodTileColorSaved = tonumber( EUI_options.GetValue( "LEK_UiCityTileColor" ) ) or 0
     g_LekmodTileColor = LekmodReadUiSetting( "LEK_UiCityTileShade" ) and (g_LekmodTileColorSaved + 1) or 0
     LekmodShowTileColor()
@@ -3019,6 +3098,7 @@ function BuildHotkeyManagerControls()
             local instance = {};
             -- LEKMOD: the category is a button in the left column (was a header in the list that folded open)
             ContextPtr:BuildInstanceForControl("LekmodHotkeyCatEntry", instance, Controls.LekmodHotkeyCatStack);
+            LekmodAddOptRowLabel( instance.Text );
             instance.Text:LocalizeAndSetText("TXT_KEY_ACTIONTYPE_" .. Locale.ToUpper(Categories[cat]))
             instance.Button:SetVoid1(cat);
             instance.Button:RegisterCallback(Mouse.eLClick, OnCategoryButtonClick);
@@ -3028,6 +3108,7 @@ function BuildHotkeyManagerControls()
             end
             local catStackInstance = {};
             ContextPtr:BuildInstanceForControl("CategoryStackInstance", catStackInstance, Controls.HotkeysStack);
+            LekmodAddOptRowLabel( catStackInstance.ControlCategoryText );
             g_StackStacks[cat] = catStackInstance;
             g_StackChildren[cat] = {};
     
@@ -3044,6 +3125,7 @@ function BuildHotkeyManagerControls()
 
                     instance = {};
                     ContextPtr:BuildInstanceForControl("KeyEntry", instance, catStackInstance.CategoryStack2);
+                    LekmodAddOptRowLabel( instance.HotkeyDescriptionLabel );
 
                     instance.HotkeyDescriptionLabel:LocalizeAndSetText(data[i].Description or data[i].Type or '??');
                     instance.HotkeyDescriptionLabel:LocalizeAndSetToolTip(data[i].Help or it == 'Builds' and data[i].Recommendation or '');

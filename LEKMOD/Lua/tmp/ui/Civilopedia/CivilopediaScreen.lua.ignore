@@ -109,7 +109,7 @@ local g_LekmodFullTextManager = InstanceManager:new( "LekmodFullTextInstance", "
 local g_LekmodEssentialsManager = InstanceManager:new( "LekmodEssentialsInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: home page sections
 -- LEKMOD (user, 2026-12-17/18): Lek Options > Accessibility. LEK_PediaTextColor: 0 bright (the game's Beige
 -- 255,255,200), 1 dim; it applies to every beige text of this screen (articles, headings, lists, titles).
--- LEK_PediaTextSize: 0 normal, 1 large (the body text two font sizes up). Fixed labels are set when the screen opens,
+-- LEK_PediaTextSize: 0 normal, 1 large (the body text 6 points up: 18 to 24, the largest font the game has). Fixed labels are set when the screen opens,
 -- labels of instances when an instance is handed out. The label lists come from the XML (every label with the
 -- Beige colour; the ones without an ID got LekmodText<n> / LekmodInstText<n>, 2026-12-18): a new beige label
 -- needs its ID in one of them.
@@ -153,7 +153,7 @@ function LekmodStylePediaLabel( name, label )
 	label:SetColor( g_LekmodPediaTextColor, 0 );
 	local size = g_LekmodPediaBodyFonts[name];
 	if size ~= nil then
-		label:SetFontByName( "TwCenMT" .. (g_LekmodPediaLargeText and (size + 2) or size) );
+		label:SetFontByName( "TwCenMT" .. (g_LekmodPediaLargeText and (size + 6) or size) );	-- 24 is the largest font
 	end
 end
 function LekmodReadPediaTextColor()
@@ -268,7 +268,7 @@ end
 -- LEKMOD (user, 2026-12-17): the NQ tab's three links, opened in the Steam overlay (the rules live in the No Quitters
 -- Google Doc, so they are always current; the changelog and the bug form on the website)
 g_LekmodNQLinks = {
-	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "https://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit" },
+	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "https://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
 	{ "LekmodNQChangelogCard", "TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
 	{ "LekmodNQBugCard", "TXT_KEY_LEKMOD_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
 };

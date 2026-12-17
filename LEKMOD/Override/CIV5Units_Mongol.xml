@@ -147903,10 +147903,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Accessibility</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT">
-			<Text>Civilopedia text</Text>
+			<Text>Text colour</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT">
-			<Text>The colour of all Civilopedia text.[NEWLINE][NEWLINE]Bright: the game's colour.[NEWLINE]Dim: less glare, for example in a dark room.</Text>
+			<Text>The colour of the text in the Civilopedia and on this Options screen.[NEWLINE][NEWLINE]Bright: the game's colour.[NEWLINE]Dim: less glare, for example in a dark room.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT">
 			<Text>Bright</Text>
