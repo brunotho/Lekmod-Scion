@@ -9711,6 +9711,16 @@ void CvMinorCivAI::DoAcquire(PlayerTypes eMajor, int &iNumUnits, int& iCapitalX,
 	SetDisableNotifications(true);
 	iCapitalX = -1;
 	iCapitalY = -1;
+#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
+	// A Cultured City-State's Great Work also comes with a buyout (Austria's marriage, Venice's Great Merchant), on the same
+	// terms as a capture: the buyer is in the Medieval Era or later, never owned the capital, and the work is not yet sold
+	bool bLekmodGreatWork = false;
+	{
+		CvCity* pLekmodCapital = GetPlayer()->getCapitalCity();
+		bLekmodGreatWork = pLekmodCapital != NULL && GetTrait() == MINOR_CIV_TRAIT_CULTURED && !LekmodIsGreatWorkSold() &&
+			!pLekmodCapital->isEverOwned(eMajor) && GET_PLAYER(eMajor).GetCurrentEra() >= (EraTypes)GC.getInfoTypeForString("ERA_MEDIEVAL", true);
+	}
+#endif
 	FStaticVector<CvCity*, 16, false, c_eCiv5GameplayDLL, 0> vpCitiesToAcquire;
 	int iLoopCity;
 	for (CvCity* pLoopCity = GetPlayer()->firstCity(&iLoopCity, true); pLoopCity != NULL; pLoopCity = GetPlayer()->nextCity(&iLoopCity, true))
@@ -9736,6 +9746,25 @@ void CvMinorCivAI::DoAcquire(PlayerTypes eMajor, int &iNumUnits, int& iCapitalX,
 		}
 	}
 	SetDisableNotifications(false);
+#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
+	if (bLekmodGreatWork && iCapitalX >= 0)
+	{
+		CvPlot* pLekmodPlot = GC.getMap().plot(iCapitalX, iCapitalY);
+		CvCity* pLekmodCity = pLekmodPlot ? pLekmodPlot->getPlotCity() : NULL;
+		CvPlayer& kLekmodMajor = GET_PLAYER(eMajor);
+		if (pLekmodCity != NULL)
+		{
+			// the work is gone once it found a free slot (as with a capture)
+			if (kLekmodMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_ART_ARTIFACT()) > 0
+				|| kLekmodMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_LITERATURE()) > 0
+				|| kLekmodMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_MUSIC()) > 0)
+				LekmodSetGreatWorkSold();
+			kLekmodMajor.m_bLekmodGreatWorkFromAcquire = true;
+			kLekmodMajor.DoGreatWorkFromCityConquer(pLekmodCity);
+			kLekmodMajor.m_bLekmodGreatWorkFromAcquire = false;
+		}
+	}
+#endif
 
 	SetMajorBoughtOutBy(eMajor);
 

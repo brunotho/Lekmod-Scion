@@ -556,6 +556,9 @@ CvPlayer::CvPlayer() :
 #ifdef LEKMOD_PORTUGAL
 	, m_bLekmodGreatWorkFromTrade(false)
 #endif
+#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
+	, m_bLekmodGreatWorkFromAcquire(false)
+#endif
 	, m_iLekmodGreatWorkHappiness(0)
 	, m_iLekmodUnitDeathCulture(0)
 	, m_iLekmodMusicianBlastMod(0)
@@ -16445,6 +16448,10 @@ void CvPlayer::DoGreatWorkFromCityConquer(CvCity* pConqueredCity)
 #ifdef LEKMOD_PORTUGAL
 					if (m_bLekmodGreatWorkFromTrade)
 						localizedText = Localization::Lookup("TXT_KEY_LEKMOD_GREAT_WORK_FROM_TRADE");
+#endif
+#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
+					if (m_bLekmodGreatWorkFromAcquire)
+						localizedText = Localization::Lookup("TXT_KEY_LEKMOD_GREAT_WORK_FROM_ACQUIRE");
 #endif
 #else
 					localizedText = Localization::Lookup("TXT_KEY_GREAT_WORK_FROM_CONQUEST");

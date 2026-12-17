@@ -710,6 +710,9 @@ public:
 #ifdef LEKMOD_PORTUGAL
 	bool m_bLekmodGreatWorkFromTrade;
 #endif
+#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
+	bool m_bLekmodGreatWorkFromAcquire;
+#endif
 #endif
 #endif
 	void DoTechFromCityConquer(CvCity* pConqueredCity);

@@ -1658,6 +1658,8 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_CANAL_RULES
 // Capturing a cultural city-state's city (capturer in the Medieval Era or later, first time owning it) gives one great work (DoGreatWorkFromCityConquer)
 #define LEKMOD_CULTURED_CS_CAPTURE_GREAT_WORK
+// The same great work also comes with a buyout of the City-State (Austria's marriage, Venice's Great Merchant; user, 2026-12-17)
+#define LEKMOD_CS_BUYOUT_GREAT_WORK
 // Policy rework (Phase 5): Policy_GarrisonYieldChanges (yields per city with a non-recon garrison; from the garrison attach turn in every city),
 // Policies.NonCapitalSettlerProductionModifier, free walls (NumCitiesFreeWalls) only count cities without walls and are maintenance-free,
 // Policies.CampClearGold (extra Gold for clearing a barbarian camp, speed-scaled), Policies.FreeTilesExistingCities (on adoption every owned city claims N tiles),
