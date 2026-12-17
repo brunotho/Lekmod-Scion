@@ -22,7 +22,7 @@ A lot of this is about trying new things. Some of it will turn out broken, usele
 
 ## 2
 version: 0.3.0
-date: 2026-12-26
+date: 2027-01-01
 title: Coast, Navy, Promotions, Tile Yields
 Patch 1.1.0 ({version} during development) brings with it a rework of coastal play and trade; a reworked navy with new upgrade paths; new and reworked promotions; and new tile yields for resources and natural wonders.
 
