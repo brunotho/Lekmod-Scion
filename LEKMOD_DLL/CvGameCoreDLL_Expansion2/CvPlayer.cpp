@@ -9538,10 +9538,29 @@ bool CvPlayer::LekmodCanPayRuinTrade(int iPay, int iAmount) const
 	switch (iPay)
 	{
 	case 0:
+#ifdef LEKMOD_RUIN_TRADE_PAY_LIMITS
+	{
+		// After paying, the capital keeps at least the Food of its first growth (1 to 2 Population), counting the Food its
+		// Population already took: a 2 Population capital with 3 Food stored counts 10 + 3 (user, 2026-12-17)
+		const CvCity* pCapital = getCapitalCity();
+		if (pCapital == NULL || pCapital->getFood() < iAmount)
+			return false;
+		int iTotalFood = pCapital->getFood() - iAmount;
+		for (int iPop = 1; iPop < pCapital->getPopulation(); iPop++)
+			iTotalFood += getGrowthThreshold(iPop);
+		return iTotalFood >= getGrowthThreshold(1);
+	}
+#else
 		return getCapitalCity() != NULL && getCapitalCity()->getFood() >= iAmount;
+#endif
 	case 1:
 		return GetTreasury()->GetGold() >= iAmount;
 	case 2:
+#ifdef LEKMOD_RUIN_TRADE_PAY_LIMITS
+		// Culture can be paid from turn LEKMOD_RUIN_TRADE_CULTURE_TURN on (user, 2026-12-17)
+		if (GC.getGame().getGameTurn() < LEKMOD_RUIN_TRADE_CULTURE_TURN)
+			return false;
+#endif
 		return getJONSCulture() >= iAmount;
 	}
 	return false;

@@ -1664,6 +1664,10 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_BARBARIAN_CAMP_MIN_LAND 5
 // Founding a religion with a Reformation policy already adopted offers the Reformation belief in the same turn
 #define LEKMOD_REFORMATION_ON_FOUNDING
+// Ruin trades: paying Food leaves the capital at least its first growth's Food (stored + what its Population took); paying
+// Culture only from turn LEKMOD_RUIN_TRADE_CULTURE_TURN
+#define LEKMOD_RUIN_TRADE_PAY_LIMITS
+#define LEKMOD_RUIN_TRADE_CULTURE_TURN 10
 // Policy rework (Phase 5): Policy_GarrisonYieldChanges (yields per city with a non-recon garrison; from the garrison attach turn in every city),
 // Policies.NonCapitalSettlerProductionModifier, free walls (NumCitiesFreeWalls) only count cities without walls and are maintenance-free,
 // Policies.CampClearGold (extra Gold for clearing a barbarian camp, speed-scaled), Policies.FreeTilesExistingCities (on adoption every owned city claims N tiles),
