@@ -3903,8 +3903,11 @@ void CvCityReligions::LekmodGetExtraPantheons(std::vector<BeliefTypes>& aeBelief
 	const PlayerTypes eOwner = m_pCity->getOwner();
 	const CvReligion* pMajority = (eMajority != NO_RELIGION) ? GC.getGame().GetGameReligions()->GetReligion(eMajority, eOwner) : NULL;
 
+	// Religious Tolerance counts the secondary religion's pantheon belief even when the majority has it too, as in v35.4:
+	// a pantheon city whose second religion is your own religion gets your pantheon twice (user, 2026-12-17; 4b2a9c09
+	// had dropped such duplicates)
 	const BeliefTypes eSecondary = GetSecondaryReligionPantheonBelief();
-	if (eSecondary != NO_BELIEF && (pMajority == NULL || !pMajority->m_Beliefs.HasBelief(eSecondary)))
+	if (eSecondary != NO_BELIEF)
 		aeBeliefs.push_back(eSecondary);
 	if (eMajority == NO_RELIGION || GET_PLAYER(eOwner).GetPlayerTraits()->GetLekmodTraitInt(LTI_ALL_PANTHEONS) <= 0)
 		return;

@@ -4097,6 +4097,7 @@ Patch: 3
 - Reworked: UNIT_OTTOMAN_JANISSARY
   | 24 Strength · 2 Movement · costs 80[NEWLINE]Replaces the Musketman. Cheaper to train.[NEWLINE]Starts with Charge and Zealot.[NEWLINE]Can be bought with [ICON_PEACE] Faith.
 - DLL: Traits.LekmodAllPantheons; LEKMOD_EXTRA_PANTHEONS: every use of the single secondary pantheon (Religious Tolerance) now loops over CvCityReligions::LekmodGetExtraPantheons; a city's religion yields also refresh when that list changes without a new majority
+- Dev: 2026-12-17 (user, from the 0.2.10 multiplayer game): LekmodGetExtraPantheons had dropped the Religious Tolerance pantheon when the majority already had that belief, so a pantheon city with your own religion second no longer got your pantheon twice as in v35.4; the duplicate counts again (the Ottoman extras still skip duplicates)
 - DLL: Traits.LekmodForeignFaithConquestHalf; Traits.TradeReligionModifier now also counts for incoming routes
 - Dev: building 283, icon art_sources/buildings/su_kemeri
 
