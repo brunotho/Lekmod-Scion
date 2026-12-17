@@ -1049,6 +1049,20 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 		
 	}
 #endif
+#ifdef LEKMOD_REFORMATION_ON_FOUNDING
+	// A Reformation policy adopted before the religion: offer the belief right away, in the same turn (user, 2026-12-17: it only
+	// came with the next turn start, and the pending pick froze that turn's yields)
+	if (kPlayer.isHuman() && kPlayer.GetPlayerPolicies()->HasPolicyGrantingReformationBelief() && !HasAddedReformationBelief(ePlayer))
+	{
+		CvNotifications* pLekmodNotifications = kPlayer.GetNotifications();
+		if (pLekmodNotifications)
+		{
+			CvString strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_ADD_REFORMATION_BELIEF");
+			CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ADD_REFORMATION_BELIEF");
+			pLekmodNotifications->Add(NOTIFICATION_ADD_REFORMATION_BELIEF, strBuffer, strSummary, -1, -1, -1);
+		}
+	}
+#endif
 
 	// In case we have another prophet sitting around, make sure he's set to this religion
 	int iLoopUnit;

@@ -1662,6 +1662,8 @@ Diversify Spain and Australia's NW Discovery bonus
 #define LEKMOD_CS_BUYOUT_GREAT_WORK
 // Barbarian camps spawn only on landmasses of at least this many tiles (was: more than 1)
 #define LEKMOD_BARBARIAN_CAMP_MIN_LAND 5
+// Founding a religion with a Reformation policy already adopted offers the Reformation belief in the same turn
+#define LEKMOD_REFORMATION_ON_FOUNDING
 // Policy rework (Phase 5): Policy_GarrisonYieldChanges (yields per city with a non-recon garrison; from the garrison attach turn in every city),
 // Policies.NonCapitalSettlerProductionModifier, free walls (NumCitiesFreeWalls) only count cities without walls and are maintenance-free,
 // Policies.CampClearGold (extra Gold for clearing a barbarian camp, speed-scaled), Policies.FreeTilesExistingCities (on adoption every owned city claims N tiles),

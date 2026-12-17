@@ -3464,6 +3464,8 @@ Patch: 1
 - Now: in multiplayer, while such a pick is waiting at the end of a turn, your empire's yields freeze, as with a waiting policy pick: no growth, Production, Gold income, Culture or Faith (Science keeps running, upkeep is still paid, and cities working too little Food still starve)
 - Now: a pick that opens in the last 30 seconds of a timed turn (Faith for a pantheon, a Great Prophet founding or enhancing a religion) doesn't freeze that turn
 - Now: the top panel warns while a belief pick is waiting
+- Now: founding a religion while a Reformation policy is already adopted offers the Reformation belief in the same turn (it came only with the next turn, so that turn's yields froze)
+- DLL: LEKMOD_REFORMATION_ON_FOUNDING in CvGameReligions::FoundReligion (2026-12-17; adopting the policy after founding already notified at once)
 - DLL: LEKMOD_SAME_TURN_BELIEFS: CvGameReligions::LekmodIsBeliefTaken / m_aiLekmodBeliefFirstTurn (saved, game religions version 5); the GetAvailable*Beliefs functions take the asking player (Lua: the active player); CvPlayer::IsLekmodBeliefPickPending joins the policy pick freeze; the four belief notifications no longer block the end of the turn; Lua Player:LekmodIsBeliefPickPending()
 - Note: AI players still use the old rule (a belief anyone took is gone)
 - Now: while you can found a pantheon, clicking the Faith number in the top panel opens the pantheon choice, and the pantheon notification is sent again every turn
