@@ -41,6 +41,36 @@ function LekmodTopTurnsText( iMissing, iRate )
 	return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_TOPPANEL_TURNS", iTurns );
 end
 
+-- LEKMOD (user, 2026-12-17; EUI shows the same here): the current research at the top of the Science tooltip:
+-- stored/needed and the rate, what is left over when it is done, and the total short for one turn less.
+-- Overflow from the last technology counts as stored, as in the game's turn count. Same texts as the city banners.
+local function LekmodFmt( i100 )
+	return string.format( "%g", math.floor( i100 + 0.5 ) / 100 );
+end
+function LekmodResearchProgressText( pPlayer )
+	local eTech = pPlayer:GetCurrentResearch();
+	local pTech = (eTech ~= -1) and GameInfo.Technologies[eTech] or nil;
+	if pTech == nil or not LekmodUiOption( "LEK_UiResearchTurns" ) then
+		return "";
+	end
+	local s = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_TP_RESEARCHING", pTech.Description );
+	local rate100 = pPlayer:GetScienceTimes100();
+	local need100 = pPlayer:GetResearchCost( eTech ) * 100;
+	local stored100 = (pPlayer:GetResearchProgress( eTech ) + pPlayer:GetOverflowResearch()) * 100;
+	local icon = "[ICON_RESEARCH]";
+	s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_STOCK", LekmodFmt( stored100 ), LekmodFmt( need100 ), icon, LekmodFmt( rate100 ) );
+	if rate100 > 0 and need100 > 0 then
+		local turns = pPlayer:GetResearchTurnsLeft( eTech, true );
+		if turns ~= nil and turns >= 1 then
+			s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_STEP_NOW", turns, LekmodFmt( math.max( 0, stored100 + rate100 * turns - need100 ) ), icon );
+			if turns > 1 then
+				s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_STEP_FASTER", turns - 1, LekmodFmt( math.max( 0, need100 - stored100 - rate100 * (turns - 1) ) ), icon );
+			end
+		end
+	end
+	return s .. "[NEWLINE][NEWLINE]";
+end
+
 function UpdateData()
 
 	local iPlayerID = Game.GetActivePlayer();
@@ -484,7 +514,9 @@ function ScienceTipHandler( control )
 		local pCity = UI.GetHeadSelectedCity();
 	
 		local iSciencePerTurn = pPlayer:GetScience();
-	
+
+		strText = strText .. LekmodResearchProgressText( pPlayer );
+
 		if (pPlayer:IsAnarchy()) then
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_ANARCHY", pPlayer:GetAnarchyNumTurns());
 			strText = strText .. "[NEWLINE][NEWLINE]";
