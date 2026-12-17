@@ -107,6 +107,48 @@ local g_FreeFormTextManager = InstanceManager:new( "FreeFormTextInstance", "FFTe
 local g_BBTextManager = InstanceManager:new( "BBTextInstance", "BBTextFrame", Controls.BBTextStack );
 local g_LekmodFullTextManager = InstanceManager:new( "LekmodFullTextInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: NQ tab
 local g_LekmodEssentialsManager = InstanceManager:new( "LekmodEssentialsInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: home page sections
+-- LEKMOD (user, 2026-12-17): the body text's brightness from Lek Options (LEK_PediaTextColor: 0 the game's Beige
+-- 255,255,200, 1 soft, 2 dim); headings keep the game's colour. Fixed labels are tinted when the screen opens, labels
+-- of text-block instances when an instance is handed out.
+local g_LekmodPediaOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_LekmodPediaTextColors = {
+	[0] = { x = 1, y = 1, z = 200/255, w = 1 },
+	[1] = { x = 225/255, y = 220/255, z = 190/255, w = 1 },
+	[2] = { x = 195/255, y = 190/255, z = 165/255, w = 1 },
+};
+g_LekmodPediaTextColor = g_LekmodPediaTextColors[0];
+local g_LekmodPediaFixedLabels = { "WideTextBlockLabel", "SummaryLabel", "StrategyLabel", "SilentQuoteLabel", "QuoteLabel",
+	"HomePageBlurbLabel", "HistoryLabel", "GameInfoLabel", "ExtendedLabel", "DNotesLabel", "AbilitiesLabel" };
+function LekmodReadPediaTextColor()
+	local v = 0;
+	pcall( function() v = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextColor" ) ) or 0; end );
+	g_LekmodPediaTextColor = g_LekmodPediaTextColors[v] or g_LekmodPediaTextColors[0];
+	for _, id in ipairs( g_LekmodPediaFixedLabels ) do
+		if Controls[id] ~= nil then
+			Controls[id]:SetColor( g_LekmodPediaTextColor, 0 );
+		end
+	end
+end
+function LekmodTintInstances( manager, labels )
+	local getInstance = manager.GetInstance;
+	manager.GetInstance = function( self, ... )
+		local instance = getInstance( self, ... );
+		if instance ~= nil then
+			for _, name in ipairs( labels ) do
+				if instance[name] ~= nil then
+					instance[name]:SetColor( g_LekmodPediaTextColor, 0 );
+				end
+			end
+		end
+		return instance;
+	end
+end
+LekmodTintInstances( g_FreeFormTextManager, { "FFTextLabel" } );
+LekmodTintInstances( g_BBTextManager, { "BBTextLabel" } );
+LekmodTintInstances( g_LekmodFullTextManager, { "BBTextLabel" } );
+LekmodTintInstances( g_LekmodEssentialsManager, { "BBTextLabel" } );
+LekmodReadPediaTextColor();
+
 local g_LeadersManager = InstanceManager:new( "LeaderInstance", "LeaderButton", Controls.LeadersInnerFrame );
 local g_UniqueUnitsManager = InstanceManager:new( "UniqueUnitInstance", "UniqueUnitButton", Controls.UniqueUnitsInnerFrame );
 local g_UniqueBuildingsManager = InstanceManager:new( "UniqueBuildingInstance", "UniqueBuildingButton", Controls.UniqueBuildingsInnerFrame );
@@ -1989,6 +2031,7 @@ end;
 -- LEKMOD (2026-11-27): the Religion tab's first page is a belief search: it lists the pantheons and beliefs whose
 -- name or effect text contains the search text (all of them while it is empty); a click opens the article.
 local g_LekmodBeliefResultManager = InstanceManager:new( "LekmodBeliefResultInstance", "ResultButton", Controls.BBTextStack );
+LekmodTintInstances( g_LekmodBeliefResultManager, { "ResultText" } );
 local g_LekmodBeliefIndex = nil;
 local function LekmodPlainText( s )
 	s = string.gsub( s or "", "%[NEWLINE%]", " " );
@@ -7539,6 +7582,7 @@ function ShowHideHandler( isHide )
         Events.SystemUpdateUI.CallImmediate( SystemUpdateUIType.BulkShowUI );
 	else
         Events.SystemUpdateUI.CallImmediate( SystemUpdateUIType.BulkHideUI );
+		LekmodReadPediaTextColor();	-- LEKMOD: Lek Options may have changed it
         
 		if currentTopic then
 			local article = listOfTopicsViewed[currentTopic];

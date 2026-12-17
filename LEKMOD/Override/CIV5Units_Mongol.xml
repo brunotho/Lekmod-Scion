@@ -147899,6 +147899,24 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_INTERFACE">
 			<Text>Interface</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_READING">
+			<Text>Reading</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT">
+			<Text>Civilopedia text</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT">
+			<Text>How bright the Civilopedia's text is.[NEWLINE]Headings keep the game's colour.[NEWLINE][NEWLINE]Bright: the game's colour.[NEWLINE]Soft and Dim: less glare, for example in a dark room.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT">
+			<Text>Bright</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_SOFT">
+			<Text>Soft</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM">
+			<Text>Dim</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_CHAT">
 			<Text>Chat</Text>
 		</Row>

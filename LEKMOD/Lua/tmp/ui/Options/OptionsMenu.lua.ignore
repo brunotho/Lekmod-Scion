@@ -123,6 +123,32 @@ if Controls.LekmodKeyboardPullDown ~= nil then
     end )
 end
 
+-- LEKMOD (user, 2026-12-17): brightness of the Civilopedia's text (0 the game's, 1 soft, 2 dim; LEK_PediaTextColor)
+local g_LekmodPediaTextNames = { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_SOFT", [2] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM" }
+g_LekmodPediaText = 0
+function LekmodShowPediaText()
+    if Controls.LekmodPediaTextPullDown ~= nil then
+        Controls.LekmodPediaTextPullDown:GetButton():LocalizeAndSetText( g_LekmodPediaTextNames[g_LekmodPediaText] or g_LekmodPediaTextNames[0] )
+        pcall( function() Controls.LekmodPediaTextPullDown:GetButton():GetTextControl():SetFontByName( "TwCenMT16" ) end )
+    end
+end
+if Controls.LekmodPediaTextPullDown ~= nil then
+    local pd = Controls.LekmodPediaTextPullDown
+    pd:ClearEntries()
+    for i = 0, 2 do
+        local inst = {}
+        pd:BuildEntry( "InstanceOne", inst )
+        inst.Button:SetVoids( i, 0 )
+        inst.Button:LocalizeAndSetText( g_LekmodPediaTextNames[i] )
+        pcall( function() inst.Button:GetTextControl():SetFontByName( "TwCenMT16" ) end )
+    end
+    pd:CalculateInternals()
+    pd:RegisterSelectionCallback( function( v1, v2 )
+        g_LekmodPediaText = v1
+        LekmodShowPediaText()
+    end )
+end
+
 -- LEKMOD (2026-11-30): the city screen's tile marking. Since 2026-12-17 (user: fewer rows) one list:
 -- 0 off, 1 white, 2 light blue, 3 gold; stored as before in LEK_UiCityTileShade (on/off) and LEK_UiCityTileColor (0-2)
 local g_LekmodTileColorNames = { [0] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_OFF", [1] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_WHITE", [2] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_BLUE", [3] = "TXT_KEY_LEKMOD_OPT_TILE_COLOR_GOLD" }
@@ -230,6 +256,7 @@ function OnOK()
     EUI_options.SetValue( "LEK_ImportantNotificationsOnly", Controls.LekmodImportantNotifsCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_FlagPromotions", Controls.LekmodFlagPromotionsCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_KeyboardLayout", g_LekmodKeyboardLayout or 0 )
+    EUI_options.SetValue( "LEK_PediaTextColor", g_LekmodPediaText or 0 )
     local iTile = g_LekmodTileColor or 1
     EUI_options.SetValue( "LEK_UiCityTileShade", iTile > 0 and 1 or 0 )
     EUI_options.SetValue( "LEK_UiCityTileColor", iTile > 0 and (iTile - 1) or (g_LekmodTileColorSaved or 0) )
@@ -879,6 +906,8 @@ function UpdateGameOptionsDisplay()
     end
     g_LekmodKeyboardLayout = tonumber( EUI_options.GetValue( "LEK_KeyboardLayout" ) ) or 0
     LekmodShowKeyboardLayout()
+    g_LekmodPediaText = tonumber( EUI_options.GetValue( "LEK_PediaTextColor" ) ) or 0
+    LekmodShowPediaText()
     g_LekmodTileColorSaved = tonumber( EUI_options.GetValue( "LEK_UiCityTileColor" ) ) or 0
     g_LekmodTileColor = LekmodReadUiSetting( "LEK_UiCityTileShade" ) and (g_LekmodTileColorSaved + 1) or 0
     LekmodShowTileColor()

@@ -348,6 +348,14 @@
         <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_CHAT" ID="LekmodChatHeader" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" ID="LekmodChatTrim" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_MUTE_CHAT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodMuteChatCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_MUTE_CHAT_TT" />
+        <!-- LEKMOD (user, 2026-12-17): brightness of the Civilopedia's text -->
+        <Box Size="380,14" Color="0,0,0,0" />
+        <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_READING" />
+        <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
+        <Container Anchor="R,C" Size="350,30">
+            <Label Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT" ToolTip="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT"/>
+            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT" ID="LekmodPediaTextPullDown"/>
+          </Container>
       </Stack>
     </Container>
 
