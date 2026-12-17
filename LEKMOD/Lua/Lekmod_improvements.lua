@@ -8,11 +8,10 @@ include("PlotIterators.lua")
 ------------------------------------------------------------------------------------------------------------------------
 local function improvement_adjacent_bonus(player_id)
 
-    print("Improvement Adjacency bonuses")
     local player = Players[player_id]
     if not player:IsAlive() then return end
 
-    if GameInfo.Improvement_Adjacency_Yields == nil then print("table does not exist, check the xml!") return end
+    if GameInfo.Improvement_Adjacency_Yields == nil then return end -- LEKMOD: the table was never defined; no print (one per player and turn)
     for adjacency_data in GameInfo.Improvement_Adjacency_Yields() do
         local improvement = GameInfoTypes[adjacency_data.ImprovementType]
         local other_improvement = GameInfoTypes[adjacency_data.OtherImprovementType]

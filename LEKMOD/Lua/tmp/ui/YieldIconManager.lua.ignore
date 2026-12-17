@@ -81,7 +81,7 @@ We can check the setting status to detect the toggle event and destroy all icons
         local yieldOn = OptionsManager.GetYieldOn and OptionsManager.GetYieldOn()
 
         if not yieldOn then
-            print("Yield icons toggled OFF by user; accepting hide event.")
+            -- LEKMOD (2026-12-17): no print here; it ran once per tile (~50,000 lines in a multiplayer Lua.log)
             local plot = Map.GetPlot(x, y)
             if not plot then return end
 
