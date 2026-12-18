@@ -2604,7 +2604,7 @@ int LekmodCSMountainsWithin2(const CvPlot* pPlot)
 }
 }
 
-/// Cultured City-State great work for sale (POST 2026-10-11): 200 Gold per era of the buyer (Ancient = 1, so Medieval = 600)
+/// Cultured City-State great work for sale (POST 2026-10-11): 150 Gold per era of the buyer (Ancient = 1, so Medieval = 450; 200 until 2026-12-18)
 int CvMinorCivAI::LekmodGetGreatWorkPrice(PlayerTypes eMajor) const
 {
 	if (eMajor == NO_PLAYER)
