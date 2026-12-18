@@ -18,21 +18,18 @@ function GetHelpTextForUnit(iUnitID, bIncludeRequirementsInfo, pCity)
 	-- Cost
 	strHelpText = strHelpText .. "[NEWLINE]----------------[NEWLINE]";
 	
-	-- LEKMOD: unit type, named like the promotion templates' dropdown (user 2026-12-08); combat units only
-	local bTypeLine = false;
+	-- LEKMOD: unit type, named like the promotion templates' dropdown (user 2026-12-08); combat units only.
+	-- Since 2026-12-18 (user) the first line of the second part, right under its "----" line.
+	local strTypeLine = nil;
 	if pUnitInfo.CombatClass ~= nil and (pUnitInfo.Combat > 0 or pUnitInfo.RangedCombat > 0) then
 		local typeKey = "TXT_KEY_LEKMOD_PT_" .. pUnitInfo.CombatClass;
 		if Locale.HasTextKey( typeKey ) then
-			strHelpText = strHelpText .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_UNIT_TYPE_LINE", Locale.ConvertTextKey( typeKey ) );
-			bTypeLine = true;
+			strTypeLine = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_UNIT_TYPE_LINE", Locale.ConvertTextKey( typeKey ) );
 		end
 	end
 
 	-- Skip cost if it's 0
 	if(pUnitInfo.Cost > 0) then
-		if bTypeLine then
-			strHelpText = strHelpText .. "[NEWLINE]";
-		end
 		if pCity then
 			strHelpText = strHelpText .. Locale.ConvertTextKey("TXT_KEY_PRODUCTION_COST", pCity:GetUnitProductionNeeded(iUnitID));
 		else
@@ -95,10 +92,16 @@ function GetHelpTextForUnit(iUnitID, bIncludeRequirementsInfo, pCity)
 		print(strHelpText);
 	else
 		local strWrittenHelpText = Locale.ConvertTextKey( pUnitInfo.Help );
-		if (strWrittenHelpText ~= nil and strWrittenHelpText ~= "") then
+		if (strWrittenHelpText ~= nil and strWrittenHelpText ~= "") or strTypeLine ~= nil then
 			-- Separator
 			strHelpText = strHelpText .. "[NEWLINE]----------------[NEWLINE]";
-			strHelpText = strHelpText .. strWrittenHelpText;
+			if strTypeLine ~= nil then
+				strHelpText = strHelpText .. strTypeLine;
+				if strWrittenHelpText ~= nil and strWrittenHelpText ~= "" then
+					strHelpText = strHelpText .. "[NEWLINE]";
+				end
+			end
+			strHelpText = strHelpText .. (strWrittenHelpText or "");
 		end	
 	end
 	

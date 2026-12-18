@@ -147906,13 +147906,16 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Text colour</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT">
-			<Text>The colour of the text in the Civilopedia and on this Options screen.[NEWLINE][NEWLINE]Bright: the game's colour.[NEWLINE]Dim: less glare, for example in a dark room.</Text>
+			<Text>Applies to the Civilopedia and this Options screen.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT">
-			<Text>Bright</Text>
+			<Text>White</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM">
-			<Text>Dim</Text>
+			<Text>Gray</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_ROSE">
+			<Text>Rose</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE">
 			<Text>Civilopedia text size</Text>
@@ -148093,6 +148096,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS">
 			<Text>Show picked promotions under your units' flags</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_MOVE_RANGE">
+			<Text>Always show where a selected unit can move</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_MOVE_RANGE_TT">
+			<Text>The tiles your selected unit can reach this turn stay marked the whole time it is selected.[NEWLINE]Without this, they show only after Move (M).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS_TT">
 			<Text>Small icons of the promotions you picked appear under the flag of each of your units on the map (other players' units show only Expanded ZOC).[NEWLINE]Alt+P or the map options next to the minimap switch them on and off.</Text>
@@ -149057,6 +149066,15 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL">
 			<Text>Show all</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET">
+			<Text>Lekmod preset</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET_TT">
+			<Text>Replaces all your hotkeys with Lekmod's recommended set.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET_CONFIRM">
+			<Text>Replace all your hotkeys with the Lekmod preset?[NEWLINE]Keys you set yourself are lost.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT">
 			<Text>Also shows rarely used actions, at the end of each category.[NEWLINE]The search always finds them.</Text>
 		</Row>
@@ -149083,6 +149101,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_UNIT_ICONS">
 			<Text>Toggle Unit Icons</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_CYCLE_UNITS_2">
+			<Text>Cycle Units (second key)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_CITY_RANGED">
 			<Text>City Ranged Attack</Text>

@@ -100,10 +100,14 @@ end
 local g_LekmodOptColors = {
     [0] = { x = 1, y = 1, z = 200/255, w = 1 },
     [1] = { x = 218/255, y = 206/255, z = 166/255, w = 1 },
+    [2] = { x = 232/255, y = 190/255, z = 190/255, w = 1 },
 }
+-- the same colours as text tags (labels and checkboxes ignore SetColor); White needs none
+local g_LekmodOptTags = { [1] = "[COLOR:218:206:166:255]", [2] = "[COLOR:232:190:190:255]" }
+local LEKMOD_OPT_GRAY_TAG = "[COLOR:140:140:130:255]"   -- a checkbox that does nothing right now (Show all with +0)
 local g_LekmodOptLabels = {
 	"TitleLabel", "LekmodOptText1", "Tooltip1TimerLength", "LekmodOptText2", "LekmodOptText3", "LekmodOptText4",
-	"LekmodOptText5", "LekmodOptText6", "LekmodOptText7", "LekmodOptText8", "DragSpeedValue", "PinchSpeedValue",
+	"LekmodOptText60", "LekmodOptText5", "LekmodOptText6", "LekmodOptText7", "LekmodOptText8", "DragSpeedValue", "PinchSpeedValue",
 	"LekmodOptText9", "LekmodOptText10", "LekmodOptText11", "LekmodOptText12", "LekmodOptText13", "LekmodOptText14",
 	"LekmodOptText15", "LekmodOptText16", "LekmodOptText17", "LekmodOptText18", "LekmodOptText19", "LekmodOptText20",
 	"LekmodOptText21", "LekmodOptText22", "MusicVolumeSliderValue", "EffectsVolumeSliderValue",
@@ -156,6 +160,7 @@ local g_LekmodOptChecks = {
 	{ "LekmodUiPlayerListCheckbox", "TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" },
 	{ "LekmodUiAircraftCheckbox", "TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" },
 	{ "LekmodFlagPromotionsCheckbox", "TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" },
+	{ "LekmodMoveRangeCheckbox", "TXT_KEY_LEKMOD_OPT_MOVE_RANGE" },
 	{ "LekmodImportantNotifsCheckbox", "TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS" },
 	{ "LekmodBaseUICheckbox", "TXT_KEY_LEKMOD_OPT_BASE_UI" },
 	{ "LekmodPromoHotkeysCheckbox", "TXT_KEY_LEKMOD_OPT_PROMO_HOTKEYS" },
@@ -180,22 +185,27 @@ local g_LekmodOptPullDowns = {
 }
 function LekmodOptTextColor()
     if g_LekmodPediaChoices == nil then return g_LekmodOptColors[0] end   -- lists built before the settings are read
-    return g_LekmodOptColors[ (g_LekmodPediaChoices[1][3] or 0) ~= 0 and 1 or 0 ]
+    return g_LekmodOptColors[ g_LekmodPediaChoices[1][3] or 0 ] or g_LekmodOptColors[0]
 end
+function LekmodOptTextTag()
+    if g_LekmodPediaChoices == nil then return nil end
+    return g_LekmodOptTags[ g_LekmodPediaChoices[1][3] or 0 ]
+end
+g_LekmodOptCheckGray = {}   -- text key -> true: shown gray (does nothing right now)
 -- A button's text is its text control (GetTextControl; this is what worked on the lists' selected value, 2026-12-18);
 -- a checkbox's text is a button of its own (GetTextButton). Where a control has no text control, the control itself.
-LEKMOD_OPT_DIM_TAG = "[COLOR:218:206:166:255]"
 function LekmodColorOptControl( control, kind, textKey )
     if control == nil then return end
     local c = LekmodOptTextColor()
-    local bDim = c == g_LekmodOptColors[1]
+    local tag = LekmodOptTextTag()
     if kind == "check" then
         -- the checkbox shows what its text button holds; rebuild it from the key, with the colour tag when dim
         local button = nil
         pcall( function() button = control:GetTextButton() end )
         if button ~= nil and textKey ~= nil then
             local text = g_LekmodOptCheckText[textKey] or Locale.ConvertTextKey( textKey )
-            pcall( function() button:SetText( bDim and ( LEKMOD_OPT_DIM_TAG .. text .. "[ENDCOLOR]" ) or text ) end )
+            local t = g_LekmodOptCheckGray[textKey] and LEKMOD_OPT_GRAY_TAG or tag
+            pcall( function() button:SetText( t and ( t .. text .. "[ENDCOLOR]" ) or text ) end )
         end
         return
     end
@@ -213,10 +223,10 @@ function LekmodColorOptControl( control, kind, textKey )
     pcall( function() target:SetColor( c, 0 ) end )
     -- labels ignored SetColor in game (2026-12-18; only list entries took it), so their text also gets a colour tag
     if kind == "label" or kind == "button" then
-        LekmodRetagOptText( target, bDim )
+        LekmodRetagOptText( target, tag )
     end
 end
-function LekmodRetagOptText( control, bDim, reader )
+function LekmodRetagOptText( control, tag, reader )
     local ok, text = pcall( function() return control:GetText() end )
     if ( not ok or type( text ) ~= "string" or text == "" ) and reader ~= nil and reader ~= control then
         ok, text = pcall( function() return reader:GetText() end )
@@ -225,10 +235,13 @@ function LekmodRetagOptText( control, bDim, reader )
         return
     end
     local plain = text
-    if string.sub( plain, 1, #LEKMOD_OPT_DIM_TAG ) == LEKMOD_OPT_DIM_TAG and string.sub( plain, -10 ) == "[ENDCOLOR]" then
-        plain = string.sub( plain, #LEKMOD_OPT_DIM_TAG + 1, -11 )
+    for _, old in pairs( g_LekmodOptTags ) do
+        if string.sub( plain, 1, #old ) == old and string.sub( plain, -10 ) == "[ENDCOLOR]" then
+            plain = string.sub( plain, #old + 1, -11 )
+            break
+        end
     end
-    local new = bDim and ( LEKMOD_OPT_DIM_TAG .. plain .. "[ENDCOLOR]" ) or plain
+    local new = tag and ( tag .. plain .. "[ENDCOLOR]" ) or plain
     if new ~= text then
         pcall( function() control:SetText( new ) end )
     end
@@ -285,10 +298,10 @@ if Controls.LekmodKeyboardPullDown ~= nil then
     end )
 end
 
--- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour (LEK_PediaTextColor: 0 bright, 1 dim)
+-- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour (LEK_PediaTextColor: 0 white, 1 gray, 2 rose)
 -- and size (LEK_PediaTextSize: 0 normal, 1 large); each entry: list control, names, current value, setting
 g_LekmodPediaChoices = {
-    { "LekmodPediaTextPullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM" }, 0, "LEK_PediaTextColor" },
+    { "LekmodPediaTextPullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_BRIGHT", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_DIM", [2] = "TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_ROSE" }, 0, "LEK_PediaTextColor" },
     { "LekmodPediaSizePullDown", { [0] = "TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_NORMAL", [1] = "TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_LARGE" }, 0, "LEK_PediaTextSize" },
 }
 function LekmodShowPediaChoices()
@@ -304,7 +317,7 @@ for _, c in ipairs( g_LekmodPediaChoices ) do
     local pd = Controls[c[1]]
     if pd ~= nil then
         pd:ClearEntries()
-        for i = 0, 1 do
+        for i = 0, #c[2] do
             local inst = {}
             pd:BuildEntry( "InstanceOne", inst )
             LekmodAddOptEntry( inst.Button )
@@ -430,6 +443,8 @@ function OnOK()
     EUI_options.SetValue( "LEK_MuteChatSound", Controls.LekmodMuteChatCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_ImportantNotificationsOnly", Controls.LekmodImportantNotifsCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_FlagPromotions", Controls.LekmodFlagPromotionsCheckbox:IsChecked() and 1 or 0 )
+    EUI_options.SetValue( "LEK_UiMoveRangeAlways", Controls.LekmodMoveRangeCheckbox:IsChecked() and 1 or 0 )
+    LuaEvents.LekmodMoveRangeChanged()
     EUI_options.SetValue( "LEK_KeyboardLayout", g_LekmodKeyboardLayout or 0 )
     for _, c in ipairs( g_LekmodPediaChoices ) do
         EUI_options.SetValue( c[4], c[3] or 0 )
@@ -1066,6 +1081,7 @@ function UpdateGameOptionsDisplay()
     Controls.LekmodMuteChatCheckbox:SetCheck( EUI_options.GetValue( "LEK_MuteChatSound" ) == 1 )
     Controls.LekmodImportantNotifsCheckbox:SetCheck( EUI_options.GetValue( "LEK_ImportantNotificationsOnly" ) == 1 )
     Controls.LekmodFlagPromotionsCheckbox:SetCheck( EUI_options.GetValue( "LEK_FlagPromotions" ) ~= 0 )
+    Controls.LekmodMoveRangeCheckbox:SetCheck( EUI_options.GetValue( "LEK_UiMoveRangeAlways" ) == 1 )   -- off unless switched on
     for _, entry in ipairs( g_LekmodUiPieces ) do
         local bOn = false
         for _, key in ipairs( entry[1] ) do
@@ -1087,7 +1103,8 @@ function UpdateGameOptionsDisplay()
     g_LekmodKeyboardLayout = tonumber( EUI_options.GetValue( "LEK_KeyboardLayout" ) ) or 0
     LekmodShowKeyboardLayout()
     for _, c in ipairs( g_LekmodPediaChoices ) do
-        c[3] = ((tonumber( EUI_options.GetValue( c[4] ) ) or 0) ~= 0) and 1 or 0   -- a former Soft / Dim (1, 2) is Dim
+        local v = math.floor( tonumber( EUI_options.GetValue( c[4] ) ) or 0 )
+        c[3] = ( v >= 0 and v <= #c[2] ) and v or 0
     end
     LekmodShowPediaChoices()
     LekmodApplyOptTextColor()
@@ -2888,6 +2905,183 @@ function OnResetAllHotkeysClick()
 end
 
 -------------------------------------------------
+-- LEKMOD (user, 2026-12-18): "Lekmod preset" = the user's own hotkeys (copied from their settings on 2026-12-18;
+-- update this list when they say their set is final). Applying it first resets every key, then sets these.
+-- Each entry: category, action type, key, Ctrl, Alt, Shift. KB_NONE = no key.
+-------------------------------------------------
+local g_LekmodHotkeyPreset = {
+    { "Builds", "BUILD_ACADEMY", "KB_NONE", 0, 0, 0 },
+    { "Builds", "BUILD_ARCHAEOLOGY_DIG", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_AYER", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_BRAZILWOOD_CAMP", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_BRUNEI_FISHING_BOATS", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_BRUNEI_OFFSHORE_PLATFORM", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_BRUNEI_PONTOON_BRIDGE", "KB_G", 0, 0, 0 },
+    { "Builds", "BUILD_BUGANDA_LAKE", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_CAMP", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_CHATEAU", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_CHILE_DOCK", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_CHILE_FISHING_BOATS", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_CITADEL", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_CONCERT", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_CUSTOMS_HOUSE", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_DOCK", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_FARM", "KB_S", 0, 0, 0 },
+    { "Builds", "BUILD_FARM_COLOMBIA", "KB_S", 0, 0, 0 },
+    { "Builds", "BUILD_FEITORIA", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_FISHING_BOATS", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_FISHING_BOATS_AUSTRALIA_NO_KILL", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_FISHING_BOATS_NO_KILL", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_FISHING_BOATS_WORKER", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_GOTH", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_HOLY_SITE", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_KASBAH", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_LANDMARK", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_LUMBERMILL", "KB_L", 0, 0, 0 },
+    { "Builds", "BUILD_MANUFACTORY", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_MC_MAORI_PA", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_MC_SCOTTISH_CLAN_CASTLE", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_MINE", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_MINE_COLOMBIA", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_MOAI", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_MOTTE", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_NELA", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_OFFSHORE_PLATFORM", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_OFFSHORE_PLATFORM_WORKER", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_PASTURE", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_PASTURE_COLOMBIA", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_PLANTATION", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_PLANTATION_COLOMBIA", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_POLDER", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_PONTOON_BRIDGE", "KB_G", 0, 0, 0 },
+    { "Builds", "BUILD_QUARRY", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_QUARRY_COLOMBIA", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_FOREST", "KB_C", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_FOREST_COLOMBIA", "KB_C", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_JUNGLE", "KB_C", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_JUNGLE_COLOMBIA", "KB_C", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_MARSH", "KB_C", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_MARSH_COLOMBIA", "KB_C", 0, 0, 0 },
+    { "Builds", "BUILD_REMOVE_ROUTE", "KB_R", 0, 0, 1 },
+    { "Builds", "BUILD_REMOVE_WATER_CROSSING", "KB_R", 0, 0, 1 },
+    { "Builds", "BUILD_REPAIR", "KB_Q", 0, 0, 0 },
+    { "Builds", "BUILD_ROCK_HEWN", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_RUBBER_PLANTATION", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_SACRED_GROVE", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_SCRUB_FALLOUT", "KB_V", 0, 0, 0 },
+    { "Builds", "BUILD_TEPE", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_TERRACE_FARM", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_TIBET", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_WATER_POLDER", "KB_A", 0, 0, 0 },
+    { "Builds", "BUILD_WELL", "KB_D", 0, 0, 0 },
+    { "Builds", "BUILD_WELL_COLOMBIA", "KB_D", 0, 0, 0 },
+    { "Commands", "COMMAND_WAKE", "KB_W", 0, 0, 0 },
+    { "Controls", "CONTROL_NEXTCITY", "KB_TAB", 0, 0, 0 },
+    { "Controls", "CONTROL_PREVCITY", "KB_TAB", 0, 0, 1 },
+    { "InterfaceModes", "INTERFACEMODE_AIRLIFT", "KB_A", 0, 0, 1 },
+    { "InterfaceModes", "INTERFACEMODE_AIR_SWEEP", "KB_A", 0, 0, 0 },
+    { "InterfaceModes", "INTERFACEMODE_DISEMBARK", "KB_E", 0, 0, 0 },
+    { "InterfaceModes", "INTERFACEMODE_EMBARK", "KB_E", 0, 0, 0 },
+    { "InterfaceModes", "INTERFACEMODE_REBASE", "KB_R", 0, 0, 0 },
+    { "Missions", "MISSION_AIRPATROL", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_BUY_CITY_STATE", "KB_A", 0, 0, 0 },
+    { "Missions", "MISSION_CHANGE_ADMIRAL_PORT", "KB_R", 0, 0, 0 },
+    { "Missions", "MISSION_CHANGE_TRADE_UNIT_HOME_CITY", "KB_R", 0, 0, 0 },
+    { "Missions", "MISSION_CREATE_GREAT_WORK", "KB_A", 0, 0, 0 },
+    { "Missions", "MISSION_CULTURE_BOMB", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_DISCOVER", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_DISEMBARK", "KB_SEMICOLON", 0, 0, 0 },
+    { "Missions", "MISSION_EMBARK", "KB_SEMICOLON", 0, 0, 1 },
+    { "Missions", "MISSION_ENHANCE_RELIGION", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_ESTABLISH_TRADE_ROUTE", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_FOUND_RELIGION", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_GIVE_POLICIES", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_GOLDEN_AGE", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_HURRY", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_LEKMOD_BLESS", "KB_A", 0, 0, 0 },
+    { "Missions", "MISSION_LEKMOD_RETIRE", "KB_A", 0, 0, 0 },
+    { "Missions", "MISSION_NUKE", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_ONE_SHOT_TOURISM", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_PARADROP", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_PILLAGE", "KB_X", 0, 0, 0 },
+    { "Missions", "MISSION_PLUNDER_TRADE_ROUTE", "KB_X", 0, 0, 1 },
+    { "Missions", "MISSION_REMOVE_HERESY", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_REPAIR_FLEET", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_SELL_EXOTIC_GOODS", "KB_A", 0, 0, 0 },
+    { "Missions", "MISSION_SPACESHIP", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_SPREAD_RELIGION", "KB_D", 0, 0, 0 },
+    { "Missions", "MISSION_SWAP_UNITS", "KB_SPACE", 0, 0, 1 },
+    { "Missions", "MISSION_TRADE", "KB_D", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ACCURACY_1", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ACCURACY_2", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ACCURACY_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_AIR_SIEGE_1", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_AIR_SIEGE_2", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_AIR_SIEGE_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ANTI_NAVAL_HELI_1", "KB_X", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ANTI_NAVAL_HELI_2", "KB_X", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ANTI_NAVAL_HELI_3", "KB_X", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_1", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_2", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_DISZIPLIN", "KB_NONE", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_INTERCEPTION_1", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_INTERCEPTION_2", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_INTERCEPTION_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SCOUTING_1", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SCOUTING_2", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SCOUTING_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SHOCK_1", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SHOCK_2", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SHOCK_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SURVIVALISM_1", "KB_X", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SURVIVALISM_2", "KB_X", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SURVIVALISM_3", "KB_X", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_TARGETING_1", "KB_C", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_TARGETING_2", "KB_C", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_TARGETING_3", "KB_C", 0, 0, 0 },
+}
+function LekmodApplyHotkeyPreset()
+    OnResetAllHotkeysClick();
+    local catOf = {};
+    for c = 0, 15 do
+        if Categories[c] ~= nil then catOf[Categories[c]] = c; end
+    end
+    for _, p in ipairs( g_LekmodHotkeyPreset ) do
+        local cat = catOf[p[1]];
+        local row = cat ~= nil and GameInfo[p[1]] ~= nil and GameInfo[p[1]][p[2]] or nil;
+        if row ~= nil then
+            local id = row.ID;
+            local key, bCtrl, bAlt, bShift = p[3], p[4] == 1, p[5] == 1, p[6] == 1;
+            SendUpdateHotkey( cat, id, key, bCtrl, bAlt, bShift, 0 );
+            WriteHotkeyRow( HotkeyStoreName( cat, p[2] ), cat, id, key, bCtrl, bAlt, bShift, 0, p[2] );
+            local entry = g_StackChildren[cat] and g_StackChildren[cat][id];
+            if entry ~= nil then
+                entry.HotkeyEditFrontLabel:SetText( KeySequenceToString( g_KeyMap[key] and g_KeyMap[key][3] or '--', bCtrl, bAlt, bShift ) );
+            end
+        end
+    end
+    Controls.ConfirmResetAllHotkeysPopup:SetHide( true );
+    LekmodMarkHotkeyConflicts();
+end
+-- the confirmation popup is shared by Reset All and the preset; its Yes does what was asked
+local g_LekmodConfirmAction = nil;
+function LekmodConfirmHotkeysYes()
+    if g_LekmodConfirmAction == "preset" then
+        LekmodApplyHotkeyPreset();
+    else
+        OnResetAllHotkeysClick();
+    end
+    g_LekmodConfirmAction = nil;
+end
+function LekmodShowConfirmPreset()
+    ShowConfirmResetAllHotkeysPopup();
+    g_LekmodConfirmAction = "preset";
+    Controls.LekmodOptText46:LocalizeAndSetText( "TXT_KEY_LEKMOD_HOTKEY_PRESET_CONFIRM" );
+    LekmodColorOptControl( Controls.LekmodOptText46, "label" );
+end
+
+-------------------------------------------------
 -------------------------------------------------
 function ShowConfirmResetAllHotkeysPopup()
     g_ListenInput = false;
@@ -2896,6 +3090,9 @@ function ShowConfirmResetAllHotkeysPopup()
     end
 
     Controls.ConfirmResetAllHotkeysPopup:SetHide(false);
+    g_LekmodConfirmAction = nil;
+    Controls.LekmodOptText46:LocalizeAndSetText( "TXT_KEY_OPSCREEN_CONFIRM" );
+    LekmodColorOptControl( Controls.LekmodOptText46, "label" );
 end
 
 function CloseConfirmResetAllHotkeysPopup()
@@ -2903,7 +3100,8 @@ function CloseConfirmResetAllHotkeysPopup()
 end
 
 Controls.ResetAllHotkeysButton:RegisterCallback(Mouse.eLClick, ShowConfirmResetAllHotkeysPopup);
-Controls.ConfirmResetAllHotkeysYes:RegisterCallback(Mouse.eLClick, OnResetAllHotkeysClick);
+Controls.ConfirmResetAllHotkeysYes:RegisterCallback(Mouse.eLClick, LekmodConfirmHotkeysYes);
+Controls.LekmodHotkeyPresetButton:RegisterCallback(Mouse.eLClick, LekmodShowConfirmPreset);
 Controls.ConfirmResetAllHotkeysNo:RegisterCallback(Mouse.eLClick, CloseConfirmResetAllHotkeysPopup);
 
 -------------------------------------------------
@@ -2980,6 +3178,7 @@ function LekmodHotkeySearch()
     end
     for _, entry in pairs( g_LekmodHotkeyCatButtons ) do
         entry.Highlight:SetHide( true );
+        entry.HoverAnim:SetHide( false );
     end
     Controls.HotkeysStack:CalculateSize();
     Controls.HotkeysStack:ReprocessAnchoring();
@@ -3005,6 +3204,7 @@ function OnCategoryButtonClick( Cat, bFromSearch )
     end
     for cat, entry in pairs( g_LekmodHotkeyCatButtons ) do
         entry.Highlight:SetHide( g_StackStacks[cat] ~= shown );
+        entry.HoverAnim:SetHide( g_StackStacks[cat] == shown );
     end
     Controls.HotkeysStack:CalculateSize();
     Controls.HotkeysStack:ReprocessAnchoring();
@@ -3153,6 +3353,7 @@ end
 -- its key goes to every copy.
 -------------------------------------------------
 local g_LekmodHotkeyRemoved = {
+    MISSION_GARRISON = true,   -- no unit can ever do it (CanStartMission has no case for it); units in cities fortify or sleep
     CONTROL_SELECTYUNITTYPE = true, CONTROL_SELECTYUNITALL = true, CONTROL_NEXTUNIT = true, CONTROL_PREVUNIT = true,
     CONTROL_SELECT_HEALTHY = true, INTERFACEMODE_MOVE_TO_TYPE = true, INTERFACEMODE_MOVE_TO_ALL = true,
     MISSION_LEAD = true, MISSION_DIE_ANIMATION = true, MISSION_RANGE_ATTACK = true,
@@ -3169,6 +3370,7 @@ local g_LekmodHotkeyObscure = {
     CONTROL_CAMERA_MOVE_BACK = true, CONTROL_CAMERA_MOVE_OUT_ALT = true, CONTROL_CAMERA_MOVE_IN_ALT = true,
 };
 local g_LekmodHotkeyNames = {
+    CONTROL_CYCLEUNIT_ALT = "TXT_KEY_LEKMOD_HOTKEY_NAME_CYCLE_UNITS_2",
     CONTROL_CIVILOPEDIA = "TXT_KEY_LEKMOD_HOTKEY_NAME_CIVILOPEDIA",
     CONTROL_DOMESTIC_SCREEN = "TXT_KEY_LEKMOD_HOTKEY_NAME_ECONOMIC",
     CONTROL_MILITARY_SCREEN = "TXT_KEY_LEKMOD_HOTKEY_NAME_MILITARY",
@@ -3256,7 +3458,7 @@ local g_LekmodHotkeyOrder = {
     Automates = { "AUTOMATE_EXPLORE", "AUTOMATE_BUILD" },
 };
 -- a promotion's line: Drill I, II and III are PROMOTION_DRILL_1/_2/_3 (as in the unit panel)
-local g_LekmodPromotionLineOf = { PROMOTION_BUFFALO_CHEST = "PROMOTION_BUFFALO", PROMOTION_BUFFALO_LOINS = "PROMOTION_BUFFALO" };
+local g_LekmodPromotionLineOf = { PROMOTION_BUFFALO_HORNS = "PROMOTION_BUFFALO", PROMOTION_BUFFALO_CHEST = "PROMOTION_BUFFALO", PROMOTION_BUFFALO_LOINS = "PROMOTION_BUFFALO" };
 function LekmodHotkeyPromotionLine( promoType )
     if g_LekmodPromotionLineOf[promoType] ~= nil then
         return g_LekmodPromotionLineOf[promoType];
@@ -3310,7 +3512,7 @@ local g_LekmodBuildsFirst = {
 };
 -- promotions of one civ, together at the end of the list (user, 2026-12-18): Zulu, then Prussia
 local g_LekmodPromotionsLast = {
-    "PROMOTION_BUFFALO_CHEST", "PROMOTION_BUFFALO_LOINS",
+    "PROMOTION_BUFFALO_HORNS", "PROMOTION_BUFFALO_LOINS", "PROMOTION_BUFFALO_CHEST",
     "PROMOTION_DISZIPLIN", "PROMOTION_FLEISS", "PROMOTION_TAPF", "PROMOTION_ZIELST", "PROMOTION_HARTE",
     "PROMOTION_PUNKT", "PROMOTION_ZUVER", "PROMOTION_ZURUCK", "PROMOTION_PFLICH",
 };
@@ -3400,6 +3602,9 @@ function LekmodUpdateShowAllText()
         text = text .. " (+" .. n .. ")";
     end
     g_LekmodOptCheckText["TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL"] = text;
+    -- nothing to show: gray and not clickable (user, 2026-12-18)
+    g_LekmodOptCheckGray["TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL"] = (n == 0) or nil;
+    Controls.LekmodHotkeyShowAll:SetDisabled( n == 0 );
     LekmodColorOptControl( Controls.LekmodHotkeyShowAll, "check", "TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" );
 end
 -- names that depend on other settings: Rebase Mode "(or right-click)" while right-click rebasing is on
@@ -3679,7 +3884,16 @@ function BuildHotkeyManagerControls()
                     local text = nil;
                     if entry.LekmodTwins ~= nil then
                         local last = entry.LekmodTwins[#entry.LekmodTwins];
-                        text = LekmodHotkeyLineName( Locale.ConvertTextKey( data[id].Description or '' ), Locale.ConvertTextKey( data[last].Description or '' ) );
+                        local first = Locale.ConvertTextKey( data[id].Description or '' );
+                        local lastName = Locale.ConvertTextKey( data[last].Description or '' );
+                        text = LekmodHotkeyLineName( first, lastName );
+                        if text == first .. " - " .. lastName then
+                            local names = { first };
+                            for _, twin in ipairs( entry.LekmodTwins ) do
+                                table.insert( names, Locale.ConvertTextKey( data[twin].Description or '' ) );
+                            end
+                            text = table.concat( names, ", " );
+                        end
                     end
                     local suffix = g_LekmodPromotionSuffix[data[id].Type];
                     if suffix ~= nil then

@@ -290465,6 +290465,12 @@
 	</Building_ImprovementYieldChanges>
 	<Building_YieldChanges>
 		<Delete BuildingType="BUILDING_TEMPLE_ARTEMIS"/>
+		<!-- user, 2026-12-18: +1 Culture again (as in v35.4) -->
+		<Row>
+			<BuildingType>BUILDING_TEMPLE_ARTEMIS</BuildingType>
+			<YieldType>YIELD_CULTURE</YieldType>
+			<Yield>1</Yield>
+		</Row>
 	</Building_YieldChanges>
 	<Building_UnitCombatFreeExperiences>
 		<Delete BuildingType="BUILDING_TEMPLE_ARTEMIS"/>

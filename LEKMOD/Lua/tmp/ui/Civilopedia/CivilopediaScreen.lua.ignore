@@ -107,8 +107,8 @@ local g_FreeFormTextManager = InstanceManager:new( "FreeFormTextInstance", "FFTe
 local g_BBTextManager = InstanceManager:new( "BBTextInstance", "BBTextFrame", Controls.BBTextStack );
 local g_LekmodFullTextManager = InstanceManager:new( "LekmodFullTextInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: NQ tab
 local g_LekmodEssentialsManager = InstanceManager:new( "LekmodEssentialsInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: home page sections
--- LEKMOD (user, 2026-12-17/18): Lek Options > Accessibility. LEK_PediaTextColor: 0 bright (the game's Beige
--- 255,255,200), 1 dim; it applies to every beige text of this screen (articles, headings, lists, titles).
+-- LEKMOD (user, 2026-12-17/18): Lek Options > Accessibility. LEK_PediaTextColor: 0 white (the game's Beige
+-- 255,255,200), 1 gray, 2 rose (2026-12-18); it applies to every beige text of this screen (articles, headings, lists, titles).
 -- LEK_PediaTextSize: 0 normal, 1 large (the body text 6 points up: 18 to 24, the largest font the game has). Fixed labels are set when the screen opens,
 -- labels of instances when an instance is handed out. The label lists come from the XML (every label with the
 -- Beige colour; the ones without an ID got LekmodText<n> / LekmodInstText<n>, 2026-12-18): a new beige label
@@ -117,6 +117,7 @@ local g_LekmodPediaOptions = Modding.OpenUserData( "Enhanced User Interface Opti
 local g_LekmodPediaTextColors = {
 	[0] = { x = 1, y = 1, z = 200/255, w = 1 },
 	[1] = { x = 218/255, y = 206/255, z = 166/255, w = 1 },
+	[2] = { x = 232/255, y = 190/255, z = 190/255, w = 1 },   -- rose (user, 2026-12-18)
 };
 g_LekmodPediaTextColor = g_LekmodPediaTextColors[0];
 g_LekmodPediaLargeText = false;
@@ -162,7 +163,7 @@ function LekmodReadPediaTextColor()
 		iColor = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextColor" ) ) or 0;
 		iSize = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextSize" ) ) or 0;
 	end );
-	g_LekmodPediaTextColor = (iColor ~= 0) and g_LekmodPediaTextColors[1] or g_LekmodPediaTextColors[0];
+	g_LekmodPediaTextColor = g_LekmodPediaTextColors[iColor] or g_LekmodPediaTextColors[0];
 	g_LekmodPediaLargeText = (iSize ~= 0);
 	for _, id in ipairs( g_LekmodPediaFixedLabels ) do
 		if Controls[id] ~= nil then
