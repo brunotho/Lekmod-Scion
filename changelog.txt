@@ -438,6 +438,7 @@ Tags: ui
 - Dev: summary: This version of Lekmod has its own name: Lekmod Scion, numbered from 1.0.0. Its map is Lekmap Scion.
 - Dev: the main menu, lobby titles and the default game name say "LEKMOD SCION v1.0.0"
 - Dev: the update check in the main menu reads Lekmod Scion's own version list
+- Dev: 2026-12-18 (user: "click to download" did nothing): the click only worked with a Google Drive file id in the version list (upstream's installer); without one it now opens the website's install page (LekmodVersion.DOWNLOAD_PAGE_URL)
 - Dev: Multiplayer > New Game picks the Lekmap Scion Fractal Pangaea map; older Lekmap versions are not picked
 - Dev: Lekmod_version.lua LOCAL_VERSION v1.0.0; version list LekmodInstaller/github_setup/scion_versions.json on branch dev of brunotho/Lekmod-Scion (upstream's versions.json untouched); GitHub repos renamed to Lekmod-Scion and lekmap-rosebranch
 - Dev: the name was Lekmod/Lekmap Rosebranch from 2026-10-17 and became Scion on 2026-10-18 (repos renamed to Lekmod-Scion and lekmap-scion; release v1.0.0 re-published as Scion). LekmodInstaller/github_setup/rosebranch_versions.json stays in sync with scion_versions.json for copies downloaded as Rosebranch

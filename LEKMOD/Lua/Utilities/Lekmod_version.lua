@@ -19,6 +19,7 @@ LekmodVersion.LOBBY_CHAT_REQ = "#LCHREQ#"
 LekmodVersion.LOBBY_CHAT_CLEAR = "#LCHCLEAR#"
 LekmodVersion.LOBBY_CHAT_PREFIX = "#LCH#"
 LekmodVersion.DRAFT_PREFIX = "#LDRAFT#"
+LekmodVersion.DOWNLOAD_PAGE_URL = "http://brunotho.github.io/Lekmod-Scion/install.html"
 LekmodVersion.VERSIONS_PAGE_URL = "https://github.com/brunotho/Lekmod-Scion/blob/dev/LekmodInstaller/github_setup/scion_versions.json"
 -- FrontEnd fetches these via undocumented vanilla Network.HttpRequest (Civ5-Patch pattern).
 LekmodVersion.VERSIONS_RAW_URLS = {
@@ -154,6 +155,10 @@ local function ResultFromLatest(localVersion, latest, fileId, source)
 	}
 	if fileId ~= nil and fileId ~= "" then
 		result.DownloadUrl = "https://drive.google.com/uc?export=download&id=" .. tostring(fileId)
+	elseif result.IsNewer then
+		-- our versions list has no Google Drive file (upstream's installer did): the click opens the website's
+		-- install page with the download button (user, 2026-12-18: the menu said "click to download" and nothing happened)
+		result.DownloadUrl = LekmodVersion.DOWNLOAD_PAGE_URL
 	end
 	return result
 end
