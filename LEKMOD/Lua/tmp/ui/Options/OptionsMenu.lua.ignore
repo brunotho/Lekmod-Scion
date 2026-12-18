@@ -127,7 +127,7 @@ local g_LekmodOptChecks = {
 	"LekmodUiTopBarCheckbox", "LekmodUiCityScreenCheckbox", "LekmodUiTechTreeCheckbox", "LekmodUiPlayerListCheckbox",
 	"LekmodUiAircraftCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox", "LekmodBaseUICheckbox",
 	"LekmodPromoHotkeysCheckbox", "LekmodBuildHotkeysCheckbox", "LekmodActionHotkeysCheckbox", "LekmodMuteChatCheckbox",
-	"TurnNotifySteamInviteCheckbox", "TurnNotifyEmailCheckbox", "TurnNotifySmtpTLS"
+	"TurnNotifySteamInviteCheckbox", "TurnNotifyEmailCheckbox", "TurnNotifySmtpTLS", "LekmodHotkeyShowAll"
 }
 local g_LekmodOptButtons = {
 	"ResetTutorialButton", "ApplyResButton", "ResetAllHotkeysButton", "CancelButton", "DefaultButton", "AcceptButton",
@@ -2735,6 +2735,7 @@ function OnConfirmEditClick( Cat, Id )
         if storeName ~= nil then
             WriteHotkeyRow(storeName, Cat, Id, key, bCtrl, bAlt, bShift, 0, actionType);
         end
+        LekmodHotkeyUpdateTwins( Cat, Id, key, bCtrl, bAlt, bShift );
         LekmodMarkHotkeyConflicts();
     end
 
@@ -2767,6 +2768,7 @@ function OnResetHotkeyClick( Cat, Id )
         DeleteHotkeyRow(string.format('action_%d_%d', Cat, Id));
         local HK = GetHotkey(Cat, Id, true);
         SendUpdateHotkey(Cat, Id, HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown, 0);
+        LekmodHotkeyUpdateTwins( Cat, Id, nil );
 
         g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
@@ -2869,7 +2871,7 @@ g_LekmodHotkeyCatButtons = {};
 function LekmodHotkeyRestoreRows()
     for cat, list in pairs( g_StackChildren ) do
         for _, entry in pairs( list ) do
-            entry.Root:SetHide( entry.LekmodHidden == true );
+            entry.Root:SetHide( LekmodHotkeyRowHidden( entry ) );
         end
         local stack = g_StackStacks[cat];
         stack.CategoryStack2:CalculateSize();
@@ -3063,6 +3065,85 @@ function InitHotkeys()
 end
 
 -------------------------------------------------
+-- LEKMOD (user, 2026-12-18): a tidier hotkey list.
+-- Removed: actions that do nothing in Civ V (one unit per tile, no group selection; Civ IV leftovers) and internal
+-- missions without a name. Promotions: only those a unit can pick (CannotBeChosen 0 and a UnitPromotions_UnitCombats row).
+-- Obscure: rarely used actions, shown only with "Show all" ticked (search finds them too).
+-- Names: base rows whose text key exists nowhere get one of ours.
+-- Worker builds that exist more than once (Colombia's, Brunei's, the worker's Fishing Boats...) show as one row, and
+-- its key goes to every copy.
+-------------------------------------------------
+local g_LekmodHotkeyRemoved = {
+    CONTROL_SELECTYUNITTYPE = true, CONTROL_SELECTYUNITALL = true, CONTROL_NEXTUNIT = true, CONTROL_PREVUNIT = true,
+    CONTROL_SELECT_HEALTHY = true, INTERFACEMODE_MOVE_TO_TYPE = true, INTERFACEMODE_MOVE_TO_ALL = true,
+    MISSION_LEAD = true, MISSION_DIE_ANIMATION = true, MISSION_RANGE_ATTACK = true,
+};
+local g_LekmodHotkeyObscure = {
+    INTERFACEMODE_ROUTE_TO = true, COMMAND_GIFT = true, MISSION_ALERT = true,
+    CONTROL_ENDTURN_ALT = true, CONTROL_FORCEENDTURN = true, CONTROL_SCORES = true, CONTROL_SAVE_GROUP = true,
+    CONTROL_SAVE_NORMAL = true, CONTROL_QUICK_LOAD = true, CONTROL_RETIRE = true, CONTROL_LOAD_GAME = true,
+    CONTROL_OPTIONS_SCREEN = true, CONTROL_SELECTCITY = true, CONTROL_SELECTCAPITAL = true, CONTROL_AUTOMOVES = true,
+    CONTROL_PING = true, CONTROL_UNIT_ICONS = true, CONTROL_ADVISOR_COUNSEL = true,
+    CONTROL_CAMERA_MOVE_LEFT = true, CONTROL_CAMERA_MOVE_RIGHT = true, CONTROL_CAMERA_MOVE_FORWARD = true,
+    CONTROL_CAMERA_MOVE_BACK = true, CONTROL_CAMERA_MOVE_OUT_ALT = true, CONTROL_CAMERA_MOVE_IN_ALT = true,
+};
+local g_LekmodHotkeyNames = {
+    CONTROL_CIVILOPEDIA = "TXT_KEY_LEKMOD_HOTKEY_NAME_CIVILOPEDIA",
+    CONTROL_DOMESTIC_SCREEN = "TXT_KEY_LEKMOD_HOTKEY_NAME_ECONOMIC",
+    CONTROL_MILITARY_SCREEN = "TXT_KEY_LEKMOD_HOTKEY_NAME_MILITARY",
+    CONTROL_FOREIGN_SCREEN = "TXT_KEY_LEKMOD_HOTKEY_NAME_DIPLOMACY",
+    CONTROL_TECH_CHOOSER = "TXT_KEY_LEKMOD_HOTKEY_NAME_TECH_TREE",
+    CONTROL_TURN_LOG = "TXT_KEY_LEKMOD_HOTKEY_NAME_NOTIFICATION_LOG",
+    CONTROL_VICTORY_SCREEN = "TXT_KEY_LEKMOD_HOTKEY_NAME_VICTORY",
+    CONTROL_UNIT_ICONS = "TXT_KEY_LEKMOD_HOTKEY_NAME_UNIT_ICONS",
+    INTERFACEMODE_CITY_RANGE_ATTACK = "TXT_KEY_LEKMOD_HOTKEY_NAME_CITY_RANGED",
+};
+function LekmodHotkeyNameKey( row )
+    return g_LekmodHotkeyNames[row.Type] or row.Description or row.Type or '??';
+end
+local g_LekmodPickablePromotions = nil;
+function LekmodIsPickablePromotion( row )
+    if g_LekmodPickablePromotions == nil then
+        g_LekmodPickablePromotions = {};
+        for r in GameInfo.UnitPromotions_UnitCombats() do
+            g_LekmodPickablePromotions[r.PromotionType] = true;
+        end
+    end
+    return not row.CannotBeChosen and g_LekmodPickablePromotions[row.Type] == true;
+end
+g_LekmodShowAllHotkeys = false;
+function LekmodHotkeyRowHidden( entry )
+    return entry.LekmodHidden == true or ( entry.LekmodObscure == true and not g_LekmodShowAllHotkeys );
+end
+-- the copies of a merged build follow its row: the same key, or back to their default
+function LekmodHotkeyUpdateTwins( Cat, Id, key, bCtrl, bAlt, bShift )
+    local entry = g_StackChildren[Cat] and g_StackChildren[Cat][Id];
+    if entry == nil or entry.LekmodTwins == nil then
+        return;
+    end
+    for _, twin in ipairs( entry.LekmodTwins ) do
+        local actionType = GetActionType( Cat, twin );
+        local storeName = HotkeyStoreName( Cat, actionType );
+        if key == nil then
+            if storeName ~= nil then
+                DeleteHotkeyRow( storeName );
+            end
+            local HK = GetHotkey( Cat, twin, true );
+            SendUpdateHotkey( Cat, twin, HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown, 0 );
+        else
+            SendUpdateHotkey( Cat, twin, key, bCtrl, bAlt, bShift, 0 );
+            if storeName ~= nil then
+                WriteHotkeyRow( storeName, Cat, twin, key, bCtrl, bAlt, bShift, 0, actionType );
+            end
+        end
+    end
+end
+function LekmodHotkeyShowAll( bChecked )
+    g_LekmodShowAllHotkeys = bChecked == true;
+    LekmodHotkeySearch();
+end
+
+-------------------------------------------------
 -- LEKMOD (user, 2026-12-17): key conflicts. Many default keys are shared on purpose (actions of different units never
 -- apply together), so a shared key is only marked when it can really clash: with a Controls key (works everywhere),
 -- with one of Lekmod's fixed keys, or when one of the bindings was changed by the player. Marked keys are red; their
@@ -3104,7 +3185,7 @@ function LekmodMarkHotkeyConflicts()
                     local bChanged = seq ~= LekmodKeySeq( B.HotKey, B.CtrlDown, B.AltDown, B.ShiftDown );
                     entry.LekmodKeySeq = seq;
                     entry.LekmodKeyText = KeySequenceToString( g_KeyMap[HK.HotKey][3], HK.CtrlDown, HK.AltDown, HK.ShiftDown );
-                    add( seq, { name = Locale.ConvertTextKey( data[id].Description or data[id].Type or '' ), strong = (Categories[cat] == 'Controls') or bChanged, entry = entry } );
+                    add( seq, { name = Locale.ConvertTextKey( LekmodHotkeyNameKey( data[id] ) ), strong = (Categories[cat] == 'Controls') or bChanged, entry = entry } );
                 end
             end
         end
@@ -3171,6 +3252,7 @@ function BuildHotkeyManagerControls()
             local i = 0;
             local scanRange = 0;
             local data = GameInfo[it];
+            local buildNames = {};   -- LEKMOD: build name -> the row that shows it
     
             while (scanRange < 15) do
                 if data[i] == nil then
@@ -3182,7 +3264,7 @@ function BuildHotkeyManagerControls()
                     instance = {};
                     ContextPtr:BuildInstanceForControl("KeyEntry", instance, catStackInstance.CategoryStack2);
 
-                    instance.HotkeyDescriptionLabel:LocalizeAndSetText(data[i].Description or data[i].Type or '??');
+                    instance.HotkeyDescriptionLabel:LocalizeAndSetText( LekmodHotkeyNameKey( data[i] ) );
                     LekmodAddOptRowLabel( instance.HotkeyDescriptionLabel );
                     instance.HotkeyDescriptionLabel:LocalizeAndSetToolTip(data[i].Help or it == 'Builds' and data[i].Recommendation or '');
                     instance.HotkeyDescriptionIcon:LocalizeAndSetToolTip(data[i].Help or it == 'Builds' and data[i].Recommendation or '');
@@ -3236,12 +3318,32 @@ function BuildHotkeyManagerControls()
 
                     g_StackChildren[cat][i] = instance;
                     -- LEKMOD: what the search box looks at
-                    instance.LekmodSearch = Locale.ToLower( Locale.ConvertTextKey( data[i].Description or data[i].Type or '' ) );
+                    instance.LekmodSearch = Locale.ToLower( Locale.ConvertTextKey( LekmodHotkeyNameKey( data[i] ) ) );
+                    instance.LekmodObscure = g_LekmodHotkeyObscure[data[i].Type] == true;
+                    -- a build whose name an earlier build already has: hidden, it follows that row
+                    if it == 'Builds' then
+                        local name = Locale.ConvertTextKey( data[i].Description or '' );
+                        local main = name ~= '' and buildNames[name] or nil;
+                        if main ~= nil then
+                            instance.Root:SetHide(true);
+                            instance.LekmodHidden = true;
+                            g_StackChildren[cat][main].LekmodTwins = g_StackChildren[cat][main].LekmodTwins or {};
+                            table.insert( g_StackChildren[cat][main].LekmodTwins, i );
+                        elseif name ~= '' then
+                            buildNames[name] = i;
+                        end
+                    end
+                    if g_LekmodHotkeyRemoved[data[i].Type] then
+                        instance.Root:SetHide(true);
+                        instance.LekmodHidden = true;
+                    elseif instance.LekmodObscure then
+                        instance.Root:SetHide(true);
+                    end
 
                     -- exclude invisible (internal) actions
                     -- exclude embedded promotions
                     -- it seems all promotions from 'ABILITY_ATLAS' are embedded as well.
-                    if (g_bShowInvalidActions == 0) and ((it ~= 'Builds' and it ~= 'Controls' and it ~= 'UnitPromotions' and data[i].Visible == false) or (it == 'UnitPromotions' and (data[i].CannotBeChosen or (data[i].IconAtlas == 'ABILITY_ATLAS')))) then
+                    if (g_bShowInvalidActions == 0) and ((it ~= 'Builds' and it ~= 'Controls' and it ~= 'UnitPromotions' and data[i].Visible == false) or (it == 'UnitPromotions' and not LekmodIsPickablePromotion( data[i] ))) then
                         instance.Root:SetHide(true);
                         instance.LekmodHidden = true;
                     end
@@ -3260,6 +3362,23 @@ function BuildHotkeyManagerControls()
     Controls.HotkeysStack:CalculateSize();
     Controls.HotkeysStack:ReprocessAnchoring();
     Controls.ScrollPanel:CalculateInternalSize();
+    -- LEKMOD: copies of a merged build that still have another key take the key of the row shown
+    for cat, list in pairs( g_StackChildren ) do
+        for id, entry in pairs( list ) do
+            if entry.LekmodTwins ~= nil then
+                local HK = GetHotkey( cat, id );
+                local seq = LekmodKeySeq( HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown );
+                for _, twin in ipairs( entry.LekmodTwins ) do
+                    local T = GetHotkey( cat, twin );
+                    if seq ~= nil and seq ~= LekmodKeySeq( T.HotKey, T.CtrlDown, T.AltDown, T.ShiftDown ) then
+                        LekmodHotkeyUpdateTwins( cat, id, HK.HotKey, ToBool01( HK.CtrlDown ), ToBool01( HK.AltDown ), ToBool01( HK.ShiftDown ) );
+                        break;
+                    end
+                end
+            end
+        end
+    end
+    Controls.LekmodHotkeyShowAll:RegisterCheckHandler( LekmodHotkeyShowAll );
     if g_LekmodFirstHotkeyCat ~= nil then
         OnCategoryButtonClick( g_LekmodFirstHotkeyCat );
     end

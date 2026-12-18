@@ -467,6 +467,8 @@
 			<Label ID="LekmodHotkeySearchHint" Anchor="L,C" Offset="8,0" Font="TwCenMT18" String="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT" Color0="255,255,255,90" />
 			<EditBox ID="LekmodHotkeySearch" Anchor="L,C" Offset="8,0" Size="284,24" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" MaxLength="40" CallOnChar="1" />
 		</Grid>
+		<!-- LEKMOD (user, 2026-12-18): rarely used actions only when ticked -->
+		<CheckBox ID="LekmodHotkeyShowAll" Anchor="L,T" Offset="760,82" String="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" ToolTip="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT" IsChecked="0" />
 		<Stack ID="LekmodHotkeyCatStack" Anchor="L,T" Offset="30,80" Padding="4" StackGrowth="Bottom" />
 		<ScrollPanel Anchor="L,T" Size="680,429" Offset="250,118" Vertical="1" ID="ScrollPanel" >
 			<Stack ID="HotkeysStack" Anchor="L,T" Padding="0" StackGrowth="Bottom">

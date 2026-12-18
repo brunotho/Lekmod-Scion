@@ -149054,6 +149054,39 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_MAP_OPTIONS_PROMO_TEMPLATES">
 			<Text>Promotion templates</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL">
+			<Text>Show all</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT">
+			<Text>Also shows rarely used actions.[NEWLINE]The search always finds them.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_CIVILOPEDIA">
+			<Text>Civilopedia</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_ECONOMIC">
+			<Text>Economic Overview</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_MILITARY">
+			<Text>Military Overview</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_DIPLOMACY">
+			<Text>Diplomacy Overview</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_TECH_TREE">
+			<Text>Tech Tree</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_NOTIFICATION_LOG">
+			<Text>Notification Log</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_VICTORY">
+			<Text>Victory Progress</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_UNIT_ICONS">
+			<Text>Toggle Unit Icons</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_CITY_RANGED">
+			<Text>City Ranged Attack</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_CONFLICT">
 			<Text>[COLOR_NEGATIVE_TEXT]This key is also used by:[ENDCOLOR]</Text>
 		</Row>
