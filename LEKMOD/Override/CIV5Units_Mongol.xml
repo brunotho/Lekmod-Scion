@@ -148777,7 +148777,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>A befriended [COLOR_POSITIVE_TEXT]Scientific[ENDCOLOR] City-State will provide you gifts of [ICON_RESEARCH] Science.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_BUTTON_TEXT">
-			<Text>Liberate</Text>
+			<Text>Grant Independence</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_CONFIRM_TEXT">
 			<Text>Click again</Text>
@@ -148786,7 +148786,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Not while a military unit of a civilization you are at war with is within 4 tiles of the city.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_BUTTON_TT">
-			<Text>Give this city back to {1_CityStateName}: it becomes an independent City-State again.[NEWLINE]You get no [ICON_INFLUENCE] Influence for liberating a City-State you conquered yourself.[NEWLINE][NEWLINE]Click twice to confirm.</Text>
+			<Text>Give this city back to {1_CityStateName}: it becomes an independent City-State again.[NEWLINE]You get no [ICON_INFLUENCE] Influence if you conquered it yourself.[NEWLINE][NEWLINE]Click twice to confirm.</Text>
 		</Row>
 	</Language_en_US>
 	<!-- LEKMOD: Special City-States step 2 (2026-10-27) -->

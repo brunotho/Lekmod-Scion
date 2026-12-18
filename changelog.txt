@@ -337,13 +337,13 @@ Patch: 1
 - DLL: MinorCivTraitTypes gets MINOR_CIV_TRAIT_SCIENTIFIC (trait row ID 5); its Science goes through the Scholasticism path (CvPlayer::IsGetsScienceFromPlayer, CvMinorCivAI::GetScienceFriendshipBonusTimes100), amounts from Eras.CityStateFriendCulture / CityStateAllyCulture
 - Dev: light blue map color (COLOR_CS_TRAIT_SCIENTIFIC 384, PLAYERCOLOR_CS_SCIENTIFIC 189); the City-State screen uses the Religious pictures until own art exists; the trait icon (city banner, lists) is a flask like the Research Info button's, drawn by art_sources/tools/build_cs_scientific_icon.py (CityStateScientific.dds; the first version keyed out of the button looked blotchy)
 
-LIBERATING A CITY-STATE YOU HOLD (NEW) (LEKMOD_SELF_LIBERATION)
----------------------------------------------------------------
+GRANTING INDEPENDENCE TO A CITY-STATE YOU HOLD (NEW) (LEKMOD_SELF_LIBERATION)
+-----------------------------------------------------------------------------
 Tags: city-states
 Patch: 1
-- Added: the city screen of a City-State's city you hold has a Liberate button (above Raze): the city becomes an independent City-State again, also when you conquered it yourself
-- Added: liberating a City-State you conquered yourself gives no Influence; liberating one that another player conquered still does
-- Added: the Liberate button is greyed out while a military unit of a civilization you are at war with is within 4 tiles of the city, so a City-State can't be handed back just before an attacker takes it
+- Added: the city screen of a City-State's city you hold has a Grant Independence button (above Raze): the city becomes an independent City-State again, also when you conquered it yourself
+- Added: granting independence to a City-State you conquered yourself gives no Influence; liberating one that another player conquered (the choice after a capture) still does
+- Added: the button is greyed out while a military unit of a civilization you are at war with is within 4 tiles of the city, so a City-State can't be handed back just before an attacker takes it
 - DLL: LEKMOD_LIBERATE_THREAT_RANGE 4, CvCity::LekmodIsUnderThreat (visible combat units of major civs at war; Lua City:LekmodIsUnderThreat); CvDllNetMessageHandler::ResponseLiberatePlayer refuses it for cities held since an earlier turn (the choice right after a capture is unaffected) (user, 2026-12-18)
 - DLL: CvPlayer::DoLiberatePlayer detects self-liberation (the City-State was conquered by the liberator or its team) and passes it to CvMinorCivAI::DoLiberationByMajor, which then skips the liberator's Influence; the button sends the existing liberate message
 - Dev: since 2026-12-17 in Lua/LekmodCityButtons.lua (its own context over the city screen, also with EUI's), before in CityView; two clicks to confirm; the confirmation resets when the city screen opens or closes and at turn start (user, 2026-10-28: it stayed armed)
