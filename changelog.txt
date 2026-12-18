@@ -907,6 +907,7 @@ Patch: 1
 - Dev: LekmodTurnStepText in Lua/tmp/ui/CityBanners/CityBannerManager.lua (standard UI; EUI support is being dropped, user 2026-11-26); stored Production counted as in EUI's banner (with the overflow part); texts TXT_KEY_LEKMOD_BANNER_STOCK / _STEP_NOW / _STEP_FASTER
 - Dev: 2026-11-28 (user): the "+N per turn: one turn sooner / -N per turn: one turn later" lines became "left/rate = turns; excess" and "left/needed rate = turns - 1; missing"
 - Dev: 2026-12-17 (user, after comparing EUI's banner): three lines as EUI's: "30/80, +12 per turn", "5 turns: 10 left over", "4 turns: 2 short" (the total short, not the extra per turn: a tile swap or chop for one turn covers it)
+- Dev: 2026-12-18 (user: information first, grammar second): the hover shows only the numbers (the "X will grow / will produce Y in N turns" line goes, it said the same; it stays when there are no numbers, e.g. no growth); "5 turns: 10 over"; "2 short for one turn less" (built differently from the line above so the two read apart at a glance); the top bar's Science hover uses the same texts
 
 CITY SCREEN: FOCUS BUTTONS
 --------------------------

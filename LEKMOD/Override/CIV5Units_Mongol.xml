@@ -121121,13 +121121,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>{1_Have}/{2_Need} {3_Icon}, +{4_Rate} per turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STEP_NOW">
-			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}: {2_Excess} {3_Icon} left over</Text>
+			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}: {2_Excess} {3_Icon} over</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STEP_LOST">
 			<Text>[COLOR_WARNING_TEXT]{1_Num} {2_Icon} over the limit[ENDCOLOR] (the cost or one turn's Production) become {3_Gold} [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_STEP_FASTER">
-			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}: {2_Short} {3_Icon} short</Text>
+			<Text>{2_Short} {3_Icon} short for one turn less</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_BANNER_WLTKD">
 			<Text>{1_City} celebrates We Love the King Day: {2_Num} turns left.</Text>

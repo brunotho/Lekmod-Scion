@@ -397,8 +397,10 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 						.. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STOCK_ONLY", LekmodFmt(city:GetFoodTimes100()), "[ICON_FOOD]", LekmodFmt(city:FoodDifferenceTimes100())));
 				end
 			else
-				controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_WILL_GROW", localizedCityName, cityPopulation+1, cityGrowth)
-					.. LekmodTurnStepText(city:GetFoodTimes100(), city:FoodDifferenceTimes100(), city:GrowthThreshold() * 100, cityGrowth, "[ICON_FOOD]", "GROW"));
+				-- (user, 2026-12-18) the numbers alone: "X will grow to N Population in T turns" repeated them
+				controls.CityBannerRightBackground:SetToolTipString(LekmodStepsOr(
+					LekmodTurnStepText(city:GetFoodTimes100(), city:FoodDifferenceTimes100(), city:GrowthThreshold() * 100, cityGrowth, "[ICON_FOOD]", "GROW"),
+					Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_WILL_GROW", localizedCityName, cityPopulation+1, cityGrowth)));
 			end
 			
 			controls.CityGrowth:SetText(cityGrowth);
@@ -494,7 +496,8 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 							elseif city:GetProductionProject() ~= -1 then
 								iGoldPercent = GameDefines.MAXED_PROJECT_GOLD_PERCENT;
 							end
-							tooltipString = tooltipString .. LekmodTurnStepText(iProdStored100, iProdRate100, city:GetProductionNeeded() * 100, productionTurnsLeft, "[ICON_PRODUCTION]", "BUILD", iGoldPercent);
+							-- (user, 2026-12-18) the numbers alone: "X will produce Y in T turns" repeated them
+							tooltipString = LekmodStepsOr(LekmodTurnStepText(iProdStored100, iProdRate100, city:GetProductionNeeded() * 100, productionTurnsLeft, "[ICON_PRODUCTION]", "BUILD", iGoldPercent), tooltipString);
 						end
 						controls.CityBannerLeftBackground:SetToolTipString(tooltipString);
 					end
@@ -736,6 +739,13 @@ function LekmodStarveTurns(stored100, rate100)
 		return 0;
 	end
 	return math.max(1, math.ceil((stored100 + 100) / -rate100));
+end
+-- the step lines without their leading line break, or the fallback text when there are none (no growth or production)
+function LekmodStepsOr(steps, fallback)
+	if steps == nil or steps == "" then
+		return fallback;
+	end
+	return (string.gsub(steps, "^%[NEWLINE%]", ""));
 end
 function LekmodTurnStepText(stored100, rate100, need100, turns, icon, kind, goldPercent)
 	if rate100 == nil or rate100 <= 0 or need100 == nil or need100 <= 0 or turns == nil or type(turns) ~= "number" or turns < 1 then
