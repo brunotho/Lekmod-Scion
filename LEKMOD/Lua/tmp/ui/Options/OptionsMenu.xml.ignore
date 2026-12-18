@@ -482,8 +482,8 @@
 		<GridButton ID="ResetAllHotkeysButton" Offset="50,15" Anchor="L,B" Size="200,32" Style="SmallButton">
 			<Label ID="LekmodOptText40" Anchor="C,C" String="TXT_KEY_OPSCREEN_RESET_ALL_HOTKEYS" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 		</GridButton>
-		<!-- LEKMOD (user, 2026-12-18): replaces every key with Lekmod's set, after a confirmation -->
-		<GridButton ID="LekmodHotkeyPresetButton" Offset="260,15" Anchor="L,B" Size="200,32" Style="SmallButton" ToolTip="TXT_KEY_LEKMOD_HOTKEY_PRESET_TT">
+		<!-- LEKMOD (user, 2026-12-18): replaces every key with Lekmod's set, after a confirmation; right above Reset All -->
+		<GridButton ID="LekmodHotkeyPresetButton" Offset="50,52" Anchor="L,B" Size="200,32" Style="SmallButton" ToolTip="TXT_KEY_LEKMOD_HOTKEY_PRESET_TT">
 			<Label ID="LekmodOptText60" Anchor="C,C" String="TXT_KEY_LEKMOD_HOTKEY_PRESET" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 		</GridButton>
 	</Container>

@@ -51,6 +51,14 @@ local function MarkDirty()
 	end
 end
 
+-- WorldView's right-click handler clears all highlights when it sends a move (or a click on the unit's own tile);
+-- it calls this right after, so the range is drawn again in the same frame: from where the unit still stands until
+-- the move arrives and the next event redraws it from the new tile (user 2026-12-18: the range blinked out on each
+-- step, and a right-click on the unit itself left it hidden until the unit was selected again)
+LuaEvents.LekmodMoveRangeRedraw.Add( Refresh );
+-- the game clears the range itself on some moves
+Events.ClearUnitMoveHexRange.Add( MarkDirty );
+
 Events.UnitSelectionChanged.Add( MarkDirty );
 Events.InterfaceModeChanged.Add( MarkDirty );
 Events.SerialEventUnitInfoDirty.Add( MarkDirty );

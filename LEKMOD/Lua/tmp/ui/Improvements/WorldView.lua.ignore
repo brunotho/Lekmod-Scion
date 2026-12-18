@@ -679,6 +679,9 @@ function ClearAllHighlights()
 	Events.ClearHexHighlightStyle("FireRangeBorder");
 	Events.ClearHexHighlightStyle("GroupBorder");
 	Events.ClearHexHighlightStyle("ValidFireTargetBorder");
+	-- LEKMOD (user, 2026-12-18): Lek Options "Always show where a selected unit can move" draws the range again at
+	-- once (Lua/LekmodMoveRange.lua; does nothing with the setting off)
+	LuaEvents.LekmodMoveRangeRedraw();
 end
 
 
