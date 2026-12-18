@@ -148550,14 +148550,8 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_RULES">
 			<Text>No Quitters Rules</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_RULES_TEXT">
-			<Text>Google Doc, always up to date</Text>
-		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG">
 			<Text>Changelog</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG_TEXT">
-			<Text>Website, sorted by patch</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_BUG">
 			<Text>Report a Bug</Text>

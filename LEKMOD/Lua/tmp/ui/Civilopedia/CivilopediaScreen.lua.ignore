@@ -272,13 +272,18 @@ end
 g_LekmodNQLinks = {
 	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "http://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
 	{ "LekmodNQChangelogCard", "TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
-	{ "LekmodNQBugCard", "TXT_KEY_LEKMOD_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
+	{ "LekmodNQBugCard", "TXT_KEY_LEKMOD_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html", true },
 };
 for _, link in ipairs( g_LekmodNQLinks ) do
 	local id, key, url = link[1], link[2], link[3];
 	if Controls[id] ~= nil then
 		Controls[id .. "Title"]:LocalizeAndSetText( key );
-		Controls[id .. "Text"]:LocalizeAndSetText( key .. "_TEXT" );
+		-- only the bug card has a line under its title (user, 2026-12-18: the other two said nothing useful)
+		if link[4] then
+			Controls[id .. "Text"]:LocalizeAndSetText( key .. "_TEXT" );
+		else
+			Controls[id .. "Text"]:SetText( "" );
+		end
 		Controls[id .. "Line"]:SetSizeX( Controls[id .. "Title"]:GetSizeX() );	-- the accent line under the whole title
 		Controls[id]:SetToolTipString( url );
 		Controls[id]:RegisterCallback( Mouse.eLClick, function()
