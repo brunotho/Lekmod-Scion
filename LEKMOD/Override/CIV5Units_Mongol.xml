@@ -148019,8 +148019,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_OPT_EUI_CLOCK_TT">
 			<Text>Shows the time of day in the top bar.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE">
-			<Text>Click to show or hide the pings.</Text>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_HIDE_PINGS">
+			<Text>Hide pings in the player list</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_OPT_HIDE_PINGS_TT">
+			<Text>In online games the player list on the right shows each player's ping.[NEWLINE]Tick this to hide them.[NEWLINE][NEWLINE]Ctrl+1 switches this on and off during a game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MPLIST_CLICK_TRADE">
 			<Text>Click to trade with them.</Text>
@@ -148029,7 +148032,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Player list: civilization summary and trade</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT">
-			<Text>Hovering another player in the multiplayer player list shows the summary of their civilization that their city banners show.[NEWLINE]Clicking them opens a trade with them.[NEWLINE][NEWLINE]Off: the base game's list.</Text>
+			<Text>Hovering another player in the multiplayer player list shows the summary of their civilization that their city banners show.[NEWLINE]Clicking them opens a trade with them.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES">
 			<Text>City screen tiles</Text>

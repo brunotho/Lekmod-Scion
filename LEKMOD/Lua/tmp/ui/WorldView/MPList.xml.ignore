@@ -30,9 +30,6 @@
     <Instance Name="PlayerEntry" >
 	    <Box Anchor="R,T" Size="232,28" Color="0,0,0,128" ID="Root" ConsumeMouse="1" >
         <BoxButton Anchor="R,T" Size="232,28" Color="0,0,0,0" ID="ClickEntry"/>
-        <!-- LEKMOD (user, 2026-12-13): the ping toggle: from the row's left edge over the empty kick space, the host and the
-             connection icons (width set in MPList.lua LekmodSizePingToggle); the kick button above it keeps its clicks -->
-        <BoxButton Anchor="L,T" Size="48,28" Color="0,0,0,0" ID="LekmodPingToggle" ToolTip="TXT_KEY_LEKMOD_MPLIST_PING_TOGGLE"/>
         <Stack ID="PlayerDataStack" StackGrowth="Right">
           <!-- LEKMOD (user, 2026-12-13): narrower row (margins 4/6, host 18, connection 26, name 120; were 10/10, 24, 32, 140) -->
           <Box ID="LeftMarginBox" Color="0,0,255,0" Anchor="L,C" Offset="0,0" Size="4,32"/>

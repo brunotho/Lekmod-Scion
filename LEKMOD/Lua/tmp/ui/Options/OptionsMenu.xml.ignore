@@ -328,6 +328,7 @@
         </Container>
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTechTreeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiPlayerListCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT" />
+        <CheckBox String="TXT_KEY_LEKMOD_OPT_HIDE_PINGS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodHidePingsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_HIDE_PINGS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiAircraftCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodFlagPromotionsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS_TT" />
         <CheckBox String="TXT_KEY_LEKMOD_OPT_MOVE_RANGE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodMoveRangeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_MOVE_RANGE_TT" />

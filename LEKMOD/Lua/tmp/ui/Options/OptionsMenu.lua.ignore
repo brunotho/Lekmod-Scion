@@ -158,6 +158,7 @@ local g_LekmodOptChecks = {
 	{ "LekmodUiCityScreenCheckbox", "TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN" },
 	{ "LekmodUiTechTreeCheckbox", "TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" },
 	{ "LekmodUiPlayerListCheckbox", "TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" },
+	{ "LekmodHidePingsCheckbox", "TXT_KEY_LEKMOD_OPT_HIDE_PINGS" },
 	{ "LekmodUiAircraftCheckbox", "TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" },
 	{ "LekmodFlagPromotionsCheckbox", "TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" },
 	{ "LekmodMoveRangeCheckbox", "TXT_KEY_LEKMOD_OPT_MOVE_RANGE" },
@@ -445,6 +446,8 @@ function OnOK()
     EUI_options.SetValue( "LEK_FlagPromotions", Controls.LekmodFlagPromotionsCheckbox:IsChecked() and 1 or 0 )
     EUI_options.SetValue( "LEK_UiMoveRangeAlways", Controls.LekmodMoveRangeCheckbox:IsChecked() and 1 or 0 )
     LuaEvents.LekmodMoveRangeChanged()
+    EUI_options.SetValue( "LEK_UiHidePings", Controls.LekmodHidePingsCheckbox:IsChecked() and 1 or 0 )
+    LuaEvents.LekmodPingsChanged()
     EUI_options.SetValue( "LEK_KeyboardLayout", g_LekmodKeyboardLayout or 0 )
     for _, c in ipairs( g_LekmodPediaChoices ) do
         EUI_options.SetValue( c[4], c[3] or 0 )
@@ -1082,6 +1085,7 @@ function UpdateGameOptionsDisplay()
     Controls.LekmodImportantNotifsCheckbox:SetCheck( EUI_options.GetValue( "LEK_ImportantNotificationsOnly" ) == 1 )
     Controls.LekmodFlagPromotionsCheckbox:SetCheck( EUI_options.GetValue( "LEK_FlagPromotions" ) ~= 0 )
     Controls.LekmodMoveRangeCheckbox:SetCheck( EUI_options.GetValue( "LEK_UiMoveRangeAlways" ) == 1 )   -- off unless switched on
+    Controls.LekmodHidePingsCheckbox:SetCheck( EUI_options.GetValue( "LEK_UiHidePings" ) == 1 )   -- pings show unless hidden
     for _, entry in ipairs( g_LekmodUiPieces ) do
         local bOn = false
         for _, key in ipairs( entry[1] ) do

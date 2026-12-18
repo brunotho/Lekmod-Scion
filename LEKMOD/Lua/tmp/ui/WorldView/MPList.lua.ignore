@@ -90,7 +90,17 @@ function BuildStaticTeamsList()
     end
 end
 
+-- LEKMOD (New Specs, user 2026-12-18): pings always show in internet games unless Lek Options "Hide pings in the
+-- player list" (LEK_UiHidePings) is on; Ctrl+1 switches that setting (InGame.lua). The click area that toggled them is gone.
 local g_bShowPings = false;
+function LekmodReadShowPings()
+	local bHide = false;
+	pcall( function()
+		bHide = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "LEK_UiHidePings" ) == 1;
+	end );
+	g_bShowPings = PreGame.IsInternetGame() and not bHide;	-- pings are only valid with the Steam transport
+end
+LekmodReadShowPings();
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
@@ -193,7 +203,6 @@ function UpdatePlayerData( pPlayer, controlTable )
 	-- Update click entry.
 	controlTable.ClickEntry:SetSizeX(controlTable.PlayerDataStack:GetSizeX());
 	controlTable.ClickEntry:SetHide( not bIsNetworkMP );
-	LekmodSizePingToggle( controlTable, bIsNetworkMP );
 	
 	-- Update seperator size
 	controlTable.Seperator:SetSizeX( controlTable.PlayerDataStack:GetSizeX() - SEPARATOR_MARGIN);
@@ -301,8 +310,11 @@ end
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 function MPListEntryClick()
-	if PreGame.IsInternetGame() then		-- Pings only valid with the Steam transport
-		g_bShowPings = not g_bShowPings;
+	-- LEKMOD (user, 2026-12-18): a click no longer toggles the pings (Lek Options setting / Ctrl+1 instead)
+end
+function LekmodRefreshPings()
+	LekmodReadShowPings();
+	do
 		UpdateAndSort();
 			
 		Controls.MPListStack:CalculateSize();
@@ -320,8 +332,8 @@ end
 -- LEKMOD (user, 2026-12-13; EUI's leader icons, done in the player list instead): hovering another player shows the
 -- summary of their civilization that their city banners show (Lua/LekmodCivSummary.lua); clicking them opens a trade
 -- with them, as a click on their city banner does; your own row shows your summary. Lek Options "Player list:
--- civilization summary and trade" (on unless switched off; off, a click on the row toggles the pings as before).
--- The pings are toggled by the host and connection icons left of the name.
+-- civilization summary and trade" (on unless switched off; off, a click on the row does nothing).
+-- The whole row opens the trade (2026-12-18: the ping toggle on its left part is gone; pings are a Lek Options setting).
 -------------------------------------------------------------------------------
 local g_LekmodUiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 local g_LekmodUiOptionCache = {};
@@ -377,9 +389,7 @@ function LekmodPlayerTipHandler( iPlayer )
 end
 
 function LekmodPlayerEntryClick( iPlayer )
-	if not LekmodUiOption( "LEK_UiPlayerList" ) then
-		MPListEntryClick();
-	elseif LekmodIsOtherMetPlayer( iPlayer ) then
+	if LekmodUiOption( "LEK_UiPlayerList" ) and LekmodIsOtherMetPlayer( iPlayer ) then
 		OnDiploWaiting( iPlayer );
 	end
 end
@@ -390,20 +400,8 @@ function LekmodHookPlayerEntry( controlTable, pPlayer )
 	controlTable.ClickEntry:SetVoid1( iPlayer );
 	controlTable.ClickEntry:SetToolTipType( "LekmodMPListTooltip" );
 	controlTable.ClickEntry:SetToolTipCallback( function() LekmodPlayerTipHandler( iPlayer ); end );
-	-- the row's left part (edge, empty kick space, host and connection icons) toggles the pings (user, 2026-12-13)
-	controlTable.LekmodPingToggle:RegisterCallback( Mouse.eLClick, MPListEntryClick );
 end
-
-function LekmodSizePingToggle( controlTable, bIsNetworkMP )
-	local w = controlTable.LeftMarginBox:GetSizeX();
-	for _, box in ipairs( { controlTable.KickBox, controlTable.HostBox, controlTable.ConnectedBox } ) do
-		if not box:IsHidden() then
-			w = w + box:GetSizeX();
-		end
-	end
-	controlTable.LekmodPingToggle:SetSizeX( w );
-	controlTable.LekmodPingToggle:SetHide( not bIsNetworkMP );
-end
+LuaEvents.LekmodPingsChanged.Add( LekmodRefreshPings );
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
