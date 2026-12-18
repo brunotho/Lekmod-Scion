@@ -1,4 +1,4 @@
-# Lekmap Scion 0.2.10 (compared with Lekmap 5.2)
+# Lekmap Scion 0.2.11 (compared with Lekmap 5.2)
 
 All changes relative to Lekmap 5.2.
 
