@@ -674,7 +674,7 @@ function OnDisplay()
 	Controls.BuyoutLabel:SetText( strButtonLabel )
 	Controls.BuyoutButton:SetToolTipString( strToolTip );
 
-	-- LEKMOD: Cultured City-States sell their great work once, from the Medieval Era (200 Gold per era of the buyer)
+	-- LEKMOD: Cultured City-States sell their great work once, from the Medieval Era (150 Gold per era of the buyer)
 	if (Controls.LekmodGreatWorkButton ~= nil) then
 		local iGWState = (pPlayer.LekmodGetGreatWorkBuyState ~= nil) and pPlayer:LekmodGetGreatWorkBuyState(iActivePlayer) or -1;
 		local bShowGW = (iGWState >= 0 and iGWState <= 3);

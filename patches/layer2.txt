@@ -24,7 +24,7 @@ BUILD_REMOVE_WATER_CROSSING.OrderPriority
 BUILD_REMOVE_WATER_CROSSING.IconIndex
 BUILD_REMOVE_WATER_CROSSING.EntityEvent
 BUILD_REMOVE_WATER_CROSSING.ShowInPedia
-TEXT:TXT_KEY_BUILD_REMOVE_WATER_CROSSING
+# the name stays "Remove Pontoon Bridge" in every patch (user, 2026-12-18)
 TEXT:TXT_KEY_BUILD_REMOVE_WATER_CROSSING_HELP
 
 # ---- embarking (Sailing instead of Optics), border growth and tile buying over water

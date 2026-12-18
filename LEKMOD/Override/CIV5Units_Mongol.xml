@@ -21554,7 +21554,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_AYER"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Build a Kampong Ayer[ENDCOLOR]
+				Build a Kampong Ayer
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_A_CITY_MCFLY_ECONOMIC"> 
@@ -21988,7 +21988,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_SACRED_GROVE"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Construct a Sacred Grove[ENDCOLOR]
+				Construct a Sacred Grove
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_SCIENCE_STRING"> 
@@ -147852,7 +147852,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Buy their Great Work ({1_Num} [ICON_GOLD] Gold)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_CS_BUY_GREAT_WORK_TT">
-			<Text>This City-State owns 1 [ICON_GREAT_WORK] Great Work.[NEWLINE]Buying it puts it into your free Great Work slot closest to the City-State.[NEWLINE][NEWLINE]Price: {1_Num} [ICON_GOLD] Gold (200 per era).[NEWLINE]Once it is bought, captured or the City-State is acquired, it is gone.</Text>
+			<Text>This City-State owns 1 [ICON_GREAT_WORK] Great Work.[NEWLINE]Buying it puts it into your free Great Work slot closest to the City-State.[NEWLINE][NEWLINE]Price: {1_Num} [ICON_GOLD] Gold (150 per era).[NEWLINE]Once it is bought, captured or the City-State is acquired, it is gone.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_CS_BUY_GREAT_WORK_NO_1">
 			<Text>Available from the Medieval Era.</Text>
