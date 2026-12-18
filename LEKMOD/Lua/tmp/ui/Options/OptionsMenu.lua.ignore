@@ -164,13 +164,24 @@ function LekmodColorOptControl( control, kind )
     pcall( function() target:SetColor( c, 0 ) end )
     -- Labels and checkbox texts ignored SetColor in game (2026-12-18; only list entries took it), so their text
     -- also gets a colour tag, which the game always honours.
-    if kind == "label" or kind == "check" or kind == "button" then
+    if kind == "check" then
+        -- the checkbox draws the text its text button holds (base code sets it with GetTextButton():SetText),
+        -- so read the text wherever it can be read and write it back through the text button
+        local button = nil
+        pcall( function() button = control:GetTextButton() end )
+        if button ~= nil then
+            LekmodRetagOptText( button, c == g_LekmodOptColors[1], target )
+        end
+    elseif kind == "label" or kind == "button" then
         LekmodRetagOptText( target, c == g_LekmodOptColors[1] )
     end
 end
 local LEKMOD_OPT_DIM_TAG = "[COLOR:218:206:166:255]"
-function LekmodRetagOptText( control, bDim )
+function LekmodRetagOptText( control, bDim, reader )
     local ok, text = pcall( function() return control:GetText() end )
+    if ( not ok or type( text ) ~= "string" or text == "" ) and reader ~= nil and reader ~= control then
+        ok, text = pcall( function() return reader:GetText() end )
+    end
     if not ok or type( text ) ~= "string" or text == "" then
         return
     end
