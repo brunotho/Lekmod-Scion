@@ -1291,6 +1291,8 @@ TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TRAIT_VOTES
 //#define LEKMOD_SUBMERGE_MISSION
 // New Unit Mission "Retrain"
 #define LEKMOD_RETRAIN_MISSION
+// Lekmod Scion (user, 2026-12-18): Retrain switched off (canRetrain always false; the mission and its code stay)
+#define LEKMOD_NO_RETRAIN
 // Ban specific UnitMissions based on Trait
 #define LEKMOD_TRAIT_BAN_UNIT_MISSIONS
 // Add more flexibility to City Yield changes from Traits

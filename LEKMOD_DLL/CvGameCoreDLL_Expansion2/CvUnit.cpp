@@ -5528,6 +5528,9 @@ void CvUnit::setHasSubmergedOrSurfacedThisTurn(bool bValue)
 bool CvUnit::canRetrain(const CvPlot* pPlot, bool bTestVisible) const
 {
 	VALIDATE_OBJECT
+#if defined(LEKMOD_NO_RETRAIN)
+	return false;
+#endif
 	if(bTestVisible)
 	{
 		return (getLevel() >= 3) ? true : false; // Quick check for UI purposes

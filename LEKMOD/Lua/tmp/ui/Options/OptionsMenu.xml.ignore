@@ -468,7 +468,7 @@
 			<EditBox ID="LekmodHotkeySearch" Anchor="L,C" Offset="8,0" Size="284,24" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" MaxLength="40" CallOnChar="1" />
 		</Grid>
 		<!-- LEKMOD (user, 2026-12-18): rarely used actions only when ticked -->
-		<CheckBox ID="LekmodHotkeyShowAll" Anchor="L,T" Offset="760,82" String="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" ToolTip="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT" IsChecked="0" />
+		<CheckBox ID="LekmodHotkeyShowAll" Anchor="R,T" Offset="45,84" String="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" ToolTip="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT" IsChecked="0" />
 		<Stack ID="LekmodHotkeyCatStack" Anchor="L,T" Offset="30,80" Padding="4" StackGrowth="Bottom" />
 		<ScrollPanel Anchor="L,T" Size="680,429" Offset="250,118" Vertical="1" ID="ScrollPanel" >
 			<Stack ID="HotkeysStack" Anchor="L,T" Padding="0" StackGrowth="Bottom">
@@ -645,16 +645,22 @@
 	</Instance>
 	<Instance Name="LekmodHotkeyCatEntry" >
 		<Button ID="Button" Anchor="L,T" Size="200,30" >
+			<!-- LEKMOD (user, 2026-12-18): hover = a fainter copy of the selected look (was a pulsing frame on top) -->
 			<ShowOnMouseOver>
-				<AlphaAnim Anchor="C,C" Size="200,30" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
-					<Grid Anchor="C,C" Size="200,30" Style="Grid9FrameTurnsHL" />
-				</AlphaAnim>
+				<Box Anchor="C,C" Size="200,30" Color="255,255,200,22" />
 			</ShowOnMouseOver>
 			<Box ID="Highlight" Anchor="C,C" Size="200,30" Color="255,255,200,45" Hidden="1" >
 				<Box Anchor="L,C" Size="3,30" Color="255,255,200,200" />
 			</Box>
 			<Label ID="Text" Anchor="C,C" Font="TwCenMT20" />
 		</Button>
+	</Instance>
+	<!-- LEKMOD (user, 2026-12-18): faint header above a category's rarely used rows (only with "Show all") -->
+	<Instance Name="LekmodHotkeyObscureHeader" >
+		<Container ID="Root" Anchor="L,T" Size="600,30" >
+			<Label Anchor="L,C" Offset="0,2" Font="TwCenMT16" String="TXT_KEY_LEKMOD_HOTKEY_RARELY_USED" Color0="255,255,200,110" />
+			<Box Anchor="L,C" Offset="100,2" Size="440,1" Color="255,255,200,45" />
+		</Container>
 	</Instance>
 	<Instance Name="CategoryStackInstance" >
 		<Container ID="Root" Anchor="L,T" Offset="220,0" Size="200,450" ConsumeMouse="1" Hidden="1">

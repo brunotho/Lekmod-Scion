@@ -149058,7 +149058,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Show all</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT">
-			<Text>Also shows rarely used actions.[NEWLINE]The search always finds them.</Text>
+			<Text>Also shows rarely used actions, at the end of each category.[NEWLINE]The search always finds them.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_CIVILOPEDIA">
 			<Text>Civilopedia</Text>
@@ -149086,6 +149086,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_NAME_CITY_RANGED">
 			<Text>City Ranged Attack</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_RARELY_USED">
+			<Text>Rarely used</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_OR_RIGHT_CLICK">
+			<Text>(or right-click)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_CONFLICT">
 			<Text>[COLOR_NEGATIVE_TEXT]This key is also used by:[ENDCOLOR]</Text>

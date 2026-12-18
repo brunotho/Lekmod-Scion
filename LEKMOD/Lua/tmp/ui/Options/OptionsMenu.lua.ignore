@@ -115,20 +115,59 @@ local g_LekmodOptLabels = {
 	"LekmodOptText43", "CountdownMessage", "CountdownTimer", "LekmodOptText44", "LekmodOptText45", "LekmodOptText46",
 	"LekmodOptText47", "LekmodOptText48"
 }
+-- checkboxes with their text key: a checkbox's text button can be written but not read (Lua.log 2026-12-18:
+-- TextButtonControl has no GetText / GetTextControl), so the text is rebuilt from the key
 local g_LekmodOptChecks = {
-	"SinglePlayerAutoEndTurnCheckBox", "MultiplayerAutoEndTurnCheckbox", "SPQuickCombatCheckBox",
-	"SPQuickMovementCheckBox", "MPQuickCombatCheckbox", "MPQuickMovementCheckbox", "RightButtonRebaseCheckbox",
-	"AutoWorkersDontReplaceCB", "AutoWorkersDontRemoveFeaturesCB", "NoRewardPopupsCheckbox",
-	"NoTileRecommendationsCheckbox", "CivilianYieldsCheckbox", "NoBasicHelpCheckbox", "QuickSelectionAdvCheckbox",
-	"ZoomCheck", "PolicyInfo", "AutoUnitCycleCheck", "ScoreListCheck", "MPScoreListCheck", "EnableMapInertiaCheck",
-	"SkipIntroVideoCheck", "AutoUIAssetsCheck", "SmallUIAssetsCheck", "FullscreenCheck", "VSyncCheck", "HDStratCheck",
-	"GPUDecodeCheck", "MinimizeGrayTilesCheck", "FadeShadowsCheck", "CivRibbonCheckbox", "CityRibbonCheckbox",
-	"UnitRibbonCheckbox", "CityAdvisorCheckbox", "AutoCloseCheckbox", "ClockCheckbox", "LekmodUiBannersCheckbox",
-	"LekmodUiTopBarCheckbox", "LekmodUiCityScreenCheckbox", "LekmodUiTechTreeCheckbox", "LekmodUiPlayerListCheckbox",
-	"LekmodUiAircraftCheckbox", "LekmodFlagPromotionsCheckbox", "LekmodImportantNotifsCheckbox", "LekmodBaseUICheckbox",
-	"LekmodPromoHotkeysCheckbox", "LekmodBuildHotkeysCheckbox", "LekmodActionHotkeysCheckbox", "LekmodMuteChatCheckbox",
-	"TurnNotifySteamInviteCheckbox", "TurnNotifyEmailCheckbox", "TurnNotifySmtpTLS", "LekmodHotkeyShowAll"
+	{ "SinglePlayerAutoEndTurnCheckBox", "TXT_KEY_OPSCREEN_SPLAYER_AUTO_END_TURN" },
+	{ "MultiplayerAutoEndTurnCheckbox", "TXT_KEY_OPSCREEN_MULTIPLAYER_AUTO_END_TURN" },
+	{ "SPQuickCombatCheckBox", "TXT_KEY_OPSCREEN_SPLAYER_QUICK_COMBAT" },
+	{ "SPQuickMovementCheckBox", "TXT_KEY_OPSCREEN_SPLAYER_QUICK_MOVEMENT" },
+	{ "MPQuickCombatCheckbox", "TXT_KEY_OPSCREEN_MULTIPLAYER_QUICK_COMBAT" },
+	{ "MPQuickMovementCheckbox", "TXT_KEY_OPSCREEN_MULTIPLAYER_QUICK_MOVEMENT" },
+	{ "RightButtonRebaseCheckbox", "TXT_KEY_RIGHT_BUTTON_REBASE" },
+	{ "AutoWorkersDontReplaceCB", "TXT_KEY_OPSCREEN_AUTO_WORKERS_DONT_REPLACE" },
+	{ "AutoWorkersDontRemoveFeaturesCB", "TXT_KEY_OPSCREEN_AUTO_WORKERS_DONT_REMOVE_FEATURES" },
+	{ "NoRewardPopupsCheckbox", "TXT_KEY_OPSCREEN_NO_REWARD_POPUPS" },
+	{ "NoTileRecommendationsCheckbox", "TXT_KEY_OPSCREEN_NO_TILE_RECOMMENDATIONS" },
+	{ "CivilianYieldsCheckbox", "TXT_KEY_OPSCREEN_CIVILIAN_YIELDS" },
+	{ "NoBasicHelpCheckbox", "TXT_KEY_OPSCREEN_NO_BASIC_HELP" },
+	{ "QuickSelectionAdvCheckbox", "TXT_KEY_OPSCREEN_QUICK_SELECTION_ADVANCE" },
+	{ "ZoomCheck", "TXT_KEY_OPSCREEN_DYNAMIC_CAMERA_ZOOM" },
+	{ "PolicyInfo", "TXT_KEY_OPSCREEN_SHOW_ALL_POLICY_INFO" }, { "AutoUnitCycleCheck", "TXT_KEY_AUTO_UNIT_CYCLE" },
+	{ "ScoreListCheck", "TXT_KEY_OPSCREEN_SCORE_LIST" }, { "MPScoreListCheck", "TXT_KEY_OPSCREEN_MP_SCORE_LIST" },
+	{ "EnableMapInertiaCheck", "TXT_KEY_OPSCREEN_ENABLE_MAP_INERTIA" },
+	{ "SkipIntroVideoCheck", "TXT_KEY_OPSCREEN_SKIP_INTRO_VIDEO" },
+	{ "AutoUIAssetsCheck", "TXT_KEY_OPSCREEN_AUTOSIZE_UI" },
+	{ "SmallUIAssetsCheck", "TXT_KEY_OPSCREEN_USE_SMALL_UI" }, { "FullscreenCheck", "TXT_KEY_OPSCREEN_FULLSCREEN" },
+	{ "VSyncCheck", "TXT_KEY_OPSCREEN_VSYNC" }, { "HDStratCheck", "TXT_KEY_OPSCREEN_HIGH_DETAIL_STRAT_VIEW" },
+	{ "GPUDecodeCheck", "TXT_KEY_OPSCREEN_GPU_TEXTURE_DECODE" },
+	{ "MinimizeGrayTilesCheck", "TXT_KEY_OPSCREEN_MINIMIZE_GRAY_TILES" },
+	{ "FadeShadowsCheck", "TXT_KEY_OPSCREEN_FADE_SHADOWS" },
+	{ "CivRibbonCheckbox", "TXT_KEY_LEKMOD_OPT_EUI_CIV_RIBBON" },
+	{ "CityRibbonCheckbox", "TXT_KEY_LEKMOD_OPT_EUI_CITY_RIBBON" },
+	{ "UnitRibbonCheckbox", "TXT_KEY_LEKMOD_OPT_EUI_UNIT_RIBBON" },
+	{ "CityAdvisorCheckbox", "TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR" },
+	{ "AutoCloseCheckbox", "TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE" },
+	{ "ClockCheckbox", "TXT_KEY_LEKMOD_OPT_EUI_CLOCK" },
+	{ "LekmodUiBannersCheckbox", "TXT_KEY_LEKMOD_OPT_UI_BANNERS" },
+	{ "LekmodUiTopBarCheckbox", "TXT_KEY_LEKMOD_OPT_UI_TOPBAR" },
+	{ "LekmodUiCityScreenCheckbox", "TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN" },
+	{ "LekmodUiTechTreeCheckbox", "TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" },
+	{ "LekmodUiPlayerListCheckbox", "TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" },
+	{ "LekmodUiAircraftCheckbox", "TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" },
+	{ "LekmodFlagPromotionsCheckbox", "TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" },
+	{ "LekmodImportantNotifsCheckbox", "TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS" },
+	{ "LekmodBaseUICheckbox", "TXT_KEY_LEKMOD_OPT_BASE_UI" },
+	{ "LekmodPromoHotkeysCheckbox", "TXT_KEY_LEKMOD_OPT_PROMO_HOTKEYS" },
+	{ "LekmodBuildHotkeysCheckbox", "TXT_KEY_LEKMOD_OPT_BUILD_HOTKEYS" },
+	{ "LekmodActionHotkeysCheckbox", "TXT_KEY_LEKMOD_OPT_ACTION_HOTKEYS" },
+	{ "LekmodMuteChatCheckbox", "TXT_KEY_LEKMOD_OPT_MUTE_CHAT" },
+	{ "TurnNotifySteamInviteCheckbox", "TXT_KEY_OPSCREEN_TURN_NOTIFY_STEAM_INVITE" },
+	{ "TurnNotifyEmailCheckbox", "TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL" },
+	{ "TurnNotifySmtpTLS", "TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_TLS" },
+	{ "LekmodHotkeyShowAll", "TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" }
 }
+g_LekmodOptCheckText = {}   -- checkbox id -> text set by Lua (overrides the key)
 local g_LekmodOptButtons = {
 	"ResetTutorialButton", "ApplyResButton", "ResetAllHotkeysButton", "CancelButton", "DefaultButton", "AcceptButton",
 	"GraphicsChangedOK", "CountYes", "CountNo", "ConfirmResetAllHotkeysYes", "ConfirmResetAllHotkeysNo"
@@ -145,13 +184,23 @@ function LekmodOptTextColor()
 end
 -- A button's text is its text control (GetTextControl; this is what worked on the lists' selected value, 2026-12-18);
 -- a checkbox's text is a button of its own (GetTextButton). Where a control has no text control, the control itself.
-function LekmodColorOptControl( control, kind )
+LEKMOD_OPT_DIM_TAG = "[COLOR:218:206:166:255]"
+function LekmodColorOptControl( control, kind, textKey )
     if control == nil then return end
     local c = LekmodOptTextColor()
-    local target = control
+    local bDim = c == g_LekmodOptColors[1]
     if kind == "check" then
-        pcall( function() target = control:GetTextButton() end )
-    elseif kind == "pull" then
+        -- the checkbox shows what its text button holds; rebuild it from the key, with the colour tag when dim
+        local button = nil
+        pcall( function() button = control:GetTextButton() end )
+        if button ~= nil and textKey ~= nil then
+            local text = g_LekmodOptCheckText[textKey] or Locale.ConvertTextKey( textKey )
+            pcall( function() button:SetText( bDim and ( LEKMOD_OPT_DIM_TAG .. text .. "[ENDCOLOR]" ) or text ) end )
+        end
+        return
+    end
+    local target = control
+    if kind == "pull" then
         pcall( function() target = control:GetButton() end )
     end
     if kind ~= "label" then
@@ -162,21 +211,11 @@ function LekmodColorOptControl( control, kind )
         end
     end
     pcall( function() target:SetColor( c, 0 ) end )
-    -- Labels and checkbox texts ignored SetColor in game (2026-12-18; only list entries took it), so their text
-    -- also gets a colour tag, which the game always honours.
-    if kind == "check" then
-        -- the checkbox draws the text its text button holds (base code sets it with GetTextButton():SetText),
-        -- so read the text wherever it can be read and write it back through the text button
-        local button = nil
-        pcall( function() button = control:GetTextButton() end )
-        if button ~= nil then
-            LekmodRetagOptText( button, c == g_LekmodOptColors[1], target )
-        end
-    elseif kind == "label" or kind == "button" then
-        LekmodRetagOptText( target, c == g_LekmodOptColors[1] )
+    -- labels ignored SetColor in game (2026-12-18; only list entries took it), so their text also gets a colour tag
+    if kind == "label" or kind == "button" then
+        LekmodRetagOptText( target, bDim )
     end
 end
-local LEKMOD_OPT_DIM_TAG = "[COLOR:218:206:166:255]"
 function LekmodRetagOptText( control, bDim, reader )
     local ok, text = pcall( function() return control:GetText() end )
     if ( not ok or type( text ) ~= "string" or text == "" ) and reader ~= nil and reader ~= control then
@@ -212,7 +251,7 @@ function LekmodApplyOptTextColor()
     for _, button in ipairs( g_LekmodOptEntries ) do LekmodColorOptControl( button, "button" ) end
     for _, control in ipairs( g_LekmodOptRowLabels ) do LekmodColorOptControl( control, "label" ) end
     for _, id in ipairs( g_LekmodOptLabels ) do LekmodColorOptControl( Controls[id], "label" ) end
-    for _, id in ipairs( g_LekmodOptChecks ) do LekmodColorOptControl( Controls[id], "check" ) end
+    for _, c in ipairs( g_LekmodOptChecks ) do LekmodColorOptControl( Controls[c[1]], "check", c[2] ) end
     for _, id in ipairs( g_LekmodOptButtons ) do LekmodColorOptControl( Controls[id], "button" ) end
     for _, id in ipairs( g_LekmodOptPullDowns ) do LekmodColorOptControl( Controls[id], "pull" ) end
 end
@@ -739,6 +778,9 @@ function OnCategory( which )
     Controls.MultiplayerPanel:SetHide( which ~= 5 );
     -- NEW
     Controls.HotkeysPanel:SetHide( which ~= 6 );
+    if which == 6 and LekmodRefreshHotkeyNames ~= nil then
+        LekmodRefreshHotkeyNames();
+    end
     Controls.LekmodPanel:SetHide( which ~= 7 );
     if which == 7 and Controls.LekmodInterfaceScroll ~= nil then
         -- LEKMOD: the interface column scrolls when its settings don't fit the panel
@@ -2874,6 +2916,9 @@ function LekmodHotkeyRestoreRows()
             entry.Root:SetHide( LekmodHotkeyRowHidden( entry ) );
         end
         local stack = g_StackStacks[cat];
+        if stack.LekmodObscureHeader ~= nil then
+            stack.LekmodObscureHeader.Root:SetHide( not g_LekmodShowAllHotkeys or ( stack.LekmodObscureCount or 0 ) == 0 );
+        end
         stack.CategoryStack2:CalculateSize();
         stack.CategoryStack2:ReprocessAnchoring();
         stack.Root:SetSizeY( stack.CategoryStack2:GetSizeY() );
@@ -2896,6 +2941,9 @@ function LekmodHotkeySearch()
             bAny = bAny or bShow;
         end
         local stack = g_StackStacks[cat];
+        if stack.LekmodObscureHeader ~= nil then
+            stack.LekmodObscureHeader.Root:SetHide( true );
+        end
         stack.CategoryStack2:CalculateSize();
         stack.CategoryStack2:ReprocessAnchoring();
         stack.Root:SetSizeY( stack.CategoryStack2:GetSizeY() );
@@ -2921,6 +2969,7 @@ function OnCategoryButtonClick( Cat, bFromSearch )
         LekmodHotkeyRestoreRows();
     end
     g_LekmodSelectedHotkeyCat = Cat;
+    LekmodUpdateShowAllText();
     for cat, stack in pairs( g_StackStacks ) do
         stack.Root:SetHide( cat ~= Cat );
     end
@@ -3077,6 +3126,7 @@ local g_LekmodHotkeyRemoved = {
     CONTROL_SELECTYUNITTYPE = true, CONTROL_SELECTYUNITALL = true, CONTROL_NEXTUNIT = true, CONTROL_PREVUNIT = true,
     CONTROL_SELECT_HEALTHY = true, INTERFACEMODE_MOVE_TO_TYPE = true, INTERFACEMODE_MOVE_TO_ALL = true,
     MISSION_LEAD = true, MISSION_DIE_ANIMATION = true, MISSION_RANGE_ATTACK = true,
+    MISSION_RETRAIN = true,   -- Retrain is switched off (user, 2026-12-18)
 };
 local g_LekmodHotkeyObscure = {
     INTERFACEMODE_ROUTE_TO = true, COMMAND_GIFT = true, MISSION_ALERT = true,
@@ -3136,6 +3186,161 @@ function LekmodHotkeyUpdateTwins( Cat, Id, key, bCtrl, bAlt, bShift )
                 WriteHotkeyRow( storeName, Cat, twin, key, bCtrl, bAlt, bShift, 0, actionType );
             end
         end
+    end
+end
+-- LEKMOD (user, 2026-12-18): order of the rows. Small categories follow these lists (common actions first; the screens
+-- in the order of their F keys); builds go by the column of their tech, promotions by when they become available (as in
+-- the unit panel). Rows not listed come after the listed ones; rarely used rows always come last.
+local g_LekmodHotkeyOrder = {
+    Controls = {
+        "CONTROL_ENDTURN", "CONTROL_CYCLEUNIT", "CONTROL_CYCLEUNIT_ALT", "CONTROL_LASTUNIT", "CONTROL_CYCLEWORKER",
+        "CONTROL_CENTERONSELECTION", "CONTROL_NEXTCITY", "CONTROL_PREVCITY",
+        "CONTROL_CIVILOPEDIA", "CONTROL_DOMESTIC_SCREEN", "CONTROL_MILITARY_SCREEN", "CONTROL_FOREIGN_SCREEN",
+        "CONTROL_POLICIES_SCREEN", "CONTROL_TECH_CHOOSER", "CONTROL_TURN_LOG", "CONTROL_VICTORY_SCREEN", "CONTROL_INFO",
+        "CONTROL_TOGGLE_STRATEGIC_VIEW", "CONTROL_ESPIONAGE_OVERVIEW", "CONTROL_RELIGION_OVERVIEW",
+        "CONTROL_YIELDS", "CONTROL_RESOURCE_ALL", "CONTROL_TOGGLE_HEX_GRID", "CONTROL_CAMERA_MOVE_IN",
+        "CONTROL_CAMERA_MOVE_OUT", "CONTROL_TOGGLE_CHAT", "CONTROL_QUICK_SAVE",
+        "CONTROL_ENDTURN_ALT", "CONTROL_FORCEENDTURN", "CONTROL_SELECTCITY", "CONTROL_SELECTCAPITAL", "CONTROL_AUTOMOVES",
+        "CONTROL_UNIT_ICONS", "CONTROL_SCORES", "CONTROL_ADVISOR_COUNSEL", "CONTROL_PING",
+        "CONTROL_CAMERA_MOVE_LEFT", "CONTROL_CAMERA_MOVE_RIGHT", "CONTROL_CAMERA_MOVE_FORWARD", "CONTROL_CAMERA_MOVE_BACK",
+        "CONTROL_CAMERA_MOVE_IN_ALT", "CONTROL_CAMERA_MOVE_OUT_ALT", "CONTROL_SAVE_NORMAL", "CONTROL_QUICK_LOAD",
+        "CONTROL_SAVE_GROUP", "CONTROL_LOAD_GAME", "CONTROL_OPTIONS_SCREEN", "CONTROL_RETIRE",
+    },
+    InterfaceModes = {
+        "INTERFACEMODE_MOVE_TO", "INTERFACEMODE_ATTACK", "INTERFACEMODE_RANGE_ATTACK", "INTERFACEMODE_CITY_RANGE_ATTACK",
+        "INTERFACEMODE_EMBARK", "INTERFACEMODE_DISEMBARK", "INTERFACEMODE_AIRSTRIKE", "INTERFACEMODE_AIR_SWEEP",
+        "INTERFACEMODE_REBASE", "INTERFACEMODE_AIRLIFT", "INTERFACEMODE_PARADROP", "INTERFACEMODE_NUKE",
+        "INTERFACEMODE_ROUTE_TO",
+    },
+    Commands = {
+        "COMMAND_WAKE", "COMMAND_CANCEL", "COMMAND_STOP_AUTOMATION", "COMMAND_UPGRADE", "COMMAND_DELETE", "COMMAND_GIFT",
+    },
+    Missions = {
+        "MISSION_SKIP", "MISSION_SLEEP", "MISSION_FORTIFY", "MISSION_HEAL", "MISSION_GARRISON",
+        "MISSION_SET_UP_FOR_RANGED_ATTACK", "MISSION_AIRPATROL", "MISSION_PILLAGE", "MISSION_FOUND",
+        "MISSION_DISCOVER", "MISSION_HURRY", "MISSION_TRADE", "MISSION_CULTURE_BOMB", "MISSION_GOLDEN_AGE",
+        "MISSION_CREATE_GREAT_WORK", "MISSION_ONE_SHOT_TOURISM", "MISSION_GIVE_POLICIES", "MISSION_REPAIR_FLEET",
+        "MISSION_CHANGE_ADMIRAL_PORT", "MISSION_SPACESHIP", "MISSION_BUY_CITY_STATE",
+        "MISSION_FOUND_RELIGION", "MISSION_SPREAD_RELIGION", "MISSION_ENHANCE_RELIGION", "MISSION_REMOVE_HERESY",
+        "MISSION_LEKMOD_BLESS", "MISSION_LEKMOD_RETIRE",
+        "MISSION_ESTABLISH_TRADE_ROUTE", "MISSION_PLUNDER_TRADE_ROUTE", "MISSION_CHANGE_TRADE_UNIT_HOME_CITY",
+        "MISSION_SELL_EXOTIC_GOODS", "MISSION_ALERT",
+    },
+    Automates = { "AUTOMATE_EXPLORE", "AUTOMATE_BUILD" },
+};
+-- a promotion's line: Drill I, II and III are PROMOTION_DRILL_1/_2/_3 (as in the unit panel)
+function LekmodHotkeyPromotionLine( promoType )
+    local line = string.gsub( promoType, "_%d+$", "" );
+    line = string.gsub( line, "_[IV]+$", "" );
+    return line;
+end
+local function LekmodPromotionLineOrder()
+    local prereqs = {};
+    pcall( function()
+        for row in GameInfo.UnitPromotions_PromotionPrereqOrs() do
+            prereqs[row.PromotionType] = prereqs[row.PromotionType] or {};
+            table.insert( prereqs[row.PromotionType], row.PrerequisitePromotion );
+        end
+    end );
+    local depth, visiting = {}, {};
+    local function Depth( promoType )
+        if depth[promoType] ~= nil then return depth[promoType]; end
+        if visiting[promoType] then return 0; end
+        visiting[promoType] = true;
+        local d = 0;
+        if prereqs[promoType] ~= nil then
+            d = nil;
+            for _, pre in ipairs( prereqs[promoType] ) do
+                local dp = Depth( pre ) + 1;
+                if d == nil or dp < d then d = dp; end
+            end
+        end
+        visiting[promoType] = nil;
+        depth[promoType] = d or 0;
+        return depth[promoType];
+    end
+    local lineDepth, lineID = {}, {};
+    for promo in GameInfo.UnitPromotions() do
+        local line = LekmodHotkeyPromotionLine( promo.Type );
+        local d = Depth( promo.Type );
+        if lineDepth[line] == nil or d < lineDepth[line] then lineDepth[line] = d; end
+        if lineID[line] == nil or promo.ID < lineID[line] then lineID[line] = promo.ID; end
+    end
+    return lineDepth, lineID;
+end
+function LekmodSortHotkeyIds( it, data, ids )
+    local rank = {};
+    for n, t in ipairs( g_LekmodHotkeyOrder[it] or {} ) do
+        rank[t] = n;
+    end
+    local lineDepth, lineID;
+    if it == 'UnitPromotions' then
+        lineDepth, lineID = LekmodPromotionLineOrder();
+    end
+    local key = {};
+    for _, i in ipairs( ids ) do
+        local row = data[i];
+        local k2, k3 = 0, 0;
+        if g_LekmodHotkeyOrder[it] ~= nil then
+            k2 = rank[row.Type] or 10000;
+        elseif it == 'Builds' then
+            local tech = row.PrereqTech and GameInfo.Technologies[row.PrereqTech];
+            k2 = tech and tech.GridX or -1;
+        elseif it == 'UnitPromotions' then
+            local line = LekmodHotkeyPromotionLine( row.Type );
+            k2, k3 = lineDepth[line] or 0, lineID[line] or i;
+        end
+        key[i] = { g_LekmodHotkeyObscure[row.Type] and 1 or 0, k2, k3, i };
+    end
+    table.sort( ids, function( a, b )
+        local x, y = key[a], key[b];
+        for n = 1, 4 do
+            if x[n] ~= y[n] then return x[n] < y[n]; end
+        end
+        return false;
+    end );
+end
+-- one row for a whole promotion line: "Drill I-III", "Siege I-III (Air)", "Medic I-II"
+function LekmodHotkeyLineName( first, last )
+    local num, lastRest = string.match( last, " ([IV]+)(%s*%(.*%))$" );
+    if num == nil then
+        num = string.match( last, " ([IV]+)$" );
+    end
+    local stem, rest = string.match( first, "^(.-) I(%s*%(.*%))$" );
+    if stem == nil then
+        stem = string.match( first, "^(.-) I$" );
+        rest = "";
+    end
+    if num ~= nil and stem ~= nil then
+        return stem .. " I-" .. num .. rest;
+    end
+    if num ~= nil and ( string.match( last, "^(.-) [IV]+$" ) == first ) then
+        return first .. " I-" .. num;
+    end
+    return first .. " - " .. last;
+end
+-- "Show all (+5)": how many rarely used rows the selected category has
+function LekmodUpdateShowAllText()
+    local stack = g_StackStacks[g_LekmodSelectedHotkeyCat or -1];
+    local n = stack and stack.LekmodObscureCount or 0;
+    local text = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" );
+    if n > 0 then
+        text = text .. " (+" .. n .. ")";
+    end
+    g_LekmodOptCheckText["TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL"] = text;
+    LekmodColorOptControl( Controls.LekmodHotkeyShowAll, "check", "TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" );
+end
+-- names that depend on other settings: Rebase Mode "(or right-click)" while right-click rebasing is on
+function LekmodRefreshHotkeyNames()
+    local mode = GameInfo.InterfaceModes["INTERFACEMODE_REBASE"];
+    local entry = mode and g_StackChildren[0] and g_StackChildren[0][mode.ID];
+    if entry ~= nil then
+        local text = Locale.ConvertTextKey( mode.Description );
+        if Controls.RightButtonRebaseCheckbox:IsChecked() then
+            text = text .. " " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_OR_RIGHT_CLICK" );
+        end
+        entry.HotkeyDescriptionLabel:SetText( text );
+        LekmodColorOptControl( entry.HotkeyDescriptionLabel, "label" );
     end
 end
 function LekmodHotkeyShowAll( bChecked )
@@ -3249,16 +3454,35 @@ function BuildHotkeyManagerControls()
             g_StackStacks[cat] = catStackInstance;
             g_StackChildren[cat] = {};
     
-            local i = 0;
-            local scanRange = 0;
             local data = GameInfo[it];
-            local buildNames = {};   -- LEKMOD: build name -> the row that shows it
-    
+            -- LEKMOD (user, 2026-12-18): the rows in a set order (LekmodSortHotkeyIds), rarely used ones last under a
+            -- faint header that shows with "Show all"
+            local ids = {};
+            local scan, scanRange = 0, 0;
             while (scanRange < 15) do
-                if data[i] == nil then
+                if data[scan] == nil then
                     scanRange = scanRange + 1;
                 else
                     scanRange = 0;
+                    table.insert( ids, scan );
+                end
+                scan = scan + 1;
+            end
+            LekmodSortHotkeyIds( it, data, ids );
+            local groups = {};   -- LEKMOD: build name / promotion line -> the row that shows it
+            catStackInstance.LekmodObscureCount = 0;
+
+            for _, i in ipairs( ids ) do
+                    local bRemoved = g_LekmodHotkeyRemoved[data[i].Type] == true
+                        or (it ~= 'Builds' and it ~= 'Controls' and it ~= 'UnitPromotions' and data[i].Visible == false)
+                        or (it == 'UnitPromotions' and not LekmodIsPickablePromotion( data[i] ));
+                    local bObscure = not bRemoved and g_LekmodHotkeyObscure[data[i].Type] == true;
+                    if bObscure and catStackInstance.LekmodObscureHeader == nil then
+                        local header = {};
+                        ContextPtr:BuildInstanceForControl( "LekmodHotkeyObscureHeader", header, catStackInstance.CategoryStack2 );
+                        header.Root:SetHide( true );
+                        catStackInstance.LekmodObscureHeader = header;
+                    end
                     local HK = GetHotkey(cat, i);
 
                     instance = {};
@@ -3319,37 +3543,46 @@ function BuildHotkeyManagerControls()
                     g_StackChildren[cat][i] = instance;
                     -- LEKMOD: what the search box looks at
                     instance.LekmodSearch = Locale.ToLower( Locale.ConvertTextKey( LekmodHotkeyNameKey( data[i] ) ) );
-                    instance.LekmodObscure = g_LekmodHotkeyObscure[data[i].Type] == true;
-                    -- a build whose name an earlier build already has: hidden, it follows that row
-                    if it == 'Builds' then
-                        local name = Locale.ConvertTextKey( data[i].Description or '' );
-                        local main = name ~= '' and buildNames[name] or nil;
-                        if main ~= nil then
-                            instance.Root:SetHide(true);
-                            instance.LekmodHidden = true;
-                            g_StackChildren[cat][main].LekmodTwins = g_StackChildren[cat][main].LekmodTwins or {};
-                            table.insert( g_StackChildren[cat][main].LekmodTwins, i );
-                        elseif name ~= '' then
-                            buildNames[name] = i;
+                    instance.LekmodObscure = bObscure;
+                    instance.LekmodHidden = bRemoved or nil;
+                    -- copies: a build whose name an earlier row has, or a later level of a promotion line (Drill II and
+                    -- III follow Drill I; a line's levels are never available together), is hidden and follows that row
+                    local groupKey = nil;
+                    if not bRemoved then
+                        if it == 'Builds' then
+                            local name = Locale.ConvertTextKey( data[i].Description or '' );
+                            if name ~= '' then
+                                groupKey = name;
+                            end
+                        elseif it == 'UnitPromotions' then
+                            groupKey = LekmodHotkeyPromotionLine( data[i].Type );
                         end
                     end
-                    if g_LekmodHotkeyRemoved[data[i].Type] then
-                        instance.Root:SetHide(true);
+                    local main = groupKey and groups[groupKey];
+                    if main ~= nil then
                         instance.LekmodHidden = true;
-                    elseif instance.LekmodObscure then
-                        instance.Root:SetHide(true);
+                        local m = g_StackChildren[cat][main];
+                        m.LekmodTwins = m.LekmodTwins or {};
+                        table.insert( m.LekmodTwins, i );
+                        m.LekmodSearch = m.LekmodSearch .. " " .. instance.LekmodSearch;
+                    elseif groupKey ~= nil then
+                        groups[groupKey] = i;
                     end
-
-                    -- exclude invisible (internal) actions
-                    -- exclude embedded promotions
-                    -- it seems all promotions from 'ABILITY_ATLAS' are embedded as well.
-                    if (g_bShowInvalidActions == 0) and ((it ~= 'Builds' and it ~= 'Controls' and it ~= 'UnitPromotions' and data[i].Visible == false) or (it == 'UnitPromotions' and not LekmodIsPickablePromotion( data[i] ))) then
-                        instance.Root:SetHide(true);
-                        instance.LekmodHidden = true;
+                    if bObscure and instance.LekmodHidden ~= true then
+                        catStackInstance.LekmodObscureCount = catStackInstance.LekmodObscureCount + 1;
+                    end
+                    instance.Root:SetHide( LekmodHotkeyRowHidden( instance ) );
+            end
+            -- a promotion line's row is named after the whole line
+            if it == 'UnitPromotions' then
+                for id, entry in pairs( g_StackChildren[cat] ) do
+                    if entry.LekmodTwins ~= nil then
+                        local last = entry.LekmodTwins[#entry.LekmodTwins];
+                        entry.HotkeyDescriptionLabel:SetText( LekmodHotkeyLineName( Locale.ConvertTextKey( data[id].Description or '' ), Locale.ConvertTextKey( data[last].Description or '' ) ) );
+                        LekmodColorOptControl( entry.HotkeyDescriptionLabel, "label" );
                     end
                 end
-                i = i + 1;
-            end;
+            end
             catStackInstance.CategoryStack2:CalculateSize();
             catStackInstance.CategoryStack2:ReprocessAnchoring();
             catStackInstance.Root:SetSizeY(catStackInstance.CategoryStack2:GetSizeY());
@@ -3379,6 +3612,7 @@ function BuildHotkeyManagerControls()
         end
     end
     Controls.LekmodHotkeyShowAll:RegisterCheckHandler( LekmodHotkeyShowAll );
+    LekmodRefreshHotkeyNames();
     if g_LekmodFirstHotkeyCat ~= nil then
         OnCategoryButtonClick( g_LekmodFirstHotkeyCat );
     end
