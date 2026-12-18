@@ -10019,6 +10019,12 @@ void CvPlayer::LekmodChooseRuinOffer(int iPlotIndex, GoodyTypes eGoody)
 	int iRecord = LekmodFindPendingRuin(iPlotIndex);
 	if (iRecord < 0)
 		return;
+	// the popup's X (user, 2026-12-18): the player declines every offer and gets nothing
+	if (eGoody == NO_GOODY)
+	{
+		m_aiLekmodPendingRuins.erase(m_aiLekmodPendingRuins.begin() + iRecord, m_aiLekmodPendingRuins.begin() + iRecord + 3 + 4 * m_aiLekmodPendingRuins[iRecord + 2]);
+		return;
+	}
 	for (int iOffer = 0; iOffer < m_aiLekmodPendingRuins[iRecord + 2]; iOffer++)
 	{
 		if (m_aiLekmodPendingRuins[iRecord + 3 + 4 * iOffer] == eGoody)

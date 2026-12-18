@@ -149066,6 +149066,21 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET">
 			<Text>Lekmod preset</Text>
 		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_RUIN_DECLINE_TT">
+			<Text>Leave the ruin without a reward.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_RUIN_DECLINE_CONFIRM">
+			<Text>Leave this ruin without a reward?[NEWLINE]The ruin is gone either way.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_RUIN_DECLINE_YES">
+			<Text>Take nothing</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_RUIN_DECLINE_NO">
+			<Text>Back to the choice</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_RESET_TT">
+			<Text>Sets every hotkey back to the game's default keys (the base game's set, not the Lekmod preset).[NEWLINE]Keys you set yourself are lost.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET_TT">
 			<Text>Replaces all your hotkeys with Lekmod's recommended set.</Text>
 		</Row>

@@ -66,6 +66,7 @@ function DisplayPopup(playerID, classType, numberOfFreeItems)
 	-- Title and text on top (82), the offers, the OK button below (77)
 	Controls.MainGrid:SetSizeY(82 + Controls.ItemStack:GetSizeY() + 77);
 
+	LekmodShowDecline( false );
 	if(count > 0) then
 		g_NumberOfFreeItems = 1;
 		Controls.ConfirmButton:SetDisabled(true);
@@ -80,6 +81,29 @@ function DisplayPopup(playerID, classType, numberOfFreeItems)
 	end);
 end
 
+
+-- LEKMOD (user, 2026-12-18): the X leaves the ruin without a reward, after a confirmation in place of the offers
+function LekmodShowDecline( bShow )
+	Controls.OfferStack:SetHide( bShow );
+	Controls.OkBox:SetHide( bShow );
+	Controls.DeclineButton:SetHide( bShow );
+	Controls.DeclineStack:SetHide( not bShow );
+	if bShow then
+		Controls.DeclineButtons:CalculateSize();
+		Controls.DeclineStack:CalculateSize();
+		Controls.DeclineStack:ReprocessAnchoring();
+	end
+end
+Controls.DeclineButton:RegisterCallback( Mouse.eLClick, function() LekmodShowDecline( true ); end );
+Controls.DeclineNo:RegisterCallback( Mouse.eLClick, function() LekmodShowDecline( false ); end );
+Controls.DeclineYes:RegisterCallback( Mouse.eLClick, function()
+	if pPlayer ~= nil and pPlot ~= nil then
+		local iUnitID = (pUnit ~= nil) and pUnit:GetID() or -1;
+		Network.SendGoodyChoice( pPlayer:GetID(), pPlot:GetX(), pPlot:GetY(), -1, iUnitID );   -- -1 = no reward
+	end
+	LekmodShowDecline( false );
+	ContextPtr:SetHide( true );
+end );
 
 function OnPopup( popupInfo )
 	if( popupInfo.Type == ButtonPopupTypes.BUTTONPOPUP_CHOOSE_GOODY_HUT_REWARD and ContextPtr:IsHidden() == true ) then
