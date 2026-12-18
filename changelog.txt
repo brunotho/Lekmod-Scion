@@ -3254,7 +3254,7 @@ CULTURAL CITY-STATES: ONE GREAT WORK (MINOR_CIV_TRAIT_CULTURED)
 ---------------------------------------------------------------
 Tags: tourism, city-states
 Patch: 1
-- Added: each Cultured City-State owns 1 Great Work; from the Medieval Era you can buy it in the City-State screen for 150 Gold per era of yours (Medieval: 450) or get it by capturing the City-State or acquiring it (Austria's Diplomatic Marriage, Venice's Great Merchant) while you have a free Great Work slot; once it is taken it is gone
+- Added: each Cultured City-State owns 1 Great Work; from the Medieval Era you can buy it in the City-State screen for 150 Gold per era of yours (Medieval: 450; not while its city is damaged) or get it by capturing the City-State or acquiring it (Austria's Diplomatic Marriage, Venice's Great Merchant) while you have a free Great Work slot; once it is taken it is gone
 - Dev: the City-State tooltip, the City-State screen (a Great Work symbol next to its type, shown while it still has the work) and its Civilopedia page explain it
 - DLL: LEKMOD_CULTURED_CS_CAPTURE_GREAT_WORK (reuses DoGreatWorkFromCityConquer); LEKMOD_CS_BUYOUT_GREAT_WORK (2026-12-17) gives it in CvMinorCivAI::DoAcquire on the same terms, notification TXT_KEY_LEKMOD_GREAT_WORK_FROM_ACQUIRE; CvMinorCivAI::LekmodGetGreatWorkBuyState / LekmodDoBuyGreatWork / LekmodSetGreatWorkSold (saved m_iLekmodGreatWorkSold, appended to the City-State save data), network code -25, Lua Player:LekmodGetGreatWorkBuyState(iMajor) (4 = gone) / LekmodGetGreatWorkPrice(iMajor); define LEKMOD_CS_GREAT_WORK_GOLD_PER_ERA 150 (200 until New Specs 2026-12-18)
 

@@ -677,7 +677,7 @@ function OnDisplay()
 	-- LEKMOD: Cultured City-States sell their great work once, from the Medieval Era (150 Gold per era of the buyer)
 	if (Controls.LekmodGreatWorkButton ~= nil) then
 		local iGWState = (pPlayer.LekmodGetGreatWorkBuyState ~= nil) and pPlayer:LekmodGetGreatWorkBuyState(iActivePlayer) or -1;
-		local bShowGW = (iGWState >= 0 and iGWState <= 3);
+		local bShowGW = ((iGWState >= 0 and iGWState <= 3) or iGWState == 6);	-- 6: the city is damaged
 		Controls.LekmodGreatWorkButton:SetHide(not bShowGW);
 		if bShowGW then
 			local iGWPrice = pPlayer:LekmodGetGreatWorkPrice(iActivePlayer);

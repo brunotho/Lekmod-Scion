@@ -23538,7 +23538,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_CULTURED_HEADING3_BODY"> 
-			<Text>A Cultured City-State gives [ICON_CULTURE] Culture per turn to its Friends and its Ally.[NEWLINE]The amount depends on your current era.[NEWLINE][NEWLINE]As Allies:[NEWLINE]Ancient: 4 (Friends: 2)[NEWLINE]Classical: 8 (Friends: 4)[NEWLINE]Medieval: 12 (Friends: 6)[NEWLINE]Renaissance: 16 (Friends: 8)[NEWLINE]Industrial: 20 (Friends: 10)[NEWLINE]Modern: 24 (Friends: 12)[NEWLINE]Atomic: 28 (Friends: 14)[NEWLINE]Information: 32 (Friends: 16)[NEWLINE][NEWLINE]Each Cultured City-State owns 1 [ICON_GREAT_WORK] Great Work. From the Medieval Era you can get it in one of three ways:[NEWLINE]Buy it in the City-State screen for 150 [ICON_GOLD] Gold per era of yours (Medieval: 450).[NEWLINE]Capture the City-State while you have a free Great Work slot.[NEWLINE]Acquire the City-State (Austria's Diplomatic Marriage, Venice's Great Merchant) while you have a free Great Work slot.[NEWLINE][NEWLINE]Once it is taken in any of these ways, it is gone. Its symbol next to the City-State's type disappears.</Text>
+			<Text>A Cultured City-State gives [ICON_CULTURE] Culture per turn to its Friends and its Ally.[NEWLINE]The amount depends on your current era.[NEWLINE][NEWLINE]As Allies:[NEWLINE]Ancient: 4 (Friends: 2)[NEWLINE]Classical: 8 (Friends: 4)[NEWLINE]Medieval: 12 (Friends: 6)[NEWLINE]Renaissance: 16 (Friends: 8)[NEWLINE]Industrial: 20 (Friends: 10)[NEWLINE]Modern: 24 (Friends: 12)[NEWLINE]Atomic: 28 (Friends: 14)[NEWLINE]Information: 32 (Friends: 16)[NEWLINE][NEWLINE]Each Cultured City-State owns 1 [ICON_GREAT_WORK] Great Work. From the Medieval Era you can get it in one of three ways:[NEWLINE]Buy it in the City-State screen for 150 [ICON_GOLD] Gold per era of yours (Medieval: 450), while the City-State's city is undamaged.[NEWLINE]Capture the City-State while you have a free Great Work slot.[NEWLINE]Acquire the City-State (Austria's Diplomatic Marriage, Venice's Great Merchant) while you have a free Great Work slot.[NEWLINE][NEWLINE]Once it is taken in any of these ways, it is gone. Its symbol next to the City-State's type disappears.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_CULTURED_HEADING3_TITLE"> 
 			<Text>
@@ -147862,6 +147862,9 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_CS_BUY_GREAT_WORK_NO_3">
 			<Text>Not enough Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LEKMOD_CS_BUY_GREAT_WORK_NO_6">
+			<Text>Not while the City-State's city is damaged.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_PROMO_HOTKEYS">
 			<Text>Show hotkeys on the promotion buttons</Text>

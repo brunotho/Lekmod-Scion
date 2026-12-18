@@ -2611,7 +2611,8 @@ int CvMinorCivAI::LekmodGetGreatWorkPrice(PlayerTypes eMajor) const
 		return 0;
 	return LEKMOD_CS_GREAT_WORK_GOLD_PER_ERA * ((int)GET_PLAYER(eMajor).GetCurrentEra() + 1);
 }
-/// -1 not offered (not Cultured), 0 can buy, 1 before the Medieval Era, 2 no free Great Work slot, 3 not enough Gold, 4 already sold, 5 at war
+/// -1 not offered (not Cultured), 0 can buy, 1 before the Medieval Era, 2 no free Great Work slot, 3 not enough Gold, 4 already sold, 5 at war,
+/// 6 the City-State's city is damaged (user, 2026-12-18: no buying it out from under an attack)
 int CvMinorCivAI::LekmodGetGreatWorkBuyState(PlayerTypes eMajor) const
 {
 	if (GetTrait() != MINOR_CIV_TRAIT_CULTURED || eMajor == NO_PLAYER || eMajor >= MAX_MAJOR_CIVS)
@@ -2623,6 +2624,11 @@ int CvMinorCivAI::LekmodGetGreatWorkBuyState(PlayerTypes eMajor) const
 		return 5;
 	if (kMajor.GetCurrentEra() < (EraTypes)GC.getInfoTypeForString("ERA_MEDIEVAL", true))
 		return 1;
+	{
+		CvCity* pMinorCapital = m_pPlayer->getCapitalCity();
+		if (pMinorCapital != NULL && pMinorCapital->getDamage() > 0)
+			return 6;
+	}
 	if (kMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_ART_ARTIFACT()) <= 0
 		&& kMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_LITERATURE()) <= 0
 		&& kMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_MUSIC()) <= 0)
