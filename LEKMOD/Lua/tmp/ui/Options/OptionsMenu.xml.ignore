@@ -619,6 +619,8 @@
 			</Box>
 			<Button ID="HotkeyEditButton" Anchor="L,C" Size="154,24" ConsumeMouse="1">
 				<Label ID="HotkeyEditFrontLabel" Size="150,18" Anchor="C,C" Font="TwCenMT16" />
+				<!-- LEKMOD: small red bar = another action uses the same key (its tooltip lists them) -->
+				<Box ID="LekmodConflictMark" Anchor="R,C" Offset="4,0" Size="4,14" Color="220,60,60,255" Hidden="1" />
 			</Button>
 			<Image ID="HotkeyDescriptionIcon" Offset="153,0" Anchor="L,C" Size="45,45" />
 			<Image ID="HotkeyDescriptionIcon32" Offset="160,0" Anchor="L,C" Size="32,32" Hidden="1" />

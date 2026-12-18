@@ -162,6 +162,26 @@ function LekmodColorOptControl( control, kind )
         end
     end
     pcall( function() target:SetColor( c, 0 ) end )
+    -- Labels and checkbox texts ignored SetColor in game (2026-12-18; only list entries took it), so their text
+    -- also gets a colour tag, which the game always honours.
+    if kind == "label" or kind == "check" or kind == "button" then
+        LekmodRetagOptText( target, c == g_LekmodOptColors[1] )
+    end
+end
+local LEKMOD_OPT_DIM_TAG = "[COLOR:218:206:166:255]"
+function LekmodRetagOptText( control, bDim )
+    local ok, text = pcall( function() return control:GetText() end )
+    if not ok or type( text ) ~= "string" or text == "" then
+        return
+    end
+    local plain = text
+    if string.sub( plain, 1, #LEKMOD_OPT_DIM_TAG ) == LEKMOD_OPT_DIM_TAG and string.sub( plain, -10 ) == "[ENDCOLOR]" then
+        plain = string.sub( plain, #LEKMOD_OPT_DIM_TAG + 1, -11 )
+    end
+    local new = bDim and ( LEKMOD_OPT_DIM_TAG .. plain .. "[ENDCOLOR]" ) or plain
+    if new ~= text then
+        pcall( function() control:SetText( new ) end )
+    end
 end
 g_LekmodOptEntries = {}   -- the entries of the lists, added as they are built
 function LekmodAddOptEntry( button )
@@ -3092,11 +3112,12 @@ function LekmodMarkHotkeyConflicts()
                         bConflict = bConflict or item.strong or other.strong;
                     end
                 end
+                -- LEKMOD (user, 2026-12-18): the key text stays white; a small red bar at the box's right end marks it
+                item.entry.HotkeyEditFrontLabel:SetText( item.entry.LekmodKeyText );
+                item.entry.LekmodConflictMark:SetHide( not bConflict );
                 if bConflict then
-                    item.entry.HotkeyEditFrontLabel:SetText( "[COLOR_NEGATIVE_TEXT]" .. item.entry.LekmodKeyText .. "[ENDCOLOR]" );
                     item.entry.HotkeyEditButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_CONFLICT" ) .. "[NEWLINE]" .. table.concat( others, "[NEWLINE]" ) );
                 else
-                    item.entry.HotkeyEditFrontLabel:SetText( item.entry.LekmodKeyText );
                     item.entry.HotkeyEditButton:SetToolTipString( nil );
                 end
             end
@@ -3106,6 +3127,7 @@ function LekmodMarkHotkeyConflicts()
         for id, entry in pairs( list ) do
             if entry.LekmodKeySeq == nil then
                 entry.HotkeyEditButton:SetToolTipString( nil );
+                entry.LekmodConflictMark:SetHide( true );
             end
         end
     end
@@ -3121,8 +3143,8 @@ function BuildHotkeyManagerControls()
             local instance = {};
             -- LEKMOD: the category is a button in the left column (was a header in the list that folded open)
             ContextPtr:BuildInstanceForControl("LekmodHotkeyCatEntry", instance, Controls.LekmodHotkeyCatStack);
-            LekmodAddOptRowLabel( instance.Text );
             instance.Text:LocalizeAndSetText("TXT_KEY_ACTIONTYPE_" .. Locale.ToUpper(Categories[cat]))
+            LekmodAddOptRowLabel( instance.Text );
             instance.Button:SetVoid1(cat);
             instance.Button:RegisterCallback(Mouse.eLClick, OnCategoryButtonClick);
             g_LekmodHotkeyCatButtons[cat] = instance;
@@ -3148,9 +3170,9 @@ function BuildHotkeyManagerControls()
 
                     instance = {};
                     ContextPtr:BuildInstanceForControl("KeyEntry", instance, catStackInstance.CategoryStack2);
-                    LekmodAddOptRowLabel( instance.HotkeyDescriptionLabel );
 
                     instance.HotkeyDescriptionLabel:LocalizeAndSetText(data[i].Description or data[i].Type or '??');
+                    LekmodAddOptRowLabel( instance.HotkeyDescriptionLabel );
                     instance.HotkeyDescriptionLabel:LocalizeAndSetToolTip(data[i].Help or it == 'Builds' and data[i].Recommendation or '');
                     instance.HotkeyDescriptionIcon:LocalizeAndSetToolTip(data[i].Help or it == 'Builds' and data[i].Recommendation or '');
                     instance.HotkeyDescriptionIcon32:LocalizeAndSetToolTip(data[i].Help or it == 'Builds' and data[i].Recommendation or '');
