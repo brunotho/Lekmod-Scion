@@ -752,7 +752,8 @@ function LekmodTurnStepText(stored100, rate100, need100, turns, icon, kind, gold
 		return "";
 	end
 	-- (user 2026-12-17, as EUI): stored/needed and the rate; what is left over when it is done; for one turn less,
-	-- the total that is short (one tile swap or chop for a single turn covers it)
+	-- the total that is short (one tile swap or chop for a single turn covers it). Both step lines start with the
+	-- turns, "+N over" / "-N short" (user, 2026-12-18)
 	local s = "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STOCK", LekmodFmt(stored100), LekmodFmt(need100), icon, LekmodFmt(rate100));
 	local excess100 = math.max(0, stored100 + rate100 * turns - need100);
 	-- Production only (goldPercent given): the game keeps at most max(cost, per turn) and pays Gold for the rest
