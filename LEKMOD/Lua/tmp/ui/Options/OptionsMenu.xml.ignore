@@ -613,6 +613,18 @@
 						</Stack>
                     </ShowOnMouseOver>
                 </Button>
+                <Button Offset="210,72" Anchor="R,C" TextAnchorSide="Right" Font="TwCenMT22" Size="100,36" ConsumeMouse="1" ID="HotkeyEditClearButton">
+					<HideOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_LEKMOD_HOTKEY_CLEAR" />
+						</Stack>
+					</HideOnMouseOver>
+                    <ShowOnMouseOver>
+						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="SoftShadow" String="TXT_KEY_LEKMOD_HOTKEY_CLEAR" />
+						</Stack>
+                    </ShowOnMouseOver>
+                </Button>
 			</Box>
 			<Box Anchor="L,C" Size="154,24" Color="255,255,200,255" ID="HotkeyOuterBox" >
 				<Box Anchor="C,C" Size="152,22" Offset="0,0" Color="0,0,0,255" >
