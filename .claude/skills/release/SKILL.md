@@ -43,7 +43,7 @@ Drop every changelog line starting with `  | `, run `ruby website/freeze_refs.rb
 ## 5. Push and publish
 - `git push origin dev dev:main` (never to `upstream`).
 - The `gh release create ...` line that `package` printed, plus `--latest` (target = the release commit's sha, never `main`).
-- Older GitHub releases: what to do with them is open (asked 2026-12-18); until CLAUDE.md §0b.2 says otherwise, list them (`gh release list -R brunotho/Lekmod-Scion`) and ask before deleting any.
+- Older GitHub releases stay as an archive (user, 2026-12-18): never delete them; the new one is marked `--latest`, which the website's download button uses.
 - The release starts the Website workflow: `gh run list -R brunotho/Lekmod-Scion -w website.yml -L 1`, `gh run watch <id> --exit-status`. Then `curl` the live `index.html` (shows `<new>`).
 
 ## 6. After
