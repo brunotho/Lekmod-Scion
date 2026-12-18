@@ -926,6 +926,9 @@ public:
 	void LekmodNotifyTimedBuilding(BuildingTypes eTimed, int iTurns) const;
 	void LekmodOnUnitTrained(const CvUnit* pUnit);
 #endif
+#ifdef LEKMOD_LIBERATE_THREAT_RANGE
+	bool LekmodIsUnderThreat() const;
+#endif
 #ifdef LEKMOD_CIV_TRAIT_FLAGS
 	int GetLekmodForestCityCount() const;
 	BuildingTypes GetLekmodFreePlotPurchaseBuilding() const;

@@ -83,19 +83,28 @@ local function UpdateLiberateButton(pCity)
 		g_iLiberateConfirmCity = -1;
 	end
 	Controls.LekmodLiberateButton:SetHide(false);
-	Controls.LekmodLiberateButton:SetDisabled(not Players[Game.GetActivePlayer()]:IsTurnActive());
-	if (g_iLiberateConfirmCity == pCity:GetID()) then
+	-- (user, 2026-12-18) not while an enemy military unit is within 4 tiles: greyed out with the reason
+	local bThreat = (pCity.LekmodIsUnderThreat ~= nil) and pCity:LekmodIsUnderThreat();
+	if bThreat then
+		g_iLiberateConfirmCity = -1;
+	end
+	Controls.LekmodLiberateButton:SetDisabled(bThreat or not Players[Game.GetActivePlayer()]:IsTurnActive());
+	local strTip = Locale.ConvertTextKey("TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_BUTTON_TT", Players[iTarget]:GetCivilizationShortDescriptionKey());
+	if bThreat then
+		Controls.LekmodLiberateLabel:SetText("[COLOR:150:150:150:255]" .. Locale.ConvertTextKey("TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_BUTTON_TEXT") .. "[ENDCOLOR]");
+		strTip = strTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_THREAT");
+	elseif (g_iLiberateConfirmCity == pCity:GetID()) then
 		Controls.LekmodLiberateLabel:LocalizeAndSetText("TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_CONFIRM_TEXT");
 	else
 		Controls.LekmodLiberateLabel:LocalizeAndSetText("TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_BUTTON_TEXT");
 	end
-	Controls.LekmodLiberateButton:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CITYVIEW_LEKMOD_LIBERATE_BUTTON_TT", Players[iTarget]:GetCivilizationShortDescriptionKey()));
+	Controls.LekmodLiberateButton:SetToolTipString(strTip);
 end
 
 Controls.LekmodLiberateButton:RegisterCallback(Mouse.eLClick, function()
 	local pCity = UI.GetHeadSelectedCity();
 	local iTarget = LiberateTarget(pCity);
-	if (iTarget < 0 or not Players[Game.GetActivePlayer()]:IsTurnActive()) then
+	if (iTarget < 0 or not Players[Game.GetActivePlayer()]:IsTurnActive() or (pCity.LekmodIsUnderThreat ~= nil and pCity:LekmodIsUnderThreat())) then
 		return;
 	end
 	if (g_iLiberateConfirmCity ~= pCity:GetID()) then

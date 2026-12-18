@@ -1150,6 +1150,15 @@ void CvDllNetMessageHandler::ResponseLaunchSpaceship(PlayerTypes ePlayer, Victor
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseLiberatePlayer(PlayerTypes ePlayer, PlayerTypes eLiberatedPlayer, int iCityID)
 {
+#ifdef LEKMOD_LIBERATE_THREAT_RANGE
+	// the city screen's Liberate button (a city held since an earlier turn): not while an enemy is close; the choice right
+	// after a capture (same turn) is always allowed
+	{
+		CvCity* pLekmodCity = GET_PLAYER(ePlayer).getCity(iCityID);
+		if (pLekmodCity != NULL && pLekmodCity->getGameTurnAcquired() < GC.getGame().getGameTurn() && pLekmodCity->LekmodIsUnderThreat())
+			return;
+	}
+#endif
 	GET_PLAYER(ePlayer).DoLiberatePlayer(eLiberatedPlayer, iCityID);
 }
 //------------------------------------------------------------------------------

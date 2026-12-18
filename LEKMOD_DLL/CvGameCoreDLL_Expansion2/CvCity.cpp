@@ -16228,6 +16228,36 @@ void CvCity::LekmodOnBuildingAdded(const CvBuildingEntry* pkBuilding)
 	}
 #endif
 }
+#ifdef LEKMOD_LIBERATE_THREAT_RANGE
+/// A visible military unit of a major civ at war with the city's owner is within LEKMOD_LIBERATE_THREAT_RANGE tiles
+/// (Lua: City:LekmodIsUnderThreat; blocks the Liberate button, user 2026-12-18)
+bool CvCity::LekmodIsUnderThreat() const
+{
+	const TeamTypes eTeam = getTeam();
+	const int iRange = LEKMOD_LIBERATE_THREAT_RANGE;
+	for (int iDX = -iRange; iDX <= iRange; iDX++)
+	{
+		for (int iDY = -iRange; iDY <= iRange; iDY++)
+		{
+			CvPlot* pLoopPlot = plotXYWithRangeCheck(getX(), getY(), iDX, iDY, iRange);
+			if (pLoopPlot == NULL || !pLoopPlot->isVisible(eTeam))
+				continue;
+			for (int iUnit = 0; iUnit < pLoopPlot->getNumUnits(); iUnit++)
+			{
+				CvUnit* pLoopUnit = pLoopPlot->getUnitByIndex(iUnit);
+				if (pLoopUnit == NULL || !pLoopUnit->IsCombatUnit() || pLoopUnit->isInvisible(eTeam, false))
+					continue;
+				const PlayerTypes eUnitOwner = pLoopUnit->getOwner();
+				if (eUnitOwner == NO_PLAYER || eUnitOwner >= MAX_MAJOR_CIVS || !GET_PLAYER(eUnitOwner).isAlive())
+					continue;
+				if (GET_TEAM(eTeam).isAtWar(GET_PLAYER(eUnitOwner).getTeam()))
+					return true;
+			}
+		}
+	}
+	return false;
+}
+#endif
 /// Turns left of a timed dummy building (Jaegye), 0 when it isn't running (Lua: City:LekmodGetTimedBuildingTurns)
 int CvCity::LekmodGetTimedBuildingTurns(BuildingTypes eBuilding) const
 {

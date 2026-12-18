@@ -398,6 +398,9 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 #ifdef LEKMOD_CITY_TIMED_BUILDINGS
 	Method(LekmodGetTimedBuildingTurns);
 #endif
+#ifdef LEKMOD_LIBERATE_THREAT_RANGE
+	Method(LekmodIsUnderThreat);
+#endif
 	Method(ChangeBaseYieldRateFromPolicies);
 	Method(GetBaseYieldRateFromThemedBuildings);
 	Method(GetBaseYieldRateFromLandmarks);
@@ -3156,6 +3159,14 @@ int CvLuaCity::lLekmodGetTimedBuildingTurns(lua_State* L)
 	CvCity* pkCity = GetInstance(L);
 	const BuildingTypes eBuilding = (BuildingTypes)lua_tointeger(L, 2);
 	lua_pushinteger(L, pkCity->LekmodGetTimedBuildingTurns(eBuilding));
+	return 1;
+}
+#endif
+#ifdef LEKMOD_LIBERATE_THREAT_RANGE
+int CvLuaCity::lLekmodIsUnderThreat(lua_State* L)
+{
+	CvCity* pkCity = GetInstance(L);
+	lua_pushboolean(L, pkCity->LekmodIsUnderThreat());
 	return 1;
 }
 #endif
