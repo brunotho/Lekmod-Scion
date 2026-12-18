@@ -72148,7 +72148,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_MAP"> 
-			<Text>Study the ancient maps hidden in the ruins.</Text>
+			<Text>Study the ancient maps hidden in the ruins (+6 experience for this unit)</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_POPULATION"> 
 			<Text>
@@ -72216,7 +72216,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_MAP"> 
-			<Text>You discover ancient maps of the surrounding lands.[NEWLINE]Your unit studies them carefully.</Text>
+			<Text>You discover ancient maps of the surrounding lands.[NEWLINE]Your unit studies them carefully and gains 6 experience.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_POPULATION"> 
 			<Text>

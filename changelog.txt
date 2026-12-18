@@ -1726,7 +1726,7 @@ Rewards scale with the era factor (1 in the Ancient Era, 1.5 from the Classical 
   - 3 in 5 times also 10-35 x era factor Gold (at most 60, not tied to the Science)
   - the unit loses three times the Science in HP (keeps at least 1)
 - Now: Faith: 9 Faith from turn 6 while you have no pantheon and 0 Faith; turn x 2 x era factor Faith plus a full heal once you have a pantheon (and no religion)
-- Now: Map: reveals a patchy area of radius 6 and gives 6 experience; until turn 10
+- Now: Map: reveals a patchy area of radius 6 and gives 6 experience; until turn 10 (the choice and the message mention the experience, user 2026-12-18)
 - Now: Upgrade: from turn 6; the unit loses 20 HP
 - Now: Free technology: a random ancient era technology you can research
 - Now: Trade: pay 5-8 Food from your capital, 40-70 Gold or 5-8 Culture for 75-105 Gold, 27-37 Science, a quarter more Culture than the Culture ruin plus 2-4, the location of the 3 nearest city-states you haven't seen, or Mobility for the unit (city-states and Mobility cost a quarter less); a bigger price comes with a bigger reward; only offered when you can pay. Gold for Gold and Culture for Culture never come up. All amounts x era factor
