@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release the next build of the current topic patch (e.g. 0.2.11 -> 0.2.12) - rebuild the DLL if C++ changed, bump the version, check, package and inspect the zip, push dev and main, publish the GitHub release, keep only the previous build, check the website. Only when the user types /release.
+description: Release the next build of the current topic patch (e.g. 0.2.11 -> 0.2.12) - rebuild the DLL if C++ changed, bump the version, check, package and inspect the zip, push dev and main, publish the GitHub release, check the website. Only when the user types /release.
 disable-model-invocation: true
 argument-hint: "[version]  (default: the next build number of the current patch)"
 ---
@@ -28,7 +28,7 @@ Old -> new in exactly these places (count the hits; a different count = stop):
 - `LekmodInstaller/github_setup/scion_versions.json` and `rosebranch_versions.json` (kept equal): key `"v<new>"`, `release_date` today, `"Lekmod Scion <new>"` (1 each)
 - `changelog.txt`: the heading `## <old> (<date>)` -> `## <new> (<today>)` (1; the UNRELEASED block above it stays empty)
 - `map/CHANGELOG.txt`: `# Lekmap Scion <new> (` (1)
-- `website/data/patches.txt`: `version: <new>`, `previous: <old>` (in the current patch's block)
+- `website/data/patches.txt`: `version: <new>` (in the current patch's block; no `previous:` line: the History link to the previous build was a one-off for 0.2.10, user 2026-12-18)
 - `website/templates/install.html.erb`: `Lekmod Scion <new>` (2)
 Keep each file's line endings (Python byte I/O, see CLAUDE.md §4). Then `ruby website/gen_civilopedia.rb` and commit all of it (stage paths explicitly).
 
@@ -43,10 +43,10 @@ Drop every changelog line starting with `  | `, run `ruby website/freeze_refs.rb
 ## 5. Push and publish
 - `git push origin dev dev:main` (never to `upstream`).
 - The `gh release create ...` line that `package` printed, plus `--latest` (target = the release commit's sha, never `main`).
-- Keep the previous build, delete the one before it: `gh release list -R brunotho/Lekmod-Scion`, then `gh release delete v<older> --cleanup-tag -y -R brunotho/Lekmod-Scion` for anything older than `<old>`.
-- The release starts the Website workflow: `gh run list -R brunotho/Lekmod-Scion -w website.yml -L 1`, `gh run watch <id> --exit-status`. Then `curl` the live `index.html` (shows `<new>`) and `history.html` (offers `data-tag="v<old>"`).
+- Older GitHub releases: what to do with them is open (asked 2026-12-18); until CLAUDE.md §0b.2 says otherwise, list them (`gh release list -R brunotho/Lekmod-Scion`) and ask before deleting any.
+- The release starts the Website workflow: `gh run list -R brunotho/Lekmod-Scion -w website.yml -L 1`, `gh run watch <id> --exit-status`. Then `curl` the live `index.html` (shows `<new>`).
 
 ## 6. After
-- CLAUDE.md §9 "Current state": released version, tag target, DLL md5, previous build kept; commit and push it (`git push origin dev dev:main`).
+- CLAUDE.md §9 "Current state": released version, tag target, DLL md5; commit and push it (`git push origin dev dev:main`).
 - Optional, if the user tests from the test install in `Assets\DLC`: it already matches dev except the version number; say so rather than rebuilding it.
 - Report in a few lines: version, what was in it (commit titles since the last release, grouped), DLL rebuilt or not, links (release page, website).
