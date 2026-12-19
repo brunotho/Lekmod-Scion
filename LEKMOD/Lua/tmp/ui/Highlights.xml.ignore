@@ -50,6 +50,10 @@
 	<style name="AirSweepBorder" type="SplineBorder" width ="6" texture="hex_contour1.dds" color="255,255,255,200" />
 
 	<!-- EUI styles -->
+	<!-- Compatibility with EUI (Enhanced User Interface) by bc1: EUI's screens use these style names, so a mod that
+	     replaces Highlights.xml must keep them for EUI to work. EUI is not included in this mod and is subject to its
+	     author's terms (Readme.txt, "Fair use"); official download:
+	     https://forums.civfanatics.com/resources/civ5-enhanced-user-interface.24303/ -->
 
 	<style name="Culture" type="HexContour" width=".2" texture="hex_contour2.dds" />
 

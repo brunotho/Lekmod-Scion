@@ -405,6 +405,9 @@ Controls.LekmodBaseUICheckbox:RegisterCheckHandler( function() LekmodApplyBaseUi
 -- LekmodUiConfigured.lua when it found EUI; then EUI's screens replace ours (city banners, city screen, top bar,
 -- unit panel, notifications, ...), so the settings for pieces of those screens are hidden, and EUI's own six
 -- settings (from EUI's options screen, which this one replaces) are shown instead, stored where EUI reads them.
+-- Compatibility with EUI (Enhanced User Interface) by bc1: the EUI_options lines use EUI's setting names so that EUI
+-- reads what is set here. EUI is not included in this mod and is subject to its author's terms (Readme.txt,
+-- "Fair use"); official download: https://forums.civfanatics.com/resources/civ5-enhanced-user-interface.24303/
 LekmodEuiInstalled = nil
 pcall( function() include( "LekmodUiConfigured" ) end )
 g_LekmodEui = (LekmodEuiInstalled == true)
