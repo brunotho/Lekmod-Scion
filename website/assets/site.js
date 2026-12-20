@@ -342,3 +342,67 @@
       .then(function () { button.disabled = false; });
   });
 })();
+
+// "(see Card Name)" links: pointing at one (or tapping it on a touch screen) shows that card in a small floating card next to
+// the text, so the reader keeps their place. A click with a mouse still goes to the card. Without JavaScript: plain links.
+(function () {
+  "use strict";
+  var links = Array.prototype.slice.call(document.querySelectorAll("a.xref"));
+  if (!links.length) return;
+  var pop = null, owner = null, hideTimer = null, lastPointer = "mouse";
+  var hide = function () {
+    if (pop) pop.remove();
+    pop = null; owner = null;
+  };
+  var hideSoon = function () { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 250); };
+  var show = function (a) {
+    clearTimeout(hideTimer);
+    if (owner === a) return;
+    var card = document.getElementById(a.dataset.card);
+    if (!card) return; // the card is on another page: a plain link
+    hide();
+    pop = document.createElement("div");
+    pop.className = "xref-pop";
+    var copy = card.cloneNode(true);
+    copy.removeAttribute("id");
+    copy.hidden = false;
+    copy.removeAttribute("data-section");
+    Array.prototype.slice.call(copy.querySelectorAll("[id]")).forEach(function (n) { n.removeAttribute("id"); });
+    pop.appendChild(copy);
+    var go = document.createElement("a");
+    go.className = "xref-go";
+    go.href = a.getAttribute("href");
+    go.textContent = "Go to this card \u2192";
+    pop.appendChild(go);
+    document.body.appendChild(pop);
+    owner = a;
+    var r = a.getBoundingClientRect();
+    var w = pop.offsetWidth;
+    var left = Math.min(Math.max(8, r.left + window.scrollX), window.scrollX + document.documentElement.clientWidth - w - 8);
+    var below = r.bottom + 6, h = pop.offsetHeight;
+    var top = (below + h > window.innerHeight && r.top - h - 6 > 0) ? r.top - h - 6 : below;
+    pop.style.left = left + "px";
+    pop.style.top = (top + window.scrollY) + "px";
+    pop.addEventListener("mouseenter", function () { clearTimeout(hideTimer); });
+    pop.addEventListener("mouseleave", hideSoon);
+  };
+  links.forEach(function (a) {
+    if (!document.getElementById(a.dataset.card)) return;
+    // the pointer type tells a mouse from a finger (a touch screen laptop has both)
+    a.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
+    a.addEventListener("pointerenter", function (e) { lastPointer = e.pointerType; if (e.pointerType === "mouse") show(a); });
+    a.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideSoon(); });
+    a.addEventListener("click", function (e) {
+      if (lastPointer === "mouse") { hide(); return; }
+      // touch or pen: the first tap shows the card, the link inside it goes there
+      if (owner !== a) { e.preventDefault(); show(a); }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (pop && !pop.contains(e.target) && !(owner && owner.contains(e.target))) hide();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  // phones fire resize while scrolling (the address bar folds away): close only when the width changes
+  var width = window.innerWidth;
+  window.addEventListener("resize", function () { if (window.innerWidth !== width) { width = window.innerWidth; hide(); } });
+})();

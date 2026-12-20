@@ -7,6 +7,7 @@
 #   ruby website/build.rb --out DIR             output folder (default: website/_site)
 #
 # Preview locally: python -m http.server -d website/_site 8000, then open http://localhost:8000
+require "cgi"
 require "digest"
 require "erb"
 require "fileutils"
@@ -142,6 +143,29 @@ module Helpers
     text.to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "")
   end
 
+  # "(see Card Name)" / "(see Card Name under Section)" in a card line: the name becomes a link to that card, which site.js
+  # shows in a small floating card on hover or tap (user, 2026-12-20: short cross-references like Locked Great Work Slots).
+  # targets: lower-case card name -> [anchor, page file]; a target on another page is a plain link there.
+  SEE_REF = /\(see ([^()<>]+?)((?: under [^()<>]+)?)\)/
+  def link_see_refs(html, targets, page_file, unmatched)
+    # text between tags only (search attributes hold the same words)
+    html.split(/(<[^>]*>)/).map { |part| part.start_with?("<") ? part : link_see_refs_text(part, targets, page_file, unmatched) }.join
+  end
+
+  def link_see_refs_text(html, targets, page_file, unmatched)
+    html.gsub(SEE_REF) do
+      name, rest = Regexp.last_match(1), Regexp.last_match(2)
+      anchor, file = targets[CGI.unescapeHTML(name).downcase]
+      if anchor.nil?
+        unmatched << name
+        next Regexp.last_match(0)
+      end
+      # the History page holds every card itself
+      href = (file.nil? || file == page_file || page_file == "history.html") ? "##{anchor}" : "#{file}##{anchor}"
+      %((see <a class="xref" href="#{href}" data-card="#{anchor}">#{name}</a>#{rest}))
+    end
+  end
+
   def render(name, locals = {})
     path = File.join(SITE, "templates", "#{name}.html.erb")
     b = binding
@@ -238,7 +262,7 @@ SECTION_LAYOUT = {
   # City-States (user, 2026-10-28): the new concept first (its rules, then the eight City-States: auctions first),
   # then what changed per City-State type, then the rest.
   "city-states" => [
-    ["City-States with unique abilities", ["CITY-STATES WITH UNIQUE ABILITIES", "ST. PETERSBURG", "SHANGHAI", "SPARTA",
+    ["City-States with unique abilities", ["CITY-STATES WITH UNIQUE ABILITIES", "CITY-STATE AUCTIONS", "ST. PETERSBURG", "SHANGHAI", "SPARTA",
                                            "CAMBRIDGE", "BERLIN", "BAIKONUR", "FLORENCE", "LÜBECK"]],
     ["City-State types", ["SCIENTIFIC CITY-STATES", "CITY-STATE BONUSES PER ERA (MARITIME / CULTURED / RELIGIOUS)", "MARITIME CITY-STATES",
                           "MARITIME CITY-STATE FOOD", "MERCANTILE CITY-STATES", "MERCANTILE CITY-STATE LUXURIES",
@@ -322,6 +346,13 @@ policy_trees_for = lambda do |p|
 end
 (cards.map(&:patch).uniq - patches.map(&:number)).each { |n| warn "changelog: cards with Patch #{n.inspect} but no such patch in data/patches.txt" }
 # one changelog page per topic patch (user, 2026-11-30); the map ships with patch 1
+# cross-reference targets for link_see_refs: every card by name, on its patch's page
+see_targets = {}
+cards.each do |c|
+  page = patches.find { |p| p.number == c.patch }
+  see_targets[c.name.downcase] ||= [card_anchor(c), page&.file]
+end
+see_unmatched = []
 patches.each do |patch|
   # the "Minor changes" split only on patch 1's page; later patches have too few cards for it (user, 2026-12-07)
   patch_cards = cards.select { |c| c.patch == patch.number }
@@ -337,6 +368,7 @@ patches.each do |patch|
   map_html = patch.number == 1 && map_text ? LooseList.to_html(map_text) : nil
   page = render("patch", patch: patch, patches: patches, groups: groups, policy_trees: policy_trees_for.(patch.number),
                          map_html: map_html, map_search: (map_text || "").downcase)
+  page = link_see_refs(page, see_targets, patch.file, see_unmatched)
   files = [patch.file]
   files << "index.html" if patch == default_patch
   files.each do |f|
@@ -370,9 +402,10 @@ end
 all_tags = order.select { |t| cards.any? { |c| c.tags.include?(t) } }
 versions = [["0", "LEKMOD v35.4 (fork point)"]] + releases.map { |r| [r.index.to_s, r.title] }
 write_page(out, "history.html", "History",
-           render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: policy_trees_by_name,
-                  previous: patches.select { |p| p.released? && !p.previous.to_s.empty? }.max_by(&:number)),
+           link_see_refs(render("history", groups: build_groups.(cards), all_tags: all_tags, versions: versions, policy_trees: policy_trees_by_name,
+                  previous: patches.select { |p| p.released? && !p.previous.to_s.empty? }.max_by(&:number)), see_targets, "history.html", see_unmatched),
            page_class: "with-sidebar")
+see_unmatched.uniq.each { |n| warn "changelog: \"(see #{n})\" names no card" }
 write_page(out, "install.html", "Installation", render("install"))
 write_page(out, "credits.html", "Credits", render("credits"))
 # bug reports and feedback (New Specs 28, user 2026-12-12); the in-game Civilopedia opens this page too
