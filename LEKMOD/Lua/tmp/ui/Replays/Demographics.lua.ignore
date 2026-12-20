@@ -77,7 +77,7 @@ local m_Rows = {
     { Key = "TXT_KEY_DEMOGRAPHICS_POPULATION", Icon = "[ICON_CITIZEN]",     Value = GetPopulationValue, Format = FormatNumber,   Reveal = { Always = true }, ShowValues = true },
     { Key = "TXT_KEY_DEMOGRAPHICS_FOOD",       Icon = "[ICON_FOOD]",        Value = GetFoodValue,       Format = FormatNumber,   Reveal = { OpenBorders = true, Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_PRODUCTION", Icon = "[ICON_PRODUCTION]",  Value = GetProductionValue, Format = FormatNumber,   Reveal = { Diplomat = true } },
-    { Key = "TXT_KEY_DEMOGRAPHICS_GOLD",       Icon = "[ICON_GOLD]",        Value = GetGoldValue,       Format = FormatNumber,   Reveal = { Diplomat = true } },
+    { Key = "TXT_KEY_DEMOGRAPHICS_GOLD",       Icon = "[ICON_GOLD]",        Value = GetGoldValue,       Format = FormatNumber,   Reveal = { Always = true }, ShowValues = true },
     { Key = "TXT_KEY_DEMOGRAPHICS_ARMY",       Icon = "[ICON_STRENGTH]",    Value = GetArmyValue,       Format = FormatNumber,   Reveal = { SpyLevels = LEKMOD_SPY_LEVELS_SOLDIERS } },
     { Key = "TXT_KEY_DEMOGRAPHICS_APPROVAL",   Icon = "[ICON_HAPPINESS_1]", Value = GetApprovalValue,   Format = FormatNumber,   Reveal = { Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_LITERACY",   Icon = "[ICON_RESEARCH]",    Value = GetLiteracyValue,   Format = FormatLiteracy, Reveal = { SpyLevels = LEKMOD_SPY_LEVELS_SCIENCE } },
@@ -277,7 +277,7 @@ function BuildStandings( instance, row, values, knowledge, width )
     local x0 = math.floor( (width - total) / 2 );
     local strHint = nil;
 
-    -- Population is open information elsewhere, so its icons also name the value of each place.
+    -- Population and GPT are open information elsewhere (trade screen), so their icons also name the value of each place.
     -- Built right to left: a later control draws on top, so of tied (overlapping) icons the leftmost shows whole.
     for i = #order, 1, -1 do
         local iPlayer = order[ i ];
