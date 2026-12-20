@@ -461,11 +461,11 @@ public:
 	bool IsRegionalLuxury(ResourceTypes eResource) const;
 	bool IsRegionalLuxuryOf(ResourceTypes eResource, PlayerTypes ePlayer) const;
 	std::vector<int> m_aiRegionalLuxuries;
-	// Auctions of the special City-States (St. Petersburg, Shanghai, Sparta; Cambridge reserved): sealed Gold bids during one turn,
-	// resolved at the start of the next. Saved as one flat list: AUCTION_STRIDE ints per auction (see AuctionField).
+	// Auctions of the special City-States (St. Petersburg, Shanghai, Sparta, Cambridge): announced AUCTION_ANNOUNCE_TURNS ahead (LAF_OPEN_TURN =
+	// the auction turn), sealed Gold bids during that turn, resolved at the start of the next. Saved as one flat list: AUCTION_STRIDE ints per auction.
 	enum AuctionKind { AUCTION_GREAT_WORKS, AUCTION_EXHIBITION, AUCTION_VETERAN_GENERAL, AUCTION_CAMBRIDGE, NUM_AUCTIONS };
 	enum AuctionField { LAF_STATE, LAF_MINOR, LAF_OPEN_TURN, LAF_WINNER, LAF_END_TURN, LAF_BIDS, LAF_INFLUENCE = LAF_BIDS + MAX_MAJOR_CIVS, AUCTION_STRIDE = LAF_INFLUENCE + MAX_MAJOR_CIVS };
-	enum AuctionState { LAS_NONE, LAS_OPEN, LAS_DONE };
+	enum AuctionState { LAS_NONE, LAS_OPEN, LAS_DONE, LAS_ANNOUNCED };
 	std::vector<int> m_aiAuctions;
 	int& ScionAuction(int iAuction, int iField);
 	static int AuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirstEra, EraTypes& eLastEra);
@@ -483,14 +483,14 @@ public:
 	void EjectCambridgeGuests();
 	void AuctionNotify(PlayerTypes eOnly, int iMinor, const char* szMessage, const char* szSummary);
 	// Berlin: Clausewitz's Legacy (saved: LBF_* fields)
-	enum BerlinField { LBF_STATE, LBF_DEADLINE, LBF_HEIR, LBF_RETRY_TURN, LBF_COOLDOWN_END, NUM_BERLIN_FIELDS };
+	enum BerlinField { LBF_STATE, LBF_DEADLINE, LBF_HEIR, LBF_RETRY_TURN, NUM_BERLIN_FIELDS };
 	enum BerlinState { LBS_WAITING, LBS_ANNOUNCED, LBS_HEIR };
 	std::vector<int> m_aiBerlin;
 	int& LekmodBerlin(int iField);
 	PlayerTypes BerlinMinor() const;
 	CvCity* BerlinCity() const;
 	void DoBerlin();
-	bool UseBerlinLegacy(PlayerTypes ePlayer, int iCityID);
+	int CambridgeScience(PlayerTypes ePlayer);
 #endif
 	void MarkWonderTie(BuildingClassTypes eClass);
 	bool IsWonderTieMarkedThisTurn(BuildingClassTypes eClass);

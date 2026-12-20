@@ -148685,7 +148685,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hanseatic Diet</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_HANSEATIC_DIET_HELP">
-			<Text>While a civilization holds Lübeck, the regional luxuries of its starting region give +1 [ICON_HAPPINESS_1] Happiness to everyone who has them (also by trade).[NEWLINE]All other regional luxuries give -1 [ICON_HAPPINESS_1] Happiness to everyone.[NEWLINE]Regional luxuries are the ones the map gave to the players' starting regions.[NEWLINE]No effect while Lübeck is independent.[NEWLINE][NEWLINE]Lübeck gets it in the Renaissance Era (the era of whoever holds the city).[NEWLINE][NEWLINE]Not destroyed when the city is captured.</Text>
+			<Text>The regional luxuries of the holder's starting region give +1 [ICON_HAPPINESS_1] Happiness to everyone who has them.[NEWLINE]All other regional luxuries give -1 [ICON_HAPPINESS_1] Happiness to everyone.[NEWLINE]No effect while Lübeck is independent.[NEWLINE][NEWLINE]Lübeck gets it in the Renaissance Era (the era of whoever holds the city).[NEWLINE][NEWLINE]Not destroyed when the city is captured.</Text>
 		</Row>
 	</Language_en_US>
 	<!-- LEKMOD: Special City-States step 3 (2026-10-28): auctions -->
@@ -148699,14 +148699,29 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_AUCTION_SUMMARY">
 			<Text>Auction in {1_CityState}</Text>
 		</Row>
+		<Row Tag="TXT_KEY_AUCTION_ANNOUNCED_GREAT_WORKS">
+			<Text>{1_CityState} will auction a whole collection on turn {2_Num}: 3 Great Works as one lot.[NEWLINE]Sealed [ICON_GOLD] Gold bids can be placed during that turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AUCTION_ANNOUNCED_EXHIBITION">
+			<Text>{1_CityState} will look for the host of an art exhibition on turn {2_Num}: +30% [ICON_CULTURE] Culture in all cities for 10 turns.[NEWLINE]Sealed [ICON_GOLD] Gold bids can be placed during that turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AUCTION_ANNOUNCED_VETERAN_GENERAL">
+			<Text>A veteran general of {1_CityState} will offer his services on turn {2_Num}: units trained in your capital start with +15 XP.[NEWLINE]Sealed [ICON_GOLD] Gold bids can be placed during that turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AUCTION_ANNOUNCED_CAMBRIDGE">
+			<Text>{1_CityState} will ask for a research endowment on turn {2_Num}: offers of [ICON_GOLD] Gold and Great Works (worth 400 Gold each) can be made during that turn.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AUCTION_CANCELLED">
+			<Text>The auction of {1_CityState} is cancelled: the City-State is gone.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_AUCTION_OPEN_GREAT_WORKS">
-			<Text>{1_CityState} auctions a whole collection: 3 Great Works as one lot.[NEWLINE]Place a sealed [ICON_GOLD] Gold bid this turn (City-State screen or the auction window); the result comes at the start of the next turn.</Text>
+			<Text>The auction of {1_CityState} is on: 3 Great Works as one lot.[NEWLINE]Place a sealed [ICON_GOLD] Gold bid this turn (City-State screen or the auction window); the result comes at the start of the next turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_OPEN_EXHIBITION">
-			<Text>{1_CityState} looks for the host of an art exhibition: +30% [ICON_CULTURE] Culture in all cities for 10 turns.[NEWLINE]Place a sealed [ICON_GOLD] Gold bid this turn (City-State screen or the auction window); the result comes at the start of the next turn.</Text>
+			<Text>The auction of {1_CityState} is on: host its art exhibition, +30% [ICON_CULTURE] Culture in all cities for 10 turns.[NEWLINE]Place a sealed [ICON_GOLD] Gold bid this turn (City-State screen or the auction window); the result comes at the start of the next turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_OPEN_VETERAN_GENERAL">
-			<Text>A veteran general of {1_CityState} offers his services: units trained in your capital start with +15 XP.[NEWLINE]Place a sealed [ICON_GOLD] Gold bid this turn (City-State screen or the auction window); the result comes at the start of the next turn.</Text>
+			<Text>The auction of {1_CityState} is on: a veteran general, units trained in your capital start with +15 XP.[NEWLINE]Place a sealed [ICON_GOLD] Gold bid this turn (City-State screen or the auction window); the result comes at the start of the next turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_NO_BIDS">
 			<Text>Nobody bid in the auction of {1_CityState}.</Text>
@@ -148719,9 +148734,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_YOU_LOST">
 			<Text>You did not win the auction of {1_CityState}: {3_Num} of your {2_Num} [ICON_GOLD] Gold came back.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_AUCTION_SHARED">
-			<Text>The auction of {1_CityState} ended in a tie: {2_Num} civilizations bid the same highest amount and get one Great Work each.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_WINNER">
 			<Text>{2_Civ} won the auction of {1_CityState}.</Text>
@@ -148742,13 +148754,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>{1_CityState}: a veteran general</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_RULES_GREAT_WORKS">
-			<Text>One sealed bid per civilization; the Gold is held until the result next turn.[NEWLINE]The highest bid wins all 3 Great Works; they go into your free Great Work slots, and a work without a free slot is lost.[NEWLINE]If several civilizations tie for the highest bid, each of them gets one Great Work and 67% of its bid back.[NEWLINE]Everyone else gets 90% of their bid back.</Text>
+			<Text>The highest bid wins all 3 Great Works; they go into your free Great Work slots, and a work without a free slot is lost.[NEWLINE][NEWLINE]One sealed bid per civilization during the auction turn; the [ICON_GOLD] Gold is held until the result at the start of the next turn.[NEWLINE]A tie for the highest bid goes to the civilization with more [ICON_INFLUENCE] Influence with the City-State when it bid, then to chance.[NEWLINE]Everyone who doesn't win gets 90% of their [ICON_GOLD] Gold back.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_RULES_EXHIBITION">
-			<Text>One sealed bid per civilization; the Gold is held until the result next turn.[NEWLINE]The highest bid wins: +30% [ICON_CULTURE] Culture in all your cities for 10 turns.[NEWLINE]A tie goes to the civilization with more [ICON_INFLUENCE] Influence with the City-State when it bid, then to chance.[NEWLINE]Everyone else gets their Gold back.</Text>
+			<Text>The highest bid wins: +30% [ICON_CULTURE] Culture in all your cities for 10 turns.[NEWLINE][NEWLINE]One sealed bid per civilization during the auction turn; the [ICON_GOLD] Gold is held until the result at the start of the next turn.[NEWLINE]A tie for the highest bid goes to the civilization with more [ICON_INFLUENCE] Influence with the City-State when it bid, then to chance.[NEWLINE]Everyone who doesn't win gets 90% of their [ICON_GOLD] Gold back.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_RULES_VETERAN_GENERAL">
-			<Text>One sealed bid per civilization; the Gold is held until the result next turn.[NEWLINE]The highest bid wins a Veteran General in your capital: units trained there start with +15 XP. It is destroyed if your capital is captured.[NEWLINE]A tie goes to the civilization with more [ICON_INFLUENCE] Influence with the City-State when it bid, then to chance.[NEWLINE]Everyone else gets their Gold back.</Text>
+			<Text>The highest bid wins a Veteran General in your capital: units trained there start with +15 XP. It is destroyed if your capital is captured.[NEWLINE][NEWLINE]One sealed bid per civilization during the auction turn; the [ICON_GOLD] Gold is held until the result at the start of the next turn.[NEWLINE]A tie for the highest bid goes to the civilization with more [ICON_INFLUENCE] Influence with the City-State when it bid, then to chance.[NEWLINE]Everyone who doesn't win gets 90% of their [ICON_GOLD] Gold back.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_YOUR_BID">
 			<Text>Your sealed bid: {1_Num} [ICON_GOLD] Gold (held until the result next turn).</Text>
@@ -148769,10 +148781,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[ICON_SPECIAL_CS][NEWLINE]From the Classical to the Renaissance Era, Sparta may auction a veteran general.[NEWLINE]The highest Gold bid wins it: units trained in its capital start with +15 XP.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SPECIAL_CS_BANNER_BERLIN">
-			<Text>[ICON_SPECIAL_CS][NEWLINE]From the Industrial Era, Berlin may announce Clausewitz's unfinished work.[NEWLINE]Whoever holds Berlin 7 turns later can use Clausewitz's Legacy there: +25% [ICON_STRENGTH] Combat Strength for melee attacks for 3 turns, with a 20-turn cooldown.</Text>
+			<Text>[ICON_SPECIAL_CS][NEWLINE]From the Industrial Era, Berlin may announce Clausewitz's unfinished work.[NEWLINE]Whoever holds Berlin 7 turns later gets Clausewitz's Legacy: +25% [ICON_STRENGTH] Combat Strength for melee attacks for 15 turns.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SPECIAL_CS_BANNER_CAMBRIDGE">
-			<Text>[ICON_SPECIAL_CS][NEWLINE]In the Industrial or Modern Era, Cambridge may ask for a research endowment in Gold and Great Works.[NEWLINE]The highest offer becomes its ally for 10 turns, then gets 5 turns of its [ICON_RESEARCH] Science.</Text>
+			<Text>[ICON_SPECIAL_CS][NEWLINE]In the Industrial or Modern Era, Cambridge may ask for a research endowment in Gold and Great Works.[NEWLINE]The highest offer becomes its ally for 10 turns, then gets the [ICON_RESEARCH] Science of a Great Scientist.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_SPECIAL_CS_BANNER_BAIKONUR">
 			<Text>[ICON_SPECIAL_CS][NEWLINE]Baikonur Cosmodrome: +10% [ICON_GREAT_PEOPLE] Great Scientist points and +30% [ICON_PRODUCTION] Production towards spaceship parts.[NEWLINE]For whoever holds Baikonur, or its ally while it is independent.</Text>
@@ -148817,25 +148829,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Clausewitz's Legacy</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BERLIN_ANNOUNCED">
-			<Text>Clausewitz's unfinished work is about to be published in {1_City}: whoever holds the city at the start of turn {2_Num} becomes his heir for the rest of the game.</Text>
+			<Text>Clausewitz's unfinished work is about to be published in {1_City}: whoever holds the city at the start of turn {2_Num} becomes his heir and gets Clausewitz's Legacy (+25% [ICON_STRENGTH] Combat Strength for melee attacks) for 15 turns.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BERLIN_HEIR">
-			<Text>{2_Civ} held {1_City} and is now Clausewitz's heir.</Text>
+			<Text>{2_Civ} held {1_City} and is Clausewitz's heir: its melee attacks get +25% [ICON_STRENGTH] Combat Strength for {3_Num} turns.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BERLIN_NO_HEIR">
 			<Text>Nobody held {1_City} in time: Clausewitz's legacy waits for another chance.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BERLIN_USED">
-			<Text>Clausewitz's Legacy: your melee attacks get +25% [ICON_STRENGTH] Combat Strength for {1_Num} more turns.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BERLIN_BUTTON">
-			<Text>Clausewitz's Legacy</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BERLIN_BUTTON_TT">
-			<Text>Your melee attacks get +25% [ICON_STRENGTH] Combat Strength for 3 turns (melee, gunpowder, armored, mounted melee and naval melee units).[NEWLINE]It does not add to the same bonus from the Clausewitz's Legacy policy or the Clausewitz Doctrine; the turns add up.[NEWLINE][NEWLINE]Cooldown: 20 turns.[NEWLINE]Only while you hold Berlin.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_BERLIN_BUTTON_WAIT">
-			<Text>Cooldown: ready again in {1_Num} turns.</Text>
 		</Row>
 		<!-- LEKMOD: unit type line in unit tooltips (2026-12-08, InfoTooltipInclude.lua); the type names are the TXT_KEY_PT_ ones below -->
 		<Row Tag="TXT_KEY_UNIT_TYPE_LINE">
@@ -149077,22 +149077,22 @@ The ship has weather'd every rack; the prize we sought is won."
 	<!-- LEKMOD: Special City-States step 5 (2026-10-28): Cambridge -->
 	<Language_en_US>
 		<Row Tag="TXT_KEY_AUCTION_OPEN_CAMBRIDGE">
-			<Text>Cambridge asks for a research endowment: offer [ICON_GOLD] Gold and Great Works (worth 400 Gold each) this turn; the highest offer is announced at the start of the next turn.</Text>
+			<Text>Cambridge's research endowment is open: offer [ICON_GOLD] Gold and Great Works (worth 400 Gold each) this turn; the highest offer is announced at the start of the next turn.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_HEADING_CAMBRIDGE">
 			<Text>{1_CityState}: research endowment</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AUCTION_RULES_CAMBRIDGE">
-			<Text>One sealed offer per civilization: Gold and/or Great Works (each counts as 400 Gold). Both are held right away until the result next turn.[NEWLINE]The highest offer wins and pays everything it offered; a tie goes to the civilization with more [ICON_INFLUENCE] Influence with Cambridge when it offered, then to chance. Everyone else gets their Gold and Great Works back.[NEWLINE]For 10 turns the winner is Cambridge's ally whatever the Influence. After that it gets 5 turns of its [ICON_RESEARCH] Science, but only if Cambridge was not captured in the meantime.[NEWLINE][NEWLINE]Tick the Great Works to offer, enter the Gold (0 is fine with works), press Bid.</Text>
+			<Text>For 10 turns the winner is Cambridge's ally whatever the Influence. After that it gets the [ICON_RESEARCH] Science a Great Scientist would give it (Discover Technology), but only if Cambridge was not captured in the meantime.[NEWLINE][NEWLINE]One sealed offer per civilization: Gold and/or Great Works (each counts as 400 Gold), both held until the result at the start of the next turn. The highest offer wins and pays everything it offered.[NEWLINE]A tie goes to the civilization with more [ICON_INFLUENCE] Influence with Cambridge when it offered, then to chance.[NEWLINE]Everyone else gets their Great Works and 90% of their [ICON_GOLD] Gold back.[NEWLINE][NEWLINE]Tick the Great Works to offer, enter the Gold (0 is fine with works), press Bid.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CAMBRIDGE_YOUR_OFFER">
 			<Text>Your sealed offer: {1_Num} [ICON_GOLD] Gold and {2_Num} Great Works, worth {3_Num} Gold (held until the result next turn).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CAMBRIDGE_YOU_WON">
-			<Text>Your endowment of {2_Num} (Gold and Great Works) won Cambridge's favour: you are its ally for 10 turns, then you get 5 turns of [ICON_RESEARCH] Science if Cambridge is still independent.</Text>
+			<Text>Your endowment of {2_Num} (Gold and Great Works) won Cambridge's favour: you are its ally for 10 turns, then you get the [ICON_RESEARCH] Science of a Great Scientist if Cambridge is still independent.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CAMBRIDGE_YOU_LOST">
-			<Text>Your offer to {1_CityState} did not win: your {3_Num} [ICON_GOLD] Gold and your Great Works came back (Great Works only where a slot was free).</Text>
+			<Text>Your offer to {1_CityState} did not win: {3_Num} of your [ICON_GOLD] Gold and your Great Works came back (Great Works only where a slot was free).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CAMBRIDGE_PAYOUT">
 			<Text>The research you endowed in {1_CityState} pays off: +{2_Num} [ICON_RESEARCH] Science.</Text>

@@ -8598,7 +8598,7 @@ void CvGame::DoAuctions()
 				int iScience = 0;
 				if (bSafe)
 				{
-					iScience = kWinner.GetScienceYieldFromPreviousTurns(iTurn, CAMBRIDGE_SCIENCE_TURNS);
+					iScience = CambridgeScience((PlayerTypes)iWinner);
 					const TechTypes eTech = kWinner.GetPlayerTechs()->GetCurrentResearch();
 					if (eTech == NO_TECH)
 						kWinner.changeOverflowResearch(iScience);
@@ -8611,6 +8611,28 @@ void CvGame::DoAuctions()
 				strSummary << szMinorKey;
 				AuctionNotify((PlayerTypes)iWinner, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 			}
+		}
+		// the announced auction turn: bidding opens (cancelled if the City-State is gone)
+		if (ScionAuction(iAuction, LAF_STATE) == LAS_ANNOUNCED && ScionAuction(iAuction, LAF_OPEN_TURN) <= iTurn)
+		{
+			Localization::String strSummary = Localization::Lookup("TXT_KEY_AUCTION_SUMMARY");
+			strSummary << szMinorKey;
+			const bool bAlive = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS && GET_PLAYER((PlayerTypes)iMinor).isAlive());
+			if (!bAlive)
+			{
+				ScionAuction(iAuction, LAF_STATE) = LAS_DONE;
+				Localization::String strMessage = Localization::Lookup("TXT_KEY_AUCTION_CANCELLED");
+				strMessage << szMinorKey;
+				AuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+				continue;
+			}
+			ScionAuction(iAuction, LAF_STATE) = LAS_OPEN;
+			ScionAuction(iAuction, LAF_OPEN_TURN) = iTurn;
+			const char* aszOpen[NUM_AUCTIONS] = { "TXT_KEY_AUCTION_OPEN_GREAT_WORKS", "TXT_KEY_AUCTION_OPEN_EXHIBITION", "TXT_KEY_AUCTION_OPEN_VETERAN_GENERAL", "TXT_KEY_AUCTION_OPEN_CAMBRIDGE" };
+			Localization::String strMessage = Localization::Lookup(aszOpen[iAuction]);
+			strMessage << szMinorKey;
+			AuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+			continue;
 		}
 		if (ScionAuction(iAuction, LAF_STATE) != LAS_OPEN || ScionAuction(iAuction, LAF_OPEN_TURN) >= iTurn)
 			continue;
@@ -8647,45 +8669,32 @@ void CvGame::DoAuctions()
 				if (ScionAuction(iAuction, LAF_BIDS + iPlayer) <= 0 && CambridgeNumWorks((PlayerTypes)iPlayer) > 0)
 					ReturnCambridgeWorks((PlayerTypes)iPlayer, true);
 		}
-		// St. Petersburg with a tie for first: every tied bidder gets one Great Work and 67% back
-		const bool bSharedFirst = (iAuction == AUCTION_GREAT_WORKS && aiTop.size() > 1);
-		int iWinner = -1;
-		if (!bSharedFirst)
+		// one winner: a tie goes to the higher Influence when bidding, then chance
+		std::vector<int> aiBest;
+		int iBestInfluence = -1000000;
+		for (uint i = 0; i < aiTop.size(); i++)
 		{
-			// one prize: ties go to the higher Influence when bidding, then chance
-			std::vector<int> aiBest;
-			int iBestInfluence = -1000000;
-			for (uint i = 0; i < aiTop.size(); i++)
-			{
-				const int iInfluence = ScionAuction(iAuction, LAF_INFLUENCE + aiTop[i]);
-				if (iInfluence > iBestInfluence) { iBestInfluence = iInfluence; aiBest.clear(); }
-				if (iInfluence == iBestInfluence) aiBest.push_back(aiTop[i]);
-			}
-			iWinner = aiBest[aiBest.size() > 1 ? getJonRandNum(aiBest.size(), "Lekmod auction tie") : 0];
-			aiTop.clear();
-			aiTop.push_back(iWinner);
-			ScionAuction(iAuction, LAF_WINNER) = iWinner;
+			const int iInfluence = ScionAuction(iAuction, LAF_INFLUENCE + aiTop[i]);
+			if (iInfluence > iBestInfluence) { iBestInfluence = iInfluence; aiBest.clear(); }
+			if (iInfluence == iBestInfluence) aiBest.push_back(aiTop[i]);
 		}
+		const int iWinner = aiBest[aiBest.size() > 1 ? getJonRandNum(aiBest.size(), "Lekmod auction tie") : 0];
+		ScionAuction(iAuction, LAF_WINNER) = iWinner;
 		for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 		{
 			const int iBid = ScionAuction(iAuction, LAF_BIDS + iPlayer);
 			CvPlayer& kBidder = GET_PLAYER((PlayerTypes)iPlayer);
 			if (iBid <= 0 || !kBidder.isAlive())
 				continue;
-			bool bWon = false;
-			for (uint i = 0; i < aiTop.size(); i++)
-				bWon = bWon || (aiTop[i] == iPlayer);
+			const bool bWon = (iPlayer == iWinner);
 			int iRefund = 0;
 			int iWorks = 0;
 			if (bWon)
 			{
 				if (iAuction == AUCTION_GREAT_WORKS)
 				{
-					const int iPrize = bSharedFirst ? 1 : 3;
-					for (int i = 0; i < iPrize; i++)
+					for (int i = 0; i < 3; i++)
 						iWorks += GiveGreatWork((PlayerTypes)iPlayer) ? 1 : 0;
-					if (bSharedFirst)
-						iRefund = iBid * 67 / 100;
 				}
 				else if (iAuction == AUCTION_EXHIBITION)
 				{
@@ -8706,11 +8715,12 @@ void CvGame::DoAuctions()
 			}
 			else if (iAuction == AUCTION_CAMBRIDGE)
 			{
-				iRefund = iBid - CambridgeNumWorks((PlayerTypes)iPlayer) * CAMBRIDGE_GREAT_WORK_VALUE;
+				// Great Works come back in full, the Gold like in every auction
+				iRefund = (iBid - CambridgeNumWorks((PlayerTypes)iPlayer) * CAMBRIDGE_GREAT_WORK_VALUE) * AUCTION_REFUND_PERCENT / 100;
 				ReturnCambridgeWorks((PlayerTypes)iPlayer, true);
 			}
 			else
-				iRefund = (iAuction == AUCTION_GREAT_WORKS) ? iBid * 90 / 100 : iBid;
+				iRefund = iBid * AUCTION_REFUND_PERCENT / 100;
 			if (iRefund > 0)
 				kBidder.GetTreasury()->ChangeGold(iRefund);
 			Localization::String strMessage = Localization::Lookup(bWon ? (iAuction == AUCTION_GREAT_WORKS ? "TXT_KEY_AUCTION_YOU_WON_WORKS" : (iAuction == AUCTION_CAMBRIDGE ? "TXT_KEY_CAMBRIDGE_YOU_WON" : "TXT_KEY_AUCTION_YOU_WON")) : (iAuction == AUCTION_CAMBRIDGE ? "TXT_KEY_CAMBRIDGE_YOU_LOST" : "TXT_KEY_AUCTION_YOU_LOST"));
@@ -8718,20 +8728,12 @@ void CvGame::DoAuctions()
 			AuctionNotify((PlayerTypes)iPlayer, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 		}
 		// everybody hears who won (sealed bids: no amounts)
-		Localization::String strWinners;
-		if (bSharedFirst)
-		{
-			strWinners = Localization::Lookup("TXT_KEY_AUCTION_SHARED");
-			strWinners << szMinorKey << (int)aiTop.size();
-		}
-		else
-		{
-			strWinners = Localization::Lookup("TXT_KEY_AUCTION_WINNER");
-			strWinners << szMinorKey << GET_PLAYER((PlayerTypes)iWinner).getCivilizationShortDescriptionKey();
-		}
+		Localization::String strWinners = Localization::Lookup("TXT_KEY_AUCTION_WINNER");
+		strWinners << szMinorKey << GET_PLAYER((PlayerTypes)iWinner).getCivilizationShortDescriptionKey();
 		AuctionNotify(NO_PLAYER, iMinor, strWinners.toUTF8(), strSummary.toUTF8());
 	}
-	// open new auctions: each special City-State with an auction, alive, in its era window, AUCTION_CHANCE_PERCENT % per turn, once per game
+	// announce new auctions: each special City-State with an auction, alive, in its era window, AUCTION_CHANCE_PERCENT % per turn, once per game;
+	// the auction runs AUCTION_ANNOUNCE_TURNS later, also when the era window has ended by then
 	const EraTypes eEra = GetSpecialCityStateEra();
 	for (int iMinor = MAX_MAJOR_CIVS; iMinor < MAX_CIV_PLAYERS; iMinor++)
 	{
@@ -8745,18 +8747,18 @@ void CvGame::DoAuctions()
 			continue;
 		if (getJonRandNum(100, "Lekmod auction trigger") >= AUCTION_CHANCE_PERCENT)
 			continue;
-		ScionAuction(iAuction, LAF_STATE) = LAS_OPEN;
+		ScionAuction(iAuction, LAF_STATE) = LAS_ANNOUNCED;
 		ScionAuction(iAuction, LAF_MINOR) = iMinor;
-		ScionAuction(iAuction, LAF_OPEN_TURN) = iTurn;
+		ScionAuction(iAuction, LAF_OPEN_TURN) = iTurn + AUCTION_ANNOUNCE_TURNS;
 		ScionAuction(iAuction, LAF_WINNER) = -1;
 		for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 		{
 			ScionAuction(iAuction, LAF_BIDS + iPlayer) = 0;
 			ScionAuction(iAuction, LAF_INFLUENCE + iPlayer) = 0;
 		}
-		const char* aszOpen[NUM_AUCTIONS] = { "TXT_KEY_AUCTION_OPEN_GREAT_WORKS", "TXT_KEY_AUCTION_OPEN_EXHIBITION", "TXT_KEY_AUCTION_OPEN_VETERAN_GENERAL", "TXT_KEY_AUCTION_OPEN_CAMBRIDGE" };
-		Localization::String strMessage = Localization::Lookup(aszOpen[iAuction]);
-		strMessage << kMinor.getNameKey();
+		const char* aszAnnounced[NUM_AUCTIONS] = { "TXT_KEY_AUCTION_ANNOUNCED_GREAT_WORKS", "TXT_KEY_AUCTION_ANNOUNCED_EXHIBITION", "TXT_KEY_AUCTION_ANNOUNCED_VETERAN_GENERAL", "TXT_KEY_AUCTION_ANNOUNCED_CAMBRIDGE" };
+		Localization::String strMessage = Localization::Lookup(aszAnnounced[iAuction]);
+		strMessage << kMinor.getNameKey() << ScionAuction(iAuction, LAF_OPEN_TURN);
 		Localization::String strSummary = Localization::Lookup("TXT_KEY_AUCTION_SUMMARY");
 		strSummary << kMinor.getNameKey();
 		AuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
@@ -8834,8 +8836,10 @@ void CvGame::DoBerlin()
 		{
 			LekmodBerlin(LBF_STATE) = LBS_HEIR;
 			LekmodBerlin(LBF_HEIR) = eHolder;
+			// the same bonus as the Clausewitz's Legacy policy: the turns add up, the strength doesn't
+			GET_PLAYER(eHolder).ChangeAttackBonusTurns(BERLIN_LEGACY_TURNS);
 			Localization::String strMessage = Localization::Lookup("TXT_KEY_BERLIN_HEIR");
-			strMessage << szCity << GET_PLAYER(eHolder).getCivilizationShortDescriptionKey();
+			strMessage << szCity << GET_PLAYER(eHolder).getCivilizationShortDescriptionKey() << BERLIN_LEGACY_TURNS;
 			AuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
 		}
 		else
@@ -8848,22 +8852,19 @@ void CvGame::DoBerlin()
 		}
 	}
 }
-// The heir uses the ability from Berlin's city screen: the temporary attack bonus of Clausewitz's Legacy for 3 more turns
-// (the same bonus as the policy, so the strength never adds up, the turns do); 20 turns cooldown kept by the city
-bool CvGame::UseBerlinLegacy(PlayerTypes ePlayer, int iCityID)
+// Cambridge's payout: the Science a Great Scientist's Discover Technology would give the player now (a fresh one, CvUnit::getDiscoverAmount)
+int CvGame::CambridgeScience(PlayerTypes ePlayer)
 {
-	CvCity* pCity = BerlinCity();
-	if (pCity == NULL || pCity->getOwner() != ePlayer || pCity->GetID() != iCityID)
-		return false;
-	if (LekmodBerlin(LBF_STATE) != LBS_HEIR || LekmodBerlin(LBF_HEIR) != (int)ePlayer || getGameTurn() < LekmodBerlin(LBF_COOLDOWN_END))
-		return false;
-	GET_PLAYER(ePlayer).ChangeAttackBonusTurns(BERLIN_LEGACY_TURNS);
-	LekmodBerlin(LBF_COOLDOWN_END) = getGameTurn() + BERLIN_COOLDOWN_TURNS;
-	Localization::String strMessage = Localization::Lookup("TXT_KEY_BERLIN_USED");
-	strMessage << BERLIN_LEGACY_TURNS;
-	Localization::String strSummary = Localization::Lookup("TXT_KEY_BERLIN_SUMMARY");
-	AuctionNotify(ePlayer, pCity->getOwner(), strMessage.toUTF8(), strSummary.toUTF8());
-	return true;
+	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
+	const UnitClassTypes eClass = (UnitClassTypes)GC.getInfoTypeForString("UNITCLASS_SCIENTIST", true);
+	const UnitTypes eUnit = (eClass != NO_UNITCLASS) ? (UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits(eClass) : NO_UNIT;
+	CvUnitEntry* pkUnit = (eUnit != NO_UNIT) ? GC.getUnitInfo(eUnit) : NULL;
+	if (pkUnit == NULL)
+		return 0;
+	int iValue = kPlayer.GetScienceYieldFromPreviousTurns(getGameTurn(), pkUnit->GetBaseBeakersTurnsToCount());
+	if (kPlayer.GetGreatScientistBeakerMod() != 0)
+		iValue = std::max(iValue + iValue * kPlayer.GetGreatScientistBeakerMod() / 100, 0);
+	return iValue * getGameSpeedInfo().getResearchPercent() / 100;
 }
 void CvGame::SetRegionalLuxury(ResourceTypes eResource, PlayerTypes ePlayer)
 {

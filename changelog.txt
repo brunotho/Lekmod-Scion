@@ -233,8 +233,12 @@ Patch: 1
 - Now: they are placed between two neighbouring players or in the middle, never outside the circle the players' starting locations form
 - Now: they have a small star on their name tag, and hovering the name tag shows their unique ability
 - Now: while one of them is in the game, no civilization names a city after it (Germany's capital is not called Berlin then)
-- Now: St. Petersburg, Shanghai, Sparta and Cambridge hold auctions (see their cards): during one turn every civilization may place one sealed Gold bid, the Gold is held right away, and the result comes at the start of the next turn; only the winner is announced. Computer players never bid
-- Now: while an auction runs that you have not bid on, a big notification (like Choose Production) shows it; it can't be dismissed and goes away once you bid or the turn ends
+- Now: St. Petersburg, Shanghai, Sparta and Cambridge hold auctions (their cards name the prize), all with the same rules:
+  - an auction is announced 7 turns ahead, with a notification to everyone; it runs on that turn even if its era window has ended by then
+  - during the auction turn every civilization may place one sealed Gold bid; the Gold is held right away, and the result comes at the start of the next turn; only the winner is announced. Computer players never bid
+  - a tie for the highest bid goes to the civilization with more Influence with that City-State when it bid, then to chance
+  - everyone who doesn't win gets 90% of their Gold back
+- Now: on the auction turn, until you have bid, a big notification (like Choose Production) shows it; it can't be dismissed and goes away once you bid or the turn ends
 - Now: the auctions, Berlin's announcement and Florence's collecting follow the City-State era (City-States are in the era of the most advanced civilization with up to 4 players, the second most advanced with 5-7, the third with 8); buildings in the city (Lübeck's Hanseatic Diet, like the War College) follow the era of whoever holds it
 - Dev: the City-State screen's building icons say when the City-State gets the building and whose era City-States follow (CityStateEraText; an Era row was tried and dropped, user 2026-10-28)
 - DLL: SPECIAL_CITY_STATES: MinorCivilizations.LekmodSpecial (IDs 59-66); CvGame::init swaps specials the engine drew for unused regular ones, then draws 1/2/3 into random slots (0/1/2 before SPECS_2026_11_18; the pedia texts said 0, 1 or 2 until 2026-12-17) (CvRandom seeded from the pregame map and sync seeds); CvPlayer::isCityNameValid keeps majors off their names
@@ -247,10 +251,8 @@ ST. PETERSBURG (NEW) (MINOR_CIV_LEKMOD_STPETERSBURG)
 ----------------------------------------------------
 Tags: city-states, tourism
 Patch: 1
-- Now: from the Renaissance to the Modern Era, each turn has a 3% chance (once per game) that St. Petersburg auctions 3 Great Works as one lot
-- Now: the highest bid wins all 3 Great Works; they go into free Great Work slots (a work without a free slot is lost)
-- Now: if several civilizations tie for the highest bid, each of them gets one Great Work and 67% of its bid back
-- Now: everyone else gets 90% of their bid back
+- Now: from the Renaissance to the Modern Era, each turn has a 3% chance (once per game) that St. Petersburg announces an auction of 3 Great Works as one lot (see City-States with Unique Abilities)
+- Now: the winner gets all 3 Great Works; they go into free Great Work slots (a work without a free slot is lost)
 - DLL: CvGame::DoAuctions (after the turn number advances; saved in CvGame, m_aiAuctions), CvGame::PlaceBid via network code -26 (Gold * 4 + auction), CvGame::GiveGreatWork (writing, art or music, whichever has a free slot)
 - Dev: popup Lua/ScionAuction.lua (own context, both UIs; opens at turn start while an auction runs, again from the City-State screen's button); announcements use the important notification type NOTIFICATION_DIPLOMACY_DECLARATION
 - Dev: Cambridge's Great Work list showed raw text keys; names are localized now (2026-10-28)
@@ -260,39 +262,38 @@ SHANGHAI (NEW) (MINOR_CIV_LEKMOD_SHANGHAI)
 ------------------------------------------
 Tags: city-states
 Patch: 1
-- Now: from the Renaissance to the Modern Era, each turn has a 3% chance (once per game) that Shanghai auctions the hosting of an art exhibition
-- Now: the highest bid wins +30% Culture in all its cities for 10 turns
-- Now: a tie goes to the civilization with more Influence with Shanghai when it bid, then to chance; everyone else gets their Gold back
+- Now: from the Renaissance to the Modern Era, each turn has a 3% chance (once per game) that Shanghai announces an auction for the hosting of an art exhibition (see City-States with Unique Abilities)
+- Now: the winner gets +30% Culture in all its cities for 10 turns
 - DLL: CvPlayer::ChangeJONSCultureCityModifier +30 for the winner, -30 again 10 turns later (EXHIBITION_CULTURE_PERCENT, EXHIBITION_TURNS)
 
 SPARTA (NEW) (MINOR_CIV_LEKMOD_SPARTA)
 --------------------------------------
 Tags: city-states, combat
 Patch: 1
-- Now: from the Classical to the Renaissance Era, each turn has a 3% chance (once per game) that a veteran general of Sparta offers his services
+- Now: from the Classical to the Renaissance Era, each turn has a 3% chance (once per game) that Sparta announces an auction for the services of a veteran general (see City-States with Unique Abilities)
 - New: BUILDING_VETERAN_GENERAL
   | Units trained in this city start with +15 XP.[NEWLINE][NEWLINE]Won in Sparta's auction.[NEWLINE]Destroyed when the city is captured.
-  - the highest bid wins it in its capital; a tie goes to the civilization with more Influence with Sparta when it bid, then to chance; everyone else gets their Gold back
+  - the winner gets it in its capital
 - Dev: building 312 (class 214), Building_DomainFreeExperiences 15 for land, sea and air, NeverCapture; icon = the Great General portrait; GreatWorkCount 0 (with -1 the city screen listed it nowhere; same for the Cosmodrome and the Hanseatic Diet)
 
 BERLIN (NEW) (MINOR_CIV_LEKMOD_BERLIN)
 --------------------------------------
 Tags: city-states, combat
 Patch: 1
-- Now: from the Industrial to the Information Era, each turn has a 3% chance that Clausewitz's unfinished work is announced: whoever holds Berlin 7 turns later becomes his heir for the rest of the game
+- Now: from the Industrial to the Information Era, each turn has a 3% chance that Clausewitz's unfinished work is announced: whoever holds Berlin 7 turns later becomes his heir, once per game
 - Now: if no civilization holds Berlin by then, the announcement can come again (3% per turn, at least 3 turns after the deadline)
-- Now: the heir, while holding Berlin, can use Clausewitz's Legacy with a button in Berlin's city screen: +25% Combat Strength for melee attacks for 3 turns, with a 20-turn cooldown (the cooldown belongs to the city and keeps running while someone else holds it)
+- Now: the heir gets Clausewitz's Legacy for 15 turns: +25% Combat Strength for melee attacks
 - Now: it is the same bonus as the Clausewitz's Legacy policy and the Clausewitz Doctrine, so they don't add up in strength, only in turns
-- DLL: CvGame::DoBerlin / UseBerlinLegacy (saved in CvGame, m_aiBerlin), network code -27; the ability adds CvPlayer::ChangeAttackBonusTurns(3)
-- Dev: city screen button BerlinButton (since 2026-12-17 in its own context Lua/ScionCityButtons.lua over the city screen, so it also works with EUI's) with the round portrait ScionClausewitz45.dds (art_sources/tools/build_clausewitz_icon.py, gold rim) and the cooldown in its label
+- DLL: CvGame::DoBerlin (saved in CvGame, m_aiBerlin) adds CvPlayer::ChangeAttackBonusTurns(BERLIN_LEGACY_TURNS) when the heir is chosen
+- Dev: (user, 2026-12-20) the city screen button with its 20-turn cooldown (3 turns per use) was removed; ScionClausewitz45.dds is no longer used
 
 CAMBRIDGE (NEW) (MINOR_CIV_LEKMOD_CAMBRIDGE)
 --------------------------------------------
 Tags: city-states
 Patch: 1
-- Now: in the Industrial or Modern Era, each turn has a 3% chance (once per game) that Cambridge asks for a research endowment
-- Now: offers are Gold and/or Great Works (each worth 400 Gold; not works in locked slots like the Hagia Sophia's); the highest offer wins and pays everything, a tie goes to more Influence with Cambridge, then to chance; everyone else gets their Gold and Great Works back
-- Now: for 10 turns the winner is Cambridge's ally whatever the Influence; then it gets 5 turns of its Science, unless Cambridge was captured in the meantime
+- Now: in the Industrial or Modern Era, each turn has a 3% chance (once per game) that Cambridge announces an auction for a research endowment (see City-States with Unique Abilities)
+- Now: offers are Gold and/or Great Works (each worth 400 Gold; not works in locked slots like the Hagia Sophia's); the winner pays everything it offered, everyone else gets their Great Works back in full
+- Now: for 10 turns the winner is Cambridge's ally whatever the Influence; then it gets the Science a Great Scientist would give it (Discover Technology), unless Cambridge was captured in the meantime
 - Now: during those 10 turns the winner may also move units into Cambridge and keep them there (they don't defend the city); they are moved out when the 10 turns end or if it goes to war with Cambridge
 - DLL: offered works leave their slots (network code -28, before the Gold message -26 closes the offer; saved in m_aiCambridgeWorks); the ally lock raises the winner's effective Influence above everyone else's in CvMinorCivAI::GetEffectiveFriendshipWithMajorTimes100 until the payout; units on the city tile: CvGame::MayStandInCity in CvUnit::canMoveInto and PathDestValid, CvGame::EjectCambridgeGuests every turn and at the end
 

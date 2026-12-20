@@ -952,10 +952,6 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 			GC.GetEngineUserInterface()->setDirty(GreatWorksScreen_DIRTY_BIT, true);
 		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 		return;
-	case -27: // Berlin: the heir uses Clausewitz's Legacy (eMinor = Berlin's city ID)
-		if (GC.getGame().UseBerlinLegacy(ePlayer, (int)eMinor))
-			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
-		return;
 #endif
 #ifdef PROMOTION_TEMPLATES
 	case -30: // promotion template entry: eMinor = ((combat * SLOTS + slot) * FIELDS + field) * 1024 + value + 1

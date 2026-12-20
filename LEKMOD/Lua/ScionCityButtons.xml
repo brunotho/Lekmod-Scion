@@ -3,11 +3,6 @@
      Kept out of CityView so that they also work when EUI's city screen is used. Same places as before in CityView
      (bottom centre, above the Raze button; 38 px further right in the small UI). -->
 <Context ID="ScionCityButtons" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow">
-  <!-- SPECIAL_CITY_STATES: BERLIN'S HEIR: CLAUSEWITZ'S LEGACY (above the liberate button) -->
-  <GridButton Anchor="C,B" Size="320,52" Offset="0,300" ID="BerlinButton" Style="BaseButton" Hidden="1" ConsumeMouse="1">
-    <Image Anchor="L,C" Offset="4,0" Size="45,45" Texture="ScionClausewitz45.dds"/>
-    <Label Anchor="C,C" Offset="22,-2" ID="BerlinLabel" String="TXT_KEY_BERLIN_BUTTON" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT24" FontStyle="SoftShadow"/>
-  </GridButton>
   <!-- SPECIAL_CITY_STATES: LIBERATE A CITY-STATE'S CITY (above the raze button) -->
   <GridButton Anchor="C,B" Size="250,45" Offset="0,250" ID="LiberateButton" Style="BaseButton" Hidden="1" ConsumeMouse="1">
     <Label Anchor="C,C" Offset="0,-2" ID="LiberateLabel" String="TXT_KEY_CITYVIEW_LIBERATE_BUTTON_TEXT" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT24" FontStyle="SoftShadow"/>

@@ -1339,7 +1339,7 @@ int CvLuaGame::lSetRegionalLuxury(lua_State* L)
 	GC.getGame().SetRegionalLuxury((ResourceTypes)lua_tointeger(L, 1), (PlayerTypes)luaL_optint(L, 2, -1));
 	return 0;
 }
-// Game.GetAuctions(iPlayer): { {Index, State (0 none, 1 open, 2 done), Minor, OpenTurn, Winner, EndTurn, MyBid}, ... } for the auctions that ever opened
+// Game.GetAuctions(iPlayer): { {Index, State (0 none, 1 open, 2 done, 3 announced; OpenTurn = the auction turn), Minor, OpenTurn, Winner, EndTurn, MyBid}, ... } for the auctions that ever opened
 int CvLuaGame::lGetAuctions(lua_State* L)
 {
 	const int iPlayer = lua_tointeger(L, 1);
@@ -1363,7 +1363,7 @@ int CvLuaGame::lGetAuctions(lua_State* L)
 	}
 	return 1;
 }
-// Game.GetBerlin(): {State (0 waiting, 1 announced, 2 heir chosen), Deadline, Heir, CooldownEnd, CityOwner, CityID}; nil without Berlin
+// Game.GetBerlin(): {State (0 waiting, 1 announced, 2 heir chosen), Deadline, Heir, CityOwner, CityID}; nil without Berlin
 int CvLuaGame::lGetBerlin(lua_State* L)
 {
 	CvGame& kGame = GC.getGame();
@@ -1377,7 +1377,6 @@ int CvLuaGame::lGetBerlin(lua_State* L)
 	lua_pushinteger(L, kGame.LekmodBerlin(CvGame::LBF_STATE)); lua_setfield(L, -2, "State");
 	lua_pushinteger(L, kGame.LekmodBerlin(CvGame::LBF_DEADLINE)); lua_setfield(L, -2, "Deadline");
 	lua_pushinteger(L, kGame.LekmodBerlin(CvGame::LBF_HEIR)); lua_setfield(L, -2, "Heir");
-	lua_pushinteger(L, kGame.LekmodBerlin(CvGame::LBF_COOLDOWN_END)); lua_setfield(L, -2, "CooldownEnd");
 	lua_pushinteger(L, pCity ? (int)pCity->getOwner() : -1); lua_setfield(L, -2, "CityOwner");
 	lua_pushinteger(L, pCity ? pCity->GetID() : -1); lua_setfield(L, -2, "CityID");
 	return 1;

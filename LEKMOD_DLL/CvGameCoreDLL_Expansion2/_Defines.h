@@ -1981,20 +1981,21 @@ Diversify Spain and Australia's NW Discovery bonus
 #define SPECIAL_CITY_STATES
 // iExtraGameData of the special City-State notifications: Lua/ScionAnnouncementBanner.lua also shows them as a banner
 #define ANNOUNCEMENT_BANNER_MARKER 4242
-// Special City-State auctions (St. Petersburg, Shanghai, Sparta): % chance per turn inside the era window, once per game
+// Special City-State auctions (St. Petersburg, Shanghai, Sparta, Cambridge): % chance per turn inside the era window, once per game;
+// the roll announces the auction, which runs AUCTION_ANNOUNCE_TURNS later; bidders who don't win get AUCTION_REFUND_PERCENT of their Gold back
 #define AUCTION_CHANCE_PERCENT 3
+#define AUCTION_ANNOUNCE_TURNS 7
+#define AUCTION_REFUND_PERCENT 90
 // Shanghai's exhibition: +% Culture in every city of the winner for this many turns
 #define EXHIBITION_CULTURE_PERCENT 30
 #define EXHIBITION_TURNS 10
-// Berlin: the heir event (deadline after N turns, retry no sooner than N turns after a deadline nobody met), the ability (turns, cooldown)
+// Berlin: the heir event (deadline after N turns, retry no sooner than N turns after a deadline nobody met); the heir gets Clausewitz's Legacy for N turns, once
 #define BERLIN_DEADLINE_TURNS 7
 #define BERLIN_RETRY_TURNS 3
-#define BERLIN_LEGACY_TURNS 3
-#define BERLIN_COOLDOWN_TURNS 20
-// Cambridge's research investment: a Great Work offered counts as this much Gold; payout after N turns: M turns of the winner's Science
+#define BERLIN_LEGACY_TURNS 15
+// Cambridge's research investment: a Great Work offered counts as this much Gold; payout after N turns: the Science of a Great Scientist's Discover Technology
 #define CAMBRIDGE_GREAT_WORK_VALUE 400
 #define CAMBRIDGE_PAYOUT_TURNS 10
-#define CAMBRIDGE_SCIENCE_TURNS 5
 // "Instant heals" cannot be taken on built or purchased units that have available promotions or after durationing promotion
 #define PROMOTION_INSTA_HEAL_LOCKED
 /// Gifted units can't attack if they have already attacked this turn
