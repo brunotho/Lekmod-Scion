@@ -1798,7 +1798,12 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		Database::Results* pResults = kUtility.GetResults(sqlKey);
 		if(pResults == NULL)
 		{
+#ifdef POLICY_UNITCOMBAT_PROMOTIONS
+			// the table holds type names: join by Type (the old query compared them with IDs and found nothing)
+			const char* szSQL = "select UnitPromotions.ID, UnitCombatInfos.ID  from Policy_FreePromotionUnitCombats, UnitPromotions, UnitCombatInfos where PolicyType = ? and PromotionType = UnitPromotions.Type and UnitCombatType = UnitCombatInfos.Type";
+#else
 			const char* szSQL = "select UnitPromotions.ID, UnitCombatInfos.ID  from Policy_FreePromotionUnitCombats, UnitPromotions, UnitCombatInfos where PolicyType = ? and PromotionType = UnitPromotions.ID and UnitCombatType = UnitCombatInfos.ID";
+#endif
 			pResults = kUtility.PrepareResults(sqlKey, szSQL);
 		}
 

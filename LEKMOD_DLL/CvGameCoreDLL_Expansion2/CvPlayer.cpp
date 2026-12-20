@@ -31065,6 +31065,19 @@ void CvPlayer::processPolicies(PolicyTypes ePolicy, int iChange)
 			ChangeFreePromotionCount(ePromotion, iChange);
 		}
 
+#if defined(POLICY_UNITCOMBAT_PROMOTIONS) && !defined(LEKMOD_UNITCOMBAT_FREE_PROMOTION)
+		// units the player already has get the policy's unit combat promotions on adoption (new units: CvUnit::init)
+		if (iChange > 0)
+		{
+			int iUnitLoop;
+			for (CvUnit* pLoopUnit = firstUnit(&iUnitLoop); pLoopUnit != NULL; pLoopUnit = nextUnit(&iUnitLoop))
+			{
+				const UnitCombatTypes eLoopCombat = pLoopUnit->getUnitCombatType();
+				if (eLoopCombat != NO_UNITCOMBAT && pPolicy->IsFreePromotionUnitCombat(ePromotion, eLoopCombat))
+					pLoopUnit->setHasPromotion(ePromotion, true);
+			}
+		}
+#endif
 #ifdef LEKMOD_UNITCOMBAT_FREE_PROMOTION
 		// Free promotions for unit combats
 		for (iJ = 0; iJ < GC.getNumUnitCombatClassInfos(); iJ++)

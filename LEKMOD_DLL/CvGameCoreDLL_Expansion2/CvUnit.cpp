@@ -659,6 +659,23 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 
 		}
 	}
+#if defined(POLICY_UNITCOMBAT_PROMOTIONS) && !defined(LEKMOD_UNITCOMBAT_FREE_PROMOTION)
+	// promotions active policies give this unit's combat type (Policy_FreePromotionUnitCombats)
+	if (unitCombatType != NO_UNITCOMBAT)
+	{
+		for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
+		{
+			CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
+			if (pkPolicy == NULL || !kPlayer.HasActivePolicy((PolicyTypes)iPolicy))
+				continue;
+			for (int iPromo = 0; iPromo < GC.getNumPromotionInfos(); iPromo++)
+			{
+				if (pkPolicy->IsFreePromotionUnitCombat(iPromo, unitCombatType))
+					setHasPromotion((PromotionTypes)iPromo, true);
+			}
+		}
+	}
+#endif
 #if defined(LEKMOD_UNIT_STRENGTH_PROMOTION_ERA)
 	for (iI = 0; iI < GC.getNumEraInfos(); iI++)
 	{

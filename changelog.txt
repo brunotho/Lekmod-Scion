@@ -198,7 +198,6 @@ Tags: units, ruins
 Patch: 1
 - New: UNIT_HANDAXE
   | 9 Strength · 9 Ranged Strength · 2 Movement · costs 37[NEWLINE]Ranged unit with a range of 1. Can't be trained: an ancient ruin sometimes turns a Warrior into one (instead of a Spearman).
-  - the upgrade ruin offers it one time in five
 - DLL: CvPlayer::GetRuinUpgradeUnit (the offer's roll 0-199 of 0-999, so the offer text and the result match); unit 278, class 122, the barbarian Hand-Axe's art and stats
 
 WAR ALTAR (NEW) (PROMOTION_WAR_ALTAR)
@@ -299,7 +298,7 @@ CAMBRIDGE (NEW) (MINOR_CIV_LEKMOD_CAMBRIDGE)
 Tags: city-states
 Patch: 1
 - Now: in the Industrial or Modern Era, each turn has a 3% chance (once per game) that Cambridge announces an auction for a research endowment (see City-State Auctions)
-- Now: offers are Gold and/or Great Works (each worth 400 Gold; not works in locked slots like the Hagia Sophia's); the winner pays everything it offered, everyone else gets their Great Works back in full
+- Now: offers are Gold and/or Great Works; the winner pays everything it offered, everyone else gets their Great Works back in full
 - Now: for 10 turns the winner is Cambridge's ally whatever the Influence; then it gets the Science a Great Scientist would give it (Discover Technology), unless Cambridge was captured in the meantime
 - Now: during those 10 turns the winner may also move units into Cambridge and keep them there (they don't defend the city); they are moved out when the 10 turns end or if it goes to war with Cambridge
 - DLL: offered works leave their slots (network code -28, before the Gold message -26 closes the offer; saved in m_aiCambridgeWorks); the ally lock raises the winner's effective Influence above everyone else's in CvMinorCivAI::GetEffectiveFriendshipWithMajorTimes100 until the payout; units on the city tile: CvGame::MayStandInCity in CvUnit::canMoveInto and PathDestValid, CvGame::EjectCambridgeGuests every turn and at the end
@@ -380,6 +379,7 @@ LEK OPTIONS (OPTIONS_MENU)
 Tags: ui
 Patch: 1
 - Added: the Options screen has a "Scion" section (tabs Settings and Hotkeys) with all of Scion's own settings (promotion and build hotkey letters, muting the chat sound); it takes the place of the Multiplayer tab (turn notification e-mails)
+- Dev: 2026-12-21 (user): the tabs of each group share the full row width (Base game: 4 tabs, Scion: 2), like the two group buttons above them
 - Dev: the Multiplayer panel stays in the XML, its tab button is hidden. With EUI (2026-12-17) this OptionsMenu is kept (LEKKEEP in ui_check.bat): settings for pieces of screens EUI replaces are hidden and EUI's own six settings (AutoClose, CityAdvisor, Clock, City/Unit/CivRibbon, stored as EUI's options screen stores them) shown instead (ApplyEuiLayout, EuiInstalled from LekmodUiConfigured.lua)
 - Added: your units show small icons of the promotions you picked under their flag on the map; other players' units show Expanded ZOC when they have it. Switch it with Alt+P, in Options > Scion or in the map options next to the minimap
 - Dev: the City-State screen's unique unit and trait building icons were made larger during development
@@ -515,6 +515,7 @@ Patch: 1
   | +50% Experience gained (non-air units).
   - granted by policies, never offered as a pick
 - Changed: the Honor policy Discipline gives all non-air military units this promotion instead of +50% Experience, so it doesn't stack with Iron Fist's
+- Now: units you already have get it too when the policy is adopted
 - Dev: (user, 2026-11-30) patches 1-3 only (patches/data_upto3_discipline.xml, tooltip in tools/dev/split_texts.py); with Honor's rework (patch 4) the policy becomes Hero Cult and the Honor finisher grants the promotion
 - Dev: two promotions with the same icon; text keys TXT_KEY_PROMOTION_LEKMOD_DISCIPLINE(_HELP), because the old keys belong to another promotion
 
@@ -889,8 +890,9 @@ SAME-TURN WONDERS
 -----------------
 Tags: world wonders, game mechanics, wonders
 Patch: 1
-- Added: when several players finish the same World Wonder on the same turn: in Tournament mode nobody gets it and nobody can build it anymore; each gets Gold for the Production stored in it and keeps that turn's Production for the next item (as when another player beats you to a wonder). In Casual mode everyone who finished it gets it
-- Added: a player never owns the same World Wonder twice: capturing a city with a wonder you already have destroys the captured copy
+- Added: in Tournament mode, when several players finish the same World Wonder on the same turn, nobody gets it and nobody can build it anymore; each gets Gold for the Production stored in it and keeps that turn's Production for the next item (as when another player beats you to a wonder)
+- Added: in Casual mode, everyone who finishes it on the same turn gets it; a player never owns the same World Wonder twice: capturing a city with a wonder you already have destroys the captured copy
+- Dev: 2026-12-21 (user): the two lines are split by lobby mode instead of by mechanic; the duplicate check runs in both modes but only Casual can produce duplicates
 - Dev: WONDER_TIE_RULES: CvGame::isBuildingClassMaxedOut exception while cities process production (Both); look-ahead over other players' cities and a per-turn tie marker in CvCity::doProduction (Neither); duplicate check in CvPlayer::acquireCity. Since 2026-12-17 a Neither tie sets the class's created count to its maximum (saved, so the wonder stays unavailable; other cities with production in it go through doCheckProduction) and the tied city's turn production goes to overflow (Great Engineer hurries stay in the gold part). GameOptions IDs 69/70 (hidden, set by the lobby dropdown), 72 mode (hidden)
 
 LOBBY: CIV COLORS (HIGH CONTRAST)
@@ -1042,7 +1044,8 @@ Patch: 1
 - Added: growth and production numbers on city banners, turns on the Great People meters, aircraft shown around their city or carrier
 - Added: an icon under each of your city banners shows the city's citizen focus
 - Added: the top bar shows the turns until your next policy, your next Golden Age and your next Great Prophet
-- Added: hovering Science in the top bar shows the current research first: what is stored and needed, how much is left over when it is done and how much is short to finish one turn sooner, like the growth and production numbers on city banners
+- Added: hovering Science in the top bar shows first how much Science is short to finish the current research one turn sooner
+- Dev: 2026-12-21 (user): only the "short" line; the research name, stored/needed with the rate and the leftover were dropped (TopPanel ResearchProgressText)
 - Added: hovering a player in the multiplayer player list shows the same summary of their civilization as their city banners (also for yourself); clicking another player opens a trade with them; in online games the pings always show, and an Options > Scion setting or Ctrl+1 hides them
 - Changed: the multiplayer player list is narrower
 - Dev: New specs 2026-12-13 (user, from chat; EUI's leader icons were dropped for the player list): settings UiBannerFocus (CityBannerManager UpdateFocusIcon), UiTopBarTurns (TopPanel TopTurnsText; the prophet turns only while the Faith tooltip offers one: pantheon founded, a religion left or founded, before the Industrial Era; turns to the minimum Faith), UiResearchTurns (first an override of TechPanel.lua for the top-left hover; 2026-12-17 (user: too much detail there; EUI shows it in the top bar's Science tooltip) moved to TopPanel ResearchProgressText, the TechPanel override is gone; overflow counts as stored), UiPlayerList (MPList HookPlayerEntry; the summary moved to Lua/ScionCivSummary.lua, included by both screens; with the setting off a row click still toggled the pings (since New Specs 2026-12-18 a click never does: the left-end toggle area is gone, the whole row opens the trade, pings show by default; UiHidePings, Ctrl+1 in InGame.lua, LuaEvents.PingsChanged); the row narrowed (user: wider than needed after the score column went): margins 4/6, host 18, connection 26, name 120 (were 10/10, 24, 32, 140); top bar turns as "(+3 | 2 turns)" (user; ", 2 turns" looked bad))
@@ -1230,7 +1233,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength relative to other players.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Great Work.
 - New: {Freedom} POLICY_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).
-  - the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
+  - Hover: the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
 - New: {Freedom} POLICY_BROADCAST_HEGEMONY
   | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
 - New: {Freedom} POLICY_EMINENCE
@@ -3007,12 +3010,13 @@ LOCKED GREAT WORK SLOTS (LOCKED_GREAT_WORK_SLOTS)
 --------------------------------------------------------
 Tags: tourism, wonders
 Patch: 1
-- Now: a Great Work placed in the Hanging Gardens, Hagia Sophia, the Sistine Chapel, the Forbidden Palace, Cristo Redentor or the CN Tower can't be moved out again
+- Now: some wonders have locked Great Work slots (their cards say so): a Great Work placed in one can't be moved out again
 - Now: the Great Works screen marks these slots with a padlock
 - Now: a new Great Work goes into one of them only when no other slot is free in any of your cities
 - Dev: 2026-10-28 (user): the padlock also shows on empty locked slots, which say so in their tooltip
 - Dev: (user, 2026-11-05) moved out of the Great Works card, which now introduces the rules; "it can't be offered for a swap either" dropped from the player line (still true in game)
 - Dev: (user, 2026-11-26) no "(NEW)" in the title, like the other Tourism cards; Hanging Gardens and Colossus locked too (the Colossus moved to patch 2 on 2026-12-12 and is on its own card); (user, 2026-11-30) Cristo Redentor and CN Tower too
+- Dev: (user, 2026-12-21) the card states the rule only; each wonder's own card names its locked slots (Hanging Gardens, Hagia Sophia, Sistine Chapel, Forbidden Palace, Cristo Redentor, CN Tower; Colossus from patch 2)
 - Note: when a captured duplicate wonder is destroyed (same-turn rule "Both"), its great works still move to free slots of the new owner
 - DLL: Buildings.LockedGreatWorkSlots (CvGameCulture::MoveGreatWorks, ResponseSetSwappableGreatWork); LOCKED_GREAT_WORK_SLOTS_LAST: two passes in CvCityBuildings::GetNextAvailableGreatWorkSlot and CvPlayerCulture::GetClosestAvailableGreatWorkSlot
 
@@ -3482,7 +3486,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]+25% City [ICON_STRENGTH] Strength.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).
 - New: POLICY_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).
-  - the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
+  - Hover: the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
 - New: POLICY_BEACHHEAD
   | [COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious (no combat penalty when attacking from the sea or across a river).[NEWLINE]Units can upgrade outside your territory.
   - patch 1: Amphibious (patch 2: Amphibious I)
@@ -3492,11 +3496,12 @@ Patch: 1
 - Group: Tier 3
 - New: POLICY_BRAIN_DRAIN
   | [COLOR_POSITIVE_TEXT]Brain Drain[ENDCOLOR][NEWLINE]Gain 20% of the [ICON_RESEARCH] Science of the civilization you have gathered the most [ICON_TOURISM] Tourism against, if you are at least Popular over it.
-  - a tie goes to the civilization with more Science (Civilopedia)
+  - Hover: a tie goes to the civilization with more Science
 - New: POLICY_BROADCAST_HEGEMONY
   | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
 - New: POLICY_EMINENCE
   | [COLOR_POSITIVE_TEXT]Eminence[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist, [ICON_GREAT_WRITER] Great Writer, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_MERCHANT] Great Merchant and [ICON_GREAT_GENERAL] Great General appear.
+- DLL: POLICY_UNITCOMBAT_PROMOTIONS (2026-12-21, user: promotion grants of policies reach units you already have, except Command Economy's Conscript): Policy_FreePromotionUnitCombats never worked (the loader compared type names with IDs, the code applying the rows is the benched LEKMOD_UNITCOMBAT_FREE_PROMOTION). Fixed loader, existing units on adoption (CvPlayer::processPolicies), new units (CvUnit::initWithNameOffset). Affects Beachhead, Arsenal of Democracy's Medevac, Iron Fist / Honor's Discipline (patches 1-3) / Honor finisher (patch 4)
 - DLL: Policy_CapitalBuildingClassYieldModifiers: Broadcast Hegemony's capital bonus needs a Broadcast Tower there (POLICY_CAPITAL_BUILDING_MODIFIERS, 2026-12-02)
 - DLL: Policies.UpgradeAnywhere (CvUnit::CanUpgradeRightNow), ScienceFromInfluencedPercent (CvPlayer::GetBrainDrainTarget/GetBrainDrainScienceTimes100, added in getYieldFromOtherPlayersTimes100; Lua Player:GetBrainDrainScience/GetBrainDrainTarget for the Science tooltip), PopularCountsForDelegates (CvVotingClasses); UnitPromotions.AdjacentLandUnitHeal (Medevac, PROMOTION_MEDEVAC ID 400, through GetNauAura kind 3) (IDEOLOGY_REWORK_2026_12)
 - Dev: ideologies rework (user, 2026-12-20): Fruits of Liberty, Thoughts and Prayers, Free World, Avant Garde (POLICY_OPEN_SOCIETY), Technocratic Efficiency removed; Brain Drain takes Free World's tier 3 slot; Soft Power lost its Great Person rates, Great Work Gold and Festival Gold

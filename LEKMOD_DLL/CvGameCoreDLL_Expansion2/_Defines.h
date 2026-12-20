@@ -1296,6 +1296,10 @@ TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TRAIT_VOTES
 // Scion (user, 2026-12-20): ideologies rework: Conscript on new units, Beachhead upgrades anywhere, Brain Drain,
 // Soft Power delegates, War Trophies Golden Age points, Medevac, United Front without the common foe
 #define IDEOLOGY_REWORK_2026_12
+// Scion (user, 2026-12-21): Policy_FreePromotionUnitCombats work (Beachhead, Arsenal of Democracy's Medevac):
+// the table's loader compared type names with IDs and nothing applied the rows (LEKMOD_UNITCOMBAT_FREE_PROMOTION
+// is benched). Units of the combat type get the promotion when the policy is adopted and when they are created.
+#define POLICY_UNITCOMBAT_PROMOTIONS
 // Ban specific UnitMissions based on Trait
 #define LEKMOD_TRAIT_BAN_UNIT_MISSIONS
 // Add more flexibility to City Yield changes from Traits

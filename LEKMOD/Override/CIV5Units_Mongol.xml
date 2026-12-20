@@ -116060,7 +116060,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
-			<Text>[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]+25% City [ICON_STRENGTH] Strength.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).[NEWLINE]+25% City [ICON_STRENGTH] Strength.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
 			<Text>
@@ -120565,7 +120565,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Republic of Letters</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_REPUBLIC_OF_LETTERS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Republic of Letters[ENDCOLOR][NEWLINE]Great Person improvements get +1 [ICON_PRODUCTION] Production for each adjacent Manufactory, +1 [ICON_RESEARCH] Science for each adjacent Academy and +1 [ICON_CULTURE] Culture for each adjacent Festival.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Republic of Letters[ENDCOLOR][NEWLINE]Great Person improvements get:[NEWLINE][ICON_BULLET]+1 [ICON_PRODUCTION] Production for each adjacent Manufactory[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science for each adjacent Academy[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture for each adjacent Festival</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_SOFT_POWER">
 			<Text>Soft Power</Text>
@@ -148544,7 +148544,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Hand-Axe</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HANDAXE_HELP">
-			<Text>Ranged unit with a range of 1. Can't be trained: an ancient ruin sometimes turns a Warrior into one (instead of a Spearman).</Text>
+			<Text>Ranged unit with a range of 1. Can't be trained: one time in five, the upgrade ruin turns a Warrior into one instead of a Spearman.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_HANDAXE_PEDIA">
 			<Text>Comes only from the upgrade ruin: one time in five, a unit that would become a Spearman becomes a Hand-Axe instead.[NEWLINE][NEWLINE]9 [ICON_STRENGTH] Combat Strength, 9 [ICON_RANGE_STRENGTH] Ranged Strength, Range 1, 2 [ICON_MOVES] Movement. It can't attack in melee. Upgrades to the Composite Bowman.</Text>

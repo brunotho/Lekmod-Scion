@@ -41,34 +41,28 @@ function TopTurnsText( iMissing, iRate )
 	return Locale.ConvertTextKey( "TXT_KEY_TOPPANEL_TURNS", iTurns );
 end
 
--- LEKMOD (user, 2026-12-17; EUI shows the same here): the current research at the top of the Science tooltip:
--- stored/needed and the rate, what is left over when it is done, and the total short for one turn less.
--- Overflow from the last technology counts as stored, as in the game's turn count. Same texts as the city banners.
+-- LEKMOD (user, 2026-12-17): the current research at the top of the Science tooltip. Since 2026-12-21 (user) only
+-- how much Science is missing for one turn less ("4 turns   120 short"); stored/needed, the rate and the leftover
+-- were not useful here. Overflow from the last technology counts as stored, as in the game's turn count.
 local function LekmodFmt( i100 )
 	return string.format( "%g", math.floor( i100 + 0.5 ) / 100 );
 end
 function ResearchProgressText( pPlayer )
 	local eTech = pPlayer:GetCurrentResearch();
-	local pTech = (eTech ~= -1) and GameInfo.Technologies[eTech] or nil;
-	if pTech == nil or not UiOption( "UiResearchTurns" ) then
+	if eTech == -1 or not UiOption( "UiResearchTurns" ) then
 		return "";
 	end
-	local s = Locale.ConvertTextKey( "TXT_KEY_TP_RESEARCHING", pTech.Description );
 	local rate100 = pPlayer:GetScienceTimes100();
 	local need100 = pPlayer:GetResearchCost( eTech ) * 100;
 	local stored100 = (pPlayer:GetResearchProgress( eTech ) + pPlayer:GetOverflowResearch()) * 100;
-	local icon = "[ICON_RESEARCH]";
-	s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_BANNER_STOCK", LekmodFmt( stored100 ), LekmodFmt( need100 ), icon, LekmodFmt( rate100 ) );
-	if rate100 > 0 and need100 > 0 then
-		local turns = pPlayer:GetResearchTurnsLeft( eTech, true );
-		if turns ~= nil and turns >= 1 then
-			s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_BANNER_STEP_NOW", turns, LekmodFmt( math.max( 0, stored100 + rate100 * turns - need100 ) ), icon );
-			if turns > 1 then
-				s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_BANNER_STEP_FASTER", turns - 1, LekmodFmt( math.max( 0, need100 - stored100 - rate100 * (turns - 1) ) ), icon );
-			end
-		end
+	if rate100 <= 0 or need100 <= 0 then
+		return "";
 	end
-	return s .. "[NEWLINE][NEWLINE]";
+	local turns = pPlayer:GetResearchTurnsLeft( eTech, true );
+	if turns == nil or turns <= 1 then
+		return "";
+	end
+	return Locale.ConvertTextKey( "TXT_KEY_BANNER_STEP_FASTER", turns - 1, LekmodFmt( math.max( 0, need100 - stored100 - rate100 * (turns - 1) ) ), "[ICON_RESEARCH]" ) .. "[NEWLINE][NEWLINE]";
 end
 
 function UpdateData()
