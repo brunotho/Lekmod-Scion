@@ -251,6 +251,7 @@ Patch: 1
 - Now: on the auction turn, until you have bid, a big notification (like Choose Production) shows it; it can't be dismissed and goes away once you bid or the turn ends
 - Now: a tie for the highest bid goes to the civilization with more Influence with that City-State when it bid, then to chance
 - Now: everyone who doesn't win gets 90% of their Gold back
+- Dev: (user, 2026-12-21) all special City-State cards are plain lines (their buildings were shown as NEW tooltip lines on four of them)
 - Dev: (user, 2026-12-20) one rule set for all four auctions, announced 7 turns ahead; split from City-States with Unique Abilities so the "(see ...)" card on each auction card stays short
 
 ST. PETERSBURG (NEW) (MINOR_CIV_LEKMOD_STPETERSBURG)
@@ -277,9 +278,7 @@ SPARTA (NEW) (MINOR_CIV_LEKMOD_SPARTA)
 Tags: city-states, combat
 Patch: 1
 - Now: from the Classical to the Renaissance Era, each turn has a 3% chance (once per game) that Sparta announces an auction for the services of a veteran general (see City-State Auctions)
-- New: BUILDING_VETERAN_GENERAL
-  | Units trained in this city start with +15 XP.[NEWLINE][NEWLINE]Won in Sparta's auction.[NEWLINE]Destroyed when the city is captured.
-  - the winner gets it in its capital
+- Now: the winner gets the Veteran General in its capital: units trained there start with +15 XP; it is destroyed when the city is captured
 - Dev: building 312 (class 214), Building_DomainFreeExperiences 15 for land, sea and air, NeverCapture; icon = the Great General portrait; GreatWorkCount 0 (with -1 the city screen listed it nowhere; same for the Cosmodrome and the Hanseatic Diet)
 
 BERLIN (NEW) (MINOR_CIV_LEKMOD_BERLIN)
@@ -307,8 +306,8 @@ BAIKONUR (NEW) (MINOR_CIV_LEKMOD_BAIKONUR)
 ------------------------------------------
 Tags: city-states, wonders
 Patch: 1
-- New: BUILDING_BAIKONUR_COSMODROME
-  | +10% [ICON_GREAT_PEOPLE] Great Scientist points in all your cities.[NEWLINE]+30% [ICON_PRODUCTION] Production towards spaceship parts in all your cities.[NEWLINE][NEWLINE]Baikonur has it from the start.[NEWLINE]The effects go to whoever holds the city, or to Baikonur's ally while it is independent.[NEWLINE][NEWLINE]Not destroyed when the city is captured.
+- Now: Baikonur has the Baikonur Cosmodrome from the start: +10% Great Scientist points and +30% Production toward spaceship parts in all cities
+- Now: the effects go to whoever holds Baikonur, or to its ally while it is independent; the Cosmodrome survives a capture
 - Dev: building 309 (class 211), Buildings.SpecialMinorCiv; GlobalSpaceProductionModifier 30, LekmodGlobalGreatScientistRate 10 (CvPlayer::recomputeGreatPeopleModifiers, refreshed every turn); icon borrowed from the Spaceship Factory
 - DLL: while Baikonur is independent its ally gets the effects (CvPlayer::SpecialCSAllyBuildingCount; the space modifier via SpecialCSAllySpaceProductionModifier in CvCity's unit production modifier)
 
@@ -316,8 +315,9 @@ FLORENCE (NEW) (MINOR_CIV_LEKMOD_FLORENCE)
 ------------------------------------------
 Tags: city-states, tourism
 Patch: 1
-- New: BUILDING_MEDICI_COLLECTION
-  | 5 [ICON_GREAT_WORK] Great Work of Art slots.[NEWLINE]While all 5 slots are filled: +10% [ICON_GREAT_PEOPLE] Great Writer, Great Artist and Great Musician points in all your cities.[NEWLINE][NEWLINE]While Florence is independent, it adds a Great Work of Art every 10 turns once City-States are in the Renaissance Era, until all slots are full.[NEWLINE]Whoever captures Florence keeps the collected Great Works, but the collecting stops.[NEWLINE][NEWLINE]Not destroyed when the city is captured.
+- Now: Florence has the Medici Collection: 5 Great Work of Art slots; while all 5 are filled, +10% Great Writer, Great Artist and Great Musician points in all cities
+- Now: while Florence is independent, it adds a Great Work of Art every 10 turns once City-States are in the Renaissance Era, until all slots are full
+- Now: whoever captures Florence keeps the collected Great Works, but the collecting stops; the Collection survives a capture
 - DLL: CvCity::CollectArtGreatWork: an artist's unused Great Work into the next empty slot when the newest work in the building is 10 turns old (no saved state; the first one at once), only while a City-State holds the city
 - Dev: building 310 (class 212), LekmodCollectArtTurns 10, LekmodCollectArtEra ERA_RENAISSANCE, LekmodGlobalGreatArtsRate 10; icon borrowed from the Uffizi
 - Dev: the standard city screen had only 4 Great Work slot icons per building (the 5th raised a Lua error); BuildingFilledGreatWorkSlot5 added to CityView.xml and CityView_small.xml
@@ -328,8 +328,8 @@ LÜBECK (NEW) (MINOR_CIV_LEKMOD_LUBECK)
 --------------------------------------
 Tags: city-states
 Patch: 1
-- New: BUILDING_HANSEATIC_DIET
-  | The regional luxuries of the holder's starting region give +1 [ICON_HAPPINESS_1] Happiness to everyone who has them.[NEWLINE]All other regional luxuries give -1 [ICON_HAPPINESS_1] Happiness to everyone.[NEWLINE]No effect while Lübeck is independent.[NEWLINE][NEWLINE]Lübeck gets it in the Renaissance Era (the era of whoever holds the city).[NEWLINE][NEWLINE]Not destroyed when the city is captured.
+- Now: Lübeck gets the Hanseatic Diet in the Renaissance Era (the era of whoever holds the city); it survives a capture
+- Now: while a civilization holds Lübeck, the regional luxuries of that civilization's starting region give +1 Happiness to everyone who has them, and all other regional luxuries give -1 Happiness to everyone
 - DLL: CvPlayer::GetHappinessFromLuxury adds RegionalLuxuryHappinessChange (never below 0): +N if the luxury belongs to the holder's start region (CvGame::IsRegionalLuxuryOf), else -N, for every player alike (user, 2026-10-28: luxury-based, not civ-based); the map reports each regional luxury with its region's player via Game.SetRegionalLuxury(resource, player) (saved in CvGame, m_aiRegionalLuxuries; Lua.log "### RegionalLux")
 - Dev: building 311 (class 213), LekmodSpecialEra ERA_RENAISSANCE in the era of the city's holder (like the War College); icon borrowed from the Hanse
 - DLL: the other special City-State windows use the City-State era: CvGame::GetSpecialCityStateEra = newest era among techs known by MINOR_CIV_TECH_PERCENT (40%) of the living major teams, as in CvTeam::DoMinorCivTech (until 2026-10-28: the average era of the living major civs)
