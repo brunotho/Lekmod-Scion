@@ -347,7 +347,7 @@
 // the text, so the reader keeps their place. A click with a mouse still goes to the card. Without JavaScript: plain links.
 (function () {
   "use strict";
-  var links = Array.prototype.slice.call(document.querySelectorAll("a.xref"));
+  var links = Array.prototype.slice.call(document.querySelectorAll(".xref"));
   if (!links.length) return;
   var pop = null, owner = null, hideTimer = null, lastPointer = "mouse";
   var hide = function () {
@@ -358,22 +358,30 @@
   var show = function (a) {
     clearTimeout(hideTimer);
     if (owner === a) return;
-    var card = document.getElementById(a.dataset.card);
-    if (!card) return; // the card is on another page: a plain link
+    var card = a.dataset.card ? document.getElementById(a.dataset.card) : null;
+    if (!card && !a.dataset.note) return; // the card is on another page: a plain link
     hide();
     pop = document.createElement("div");
     pop.className = "xref-pop";
-    var copy = card.cloneNode(true);
-    copy.removeAttribute("id");
-    copy.hidden = false;
-    copy.removeAttribute("data-section");
-    Array.prototype.slice.call(copy.querySelectorAll("[id]")).forEach(function (n) { n.removeAttribute("id"); });
-    pop.appendChild(copy);
-    var go = document.createElement("a");
-    go.className = "xref-go";
-    go.href = a.getAttribute("href");
-    go.textContent = "Go to this card \u2192";
-    pop.appendChild(go);
+    if (card) {
+      var copy = card.cloneNode(true);
+      copy.removeAttribute("id");
+      copy.hidden = false;
+      copy.removeAttribute("data-section");
+      Array.prototype.slice.call(copy.querySelectorAll("[id]")).forEach(function (n) { n.removeAttribute("id"); });
+      pop.appendChild(copy);
+      var go = document.createElement("a");
+      go.className = "xref-go";
+      go.href = a.getAttribute("href");
+      go.textContent = "Go to this card \u2192";
+      pop.appendChild(go);
+    } else {
+      // a "details" note: its text is our own changelog HTML
+      var note = document.createElement("div");
+      note.className = "note-text";
+      note.innerHTML = a.dataset.note;
+      pop.appendChild(note);
+    }
     document.body.appendChild(pop);
     owner = a;
     var r = a.getBoundingClientRect();
@@ -387,12 +395,14 @@
     pop.addEventListener("mouseleave", hideSoon);
   };
   links.forEach(function (a) {
-    if (!document.getElementById(a.dataset.card)) return;
+    if (!a.dataset.note && !document.getElementById(a.dataset.card)) return;
     // the pointer type tells a mouse from a finger (a touch screen laptop has both)
     a.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
     a.addEventListener("pointerenter", function (e) { lastPointer = e.pointerType; if (e.pointerType === "mouse") show(a); });
     a.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideSoon(); });
     a.addEventListener("click", function (e) {
+      // a "details" note has no page to go to: a click (or the keyboard) toggles it
+      if (a.dataset.note) { e.preventDefault(); if (owner === a && lastPointer !== "mouse") hide(); else show(a); return; }
       if (lastPointer === "mouse") { hide(); return; }
       // touch or pen: the first tap shows the card, the link inside it goes there
       if (owner !== a) { e.preventDefault(); show(a); }

@@ -29,9 +29,9 @@
 <% next end -%>
 <% if line[:ref_name] -%>
 <% prev_source = nil -%>
-          <li class="<%= line[:kind].downcase %> ref"><span class="kind"><%= line[:kind] %></span> <span><% if line[:ref_role] && !(group && line[:ref_role].downcase.include?(group)) %><span class="role"><%= h line[:ref_role] %></span> <% end %><strong><%= h line[:ref_name] %></strong><div class="game-text"><%= GameText.to_html(line[:ref_text]) %></div><% if line[:items] %><ul class="sub"><% line[:items].each do |it| %><li><%= GameText.line_html(it) %></li><% end %></ul><% end %></span></li>
+          <li class="<%= line[:kind].downcase %> ref"><span class="kind"><%= line[:kind] %></span> <span><% if line[:ref_role] && !(group && line[:ref_role].downcase.include?(group)) %><span class="role"><%= h line[:ref_role] %></span> <% end %><strong><%= h line[:ref_name] %></strong><div class="game-text"><%= GameText.to_html(line[:ref_text]) %></div><%= sub_items_html(line[:items]) %></span></li>
 <% next end -%>
-          <li class="<%= line[:kind].downcase %>"><% unless line[:kind] == "Now" %><span class="kind"><%= line[:kind] %></span> <% end %><span><% source, text = Changelog.split_source(line[:text]) %><% if source && source != prev_source %><a class="source" href="#<%= slug('card ' + source) %>"><%= h source %></a>: <% end %><% prev_source = source %><%= GameText.line_html(text) %><% if line[:items] %><ul class="sub"><% line[:items].each do |it| %><li><%= GameText.line_html(it) %></li><% end %></ul><% end %></span></li>
+          <li class="<%= line[:kind].downcase %>"><% unless line[:kind] == "Now" %><span class="kind"><%= line[:kind] %></span> <% end %><span><% source, text = Changelog.split_source(line[:text]) %><% if source && source != prev_source %><a class="source" href="#<%= slug('card ' + source) %>"><%= h source %></a>: <% end %><% prev_source = source %><%= GameText.line_html(text) %><%= sub_items_html(line[:items]) %></span></li>
 <% end -%>
         </ul>
 <% end -%>

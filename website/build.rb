@@ -162,8 +162,22 @@ module Helpers
       end
       # the History page holds every card itself
       href = (file.nil? || file == page_file || page_file == "history.html") ? "##{anchor}" : "#{file}##{anchor}"
-      %((see <a class="xref" href="#{href}" data-card="#{anchor}">#{name}</a>#{rest}))
+      # the link itself says it can be opened (dotted underline): no "see" (user, 2026-12-21)
+      %((<a class="xref" href="#{href}" data-card="#{anchor}">#{name}</a>#{rest}))
     end
+  end
+
+  # sub-items of a changelog line; "Hover: text" items are explanations behind a small "details" link
+  # that opens them in a floating box, so the line itself stays the plain description (user, 2026-12-21)
+  def sub_items_html(items)
+    return "" unless items
+    notes, rest = items.partition { |it| it.start_with?("Hover: ") }
+    html = +""
+    html << %(<ul class="sub">#{rest.map { |it| "<li>#{GameText.line_html(it)}</li>" }.join}</ul>) unless rest.empty?
+    notes.each do |n|
+      html << %(<button type="button" class="xref note" data-note="#{CGI.escapeHTML(GameText.line_html(n.sub("Hover: ", "")))}">details</button>)
+    end
+    html
   end
 
   def render(name, locals = {})
