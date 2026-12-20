@@ -257,8 +257,7 @@ SECTION_LAYOUT = {
   # one sub-heading per policy tree in game order, the rule cards under "Other" (user, 2026-11-30)
   # a tenet that comes with a later patch than its tree has its own card, under the tree's heading (user, 2026-12-12)
   "policies" => %w[TRADITION LIBERTY HONOR PIETY PATRONAGE AESTHETICS COMMERCE EXPANSIONISM RATIONALISM
-                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n] + POLICY_LATER_TENETS.fetch(n, [])] } +
-              [["Shared tenets", ["SHARED TENETS"]]],
+                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n] + POLICY_LATER_TENETS.fetch(n, [])] },
   # City-States (user, 2026-10-28): the new concept first (its rules, then the eight City-States: auctions first),
   # then what changed per City-State type, then the rest.
   "city-states" => [

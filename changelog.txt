@@ -1235,12 +1235,12 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Broadcast Hegemony[ENDCOLOR][NEWLINE]+50% [ICON_CULTURE] Culture, [ICON_TOURISM] Tourism and [ICON_GOLD] Gold in the [ICON_CAPITAL] Capital if it has a Broadcast Tower.[NEWLINE]-10% [ICON_PRODUCTION] Production in every city.[NEWLINE]-3 [ICON_HAPPINESS_1] Happiness for each city.
 - New: {Freedom} POLICY_EMINENCE
   | [COLOR_POSITIVE_TEXT]Eminence[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist, [ICON_GREAT_WRITER] Great Writer, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_MERCHANT] Great Merchant and [ICON_GREAT_GENERAL] Great General appear.
-- New: {Shared Tenets} POLICY_WAR_TROPHIES_AUTOCRACY
+- New: {Autocracy} POLICY_WAR_TROPHIES_AUTOCRACY
   | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
-  - tier 1 in Autocracy, Freedom and Order
-- New: {Shared Tenets} POLICY_LIBERATED_ARTS_AUTOCRACY
+  - also in Freedom and Order
+- New: {Autocracy} POLICY_LIBERATED_ARTS_AUTOCRACY
   | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.
-  - tier 1 in Autocracy and Freedom
+  - also in Freedom
 - Changed: {The Internet and Globalization} Globalization: also +50% Tourism in all cities, so both together give the old +100%
 - New: {Order} POLICY_MONUMENTS_OF_THE_PEOPLE
   | [COLOR_POSITIVE_TEXT]Monuments of the People[ENDCOLOR][NEWLINE]Landmarks, Citadels and Manufactories provide +5 [ICON_CULTURE] Culture and +5 [ICON_TOURISM] Tourism.
@@ -3421,19 +3421,33 @@ AUTOCRACY (POLICY_BRANCH_AUTOCRACY)
 Tags: policies
 Patch: 1
 - Removed: Nationalism, Third Alternative
+- Group: Tier 1
 - New: POLICY_ADVANCED_INTERROGATION
   | [COLOR_POSITIVE_TEXT]Advanced Interrogation Techniques[ENDCOLOR][NEWLINE]Capturing a city gives 10% more of a technology (Spoils of War).[NEWLINE]Catching an enemy [ICON_SPY] Spy steals a random technology from its owner.
+- Reworked: POLICY_UNITED_FRONT
+  | [COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] City-States grant units twice as often.
+- New: POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY
+  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
+  - also in Freedom and Order, as a tier 2 tenet there
+- New: POLICY_WAR_TROPHIES_AUTOCRACY
+  | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
+  - also in Freedom and Order
+- New: POLICY_LIBERATED_ARTS_AUTOCRACY
+  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.
+  - also in Freedom
+- Group: Tier 2
+- Changed: Elite Forces is a tier 2 tenet (was tier 1)
 - Reworked: POLICY_IRON_FIST
   | [COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All non-air military units get the Discipline promotion (+50% Experience).[NEWLINE]Kills give [ICON_GOLD] Gold and [ICON_CULTURE] Culture equal to the killed unit's [ICON_STRENGTH] Strength, max. 40 each.
+- New: POLICY_RE_EDUCATION_AUTOCRACY
+  | [COLOR_POSITIVE_TEXT]Re-Education[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Constabulary and Courthouse.[NEWLINE]Resistance in cities you capture lasts half as long.
+  - also in Order
+- Group: Tier 3
+- Reworked: POLICY_CULT_PERSONALITY
+  | [COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength relative to other players.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Great Work.
 - Reworked: POLICY_GUNBOAT_DIPLOMACY
   | [COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE]+2 World Congress votes.[NEWLINE]Demanding tribute from a City-State costs no [ICON_INFLUENCE] Influence and does not break your pledge to protect it.
 - Dev: 2026-11-28 (user): the tribute check is the normal one again (military strength near the City-State, low Influence, tributes in the last 20 turns); only the Influence loss and the broken pledge are gone
-- Added: shared tenets Synthetic Industry, War Trophies and Liberated Arts (tier 1), Re-Education (tier 2)
-- Changed: Elite Forces is a tier 2 tenet (was tier 1)
-- Reworked: POLICY_CULT_PERSONALITY
-  | [COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength relative to other players.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Great Work.
-- Reworked: POLICY_UNITED_FRONT
-  | [COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] City-States grant units twice as often.
 - Reworked: POLICY_NEW_ORDER
   | [COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Melee attacks by [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] get +25% [ICON_STRENGTH] Combat Strength for the first 50 turns after this policy is adopted.[NEWLINE]Ranged and air attacks do not get this bonus.
   - no longer: fighters' air sweeps (ranged attacks and bombing already didn't get it)
@@ -3441,17 +3455,29 @@ Patch: 1
 - Dev: ideologies rework (user, 2026-12-20): Third Alternative, Cultural Dominion and Imperialism (POLICY_DOCTRINE_OF_SUBJUGATION) removed; Imperialism's Courthouse Great Works live on as the shared Liberated Arts
 - Dev: CLAUSEWITZ_MELEE_ONLY in CvUnit::GetMaxAttackStrength(kInfo) also excludes air sweeps. The combat preview uses the same function (LEKMOD_COMBAT_PREDICTOR_IMPROVEMENTS), so it matches.
 - Dev: the combat preview line TXT_KEY_ATTACKMOD_CLAUZWITZ says "Clausewitz's Legacy (turns)" instead of "Temporary Attack Bonus" for every source (policy, Berlin, user 2026-10-28)
+- Dev: one policy row per ideology (POLICY_<NAME>_<IDEOLOGY>, IDs 153-164) sharing one text; Liberated Arts and Re-Education replace POLICY_LIBERATED_ARTS / POLICY_RE_EDUCATION (their text keys stay); War Trophies' Golden Age points: Policy_BuildingClassGoldenAgePoints (CvCity::processBuilding)
 
 FREEDOM (POLICY_BRANCH_FREEDOM)
 -------------------------------
 Tags: policies
 Patch: 1
 - Removed: Covert Action, Volunteer Army, Creative Expression, Universal Healthcare, Free Mind, New Deal, Media Culture, Avant Garde
-- Added: shared tenets War Trophies, Liberated Arts and Meritocracy (tier 1), Synthetic Industry (tier 2)
+- Group: Tier 1
 - Reworked: POLICY_CAPITALISM
   | [COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Banks and Stock Exchanges.
 - New: POLICY_REPUBLIC_OF_LETTERS
   | [COLOR_POSITIVE_TEXT]Republic of Letters[ENDCOLOR][NEWLINE]Great Person improvements get +1 [ICON_PRODUCTION] Production for each adjacent Manufactory, +1 [ICON_RESEARCH] Science for each adjacent Academy and +1 [ICON_CULTURE] Culture for each adjacent Festival.
+- New: POLICY_WAR_TROPHIES_FREEDOM
+  | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
+  - also in Autocracy and Order
+- New: POLICY_LIBERATED_ARTS_FREEDOM
+  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.
+  - also in Autocracy
+- New: POLICY_MERITOCRACY_FREEDOM
+  | [COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_PEOPLE] Great People 20% faster.
+  - also in Order
+  - Liberty's Meritocracy is now called Civic Infrastructure (same effects)
+- Group: Tier 2
 - Reworked: POLICY_ARSENAL_DEMOCRACY
   | [COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]+25% City [ICON_STRENGTH] Strength.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).
 - New: POLICY_SOFT_POWER
@@ -3460,6 +3486,10 @@ Patch: 1
 - New: POLICY_BEACHHEAD
   | [COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious (no combat penalty when attacking from the sea or across a river).[NEWLINE]Units can upgrade outside your territory.
   - patch 1: Amphibious (patch 2: Amphibious I)
+- New: POLICY_SYNTHETIC_INDUSTRY_FREEDOM
+  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
+  - also in Order (tier 2) and Autocracy (tier 1)
+- Group: Tier 3
 - New: POLICY_BRAIN_DRAIN
   | [COLOR_POSITIVE_TEXT]Brain Drain[ENDCOLOR][NEWLINE]Gain 20% of the [ICON_RESEARCH] Science of the civilization you have gathered the most [ICON_TOURISM] Tourism against, if you are at least Popular over it.
   - a tie goes to the civilization with more Science (Civilopedia)
@@ -3477,7 +3507,7 @@ ORDER (POLICY_BRANCH_ORDER)
 Tags: policies
 Patch: 1
 - Removed: Double Agents, Cultural Revolution, Academy of Sciences, People's Army, Hero of the People
-- Added: shared tenets War Trophies and Meritocracy (tier 1), Re-Education and Synthetic Industry (tier 2)
+- Group: Tier 1
 - Reworked: POLICY_PATRIOTIC_WAR
   | [COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]Your units fight at full strength even when damaged.
   - now tier 1
@@ -3485,43 +3515,35 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Monuments of the People[ENDCOLOR][NEWLINE]Landmarks, Citadels and Manufactories provide +5 [ICON_CULTURE] Culture and +5 [ICON_TOURISM] Tourism.
 - New: POLICY_SOCIALIST_HERITAGE
   | [COLOR_POSITIVE_TEXT]Socialist Heritage[ENDCOLOR][NEWLINE]+10% [ICON_TOURISM] Tourism in every city for each allied City-State.[NEWLINE]Landmarks and Festivals provide double yields.
+- New: POLICY_WAR_TROPHIES_ORDER
+  | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
+  - also in Autocracy and Freedom
+- New: POLICY_MERITOCRACY_ORDER
+  | [COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_PEOPLE] Great People 20% faster.
+  - also in Freedom
+  - Liberty's Meritocracy is now called Civic Infrastructure (same effects)
+- Group: Tier 2
 - Reworked: POLICY_PARTY_LEADERSHIP
   | [COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] Gold in every city.
   - now tier 2
 - New: POLICY_ATOMIC_PROGRAM
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
+- New: POLICY_SYNTHETIC_INDUSTRY_ORDER
+  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
+  - also in Freedom (tier 2) and Autocracy (tier 1)
+- New: POLICY_RE_EDUCATION_ORDER
+  | [COLOR_POSITIVE_TEXT]Re-Education[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Constabulary and Courthouse.[NEWLINE]Resistance in cities you capture lasts half as long.
+  - also in Autocracy
+- Changed: shorter resistance from Colonial Administration and Re-Education adds up (both: no resistance beyond the minimum of 1 turn)
+- Group: Tier 3
 - Reworked: POLICY_DICTATORSHIP_PROLETARIAT
   | [COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-30% unit [ICON_GOLD] Gold maintenance.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE]New military units get Conscript (-10% [ICON_STRENGTH] Combat Strength).
   - Conscript goes to every military unit you gain after adopting it (trained, bought, gifted) and stays on upgrade
-- Changed: shorter resistance from Colonial Administration and Re-Education adds up (both: no resistance beyond the minimum of 1 turn)
 - Reworked: POLICY_IRON_CURTAIN
   | [COLOR_POSITIVE_TEXT]Iron Curtain[ENDCOLOR][NEWLINE]Internal Trade Routes provide +10 [ICON_FOOD] Food or [ICON_PRODUCTION] Production, +1 more for each era after the Industrial Era.[NEWLINE]All your running [ICON_INTERNATIONAL_TRADE] Trade Routes end when you adopt it (the trade units return home).[NEWLINE]No more Trade Routes with other civilizations or City-States.[NEWLINE]Enemy [ICON_SPY] Spies steal technologies 50% slower in your cities.
 - DLL: Policies.NewMilitaryUnitPromotion (CvPlayer::ApplyNewUnitPolicyPromotions in both initUnit functions; PROMOTION_CONSCRIPT ID 399) (IDEOLOGY_REWORK_2026_12)
 - Dev: ideologies rework (user, 2026-12-20): Hero of the People and Five Year Offensive removed; Command Economy no longer slows Great Scientist decay
 - DLL: Policies.TourismModPerAlliedCS, NoExternalTradeRoutes, GreatScientistDecayModifier (no rows now), TradeYieldPerEraTimes100/TradeYieldEraType; Policy_UnitClassResourceRequirementChanges, Policy_BuildingClassResourceRequirementChanges, Policy_UnitCombatPromotionsIfBuilding, Policy_ImprovementYieldModifiers (POLICY_REWORK)
-
-SHARED TENETS (NEW)
--------------------
-Tags: policies
-Patch: 1
-Tenets that two or three ideologies share, with the same effect in each.
-- New: POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY
-  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
-  - Autocracy tier 1, Freedom and Order tier 2
-- New: POLICY_WAR_TROPHIES_AUTOCRACY
-  | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
-  - tier 1 in Autocracy, Freedom and Order
-- New: POLICY_LIBERATED_ARTS_AUTOCRACY
-  | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.
-  - tier 1 in Autocracy and Freedom
-- New: POLICY_MERITOCRACY_FREEDOM
-  | [COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_PEOPLE] Great People 20% faster.
-  - tier 1 in Freedom and Order
-- New: POLICY_RE_EDUCATION_ORDER
-  | [COLOR_POSITIVE_TEXT]Re-Education[ENDCOLOR][NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Constabulary and Courthouse.[NEWLINE]Resistance in cities you capture lasts half as long.
-  - tier 2 in Autocracy and Order
-- Changed: Liberty's Meritocracy is now called Civic Infrastructure (same effects)
-- Dev: one policy row per ideology (POLICY_<NAME>_<IDEOLOGY>, IDs 153-164) sharing one text; Liberated Arts and Re-Education replace POLICY_LIBERATED_ARTS / POLICY_RE_EDUCATION (their text keys stay); War Trophies' Golden Age points: Policy_BuildingClassGoldenAgePoints (CvCity::processBuilding)
 
 PENDING BELIEF PICK (SAME_TURN_BELIEFS)
 ----------------------------------------------
