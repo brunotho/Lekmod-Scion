@@ -304,6 +304,8 @@ Read `art_sources/README.md` before touching any icon, portrait, flag or menu ba
 ## 9. Status (update as things change)
 ### Current state
 #### Start here (next session)
+**Session 44 (2026-12-19/20): EUI terms check only, no game change.** EUI compatibility statements added (Highlights.xml, OptionsMenu.lua), website install/credits/changelog reworded to "compatibility only", pushed and published. **Open:** the user talks with EAP about permissions (upstream LICENSE: no redistribution without written permission); a standalone rebuild (bug catalogue + fixes from scratch) is on hold until then (memory `standalone-rebuild-idea`).
+
 **Session 43 ended (2026-12-18). 0.2.11 released, dev and main pushed** (full notes of sessions 42-43: `docs/claude_session_log.md`).
 - **Unverified in game:** the ruin choice X (sends goody -1 through `Network.SendGoodyChoice`; if a reward still arrives at turn end, the exe didn't pass -1), its position on the frame; the move range redraw on one-step and right-click-on-self moves (`LuaEvents.LekmodMoveRangeRedraw` from WorldView's `ClearAllHighlights`).
 - **Open question for the user:** the hotkey preset (`g_LekmodHotkeyPreset`) is a copy of the user's keys from 2026-12-18: recopy when they say their set is final.
