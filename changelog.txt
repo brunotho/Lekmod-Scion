@@ -1218,7 +1218,8 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]2 [ICON_GREAT_WORK] Great Works appear in empty slots[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: {Aesthetics} POLICY_FINE_ARTS
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+20% yields from [ICON_GREAT_WORK] Great Works[NEWLINE][ICON_BULLET]+20% [ICON_TOURISM] Tourism from culture buildings
-- Changed: {Autocracy} Cult of Personality: +2 Happiness from each Great Work
+- Reworked: {Autocracy} POLICY_CULT_PERSONALITY
+  | [COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength relative to other players.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Great Work.
 - New: {Freedom} POLICY_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).
   - the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
@@ -3284,16 +3285,16 @@ LIBERTY (POLICY_BRANCH_LIBERTY)
 -------------------------------
 Tags: policies
 Patch: 4
-- Added: opener: +10% Production toward Settlers in cities other than the capital
+- Reworked: POLICY_BRANCH_LIBERTY
+  | Adopting Liberty:[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture in every city[NEWLINE][ICON_BULLET]+10% [ICON_PRODUCTION] Production toward [ICON_UNIT_SETTLER] Settlers in cities other than the [ICON_CAPITAL] Capital[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_PYRAMID] Pyramids[NEWLINE][NEWLINE]Completing the Liberty tree:[NEWLINE][ICON_BULLET]A free [ICON_GREAT_PEOPLE] Great Person of your choice near the [ICON_CAPITAL] Capital[NEWLINE][ICON_BULLET]+33% [ICON_PRODUCTION] Production toward [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR][NEWLINE][ICON_BULLET]+15% [ICON_PRODUCTION] Production toward buildings a [COLOR_POSITIVE_TEXT]National Wonder[ENDCOLOR] requires
 - DLL: Policies.NonCapitalSettlerProductionModifier
 
 COMMERCE (POLICY_BRANCH_COMMERCE)
 ---------------------------------
 Tags: policies
 Patch: 4
-- Changed: Silk Road:
-  - +50% range for trade routes to other civilizations and City-States
-  - +1 Gold from every Market, Bank and Stock Exchange
+- Reworked: POLICY_CARAVANS
+  | [COLOR_POSITIVE_TEXT]Silk Road[ENDCOLOR][NEWLINE][ICON_BULLET]+50% [ICON_PRODUCTION] Production toward [ICON_BUILDING_MARKET] Markets, [ICON_BUILDING_BANK] Banks and [ICON_BUILDING_STOCK_EXCHANGE] Stock Exchanges[NEWLINE][ICON_BULLET]+1 [ICON_GOLD] Gold from every [ICON_BUILDING_MARKET] Market, [ICON_BUILDING_BANK] Bank and [ICON_BUILDING_STOCK_EXCHANGE] Stock Exchange[NEWLINE][ICON_BULLET]+50% range for trade routes to other civilizations and City-States
 - Changed: Mercantilism: buying things costs 15% less Gold (was 20%)
 - Changed: Protectionism requires Silk Road (was Mercantilism); Mercenary Army requires Protectionism
 - Reworked: POLICY_BRANCH_COMMERCE
@@ -3334,7 +3335,9 @@ Patch: 4
 - Reworked: POLICY_MANDATE_OF_HEAVEN
   | [COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_BULLET]+3 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET]Every city you own claims 2 extra tiles at once (not cities founded later)
 - Dev: 2026-12-13 (user): Organized Religion lost the 20% Faith purchase discount and the hidden +25% Production toward religious buildings (Georgia) it had taken over from Mandate of Heaven; Mandate of Heaven's Palace Faith 2 -> 3
-- Removed: Reformation: border growth bonus
+- Reworked: POLICY_REFORMATION
+  | [COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR][NEWLINE][ICON_BULLET]If you founded a [ICON_RELIGION] Religion, gain a bonus [COLOR_POSITIVE_TEXT]Reformation[ENDCOLOR] belief
+  - no longer: border growth bonus
 - Reworked: POLICY_BRANCH_PIETY
   | Adopting Piety:[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+100% [ICON_PRODUCTION] Production toward [ICON_BUILDING_SHRINE] Shrines and [ICON_BUILDING_TEMPLE] Temples[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_MOSQUE_OF_DJENNE] Great Mosque of Djenne[NEWLINE][NEWLINE]Completing the Piety tree:[NEWLINE][ICON_BULLET]A [ICON_PROPHET] Great Prophet appears[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +1 [ICON_FOOD] Food, +2 [ICON_GOLD] Gold and +2 [ICON_CULTURE] Culture[NEWLINE][ICON_BULLET]A free [ICON_BUILDING_GARDEN] Garden in your first 5 cities[NEWLINE][ICON_BULLET]Buy 1 [ICON_GREAT_PEOPLE] Great Person of each kind (not the [ICON_GREAT_SCIENTIST] Great Scientist) with [ICON_PEACE] Faith from the [COLOR_CYAN]Industrial Era[ENDCOLOR] on
 - Dev: Religious Tolerance: tooltip lists Temple Science, Grand Temple Science, then the second Pantheon belief
@@ -3343,7 +3346,8 @@ RATIONALISM (POLICY_BRANCH_RATIONALISM)
 ---------------------------------------
 Tags: policies
 Patch: 4
-- Changed: Humanism: also Science buildings (Library, University, Observatory, Public School, Research Lab) cost 20% less Gold to buy
+- Reworked: POLICY_HUMANISM
+  | [COLOR_POSITIVE_TEXT]Humanism[ENDCOLOR][NEWLINE][ICON_BULLET]+50% [ICON_PRODUCTION] Production toward Science buildings[NEWLINE][ICON_BULLET]Science buildings cost 20% less [ICON_GOLD] Gold to buy
 - Reworked: POLICY_SOVEREIGNTY
   | [COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from [ICON_BUILDING_UNIVERSITY] Universities until you adopt an Ideology[NEWLINE][ICON_BULLET][ICON_BUILDING_BANK] Banks give +1 [ICON_GOLD] Gold for each other civilization that adopts an Ideology after you take this policy and before you adopt yours (same-turn adoptions don't count)
 - Reworked: POLICY_FREE_THOUGHT
@@ -3416,9 +3420,13 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE]+2 World Congress votes.[NEWLINE]Demanding tribute from a City-State costs no [ICON_INFLUENCE] Influence and does not break your pledge to protect it.
 - Dev: 2026-11-28 (user): the tribute check is the normal one again (military strength near the City-State, low Influence, tributes in the last 20 turns); only the Influence loss and the broken pledge are gone
 - Added: shared tenets Synthetic Industry, War Trophies and Liberated Arts (tier 1), Re-Education (tier 2)
-- Changed: Cult of Personality: +2 Happiness from each Great Work
-- Changed: United Front: Militaristic City-States grant units twice as often, no longer only while you are at war with a common foe
-- Changed: Clausewitz's Legacy: the +25% attack bonus counts for melee attacks only (fighters' air sweeps no longer get it; ranged attacks and bombing already didn't)
+- Reworked: POLICY_CULT_PERSONALITY
+  | [COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength relative to other players.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Great Work.
+- Reworked: POLICY_UNITED_FRONT
+  | [COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] City-States grant units twice as often.
+- Reworked: POLICY_NEW_ORDER
+  | [COLOR_POSITIVE_TEXT]Clausewitz's Legacy[ENDCOLOR][NEWLINE]Melee attacks by [COLOR_POSITIVE_TEXT]Military units[ENDCOLOR] get +25% [ICON_STRENGTH] Combat Strength for the first 50 turns after this policy is adopted.[NEWLINE]Ranged and air attacks do not get this bonus.
+  - no longer: fighters' air sweeps (ranged attacks and bombing already didn't get it)
 - DLL: Policies.TourismPerCapturedWonder, SpoilsOfWarModifier, StealTechOnSpyCatch (SPY_WONDERS); Policy_ResourceQuantityModifiers; Gunboat (MinorBullyNoPenalty): tribute costs no Influence and keeps the pledge, the tribute score is the normal one (POLICY_REWORK); United Front without the common foe (CvMinorCivAI::GetSpawnBaseTurns, IDEOLOGY_REWORK_2026_12)
 - Dev: ideologies rework (user, 2026-12-20): Third Alternative, Cultural Dominion and Imperialism (POLICY_DOCTRINE_OF_SUBJUGATION) removed; Imperialism's Courthouse Great Works live on as the shared Liberated Arts
 - Dev: CLAUSEWITZ_MELEE_ONLY in CvUnit::GetMaxAttackStrength(kInfo) also excludes air sweeps. The combat preview uses the same function (LEKMOD_COMBAT_PREDICTOR_IMPROVEMENTS), so it matches.
@@ -3919,8 +3927,8 @@ COLOMBIA (CIVILIZATION_COLOMBIA)
 --------------------------------
 Tags: civs, units
 Patch: 3
-- Changed: UA:
-  - +1 Gold from Lumbermills
+- Reworked: UA
+  | +1 [ICON_FOOD] Food and +1 [ICON_GOLD] Gold from [ICON_BUILD_LUMBERMILL] Lumbermills.
   - no longer: +1 Science from Lumbermills after Chemistry
   - no longer: 125 Golden Age points for every captured city
 - Reworked: UNIT_COLOMBIAN_CAVALRY
@@ -3953,7 +3961,8 @@ RUSSIA (CIVILIZATION_RUSSIA)
 ----------------------------
 Tags: civs, buildings
 Patch: 3
-- Changed: UA: also Snow tiles yield +1 Production, +1 Gold and +1 Faith
+- Reworked: UA
+  | [ICON_RES_IRON] Iron, [ICON_RES_COAL] Coal, [ICON_RES_ALUMINUM] Aluminum and [ICON_RES_URANIUM] Uranium yield +1 [ICON_PRODUCTION] Production.[NEWLINE]These resources and [ICON_RES_HORSE] Horses give double quantity.[NEWLINE]Workers improve Strategic resources in 1 turn.[NEWLINE][NEWLINE]Snow tiles yield +1 [ICON_PRODUCTION] Production, +1 [ICON_GOLD] Gold and +1 [ICON_PEACE] Faith.
 - Reworked: BUILDING_KREPOST
   | costs 60 · 2 Gold maintenance[NEWLINE]Replaces the Barracks. Costs more, 2 [ICON_GOLD] Gold maintenance (instead of 1); available with Mining (instead of Bronze Working).[NEWLINE][NEWLINE]Like the Barracks:[NEWLINE]Units trained in this city start with +15 XP.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food.[NEWLINE]New tiles cost 25% less [ICON_CULTURE] Culture and [ICON_GOLD] Gold in this city.
 
@@ -3969,7 +3978,8 @@ GAULS (CIVILIZATION_GAUL)
 -------------------------
 Tags: civs, units, promotions
 Patch: 3
-- Changed: UA: also all land units have Woodsman
+- Reworked: UA
+  | Receive a [COLOR_YELLOW]Murus Gallicus[ENDCOLOR] in the [ICON_CAPITAL] Capital upon the discovery of [ICON_TECH_MINING] Mining.[NEWLINE][NEWLINE]All land units have Woodsman (double movement in Forest and Jungle).
 - Reworked: UNIT_NOBLE_SWORDSMAN
   | 15 Strength · 2 Movement · costs 60 · needs 3 Iron[NEWLINE]Replaces the Swordsman. Stronger, but needs more Iron.[NEWLINE]Starts with Fear Aura (enemies within 1 tile are weaker).
 - Dev: Fear Aura is lost on upgrade (also for the Berserker and the Giant Death Robot); now on the Fear Aura card
@@ -3987,7 +3997,9 @@ WALES (CIVILIZATION_WALES)
 --------------------------
 Tags: civs, units
 Patch: 3
-- Changed: UA: no longer +10% combat strength on Hills for all units and +1 Gold from Sheep
+- Reworked: UA
+  | Upon the discovery of [ICON_TECH_ANIMAL_HUSBANDRY] Animal Husbandry, [ICON_RES_SHEEP] Sheep tiles yield +1 [ICON_FOOD] Food.
+  - no longer: +10% combat strength on Hills for all units and +1 Gold from Sheep
 - Changed: Caer (unique improvement): +1 Production with Chemistry
 - Reworked: UNIT_US_LONGBOWMAN
   | 12 Strength · 17 Ranged Strength (range 2) · 2 Movement · costs 80[NEWLINE]Replaces the Crossbowman. Can move after attacking and ignores terrain movement costs.
@@ -4123,7 +4135,8 @@ GREECE (CIVILIZATION_GREECE)
 ----------------------------
 Tags: civs, buildings
 Patch: 3
-- Changed: UA: also cities with a Shrine next to a mountain +2 Faith
+- Reworked: UA
+  | City-State [ICON_INFLUENCE] Influence degrades at half and recovers at twice the normal rate.[NEWLINE][NEWLINE]City-State territory always counts as friendly territory for your units (healing and combat bonuses), and your units never trespass in it.[NEWLINE][NEWLINE]Cities with a Shrine next to a mountain yield +2 [ICON_PEACE] Faith.
 - Changed: Odeon: no longer +1 Gold
 - Dev: per-city dummy building 284 (class 187); the City-State territory rule was already explained in the UA text
 
@@ -4195,7 +4208,8 @@ JERUSALEM (CIVILIZATION_JERUSALEM)
 ----------------------------------
 Tags: civs, units, buildings
 Patch: 3
-- Changed: UA: also units +15% inside the territory of an enemy city that follows the religion you founded
+- Reworked: UA
+  | +1 [ICON_PEACE] Faith from [COLOR_GREEN]Luxury Resources[ENDCOLOR].[NEWLINE][NEWLINE]Units get +15% [ICON_STRENGTH] Combat Strength inside the territory of an enemy city that follows the [ICON_RELIGION] Religion you founded.
 - Reworked: BUILDING_OUTREMER
   | costs 50 · 2 Gold maintenance[NEWLINE]Replaces the Courthouse.[NEWLINE][NEWLINE]Like the Courthouse:[NEWLINE]No extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City.[NEWLINE][NEWLINE]In addition:[NEWLINE]When built: spreads your [ICON_CAPITAL] Capital's [ICON_RELIGION] Religion here, and units in or next to the city get +2 [ICON_MOVES] Movement for one turn.
 - Reworked: UNIT_CRUSADER
@@ -4222,7 +4236,9 @@ POLYNESIA (CIVILIZATION_POLYNESIA)
 ----------------------------------
 Tags: civs, units
 Patch: 3
-- Changed: UA: no longer double defense for embarked units
+- Reworked: UA
+  | Can embark and move over Oceans immediately.[NEWLINE]Embarked units have +2 [ICON_PROMOTION_SCOUTING_1] Sight and +1 [ICON_MOVES] Movement.
+  - no longer: double defense for embarked units
 - Changed: Moai:
   - no longer: +10% combat strength for units next to it
   - no longer: +1 Gold with Flight
@@ -4369,7 +4385,8 @@ NETHERLANDS (CIVILIZATION_NETHERLANDS)
 --------------------------------------
 Tags: civs
 Patch: 3
-- Changed: UA: luxury tiles give their +1 Gold only once the East India Company is built
+- Reworked: UA
+  | Each unique [COLOR_GREEN]Luxury[ENDCOLOR] is worth +1 [ICON_HAPPINESS_1] Happiness for the empire.[NEWLINE][NEWLINE]Once you have built the East India Company, [COLOR_GREEN]Luxury Resource[ENDCOLOR] tiles produce +1 [ICON_GOLD] Gold.
 - Reworked: IMPROVEMENT_POLDER
   | A Polder can only be built on Flood Plains and Marsh. It boosts food output immediately. It also provides +1 [ICON_GOLD] Gold once Economics is researched, and +1 [ICON_PRODUCTION] Production if no other Polder is next to it.
 - DLL: Trait_PlotYields (RequiresBuildingClass)
@@ -4379,7 +4396,9 @@ JAPAN (CIVILIZATION_JAPAN)
 --------------------------
 Tags: civs, units, promotions
 Patch: 3
-- Changed: UA: no longer +2 Culture from Atolls
+- Reworked: UA
+  | Non-Air Units Fight at Full Strength even when Damaged.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture from each [ICON_BUILD_FISHING_BOATS] Fishing Boat.
+  - no longer: +2 Culture from Atolls
 - Reworked: BUILDING_DOJO
   | costs 75 · 1 Gold maintenance[NEWLINE]Unique to Japan; does not replace a building.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the city for each military unit trained here after it is built (not recon units), up to 3.[NEWLINE][NEWLINE]Always destroyed when the city is captured.
   - the Culture and Faith per trained unit are yields of the city tile
@@ -4454,7 +4473,8 @@ GERMANY (CIVILIZATION_GERMANY)
 ------------------------------
 Tags: civs
 Patch: 3
-- Changed: UA: also upgrading units costs 10% less Gold
+- Reworked: UA
+  | +1 [ICON_PRODUCTION] Production and +1 [ICON_RESEARCH] Science from [ICON_BUILDING_WORKSHOP] Workshops, [ICON_BUILDING_WINDMILL] Windmills, [ICON_BUILDING_FACTORY] Factories and [ICON_BUILDING_HYDRO_PLANT] Hydro Plants.[NEWLINE][NEWLINE]Earn [ICON_GREAT_ENGINEER] Great Engineers 33% Faster.[NEWLINE][NEWLINE]Upgrading units costs 10% less [ICON_GOLD] Gold.
 - Reworked: BUILDING_HANSE
   | costs 134[NEWLINE]Replaces the Bank.[NEWLINE][NEWLINE]Like the Bank:[NEWLINE]+2 [ICON_GOLD] Gold and +25% [ICON_GOLD] Gold.[NEWLINE]1 Merchant specialist slot.[NEWLINE]Trade routes other players make to this city give you +1 [ICON_GOLD] Gold and the route's owner +1 [ICON_GOLD] Gold.[NEWLINE]City must have a Market.[NEWLINE][NEWLINE]In addition:[NEWLINE]Whoever receives a [ICON_INTERNATIONAL_TRADE] Trade Route from this city gets +2 [ICON_GOLD] Gold per era (2 in the Ancient Era).[NEWLINE][ICON_INTERNATIONAL_TRADE] Trade Routes from this city to your own cities yield +50% for each foreign civilization or City-State that receives a Trade Route from one of your cities with a Hanse.
 - DLL: Buildings.TradeRecipientGoldPerEra, InternalTradePerPartnerMod
@@ -4464,7 +4484,8 @@ CANADA (CIVILIZATION_CANADA)
 ----------------------------
 Tags: civs, units
 Patch: 3
-- Changed: UA: Lake and Snow tiles yield +2 Gold and +1 Culture
+- Reworked: UA
+  | +2 [ICON_GOLD] Gold from [ICON_BUILD_CAMP] Camps.[NEWLINE][NEWLINE]Lake and Snow tiles yield +2 [ICON_GOLD] Gold and +1 [ICON_CULTURE] Culture.
 - Changed: Combat Engineer works twice as fast as a Worker (was 1.5x)
 - Dev: per-city dummy building BUILDING_CANADA_TRAIT (ID 281, class 186) for the lake yields; the old text said "Lakes" but the data only covered Ice
 - Dev: Trait_FeatureYieldChanges FEATURE_ICE rows of TRAIT_FURTRADE removed
@@ -4659,7 +4680,9 @@ SHOSHONE (CIVILIZATION_SHOSHONE)
 --------------------------------
 Tags: civs, units
 Patch: 3
-- Changed: UA: no longer +15% combat strength in own territory
+- Reworked: UA
+  | Founded cities start with 4 additional tiles.
+  - no longer: +15% combat strength in own territory
 - Reworked: UNIT_SHOSHONE_PATHFINDER
   | 9 Strength · 2 Movement · costs 27[NEWLINE]Replaces the Warrior, also as a starting unit. Stronger.[NEWLINE]Ignores terrain movement costs.[NEWLINE]Ancient Ruins offer it 3 rewards to choose from instead of 2 (Native Tongue).[NEWLINE]Keeps both on upgrade.[NEWLINE]Upgrades to the Swordsman (Composite Bowman from ruins).
 - Reworked: UNIT_SHOSHONE_COMANCHE_RIDERS
@@ -4705,7 +4728,9 @@ TURKEY (CIVILIZATION_TURKEY)
 ----------------------------
 Tags: civs, buildings
 Patch: 3
-- Changed: UA: Amphitheaters, Opera Houses, Museums, Broadcast Towers and Great Works no longer give +1 Gold (still +1 Science and +1 Production)
+- Reworked: UA
+  | [ICON_BUILDING_AMPHITHEATER] Amphitheaters, [ICON_BUILDING_OPERA_HOUSE] Opera Houses, [ICON_BUILDING_MUSEUM] Museums and [ICON_BUILDING_BROADCAST_TOWER] Broadcast Towers are built 50% faster.[NEWLINE]These [COLOR_GREEN]buildings[ENDCOLOR] and [ICON_GREAT_WORK] Great works each provide +1 [ICON_RESEARCH] Science and +1 [ICON_PRODUCTION] Production.
+  - no longer: +1 Gold from Amphitheaters, Opera Houses, Museums, Broadcast Towers and Great Works
 - Reworked: BUILDING_UC_HALKEVLERI
   | costs 261 · 3 Gold maintenance[NEWLINE]Replaces the Public School. Costs 30% more, available with Industrialization (instead of Scientific Theory), and has no flat +3 [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Like the Public School:[NEWLINE]+1 [ICON_RESEARCH] Science for every 2 [ICON_CITIZEN] Citizens in this City.[NEWLINE]+1 [ICON_RESEARCH] Science from Forest tiles worked by this City.[NEWLINE]1 Scientist specialist slot.[NEWLINE]City must have a University.[NEWLINE][NEWLINE]In addition:[NEWLINE]With a Broadcast Tower in the city: +1 [ICON_RESEARCH] Science and +1 [ICON_CULTURE] Culture for every 5 [ICON_CITIZEN] Citizens.
 - DLL: Building_ConditionalYields (RequiresBuildingClass, PerPopulation)
@@ -4790,14 +4815,17 @@ BELGIUM (CIVILIZATION_BELGIUM)
 ------------------------------
 Tags: civs
 Patch: 3
-- Changed: UA: strategic resources give their +1 Gold only once the East India Company is built
+- Reworked: UA
+  | +1 [ICON_PRODUCTION] Production from [ICON_PLANTATION] Plantations.[NEWLINE][NEWLINE]Once you have built the East India Company, [COLOR_POSITIVE_TEXT]Strategic[ENDCOLOR] Resources produce +1 [ICON_GOLD] Gold.
 - DLL: Trait_PlotYields (RequiresBuildingClass)
 
 FINLAND (CIVILIZATION_FINLAND)
 ------------------------------
 Tags: civs
 Patch: 3
-- Changed: UA: no longer the 50% stronger flanking bonus
+- Reworked: UA
+  | +1 [ICON_CULTURE] Culture from [COLOR_GREEN]unimproved Forest[ENDCOLOR] tiles.
+  - no longer: the 50% stronger flanking bonus
 - Changed: Sauna: Snow tiles of the city next to a lake +2 Food and +2 Culture
 - New: UNIT_SWEDISH_HAKKAPELIITTA
   | 26 Strength · 4 Movement · costs 123 · needs 2 Horses[NEWLINE]Replaces the Lancer for Sweden and Finland.[NEWLINE]Starts with Envelopment and Great Generals II.
