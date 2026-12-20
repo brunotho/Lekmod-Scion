@@ -1270,9 +1270,10 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Changed: {Great Merchant: Customs House} a Customs House built on a strategic resource gives 50% more of it (rounded down; e.g. 13 instead of 9 Iron)
 - Added: {Uranium Mapping Project} Uranium Mapping Project (Plastics, cost 250): reveals all Uranium on the map; mining it still needs Atomic Theory
 - Reworked: {Rationalism} POLICY_BRANCH_RATIONALISM
-  | Adopting Rationalism:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_SCIENTIST] Great Scientists 20% faster[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_PORCELAIN_TOWER] Porcelain Tower[NEWLINE][NEWLINE]Completing the Rationalism tree:[NEWLINE][ICON_BULLET]+10% [ICON_RESEARCH] Science in all cities[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Academies[ENDCOLOR] on strategic resources provide double the resource
+  | Adopting Rationalism:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_SCIENTIST] Great Scientists 20% faster[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_PORCELAIN_TOWER] Porcelain Tower[NEWLINE][NEWLINE]Completing the Rationalism tree:[NEWLINE][ICON_BULLET]+10% [ICON_RESEARCH] Science while your empire is [ICON_HAPPINESS_1] Happy
 - Changed: {Policy Resources} Synthetic Industry: 15 Oil and 15 Aluminum (was 8 each)
 - Reworked: {Policy Resources} POLICY_ATOMIC_PROGRAM
+  | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - Changed: {Policy Resources} strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
 - Changed: {Strategic Resource Requirements} Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: {Strategic Resource Requirements} Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
@@ -3444,7 +3445,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).
   - the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
 - New: POLICY_BEACHHEAD
-  | [COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious I.[NEWLINE]Units can upgrade outside your territory.
+  | [COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious (no combat penalty when attacking from the sea or across a river).[NEWLINE]Units can upgrade outside your territory.
   - patch 1: Amphibious (patch 2: Amphibious I)
 - New: POLICY_BRAIN_DRAIN
   | [COLOR_POSITIVE_TEXT]Brain Drain[ENDCOLOR][NEWLINE]Gain 20% of the [ICON_RESEARCH] Science of the civilization you have gathered the most [ICON_TOURISM] Tourism against, if you are at least Popular over it.
@@ -3475,7 +3476,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] Gold in every city.
   - now tier 2
 - New: POLICY_ATOMIC_PROGRAM
-  | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
+  | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - Reworked: POLICY_DICTATORSHIP_PROLETARIAT
   | [COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-30% unit [ICON_GOLD] Gold maintenance.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE]New military units get Conscript (-10% [ICON_STRENGTH] Combat Strength).
   - Conscript goes to every military unit you gain after adopting it (trained, bought, gifted) and stays on upgrade
@@ -3492,7 +3493,7 @@ Tags: policies
 Patch: 1
 Tenets that two or three ideologies share, with the same effect in each.
 - New: POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY
-  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
+  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
   - Autocracy tier 1, Freedom and Order tier 2
 - New: POLICY_WAR_TROPHIES_AUTOCRACY
   | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
@@ -3560,6 +3561,7 @@ Patch: 3
 - Changed: strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
 - Changed: Synthetic Industry: 15 Oil and 15 Aluminum (was 8 each)
 - Reworked: POLICY_ATOMIC_PROGRAM
+  | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - Dev: the ideology tenets' patch 1-2 amounts (Synthetic Industry 8/8, Atomic Program 2 Uranium without the -1 Uranium for Nuclear Missiles and Nuclear Plants) are in patches/data_upto2_ideology_resources.xml (user, 2026-12-20)
 - DLL: CvPlayer::processPolicies skips them before the tech, CvTeam::processTech adds them (POLICY_REWORK)
 
@@ -4015,7 +4017,7 @@ Tags: civs, units, buildings
 Patch: 3
 - Changed: UA: the free Great Scientist comes once both Philosophy and Mathematics are known (was Philosophy)
 - Reworked: BUILDING_WALLS_OF_BABYLON
-  | costs 45[NEWLINE]Replaces the Walls. Costs less.[NEWLINE][NEWLINE]Like the Walls:[NEWLINE]Makes the city harder to capture: more Defense and Hit Points, faster healing, and damage to enemy units next to the city.[NEWLINE]Strongest on a Hill or next to a Mountain.[NEWLINE][NEWLINE]In addition:[NEWLINE]+5 Defense (instead of +4).[NEWLINE]+1 [ICON_PEACE] Faith and +1 [ICON_RESEARCH] Science.[NEWLINE]Buying tiles in this city costs 25% less [ICON_GOLD] Gold.
+  | costs 45[NEWLINE]Replaces the Walls. Costs less.[NEWLINE][NEWLINE]Like the Walls:[NEWLINE]+5 [ICON_STRENGTH] City Strength and +50 City Hit Points.[NEWLINE][NEWLINE]In addition:[NEWLINE]+6 Defense (instead of +5).[NEWLINE]+1 [ICON_PEACE] Faith and +1 [ICON_RESEARCH] Science.[NEWLINE]Buying tiles in this city costs 25% less [ICON_GOLD] Gold.
 - Changed: Bowman: 8 Ranged Strength (was 9), 6 Strength (was 7)
 - DLL: Traits.FreeUnitPrereqTech2
 
@@ -4057,7 +4059,7 @@ MOORS (CIVILIZATION_MOORS)
 Tags: civs, units, buildings
 Patch: 3
 - Reworked: BUILDING_ALCAZABA
-  | costs 107[NEWLINE]Replaces the Castle.[NEWLINE][NEWLINE]Like the Castle:[NEWLINE]+7 [ICON_STRENGTH] City Strength and +25 City Hit Points.[NEWLINE]The city heals 20 HP per turn.[NEWLINE]+3 [ICON_STRENGTH] City Strength next to a Mountain.[NEWLINE]Provides 3 [ICON_RES_HORSE] Horses.[NEWLINE]City must have Walls.[NEWLINE][NEWLINE]In addition:[NEWLINE]+8% [ICON_FOOD] Food.[NEWLINE]Forts worked by this city yield +1 [ICON_RESEARCH] Science, Citadels +5 [ICON_RESEARCH] Science.[NEWLINE]+5 [ICON_RESEARCH] Science for every city of another civilization within 4 tiles (not City-States).
+  | costs 107[NEWLINE]Replaces the Castle.[NEWLINE][NEWLINE]Like the Castle:[NEWLINE]+7 [ICON_STRENGTH] City Strength and +25 City Hit Points.[NEWLINE]Provides 3 [ICON_RES_HORSE] Horses.[NEWLINE]City must have Walls.[NEWLINE][NEWLINE]In addition:[NEWLINE]+8% [ICON_FOOD] Food.[NEWLINE]Forts worked by this city yield +1 [ICON_RESEARCH] Science, Citadels +5 [ICON_RESEARCH] Science.[NEWLINE]+5 [ICON_RESEARCH] Science for every city of another civilization within 4 tiles (not City-States).
 - Changed: Granadine Cavalry needs 2 Horses and 1 Iron (was 1 Horse)
 - DLL: Building_ConditionalYields (PerForeignMajorCityRange)
 
@@ -4512,7 +4514,7 @@ Patch: 3
 - Reworked: UA
   | Buying military units from the Ancient, Classical and Medieval Eras costs 30% less [ICON_GOLD] Gold.[NEWLINE][NEWLINE]May buy the unique units of [COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] [ICON_CITY_STATE] City-States you are Friends or Allies with, in any of your cities.[NEWLINE][NEWLINE]All units start with Marauder (+50% [ICON_GOLD] Gold from pillaging).
 - Reworked: BUILDING_TUNISIA_CASTLE
-  | costs 85 · 4 Gold maintenance[NEWLINE]Replaces the Castle. Costs 20% less and needs no Walls, but costs 4 [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Castle:[NEWLINE]+7 [ICON_STRENGTH] City Strength and +25 City Hit Points.[NEWLINE]The city heals 20 HP per turn.[NEWLINE]+3 [ICON_STRENGTH] City Strength next to a Mountain.[NEWLINE]Provides 3 [ICON_RES_HORSE] Horses.[NEWLINE][NEWLINE]In addition:[NEWLINE]With a garrison: +4 [ICON_PEACE] Faith and +4 [ICON_CULTURE] Culture.[NEWLINE]The city sees 4 tiles far, and terrain does not block its view.
+  | costs 85 · 4 Gold maintenance[NEWLINE]Replaces the Castle. Costs 20% less and needs no Walls, but costs 4 [ICON_GOLD] Gold maintenance.[NEWLINE][NEWLINE]Like the Castle:[NEWLINE]+7 [ICON_STRENGTH] City Strength and +25 City Hit Points.[NEWLINE]Provides 3 [ICON_RES_HORSE] Horses.[NEWLINE][NEWLINE]In addition:[NEWLINE]With a garrison: +4 [ICON_PEACE] Faith and +4 [ICON_CULTURE] Culture.[NEWLINE]The city sees 4 tiles far, and terrain does not block its view.
 - Reworked: UNIT_TUNISIA_PRIVATEER
   | 24 Strength · 6 Movement · costs 85[NEWLINE]Replaces the Privateer.[NEWLINE]Starts with Coastal Raider I (+25% [ICON_STRENGTH] Combat Strength when attacking cities).[NEWLINE][NEWLINE]Coast tiles cost 33% less movement.[NEWLINE]+20% [ICON_STRENGTH] Combat Strength when attacking a target on a Coast tile.[NEWLINE]Both are lost on upgrade.
 - DLL: Buildings.CityVisionChange; UnitPromotions.CoastMoveCostMod, CoastAttackMod (promotion 390)
