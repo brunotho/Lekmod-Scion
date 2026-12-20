@@ -3418,7 +3418,6 @@ Patch: 1
 - Added: shared tenets Synthetic Industry, War Trophies and Liberated Arts (tier 1), Re-Education (tier 2)
 - Added: Cult of Personality: +2 Happiness from each Great Work
 - Changed: United Front: Militaristic City-States grant units twice as often, no longer only while you are at war with a common foe
-- Changed: Elite Forces: +5% Combat Strength for military units (was +10%)
 - Changed: Clausewitz's Legacy: the +25% attack bonus counts for melee attacks only (fighters' air sweeps no longer get it; ranged attacks and bombing already didn't)
 - DLL: Policies.TourismPerCapturedWonder, SpoilsOfWarModifier, StealTechOnSpyCatch (SPY_WONDERS); Policy_ResourceQuantityModifiers; Gunboat (MinorBullyNoPenalty): tribute costs no Influence and keeps the pledge, the tribute score is the normal one (POLICY_REWORK); United Front without the common foe (CvMinorCivAI::GetSpawnBaseTurns, IDEOLOGY_REWORK_2026_12)
 - Dev: ideologies rework (user, 2026-12-20): Third Alternative, Cultural Dominion and Imperialism (POLICY_DOCTRINE_OF_SUBJUGATION) removed; Imperialism's Courthouse Great Works live on as the shared Liberated Arts

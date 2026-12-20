@@ -96,9 +96,7 @@ local g_bShowPings = false;
 function ReadShowPings()
 	local bHide = false;
 	pcall( function()
-		local opts = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-		-- (user, 2026-12-20) part of Base UI: while Base UI is ticked the setting counts as off
-		bHide = opts.GetValue( "UiHidePings" ) == 1 and opts.GetValue( "UiBaseUI" ) == 0;
+		bHide = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UiHidePings" ) == 1;
 	end );
 	g_bShowPings = PreGame.IsInternetGame() and not bHide;	-- pings are only valid with the Steam transport
 end

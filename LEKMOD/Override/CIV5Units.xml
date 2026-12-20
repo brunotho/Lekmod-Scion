@@ -243452,7 +243452,7 @@
 			<NeutralDamageChance>0</NeutralDamageChance> 
 			<EnemyDamage>0</EnemyDamage> 
 			<NeutralDamage>0</NeutralDamage> 
-			<CombatPercent>5</CombatPercent> 
+			<CombatPercent>10</CombatPercent> 
 			<CityAttack>0</CityAttack> 
 			<CityDefense>0</CityDefense> 
 			<RangedDefenseMod>0</RangedDefenseMod> 

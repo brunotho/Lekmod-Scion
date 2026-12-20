@@ -72130,7 +72130,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_MAP"> 
-			<Text>Study ancient maps for 6 experience.</Text>
+			<Text>Study ancient maps and gain 6 experience.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_POPULATION"> 
 			<Text>
@@ -116720,7 +116720,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_HELP"> 
 			<Text>
-				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]+5% [ICON_STRENGTH] Combat Strength for all military units.[NEWLINE]Military units heal 10 more HP per turn.
+				[COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]+10% [ICON_STRENGTH] Combat Strength for all military units.[NEWLINE]Military units heal 10 more HP per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ELITE_FORCES_TEXT"> 
@@ -122327,7 +122327,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_ELITE_FORCES_HELP"> 
 			<Text>
-				+5% [ICON_STRENGTH] Combat Strength.[NEWLINE]Heals 10 more HP per turn.
+				+10% [ICON_STRENGTH] Combat Strength.[NEWLINE]Heals 10 more HP per turn.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PROMOTION_EMBARKATION"> 
@@ -147808,7 +147808,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Large</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_GROUP_CHAT">
-			<Text>Chat</Text>
+			<Text>Multiplayer</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_GROUP_HOTKEYS">
 			<Text>Hotkeys</Text>

@@ -348,7 +348,6 @@
         </Container>
         <CheckBox String="TXT_KEY_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiTechTreeCheckbox" ToolTip="TXT_KEY_OPT_UI_TECH_TREE_TT" />
         <CheckBox String="TXT_KEY_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiPlayerListCheckbox" ToolTip="TXT_KEY_OPT_UI_PLAYER_LIST_TT" />
-        <CheckBox String="TXT_KEY_OPT_HIDE_PINGS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="HidePingsCheckbox" ToolTip="TXT_KEY_OPT_HIDE_PINGS_TT" />
         <CheckBox String="TXT_KEY_OPT_UI_AIRCRAFT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiAircraftCheckbox" ToolTip="TXT_KEY_OPT_UI_AIRCRAFT_TT" />
         <CheckBox String="TXT_KEY_OPT_FLAG_PROMOTIONS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="FlagPromotionsCheckbox" ToolTip="TXT_KEY_OPT_FLAG_PROMOTIONS_TT" />
         <CheckBox String="TXT_KEY_OPT_MOVE_RANGE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="MoveRangeCheckbox" ToolTip="TXT_KEY_OPT_MOVE_RANGE_TT" />
@@ -370,6 +369,8 @@
         <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_GROUP_CHAT" ID="ChatHeader" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" ID="ChatTrim" />
         <CheckBox String="TXT_KEY_OPT_MUTE_CHAT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="MuteChatCheckbox" ToolTip="TXT_KEY_OPT_MUTE_CHAT_TT" />
+        <!-- (user, 2026-12-20) with chat: multiplayer, not part of Base UI -->
+        <CheckBox String="TXT_KEY_OPT_HIDE_PINGS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="HidePingsCheckbox" ToolTip="TXT_KEY_OPT_HIDE_PINGS_TT" />
         <!-- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour and size -->
         <Box Size="380,14" Color="0,0,0,0" />
         <Label ID="OptText26" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_GROUP_ACCESSIBILITY" />
