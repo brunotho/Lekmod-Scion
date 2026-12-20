@@ -153,7 +153,7 @@ module Helpers
   end
 
   def link_see_refs_text(html, targets, page_file, unmatched)
-    html.gsub(SEE_REF) do
+    html.gsub(/ ?#{SEE_REF}/) do
       name, rest = Regexp.last_match(1), Regexp.last_match(2)
       anchor, file = targets[CGI.unescapeHTML(name).downcase]
       if anchor.nil?
@@ -162,22 +162,24 @@ module Helpers
       end
       # the History page holds every card itself
       href = (file.nil? || file == page_file || page_file == "history.html") ? "##{anchor}" : "#{file}##{anchor}"
-      # the link itself says it can be opened (dotted underline): no "see" (user, 2026-12-21)
-      %((<a class="xref" href="#{href}" data-card="#{anchor}">#{name}</a>#{rest}))
+      # one small info icon for "more about this" (card links and notes alike, user 2026-12-21); the card's name
+      # is its label for screen readers and shows as the floating card's title
+      label = CGI.escapeHTML(CGI.unescapeHTML(name + rest))
+      %(<a class="xref info" href="#{href}" data-card="#{anchor}" aria-label="#{label}"><span aria-hidden="true">i</span></a>)
     end
   end
 
   # sub-items of a changelog line; "Hover: text" items are explanations behind a small "details" link
   # that opens them in a floating box, so the line itself stays the plain description (user, 2026-12-21)
+  def note_icons_html(items)
+    (items || []).select { |it| it.start_with?("Hover: ") }.map do |n|
+      %(<button type="button" class="xref info" data-note="#{CGI.escapeHTML(GameText.line_html(n.sub("Hover: ", "")))}" aria-label="More about this"><span aria-hidden="true">i</span></button>)
+    end.join
+  end
+
   def sub_items_html(items)
-    return "" unless items
-    notes, rest = items.partition { |it| it.start_with?("Hover: ") }
-    html = +""
-    html << %(<ul class="sub">#{rest.map { |it| "<li>#{GameText.line_html(it)}</li>" }.join}</ul>) unless rest.empty?
-    notes.each do |n|
-      html << %(<button type="button" class="xref note" data-note="#{CGI.escapeHTML(GameText.line_html(n.sub("Hover: ", "")))}">details</button>)
-    end
-    html
+    rest = (items || []).reject { |it| it.start_with?("Hover: ") }
+    rest.empty? ? "" : %(<ul class="sub">#{rest.map { |it| "<li>#{GameText.line_html(it)}</li>" }.join}</ul>)
   end
 
   def render(name, locals = {})

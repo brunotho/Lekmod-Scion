@@ -247,12 +247,13 @@ input[type="search"]:focus { outline: none; border-color: var(--accent); }
 .lines li.group-head { display: block; margin: 14px 0 4px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
 .lines li.group-head:first-child { margin-top: 2px; }
 /* "(see Card Name)": the named card in a small floating card (site.js) */
-a.xref { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
-a.xref:hover { color: var(--accent); }
-.xref.note { display: block; margin-top: 2px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.85rem;
-  color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
-.xref.note:hover { color: var(--accent); }
+/* "more about this": one small circled i for card links and notes (user, 2026-12-21) */
+.xref.info { display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-left: 5px;
+  padding: 0; border: 1px solid var(--muted); border-radius: 50%; background: none; color: var(--muted);
+  font: italic 600 10px/1 Georgia, serif; text-decoration: none; vertical-align: 1px; cursor: pointer; }
+.xref.info:hover, .xref.info:focus-visible { border-color: var(--accent); color: var(--accent); }
 .xref-pop .note-text { padding: 12px 16px; }
+.xref-pop .note-text::first-letter { text-transform: uppercase; }
 .xref-pop { position: absolute; z-index: 60; width: min(460px, calc(100vw - 24px)); max-height: 60vh; overflow: auto;
   background: var(--card); border: 1px solid var(--accent); border-radius: 6px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35); }
 .xref-pop .card { margin: 0; border: 0; padding: 12px 16px; }
