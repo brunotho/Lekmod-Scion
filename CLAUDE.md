@@ -305,7 +305,11 @@ Read `art_sources/README.md` before touching any icon, portrait, flag or menu ba
 ## 9. Status (update as things change)
 ### Current state
 #### Start here (next session)
-**Session 44 (2026-12-19/20): EUI terms check only, no game change.** EUI compatibility statements added (Highlights.xml, OptionsMenu.lua), website install/credits/changelog reworded to "compatibility only", pushed and published. **Open:** the user talks with EAP about permissions (upstream LICENSE: no redistribution without written permission); a standalone rebuild (bug catalogue + fixes from scratch) is on hold until then (memory `standalone-rebuild-idea`).
+**Session 45 (2026-12-20): small specs, ideologies rework, rename to Scion. Not pushed yet** (the user approves pushes).
+- Commits: Demographics GPT, AI Players Can Win, Base UI default, Clausewitz Doctrine (+DLL), ideologies rework `fd219e16` (+DLL), visible rename `70f8c9e5`, code-name rename `570a5cd3` (+DLL `6e8b59a5`).
+- **Unverified in game:** all of the above. The cache DB still has the old (Lek) column and type names until the game is started once; `sqlcheck`/`q.py` give false alarms before that. Lek Options settings (`LEK_*` keys) reset once.
+- **Open questions for the user (asked in chat):** internal names (zip/install folder "Lekmod Scion X", `Assets/Maps/Lekmap Scion`, file names, `LekmodInstaller/.../scion_versions.json` path, GitHub repo and website URL), the main menu "Join the Lekmod Discord" button (EAP's server), Leave fork network (the repo is a GitHub fork of EnormousApplePie/Lekmod; EAP's LICENSE: redistribution needs written permission; keep it).
+- Ideologies: shared tenets are one policy per ideology (`POLICY_<NAME>_<IDEOLOGY>`); per-patch data `patches/data_upto1_beachhead.xml`, `data_upto2_ideology_resources.xml`, texts in `split_texts.py`.
 
 **Session 43 ended (2026-12-18). 0.2.11 released, dev and main pushed** (full notes of sessions 42-43: `docs/claude_session_log.md`).
 - **Unverified in game:** the ruin choice X (sends goody -1 through `Network.SendGoodyChoice`; if a reward still arrives at turn end, the exe didn't pass -1), its position on the frame; the move range redraw on one-step and right-click-on-self moves (`LuaEvents.MoveRangeRedraw` from WorldView's `ClearAllHighlights`).
