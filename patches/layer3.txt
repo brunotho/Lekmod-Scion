@@ -9,9 +9,7 @@ BUILDING_CASTLE@Building_ResourceQuantity
 TEXT:TXT_KEY_BUILDING_FACTORY_HELP
 TEXT:TXT_KEY_BUILDING_CASTLE_HELP
 
-# ---- policies: two tenets come with the strategic resources (user, 2026-12-12); patches 1-2 have 5 tier-2 tenets in Freedom and Order
-POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY
-POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE
+# ---- policies: Synthetic Industry and Atomic Program give fewer resources before patch 3 (patches/data_upto2_ideology_resources.xml)
 
 # ---- buildings / INDUSTRIAL BUILDINGS, CARAVANSARY, IRONWORKS, URANIUM MAPPING PROJECT, BOMB SHELTER, APOLLO PROGRAM
 BUILDING_REFINERY

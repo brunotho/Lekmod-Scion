@@ -6,6 +6,7 @@ Writes patches/texts_patch<P>.xml (Replace rows, appended by patch_layers.py bui
 - patch 2: the Cothon: the patch-2 Lighthouse effects with its v35.4 bonus (+1 Food, +1 Production).
 - patches 1-2: Royal Library and Dance Hall with their v35.4 effects in the one slot type.
 - patches 1-2: the Hubble Space Telescope without the +15 XP for Spaceship Parts (patch 3, with military parts).
+- patches 1-2: Synthetic Industry and Atomic Program with their smaller resource amounts; patch 1: Beachhead's Amphibious.
 Usage: python tools/dev/split_texts.py
 """
 import os, re, sys
@@ -79,6 +80,18 @@ def main():
         raise SystemExit("TXT_KEY_TRAIT_CL_UC_REVOLUTION (v35.4): the Ideology pressure sentence was not found")
     for p in (1, 2):
         out[p]["TXT_KEY_TRAIT_CL_UC_REVOLUTION"] = cuba.replace(ideo, "").strip()
+    # ideologies rework (user, 2026-12-20): tenet resources are smaller before patch 3 (patches/data_upto2_ideology_resources.xml),
+    # and Beachhead gives the v35.4 Amphibious in patch 1 (patches/data_upto1_beachhead.xml)
+    def swap(p, tag, old, new):
+        if old not in texts[tag]:
+            raise SystemExit("%s: '%s' not found (text edited? adjust split_texts.py)" % (tag, old))
+        out[p][tag] = texts[tag].replace(old, new)
+    for p in (1, 2):
+        swap(p, "TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP", "Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.",
+             "Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.")
+        swap(p, "TXT_KEY_POLICY_LEKMOD_ATOMIC_PROGRAM_HELP", "Provides 4 [ICON_RES_URANIUM] Uranium.", "Provides 2 [ICON_RES_URANIUM] Uranium.")
+    swap(1, "TXT_KEY_POLICY_BEACHHEAD_HELP", "Land units get Amphibious I.",
+         "Land units get Amphibious (no combat penalty when attacking from the sea or across a river).")
     for p, rows in out.items():
         body = "".join('\t\t<Replace Tag="%s">\n\t\t\t<Text>%s</Text>\n\t\t</Replace>\n' % (t, pl.esc(x)) for t, x in sorted(rows.items()))
         open(os.path.join(pl.LAYER_DIR, "texts_patch%d.xml" % p), "w", encoding="utf-8", newline="\n").write(

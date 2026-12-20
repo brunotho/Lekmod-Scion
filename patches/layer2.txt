@@ -157,3 +157,6 @@ TEXT:TXT_KEY_SOCIALPOLICY_EXPLORATION_HEADING3_BODY
 BUILDING_TOWER_OF_BELEM
 # ---- world wonders / COLOSSUS: all its changes (user, 2026-12-12)
 BUILDING_COLOSSUS
+
+# ---- Freedom's Beachhead: Amphibious I comes with the Amphibious line; patch 1 gives v35.4 Amphibious (patches/data_upto1_beachhead.xml)
+POLICY_BEACHHEAD@Policy_FreePromotionUnitCombats=PROMOTION_AMPHIBIOUS_1

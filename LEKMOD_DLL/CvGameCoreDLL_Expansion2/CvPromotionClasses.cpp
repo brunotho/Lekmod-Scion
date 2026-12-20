@@ -246,6 +246,9 @@ CvPromotionEntry::CvPromotionEntry():
 #ifdef LEKMOD_PORTUGAL
 	m_bLekmodAdjacentAlwaysHeal(false),
 	m_iLekmodSameTileEmbarkedHeal(0),
+#ifdef IDEOLOGY_REWORK_2026_12
+	m_iAdjacentLandUnitHeal(0),
+#endif
 	m_bLekmodSameTileDisembark(false),
 #endif
 #ifdef LEKMOD_POST_CHANGES
@@ -953,6 +956,9 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 #ifdef LEKMOD_PORTUGAL
 	m_bLekmodAdjacentAlwaysHeal = kResults.GetBool("LekmodAdjacentAlwaysHeal");
 	m_iLekmodSameTileEmbarkedHeal = kResults.GetInt("LekmodSameTileEmbarkedHeal");
+#ifdef IDEOLOGY_REWORK_2026_12
+	m_iAdjacentLandUnitHeal = kResults.GetInt("AdjacentLandUnitHeal");
+#endif
 	m_bLekmodSameTileDisembark = kResults.GetBool("LekmodSameTileDisembark");
 #endif
 #ifdef LEKMOD_POST_CHANGES
@@ -2371,6 +2377,13 @@ int CvPromotionEntry::GetLekmodSameTileEmbarkedHeal() const
 {
 	return m_iLekmodSameTileEmbarkedHeal;
 }
+#ifdef IDEOLOGY_REWORK_2026_12
+/// Adjacent friendly land units heal this much every turn, even after moving, on top of other healing (Medevac)
+int CvPromotionEntry::GetAdjacentLandUnitHeal() const
+{
+	return m_iAdjacentLandUnitHeal;
+}
+#endif
 /// Friendly embarked units on this tile disembark like Amphibious I: 1 Movement, at most 1 left afterwards (Nau)
 bool CvPromotionEntry::IsLekmodSameTileDisembark() const
 {
@@ -2421,6 +2434,9 @@ bool CvPromotionEntry::HasLekmodCivEffect() const
 #endif
 #ifdef LEKMOD_PORTUGAL
 		|| m_bLekmodAdjacentAlwaysHeal || m_iLekmodSameTileEmbarkedHeal != 0 || m_bLekmodSameTileDisembark
+#ifdef IDEOLOGY_REWORK_2026_12
+		|| m_iAdjacentLandUnitHeal != 0
+#endif
 #endif
 #ifdef LEKMOD_POST_CHANGES
 		|| m_bLekmodExpandedZOC

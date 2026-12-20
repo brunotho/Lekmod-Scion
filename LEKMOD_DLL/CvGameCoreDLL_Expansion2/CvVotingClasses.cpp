@@ -4019,7 +4019,11 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 			PlayerTypes eOther = (PlayerTypes)iMajor;
 			if (eOther == ePlayer || !GET_PLAYER(eOther).isAlive())
 				continue;
+#ifdef IDEOLOGY_REWORK_2026_12
+			if (GET_PLAYER(ePlayer).GetCulture()->GetInfluenceLevel(eOther) >= (GET_PLAYER(ePlayer).IsPopularCountsForDelegates() ? INFLUENCE_LEVEL_POPULAR : INFLUENCE_LEVEL_INFLUENTIAL))
+#else
 			if (GET_PLAYER(ePlayer).GetCulture()->GetInfluenceLevel(eOther) >= INFLUENCE_LEVEL_INFLUENTIAL)
+#endif
 				iInfluenceVotes++;
 			if (GET_PLAYER(eOther).GetCulture()->GetInfluenceLevel(ePlayer) >= INFLUENCE_LEVEL_INFLUENTIAL)
 				iInfluenceVotes--;

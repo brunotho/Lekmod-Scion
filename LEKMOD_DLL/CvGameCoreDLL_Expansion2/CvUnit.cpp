@@ -11971,7 +11971,11 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 		}
 
 		// Must be in territory owned by the player
+#ifdef IDEOLOGY_REWORK_2026_12
+		if(pPlot->getOwner() != getOwner() && !GET_PLAYER(getOwner()).IsUpgradeAnywhere())
+#else
 		if(pPlot->getOwner() != getOwner())
+#endif
 			return false;
 
 		CvPlayerAI& kPlayer = GET_PLAYER(getOwner());
@@ -18061,7 +18065,7 @@ int CvUnit::LekmodGetNauAura(int iKind) const
 	if (aPromotions.empty())
 		return 0;
 	int iBest = 0;
-	const int iRange = (iKind == 0) ? 1 : 0;
+	const int iRange = (iKind == 0 || iKind == 3) ? 1 : 0;
 	for (int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for (int iDY = -iRange; iDY <= iRange; iDY++)
@@ -18084,6 +18088,10 @@ int CvUnit::LekmodGetNauAura(int iKind) const
 						iValue = pkPromotion->IsLekmodAdjacentAlwaysHeal() ? 1 : 0;
 					else if (iKind == 1)
 						iValue = pkPromotion->GetLekmodSameTileEmbarkedHeal();
+#ifdef IDEOLOGY_REWORK_2026_12
+					else if (iKind == 3)
+						iValue = pkPromotion->GetAdjacentLandUnitHeal();
+#endif
 					else
 						iValue = pkPromotion->IsLekmodSameTileDisembark() ? 1 : 0;
 					iBest = std::max(iBest, iValue);

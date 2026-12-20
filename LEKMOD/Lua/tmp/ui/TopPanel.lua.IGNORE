@@ -567,8 +567,17 @@ function ScienceTipHandler( control )
 		-- LEKMOD: spy rework: diplomat Science is part of the yield from other players
 		local iSciDiplomats = 0;
 		if (pPlayer.LekmodGetDiplomatScience ~= nil) then iSciDiplomats = pPlayer:LekmodGetDiplomatScience(); end
-		addLine("TXT_KEY_TP_YIELD_FROM_RESEARCH_AGREEMENTS", iSciRA - iSciDiplomats);
+		-- Brain Drain (Freedom tenet): Science from the civilization we have the most Tourism against, also part of it
+		local iSciBrainDrain = 0;
+		local strBrainDrainCiv = "";
+		if (pPlayer.GetBrainDrainScience ~= nil) then
+			iSciBrainDrain = pPlayer:GetBrainDrainScience();
+			local iTarget = pPlayer:GetBrainDrainTarget();
+			if (iTarget >= 0) then strBrainDrainCiv = Players[iTarget]:GetCivilizationShortDescription(); end
+		end
+		addLine("TXT_KEY_TP_YIELD_FROM_RESEARCH_AGREEMENTS", iSciRA - iSciDiplomats - iSciBrainDrain);
 		addLine("TXT_KEY_LEKMOD_TP_SCIENCE_FROM_DIPLOMATS", iSciDiplomats);
+		addLine("TXT_KEY_TP_SCIENCE_FROM_BRAIN_DRAIN", iSciBrainDrain, strBrainDrainCiv);
 
 		-- Let people know that building more cities makes techs harder to get
 		if (not OptionsManager.IsNoBasicHelp()) then

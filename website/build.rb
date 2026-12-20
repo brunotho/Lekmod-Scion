@@ -188,7 +188,7 @@ wonder_tiers = WonderTiers.load(File.join(ROOT, "LEKMOD", "Override"))
 # Cards not listed follow alphabetically, wonders after the other cards in the order they become available
 # (WonderTiers; "Other" when the section has headings); "Weight: minor" cards always
 # come last under "Minor changes". The big reworks read rules first, wonders late (user, 2026-10-18).
-POLICY_LATER_TENETS = { "FREEDOM" => ["TECHNOCRATIC EFFICIENCY"], "ORDER" => ["FIVE YEAR OFFENSIVE"] }.freeze
+POLICY_LATER_TENETS = {}.freeze
 SECTION_LAYOUT = {
   "world congress" => [
     [nil, ["WORLD CONGRESS: NEW PROPOSALS", "WORLD CONGRESS: CHANGED PROPOSALS", "WORLD CONGRESS SESSIONS",
@@ -206,7 +206,7 @@ SECTION_LAYOUT = {
     ["Pickable", ["AMPHIBIOUS LINE", "ENVELOPMENT", "EXPANDED ZOC", "MOUNTAINEERING", "WOODSMAN", "MEDIC",
                                  "AMBUSH FORMATION", "MOBILITY", "HEAL INSTANTLY", "COASTAL RAIDER LINE",
                                  "BOARDING PARTY LINE", "ARMOR PLATING LINE", "SAMBUCA", "SUPPLY SHIP", "REPAIR CREW",
-                                 "BUNKER BUSTING", "CARPET BOMBING", "BOMBARDMENT (LAND) LINE", "AIR AND NAVAL PROMOTION NAMES", "SORTIE"]],
+                                 "BUNKER BUSTING", "CARPET BOMBING", "AIR AND NAVAL PROMOTION NAMES", "SORTIE"]],
     ["Granted", 
      ["DISCIPLINE", "FEAR AURA", "ZEALOT", "ALTITUDE TRAINING", "SITTING DUCKS", "TROOPSHIP", "MARAUDER",
       "IAIJUTSU", "HATAMOTO", "ONE GOOD EYE / STARGAZING", "FAST SWIMMER", "SKYRANGER / EXTENDED PARADROP",
@@ -231,7 +231,8 @@ SECTION_LAYOUT = {
   # one sub-heading per policy tree in game order, the rule cards under "Other" (user, 2026-11-30)
   # a tenet that comes with a later patch than its tree has its own card, under the tree's heading (user, 2026-12-12)
   "policies" => %w[TRADITION LIBERTY HONOR PIETY PATRONAGE AESTHETICS COMMERCE EXPANSIONISM RATIONALISM
-                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n] + POLICY_LATER_TENETS.fetch(n, [])] },
+                   AUTOCRACY FREEDOM ORDER].map { |n| [n.capitalize, [n] + POLICY_LATER_TENETS.fetch(n, [])] } +
+              [["Shared tenets", ["SHARED TENETS"]]],
   # City-States (user, 2026-10-28): the new concept first (its rules, then the eight City-States: auctions first),
   # then what changed per City-State type, then the rest.
   "city-states" => [

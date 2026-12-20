@@ -706,6 +706,15 @@ public:
 #ifdef LEKMOD_POLICY_REWORK
 	void LekmodGrantGreatWorks(CvCity* pNearCity, int iCount);
 	int GetLekmodBuildingClassGreatWorks(BuildingClassTypes eClass) const;
+#ifdef IDEOLOGY_REWORK_2026_12
+	bool HasActivePolicy(PolicyTypes ePolicy) const;
+	void ApplyNewUnitPolicyPromotions(CvUnit* pUnit);
+	bool IsUpgradeAnywhere() const;
+	bool IsPopularCountsForDelegates() const;
+	int GetBuildingClassGoldenAgePoints(BuildingClassTypes eClass) const;
+	PlayerTypes GetBrainDrainTarget() const;
+	int GetBrainDrainScienceTimes100() const;
+#endif
 	bool m_bLekmodGreatWorkFromPolicy;
 #ifdef LEKMOD_PORTUGAL
 	bool m_bLekmodGreatWorkFromTrade;

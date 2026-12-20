@@ -1,0 +1,36 @@
+<!-- HAND-WRITTEN, appended to the build of patch 1 by tools/dev/patch_layers.py.
+     Ideologies rework (user, 2026-12-20): Beachhead gives the land unit types of the patch 2 Amphibious I line the
+     v35.4 Amphibious in patch 1 (the Amphibious I-III line comes with patch 2, which reverts Beachhead's Amphibious I
+     rows here). Tooltip: tools/dev/split_texts.py. -->
+	<Policy_FreePromotionUnitCombats>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+	</Policy_FreePromotionUnitCombats>

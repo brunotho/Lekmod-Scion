@@ -19312,9 +19312,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Gender>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_FIREWALL_HELP"> 
-			<Text>
-				Other civilizations' [ICON_SPY] Spies and Diplomats are sent home from this city and can't be placed in it.[NEWLINE]Enemy [ICON_SPY] Spies take 5 more turns per steal in your other cities.[NEWLINE][NEWLINE]Negates the [ICON_TOURISM] Tourism bonus from other players' Internet technology.
-			</Text>
+			<Text>Other civilizations' [ICON_SPY] Spies and Diplomats are sent home from this city and can't be placed in it.[NEWLINE]Enemy [ICON_SPY] Spies take 5 more turns per steal in your other cities.[NEWLINE][NEWLINE]Negates the [ICON_TOURISM] Tourism bonus from other players' Globalization and Internet technologies.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_GREAT_LIBRARY"> 
 			<Text>
@@ -48142,9 +48140,7 @@ Nebuchadnezzar II died in Babylon in 562 BC. He is remembered as a successful mi
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_POLICY_MERITOCRACY_HEADING"> 
-			<Text>
-				Meritocracy
-			</Text>
+			<Text>Civic Infrastructure</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_POLICY_MERITOCRACY_TEXT"> 
 			<Text>
@@ -59855,9 +59851,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CONCEPT_ESPIONAGE_GREAT_FIREWALL_SUMMARY"> 
-			<Text>
-				No spy or diplomat of another civilization can enter the city with the Great Firewall, and enemy spies take 5 more turns per steal in your other cities. It also negates the [ICON_TOURISM] Tourism bonus from other players' Internet technology.
-			</Text>
+			<Text>No spy or diplomat of another civilization can enter the city with the Great Firewall, and enemy spies take 5 more turns per steal in your other cities. It also negates the [ICON_TOURISM] Tourism bonus from other players' Globalization and Internet technologies.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CONCEPT_ESPIONAGE_GREAT_FIREWALL_TOPIC"> 
 			<Text>
@@ -116078,9 +116072,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]+25% City [ICON_STRENGTH] Strength.
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]+25% City [ICON_STRENGTH] Strength.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ARSENAL_DEMOCRACY_TEXT"> 
 			<Text>
@@ -116653,9 +116645,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE][ICON_GREAT_SCIENTIST] The [ICON_RESEARCH] bulb value of Great Scientists you keep decays at a third of the usual rate.
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-30% unit [ICON_GOLD] Gold maintenance.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE]New military units get Conscript (-10% [ICON_STRENGTH] Combat Strength).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_DICTATORSHIP_PROLETARIAT_TEXT"> 
 			<Text>
@@ -116970,21 +116960,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				In international affairs, "Gunboat Diplomacy" refers to the pursuit of foreign policy objectives through conspicuous demonstrations of overwhelming military force, with the threat of open hostilities underlying the display by the more powerful nation. The term came into popular usage during the period of European imperialism, as the colonial powers used the presence of warships to force concessions from a native kingdom. The policy proved very successful, especially as employed by militaristic autocracies...until the natives managed to obtain modern weaponry.
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_HERO_OF_THE_PEOPLE"> 
-			<Text>
-				Hero of the People
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Hero of the People[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born is increased by 20%.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_TEXT"> 
-			<Text>
-				Although there are many interpretations possible for "Hero of the People," in the Soviet Union it was reserved for those awarded the "Hero of the Soviet Union," awarded for personal heroic feats in service to the Soviet state and society. Established in 1934, it was usually given for heroic military service (over 11,000 awarded during World War II alone); it has also been given to party officials, cosmonauts, researchers and the occasional foreigner for service to the state. By the 1970s, the "Hero of the People" was greatly devalued when it began to be given to bureaucrats and military officers on an anniversary of long-service rather than any specific act of heroism; nonetheless, the award served the political order by setting a goal for personal achievement within the Communist state.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_HONOR_FINISHER"> 
 			<Text>
 				Unused
@@ -117202,14 +117177,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[COLOR_POSITIVE_TEXT]Colonial Infrastructure[ENDCOLOR][NEWLINE][ICON_BULLET]+30% [ICON_PRODUCTION] Production toward buildings from before the Renaissance[NEWLINE][ICON_BULLET]Cities you capture or found get a free [ICON_BUILDING_LEKMOD_FEITORIA] Feitoria and a free Rowboat</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY"> 
-			<Text>
-				Meritocracy
-			</Text>
+			<Text>Civic Infrastructure</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness per [ICON_CONNECTED] City Connection[NEWLINE][ICON_BULLET]+15% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections[NEWLINE][ICON_BULLET]-5% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied cities
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Civic Infrastructure[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness per [ICON_CONNECTED] City Connection[NEWLINE][ICON_BULLET]+15% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections[NEWLINE][ICON_BULLET]-5% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied cities</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARISM"> 
 			<Text>
@@ -117385,21 +117356,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Replace Tag="TXT_KEY_POLICY_OLIGARCHY_TEXT"> 
 			<Text>
 				Oligarchy is a form of government in which a small segment of society has all of the power. Power might be held by a specific family or tribe, or people of a certain religion or from a special caste. Some city-states in ancient Greece were oligarchies, where all power was in the hands of a few elite families. Apartheid South Africa would be a modern oligarchy, the white minority holding all of the power. Pre-9-11 Iraq too was an oligarchy, with power concentrated in the hands of members of Saddam Hussein's family and tribe.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_OPEN_SOCIETY"> 
-			<Text>
-				Avant Garde
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_OPEN_SOCIETY_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Avant Garde[ENDCOLOR][NEWLINE]The rate at which [ICON_GREAT_PEOPLE] Great People are born is increased by 25%.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_OPEN_SOCIETY_TEXT"> 
-			<Text>
-				French for "vanguard," Avant Garde refers to works or ideas that are innovative or exceptionally creative, particularly with respect to art, music and politics. It is marked by pushing the boundaries of what are commonly accepted norms or the status quo, such as radical social reforms. Democratic societies tend to allow greater social expression, fostering such "cutting-edge" cultural advances.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ORDER_FINISHER"> 
@@ -117911,21 +117867,6 @@ The ship has weather'd every rack; the prize we sought is won."
 				In a theocratic state, the religious leaders hold ultimate power in the country. Actually, the religion's god is in power, and he or she rules through divine guidance of the religious leaders. Theocracies are often militaristic, as the religious leaders see the country's army as a tool to spread the religion to other heathen states. Modern theocracies seem to often fear and hate progress, seeing modern luxuries and advancements as threats to the nation's piety (and perhaps to their power).
 			</Text>
 		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_THIRD_ALTERNATIVE"> 
-			<Text>
-				Third Alternative
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_THIRD_ALTERNATIVE_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]Third Alternative[ENDCOLOR][NEWLINE]Double the [ICON_RES_OIL] Oil, [ICON_RES_ALUMINUM] Aluminum and [ICON_RES_URANIUM] Uranium you own.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Military Academies.
-			</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_THIRD_ALTERNATIVE_TEXT"> 
-			<Text>
-				The Third Alternative, or Third Position, is a nationalist political philosophy that emphasizes its opposition to both capitalism and communism, instead synthesizing radical ideas from both. Those following this approach favor state ownership of production and the distribution of goods and services to "the productive members of society," peaceful segregation of ethnic and racial groups within the state, and have recently embraced radical environmentalism. Many political scientists have argued that the movement, which arose in the wake of World War II in countries such as Argentina and South Africa, is not a third alternative, but rather a mutation of neo-fascism and ultra-nationalism.
-			</Text>
-		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_TOTALWAR_TEXT"> 
 			<Text>
 				Total war is a military strategy in which a state uses every resource at its command to wage war. The entire population is mobilized for the struggle, and all non-essential activities are suspended for the duration of the conflict. If the enemy state is also engaged in the same practice than all aspects of that state are legitimate military targets, and virtually anything which weakens the enemy's ability to continue the conflict is acceptable. Cities may be bombed, unarmed vessels sunk, wells poisoned and crops burned. Total war is generally the most terrible of all forms of warfare, as it usually results in a great deal of damage to one or both of the combatants' civilian populations.
@@ -118027,9 +117968,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNITED_FRONT_HELP"> 
-			<Text>
-				[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] City-States grant units twice as often when you are at war with a common foe.
-			</Text>
+			<Text>[COLOR_POSITIVE_TEXT]United Front[ENDCOLOR][NEWLINE][COLOR_POSITIVE_TEXT]Militaristic[ENDCOLOR] City-States grant units twice as often.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_UNIVERSALSUFFRAGE_TEXT"> 
 			<Text>
@@ -120619,12 +120558,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_ATOMIC_PROGRAM_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE">
-			<Text>Five Year Offensive</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Five Year Offensive[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+100% [ICON_PRODUCTION] Production toward Refineries and Recycling Centers.[NEWLINE]Siege units trained in a city with a Refinery start with Bombardment I (Land) and Cover I.</Text>
-		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PRODMOD_ALLIED_CS_TOURISM">
 			<Text>[NEWLINE][ICON_BULLET]Allied City-States: {1_Num}%</Text>
 		</Row>
@@ -120638,13 +120571,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Liberated Arts</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]+1 [ICON_TOURISM] Tourism and +1 [ICON_HAPPINESS_1] Happiness from each Great Work.[NEWLINE]Each Courthouse you build creates 2 Great Works.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_FRUITS_OF_LIBERTY">
-			<Text>Fruits of Liberty</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_FRUITS_OF_LIBERTY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Fruits of Liberty[ENDCOLOR][NEWLINE]+1 [ICON_GOLD] Gold, +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science from each Great Work and each Great Person improvement (except Holy Sites).</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_REPUBLIC_OF_LETTERS">
 			<Text>Republic of Letters</Text>
@@ -120652,23 +120579,11 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_REPUBLIC_OF_LETTERS_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Republic of Letters[ENDCOLOR][NEWLINE]Great Person improvements get +1 [ICON_PRODUCTION] Production for each adjacent Manufactory, +1 [ICON_RESEARCH] Science for each adjacent Academy and +1 [ICON_CULTURE] Culture for each adjacent Festival.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_THOUGHTS_AND_PRAYERS">
-			<Text>Thoughts and Prayers</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_THOUGHTS_AND_PRAYERS_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Thoughts and Prayers[ENDCOLOR][NEWLINE]When one of your military units is killed, gain [ICON_CULTURE] Culture equal to half its [ICON_STRENGTH] Strength.[NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).</Text>
-		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_SOFT_POWER">
 			<Text>Soft Power</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_SOFT_POWER_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]+2 [ICON_GOLD] Gold from each Great Work.[NEWLINE]Festivals provide +2 [ICON_GOLD] Gold per era.[NEWLINE]Concert Tours of new Great Musicians are 25% stronger.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY">
-			<Text>Technocratic Efficiency</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Technocratic Efficiency[ENDCOLOR][NEWLINE]Rocket Artillery, Mobile SAMs, Helicopter Gunships, Missile Cruisers, Jet Fighters and Stealth Bombers need 1 less [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]Nuclear Submarines, Nuclear Missiles and Giant Death Robots need 1 less [ICON_RES_URANIUM] Uranium.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_BROADCAST_HEGEMONY">
 			<Text>Broadcast Hegemony</Text>
@@ -120681,12 +120596,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_EMINENCE_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Eminence[ENDCOLOR][NEWLINE]A [ICON_GREAT_ARTIST] Great Artist, [ICON_GREAT_WRITER] Great Writer, [ICON_GREAT_MUSICIAN] Great Musician, [ICON_GREAT_ENGINEER] Great Engineer, [ICON_GREAT_MERCHANT] Great Merchant and [ICON_GREAT_GENERAL] Great General appear.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_FREE_WORLD">
-			<Text>Free World</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_FREE_WORLD_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Free World[ENDCOLOR][NEWLINE]+1 World Congress vote for every two allied City-States (rounded up).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_GREAT_WORK_FROM_POLICY">
 			<Text>Your new Courthouse brought {@2_WorkName} to your empire.</Text>
@@ -121194,18 +121103,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_WORLD_LEADER_VOTE_LINE">
 			<Text>[ICON_BULLET]{@1_CivName}: {2_Num} {2_Num: plural 1?Delegate; other?Delegates;}</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_CULTURAL_DOMINION">
-			<Text>Cultural Dominion</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_CULTURAL_DOMINION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Cultural Dominion[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_WRITER] Great Writers, [ICON_GREAT_ARTIST] Artists and [ICON_GREAT_MUSICIAN] Musicians 25% faster.[NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION">
-			<Text>Imperialism</Text>
-		</Row>
-		<Row Tag="TXT_KEY_POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Imperialism[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.[NEWLINE]+50% [ICON_GOLD] Gold from capturing cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POLICY_LEKMOD_ADVANCED_INTERROGATION">
 			<Text>Advanced Interrogation Techniques</Text>
@@ -135724,9 +135621,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_GLOBALIZATION_HELP"> 
-			<Text>
-				With Globalization, you gain +1 Delegate in the World Congress.
-			</Text>
+			<Text>+1 Delegate in the World Congress.[NEWLINE]+50% [ICON_TOURISM] Tourism in all your cities (with The Internet: +100%).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_GLOBALIZATION_QUOTE"> 
 			<Text>
@@ -135934,9 +135829,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_INTERNET_HELP"> 
-			<Text>
-				The Internet automatically doubles the [ICON_TOURISM] Tourism output of all your cities, helping you advance toward a [COLOR_POSITIVE_TEXT]Cultural Victory[ENDCOLOR].
-			</Text>
+			<Text>+50% [ICON_TOURISM] Tourism in all your cities (with Globalization: +100%).</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TECH_INTERNET_QUOTE"> 
 			<Text>
@@ -147170,24 +147063,6 @@ The ship has weather'd every rack; the prize we sought is won."
 			</Text>
 		</Row>
 		<!-- LEKMOD: Phase 6 civs (2026-10-13) -->
-		<Row Tag="TXT_KEY_PROMOTION_BOMBARDMENT_LAND_1">
-			<Text>Bombardment I (Land)</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_BOMBARDMENT_LAND_1_HELP">
-			<Text>+25% [ICON_STRENGTH] Attack Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_BOMBARDMENT_LAND_2">
-			<Text>Bombardment II (Land)</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_BOMBARDMENT_LAND_2_HELP">
-			<Text>+25% [ICON_STRENGTH] Attack Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_BOMBARDMENT_LAND_3">
-			<Text>Bombardment III (Land)</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PROMOTION_BOMBARDMENT_LAND_3_HELP">
-			<Text>+25% [ICON_STRENGTH] Attack Strength against [COLOR_POSITIVE_TEXT]Land Units[ENDCOLOR].</Text>
-		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_AIR_LOGISTICS">
 			<Text>Logistics (Air)</Text>
 		</Row>
@@ -149266,4 +149141,54 @@ The ship has weather'd every rack; the prize we sought is won."
 	</Language_FR_FR>
 	<Language_ZH_Hant_HK>
 	</Language_ZH_Hant_HK>
+	<Language_en_US>
+		<Row Tag="TXT_KEY_POLICY_SYNTHETIC_INDUSTRY">
+			<Text>Synthetic Industry</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_WAR_TROPHIES">
+			<Text>War Trophies</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_WAR_TROPHIES_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_IDEOLOGY_MERITOCRACY">
+			<Text>Meritocracy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_IDEOLOGY_MERITOCRACY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE]Earn [ICON_GREAT_PEOPLE] Great People 20% faster.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BEACHHEAD">
+			<Text>Beachhead</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BEACHHEAD_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious I.[NEWLINE]Units can upgrade outside your territory.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BRAIN_DRAIN">
+			<Text>Brain Drain</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BRAIN_DRAIN_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Brain Drain[ENDCOLOR][NEWLINE]Gain 20% of the [ICON_RESEARCH] Science of the civilization you have gathered the most [ICON_TOURISM] Tourism against, if you are at least Popular over it.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BRAIN_DRAIN_TEXT">
+			<Text>Each turn you gain 20% of the [ICON_RESEARCH] Science of one civilization: the one you have gathered the most [ICON_TOURISM] Tourism against over the game (the number that decides Popular and Influential), among those you are at least Popular over.[NEWLINE][NEWLINE]If two civilizations are tied, the one with more Science counts.[NEWLINE][NEWLINE]Only the Science of its cities counts, and it loses nothing.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_TP_SCIENCE_FROM_BRAIN_DRAIN">
+			<Text>[ICON_BULLET] {1_Num: number "'[COLOR_POSITIVE_TEXT]+'#.#'[ENDCOLOR]';'[COLOR_NEGATIVE_TEXT]-'#.#'[ENDCOLOR]'"} {2_Icon} from Brain Drain ({3_Civ}).</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_CONSCRIPT">
+			<Text>Conscript</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_CONSCRIPT_HELP">
+			<Text>-10% [ICON_STRENGTH] Combat Strength.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MEDEVAC">
+			<Text>Medevac</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_MEDEVAC_HELP">
+			<Text>Adjacent friendly land units heal 5 HP per turn, even after moving, on top of other healing.</Text>
+		</Row>
+	</Language_en_US>
 </GameData>

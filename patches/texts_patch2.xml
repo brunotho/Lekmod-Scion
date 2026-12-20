@@ -68,6 +68,9 @@
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE][ICON_BULLET]A free [COLOR_POSITIVE_TEXT]Culture building[ENDCOLOR] in your first 4 cities[NEWLINE][ICON_BULLET]+2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_LEKMOD_ATOMIC_PROGRAM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Religious units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]buildings[ENDCOLOR] cost 20% less [ICON_PEACE] Faith</Text>
 		</Replace>
@@ -78,7 +81,7 @@
 			<Text>[COLOR_POSITIVE_TEXT]Merchant Confederacy[ENDCOLOR][NEWLINE][ICON_BULLET][ICON_INTERNATIONAL_TRADE] Trade Routes with City-States give +2 [ICON_FOOD] Food, +2 [ICON_PRODUCTION] Production and +1 [ICON_INFLUENCE] Influence per turn</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MERITOCRACY_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Meritocracy[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness for each city connected to the [ICON_CAPITAL] Capital[NEWLINE][ICON_BULLET]+15% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections[NEWLINE][ICON_BULLET]-5% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied cities</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Civic Infrastructure[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness for each city connected to the [ICON_CAPITAL] Capital[NEWLINE][ICON_BULLET]+15% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections[NEWLINE][ICON_BULLET]-5% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied cities</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MILITARY_CASTE_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Military Caste[ENDCOLOR][NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Garrisoned[ENDCOLOR] units cost no maintenance[NEWLINE][ICON_BULLET]Each garrisoned unit provides its city +2 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Happiness[NEWLINE][ICON_BULLET][ICON_BUILDING_COURTHOUSE] Courthouses provide +2 [ICON_HAPPINESS_1] Happiness</Text>
@@ -124,6 +127,9 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_SOVEREIGNTY_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_GOLD] Gold from [ICON_RESEARCH] Science buildings</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_THEOCRACY_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Theocracy[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_GOLD] Gold from each [ICON_BUILDING_SHRINE] Shrine and [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Holy Sites[ENDCOLOR] provide +3 [ICON_GOLD] Gold[NEWLINE][ICON_BULLET]+33% [ICON_GOLD] Gold in the city with the [ICON_BUILDING_GRAND_TEMPLE] Grand Temple</Text>

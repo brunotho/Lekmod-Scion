@@ -187519,6 +187519,10 @@
 		<Column name="GreatWorkHappiness" type="integer" default="0"/> <!-- LEKMOD: Happiness from each Great Work -->
 		<Column name="CultureFromUnitDeathPercent" type="integer" default="0"/> <!-- LEKMOD: Culture when a military unit is killed, % of its strength -->
 		<Column name="GreatMusicianBlastModifier" type="integer" default="0"/> <!-- LEKMOD: % on new Great Musicians' Concert Tours -->
+		<Column name="NewMilitaryUnitPromotion" type="text" reference="UnitPromotions(Type)" default="NULL"/> <!-- Scion: every military unit gained while active gets this promotion (Command Economy) -->
+		<Column name="UpgradeAnywhere" type="boolean" default="false"/> <!-- Scion: units can upgrade outside your territory (Beachhead) -->
+		<Column name="ScienceFromInfluencedPercent" type="integer" default="0"/> <!-- Scion: % of the city Science of the civ with your most accumulated Tourism, if Popular or more (Brain Drain) -->
+		<Column name="PopularCountsForDelegates" type="boolean" default="false"/> <!-- Scion: civs you are Popular over count for the cultural influence Delegates (Soft Power) -->
 		<Column name="LeagueVotesPerEraFromIndustrial" type="integer" default="0"/> <!-- LEKMOD: World Congress votes per congress era from the Industrial Era (Ind 1 ... Info 4) -->
 		<Column name="ExternalTradeRouteRangeModifier" type="integer" default="0"/> <!-- LEKMOD: % range of trade routes to other civs and City-States -->
 		<Column name="VotesPerTwoAlliedCS" type="boolean" default="false"/> <!-- LEKMOD: +1 World Congress vote per two allied City-States -->
@@ -188437,21 +188441,6 @@
 			<PortraitIndex>0</PortraitIndex>
 		</Row>
 		<Row>
-			<ID>63</ID>
-			<Type>POLICY_OPEN_SOCIETY</Type>
-			<Description>TXT_KEY_POLICY_OPEN_SOCIETY</Description>
-			<Civilopedia>TXT_KEY_POLICY_OPEN_SOCIETY_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_OPEN_SOCIETY_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
-			<GridX>0</GridX>
-			<GridY>0</GridY>
-			<Level>1</Level>
-			<GreatPeopleRateModifier>25</GreatPeopleRateModifier>
-			<PortraitIndex>25</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
-		</Row>
-		<Row>
 			<ID>64</ID>
 			<Type>POLICY_CREATIVE_EXPRESSION</Type>
 			<Description>TXT_KEY_POLICY_CREATIVE_EXPRESSION</Description>
@@ -188653,21 +188642,6 @@
 			<PortraitIndex>25</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
-		</Row>
-		<Row>
-			<ID>78</ID>
-			<Type>POLICY_HERO_OF_THE_PEOPLE</Type>
-			<Description>TXT_KEY_POLICY_HERO_OF_THE_PEOPLE</Description>
-			<Civilopedia>TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_HERO_OF_THE_PEOPLE_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
-			<GridX>0</GridX>
-			<GridY>0</GridY>
-			<Level>1</Level>
-			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
 		</Row>
 		<Row>
 			<ID>79</ID>
@@ -189013,21 +188987,6 @@
 			<GridY>0</GridY>
 			<Level>2</Level>
 			<ExpInBorderModifier>100</ExpInBorderModifier>
-			<PortraitIndex>10</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-		</Row>
-		<Row>
-			<ID>103</ID>
-			<Type>POLICY_THIRD_ALTERNATIVE</Type>
-			<Description>TXT_KEY_POLICY_THIRD_ALTERNATIVE</Description>
-			<Civilopedia>TXT_KEY_POLICY_THIRD_ALTERNATIVE_TEXT</Civilopedia>
-			<Help>TXT_KEY_POLICY_THIRD_ALTERNATIVE_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
-			<GridX>0</GridX>
-			<GridY>0</GridY>
-			<Level>2</Level>
-			<StrategicResourceMod>200</StrategicResourceMod>
 			<PortraitIndex>10</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
@@ -191288,16 +191247,6 @@
 			<YieldType>YIELD_FOOD</YieldType> 
 			<Yield>2</Yield> 
 		</Row>
-		<Row> 
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
-			<YieldType>YIELD_FOOD</YieldType> 
-			<Yield>5</Yield> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
-			<YieldType>YIELD_SCIENCE</YieldType> 
-			<Yield>5</Yield> 
-		</Row>
 	</Policy_CapitalYieldChanges> 
 
 	<Table name="Policy_CapitalYieldModifiers">
@@ -191897,16 +191846,6 @@
 			<Flavor>20</Flavor> 
 		</Row>
 		<Row> 
-			<PolicyType>POLICY_OPEN_SOCIETY</PolicyType> 
-			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
-			<Flavor>23</Flavor> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_OPEN_SOCIETY</PolicyType> 
-			<FlavorType>FLAVOR_CULTURE</FlavorType> 
-			<Flavor>10</Flavor> 
-		</Row>
-		<Row> 
 			<PolicyType>POLICY_CREATIVE_EXPRESSION</PolicyType> 
 			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
 			<Flavor>10</Flavor> 
@@ -192050,16 +191989,6 @@
 			<PolicyType>POLICY_SPACE_PROCUREMENTS</PolicyType> 
 			<FlavorType>FLAVOR_SPACESHIP</FlavorType> 
 			<Flavor>66</Flavor> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
-			<FlavorType>FLAVOR_GREAT_PEOPLE</FlavorType> 
-			<Flavor>23</Flavor> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_HERO_OF_THE_PEOPLE</PolicyType> 
-			<FlavorType>FLAVOR_CULTURE</FlavorType> 
-			<Flavor>10</Flavor> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_SOCIALIST_REALISM</PolicyType> 
@@ -192265,16 +192194,6 @@
 			<PolicyType>POLICY_NATIONALISM</PolicyType> 
 			<FlavorType>FLAVOR_TOURISM</FlavorType> 
 			<Flavor>44</Flavor> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
-			<FlavorType>FLAVOR_OFFENSE</FlavorType> 
-			<Flavor>24</Flavor> 
-		</Row>
-		<Row> 
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType> 
-			<FlavorType>FLAVOR_MILITARY_TRAINING</FlavorType> 
-			<Flavor>20</Flavor> 
 		</Row>
 		<Row> 
 			<PolicyType>POLICY_TOTAL_WAR</PolicyType> 
@@ -206699,7 +206618,7 @@
 		</Row>
 		<Row> 
 			<TechType>TECH_INTERNET</TechType> 
-			<PrereqTech>TECH_TELECOM</PrereqTech> 
+			<PrereqTech>TECH_COMPUTERS</PrereqTech> 
 		</Row>
 		<Row> 
 			<TechType>TECH_GLOBALIZATION</TechType> 
@@ -206743,14 +206662,6 @@
 		</Row>
 		<Row> 
 			<TechType>TECH_FUTURE_TECH</TechType> 
-			<PrereqTech>TECH_INTERNET</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_FUTURE_TECH</TechType> 
-			<PrereqTech>TECH_GLOBALIZATION</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_FUTURE_TECH</TechType> 
 			<PrereqTech>TECH_PARTICLE_PHYSICS</PrereqTech> 
 		</Row>
 		<Row> 
@@ -206760,10 +206671,6 @@
 		<Row> 
 			<TechType>TECH_FUTURE_TECH</TechType> 
 			<PrereqTech>TECH_NANOTECHNOLOGY</PrereqTech> 
-		</Row>
-		<Row> 
-			<TechType>TECH_FUTURE_TECH</TechType> 
-			<PrereqTech>TECH_STEALTH</PrereqTech> 
 		</Row>
 	</Technology_PrereqTechs> 
 
@@ -214408,6 +214315,7 @@
 		<Column name="PostCombatPromotionOnSpawn" type="boolean" default="false"/>
 		<Column name="LekmodAdjacentAlwaysHeal" type="boolean" default="false"/>
 		<Column name="LekmodSameTileEmbarkedHeal" type="integer" default="0"/>
+		<Column name="AdjacentLandUnitHeal" type="integer" default="0"/>
 		<Column name="LekmodSameTileDisembark" type="boolean" default="false"/>
 		<Column name="LekmodExpandedZOC" type="boolean" default="false"/>
 		<Column name="LekmodCiviliansToo" type="boolean" default="false"/>
@@ -281817,33 +281725,10 @@
 			<TourismModPerAlliedCS>10</TourismModPerAlliedCS>
 		</Row>
 		<Row>
-			<ID>138</ID>
-			<Type>POLICY_LEKMOD_RE_EDUCATION</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_RE_EDUCATION</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_RE_EDUCATION_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
-			<Level>2</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<ResistanceTimeModifier>-50</ResistanceTimeModifier>
-		</Row>
-		<Row>
 			<ID>139</ID>
 			<Type>POLICY_LEKMOD_ATOMIC_PROGRAM</Type>
 			<Description>TXT_KEY_POLICY_LEKMOD_ATOMIC_PROGRAM</Description>
 			<Help>TXT_KEY_POLICY_LEKMOD_ATOMIC_PROGRAM_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
-			<Level>2</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-		</Row>
-		<Row>
-			<ID>140</ID>
-			<Type>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE_HELP</Help>
 			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
 			<Level>2</Level>
 			<PortraitIndex>11</PortraitIndex>
@@ -281944,16 +281829,6 @@
 		</Row>
 	</Policy_ImprovementYieldModifiers>
 	<Policy_BuildingClassHappiness>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_RE_EDUCATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
-			<Happiness>2</Happiness>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_RE_EDUCATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<Happiness>2</Happiness>
-		</Row>
 	</Policy_BuildingClassHappiness>
 	<Policy_ResourceQuantity>
 		<Delete PolicyType="POLICY_DICTATORSHIP_PROLETARIAT"/>
@@ -281961,16 +281836,6 @@
 			<PolicyType>POLICY_LEKMOD_ATOMIC_PROGRAM</PolicyType>
 			<ResourceType>RESOURCE_URANIUM</ResourceType>
 			<Quantity>4</Quantity>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</PolicyType>
-			<ResourceType>RESOURCE_OIL</ResourceType>
-			<Quantity>15</Quantity>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</PolicyType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Quantity>15</Quantity>
 		</Row>
 	</Policy_ResourceQuantity>
 	<Policy_ResourceYieldChanges>
@@ -282004,16 +281869,6 @@
 			<PolicyType>POLICY_LEKMOD_ATOMIC_PROGRAM</PolicyType>
 			<BuildingClassType>BUILDINGCLASS_NUCLEAR_PLANT</BuildingClassType>
 			<ProductionModifier>20</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_RECYCLING_CENTER</BuildingClassType>
-			<ProductionModifier>100</ProductionModifier>
 		</Row>
 	</Policy_BuildingClassProductionModifiers>
 	<!-- Iron Curtain: the 34.11 text: +10 Food or Production on internal routes, +1 per era after the Industrial (was +200%) -->
@@ -282051,18 +281906,6 @@
 		</Row>
 	</Policy_TradeRouteYieldChanges>
 	<Policy_UnitCombatPromotionsIfBuilding>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</PolicyType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_1</PromotionType>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FIVE_YEAR_OFFENSIVE</PolicyType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
-			<PromotionType>PROMOTION_COVER_1</PromotionType>
-		</Row>
 	</Policy_UnitCombatPromotionsIfBuilding>
 	<!-- LEKMOD: city names removed: joke-length names (Taumata..., Llanfair...gogogoch, Tweebuffels...) and names without a text (they showed the raw key) -->
 	<Civilization_CityNames>
@@ -282112,29 +281955,6 @@
 	</Table>
 	<Policies>
 		<Row>
-			<ID>141</ID>
-			<Type>POLICY_LEKMOD_LIBERATED_ARTS</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
-			<Level>1</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<GreatWorkHappiness>1</GreatWorkHappiness>
-		</Row>
-		<Row>
-			<ID>142</ID>
-			<Type>POLICY_LEKMOD_FRUITS_OF_LIBERTY</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_FRUITS_OF_LIBERTY</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_FRUITS_OF_LIBERTY_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
-			<Level>1</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-		</Row>
-		<Row>
 			<ID>143</ID>
 			<Type>POLICY_LEKMOD_REPUBLIC_OF_LETTERS</Type>
 			<Description>TXT_KEY_POLICY_LEKMOD_REPUBLIC_OF_LETTERS</Description>
@@ -282144,18 +281964,6 @@
 			<PortraitIndex>11</PortraitIndex>
 			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-		</Row>
-		<Row>
-			<ID>144</ID>
-			<Type>POLICY_LEKMOD_THOUGHTS_AND_PRAYERS</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_THOUGHTS_AND_PRAYERS</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_THOUGHTS_AND_PRAYERS_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
-			<Level>2</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<CultureFromUnitDeathPercent>50</CultureFromUnitDeathPercent>
 		</Row>
 		<Row>
 			<ID>145</ID>
@@ -282171,17 +281979,6 @@
 			<GreatArtistRateModifier>25</GreatArtistRateModifier>
 			<GreatMusicianRateModifier>25</GreatMusicianRateModifier>
 			<GreatMusicianBlastModifier>25</GreatMusicianBlastModifier>
-		</Row>
-		<Row>
-			<ID>146</ID>
-			<Type>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
-			<Level>2</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
 		</Row>
 		<Row>
 			<ID>147</ID>
@@ -282207,18 +282004,6 @@
 			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
 			<IncludesOneShotFreeUnits>true</IncludesOneShotFreeUnits>
 		</Row>
-		<Row>
-			<ID>149</ID>
-			<Type>POLICY_LEKMOD_FREE_WORLD</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_FREE_WORLD</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_FREE_WORLD_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
-			<Level>3</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<VotesPerTwoAlliedCS>true</VotesPerTwoAlliedCS>
-		</Row>
 	</Policies>
 	<Policy_BuildingClassHappiness>
 		<Delete PolicyType="POLICY_CAPITALISM" BuildingClassType="BUILDINGCLASS_MARKET"/>
@@ -282239,170 +282024,24 @@
 	</Policy_BuildingClassYieldChanges>
 	<Policy_GreatWorkYieldChanges>
 		<Row>
-			<PolicyType>POLICY_LEKMOD_LIBERATED_ARTS</PolicyType>
-			<YieldType>YIELD_TOURISM</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<PolicyType>POLICY_LEKMOD_SOFT_POWER</PolicyType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<Yield>2</Yield>
 		</Row>
 	</Policy_GreatWorkYieldChanges>
+	<Table name="Policy_BuildingClassGoldenAgePoints"> <!-- Scion: Golden Age points for each building of the class finished (War Trophies) -->
+		<Column name="PolicyType" type="text" reference="Policies(Type)" />
+		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
+		<Column name="GoldenAgePoints" type="integer" default="0" />
+	</Table>
 	<Table name="Policy_BuildingClassGreatWorks"> <!-- LEKMOD: each building of the class creates Count Great Works in empty slots -->
 		<Column name="PolicyType" type="text" reference="Policies(Type)" />
 		<Column name="BuildingClassType" type="text" reference="BuildingClasses(Type)" />
 		<Column name="Count" type="integer" default="0" />
 	</Table>
 	<Policy_BuildingClassGreatWorks>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_LIBERATED_ARTS</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<Count>2</Count>
-		</Row>
 	</Policy_BuildingClassGreatWorks>
 	<Policy_ImprovementYieldChanges>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CONCERT</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_DOCK</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<YieldType>YIELD_GOLD</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_FRUITS_OF_LIBERTY</PolicyType>
-			<ImprovementType>IMPROVEMENT_SACRED_GROVE</ImprovementType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>1</Yield>
-		</Row>
 	</Policy_ImprovementYieldChanges>
 	<Policy_GPImprovementAdjacentYields>
 		<Row>
@@ -282435,11 +282074,6 @@
 	</Policy_UnitCombatProductionModifiers>
 	<Policy_FreePromotionUnitCombats>
 		<Delete PolicyType="POLICY_ARSENAL_DEMOCRACY"/>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_THOUGHTS_AND_PRAYERS</PolicyType>
-			<PromotionType>PROMOTION_FOREIGN_LANDS</PromotionType>
-			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
-		</Row>
 	</Policy_FreePromotionUnitCombats>
 	<Policy_UnitCombatFreeExperiences>
 		<Row>
@@ -282467,60 +282101,6 @@
 		</Row>
 	</Policy_ImprovementYieldPerEra>
 	<Policy_UnitClassResourceRequirementChanges>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_ROCKET_ARTILLERY</UnitClassType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_MOBILE_SAM</UnitClassType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_HELICOPTER_GUNSHIP</UnitClassType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_MISSILE_CRUISER</UnitClassType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_JET_FIGHTER</UnitClassType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_STEALTH_BOMBER</UnitClassType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_NUCLEAR_SUBMARINE</UnitClassType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_NUCLEAR_MISSILE</UnitClassType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY</PolicyType>
-			<UnitClassType>UNITCLASS_MECH</UnitClassType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Change>-1</Change>
-		</Row>
 	</Policy_UnitClassResourceRequirementChanges>
 	<Table name="Policy_CapitalBuildingClassYieldModifiers"> <!-- LEKMOD: capital yield modifier while the capital has a building of the class -->
 		<Column name="PolicyType" type="text" reference="Policies(Type)"/>
@@ -282596,33 +282176,6 @@
 	</Table>
 	<Policies>
 		<Row>
-			<ID>150</ID>
-			<Type>POLICY_LEKMOD_CULTURAL_DOMINION</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_CULTURAL_DOMINION</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_CULTURAL_DOMINION_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
-			<Level>1</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<GreatWriterRateModifier>25</GreatWriterRateModifier>
-			<GreatArtistRateModifier>25</GreatArtistRateModifier>
-			<GreatMusicianRateModifier>25</GreatMusicianRateModifier>
-			<TourismPerCapturedWonder>10</TourismPerCapturedWonder>
-		</Row>
-		<Row>
-			<ID>151</ID>
-			<Type>POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION</Type>
-			<Description>TXT_KEY_POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION</Description>
-			<Help>TXT_KEY_POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION_HELP</Help>
-			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
-			<Level>1</Level>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>POLICY_ATLAS_EXP2</IconAtlas>
-			<IconAtlasAchieved>POLICY_A_ATLAS_EXP2</IconAtlasAchieved>
-			<CaptureGoldModifier>50</CaptureGoldModifier>
-		</Row>
-		<Row>
 			<ID>152</ID>
 			<Type>POLICY_LEKMOD_ADVANCED_INTERROGATION</Type>
 			<Description>TXT_KEY_POLICY_LEKMOD_ADVANCED_INTERROGATION</Description>
@@ -282635,10 +282188,6 @@
 			<SpoilsOfWarModifier>10</SpoilsOfWarModifier>
 			<StealTechOnSpyCatch>true</StealTechOnSpyCatch>
 		</Row>
-		<Update>
-			<Where Type="POLICY_THIRD_ALTERNATIVE"/>
-			<Set StrategicResourceMod="0"/>
-		</Update>
 		<Update>
 			<Where Type="POLICY_IRON_FIST"/>
 			<Set ExpModifier="0" ScienceFromKills="0" CultureFromKills="0" GoldFromKills="0"/>
@@ -282653,38 +282202,12 @@
 		</Update>
 	</Policies>
 	<Policy_BuildingClassGreatWorks>
-		<Row>
-			<PolicyType>POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
-			<Count>2</Count>
-		</Row>
 	</Policy_BuildingClassGreatWorks>
 	<Policy_CapitalYieldChanges>
-		<Delete PolicyType="POLICY_THIRD_ALTERNATIVE"/>
 	</Policy_CapitalYieldChanges>
 	<Policy_ResourceQuantityModifiers>
-		<Row>
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType>
-			<ResourceType>RESOURCE_OIL</ResourceType>
-			<Modifier>100</Modifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType>
-			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
-			<Modifier>100</Modifier>
-		</Row>
-		<Row>
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType>
-			<ResourceType>RESOURCE_URANIUM</ResourceType>
-			<Modifier>100</Modifier>
-		</Row>
 	</Policy_ResourceQuantityModifiers>
 	<Policy_BuildingClassProductionModifiers>
-		<Row>
-			<PolicyType>POLICY_THIRD_ALTERNATIVE</PolicyType>
-			<BuildingClassType>BUILDINGCLASS_MILITARY_ACADEMY</BuildingClassType>
-			<ProductionModifier>50</ProductionModifier>
-		</Row>
 	</Policy_BuildingClassProductionModifiers>
 	<Policy_YieldFromKills>
 		<Row>
@@ -282790,27 +282313,11 @@
 	</Policy_BuildingClassNoMaintenance>
 	<Policies>
 		<Update>
-			<Where Type="POLICY_LEKMOD_LIBERATED_ARTS"/>
-			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
-		</Update>
-		<Update>
-			<Where Type="POLICY_LEKMOD_FRUITS_OF_LIBERTY"/>
-			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
-		</Update>
-		<Update>
 			<Where Type="POLICY_LEKMOD_REPUBLIC_OF_LETTERS"/>
 			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
 		</Update>
 		<Update>
-			<Where Type="POLICY_LEKMOD_THOUGHTS_AND_PRAYERS"/>
-			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
-		</Update>
-		<Update>
 			<Where Type="POLICY_LEKMOD_SOFT_POWER"/>
-			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
-		</Update>
-		<Update>
-			<Where Type="POLICY_LEKMOD_TECHNOCRATIC_EFFICIENCY"/>
 			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
 		</Update>
 		<Update>
@@ -282820,18 +282327,6 @@
 		<Update>
 			<Where Type="POLICY_LEKMOD_EMINENCE"/>
 			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
-		</Update>
-		<Update>
-			<Where Type="POLICY_LEKMOD_FREE_WORLD"/>
-			<Set IconAtlas="POLICY_ATLAS" IconAtlasAchieved="POLICY_A_ATLAS" PortraitIndex="25"/>
-		</Update>
-		<Update>
-			<Where Type="POLICY_LEKMOD_CULTURAL_DOMINION"/>
-			<Set PortraitIndex="10"/>
-		</Update>
-		<Update>
-			<Where Type="POLICY_LEKMOD_DOCTRINE_OF_SUBJUGATION"/>
-			<Set PortraitIndex="10"/>
 		</Update>
 		<Update>
 			<Where Type="POLICY_LEKMOD_ADVANCED_INTERROGATION"/>
@@ -282975,91 +282470,12 @@
 			<Where Type="PROMOTION_HELI_REPAIR"/>
 			<Set Description="TXT_KEY_PROMOTION_HELI_REPAIR" PediaEntry="TXT_KEY_PROMOTION_HELI_REPAIR"/>
 		</Update>
-		<Row>
-			<ID>396</ID>
-			<Type>PROMOTION_BOMBARDMENT_LAND_1</Type>
-			<Description>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_1</Description>
-			<Help>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_1_HELP</Help>
-			<PortraitIndex>10</PortraitIndex>
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<OrderPriority>2</OrderPriority>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PediaType>PEDIA_RANGED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_1</PediaEntry>
-		</Row>
-		<Row>
-			<ID>397</ID>
-			<Type>PROMOTION_BOMBARDMENT_LAND_2</Type>
-			<Description>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_2</Description>
-			<Help>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_2_HELP</Help>
-			<PortraitIndex>11</PortraitIndex>
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<OrderPriority>2</OrderPriority>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PediaType>PEDIA_RANGED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_2</PediaEntry>
-		</Row>
-		<Row>
-			<ID>398</ID>
-			<Type>PROMOTION_BOMBARDMENT_LAND_3</Type>
-			<Description>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_3</Description>
-			<Help>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_3_HELP</Help>
-			<PortraitIndex>12</PortraitIndex>
-			<IconAtlas>PROMOTION_ATLAS</IconAtlas>
-			<OrderPriority>2</OrderPriority>
-			<Sound>AS2D_IF_LEVELUP</Sound>
-			<PediaType>PEDIA_RANGED</PediaType>
-			<PediaEntry>TXT_KEY_PROMOTION_BOMBARDMENT_LAND_3</PediaEntry>
-		</Row>
 	</UnitPromotions>
 	<UnitPromotions_Domains>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_1</PromotionType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Attack>25</Attack>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_2</PromotionType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Attack>25</Attack>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_3</PromotionType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<Attack>25</Attack>
-		</Row>
 	</UnitPromotions_Domains>
 	<UnitPromotions_UnitCombats>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_1</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_2</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_3</PromotionType>
-			<UnitCombatType>UNITCOMBAT_SIEGE</UnitCombatType>
-		</Row>
 	</UnitPromotions_UnitCombats>
 	<UnitPromotions_PromotionPrereqOrs>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_1</PromotionType>
-			<PrerequisitePromotion>PROMOTION_ACCURACY_2</PrerequisitePromotion>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_1</PromotionType>
-			<PrerequisitePromotion>PROMOTION_BARRAGE_2</PrerequisitePromotion>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_2</PromotionType>
-			<PrerequisitePromotion>PROMOTION_BOMBARDMENT_LAND_1</PrerequisitePromotion>
-		</Row>
-		<Row>
-			<PromotionType>PROMOTION_BOMBARDMENT_LAND_3</PromotionType>
-			<PrerequisitePromotion>PROMOTION_BOMBARDMENT_LAND_2</PrerequisitePromotion>
-		</Row>
 	</UnitPromotions_PromotionPrereqOrs>
 	<!-- Argentina: Gaucho needs 3 Horses 1 Iron -->
 	<Unit_ResourceQuantityRequirements>
@@ -293978,4 +293394,381 @@
 			<Set FreeBuildingThisCity="BUILDINGCLASS_CASTLE"/>
 		</Update>
 	</Buildings>
+	<!-- Scion (user, 2026-12-20): ideologies rework (patch 1): shared tenets, combat identities, The Internet split.
+	     Shared tenets are one policy per ideology with the same texts. Removed tenets were deleted where they were defined. -->
+	<UnitPromotions>
+		<Row>
+			<ID>399</ID>
+			<Type>PROMOTION_CONSCRIPT</Type>
+			<Description>TXT_KEY_PROMOTION_CONSCRIPT</Description>
+			<Help>TXT_KEY_PROMOTION_CONSCRIPT_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<CombatPercent>-10</CombatPercent>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_CONSCRIPT</PediaEntry>
+		</Row>
+		<Row>
+			<ID>400</ID>
+			<Type>PROMOTION_MEDEVAC</Type>
+			<Description>TXT_KEY_PROMOTION_MEDEVAC</Description>
+			<Help>TXT_KEY_PROMOTION_MEDEVAC_HELP</Help>
+			<Sound>AS2D_IF_LEVELUP</Sound>
+			<CannotBeChosen>true</CannotBeChosen>
+			<AdjacentLandUnitHeal>5</AdjacentLandUnitHeal>
+			<PortraitIndex>59</PortraitIndex>
+			<IconAtlas>ABILITY_ATLAS</IconAtlas>
+			<PediaType>PEDIA_ATTRIBUTES</PediaType>
+			<PediaEntry>TXT_KEY_PROMOTION_MEDEVAC</PediaEntry>
+		</Row>
+	</UnitPromotions>
+	<Policies>
+		<Row>
+			<ID>153</ID>
+			<Type>POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY</Type>
+			<Description>TXT_KEY_POLICY_SYNTHETIC_INDUSTRY</Description>
+			<Help>TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>154</ID>
+			<Type>POLICY_SYNTHETIC_INDUSTRY_FREEDOM</Type>
+			<Description>TXT_KEY_POLICY_SYNTHETIC_INDUSTRY</Description>
+			<Help>TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>155</ID>
+			<Type>POLICY_SYNTHETIC_INDUSTRY_ORDER</Type>
+			<Description>TXT_KEY_POLICY_SYNTHETIC_INDUSTRY</Description>
+			<Help>TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>156</ID>
+			<Type>POLICY_WAR_TROPHIES_AUTOCRACY</Type>
+			<Description>TXT_KEY_POLICY_WAR_TROPHIES</Description>
+			<Help>TXT_KEY_POLICY_WAR_TROPHIES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<TourismPerCapturedWonder>10</TourismPerCapturedWonder>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>157</ID>
+			<Type>POLICY_WAR_TROPHIES_FREEDOM</Type>
+			<Description>TXT_KEY_POLICY_WAR_TROPHIES</Description>
+			<Help>TXT_KEY_POLICY_WAR_TROPHIES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<TourismPerCapturedWonder>10</TourismPerCapturedWonder>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>158</ID>
+			<Type>POLICY_WAR_TROPHIES_ORDER</Type>
+			<Description>TXT_KEY_POLICY_WAR_TROPHIES</Description>
+			<Help>TXT_KEY_POLICY_WAR_TROPHIES_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<TourismPerCapturedWonder>10</TourismPerCapturedWonder>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>159</ID>
+			<Type>POLICY_LIBERATED_ARTS_AUTOCRACY</Type>
+			<Description>TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS</Description>
+			<Help>TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>160</ID>
+			<Type>POLICY_LIBERATED_ARTS_FREEDOM</Type>
+			<Description>TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS</Description>
+			<Help>TXT_KEY_POLICY_LEKMOD_LIBERATED_ARTS_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>161</ID>
+			<Type>POLICY_MERITOCRACY_FREEDOM</Type>
+			<Description>TXT_KEY_POLICY_IDEOLOGY_MERITOCRACY</Description>
+			<Help>TXT_KEY_POLICY_IDEOLOGY_MERITOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>1</Level>
+			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>162</ID>
+			<Type>POLICY_MERITOCRACY_ORDER</Type>
+			<Description>TXT_KEY_POLICY_IDEOLOGY_MERITOCRACY</Description>
+			<Help>TXT_KEY_POLICY_IDEOLOGY_MERITOCRACY_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>1</Level>
+			<GreatPeopleRateModifier>20</GreatPeopleRateModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>163</ID>
+			<Type>POLICY_RE_EDUCATION_AUTOCRACY</Type>
+			<Description>TXT_KEY_POLICY_LEKMOD_RE_EDUCATION</Description>
+			<Help>TXT_KEY_POLICY_LEKMOD_RE_EDUCATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_AUTOCRACY</PolicyBranchType>
+			<Level>2</Level>
+			<ResistanceTimeModifier>-50</ResistanceTimeModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>164</ID>
+			<Type>POLICY_RE_EDUCATION_ORDER</Type>
+			<Description>TXT_KEY_POLICY_LEKMOD_RE_EDUCATION</Description>
+			<Help>TXT_KEY_POLICY_LEKMOD_RE_EDUCATION_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_ORDER</PolicyBranchType>
+			<Level>2</Level>
+			<ResistanceTimeModifier>-50</ResistanceTimeModifier>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>165</ID>
+			<Type>POLICY_BEACHHEAD</Type>
+			<Description>TXT_KEY_POLICY_BEACHHEAD</Description>
+			<Help>TXT_KEY_POLICY_BEACHHEAD_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>2</Level>
+			<UpgradeAnywhere>true</UpgradeAnywhere>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Row>
+			<ID>166</ID>
+			<Type>POLICY_BRAIN_DRAIN</Type>
+			<Description>TXT_KEY_POLICY_BRAIN_DRAIN</Description>
+			<Civilopedia>TXT_KEY_POLICY_BRAIN_DRAIN_TEXT</Civilopedia>
+			<Help>TXT_KEY_POLICY_BRAIN_DRAIN_HELP</Help>
+			<PolicyBranchType>POLICY_BRANCH_FREEDOM</PolicyBranchType>
+			<Level>3</Level>
+			<ScienceFromInfluencedPercent>20</ScienceFromInfluencedPercent>
+			<PortraitIndex>25</PortraitIndex>
+			<IconAtlas>POLICY_ATLAS</IconAtlas>
+			<IconAtlasAchieved>POLICY_A_ATLAS</IconAtlasAchieved>
+		</Row>
+		<Update>
+			<Where Type="POLICY_DICTATORSHIP_PROLETARIAT"/>
+			<Set GreatScientistDecayModifier="0" UnitGoldMaintenanceMod="-30" NewMilitaryUnitPromotion="PROMOTION_CONSCRIPT"/>
+		</Update>
+		<Update>
+			<Where Type="POLICY_LEKMOD_SOFT_POWER"/>
+			<Set GreatWriterRateModifier="0" GreatArtistRateModifier="0" GreatMusicianRateModifier="0" PopularCountsForDelegates="true"/>
+		</Update>
+	</Policies>
+	<Policy_GreatWorkYieldChanges>
+		<Delete PolicyType="POLICY_LEKMOD_SOFT_POWER"/>
+	</Policy_GreatWorkYieldChanges>
+	<Policy_ImprovementYieldPerEra>
+		<Delete PolicyType="POLICY_LEKMOD_SOFT_POWER"/>
+	</Policy_ImprovementYieldPerEra>
+	<Policy_ResourceQuantity>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Quantity>15</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<Quantity>15</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_FREEDOM</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Quantity>15</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_FREEDOM</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<Quantity>15</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_ORDER</PolicyType>
+			<ResourceType>RESOURCE_OIL</ResourceType>
+			<Quantity>15</Quantity>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_ORDER</PolicyType>
+			<ResourceType>RESOURCE_ALUMINUM</ResourceType>
+			<Quantity>15</Quantity>
+		</Row>
+	</Policy_ResourceQuantity>
+	<Policy_BuildingClassProductionModifiers>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_RECYCLING_CENTER</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_FREEDOM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_FREEDOM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_RECYCLING_CENTER</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_ORDER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_REFINERY</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_SYNTHETIC_INDUSTRY_ORDER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_RECYCLING_CENTER</BuildingClassType>
+			<ProductionModifier>50</ProductionModifier>
+		</Row>
+	</Policy_BuildingClassProductionModifiers>
+	<Policy_BuildingClassGoldenAgePoints>
+		<Row>
+			<PolicyType>POLICY_WAR_TROPHIES_AUTOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<GoldenAgePoints>30</GoldenAgePoints>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_WAR_TROPHIES_FREEDOM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<GoldenAgePoints>30</GoldenAgePoints>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_WAR_TROPHIES_ORDER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<GoldenAgePoints>30</GoldenAgePoints>
+		</Row>
+	</Policy_BuildingClassGoldenAgePoints>
+	<Policy_BuildingClassGreatWorks>
+		<Row>
+			<PolicyType>POLICY_LIBERATED_ARTS_AUTOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<Count>2</Count>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_LIBERATED_ARTS_FREEDOM</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<Count>2</Count>
+		</Row>
+	</Policy_BuildingClassGreatWorks>
+	<Policy_BuildingClassHappiness>
+		<Row>
+			<PolicyType>POLICY_RE_EDUCATION_AUTOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
+			<Happiness>2</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_RE_EDUCATION_AUTOCRACY</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<Happiness>2</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_RE_EDUCATION_ORDER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_CONSTABLE</BuildingClassType>
+			<Happiness>2</Happiness>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_RE_EDUCATION_ORDER</PolicyType>
+			<BuildingClassType>BUILDINGCLASS_COURTHOUSE</BuildingClassType>
+			<Happiness>2</Happiness>
+		</Row>
+	</Policy_BuildingClassHappiness>
+	<Policy_FreePromotionUnitCombats>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_FOREIGN_LANDS</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MELEE</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_GUN</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARMOR</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_ARCHER</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_BEACHHEAD</PolicyType>
+			<PromotionType>PROMOTION_AMPHIBIOUS_1</PromotionType>
+			<UnitCombatType>UNITCOMBAT_MOUNTED_RANGED</UnitCombatType>
+		</Row>
+		<Row>
+			<PolicyType>POLICY_ARSENAL_DEMOCRACY</PolicyType>
+			<PromotionType>PROMOTION_MEDEVAC</PromotionType>
+			<UnitCombatType>UNITCOMBAT_HELICOPTER</UnitCombatType>
+		</Row>
+	</Policy_FreePromotionUnitCombats>
+	<Technologies>
+		<Update>
+			<Where Type="TECH_INTERNET"/>
+			<Set InfluenceSpreadModifier="50" GridX="15" GridY="8"/>
+		</Update>
+		<Update>
+			<Where Type="TECH_GLOBALIZATION"/>
+			<Set InfluenceSpreadModifier="50"/>
+		</Update>
+	</Technologies>
 </GameData>

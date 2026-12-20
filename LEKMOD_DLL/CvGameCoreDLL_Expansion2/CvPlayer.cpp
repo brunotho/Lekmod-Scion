@@ -4528,6 +4528,9 @@ CvUnit* CvPlayer::initUnit(UnitTypes eUnit, int iX, int iY, UnitAITypes eUnitAI,
 #ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
 		pUnit->LekmodApplySpawnRandomPromotions();
 #endif
+#ifdef IDEOLOGY_REWORK_2026_12
+		ApplyNewUnitPolicyPromotions(pUnit);
+#endif
 #ifdef LEKMOD_CIV_TRAIT_FLAGS
 		// Sioux: starting settlers get their extra move at once (the first turn's unit reset doesn't reach them)
 		LekmodApplyFounderStartMoves(pUnit);
@@ -4582,6 +4585,9 @@ CvUnit* CvPlayer::initUnitWithNameOffset(UnitTypes eUnit, int nameOffset, int iX
 
 #ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
 		pUnit->LekmodApplySpawnRandomPromotions();
+#endif
+#ifdef IDEOLOGY_REWORK_2026_12
+		ApplyNewUnitPolicyPromotions(pUnit);
 #endif
 #ifdef LEKMOD_CIV_TRAIT_FLAGS
 		// Sioux: starting settlers get their extra move at once (the first turn's unit reset doesn't reach them)
@@ -6206,6 +6212,15 @@ void CvPlayer::DoUnitReset()
 			}
 		}
 
+#ifdef IDEOLOGY_REWORK_2026_12
+		// Medevac: adjacent friendly helicopters heal land units, even after moving, on top of other healing
+		if (pLoopUnit->getDomainType() == DOMAIN_LAND && pLoopUnit->IsHurt())
+		{
+			const int iMedevacHeal = pLoopUnit->LekmodGetNauAura(3);
+			if (iMedevacHeal > 0)
+				pLoopUnit->changeDamage(-std::min(iMedevacHeal, pLoopUnit->getDamage()));
+		}
+#endif
 		int iCitadelDamage;
 #ifdef LEKMOD_DEFENSE_BUILDINGS
 		// Citadels and enemy cities with Walls damage adjacent units; the higher value counts (no stacking)
@@ -16277,6 +16292,102 @@ void CvPlayer::DoReligionOneShots(ReligionTypes eReligion)
 /// Each a great work from conquering a city
 #ifdef LEKMOD_POLICY_REWORK
 /// Policies: Great Works created in empty slots, closest to this city first (a random Writer, Artist or Musician work, like conquest)
+#ifdef IDEOLOGY_REWORK_2026_12
+bool CvPlayer::HasActivePolicy(PolicyTypes ePolicy) const
+{
+	return GetPlayerPolicies()->HasPolicy(ePolicy) && !GetPlayerPolicies()->IsPolicyBlocked(ePolicy);
+}
+/// New military units get the promotions of active policies (Command Economy: Conscript)
+void CvPlayer::ApplyNewUnitPolicyPromotions(CvUnit* pUnit)
+{
+	if (pUnit == NULL || (pUnit->getUnitInfo().GetCombat() <= 0 && pUnit->getUnitInfo().GetRangedCombat() <= 0))
+		return;
+	for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
+	{
+		CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
+		if (pkPolicy == NULL || pkPolicy->GetNewMilitaryUnitPromotion() == NO_PROMOTION || !HasActivePolicy((PolicyTypes)iPolicy))
+			continue;
+		pUnit->setHasPromotion((PromotionTypes)pkPolicy->GetNewMilitaryUnitPromotion(), true);
+	}
+}
+bool CvPlayer::IsUpgradeAnywhere() const
+{
+	for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
+	{
+		CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
+		if (pkPolicy != NULL && pkPolicy->IsUpgradeAnywhere() && HasActivePolicy((PolicyTypes)iPolicy))
+			return true;
+	}
+	return false;
+}
+bool CvPlayer::IsPopularCountsForDelegates() const
+{
+	for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
+	{
+		CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
+		if (pkPolicy != NULL && pkPolicy->IsPopularCountsForDelegates() && HasActivePolicy((PolicyTypes)iPolicy))
+			return true;
+	}
+	return false;
+}
+int CvPlayer::GetBuildingClassGoldenAgePoints(BuildingClassTypes eClass) const
+{
+	int iPoints = 0;
+	for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
+	{
+		CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
+		if (pkPolicy == NULL || pkPolicy->GetBuildingClassGoldenAgePoints().empty() || !HasActivePolicy((PolicyTypes)iPolicy))
+			continue;
+		const std::vector<int>& aiRows = pkPolicy->GetBuildingClassGoldenAgePoints();
+		for (uint i = 0; i + 1 < aiRows.size(); i += 2)
+			if (aiRows[i] == eClass)
+				iPoints += aiRows[i + 1];
+	}
+	return iPoints;
+}
+/// Brain Drain: the civ we have the most accumulated Tourism toward, if we are at least Popular over it
+/// (tie: the one with the most Science from its cities)
+PlayerTypes CvPlayer::GetBrainDrainTarget() const
+{
+	PlayerTypes eBest = NO_PLAYER;
+	int iBestInfluence = 0;
+	int iBestScience = 0;
+	for (int iMajor = 0; iMajor < MAX_MAJOR_CIVS; iMajor++)
+	{
+		PlayerTypes eOther = (PlayerTypes)iMajor;
+		if (eOther == GetID() || !GET_PLAYER(eOther).isAlive())
+			continue;
+		if (const_cast<CvPlayer*>(this)->GetCulture()->GetInfluenceLevel(eOther) < INFLUENCE_LEVEL_POPULAR)
+			continue;
+		const int iInfluence = const_cast<CvPlayer*>(this)->GetCulture()->GetInfluenceOn(eOther);
+		const int iScience = GET_PLAYER(eOther).getYieldFromCitiesTimes100(YIELD_SCIENCE, false);
+		if (eBest == NO_PLAYER || iInfluence > iBestInfluence || (iInfluence == iBestInfluence && iScience > iBestScience))
+		{
+			eBest = eOther;
+			iBestInfluence = iInfluence;
+			iBestScience = iScience;
+		}
+	}
+	return eBest;
+}
+int CvPlayer::GetBrainDrainScienceTimes100() const
+{
+	int iPercent = 0;
+	for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
+	{
+		CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
+		if (pkPolicy != NULL && pkPolicy->GetScienceFromInfluencedPercent() != 0 && HasActivePolicy((PolicyTypes)iPolicy))
+			iPercent += pkPolicy->GetScienceFromInfluencedPercent();
+	}
+	if (iPercent <= 0)
+		return 0;
+	const PlayerTypes eTarget = GetBrainDrainTarget();
+	if (eTarget == NO_PLAYER)
+		return 0;
+	// their cities' Science only (not their own Science from other players, so two Brain Drains can't feed each other)
+	return std::max(0, GET_PLAYER(eTarget).getYieldFromCitiesTimes100(YIELD_SCIENCE, false)) * iPercent / 100;
+}
+#endif
 void CvPlayer::LekmodGrantGreatWorks(CvCity* pNearCity, int iCount)
 {
 	if (pNearCity == NULL)
@@ -24548,6 +24659,10 @@ int CvPlayer::getYieldFromOtherPlayersTimes100(YieldTypes eYield) const
 #ifdef LEKMOD_SPY_REWORK
 		// diplomats in other civs' capitals
 		yield += const_cast<CvPlayer*>(this)->GetEspionage()->LekmodGetDiplomatScienceTimes100();
+#endif
+#ifdef IDEOLOGY_REWORK_2026_12
+		// Brain Drain
+		yield += GetBrainDrainScienceTimes100();
 #endif
 		int iScience = getYieldFromCitiesTimes100(eYield, false);
 

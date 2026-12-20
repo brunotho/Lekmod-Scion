@@ -357,6 +357,13 @@ public:
 	const std::vector<int>& GetGPImprovementAdjacentYields() const;
 	const std::vector<int>& GetImprovementYieldPerEra() const;
 	const std::vector<int>& GetBuildingClassGreatWorks() const;
+#ifdef IDEOLOGY_REWORK_2026_12
+	int GetNewMilitaryUnitPromotion() const;
+	bool IsUpgradeAnywhere() const;
+	int GetScienceFromInfluencedPercent() const;
+	bool IsPopularCountsForDelegates() const;
+	const std::vector<int>& GetBuildingClassGoldenAgePoints() const;
+#endif
 	int GetTradeYieldPerEraTimes100() const;
 	int GetTradeYieldEra() const;
 	bool IsNoExternalTradeRoutes() const;
@@ -759,6 +766,13 @@ private:
 	std::vector<int> m_aiGPImprovementAdjacentYields;
 	std::vector<int> m_aiImprovementYieldPerEra;
 	std::vector<int> m_aiBuildingClassGreatWorks;
+#ifdef IDEOLOGY_REWORK_2026_12
+	int m_iNewMilitaryUnitPromotion;
+	bool m_bUpgradeAnywhere;
+	int m_iScienceFromInfluencedPercent;
+	bool m_bPopularCountsForDelegates;
+	std::vector<int> m_aiBuildingClassGoldenAgePoints;
+#endif
 	int m_iTradeYieldPerEraTimes100;
 	int m_iTradeYieldEra;
 	bool m_bNoExternalTradeRoutes;

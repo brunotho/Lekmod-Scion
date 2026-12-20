@@ -9504,8 +9504,13 @@ int CvMinorCivAI::GetSpawnBaseTurns(PlayerTypes ePlayer)
 	int iPolicyMod = kPlayer.GetPlayerPolicies()->GetNumericModifier(POLICYMOD_UNIT_FREQUENCY_MODIFIER);
 	if(iPolicyMod > 0)
 	{
+#ifdef IDEOLOGY_REWORK_2026_12
+		// United Front: no longer needs a common foe
+		{
+#else
 		if(GET_TEAM(kPlayer.getTeam()).HasCommonEnemy(m_pPlayer->getTeam()))
 		{
+#endif
 			iNumTurns *= 100;
 			iNumTurns /= (100 + iPolicyMod);
 		}

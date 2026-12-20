@@ -8444,6 +8444,11 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			if (owningPlayer.GetLekmodBuildingClassGreatWorks(eBuildingClass) > 0)
 				owningPlayer.LekmodGrantGreatWorks(this, owningPlayer.GetLekmodBuildingClassGreatWorks(eBuildingClass));
 #endif
+#ifdef IDEOLOGY_REWORK_2026_12
+			// policies: Golden Age points for each new building of a class (War Trophies: Courthouses)
+			if (owningPlayer.GetBuildingClassGoldenAgePoints(eBuildingClass) > 0)
+				owningPlayer.ChangeGoldenAgeProgressMeter(owningPlayer.GetBuildingClassGoldenAgePoints(eBuildingClass));
+#endif
 			// Free building
 			BuildingClassTypes eFreeBuildingClassThisCity = (BuildingClassTypes)pBuildingInfo->GetFreeBuildingThisCity();
 			if(eFreeBuildingClassThisCity != NO_BUILDINGCLASS)

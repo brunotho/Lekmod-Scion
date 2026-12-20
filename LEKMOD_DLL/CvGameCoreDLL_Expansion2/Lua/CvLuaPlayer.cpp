@@ -1027,6 +1027,10 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(LekmodGetSpyMaintenance);
 	Method(LekmodGetDiplomatScience);
 #endif
+#if defined(IDEOLOGY_REWORK_2026_12)
+	Method(GetBrainDrainScience);
+	Method(GetBrainDrainTarget);
+#endif
 	Method(HasSpyEstablishedSurveillance);
 	Method(IsSpyDiplomat);
 	Method(IsSpySchmoozing);
@@ -12303,6 +12307,21 @@ int CvLuaPlayer::lLekmodGetDiplomatScience(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	lua_pushinteger(L, pkThisPlayer->GetEspionage()->LekmodGetDiplomatScienceTimes100());
+	return 1;
+}
+#endif
+#if defined(IDEOLOGY_REWORK_2026_12)
+// Brain Drain (Freedom): Science x100 gained from the civilization we have the most Tourism against; -1 = none
+int CvLuaPlayer::lGetBrainDrainScience(lua_State* L)
+{
+	CvPlayerAI* pkThisPlayer = GetInstance(L);
+	lua_pushinteger(L, pkThisPlayer->GetBrainDrainScienceTimes100());
+	return 1;
+}
+int CvLuaPlayer::lGetBrainDrainTarget(lua_State* L)
+{
+	CvPlayerAI* pkThisPlayer = GetInstance(L);
+	lua_pushinteger(L, (int)pkThisPlayer->GetBrainDrainTarget());
 	return 1;
 }
 #endif

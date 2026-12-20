@@ -265,6 +265,9 @@ public:
 #ifdef LEKMOD_PORTUGAL
 	bool IsLekmodAdjacentAlwaysHeal() const;
 	int GetLekmodSameTileEmbarkedHeal() const;
+#ifdef IDEOLOGY_REWORK_2026_12
+	int GetAdjacentLandUnitHeal() const;
+#endif
 	bool IsLekmodSameTileDisembark() const;
 #endif
 #ifdef LEKMOD_POST_CHANGES
@@ -596,6 +599,9 @@ protected:
 #ifdef LEKMOD_PORTUGAL
 	bool m_bLekmodAdjacentAlwaysHeal;
 	int m_iLekmodSameTileEmbarkedHeal;
+#ifdef IDEOLOGY_REWORK_2026_12
+	int m_iAdjacentLandUnitHeal;
+#endif
 	bool m_bLekmodSameTileDisembark;
 #endif
 #ifdef LEKMOD_POST_CHANGES

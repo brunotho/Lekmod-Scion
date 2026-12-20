@@ -1,0 +1,34 @@
+<!-- HAND-WRITTEN, appended to the builds of patches 1-2 by tools/dev/patch_layers.py.
+     Ideologies rework (user, 2026-12-20): strategic resources from tenets are smaller before patch 3 (the strategic
+     resources rework): Synthetic Industry 8 Oil and 8 Aluminum (patch 3: 15/15), Atomic Program 2 Uranium (patch 3: 4).
+     Tooltips: tools/dev/split_texts.py. -->
+	<Policy_ResourceQuantity>
+		<Update>
+			<Where PolicyType="POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY" ResourceType="RESOURCE_OIL"/>
+			<Set Quantity="8"/>
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY" ResourceType="RESOURCE_ALUMINUM"/>
+			<Set Quantity="8"/>
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_SYNTHETIC_INDUSTRY_FREEDOM" ResourceType="RESOURCE_OIL"/>
+			<Set Quantity="8"/>
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_SYNTHETIC_INDUSTRY_FREEDOM" ResourceType="RESOURCE_ALUMINUM"/>
+			<Set Quantity="8"/>
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_SYNTHETIC_INDUSTRY_ORDER" ResourceType="RESOURCE_OIL"/>
+			<Set Quantity="8"/>
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_SYNTHETIC_INDUSTRY_ORDER" ResourceType="RESOURCE_ALUMINUM"/>
+			<Set Quantity="8"/>
+		</Update>
+		<Update>
+			<Where PolicyType="POLICY_LEKMOD_ATOMIC_PROGRAM" ResourceType="RESOURCE_URANIUM"/>
+			<Set Quantity="2"/>
+		</Update>
+	</Policy_ResourceQuantity>

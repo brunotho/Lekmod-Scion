@@ -1028,6 +1028,10 @@ protected:
 	static int lLekmodGetSpyMaintenance(lua_State* L);
 	static int lLekmodGetDiplomatScience(lua_State* L);
 #endif
+#if defined(IDEOLOGY_REWORK_2026_12)
+	static int lGetBrainDrainScience(lua_State* L);
+	static int lGetBrainDrainTarget(lua_State* L);
+#endif
 	static int lHasSpyEstablishedSurveillance(lua_State* L);
 	static int lIsSpyDiplomat(lua_State* L);
 	static int lIsSpySchmoozing(lua_State* L);

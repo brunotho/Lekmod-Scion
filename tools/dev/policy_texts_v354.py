@@ -71,7 +71,9 @@ TEXTS = {
         "Each city you found raises the [ICON_CULTURE] Culture cost of [COLOR_POSITIVE_TEXT]Policies[ENDCOLOR] 33% less",
         "+1 [ICON_GOLD] Gold from [ICON_BUILDING_MONUMENT] Monuments",
         "Starts a [ICON_GOLDEN_AGE] Golden Age"),
-    "TXT_KEY_POLICY_MERITOCRACY_HELP": policy("Meritocracy",
+    # Liberty's Meritocracy is "Civic Infrastructure" in every patch (ideologies rework, user 2026-12-20: Freedom and
+    # Order have a Meritocracy tenet from patch 1); its name text is a KEEPTEXT in patches/layer4.txt
+    "TXT_KEY_POLICY_MERITOCRACY_HELP": policy("Civic Infrastructure",
         "+1 [ICON_HAPPINESS_1] Happiness for each city connected to the [ICON_CAPITAL] Capital",
         "+15% [ICON_GOLD] Gold from [ICON_CONNECTED] City Connections",
         "-5% [ICON_HAPPINESS_4] Unhappiness from [ICON_CITIZEN] Citizens in non-occupied cities"),

@@ -305,6 +305,12 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_bVotesPerTwoAlliedCS(false),
 	m_iExternalTradeRouteRangeModifier(0),
 	m_iLeagueVotesPerEraFromIndustrial(0),
+#ifdef IDEOLOGY_REWORK_2026_12
+	m_iNewMilitaryUnitPromotion(NO_PROMOTION),
+	m_bUpgradeAnywhere(false),
+	m_iScienceFromInfluencedPercent(0),
+	m_bPopularCountsForDelegates(false),
+#endif
 	m_iTradeYieldPerEraTimes100(0),
 	m_iTradeYieldEra(NO_ERA),
 	m_bNoExternalTradeRoutes(false),
@@ -861,6 +867,25 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_bVotesPerTwoAlliedCS = kResults.GetBool("VotesPerTwoAlliedCS");
 	m_iExternalTradeRouteRangeModifier = kResults.GetInt("ExternalTradeRouteRangeModifier");
 	m_iLeagueVotesPerEraFromIndustrial = kResults.GetInt("LeagueVotesPerEraFromIndustrial");
+#ifdef IDEOLOGY_REWORK_2026_12
+	m_iNewMilitaryUnitPromotion = GC.getInfoTypeForString(kResults.GetText("NewMilitaryUnitPromotion"), true);
+	m_bUpgradeAnywhere = kResults.GetBool("UpgradeAnywhere");
+	m_iScienceFromInfluencedPercent = kResults.GetInt("ScienceFromInfluencedPercent");
+	m_bPopularCountsForDelegates = kResults.GetBool("PopularCountsForDelegates");
+	{
+		std::string strKey("Policy_BuildingClassGoldenAgePoints");
+		Database::Results* pResults = kUtility.GetResults(strKey);
+		if (pResults == NULL)
+			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID, GoldenAgePoints from Policy_BuildingClassGoldenAgePoints inner join BuildingClasses on BuildingClasses.Type = BuildingClassType where PolicyType = ?");
+		pResults->Bind(1, szPolicyType);
+		while (pResults->Step())
+		{
+			m_aiBuildingClassGoldenAgePoints.push_back(pResults->GetInt(0));
+			m_aiBuildingClassGoldenAgePoints.push_back(pResults->GetInt(1));
+		}
+		pResults->Reset();
+	}
+#endif
 	{
 		std::string strKey("Policy_BuildingClassGreatWorks");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -3211,6 +3236,33 @@ const std::vector<int>& CvPolicyEntry::GetBuildingClassGreatWorks() const
 {
 	return m_aiBuildingClassGreatWorks;
 }
+#ifdef IDEOLOGY_REWORK_2026_12
+/// Promotion every military unit the player gets while the policy is active receives (Command Economy: Conscript)
+int CvPolicyEntry::GetNewMilitaryUnitPromotion() const
+{
+	return m_iNewMilitaryUnitPromotion;
+}
+/// Units can upgrade outside the player's territory (Beachhead)
+bool CvPolicyEntry::IsUpgradeAnywhere() const
+{
+	return m_bUpgradeAnywhere;
+}
+/// % of the city Science of the civ with the most accumulated Tourism from us, if Popular or more (Brain Drain)
+int CvPolicyEntry::GetScienceFromInfluencedPercent() const
+{
+	return m_iScienceFromInfluencedPercent;
+}
+/// Civs we are Popular over also count for the cultural influence Delegates (Soft Power)
+bool CvPolicyEntry::IsPopularCountsForDelegates() const
+{
+	return m_bPopularCountsForDelegates;
+}
+/// (building class, points): Golden Age points for each such building finished (War Trophies: Courthouses)
+const std::vector<int>& CvPolicyEntry::GetBuildingClassGoldenAgePoints() const
+{
+	return m_aiBuildingClassGoldenAgePoints;
+}
+#endif
 /// (improvement, yield, value): value x (owner's era + 1) (Soft Power: Festivals)
 const std::vector<int>& CvPolicyEntry::GetImprovementYieldPerEra() const
 {
