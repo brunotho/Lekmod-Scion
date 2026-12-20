@@ -6247,6 +6247,18 @@ void CvLeague::LekmodDoEnactOneShot(CvEnactProposal* pProposal)
 		}
 	}
 
+	// Clausewitz Doctrine: the temporary attack bonus of Clausewitz's Legacy for everyone, for the resolution's turns.
+	// Same bonus, so it adds turns to a running Legacy, never strength (user, 2026-12-20)
+	if (pInfo->GetLekmodInt(LRC_ATTACK) != 0)
+	{
+		const int iTurns = std::max(1, pInfo->GetLekmodInt(LRC_DURATION));
+		for (int i = 0; i < MAX_MAJOR_CIVS; i++)
+		{
+			if (GET_PLAYER((PlayerTypes)i).isAlive())
+				GET_PLAYER((PlayerTypes)i).ChangeAttackBonusTurns(iTurns);
+		}
+	}
+
 	// International Development Fund
 	if (pInfo->GetLekmodInt(LRC_DEVELOPMENT_FUND) != 0)
 	{

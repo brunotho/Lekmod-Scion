@@ -120716,7 +120716,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Clausewitz Doctrine</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RESOLUTION_LEKMOD_CLAUSEWITZ_BOOK_CLUB_HELP">
-			<Text>+25% [ICON_STRENGTH] Combat Strength when attacking (melee) for all Civilizations; does not stack with Clausewitz's Legacy.[NEWLINE]Ends after 8 turns.[NEWLINE][NEWLINE]Available once the World Congress reaches the Modern Era.</Text>
+			<Text>Every civilization gets Clausewitz's Legacy for 8 turns: +25% [ICON_STRENGTH] Combat Strength for melee attacks.[NEWLINE]If Clausewitz's Legacy is already running, its turns are added (the bonus stays +25%).[NEWLINE][NEWLINE]Available once the World Congress reaches the Modern Era.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RESOLUTION_LEKMOD_DEVELOPMENT_FUND">
 			<Text>International Development Fund</Text>

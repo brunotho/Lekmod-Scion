@@ -15114,19 +15114,7 @@ int CvUnit::GetMaxAttackStrength(const CvCombatInfo& kInfo, CvCombatModifierList
 			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_ATTACKMOD_CLAUZWITZ", iTempModifier, GET_PLAYER(getOwner()).GetAttackBonusTurns());
 		}
 	}
-#ifdef LEKMOD_CONGRESS_CYCLE
-	// Clausewitz Book Club: attack bonus for everyone; doesn't stack with Clausewitz's Legacy (the larger counts)
-	if (!bRangedAttack && !kInfo.getAttackIsAirSweep())
-	{
-		const int iClausewitz = GET_PLAYER(getOwner()).GetAttackBonusTurns() > 0 ? GC.getPOLICY_ATTACK_BONUS_MOD() : 0;
-		iTempModifier = std::max(0, GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_ATTACK) - iClausewitz);
-		iModifier += iTempModifier;
-		if (kModifierList && iTempModifier)
-		{
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_ATTACKMOD_BOOK_CLUB", iTempModifier);
-		}
-	}
-#endif
+	// Clausewitz Doctrine (World Congress) adds turns to the temporary attack bonus above when it passes (CvLeague)
 
 	////////////////////////
 	// KNOWN DESTINATION PLOT
