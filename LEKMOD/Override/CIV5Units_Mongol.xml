@@ -148957,7 +148957,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Leave the ruin without a reward.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RUIN_DECLINE_CONFIRM">
-			<Text>Leave this ruin without a reward?[NEWLINE]The ruin is gone either way.</Text>
+			<Text>Leave this ruin without a reward?</Text>
 		</Row>
 		<Row Tag="TXT_KEY_RUIN_DECLINE_YES">
 			<Text>Take nothing</Text>
