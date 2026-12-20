@@ -1377,8 +1377,9 @@ THE NAME: SCION
 ---------------
 Tags: ui
 Patch: 1
-- Changed: the mod is called Scion, a separate project built on LEKMOD v35.4; its map is Scion Pangaea and its settings are under Options > Scion
-- Added: the website and the mod description say where Scion comes from and that Scion issues go to Scion, not to the LEKMOD team
+- Changed: the mod is called Scion, a separate project built on Lekmod v35.4; its map is Scion Pangaea and its settings are under Options > Scion
+- Added: the website and the mod description say where Scion comes from
+- Dev: 2026-12-21 (user): "Lekmod" instead of LEKMOD, EnormousApplePie in full, no line about where to report issues; on the Credits page under its own heading "Lekmod"
 - Dev: user, 2026-12-20 (rename spec): player-facing names, code names, release folder (Scion X), map folder (Assets/Maps/Scion) and file names; repository name and website address unchanged; no credit on the Civilopedia start page (user: not needed there); the DLC package name is "Scion (Civ V Multiplayer)"
 
 THE INTERNET AND GLOBALIZATION
