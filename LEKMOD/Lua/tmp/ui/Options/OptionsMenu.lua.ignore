@@ -1096,7 +1096,7 @@ function UpdateGameOptionsDisplay()
         end
         Controls[entry[2]]:SetCheck( bOn )
     end
-    Controls.LekmodBaseUICheckbox:SetCheck( EUI_options.GetValue( "LEK_UiBaseUI" ) == 1 )
+    Controls.LekmodBaseUICheckbox:SetCheck( EUI_options.GetValue( "LEK_UiBaseUI" ) ~= 0 )
     LekmodApplyBaseUiState()
     if g_LekmodEui then
         -- as EUI's own options screen reads them (unset: on, except the clock)

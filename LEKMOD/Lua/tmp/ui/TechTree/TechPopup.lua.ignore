@@ -61,7 +61,7 @@ end
 -- LEKMOD: Lek Options interface settings (on unless switched off; "Base UI" turns them all off), as in CityView
 local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 function LekmodUiOption( key )
-	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
 		return false;
 	end
 	return g_LekmodEuiStyleOptions.GetValue( key ) ~= 0;

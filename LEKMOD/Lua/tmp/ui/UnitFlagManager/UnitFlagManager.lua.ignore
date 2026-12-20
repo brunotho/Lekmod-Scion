@@ -1325,7 +1325,7 @@ function LekmodUiOption( key )
 	end
 	local bOn;
 	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
-	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) == 1 then
+	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
 		bOn = false;
 	else
 		local v = g_LekmodEuiStyleOptions.GetValue( key );
@@ -2014,7 +2014,7 @@ function LekmodUpdateFlagPromotions( flag )
     local list = {};
     -- read once until the option changes (LekmodFlagPromotionsChanged / LekmodEuiStyleChanged clear it)
     if( g_LekmodFlagPromotionsOn == nil ) then
-        g_LekmodFlagPromotionsOn = g_LekmodFlagOptions == nil or ( g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_LekmodFlagOptions.GetValue( "LEK_UiBaseUI" ) ~= 1 );
+        g_LekmodFlagPromotionsOn = g_LekmodFlagOptions == nil or ( g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_LekmodFlagOptions.GetValue( "LEK_UiBaseUI" ) == 0 );
     end
     local bOn = g_LekmodFlagPromotionsOn;
     if( bOn and flag.m_PlayerID == Game.GetActivePlayer() ) then

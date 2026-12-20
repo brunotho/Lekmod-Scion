@@ -595,7 +595,7 @@ function LekmodUpdateOptionLabels()
 end
 -- greyed while Lek Options "Base UI" is ticked
 function LekmodFlagPromotionsBaseUi()
-	local bBase = g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "LEK_UiBaseUI" ) == 1;
+	local bBase = g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "LEK_UiBaseUI" ) ~= 0;
 	Controls.LekmodFlagPromotions:SetDisabled( bBase );
 	Controls.LekmodFlagPromotions:SetAlpha( bBase and 0.5 or 1 );
 end
