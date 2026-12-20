@@ -197,7 +197,7 @@ HAND-AXE (NEW) (UNIT_HANDAXE)
 Tags: units, ruins
 Patch: 1
 - New: UNIT_HANDAXE
-  | 9 Strength · 9 Ranged Strength · 2 Movement · costs 37[NEWLINE]Ranged unit with a range of 1. Can't be trained: an ancient ruin sometimes turns a Warrior into one (instead of a Spearman).
+  | 9 Strength · 9 Ranged Strength · 2 Movement · costs 37[NEWLINE]Ranged unit with a range of 1. Can't be trained: one time in five, the upgrade ruin turns a Warrior into one instead of a Spearman.
 - DLL: CvPlayer::GetRuinUpgradeUnit (the offer's roll 0-199 of 0-999, so the offer text and the result match); unit 278, class 122, the barbarian Hand-Axe's art and stats
 
 WAR ALTAR (NEW) (PROMOTION_WAR_ALTAR)
@@ -3441,6 +3441,7 @@ Patch: 1
   - also in Freedom
 - Group: Tier 2
 - Moved: POLICY_ELITE_FORCES
+  | [COLOR_POSITIVE_TEXT]Elite Forces[ENDCOLOR][NEWLINE]+10% [ICON_STRENGTH] Combat Strength for all military units.[NEWLINE]Military units heal 10 more HP per turn.
   - moved from tier 1
 - Reworked: POLICY_IRON_FIST
   | [COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All non-air military units get the Discipline promotion (+50% Experience).[NEWLINE]Kills give [ICON_GOLD] Gold and [ICON_CULTURE] Culture equal to the killed unit's [ICON_STRENGTH] Strength, max. 40 each.
@@ -3471,7 +3472,7 @@ Patch: 1
 - Reworked: POLICY_CAPITALISM
   | [COLOR_POSITIVE_TEXT]Capitalism[ENDCOLOR][NEWLINE]+1 [ICON_HAPPINESS_1] Happiness and +1 [ICON_GOLD] Gold from Banks and Stock Exchanges.
 - New: POLICY_REPUBLIC_OF_LETTERS
-  | [COLOR_POSITIVE_TEXT]Republic of Letters[ENDCOLOR][NEWLINE]Great Person improvements get +1 [ICON_PRODUCTION] Production for each adjacent Manufactory, +1 [ICON_RESEARCH] Science for each adjacent Academy and +1 [ICON_CULTURE] Culture for each adjacent Festival.
+  | [COLOR_POSITIVE_TEXT]Republic of Letters[ENDCOLOR][NEWLINE]Great Person improvements get:[NEWLINE][ICON_BULLET]+1 [ICON_PRODUCTION] Production for each adjacent Manufactory[NEWLINE][ICON_BULLET]+1 [ICON_RESEARCH] Science for each adjacent Academy[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture for each adjacent Festival
 - New: POLICY_WAR_TROPHIES_FREEDOM
   | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
   - also in Autocracy and Order
@@ -3484,7 +3485,7 @@ Patch: 1
   - Liberty's Meritocracy is now called Civic Infrastructure (same effects)
 - Group: Tier 2
 - Reworked: POLICY_ARSENAL_DEMOCRACY
-  | [COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]+25% City [ICON_STRENGTH] Strength.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).
+  | [COLOR_POSITIVE_TEXT]Arsenal of Democracy[ENDCOLOR][NEWLINE]Air units and Helicopters start with 20 Experience.[NEWLINE]Helicopters get Medevac (adjacent land units heal 5 HP per turn, even after moving).[NEWLINE]+25% City [ICON_STRENGTH] Strength.
 - New: POLICY_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).
   - Hover: the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
