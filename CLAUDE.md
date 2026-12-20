@@ -306,7 +306,7 @@ Read `art_sources/README.md` before touching any icon, portrait, flag or menu ba
 ### Current state
 #### Start here (next session)
 **Session 45 (2026-12-20): small specs, ideologies rework, rename to Scion. Not pushed yet** (the user approves pushes).
-- Commits: Demographics GPT, AI Players Can Win, Base UI default, Clausewitz Doctrine (+DLL), ideologies rework `fd219e16` (+DLL), visible rename `70f8c9e5`, code-name rename `570a5cd3` (+DLL `6e8b59a5`).
+- Commits: Demographics GPT, AI Players Can Win, Base UI default, Clausewitz Doctrine (+DLL), ideologies rework `fd219e16` (+DLL), visible rename `70f8c9e5`, code-name rename `570a5cd3` (+DLL `6e8b59a5`). Then folders/files `abb5d3e8` (+DLL `57cfbe12`): release folder `Scion X`, map in `Assets/Maps/Scion`, `Scion*` files, LEKMOD's Discord/GitHub buttons removed, README credits; the GitHub repo description now carries the attribution (set with `gh repo edit`).
 - **Unverified in game:** all of the above. The cache DB still has the old (Lek) column and type names until the game is started once; `sqlcheck`/`q.py` give false alarms before that. Lek Options settings (`LEK_*` keys) reset once.
 - **Decided (user, 2026-12-20):** release folder/zip, map folder and Lek-named files renamed (done); LEKMOD's Discord and GitHub buttons removed from Main Menu > Other; the user collects EAP's written permission and does "Leave fork network" later themselves. Repo name and website URL unchanged.
 - Ideologies: shared tenets are one policy per ideology (`POLICY_<NAME>_<IDEOLOGY>`); per-patch data `patches/data_upto1_beachhead.xml`, `data_upto2_ideology_resources.xml`, texts in `split_texts.py`.
