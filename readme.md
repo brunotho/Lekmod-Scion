@@ -2,7 +2,7 @@
 
 Scion is a Civilization V (Brave New World) multiplayer mod, with its own balance work, interface additions and its own map, Scion Pangaea.
 
-Scion is a separate project, built on top of LEKMOD v35.4. Thanks to EAP and everyone who made [LEKMOD](https://github.com/EnormousApplePie/Lekmod); Scion wouldn't exist without their work. Please report Scion issues to Scion, not to the LEKMOD team.
+Scion is a separate project, built on top of Lekmod v35.4. Thanks to EnormousApplePie and everyone who made [Lekmod](https://github.com/EnormousApplePie/Lekmod); Scion wouldn't exist without their work.
 
 - Website (changelog, installation, Civilopedia): https://brunotho.github.io/Lekmod-Scion/
 - Download: the latest release on this repository's Releases page
@@ -12,7 +12,7 @@ All changes compared to LEKMOD v35.4 are in `changelog.txt` (the website shows t
 
 ## Credits
 
-Scion is a separate project, built on top of [LEKMOD](https://github.com/EnormousApplePie/Lekmod) v35.4. Thanks to EAP and everyone who made LEKMOD; Scion wouldn't exist without their work. Please report Scion issues to Scion, not to the LEKMOD team.
+Scion is a separate project, built on top of [Lekmod](https://github.com/EnormousApplePie/Lekmod) v35.4. Thanks to EnormousApplePie and everyone who made Lekmod; Scion wouldn't exist without their work.
 
 The full list, also on the website's [Credits page](https://brunotho.github.io/Lekmod-Scion/credits.html):
 
