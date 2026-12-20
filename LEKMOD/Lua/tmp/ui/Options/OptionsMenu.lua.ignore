@@ -387,7 +387,7 @@ function ReadUiSetting( key )
 end
 function ApplyBaseUiState()
     local bBase = Controls.BaseUICheckbox:IsChecked()
-    local ids = { "FlagPromotionsCheckbox", "ImportantNotifsCheckbox", "TileColorPullDown" }
+    local ids = { "FlagPromotionsCheckbox", "ImportantNotifsCheckbox", "TileColorPullDown", "HidePingsCheckbox", "MoveRangeCheckbox" }   -- the last two since 2026-12-20 (user)
     for _, entry in ipairs( g_UiPieces ) do
         table.insert( ids, entry[2] )
     end
@@ -820,7 +820,24 @@ function OnCategory( which )
     Controls.LekmodHighlight:SetHide( which ~= 7 );
     
     Controls.TitleLabel:SetText( m_PanelNames[ which ] );
+
+    -- LEKMOD (user, 2026-12-20): two groups above the tabs; the tab row shows only the selected group's tabs,
+    -- and a group button returns to the tab last open in that group
+    local bScion = (which == 6 or which == 7);
+    g_LastTab[ bScion and 2 or 1 ] = which;
+    Controls.GroupBaseHighlight:SetHide( bScion );
+    Controls.GroupScionHighlight:SetHide( not bScion );
+    for _, id in ipairs( { "GameButton", "IFaceButton", "VideoButton", "AudioButton" } ) do
+        Controls[id]:SetHide( bScion );
+    end
+    Controls.LekmodButton:SetHide( not bScion );
+    Controls.HotkeyManagerButton:SetHide( not bScion );
+    Controls.TabStack:CalculateSize();
+    Controls.TabStack:ReprocessAnchoring();
 end
+g_LastTab = { 1, 7 };
+Controls.GroupBaseButton:RegisterCallback( Mouse.eLClick, function() OnCategory( g_LastTab[1] ) end );
+Controls.GroupScionButton:RegisterCallback( Mouse.eLClick, function() OnCategory( g_LastTab[2] ) end );
 Controls.GameButton:RegisterCallback(  Mouse.eLClick, OnCategory );
 Controls.IFaceButton:RegisterCallback( Mouse.eLClick, OnCategory );
 Controls.VideoButton:RegisterCallback( Mouse.eLClick, OnCategory );

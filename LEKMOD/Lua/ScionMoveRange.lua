@@ -9,8 +9,10 @@ local g_bDirty = false;
 
 local function IsOn()
 	local v = nil;
-	pcall( function() v = g_Options.GetValue( "UiMoveRangeAlways" ); end );
-	return v ~= nil and v ~= 0;
+	local base = nil;
+	pcall( function() v = g_Options.GetValue( "UiMoveRangeAlways" ); base = g_Options.GetValue( "UiBaseUI" ); end );
+	-- (user, 2026-12-20) part of Base UI: while Base UI is ticked (unset = ticked) the setting counts as off
+	return v ~= nil and v ~= 0 and base == 0;
 end
 
 local function Clear()

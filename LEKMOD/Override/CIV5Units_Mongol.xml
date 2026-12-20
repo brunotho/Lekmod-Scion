@@ -72130,7 +72130,7 @@ The second sack of Ulundi is considered by historians to be the definitive end o
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_MAP"> 
-			<Text>Study the ancient maps hidden in the ruins (+6 experience for this unit)</Text>
+			<Text>Study ancient maps for 6 experience.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GOODY_CHOOSE_POPULATION"> 
 			<Text>
@@ -121024,13 +121024,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>{1_Have}/{2_Need} {3_Icon}, +{4_Rate} per turn</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BANNER_STEP_NOW">
-			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}   +{2_Excess} over</Text>
+			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}   {2_Excess} over</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BANNER_STEP_LOST">
 			<Text>[COLOR_WARNING_TEXT]{1_Num} {2_Icon} over the limit[ENDCOLOR] (the cost or one turn's Production) become {3_Gold} [ICON_GOLD] Gold</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BANNER_STEP_FASTER">
-			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}   -{2_Short} short</Text>
+			<Text>{1_Num} {1_Num: plural 1?turn; other?turns;}   {2_Short} short</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BANNER_WLTKD">
 			<Text>{1_City} celebrates We Love the King Day: {2_Num} turns left.</Text>
@@ -147766,7 +147766,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The notifications on the right only show choices you have to make, Great People, wonders, war and peace, units lost, spies, ancient ruins, City-State alliance changes, culture victory warnings and multiplayer messages.[NEWLINE]The others still go into the notification log.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPTIONS_TAB">
-			<Text>SCION OPTIONS</Text>
+			<Text>SETTINGS</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPT_GROUP_BASE_GAME">
+			<Text>BASE GAME</Text>
+		</Row>
+		<Row Tag="TXT_KEY_OPT_GROUP_SCION">
+			<Text>SCION</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_GROUP_INTERFACE">
 			<Text>Interface</Text>
@@ -148415,9 +148421,6 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_NQ_TITLE">
 			<Text>Scion</Text>
-		</Row>
-		<Row Tag="TXT_KEY_PEDIA_START_CREDIT">
-			<Text>Scion is a separate project, built on top of LEKMOD v35.4. Thanks to EAP and everyone who made LEKMOD; Scion wouldn't exist without their work.[NEWLINE]Please report Scion issues to Scion, not to the LEKMOD team.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_NQ_INTRO">
 			<Text>These links open in the Steam overlay.</Text>
