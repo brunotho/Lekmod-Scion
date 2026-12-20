@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><%= h title %> · Lekmod Scion</title>
+<title><%= h title %> · Scion: a Civilization V multiplayer mod</title>
 <script>try { var t = localStorage.getItem("lek-theme"); document.documentElement.dataset.theme = t || "dark"; } catch (e) { document.documentElement.dataset.theme = "dark"; }</script>
 <link rel="stylesheet" href="<%= asset("assets/style.css") %>">
 </head>
 <body class="<%= page_class %>">
 <header class="site-header">
-  <a class="brand" href="index.html">Lekmod <span>Scion</span></a>
+  <a class="brand" href="index.html">Scion</a>
   <nav class="main-nav" aria-label="Pages">
 <% PAGES.each do |file, label| -%>
     <a href="<%= file %>"<%= ' aria-current="page"' if current_page == file %>><%= h label %></a>

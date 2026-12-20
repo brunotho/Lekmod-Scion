@@ -24,7 +24,7 @@ Work in `C:\Users\bbruno\civ-tools\lek`, branch `dev`. CLAUDE.md §0b.2 and §9 
 ## 2. Bump (one commit "Release <new>")
 Old -> new in exactly these places (count the hits; a different count = stop):
 - `LEKMOD/Lua/Utilities/Lekmod_version.lua` `LOCAL_VERSION = "v<new>"` (1)
-- `LEKMOD/Override/CIV5Units_Mongol.xml` `LEKMOD SCION v<new>` (4)
+- `LEKMOD/Override/CIV5Units_Mongol.xml` `SCION v<new>` (4)
 - `LekmodInstaller/github_setup/scion_versions.json` and `rosebranch_versions.json` (kept equal): key `"v<new>"`, `release_date` today, `"Lekmod Scion <new>"` (1 each)
 - `changelog.txt`: the heading `## <old> (<date>)` -> `## <new> (<today>)` (1; the UNRELEASED block above it stays empty)
 - `map/CHANGELOG.txt`: `# Lekmap Scion <new> (` (1)
@@ -38,7 +38,7 @@ Drop every changelog line starting with `  | `, run `ruby website/freeze_refs.rb
 ## 4. Check and package
 - `python tools/release.py check <new>` must print ok.
 - `python tools/release.py package <new> --patch <P>` -> `dist/Lekmod Scion <new>.zip`.
-- Look inside the zip (Python `zipfile`): `LEKMOD_PATCH_LEVEL` value = P (last one in `Override/CIV5Units.xml`); `Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` md5 = `patches/menu_background_patch<P>.dds`; DLL md5 = `LEKMOD/CvGameCore_Expansion2.dll`; `LEKMOD SCION v<new>` 4 times in the texts; two or three texts changed since the last release are in it (from `git log <old tag>..HEAD`).
+- Look inside the zip (Python `zipfile`): `LEKMOD_PATCH_LEVEL` value = P (last one in `Override/CIV5Units.xml`); `Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` md5 = `patches/menu_background_patch<P>.dds`; DLL md5 = `LEKMOD/CvGameCore_Expansion2.dll`; `SCION v<new>` 4 times in the texts; two or three texts changed since the last release are in it (from `git log <old tag>..HEAD`).
 
 ## 5. Push and publish
 - `git push origin dev dev:main` (never to `upstream`).

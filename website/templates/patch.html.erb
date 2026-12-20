@@ -2,7 +2,7 @@
 <button class="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar">Contents</button>
 <aside class="sidebar toc" id="sidebar">
   <ul>
-    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro">Lekmod Scion <%= h patch.version %></a></li>
+    <li class="toc-section toc-title" data-toc="intro"><a href="#intro" data-section-link="intro">Scion <%= h patch.version %></a></li>
 <% groups.each do |group, blocks| -%>
     <li class="toc-section" data-toc="<%= slug(group) %>"><a href="#<%= slug(group) %>" data-section-link="<%= slug(group) %>"><%= h tag_label(group) %></a>
 <% if TOC_CARDS.include?(group) -%>
@@ -49,7 +49,7 @@
       <span class="button download disabled" aria-disabled="true"><%= h(patch.long_date ? "Coming #{patch.long_date}" : "Release date to be announced") %></span>
 <% end -%>
     </aside>
-    <p class="kicker"><%= h patch.label %> · Lekmod Scion <%= h patch.version %></p>
+    <p class="kicker"><%= h patch.label %> · Scion <%= h patch.version %></p>
     <h1><%= h patch.title %></h1>
 <% unless patch.released? -%>
     <p class="patch-date"><%= h patch.status %></p>

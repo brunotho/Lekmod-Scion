@@ -705,7 +705,7 @@
 						</Grid>
 					</Container>
 					<!-- LEKMOD (user, 2026-12-17): the NQ tab is a start page with three links that open in the Steam overlay -->
-					<Container Anchor="L,T" Size="936,160" Hidden="1" ID="LekmodNQLinks">
+					<Container Anchor="L,T" Size="936,230" Hidden="1" ID="LekmodNQLinks">
 						<Label Anchor="L,T" Offset="2,6" WrapWidth="930" Font="TwCenMT18" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" String="TXT_KEY_LEKMOD_PEDIA_NQ_INTRO" ID="LekmodNQIntro"/>
 						<Button Anchor="L,T" Offset="0,40" Size="300,112" ID="LekmodNQRulesCard">
 							<Box Anchor="L,T" Size="300,112" Color="10,12,16,200"/>
@@ -758,6 +758,8 @@
 							<Box Anchor="L,T" Offset="24,56" Size="40,2" Color="201,162,94,255" ID="LekmodNQBugCardLine"/>
 							<Label Anchor="L,T" Offset="24,68" WrapWidth="252" Font="TwCenMT16" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" ID="LekmodNQBugCardText"/>
 						</Button>
+						<!-- attribution (user, 2026-12-20) -->
+						<Label Anchor="L,T" Offset="2,170" WrapWidth="930" Font="TwCenMT18" FontStyle="Shadow" Color0="215.207.180.255" Color1="0.0.0.160" String="TXT_KEY_PEDIA_START_CREDIT" ID="StartPageCredit"/>
 					</Container>
 					<Stack Anchor="L,T" Offset="0,0" Size="64,64" StackGrowth="Bottom" Padding="12" ID="BBTextStack"/>
 				</Stack>

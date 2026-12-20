@@ -1,4 +1,4 @@
-"""Prepare and package a Lekmod Scion release (the map ships inside the mod since 2026-11-27).
+"""Prepare and package a Scion release (the map ships inside the mod since 2026-11-27).
 
 usage:
   python tools/release.py check   1.0.0    checks only: version numbers, changelog, map logs, clean tree
@@ -73,10 +73,10 @@ def check(version):
     if re.search(r"^_lek_mapgen_logs\s*=\s*true", leaf, re.M):
         problems.append("map: _lek_mapgen_logs = true in %s (switch logs off for a release)" % os.path.basename(MAP_LEAF))
     # the lobby name carries no version (user, 2026-11-29)
-    if "Lekmap Scion[ENDCOLOR]" not in leaf:
-        problems.append("map lobby name in %s is not plain Lekmap Scion" % os.path.basename(MAP_LEAF))
-    if not read(MAP_CHANGELOG).startswith("# Lekmap Scion %s " % version):
-        problems.append("map/CHANGELOG.txt heading is not Lekmap Scion %s" % version)
+    if "Scion Pangaea[ENDCOLOR]" not in leaf:
+        problems.append("map lobby name in %s is not plain Scion Pangaea" % os.path.basename(MAP_LEAF))
+    if not read(MAP_CHANGELOG).startswith("# Scion Pangaea %s " % version):
+        problems.append("map/CHANGELOG.txt heading is not Scion Pangaea %s" % version)
     # another mod's text keys as <Row> collide when that mod is installed and the game drops our whole text file
     # (2026-11-29: a tester's EUI defined TXT_KEY_EUI_BUILT_IN_X_CITIES; every Lekmod text showed as a raw key)
     foreign = sorted(set(re.findall(r'<Row Tag="(TXT_KEY_EUI_[A-Z0-9_]*)"', re.sub(r"<!--.*?-->", "", read(TEXTS), flags=re.S))))
@@ -102,7 +102,7 @@ def prepare(version, date):
     ruby = r"C:\Ruby34-x64\bin\ruby.exe" if os.path.exists(r"C:\Ruby34-x64\bin\ruby.exe") else "ruby"
     subprocess.run([ruby, os.path.join(REPO, "website", "freeze_refs.rb"), version, "HEAD"], cwd=REPO, check=True)
     versions = json.loads(read(VERSIONS_JSON))
-    entry = versions.setdefault("v" + version, {"changelog": "Lekmod Scion " + version})
+    entry = versions.setdefault("v" + version, {"changelog": "Scion " + version})
     entry["release_date"] = date
     write_like(VERSIONS_JSON, json.dumps(versions, indent=2) + "\n")
     write_like(LEGACY_VERSIONS_JSON, json.dumps(versions, indent=2) + "\n")

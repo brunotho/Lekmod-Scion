@@ -1,4 +1,4 @@
-# Lekmap Scion 0.2.12 (compared with Lekmap 5.2)
+# Scion Pangaea 0.2.12 (compared with Lekmap 5.2)
 
 All changes relative to Lekmap 5.2.
 
@@ -19,7 +19,7 @@ All changes relative to Lekmap 5.2.
 - Strategic resources are spread more evenly, and every capital gets a guaranteed set nearby: Iron and Horses close by, Coal, Oil and Aluminum within a few tiles, more Horses, Iron, Oil, Aluminum and Uranium a bit further out.
 
 ## Installation
-- Lekmap Scion comes with Lekmod Scion: there is no separate map download any more. The mod puts the map into Assets/Maps/Lekmap Scion itself; the first start after installing asks for one restart so the game lists it; updates need no restart.
+- Scion Pangaea (the map of Scion, formerly Lekmap Scion) comes with the mod: there is no separate map download any more. The mod puts the map into Assets/Maps/Lekmap Scion itself; the first start after installing asks for one restart so the game lists it; updates need no restart.
 
 ## Notes
 - Various other terrain, graphics and resource adjustments.

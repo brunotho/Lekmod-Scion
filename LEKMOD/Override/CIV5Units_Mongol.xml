@@ -12,21 +12,21 @@
 	<Language_en_US>
 		<!-- Version Number, Leave at top -->
 		<Row Tag="TXT_KEY_LEKMOD_VERSION">
-			<Text>LEKMOD SCION v0.2.12</Text>
+			<Text>SCION v0.2.12</Text>
 		</Row>
 		<Replace Tag="TXT_KEY_MULTIPLAYER_STAGING_ROOM">
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD SCION v0.2.12[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]SCION v0.2.12[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_AD_SETUP_ADVANCED_OPTIONS">
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD SCION v0.2.12[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]SCION v0.2.12[ENDCOLOR]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_GAME_SELECTION_SCREEN">
 			<Text>
-				[COLOR_POSITIVE_TEXT]LEKMOD SCION v0.2.12[ENDCOLOR]
+				[COLOR_POSITIVE_TEXT]SCION v0.2.12[ENDCOLOR]
 			</Text>
 		</Replace>
 		<!-- END VERSION -->
@@ -88,37 +88,37 @@
   			<Text>GITHUB</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_UNREACHABLE">
-			<Text>Running Lekmod Scion {1_Version} - [COLOR_WARNING_TEXT]Cannot reach update server[ENDCOLOR]</Text>
+			<Text>Running Scion {1_Version} - [COLOR_WARNING_TEXT]Cannot reach update server[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_TT_UNREACHABLE">
 			<Text>Could not reach the online version list. Check your internet connection.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_TT_UPTODATE">
-			<Text>Your Lekmod install matches the latest installer version.</Text>
+			<Text>Your Scion install matches the latest installer version.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_TT_OUTDATED">
-			<Text>A newer Lekmod build is available. Click to download.</Text>
+			<Text>A newer Scion build is available. Click to download.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_GITHUB_TT">
-  			<Text>Open the Lekmod GitHub repository</Text>
+  			<Text>Open the Scion GitHub repository</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_CHECKING">
-  			<Text>Running Lekmod Scion {1_Version} - [COLOR_YELLOW]Checking for updates...[ENDCOLOR]</Text>
+  			<Text>Running Scion {1_Version} - [COLOR_YELLOW]Checking for updates...[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_UPTODATE">
-  			<Text>Running Lekmod Scion {1_Version} - Up to date!</Text>
+  			<Text>Running Scion {1_Version} - Up to date!</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_OUTDATED">
-  			<Text>Running Lekmod Scion {1_Version} - [COLOR_WARNING_TEXT] Newer version detected ({2_Latest})[ENDCOLOR] [COLOR_CYAN](CLICK TO DOWNLOAD)[ENDCOLOR]</Text>
+  			<Text>Running Scion {1_Version} - [COLOR_WARNING_TEXT] Newer version detected ({2_Latest})[ENDCOLOR] [COLOR_CYAN](CLICK TO DOWNLOAD)[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_UNKNOWN">
-  			<Text>Running Lekmod Scion {1_Version}</Text>
+  			<Text>Running Scion {1_Version}</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MP_VERSION_MISMATCH_KICK">
-  			<Text>{1_Name} was removed: Lekmod version mismatch (expected {2_Version}).</Text>
+  			<Text>{1_Name} was removed: Scion version mismatch (expected {2_Version}).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MP_VERSION_MISSING_KICK">
-  			<Text>{1_Name} was removed: missing/outdated Lekmod UI.</Text>
+  			<Text>{1_Name} was removed: missing/outdated Scion UI.</Text>
 		</Row>
 
 		<Row Tag="TXT_KEY_MINOR_CIV_PERSONALITY_WEALTHY">
@@ -23723,7 +23723,7 @@ strongest around the Gulf of Bothnia, where land steadily rises about 1 cm a yea
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_HEADING1_BODY"> 
-			<Text>City-States are small one-city nations.[NEWLINE]They cannot win the game, but they can give you Food, [ICON_CULTURE] Culture, [ICON_PEACE] Faith, [ICON_HAPPINESS_1] Happiness, military units, resources and World Congress Delegates.[NEWLINE][NEWLINE]Your relationship with each City-State is measured in [ICON_INFLUENCE] Influence.[NEWLINE]At 30 [ICON_INFLUENCE] Influence you are Friends, at 60 you can become their Ally.[NEWLINE][NEWLINE]Every City-State has a type (Cultured, Maritime, Mercantile, Militaristic, Religious) that decides its bonuses, and a personality that changes how it treats you.[NEWLINE][NEWLINE]The pages below explain each part.[NEWLINE]Lekmod rules that differ from the base game are collected under "City-State Rules: Overview" at the end of this section.</Text>
+			<Text>City-States are small one-city nations.[NEWLINE]They cannot win the game, but they can give you Food, [ICON_CULTURE] Culture, [ICON_PEACE] Faith, [ICON_HAPPINESS_1] Happiness, military units, resources and World Congress Delegates.[NEWLINE][NEWLINE]Your relationship with each City-State is measured in [ICON_INFLUENCE] Influence.[NEWLINE]At 30 [ICON_INFLUENCE] Influence you are Friends, at 60 you can become their Ally.[NEWLINE][NEWLINE]Every City-State has a type (Cultured, Maritime, Mercantile, Militaristic, Religious) that decides its bonuses, and a personality that changes how it treats you.[NEWLINE][NEWLINE]The pages below explain each part.[NEWLINE]Scion rules that differ from the base game are collected under "City-State Rules: Overview" at the end of this section.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CITYSTATE_HEADING1_TITLE"> 
 			<Text>
@@ -101214,13 +101214,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>[COLOR_NEGATIVE_TEXT]This is your 3rd declaration of war on {1_CityStateName:textkey}: it becomes your Nemesis and will never make peace with you.[ENDCOLOR]</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LEKMOD_CS_ADVISOR_QUESTION">
-			<Text>How do City-States work in Lekmod?</Text>
+			<Text>How do City-States work in Scion?</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LEKMOD_CS_OVERVIEW_DESCRIPTION">
 			<Text>City-State Rules: Overview</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LEKMOD_CS_OVERVIEW_SUMMARY">
-			<Text>Lekmod changes how City-States work.[NEWLINE]The pages below this one in the list explain each part.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Influence and Its Resting Point[ENDCOLOR][NEWLINE]Where your [ICON_INFLUENCE] Influence settles over time, and what moves it.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]City-State Personalities[ENDCOLOR][NEWLINE]How each personality changes the rules.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]City-State Bonuses by Era[ENDCOLOR][NEWLINE]Food, [ICON_CULTURE] Culture and [ICON_PEACE] Faith grow with your era.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Pledge to Protect[ENDCOLOR][NEWLINE]What a pledge gives you, and what it asks of you.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Quests and Rewards[ENDCOLOR][NEWLINE]How much [ICON_INFLUENCE] Influence each quest is worth.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Declaring War on City-States[ENDCOLOR][NEWLINE]Your standing (Antagonist, Provocateur, Aggressor, Warmonger) and the penalties Wary, Alienated and Nemesis.</Text>
+			<Text>Scion changes how City-States work.[NEWLINE]The pages below this one in the list explain each part.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Influence and Its Resting Point[ENDCOLOR][NEWLINE]Where your [ICON_INFLUENCE] Influence settles over time, and what moves it.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]City-State Personalities[ENDCOLOR][NEWLINE]How each personality changes the rules.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]City-State Bonuses by Era[ENDCOLOR][NEWLINE]Food, [ICON_CULTURE] Culture and [ICON_PEACE] Faith grow with your era.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Pledge to Protect[ENDCOLOR][NEWLINE]What a pledge gives you, and what it asks of you.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Quests and Rewards[ENDCOLOR][NEWLINE]How much [ICON_INFLUENCE] Influence each quest is worth.[NEWLINE][NEWLINE][COLOR_POSITIVE_TEXT]Declaring War on City-States[ENDCOLOR][NEWLINE]Your standing (Antagonist, Provocateur, Aggressor, Warmonger) and the penalties Wary, Alienated and Nemesis.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CONCEPT_LEKMOD_CS_INFLUENCE_DESCRIPTION">
 			<Text>Influence and Its Resting Point</Text>
@@ -101250,7 +101250,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>New Game</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MP_NEW_GAME_TT">
-			<Text>Opens a new online lobby with the Lekmod settings: Tournament mode, quick speed and the Lekmap Scion map.[NEWLINE]You can still change the settings in the lobby.</Text>
+			<Text>Opens a new online lobby with the Scion settings: Tournament mode, quick speed and the Scion Pangaea map.[NEWLINE]You can still change the settings in the lobby.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MP_LOAD_GAME">
 			<Text>Load Game</Text>
@@ -101280,7 +101280,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Changelog</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MAINMENU_CHANGELOG_TT">
-			<Text>Opens the Lekmod Scion changelog on the website (Steam overlay).</Text>
+			<Text>Opens the Scion changelog on the website (Steam overlay).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MP_OTHER_MODES">
 			<Text>Multiplayer: Other Modes</Text>
@@ -147049,7 +147049,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<Row Tag="TXT_KEY_UI_CHECK_BAT_TT"> 
 			<Text>
-				Please run the [COLOR_GREEN]ui_check.bat[ENDCOLOR] file which is found in the root folder of the Lekmod files. This will automatically adjust the mod files depending on if you have the Enhanced User Interface mod installed to avoid potential conflicts with the Lekmod User Interface files. Make sure that if you are using Enhanced User Interface the EUI folder should be named [COLOR_CYAN]UI_bc1[ENDCOLOR] or [COLOR_CYAN]UI_bc1_xits[ENDCOLOR].
+				Please run the [COLOR_GREEN]ui_check.bat[ENDCOLOR] file which is found in the root folder of the Scion files. This will automatically adjust the mod files depending on if you have the Enhanced User Interface mod installed to avoid potential conflicts with the Scion User Interface files. Make sure that if you are using Enhanced User Interface the EUI folder should be named [COLOR_CYAN]UI_bc1[ENDCOLOR] or [COLOR_CYAN]UI_bc1_xits[ENDCOLOR].
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_CS_ALLYING_WAR_RESCTRICTION"> 
@@ -147778,7 +147778,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>The notifications on the right only show choices you have to make, Great People, wonders, war and peace, units lost, spies, ancient ruins, City-State alliance changes, culture victory warnings and multiplayer messages.[NEWLINE]The others still go into the notification log.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPTIONS_TAB">
-			<Text>LEK OPTIONS</Text>
+			<Text>SCION OPTIONS</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_GROUP_INTERFACE">
 			<Text>Interface</Text>
@@ -147841,7 +147841,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Reformation belief</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MAPS_OLD_FOLDER">
-			<Text>An old Lekmap Scion download is still installed: {1_Folder}[NEWLINE]Delete that folder (Lekmod Scion brings its own copy in Assets/Maps/Lekmap Scion), then restart the game.</Text>
+			<Text>An old Lekmap Scion download is still installed: {1_Folder}[NEWLINE]Delete that folder (Scion brings its own copy in Assets/Maps/Lekmap Scion), then restart the game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_OPT_UI_BANNERS">
 			<Text>City banners</Text>
@@ -148423,10 +148423,13 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- LEKMOD: the NQ Civilopedia tab, a start page with links (user, 2026-12-17) -->
 		<Row Tag="TXT_KEY_PEDIA_CATEGORY_17_LABEL">
-			<Text>Lekmod Scion</Text>
+			<Text>Scion</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_TITLE">
-			<Text>Lekmod Scion</Text>
+			<Text>Scion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_START_CREDIT">
+			<Text>Scion is a separate project, built on top of LEKMOD v35.4. Thanks to EAP and everyone who made LEKMOD; Scion wouldn't exist without their work.[NEWLINE]Please report Scion issues to Scion, not to the LEKMOD team.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_PEDIA_NQ_INTRO">
 			<Text>These links open in the Steam overlay.</Text>
@@ -148957,7 +148960,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Show all</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET">
-			<Text>Lekmod preset</Text>
+			<Text>Scion preset</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_RUIN_DECLINE_TT">
 			<Text>Leave the ruin without a reward.</Text>
@@ -148972,13 +148975,13 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Back to the choice</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_RESET_TT">
-			<Text>Sets every hotkey back to the game's default keys (the base game's set, not the Lekmod preset).[NEWLINE]Keys you set yourself are lost.</Text>
+			<Text>Sets every hotkey back to the game's default keys (the base game's set, not the Scion preset).[NEWLINE]Keys you set yourself are lost.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET_TT">
-			<Text>Replaces all your hotkeys with Lekmod's recommended set.</Text>
+			<Text>Replaces all your hotkeys with Scion's recommended set.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_PRESET_CONFIRM">
-			<Text>Replace all your hotkeys with the Lekmod preset?[NEWLINE]Keys you set yourself are lost.</Text>
+			<Text>Replace all your hotkeys with the Scion preset?[NEWLINE]Keys you set yourself are lost.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT">
 			<Text>Also shows rarely used actions, at the end of each category.[NEWLINE]The search always finds them.</Text>
@@ -149120,7 +149123,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Row>
 		<!-- LEKMOD: New Specs 16 (2026-11-27): unit tooltips -->
 		<Row Tag="TXT_KEY_LEKMOD_MAPS_UPDATED">
-			<Text>Lekmap Scion was installed or updated: restart Civilization V once so the game lists it.</Text>
+			<Text>The Scion Pangaea map was installed or updated: restart Civilization V once so the game lists it.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_UNIT_LEKMOD_BUFFALO_HUNTER_HELP">
 			<Text>Replaces the Composite Bowman. Stronger [ICON_RANGE_STRENGTH] Ranged attack.[NEWLINE]Can build the Tipi.</Text>
