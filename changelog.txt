@@ -3420,6 +3420,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE]+2 World Congress votes.[NEWLINE]Demanding tribute from a City-State costs no [ICON_INFLUENCE] Influence and does not break your pledge to protect it.
 - Dev: 2026-11-28 (user): the tribute check is the normal one again (military strength near the City-State, low Influence, tributes in the last 20 turns); only the Influence loss and the broken pledge are gone
 - Added: shared tenets Synthetic Industry, War Trophies and Liberated Arts (tier 1), Re-Education (tier 2)
+- Changed: Elite Forces is a tier 2 tenet (was tier 1)
 - Reworked: POLICY_CULT_PERSONALITY
   | [COLOR_POSITIVE_TEXT]Cult of Personality[ENDCOLOR][NEWLINE]Gain up to +100% Tourism [ICON_TOURISM] depending on your military strength relative to other players.[NEWLINE]+2 [ICON_HAPPINESS_1] Happiness from each Great Work.
 - Reworked: POLICY_UNITED_FRONT
