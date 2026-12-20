@@ -15,7 +15,8 @@ path = File.join(root, "changelog.txt")
 raw = File.binread(path).force_encoding("UTF-8")
 nl = raw.include?("\r\n") ? "\r\n" : "\n"
 lines = raw.split(/\r?\n/, -1)
-refs = GameRefs.load_rev(root, rev)
+refs_by_patch = Hash.new { |h, p| h[p] = GameRefs.load_rev(root, rev, patch: p) }
+card_patch = 4
 
 out = []
 card_key = nil
@@ -28,13 +29,15 @@ while i < lines.size
   # the card's TYPE_KEY (title line above a dashed line), for "UA"
   if i + 1 < lines.size && lines[i + 1] =~ /\A-{3,}\s*\z/ && !l.start_with?("- ")
     card_key = l[/\(([A-Z][A-Z0-9_]+)\)\s*\z/, 1]
+    card_patch = 4
   end
+  card_patch = l[/\APatch:\s*(\d+)/, 1].to_i if l.start_with?("Patch:")
   out << l
   if in_block && (m = /\A- (New|Reworked): (?:\{[^}]*\} )?(\S+)/.match(l))
     j = i + 1
     j += 1 while j < lines.size && lines[j] =~ /\A\s{2,}[-|] /
     unless lines[(i + 1)...j].any? { |x| x =~ /\A\s{2,}\| / }
-      ref = refs[GameRefs.key_for(m[2], card_key)]
+      ref = refs_by_patch[card_patch][GameRefs.key_for(m[2], card_key)]
       if ref && ref.text
         out << "  | #{ref.text}"
         frozen += 1

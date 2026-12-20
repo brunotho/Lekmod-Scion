@@ -83,13 +83,15 @@ def main():
     # ideologies rework (user, 2026-12-20): tenet resources are smaller before patch 3 (patches/data_upto2_ideology_resources.xml),
     # and Beachhead gives the v35.4 Amphibious in patch 1 (patches/data_upto1_beachhead.xml)
     def swap(p, tag, old, new):
-        if old not in texts[tag]:
+        cur = out[p].get(tag, texts[tag])
+        if old not in cur:
             raise SystemExit("%s: '%s' not found (text edited? adjust split_texts.py)" % (tag, old))
-        out[p][tag] = texts[tag].replace(old, new)
+        out[p][tag] = cur.replace(old, new)
     for p in (1, 2):
         swap(p, "TXT_KEY_POLICY_SYNTHETIC_INDUSTRY_HELP", "Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.",
              "Provides 8 [ICON_RES_OIL] Oil and 8 [ICON_RES_ALUMINUM] Aluminum.")
         swap(p, "TXT_KEY_POLICY_ATOMIC_PROGRAM_HELP", "Provides 4 [ICON_RES_URANIUM] Uranium.", "Provides 2 [ICON_RES_URANIUM] Uranium.")
+        swap(p, "TXT_KEY_POLICY_ATOMIC_PROGRAM_HELP", "[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.", "")
     swap(1, "TXT_KEY_POLICY_BEACHHEAD_HELP", "Land units get Amphibious I.",
          "Land units get Amphibious (no combat penalty when attacking from the sea or across a river).")
     for p, rows in out.items():

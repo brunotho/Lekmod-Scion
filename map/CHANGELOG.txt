@@ -1,7 +1,5 @@
 # Scion Pangaea 0.2.13 (compared with Lekmap 5.2)
 
-All changes relative to Lekmap 5.2.
-
 ## Start placement
 - Fairer distances between players: no extreme isolation and no cramped spawns in the middle; most players get two neighbours at a medium distance. A map that can't manage this is generated again.
 - Coastal starts get enough land around them, and the side facing the middle of the map is open land.

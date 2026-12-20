@@ -167,8 +167,10 @@ doc = Changelog.parse(File.read(File.join(ROOT, "changelog.txt"), encoding: "UTF
 releases = doc.public_releases(include_unreleased: options[:preview])
 cards = doc.cards(include_unreleased: options[:preview])
 # "- New: TYPE" / "- Reworked: TYPE": the item's name and in-game text (frozen text of a release first, else the current one)
-game_refs = GameRefs.load(File.join(ROOT, "LEKMOD", "Override"))
+# (texts as the card's own patch ships them)
+refs_by_patch = Hash.new { |h, p| h[p] = GameRefs.load(File.join(ROOT, "LEKMOD", "Override"), patch: p) }
 cards.each do |card|
+  game_refs = refs_by_patch[card.patch || 4]
   card.entries.each do |entry|
     entry.lines.each do |line|
       next unless Changelog::REF_KINDS.include?(line[:kind])

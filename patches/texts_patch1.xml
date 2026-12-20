@@ -9,7 +9,7 @@
 			<Text>[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_BULLET]+15% [ICON_PRODUCTION] Production toward [COLOR_POSITIVE_TEXT]Wonders[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness for every 10 [ICON_CITIZEN] Citizens in a city</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_ATOMIC_PROGRAM_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.</Text>
+			<Text>[COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BEACHHEAD_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious (no combat penalty when attacking from the sea or across a river).[NEWLINE]Units can upgrade outside your territory.</Text>

@@ -1,6 +1,7 @@
 <!-- HAND-WRITTEN, appended to the builds of patches 1-2 by tools/dev/patch_layers.py.
      Ideologies rework (user, 2026-12-20): strategic resources from tenets are smaller before patch 3 (the strategic
      resources rework): Synthetic Industry 8 Oil and 8 Aluminum (patch 3: 15/15), Atomic Program 2 Uranium (patch 3: 4).
+     Atomic Program's -1 Uranium for Nuclear Missiles and Nuclear Plants comes with patch 3 too (user, 2026-12-20).
      Tooltips: tools/dev/split_texts.py. -->
 	<Policy_ResourceQuantity>
 		<Update>
@@ -32,3 +33,9 @@
 			<Set Quantity="2"/>
 		</Update>
 	</Policy_ResourceQuantity>
+	<Policy_UnitClassResourceRequirementChanges>
+		<Delete PolicyType="POLICY_ATOMIC_PROGRAM"/>
+	</Policy_UnitClassResourceRequirementChanges>
+	<Policy_BuildingClassResourceRequirementChanges>
+		<Delete PolicyType="POLICY_ATOMIC_PROGRAM"/>
+	</Policy_BuildingClassResourceRequirementChanges>

@@ -24,15 +24,25 @@ module GameRefs
 
   module_function
 
-  def load(override_dir)
+  # patch: a topic patch below 4 adds the tooltips written for that patch only (patches/texts_patch<P>.xml, made by
+  # tools/dev/split_texts.py), so a card shows the text its own patch ships (user, 2026-12-20: Synthetic Industry's
+  # 8 Oil in patch 1 showed as the full game's 15). Other data (unit stats) stays the full game's.
+  def load(override_dir, patch: 4)
+    extra = patch_texts(File.expand_path("../../patches", override_dir), patch) { |p| File.exist?(p) ? File.read(p, encoding: "UTF-8") : "" }
     from_strings(File.read(File.join(override_dir, "CIV5Units.xml"), encoding: "UTF-8"),
-                 File.read(File.join(override_dir, "CIV5Units_Mongol.xml"), encoding: "UTF-8"))
+                 File.read(File.join(override_dir, "CIV5Units_Mongol.xml"), encoding: "UTF-8") + extra)
   end
 
   # The Override files as they were at a git revision (used to freeze a release's texts).
-  def load_rev(repo_root, rev)
-    show = ->(path) { IO.popen(["git", "-C", repo_root, "show", "#{rev}:#{path}"], &:read).force_encoding("UTF-8") }
-    from_strings(show.("LEKMOD/Override/CIV5Units.xml"), show.("LEKMOD/Override/CIV5Units_Mongol.xml"))
+  def load_rev(repo_root, rev, patch: 4)
+    show = ->(path) { IO.popen(["git", "-C", repo_root, "show", "#{rev}:#{path}"], err: File::NULL, &:read).force_encoding("UTF-8") }
+    extra = patch_texts("patches", patch) { |p| show.(p) }
+    from_strings(show.("LEKMOD/Override/CIV5Units.xml"), show.("LEKMOD/Override/CIV5Units_Mongol.xml") + extra)
+  end
+
+  def patch_texts(dir, patch)
+    return "" unless patch && patch < 4
+    yield(File.join(dir, "texts_patch#{patch}.xml").tr("\\", "/"))
   end
 
   def from_strings(units_xml, texts_xml)

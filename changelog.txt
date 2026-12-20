@@ -1271,13 +1271,8 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Added: {Uranium Mapping Project} Uranium Mapping Project (Plastics, cost 250): reveals all Uranium on the map; mining it still needs Atomic Theory
 - Reworked: {Rationalism} POLICY_BRANCH_RATIONALISM
   | Adopting Rationalism:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_SCIENTIST] Great Scientists 20% faster[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_PORCELAIN_TOWER] Porcelain Tower[NEWLINE][NEWLINE]Completing the Rationalism tree:[NEWLINE][ICON_BULLET]+10% [ICON_RESEARCH] Science in all cities[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Academies[ENDCOLOR] on strategic resources provide double the resource
-- New: {Shared Tenets} POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY
-  | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
-  - Autocracy tier 1, Freedom and Order tier 2
-  - patch 1: 8 Oil and 8 Aluminum (patch 3: 15 each)
-- New: {Order} POLICY_ATOMIC_PROGRAM
-  | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
-  - patch 1: 2 Uranium (patch 3: 4)
+- Changed: {Policy Resources} Synthetic Industry: 15 Oil and 15 Aluminum (was 8 each)
+- Reworked: {Policy Resources} POLICY_ATOMIC_PROGRAM
 - Changed: {Policy Resources} strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
 - Changed: {Strategic Resource Requirements} Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: {Strategic Resource Requirements} Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
@@ -3021,7 +3016,7 @@ GREAT LIBRARY (BUILDING_GREAT_LIBRARY)
 Tags: world wonders, tourism, wonders
 Patch: 1
 - Removed: its 3 Science
-- Changed: +2 Culture (was +1)
+- Changed: +3 Culture (was +1)
 - Changed: each Great Work in it gives +3 Science and +3 Tourism (2 slots)
 
 MACHU PICCHU (BUILDING_MACHU_PICHU)
@@ -3035,7 +3030,7 @@ WORLD WONDER CULTURE
 --------------------
 Tags: world wonders, wonders
 Patch: 1
-- Added: +1 Culture for every world wonder that had none: Statue of Zeus, Hagia Sophia, Borobudur, Huey Teocalli, Machu Picchu, Tower of Belem, Angkor Wat, Notre Dame, Globe Theatre, Broadway, Prora, CN Tower, Sydney Opera House, Great Firewall, Hubble Space Telescope, and the new Ministry of Truth and Extraordinary Session
+- Changed: every world wonder gives Culture: the ones that had none now give +1
 - Dev: New Specs 22 (2026-11-28) had removed the +1 Culture of every wonder with exactly 1 (France's Eiffel Tower its +2); reverted by New Specs 28 (user, 2026-12-12). The Tower of Belem's +1 comes with patch 2 (the whole wonder is patch 2)
 
 STATUE OF ZEUS (BUILDING_STATUE_ZEUS)
@@ -3481,7 +3476,6 @@ Patch: 1
   - now tier 2
 - New: POLICY_ATOMIC_PROGRAM
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
-  - patch 1: 2 Uranium (patch 3: 4)
 - Reworked: POLICY_DICTATORSHIP_PROLETARIAT
   | [COLOR_POSITIVE_TEXT]Command Economy[ENDCOLOR][NEWLINE]+30% [ICON_PRODUCTION] Production toward military units in every city.[NEWLINE]-30% unit [ICON_GOLD] Gold maintenance.[NEWLINE]-10% [ICON_RESEARCH] Science in every city.[NEWLINE]New military units get Conscript (-10% [ICON_STRENGTH] Combat Strength).
   - Conscript goes to every military unit you gain after adopting it (trained, bought, gifted) and stays on upgrade
@@ -3500,7 +3494,6 @@ Tenets that two or three ideologies share, with the same effect in each.
 - New: POLICY_SYNTHETIC_INDUSTRY_AUTOCRACY
   | [COLOR_POSITIVE_TEXT]Synthetic Industry[ENDCOLOR][NEWLINE]Provides 15 [ICON_RES_OIL] Oil and 15 [ICON_RES_ALUMINUM] Aluminum.[NEWLINE]+50% [ICON_PRODUCTION] Production toward Oil Refineries and Recycling Centers.
   - Autocracy tier 1, Freedom and Order tier 2
-  - patch 1: 8 Oil and 8 Aluminum (patch 3: 15 each)
 - New: POLICY_WAR_TROPHIES_AUTOCRACY
   | [COLOR_POSITIVE_TEXT]War Trophies[ENDCOLOR][NEWLINE]World Wonders in cities you captured provide +10 [ICON_TOURISM] Tourism.[NEWLINE]Each Courthouse you build gives 30 [ICON_GOLDEN_AGE] Golden Age points.
   - tier 1 in Autocracy, Freedom and Order
@@ -3565,6 +3558,9 @@ POLICY RESOURCES (Policy_ResourceQuantity)
 Tags: policies, game mechanics
 Patch: 3
 - Changed: strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
+- Changed: Synthetic Industry: 15 Oil and 15 Aluminum (was 8 each)
+- Reworked: POLICY_ATOMIC_PROGRAM
+- Dev: the ideology tenets' patch 1-2 amounts (Synthetic Industry 8/8, Atomic Program 2 Uranium without the -1 Uranium for Nuclear Missiles and Nuclear Plants) are in patches/data_upto2_ideology_resources.xml (user, 2026-12-20)
 - DLL: CvPlayer::processPolicies skips them before the tech, CvTeam::processTech adds them (POLICY_REWORK)
 
 AESTHETICS (POLICY_BRANCH_AESTHETICS)
@@ -3707,7 +3703,7 @@ Patch: 1
 - DLL: Resolutions.NukeCostModifier (cost of nuclear weapons, like SpaceshipCostModifier); the old NukeProductionModifier is unused
 - Now: Clausewitz Doctrine (Modern Era): everyone gets Clausewitz's Legacy (+25% Combat Strength for melee attacks) for 8 turns; a running Legacy gets 8 more turns, not more strength
 - Now: International Development Fund (Modern Era): a free Social Policy for everyone except the civilization(s) with the most policies; everyone not in the most advanced era gets one of the cheapest technologies they can research that another civilization knows
-- Now: Breakdown of International Relations (every human player in the Information Era, Nuclear Fusion known): everyone at war, no peace, all other resolutions end, all diplomats in other civilizations' capitals go home for good, no further sessions, -33% Tourism, next World Leader vote 3 turns later
+- Now: Breakdown of International Relations (every human player in the Information Era, Nuclear Fusion known): everyone at war, no peace, all other resolutions end, all diplomats in other civilizations' capitals go home, no further sessions, -33% Tourism, next World Leader vote 3 turns later
 - Now: Right of Conquest (Atomic Era): +1 Delegate per other civilization's original capital you hold
 - Now: Import Tariffs (Modern Era): luxuries give half the Happiness for 3 turns
 - Now: Diplomatic Transparency (Modern Era): every civilization has live vision of the other civilizations' cities and the tiles within 2 of them; spies take 50% longer per steal

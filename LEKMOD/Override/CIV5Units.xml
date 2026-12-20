@@ -293076,11 +293076,11 @@
 			<Where BuildingType="BUILDING_GEMCUTTER" YieldType="YIELD_CULTURE"/>
 			<Set Yield="2"/>
 		</Update>
-		<!-- user, 2026-11-29: the Great Library gets +2 Culture -->
+		<!-- user, 2026-11-29: the Great Library gets +2 Culture (+3 since 2026-12-20) -->
 		<Row>
 			<BuildingType>BUILDING_GREAT_LIBRARY</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>2</Yield>
+			<Yield>3</Yield>
 		</Row>
 		<!-- New Specs 28 (user, 2026-12-12): every world wonder without Culture gets +1 -->
 		<Row>
