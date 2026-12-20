@@ -8,7 +8,8 @@ module Changelog
   # (GameRefs), frozen into the changelog ("  | text") when a release is prepared.
   # Now: a line of a reworked system's state card ("how it works now"), shown as a plain bullet without a label.
   # Picture: "assets/file.jpg | alt text", an image to the right of the card, like a policy tree (user, 2026-11-01: no visible caption)
-  PLAYER_KINDS = %w[New Reworked Now Added Changed Removed Fixed Picture].freeze
+  # Group: "heading", a small heading inside a long card that groups the lines below it (user, 2026-12-20: Strategic Resources overview)
+  PLAYER_KINDS = %w[New Reworked Now Added Changed Removed Fixed Picture Group].freeze
   REF_KINDS = %w[New Reworked].freeze
   DEV_KINDS = %w[Note DLL Dev].freeze
 

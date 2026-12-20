@@ -1247,6 +1247,7 @@ Tags: tiles and resources, units, buildings, policies
 Collects: tiles and resources, buildings, units, policies, ui
 Patch: 3
 Strategic resources come in bigger deposits and from new buildings and policies, and most units and buildings that use them need more.
+- Group: Deposits
 - Changed: {Strategic Resource Node Sizes} major / minor deposits:
   - Horses 6 / 2 (was 4 / 2)
   - Iron 9 / 3 (was 6 / 2)
@@ -1254,6 +1255,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   - Oil 18 / 8 (was 7 / 4)
   - Aluminum 24 / 12 (was 8 / 3)
   - Uranium 6 / 2 (was 2 / 1)
+- Group: Where they come from
 - Changed: {Castle (and its unique replacements)} provides 3 Horses
 - Changed: {Caravansary (and its unique replacements)} no longer provides 2 Horses
 - Changed: {Ironworks} Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
@@ -1276,6 +1278,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Reworked: {Policy Resources} POLICY_ATOMIC_PROGRAM
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 4 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - Changed: {Policy Resources} strategic resources granted by policies only count once you know the technology that reveals them; they are added when you research it
+- Group: What units need
 - Changed: {Strategic Resource Requirements} Catapult, Trebuchet, Cannon, Artillery: 1 Iron (was none)
 - Changed: {Strategic Resource Requirements} Swordsman, Longswordsman, Frigate: 2 Iron (was 1)
 - Changed: {Strategic Resource Requirements} Chariot Archer, Horseman, Lancer: 2 Horses (was 1)
@@ -1292,6 +1295,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
 - Changed: {Strategic Resource Requirements} Giant Death Robot: 3 Uranium and 6 Aluminum (was 1 Uranium)
 - Changed: {Strategic Resource Requirements} Nuclear Missile: 7 Uranium (was 2)
 - Changed: {Strategic Resource Requirements} unique units follow their base unit, except those that needed nothing while their base unit did (e.g. Mohawk Warrior, Maccabee, War Chariot, Japanese Zero): they still need nothing
+- Group: What buildings and spaceship parts need
 - Changed: {Factory: Coal and Iron} Factory needs 2 Coal (was 1) and 1 Iron
 - Changed: {Industrial Buildings} Spaceship Factory: cost 241 -> 300, needs 10 Aluminum (was 1), 20 Gold maintenance (was 3), no longer +3 Production on the building, +90% Production towards spaceship parts (was +100%), +30% towards air units; at most 2 per player
 - Changed: {Industrial Buildings} Nuclear Plant:
@@ -1311,6 +1315,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   - cannot melee attack
   - need 10 Aluminum (was 1)
   - cost 1000 (was 1060)
+- Group: Trading
 - Removed: {Strategic Resource Trading} strategic resources can no longer be traded between players (the UAE's ability is the exception)
 - Dev: collection card: every line is a copy of a line on the card named in braces (checked by website/test/changelog_test.rb)
 
