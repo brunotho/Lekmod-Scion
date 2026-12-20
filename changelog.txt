@@ -3440,7 +3440,8 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Liberated Arts[ENDCOLOR][NEWLINE]Each Courthouse you build creates 2 Great Works.
   - also in Freedom
 - Group: Tier 2
-- Changed: Elite Forces is a tier 2 tenet (was tier 1)
+- Moved: POLICY_ELITE_FORCES
+  - moved from tier 1
 - Reworked: POLICY_IRON_FIST
   | [COLOR_POSITIVE_TEXT]Iron Fist[ENDCOLOR][NEWLINE]All non-air military units get the Discipline promotion (+50% Experience).[NEWLINE]Kills give [ICON_GOLD] Gold and [ICON_CULTURE] Culture equal to the killed unit's [ICON_STRENGTH] Strength, max. 40 each.
 - New: POLICY_RE_EDUCATION_AUTOCRACY
@@ -3515,7 +3516,7 @@ Patch: 1
 - Group: Tier 1
 - Reworked: POLICY_PATRIOTIC_WAR
   | [COLOR_POSITIVE_TEXT]Patriotic War[ENDCOLOR][NEWLINE]Your units fight at full strength even when damaged.
-  - now tier 1
+  - moved from tier 2
 - New: POLICY_MONUMENTS_OF_THE_PEOPLE
   | [COLOR_POSITIVE_TEXT]Monuments of the People[ENDCOLOR][NEWLINE]Landmarks, Citadels and Manufactories provide +5 [ICON_CULTURE] Culture and +5 [ICON_TOURISM] Tourism.
 - New: POLICY_SOCIALIST_HERITAGE
@@ -3530,7 +3531,7 @@ Patch: 1
 - Group: Tier 2
 - Reworked: POLICY_PARTY_LEADERSHIP
   | [COLOR_POSITIVE_TEXT]Party Leadership[ENDCOLOR][NEWLINE]+2 [ICON_FOOD] Food, +2 [ICON_CULTURE] Culture, +2 [ICON_RESEARCH] Science and +2 [ICON_GOLD] Gold in every city.
-  - now tier 2
+  - moved from tier 1
 - New: POLICY_ATOMIC_PROGRAM
   | [COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.
 - New: POLICY_SYNTHETIC_INDUSTRY_ORDER

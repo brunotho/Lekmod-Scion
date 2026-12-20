@@ -33,7 +33,7 @@ while i < lines.size
   end
   card_patch = l[/\APatch:\s*(\d+)/, 1].to_i if l.start_with?("Patch:")
   out << l
-  if in_block && (m = /\A- (New|Reworked): (?:\{[^}]*\} )?(\S+)/.match(l))
+  if in_block && (m = /\A- (New|Reworked|Moved): (?:\{[^}]*\} )?(\S+)/.match(l))
     j = i + 1
     j += 1 while j < lines.size && lines[j] =~ /\A\s{2,}[-|] /
     unless lines[(i + 1)...j].any? { |x| x =~ /\A\s{2,}\| / }

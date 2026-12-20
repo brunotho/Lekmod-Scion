@@ -9,8 +9,9 @@ module Changelog
   # Now: a line of a reworked system's state card ("how it works now"), shown as a plain bullet without a label.
   # Picture: "assets/file.jpg | alt text", an image to the right of the card, like a policy tree (user, 2026-11-01: no visible caption)
   # Group: "heading", a small heading inside a long card that groups the lines below it (user, 2026-12-20: Strategic Resources overview)
-  PLAYER_KINDS = %w[New Reworked Now Added Changed Removed Fixed Picture Group].freeze
-  REF_KINDS = %w[New Reworked].freeze
+  # Moved: an item with the same effect in another place (a tenet in another tier); shown with its tooltip like New/Reworked
+  PLAYER_KINDS = %w[New Reworked Moved Now Added Changed Removed Fixed Picture Group].freeze
+  REF_KINDS = %w[New Reworked Moved].freeze
   DEV_KINDS = %w[Note DLL Dev].freeze
 
   Release = Struct.new(:index, :version, :label, :unreleased, :items, keyword_init: true) do
