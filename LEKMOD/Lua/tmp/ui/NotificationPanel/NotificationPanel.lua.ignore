@@ -666,7 +666,7 @@ Events.GameplaySetActivePlayer.Add(OnNotificationsActivePlayerChanged);
 
 ----------------------------------------------------------------
 -- LEKMOD: special City-State auctions: a big prompt while an auction runs that you have not bid on yet.
--- It can't be dismissed; it goes away once your bid is sent or the auction is over. Click = the auction popup (LekmodAuction.lua).
+-- It can't be dismissed; it goes away once your bid is sent or the auction is over. Click = the auction popup (ScionAuction.lua).
 ----------------------------------------------------------------
 local g_AuctionSent = {}; -- auctions this machine sent a bid for this turn (until the bid arrives back)
 function UpdateAuctionButton()

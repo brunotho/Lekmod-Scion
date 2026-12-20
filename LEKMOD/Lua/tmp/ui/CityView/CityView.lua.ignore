@@ -2637,7 +2637,7 @@ Controls.ReturnToMapButton:RegisterCallback( Mouse.eLClick, OnReturnToMapButton)
 
 -------------------------------------------------
 -------------------------------------------------
--- SPECIAL_CITY_STATES: the Clausewitz's Legacy (Berlin) and Liberate buttons live in Lua/LekmodCityButtons.lua
+-- SPECIAL_CITY_STATES: the Clausewitz's Legacy (Berlin) and Liberate buttons live in Lua/ScionCityButtons.lua
 -- since 2026-12-17, so that they also work with EUI's city screen.
 
 function OnRazeButton()

@@ -25,21 +25,21 @@
          The icon is an Image inside the Button: a Button's own Texture is read as a sprite sheet and showed an empty
          frame on mouse-over. Lek Options can hide them (TopBarPanelButtons). -->
     <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="TopTechButton" ToolTip="TXT_KEY_IC_RESEARCH">
-      <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarTech24.dds" />
+      <Image Anchor="C,C" Size="24,24" Texture="ScionTopBarTech24.dds" />
       <ShowOnMouseOver>
-        <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarTechHL24.dds" />
+        <Image Anchor="C,C" Size="24,24" Texture="ScionTopBarTechHL24.dds" />
       </ShowOnMouseOver>
     </Button>
     <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="TopUnitsButton" ToolTip="TXT_KEY_IC_UNIT">
-      <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarUnits24.dds" />
+      <Image Anchor="C,C" Size="24,24" Texture="ScionTopBarUnits24.dds" />
       <ShowOnMouseOver>
-        <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarUnitsHL24.dds" />
+        <Image Anchor="C,C" Size="24,24" Texture="ScionTopBarUnitsHL24.dds" />
       </ShowOnMouseOver>
     </Button>
     <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="TopGPButton" ToolTip="TXT_KEY_IC_GP">
-      <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarGP24.dds" />
+      <Image Anchor="C,C" Size="24,24" Texture="ScionTopBarGP24.dds" />
       <ShowOnMouseOver>
-        <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarGPHL24.dds" />
+        <Image Anchor="C,C" Size="24,24" Texture="ScionTopBarGPHL24.dds" />
       </ShowOnMouseOver>
     </Button>
   

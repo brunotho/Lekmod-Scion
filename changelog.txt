@@ -76,7 +76,7 @@ Patch: 1
 - Changed: a conquered city that can't be liberated becomes a puppet right away, without the choice popup. The popup still comes when the city can be given back to its earlier owner (a City-State or another player)
 - Added: clicking one of your puppets offers Raze next to Annex
 - DLL: CvPlayer::acquireCity puppets in the synced code when bConquest and no liberation target (eLiberatedPlayer); City-State buyouts keep the popup
-- Dev: the puppet popup is Lua/LekmodAnnexCityPopup.lua, included by Lekmod's GenericPopup.lua override (also used with EUI, which has no GenericPopup)
+- Dev: the puppet popup is Lua/ScionAnnexCityPopup.lua, included by Lekmod's GenericPopup.lua override (also used with EUI, which has no GenericPopup)
 
 CITY-STATE FIRST MEETING GOLD (MINOR_CIV_CONTACT_GOLD)
 ------------------------------------------------------
@@ -239,7 +239,7 @@ Patch: 1
 - Dev: the City-State screen's building icons say when the City-State gets the building and whose era City-States follow (CityStateEraText; an Era row was tried and dropped, user 2026-10-28)
 - DLL: SPECIAL_CITY_STATES: MinorCivilizations.LekmodSpecial (IDs 59-66); CvGame::init swaps specials the engine drew for unused regular ones, then draws 1/2/3 into random slots (0/1/2 before SPECS_2026_11_18; the pedia texts said 0, 1 or 2 until 2026-12-17) (CvRandom seeded from the pregame map and sync seeds); CvPlayer::isCityNameValid keeps majors off their names
 - Dev: the map (Lekmap Scion, AssignStartingPlots:PlaceSpecialCityStates) places them first: centre = the land plot whose farthest start is nearest, sites within 80% of that radius, at least 5 tiles from every start, most equally far from the two nearest starts; Lua.log line "### SpecialCS"
-- Dev: star and ability tooltip on the city banner: standard UI only (CityBannerManager, SpecialCityStateKey; texts TXT_KEY_SPECIAL_CS_BANNER_*, headed by the star as font icon [ICON_SPECIAL_CS] (IconFontTextures/IconFontMapping rows at the end of CIV5Units.xml, glyph file LekmodSpecialCityStateStarFontIcon_22.ggxml); star art art_sources/tools/build_cs_special_star.py)
+- Dev: star and ability tooltip on the city banner: standard UI only (CityBannerManager, SpecialCityStateKey; texts TXT_KEY_SPECIAL_CS_BANNER_*, headed by the star as font icon [ICON_SPECIAL_CS] (IconFontTextures/IconFontMapping rows at the end of CIV5Units.xml, glyph file ScionSpecialCityStateStarFontIcon_22.ggxml); star art art_sources/tools/build_cs_special_star.py)
 - Dev: MINOR_CIV_FLORENCE was Ljubljana in game, so Florence is a new City-State (MINOR_CIV_LEKMOD_FLORENCE)
 - Dev: 0, 1 or 2 until 2026-11-18 (user: 1-3)
 
@@ -252,7 +252,7 @@ Patch: 1
 - Now: if several civilizations tie for the highest bid, each of them gets one Great Work and 67% of its bid back
 - Now: everyone else gets 90% of their bid back
 - DLL: CvGame::DoAuctions (after the turn number advances; saved in CvGame, m_aiAuctions), CvGame::PlaceBid via network code -26 (Gold * 4 + auction), CvGame::GiveGreatWork (writing, art or music, whichever has a free slot)
-- Dev: popup Lua/LekmodAuction.lua (own context, both UIs; opens at turn start while an auction runs, again from the City-State screen's button); announcements use the important notification type NOTIFICATION_DIPLOMACY_DECLARATION
+- Dev: popup Lua/ScionAuction.lua (own context, both UIs; opens at turn start while an auction runs, again from the City-State screen's button); announcements use the important notification type NOTIFICATION_DIPLOMACY_DECLARATION
 - Dev: Cambridge's Great Work list showed raw text keys; names are localized now (2026-10-28)
 - Dev: the auction list scrolls when it doesn't fit the screen (several auctions at once pushed the Close button off screen)
 
@@ -284,7 +284,7 @@ Patch: 1
 - Now: the heir, while holding Berlin, can use Clausewitz's Legacy with a button in Berlin's city screen: +25% Combat Strength for melee attacks for 3 turns, with a 20-turn cooldown (the cooldown belongs to the city and keeps running while someone else holds it)
 - Now: it is the same bonus as the Clausewitz's Legacy policy and the Clausewitz Doctrine, so they don't add up in strength, only in turns
 - DLL: CvGame::DoBerlin / UseBerlinLegacy (saved in CvGame, m_aiBerlin), network code -27; the ability adds CvPlayer::ChangeAttackBonusTurns(3)
-- Dev: city screen button BerlinButton (since 2026-12-17 in its own context Lua/LekmodCityButtons.lua over the city screen, so it also works with EUI's) with the round portrait LekmodClausewitz45.dds (art_sources/tools/build_clausewitz_icon.py, gold rim) and the cooldown in its label
+- Dev: city screen button BerlinButton (since 2026-12-17 in its own context Lua/ScionCityButtons.lua over the city screen, so it also works with EUI's) with the round portrait ScionClausewitz45.dds (art_sources/tools/build_clausewitz_icon.py, gold rim) and the cooldown in its label
 
 CAMBRIDGE (NEW) (MINOR_CIV_LEKMOD_CAMBRIDGE)
 --------------------------------------------
@@ -346,7 +346,7 @@ Patch: 1
 - Added: the button is greyed out while a military unit of a civilization you are at war with is within 4 tiles of the city, so a City-State can't be handed back just before an attacker takes it
 - DLL: LIBERATE_THREAT_RANGE 4, CvCity::IsUnderThreat (visible combat units of major civs at war; Lua City:IsUnderThreat); CvDllNetMessageHandler::ResponseLiberatePlayer refuses it for cities held since an earlier turn (the choice right after a capture is unaffected) (user, 2026-12-18)
 - DLL: CvPlayer::DoLiberatePlayer detects self-liberation (the City-State was conquered by the liberator or its team) and passes it to CvMinorCivAI::DoLiberationByMajor, which then skips the liberator's Influence; the button sends the existing liberate message
-- Dev: since 2026-12-17 in Lua/LekmodCityButtons.lua (its own context over the city screen, also with EUI's), before in CityView; two clicks to confirm; the confirmation resets when the city screen opens or closes and at turn start (user, 2026-10-28: it stayed armed)
+- Dev: since 2026-12-17 in Lua/ScionCityButtons.lua (its own context over the city screen, also with EUI's), before in CityView; two clicks to confirm; the confirmation resets when the city screen opens or closes and at turn start (user, 2026-10-28: it stayed armed)
 
 MARITIME CITY-STATES (BUILDING_APPLETREE)
 ------------------------------------------------
@@ -442,7 +442,7 @@ Tags: ui
 - Dev: the update check in the main menu reads Lekmod Scion's own version list
 - Dev: 2026-12-18 (user: "click to download" did nothing): the click only worked with a Google Drive file id in the version list (upstream's installer); without one it now opens the website's install page (LekmodVersion.DOWNLOAD_PAGE_URL)
 - Dev: Multiplayer > New Game picks the Lekmap Scion Fractal Pangaea map; older Lekmap versions are not picked
-- Dev: Lekmod_version.lua LOCAL_VERSION v1.0.0; version list LekmodInstaller/github_setup/scion_versions.json on branch dev of brunotho/Lekmod-Scion (upstream's versions.json untouched); GitHub repos renamed to Lekmod-Scion and lekmap-rosebranch
+- Dev: Scion_version.lua LOCAL_VERSION v1.0.0; version list LekmodInstaller/github_setup/scion_versions.json on branch dev of brunotho/Lekmod-Scion (upstream's versions.json untouched); GitHub repos renamed to Lekmod-Scion and lekmap-rosebranch
 - Dev: the name was Lekmod/Lekmap Rosebranch from 2026-10-17 and became Scion on 2026-10-18 (repos renamed to Lekmod-Scion and lekmap-scion; release v1.0.0 re-published as Scion). LekmodInstaller/github_setup/rosebranch_versions.json stays in sync with scion_versions.json for copies downloaded as Rosebranch
 
 ALTITUDE TRAINING (PROMOTION_ALTITUDE_TRAINING)
@@ -1024,7 +1024,7 @@ Tags: ui
 Patch: 1
 - Changed: with the interface mod EUI (Enhanced User Interface) installed, ui_check.bat leaves EUI its own screens; Scion's additions to those screens are then missing, while the trade screen, the City-State screen, the policy screen, the city screen's Lekmod buttons and Scion Options (with EUI's own settings) stay Scion's. EUI is not supported: it isn't tested with the mod
 - Dev: ProposalChartPopup is loaded by InGame.lua instead of NotificationPanel.xml, which EUI replaces (2026-12-17); it hides itself at load (the first test build showed it, unclickable, at game start)
-- Dev: 2026-12-17 (user: EUI back, unsupported; players dislike losing their UI more than missing our pieces): ui_check.bat finds an EUI folder (DLC\UI_bc1*) and routes every copy through :ui, which skips a screen when EUI has a .lua or .xml of its name (without _small), except LEKKEEP (TradeLogic, SimpleDiploTrade, DiploTrade, CityStateDiploPopup, OptionsMenu, SocialPolicyPopup: scrollable tenet levels, FrontEnd); with EUI 1.28 56 of our 141 files step aside (sandbox run, not yet seen in game). Moved out so they work with EUI: Berlin/Liberate buttons (Lua/LekmodCityButtons.lua, loaded by InGame), the City-State nemesis/war texts (Lua/LekmodCityStateHelper.lua). Lost with EUI: our banner/city screen/top bar/unit panel/notification/minimap pieces, chat emotes and mute (DiploCorner), dismiss-all, the pending-pick note; the auction popup still opens itself. The stale Override/CityStateDiploPopup.xml (upstream leftover) was removed. Before (2026-11-26..12-17): ui_check.bat no longer looked for EUI and always installed the standard screens (Lua/tmp/eui removed). Lekmod Scion's package loads with priority 300, EUI's BNW package with 250, so a file of the same name is ours; 14 base-game screens that EUI replaces and we didn't override are shipped as plain copies (Lua/tmp/ui/BaseGame: TopPanel.xml, WorldView.xml, DiploTrade.lua, PlotHelpManager, LeaderHeadRoot, ...). EUI's own files (EUI_context, EUI_utilities, ...) are only loaded by EUI screens that are now ours, so none of them runs. Only 3 EUI images share a name with base images (Blank.dds, MarcPips)
+- Dev: 2026-12-17 (user: EUI back, unsupported; players dislike losing their UI more than missing our pieces): ui_check.bat finds an EUI folder (DLC\UI_bc1*) and routes every copy through :ui, which skips a screen when EUI has a .lua or .xml of its name (without _small), except LEKKEEP (TradeLogic, SimpleDiploTrade, DiploTrade, CityStateDiploPopup, OptionsMenu, SocialPolicyPopup: scrollable tenet levels, FrontEnd); with EUI 1.28 56 of our 141 files step aside (sandbox run, not yet seen in game). Moved out so they work with EUI: Berlin/Liberate buttons (Lua/ScionCityButtons.lua, loaded by InGame), the City-State nemesis/war texts (Lua/ScionCityStateHelper.lua). Lost with EUI: our banner/city screen/top bar/unit panel/notification/minimap pieces, chat emotes and mute (DiploCorner), dismiss-all, the pending-pick note; the auction popup still opens itself. The stale Override/CityStateDiploPopup.xml (upstream leftover) was removed. Before (2026-11-26..12-17): ui_check.bat no longer looked for EUI and always installed the standard screens (Lua/tmp/eui removed). Lekmod Scion's package loads with priority 300, EUI's BNW package with 250, so a file of the same name is ours; 14 base-game screens that EUI replaces and we didn't override are shipped as plain copies (Lua/tmp/ui/BaseGame: TopPanel.xml, WorldView.xml, DiploTrade.lua, PlotHelpManager, LeaderHeadRoot, ...). EUI's own files (EUI_context, EUI_utilities, ...) are only loaded by EUI screens that are now ours, so none of them runs. Only 3 EUI images share a name with base images (Blank.dds, MarcPips)
 - Note: LekmodInstaller (upstream's installer program, not used by our install page) still has its EUI option; it is not maintained
 
 INTERFACE ADDITIONS
@@ -1037,7 +1037,7 @@ Patch: 1
 - Added: hovering Science in the top bar shows the current research first: what is stored and needed, how much is left over when it is done and how much is short to finish one turn sooner, like the growth and production numbers on city banners
 - Added: hovering a player in the multiplayer player list shows the same summary of their civilization as their city banners (also for yourself); clicking another player opens a trade with them; in online games the pings always show, and a Scion Options setting or Ctrl+1 hides them
 - Changed: the multiplayer player list is narrower
-- Dev: New specs 2026-12-13 (user, from chat; EUI's leader icons were dropped for the player list): settings UiBannerFocus (CityBannerManager UpdateFocusIcon), UiTopBarTurns (TopPanel TopTurnsText; the prophet turns only while the Faith tooltip offers one: pantheon founded, a religion left or founded, before the Industrial Era; turns to the minimum Faith), UiResearchTurns (first an override of TechPanel.lua for the top-left hover; 2026-12-17 (user: too much detail there; EUI shows it in the top bar's Science tooltip) moved to TopPanel ResearchProgressText, the TechPanel override is gone; overflow counts as stored), UiPlayerList (MPList HookPlayerEntry; the summary moved to Lua/LekmodCivSummary.lua, included by both screens; with the setting off a row click still toggled the pings (since New Specs 2026-12-18 a click never does: the left-end toggle area is gone, the whole row opens the trade, pings show by default; UiHidePings, Ctrl+1 in InGame.lua, LuaEvents.PingsChanged); the row narrowed (user: wider than needed after the score column went): margins 4/6, host 18, connection 26, name 120 (were 10/10, 24, 32, 140); top bar turns as "(+3 | 2 turns)" (user; ", 2 turns" looked bad))
+- Dev: New specs 2026-12-13 (user, from chat; EUI's leader icons were dropped for the player list): settings UiBannerFocus (CityBannerManager UpdateFocusIcon), UiTopBarTurns (TopPanel TopTurnsText; the prophet turns only while the Faith tooltip offers one: pantheon founded, a religion left or founded, before the Industrial Era; turns to the minimum Faith), UiResearchTurns (first an override of TechPanel.lua for the top-left hover; 2026-12-17 (user: too much detail there; EUI shows it in the top bar's Science tooltip) moved to TopPanel ResearchProgressText, the TechPanel override is gone; overflow counts as stored), UiPlayerList (MPList HookPlayerEntry; the summary moved to Lua/ScionCivSummary.lua, included by both screens; with the setting off a row click still toggled the pings (since New Specs 2026-12-18 a click never does: the left-end toggle area is gone, the whole row opens the trade, pings show by default; UiHidePings, Ctrl+1 in InGame.lua, LuaEvents.PingsChanged); the row narrowed (user: wider than needed after the score column went): margins 4/6, host 18, connection 26, name 120 (were 10/10, 24, 32, 140); top bar turns as "(+3 | 2 turns)" (user; ", 2 turns" looked bad))
 - Added: hovering another civilization's city banner shows the strategic and luxury resources on the city's tiles (green: connected, red: not) and a summary of that civilization: era, number of technologies, policies per branch, population, Happiness (once it has an ideology), cities, World Wonders by name, Gold and Gold per turn
 - Added: the city screen lists specialist buildings grouped by specialist (Engineer, Merchant, Scientist, Writer, Artist, Musician), then by name; a slot's tooltip shows what the specialist adds after the city's modifiers
 - Added: each building in the city screen shows what it adds to the city's yields (part of the "City screen: specialists" setting)
@@ -1090,9 +1090,9 @@ Patch: 1
 - DLL: PROMOTION_TEMPLATES: CvPlayer m_aiPromoTemplates (saved; per combat type 2 slots x 4 promotions + Auto flag), Lekmod*PromotionTemplate*; Auto applied in CvCity::CreateUnit (trained and bought, after the policy promotions) and CvMinorCivAI::DoSpawnUnit (after the gift's experience); network -30 sets one entry, -31/-32 apply slot 1/2 to a unit; Lua Player:GetPromotionTemplate(combat, slot)
 - DLL: 2026-12-04 (user): one Auto toggle per unit type (slot 1's Auto field); CvPlayer m_aiPromoTemplateCities2 (saved: IDs of the cities on template 2), LekmodGet/SetCityPromotionTemplate, network -35 (city ID x 2 + slot), Lua Player:GetCityPromotionTemplate; 2026-12-07 (user, Specs to Refine): per city and unit type, (city, combat) pairs after a -2 marker in the save (older saves: each city for every type), network -35 = (city x 64 + combat) x 2 + slot, Lua GetCityPromotionTemplate(city, combat); CreateUnit passes its city, City-State gifts use the nearest non-puppet city
 - Dev: the type list uses short names without "Units" (Recon, Mounted Ranged, Paratrooper; own texts, the game's class names elsewhere are unchanged)
-- Dev: the cities sit in their own frame touching the panel (two areas without headings, oldest city first; one line continues the panel's line between the templates); dragged with one Slider per column over both areas (IsTrackingLeftMouseButton + MouseEnter, as EUI's production queue; a Slider keeps its XML width, so one wide slider took drags only in the first two columns); plates sit on the frame's own background, underlined like the in-game menu (LekmodBar116x2.dds); names shrink to 14 pt, then are cut; at most 8 rows per area. The first try (plates floating outside the rows' bounds) got no mouse input (user, 2026-12-04)
+- Dev: the cities sit in their own frame touching the panel (two areas without headings, oldest city first; one line continues the panel's line between the templates); dragged with one Slider per column over both areas (IsTrackingLeftMouseButton + MouseEnter, as EUI's production queue; a Slider keeps its XML width, so one wide slider took drags only in the first two columns); plates sit on the frame's own background, underlined like the in-game menu (ScionBar116x2.dds); names shrink to 14 pt, then are cut; at most 8 rows per area. The first try (plates floating outside the rows' bounds) got no mouse input (user, 2026-12-04)
 - Dev: after Shift+1/2 or a click the panel checks every frame (up to 3 s) until the promotions arrived with the network message, then closes like after picking by hand (user, 2026-11-05)
-- Dev: Lua/LekmodPromotionTemplates.lua/.xml (own context, both UIs, loaded by InGame.lua; Shift+T and Shift+1/2 in its own input handler; option PromoTemplatesShown with a MiniMapPanel checkbox); storage Modding.OpenUserData("LekmodPromotionTemplates"); the UI sends only entries that differ from the game's copy (at load, on change, before a click; never after the turn was ended), so Auto costs no network traffic per unit
+- Dev: Lua/ScionPromotionTemplates.lua/.xml (own context, both UIs, loaded by InGame.lua; Shift+T and Shift+1/2 in its own input handler; option PromoTemplatesShown with a MiniMapPanel checkbox); storage Modding.OpenUserData("ScionPromotionTemplates"); the UI sends only entries that differ from the game's copy (at load, on change, before a click; never after the turn was ended), so Auto costs no network traffic per unit
 - Dev: 2026-11-29: the panel read UnitPromotions columns Lekmod doesn't have (PromotionPrereq, PromotionPrereqOr1-9; the "one of" prerequisites are in UnitPromotions_PromotionPrereqOrs), which wrote a "Cannot find key" line to Lua.log on every read (4,380 in one test session); those reads are gone, the result is the same
 
 CIVILOPEDIA: REQUIRED PROMOTIONS
@@ -1108,7 +1108,7 @@ Tags: ui
 Weight: minor
 Patch: 1
 - Added: a Great Scientist you keep shows a red "-N Science" over its tile at the start of your turn when its Science bonus drops
-- Dev: Lua/LekmodScientistDecay.lua (loaded by InGame) compares each Great Scientist's GetDiscoverAmount with the last turn; local only, nothing sent over the network
+- Dev: Lua/ScionScientistDecay.lua (loaded by InGame) compares each Great Scientist's GetDiscoverAmount with the last turn; local only, nothing sent over the network
 
 BUILDING LIMITS PER EMPIRE (MaxPlayerInstances)
 -----------------------------------------------
@@ -1176,7 +1176,7 @@ Tags: ui
 Weight: minor
 Patch: 1
 - Added: big announcements also appear for a few seconds as a banner at the top of the screen: events of City-States with unique abilities, world wonders other civilizations complete, and declarations of war (click it to close it; the notification stays)
-- Dev: Lua/LekmodAnnouncementBanner.lua/.xml (own context, loaded by InGame.lua); special City-State notifications carry iExtraGameData ANNOUNCEMENT_BANNER_MARKER (4242, CvGame::AuctionNotify); 5 seconds each with a 0.6 s fade, queued; notifications rebroadcast while loading are skipped (ready after LoadScreenClose); text only with a dark outline, no frame (user, 2026-10-28)
+- Dev: Lua/ScionAnnouncementBanner.lua/.xml (own context, loaded by InGame.lua); special City-State notifications carry iExtraGameData ANNOUNCEMENT_BANNER_MARKER (4242, CvGame::AuctionNotify); 5 seconds each with a 0.6 s fade, queued; notifications rebroadcast while loading are skipped (ready after LoadScreenClose); text only with a dark outline, no frame (user, 2026-10-28)
 
 DISMISS ALL NOTIFICATIONS
 -------------------------
@@ -1537,7 +1537,7 @@ Patch: 1
 - Note: Concepts IDs 505-518 (CONCEPT_CS_*); base concept 322 (CONCEPT_CITY_STATE_INFLUENCE_LEVELS_PERMANENT_WAR) and its 3 related-concept rows deleted, chained by InsertAfter after CONCEPT_CITY_STATE_SPREAD_RELIGION. The Civilopedia has no clickable links between game concepts (the related-articles box is unused in the base UI), so the pages sit directly below the overview instead
 - Changed: the Civilopedia opens on a start page, the "Scion" tab (no Home tab), with three links that open in the Steam overlay: the No Quitters rules, the changelog and the bug report form
 - Added: the last Civilopedia tab, "Bug", opens the website's Report a bug form in the Steam overlay: pick Bug or Feedback, write what happened, send (no account needed)
-- Dev: New Specs 28 (user, 2026-12-12): website/templates/report.html.erb posts to Web3Forms (key Helpers::WEB3FORMS_KEY in website/build.rb, still a placeholder until the user makes the account; the form says it isn't connected while the key ends in HERE); tab ReportBugTab with LekmodPediaTabBug.dds (art_sources/civilopedia/bug_silver_letters_v1.png)
+- Dev: New Specs 28 (user, 2026-12-12): website/templates/report.html.erb posts to Web3Forms (key Helpers::WEB3FORMS_KEY in website/build.rb, still a placeholder until the user makes the account; the form says it isn't connected while the key ends in HERE); tab ReportBugTab with ScionPediaTabBug.dds (art_sources/civilopedia/bug_silver_letters_v1.png)
 - Dev: 2026-11-30 (user): the Essentials home page and tools/sync_pedia_essentials.py are gone; CategoryHomePage redirects to the NQ tab
 - Dev: texts generated from website/data/essentials.txt by tools/sync_pedia_essentials.py (rerun after every edit); 2026-10-23: the page is titled "Changelog Essentials <version>" (newest released version in changelog.txt), section headers in the website's accent colour (COLOR_ACCENT, Colors ID 383) and the largest font (EssentialsInstance), no base-game help box
 - Changed: the Policies tab lists each ideology's tenets by tier
@@ -3536,7 +3536,7 @@ Patch: 1
 - Now: the top panel warns while a pick is waiting
 - Now: while your yields would freeze at the end of the turn (a policy, belief, free technology or free Great Person waiting), a note at the bottom of the screen (above the turn timer and the streamer panel) says what is waiting (click it to choose); in the last 30 seconds of a timed turn it pulses and turns red
 - Now: once nothing else needs your attention, the end turn button reads "Next turn (no yields)"; a click (or Enter) splits it into "Proceed (no yields)" and "Back", so ending such a turn takes a second click. When the turn timer runs out, the turn ends as before
-- Dev: user, 2026-12-13 (players clicked through the button out of habit): IsFreezeEndTurn / ShowFreezeConfirm in ActionInfoPanel, Enter via LuaEvents.EndTurnKey from InGame.lua; first a box above the button, which covered the notifications that need solving (user), now the button itself splits; Proceed takes clicks only after 0.6 s (a double click can't end the turn): a light fill sweeps across it meanwhile, an early click flashes the fill, and the button glows once when ready (user asked for feedback); the note sat on the multiplayer turn timer (both bottom centre): it now goes to at least FREEZE_ABOVE_TIMER_Y (the timer ring's top measured ~202 px above the bottom in a 1920x1200 screenshot) while MPTurnPanel shows the timer; the red layer's strength follows the seconds left (getEndTurnTimerLength, this machine's clock); it covers the whole note and the black box fades under it (first an inset red layer on the black, user: black poked out around the red); the red layer is a red copy of GridBlack8 (LekmodGrid9Red8.dds, art_sources/tools/build_red_frame.py) so it has the same rounded, shaded shape (a plain Box was flat); it pulses in step with the text (one speed, restarted together; two pulses out of step looked odd, user) over the black box, which stays solid. The multiplayer "auto end turn" option still ends such a turn without the box (the engine ends it, no Lua sees it)
+- Dev: user, 2026-12-13 (players clicked through the button out of habit): IsFreezeEndTurn / ShowFreezeConfirm in ActionInfoPanel, Enter via LuaEvents.EndTurnKey from InGame.lua; first a box above the button, which covered the notifications that need solving (user), now the button itself splits; Proceed takes clicks only after 0.6 s (a double click can't end the turn): a light fill sweeps across it meanwhile, an early click flashes the fill, and the button glows once when ready (user asked for feedback); the note sat on the multiplayer turn timer (both bottom centre): it now goes to at least FREEZE_ABOVE_TIMER_Y (the timer ring's top measured ~202 px above the bottom in a 1920x1200 screenshot) while MPTurnPanel shows the timer; the red layer's strength follows the seconds left (getEndTurnTimerLength, this machine's clock); it covers the whole note and the black box fades under it (first an inset red layer on the black, user: black poked out around the red); the red layer is a red copy of GridBlack8 (ScionGrid9Red8.dds, art_sources/tools/build_red_frame.py) so it has the same rounded, shaded shape (a plain Box was flat); it pulses in step with the text (one speed, restarted together; two pulses out of step looked odd, user) over the black box, which stays solid. The multiplayer "auto end turn" option still ends such a turn without the box (the engine ends it, no Lua sees it)
 - Dev: 2026-11-29 first version: a pulsing red line below the top bar and "Yields freeze!" in red on the button (user: too loud, looked off)
 - Now: the "choose an ideology" prompt appears as soon as you can choose one, also in the middle of a turn (e.g. after buying your third Factory)
 - DLL: POLICY_PICK_FREEZE (human players only); Lua Player:LekmodIsPolicyPickPending(); POLICY_FREEZE_LATE_GRACE (the owner's machine checks its turn timer in CvPlayer::TestLatePickGrace and sends network code -33 for policies, -34 for beliefs, so all machines agree)
@@ -4042,7 +4042,7 @@ Patch: 3
 - Reworked: BUILDING_MUGHALS_CARAVANSARY
   | costs 67[NEWLINE]Replaces the Caravansary. Costs more; available with Currency (instead of Horseback Riding).[NEWLINE][NEWLINE]Like the Caravansary:[NEWLINE]Land trade routes from this city reach 50% farther and give +2 [ICON_GOLD] Gold when they go to another civilization.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_GOLD] Gold (instead of +2).[NEWLINE]With a garrison: +3 [ICON_CULTURE] Culture, and the garrison costs no [ICON_GOLD] Gold maintenance.[NEWLINE]From the Renaissance Era the Culture needs no garrison.
 - DLL: Building_ConditionalYields (BordersForeignTerritory, BordersForeignCityOtherReligion), Traits.ExcessHappinessGAModifier
-- Dev: per-city dummy building 288 (class 191); the old UA's Lua (Lekmod_mughals.lua) is switched off
+- Dev: per-city dummy building 288 (class 191); the old UA's Lua (Scion_mughals.lua) is switched off
 
 MOORS (CIVILIZATION_MOORS)
 --------------------------
@@ -4486,7 +4486,7 @@ Patch: 3
 - DLL: Traits.LekmodFirstPledgeAnchor; saved player field m_iFirstPledgeMinor
 - DLL: Building_PlotYields (CityAdjacent conditions), Buildings.PrereqTechOr (alternative tech)
 - Dev: (development step, covered by the line or tooltip above) the tiles Tonga's ability reveals at the start show at once; before, the fog stayed until you selected a unit
-- Dev: Lekmod_tonga.lua calls Map.UpdateDeferredFog() after the reveal (SetRevealed only queues the fog redraw)
+- Dev: Scion_tonga.lua calls Map.UpdateDeferredFog() after the reveal (SetRevealed only queues the fog redraw)
 
 TUNISIA (CIVILIZATION_TUNISIA)
 ------------------------------
@@ -4528,7 +4528,7 @@ Patch: 3
   | costs 60[NEWLINE]Replaces the Caravansary. Available with the Wheel (instead of Horseback Riding).[NEWLINE][NEWLINE]Like the Caravansary:[NEWLINE]+2 [ICON_GOLD] Gold.[NEWLINE]Land trade routes from this city reach 50% farther and give +2 [ICON_GOLD] Gold when they go to another civilization.[NEWLINE][NEWLINE]In addition:[NEWLINE]+2 [ICON_FOOD] Food if the city is connected to the [ICON_CAPITAL] Capital.[NEWLINE]+4 [ICON_CULTURE] Culture while a Caravan's route ends here.[NEWLINE]+4 [ICON_GOLD] Gold while a Cargo Ship's route ends here.
 - Reworked: UNIT_MC_OMANI_BAGHLAH
   | 7 Strength · 9 Ranged Strength (range 2) · 4 Movement · costs 32[NEWLINE]Replaces the Galley. Stronger and faster.[NEWLINE]Starts with Troopship (embarked units on its tile sail with it), Supply Ship (adjacent naval units can heal outside friendly territory) and Coastal Raider I (+25% [ICON_STRENGTH] Combat Strength when attacking cities).
-- DLL: Trait_BuildingClassOverrides, Trait_FreeUnits; the old UB Lua (Lekmod_oman.lua) is switched off
+- DLL: Trait_BuildingClassOverrides, Trait_FreeUnits; the old UB Lua (Scion_oman.lua) is switched off
 
 SWEDEN (CIVILIZATION_SWEDEN)
 ----------------------------
@@ -4609,7 +4609,7 @@ Patch: 3
 - Reworked: BUILDING_DANCE_HALL
   | costs 100 · 1 Gold maintenance[NEWLINE]Replaces the Opera House. Costs less.[NEWLINE][NEWLINE]Like the Opera House:[NEWLINE]1 [ICON_GREAT_WORK] Great Work slot.[NEWLINE]Great Works in this city yield +1 [ICON_TOURISM] Tourism.[NEWLINE]City must have an [ICON_BUILDING_AMPHITHEATER] Amphitheater.[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_CULTURE] Culture (instead of +2).[NEWLINE]Its Great Work slot filled: +20% [ICON_TOURISM] Tourism in this city.[NEWLINE]Units trained in this city start with +15 XP.
 - DLL: Buildings.GreatWorkFilledTourismModifier
-- DLL: Traits.UnhappinessCap; old UA Lua (Lekmod_cuba.lua) no longer registered
+- DLL: Traits.UnhappinessCap; old UA Lua (Scion_cuba.lua) no longer registered
 - Dev: (user, 2026-12-12) the ideology pressure part is gone in every patch (patches 1-2: patches/data_upto2_cuba.xml and split_texts.py); the UA text above updates with the next release
 - DLL: CvCity::addResourceLocally never places a resource on a city tile, stays within 3 tiles and prefers a fitting tile next to the city (POST_CHANGES); also used for relocated hidden resources
 
@@ -4928,7 +4928,7 @@ Tags: ui, combat
 Weight: minor
 Patch: 1
 - Added: when one of your units dies attacking in melee, you hear the sound of a wonder finished by another civilization
-- DLL: GameEvents.MeleeAttackerDied(owner, unit type) from ResolveMeleeCombat and ResolveCityMeleeCombat; Lua/LekmodCombatSounds.lua (loaded by InGame.lua) plays AS2D_INTERFACE_OTHER_CIV_WONDER for the active player only
+- DLL: GameEvents.MeleeAttackerDied(owner, unit type) from ResolveMeleeCombat and ResolveCityMeleeCombat; Lua/ScionCombatSounds.lua (loaded by InGame.lua) plays AS2D_INTERFACE_OTHER_CIV_WONDER for the active player only
 
 FORTIFY BUTTON (MISSION_FORTIFY)
 --------------------------------
@@ -4997,7 +4997,7 @@ Patch: 1
 - Dev: 2026-12-02 (screenshot, 0.2.3, large interface): the large unit portrait still covered the worker build panel's buttons; the large layout's panel is back at the base game's place (x 200; moved to 90 on 2026-10-18 for the small interface only, which keeps 72)
 - Dev: key clashes (user, 2026-12-17, after a Tab binding clashed in a multiplayer game): MarkHotkeyConflicts in OptionsMenu; keys shared by default between unit actions stay unmarked (by design only one applies), g_FixedKeys lists the keys InGame.lua and DiploCorner handle in Lua; first the key text itself turned red, then (user 2026-12-18: too loud, many keys are shared on purpose) the text stays white and ConflictMark, a 4x14 red bar at the key box's right end, shows instead
 - Dev: hotkey list tidy-up (user, 2026-12-18): OptionsMenu g_HotkeyRemoved / g_HotkeyObscure / g_HotkeyNames (the base text keys are missing in every language file, Civ IV leftovers); builds grouped by their localized name, copies hidden and kept in step by HotkeyUpdateTwins (on confirm, reset and when the list is built); promotions: CannotBeChosen 0 and a UnitPromotions_UnitCombats row (was: not ABILITY_ATLAS, which let 11 unpickable ones through, e.g. Anti Gunpowder (33))
-- Dev: 2026-12-18 (user): the Lekmod preset button sits right above Reset All instead of next to it; the move range (Lua/LekmodMoveRange.lua) blinked out for a moment on each right-click move and stayed hidden after a right-click on the unit itself (WorldView's ClearAllHighlights): ClearAllHighlights now calls LuaEvents.MoveRangeRedraw, which redraws at once, so the old range shows until the new one replaces it. Reset All has a tooltip: the game's default keys, not the preset
+- Dev: 2026-12-18 (user): the Lekmod preset button sits right above Reset All instead of next to it; the move range (Lua/ScionMoveRange.lua) blinked out for a moment on each right-click move and stayed hidden after a right-click on the unit itself (WorldView's ClearAllHighlights): ClearAllHighlights now calls LuaEvents.MoveRangeRedraw, which redraws at once, so the old range shows until the new one replaces it. Reset All has a tooltip: the game's default keys, not the preset
 - Dev: keyboard layout option KeyboardLayout (0/1/2), LayoutKey in UnitPanel (button labels and the action tooltip) and MiniMapPanel (option labels); Lua key handlers get layout-aware key codes and need no mapping; the Options hotkey manager is not mapped (user, 2026-11-05)
 
 MULTIPLAYER LOBBY: CIVILIZATION INFO
@@ -5006,7 +5006,7 @@ Tags: ui
 Patch: 1
 - Changed: hovering a civilization in the lobby shows its ability, unique items and start bias in a side panel
 - Changed: the draft settings now start at 1 coastal and 2 inland civilizations per pool (the host can change them)
-- Dev: Lekmod_staging_draft.lua Draft_SetCivHoverHelp / Draft_ShowCivInfoPanel (width and position from the space left of MainGrid, 260-420 px); StagingRoom.xml CivInfoPanel (standard UI)
+- Dev: Scion_staging_draft.lua Draft_SetCivHoverHelp / Draft_ShowCivInfoPanel (width and position from the space left of MainGrid, 260-420 px); StagingRoom.xml CivInfoPanel (standard UI)
 
 UNIQUE BUILDING MAINTENANCE (NEW) (GoldMaintenance)
 ---------------------------------------------------
@@ -5054,9 +5054,10 @@ Tags: ui
 Weight: minor
 Patch: 1
 - Changed: Multiplayer goes straight to New Game (an online lobby with the Tournament settings) and Load Game; the other multiplayer modes are under Main Menu > Other
-- Note: the map is Lekmap Scion's Fractal Pangaea, found by its file name (LekmapScion_FractalPangaea.lua); without it the game's default map stays
+- Note: the map is Lekmap Scion's Fractal Pangaea, found by its file name (ScionPangaea.lua); without it the game's default map stays
 - Dev: Lua/tmp/ui/FrontEnd/MultiplayerSelect.lua/.xml (copies of the base files, both UIs via ui_check.bat): ShowSimpleMenu, FindDefaultMapScript, NewGameClick (Matchmaking.HostInternetGame like the setup screen's Host button), LoadMenu child context LekmodLoadGameScreen (DeferLoad, so it starts as a network game); Lekmod's own OtherMenu.lua/.xml (both UIs) fires LuaEvents.OpenMultiplayerOtherModes
 - Dev: 2026-11-26: Load Game in the streamlined menu never loaded a multiplayer save (back to the menu). The load screen is a child of the Multiplayer menu, so closing it after starting the host showed that menu again, whose show handler (copied from the base game) runs Modding.ActivateDLC() and PreGame.Reset() and wiped the load. The reset is now skipped while a load file is set (found with LEKLOAD prints; the base path under Other has the setup screen as parent and worked)
-- Changed: the main menu is one row of buttons along the bottom of the screen, with the logo at the top (centred, also in the menus behind it, so it no longer jumps) (layout from the Snowve mod): Single Player, New Multiplayer, Load Multiplayer, Options, Mods, Other, Exit; New Multiplayer and Load Multiplayer open the online lobby or the save list in one click; a Changelog link next to the version line at the bottom opens the website's changelog; DLC, Discord and GitHub moved under Other
-- Dev: 2026-11-28 (New Specs 21): MainMenu.xml rebuilt after Snowve's (permission collected), own gradient LekmodMainMenuDarken.dds (art_sources/tools/build_menu_darken.py); the buttons fire LuaEvents.MainMenuMultiplayer, MultiplayerSelect opens itself and runs NewGameClick / LekmodLoadGameClick after its show handler's reset; MultiplayerButton is kept hidden
+- Changed: the main menu is one row of buttons along the bottom of the screen, with the logo at the top (centred, also in the menus behind it, so it no longer jumps) (layout from the Snowve mod): Single Player, New Multiplayer, Load Multiplayer, Options, Mods, Other, Exit; New Multiplayer and Load Multiplayer open the online lobby or the save list in one click; a Changelog link next to the version line at the bottom opens the website's changelog; DLC moved under Other
+- Removed: the Discord and GitHub buttons (they led to the LEKMOD server and repository)
+- Dev: 2026-11-28 (New Specs 21): MainMenu.xml rebuilt after Snowve's (permission collected), own gradient ScionMainMenuDarken.dds (art_sources/tools/build_menu_darken.py); the buttons fire LuaEvents.MainMenuMultiplayer, MultiplayerSelect opens itself and runs NewGameClick / LekmodLoadGameClick after its show handler's reset; MultiplayerButton is kept hidden
 - Dev: Other lost Latest News and Leaderboard (dead online services) to make room; its buttons are 42 px tall like the main menu's

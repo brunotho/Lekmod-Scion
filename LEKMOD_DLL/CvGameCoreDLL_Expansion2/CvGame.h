@@ -467,7 +467,7 @@ public:
 	enum AuctionField { LAF_STATE, LAF_MINOR, LAF_OPEN_TURN, LAF_WINNER, LAF_END_TURN, LAF_BIDS, LAF_INFLUENCE = LAF_BIDS + MAX_MAJOR_CIVS, AUCTION_STRIDE = LAF_INFLUENCE + MAX_MAJOR_CIVS };
 	enum AuctionState { LAS_NONE, LAS_OPEN, LAS_DONE };
 	std::vector<int> m_aiAuctions;
-	int& LekmodAuction(int iAuction, int iField);
+	int& ScionAuction(int iAuction, int iField);
 	static int AuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirstEra, EraTypes& eLastEra);
 	void DoAuctions();
 	bool PlaceBid(PlayerTypes ePlayer, int iAuction, int iGold);

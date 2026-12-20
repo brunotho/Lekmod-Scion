@@ -3,9 +3,9 @@
 ## Renamed 2026-10-18: Lekmap Scion (was Lekmap Rosebranch from 2026-10-17)
 - User decision: the mod is now **Lekmod Scion**, the map **Lekmap Scion**, both numbered from **1.0.0**
   (repos `brunotho/Lekmod-Scion`, `brunotho/lekmap-scion`; the Rosebranch v1.0.0 releases were re-published as Scion)
-  (map 1.0.0 = 6.0.6 + the dev changes since). Lobby leaves: `LekmapScion_FractalPangaea.lua`,
+  (map 1.0.0 = 6.0.6 + the dev changes since). Lobby leaves: `ScionPangaea.lua`,
   `LekmapScion_EquatorRing.lua` (were `LekmapPangaeaFractal.lua`, `Lekmap_EquatorRing.lua`).
-- The mod's Multiplayer > New Game picks the map by the file name `LekmapScion_FractalPangaea.lua` only:
+- The mod's Multiplayer > New Game picks the map by the file name `ScionPangaea.lua` only:
   keep that name. Bump the version in VERSION, README and the map name (`Name =` in the leaf) together.
 - The map name is only `Lekmap Scion 1.0.0` (the lobby drop-down cut off longer names). Equator Ring is parked as
   `unused/LekmapScion_EquatorRing.lua.off` (not fleshed out; user 2026-10-17); its Lekmap_*_EquatorRing support files stay.
@@ -74,7 +74,7 @@
 
 ## Resuming test work
 1. Work on `dev` (`git checkout dev`); commit locally, push only when the user asks. This folder is the game's live copy, so the checked-out branch is what loads.
-2. Set `_lek_mapgen_logs = true` in `LekmapScion_FractalPangaea.lua` and `LekmapScion_EquatorRing.lua`.
+2. Set `_lek_mapgen_logs = true` in `ScionPangaea.lua` and `LekmapScion_EquatorRing.lua`.
 3. To look at the central volcano, temporarily raise `CENTRAL_VOLCANO_CHANCE` (release value 5).
 4. User tests by rolling Small maps with default settings (mostly Fractal Pangaea) and reports tile coordinates.
    Answer from `Logs/LekmapIslandMap.log` (always the map currently open; check its timestamp — a release build
@@ -94,8 +94,8 @@
   Unbuilt idea: no islands in narrow straits (except connectors).
 
 ## Island system in one paragraph
-Engine `Lekmap_IslandEngine.lua`, per-map policies `Lekmap_Islands_FractalPangaea.lua` / `_EquatorRing.lua`,
-placers `XX_island_*.lua` (catalog `Lekmap_IslandCatalog.lua`, includes in `3_PangaeaIslands.lua`; commented-out
+Engine `ScionMap_IslandEngine.lua`, per-map policies `ScionMap_Islands_FractalPangaea.lua` / `_EquatorRing.lua`,
+placers `XX_island_*.lua` (catalog `ScionMap_IslandCatalog.lua`, includes in `3_PangaeaIslands.lua`; commented-out
 includes are parked ideas). Rules: every island keeps exactly one water tile to the mainland
 (`maxMainlandGap = 2`; `mainlandGapByType` lets splinteredCliffs / shatteredRing / volcanicRing sit one further
 out; hotspotTrail exempt), 2 water tiles between islands (`islandGap`), only polarMerge and wrapSoftLandbridge

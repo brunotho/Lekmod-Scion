@@ -13,7 +13,7 @@ Legacy UI option removed; pipeline still forces Legacy until P2+.
 
 ## B. Ring landmask — N–S claim / chunky coasts (ACTIVE EXPERIMENT)
 
-**In code now** (`Lekmap_Landmass_EquatorRing.lua`):
+**In code now** (`ScionMap_Landmass_EquatorRing.lua`):
 - `RING_HALF_THICK_FRAC = 0.26`
 - Shore middle ground: `AMP=4`, `CHUNK_COLS=3`, `SMOOTH_BLEND=0.45` (between old per-col spikes and amp5/chunk5)
 - `RING_POLE_REACH_PCT = 12` (was 18)
@@ -72,13 +72,13 @@ Fractal currently only nudges edges by ±1 via `continentsFrac` at `y=mid`. Grai
 
 ## D. Ring pangaea-draft v0 (ACTIVE)
 
-Policy: `Lekmap_Islands_EquatorRing.lua` — `totalBudget=4`, early dots=1, floor=2, `basins=polar`.
+Policy: `ScionMap_Islands_EquatorRing.lua` — `totalBudget=4`, early dots=1, floor=2, `basins=polar`.
 Shore/small + a few rares; no wrap / EW-gap / polarMerge. Roll and trim odds if polar basins feel cluttered vs capital shore isles.
 
 
 ## Pointers
 
-- Landmask: `Lekmap_Landmass_EquatorRing.lua`
-- Canvas branch: `GetMapInitData` in `Lekmap_PangaeaPipeline.lua` (`width - 12` if equator_ring)
+- Landmask: `ScionMap_Landmass_EquatorRing.lua`
+- Canvas branch: `GetMapInitData` in `ScionMap_PangaeaPipeline.lua` (`width - 12` if equator_ring)
 - Brick regions: `Landmass_EquatorRing_ApplyBrickRegions` + `CustomOverride` in pipeline
 - Flow log: `~/Library/Application Support/Sid Meier's Civilization 5/Logs/LekmapPipelineFlow.log`

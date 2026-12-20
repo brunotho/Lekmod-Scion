@@ -1,4 +1,4 @@
-"""Builds LekmodBar116x2.dds: the base game's menu underline (bar300x2.dds, as under the in-game menu's buttons)
+"""Builds ScionBar116x2.dds: the base game's menu underline (bar300x2.dds, as under the in-game menu's buttons)
 squeezed to 116 px, so a 116 px wide plate shows the whole bar: full in the middle, fading to both ends.
 The game crops images instead of scaling them, so bar300x2/bar340x2 cut to 116 px showed only their left part
 (weak on the left, full on the right). Used by the promotion templates' city plates (user 2026-12-04).
@@ -16,7 +16,7 @@ from PIL import Image
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(REPO, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "UI")
-NAME = "LekmodBar116x2"
+NAME = "ScionBar116x2"
 TEXCONV = r"C:\Users\bbruno\civ-tools\texconv.exe"
 WIDTH, TEX_W = 116, 128
 COLOR = (223, 223, 176)

@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Builds the Lekmod Scion website into website/_site (plain HTML, CSS and JS for GitHub Pages).
+# Builds the Scion website into website/_site (plain HTML, CSS and JS for GitHub Pages).
 #
 #   ruby website/build.rb                       public build: released versions only
 #   ruby website/build.rb --preview             also shows the UNRELEASED block (local preview)

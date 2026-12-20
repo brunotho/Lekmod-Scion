@@ -3089,7 +3089,7 @@
 	<!-- New table to easily handle Dummy Buildings that should never dissapear -->
 	<!-- Adds a dummy building to either the cap or all cities either when the player has a specific tech or from the beginning -->
 	<!-- Supports various checks as read below. Also supports dummy buildings for every civ by not entering a specific one. -->
-	<!-- These types of adding dummy buildings is very common so I made it into a table to be read by a lua script in Lekmod_global_dummies.lua -->
+	<!-- These types of adding dummy buildings is very common so I made it into a table to be read by a lua script in Scion_global_dummies.lua -->
 	<Table name ="Global_Dummy_Buildings">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
 		<Column name="CivilizationType" type="text" reference="Civilizations(Type)" default="NULL"/>
@@ -121136,7 +121136,7 @@
 		<!-- LEKMOD (2026-11-29): a smaller padlock for tooltip lines (art_sources/tools/build_lock_font_icon.py) -->
 		<Row>
 			<IconFontTexture>ICON_FONT_TEXTURE_LOCK</IconFontTexture>
-			<IconFontTextureFile>LekmodLockFontIcon_22</IconFontTextureFile>
+			<IconFontTextureFile>ScionLockFontIcon_22</IconFontTextureFile>
 		</Row>
 		<Row> 
 			<IconFontTexture>ICON_FONT_TEXTURE_MAIZE</IconFontTexture> 
@@ -122227,14 +122227,14 @@
 		<Row> 
 			<Atlas>LEKMOD_UNIT_MISSION_ATLAS</Atlas> 
 			<IconSize>64</IconSize> 
-			<Filename>lekmod_unit_missions_64.dds</Filename> 
+			<Filename>scion_unit_missions_64.dds</Filename> 
 			<IconsPerRow>3</IconsPerRow> 
 			<IconsPerColumn>1</IconsPerColumn> 
 		</Row>
 		<Row> 
 			<Atlas>LEKMOD_UNIT_MISSION_ATLAS</Atlas> 
 			<IconSize>45</IconSize> 
-			<Filename>lekmod_unit_missions_45.dds</Filename> 
+			<Filename>scion_unit_missions_45.dds</Filename> 
 			<IconsPerRow>3</IconsPerRow> 
 			<IconsPerColumn>1</IconsPerColumn> 
 		</Row>
@@ -136373,42 +136373,42 @@
 		<Row>
 			<Atlas>ICON_ATLAS_404</Atlas>
 			<IconSize>256</IconSize>
-			<Filename>LekIconAtlas404_256.dds</Filename>
+			<Filename>ScionIconAtlas404_256.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>8</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>ICON_ATLAS_404</Atlas>
 			<IconSize>128</IconSize>
-			<Filename>LekIconAtlas404_128.dds</Filename>
+			<Filename>ScionIconAtlas404_128.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>8</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>ICON_ATLAS_404</Atlas>
 			<IconSize>80</IconSize>
-			<Filename>LekIconAtlas404_80.dds</Filename>
+			<Filename>ScionIconAtlas404_80.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>8</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>ICON_ATLAS_404</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>LekIconAtlas404_64.dds</Filename>
+			<Filename>ScionIconAtlas404_64.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>8</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>ICON_ATLAS_404</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>LekIconAtlas404_45.dds</Filename>
+			<Filename>ScionIconAtlas404_45.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>8</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>ICON_ATLAS_404</Atlas>
 			<IconSize>32</IconSize>
-			<Filename>LekIconAtlas404_32.dds</Filename>
+			<Filename>ScionIconAtlas404_32.dds</Filename>
 			<IconsPerRow>8</IconsPerRow>
 			<IconsPerColumn>8</IconsPerColumn>
 		</Row>
@@ -210966,7 +210966,7 @@
 			<Description>TXT_KEY_TRAIT_OTTOMANS</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_OTTOMANS_SHORT</ShortDescription> 
 			<HappinessPerReligion>1</HappinessPerReligion>
-			<!-- Has Code in Lua\Civilizations\Lekmod_ottomans.lua -->
+			<!-- Has Code in Lua\Civilizations\Scion_ottomans.lua -->
 		</Row>
 		<Row> 
 			<ID>9</ID> 
@@ -211077,7 +211077,7 @@
 			<EmbarkedAllWater>true</EmbarkedAllWater> 
 			<CombatBonusImprovement>IMPROVEMENT_MOAI</CombatBonusImprovement>
 			<!-- Trait_FreePromotionUnitCombats -->
-			<!-- Has Bugfix in Lua\Civilizations\Lekmod_polynesia.lua-->
+			<!-- Has Bugfix in Lua\Civilizations\Scion_polynesia.lua-->
 		</Row>
 		<Row> 
 			<ID>22</ID> 
@@ -211282,7 +211282,7 @@
 			<Description>TXT_KEY_TRAIT_RINASCIMENTO</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_RINASCIMENTO_SHORT</ShortDescription>
 			<!-- Trait_SpecialistYieldChanges -->
-			<!-- Has Code in Lua\Civilizations\Lekmod_italy.lua -->
+			<!-- Has Code in Lua\Civilizations\Scion_italy.lua -->
 		</Row>
 		<Row> 
 			<ID>47</ID> 
@@ -211366,7 +211366,7 @@
 			<FreeUnit>UNITCLASS_CARGO_SHIP</FreeUnit>
 			<FreeUnitPrereqTech>TECH_COMPASS</FreeUnitPrereqTech>
 			<SeaTradeRoutesArePlunderImmune>true</SeaTradeRoutesArePlunderImmune>
-			<!-- Has code in Lua\Civilizations\Lekmod_venice.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_venice.lua -->
 		</Row>
 		<Row> 
 			<ID>57</ID> 
@@ -211481,7 +211481,7 @@
 			<AfraidMinorPerTurnInfluence>600</AfraidMinorPerTurnInfluence>
 			<FreeUnit>UNITCLASS_WORKER</FreeUnit> 
 			<FreeUnitPrereqTech>TECH_POTTERY</FreeUnitPrereqTech> 
-			<!-- Has code in Lua\Civilizations\Lekmod_mexico.lua-->
+			<!-- Has code in Lua\Civilizations\Scion_mexico.lua-->
 		</Row>
 		<Row> 
 			<ID>71</ID> 
@@ -211523,7 +211523,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_VATICAN_SHORT</ShortDescription> 
 			<NumExtraLeagueVotes>0</NumExtraLeagueVotes>
 			<!-- Trait_ImprovementYieldChanges -->
-			<!-- Has code in Lua\Civilziations\Lekmod_vatican.lua -->
+			<!-- Has code in Lua\Civilziations\Scion_vatican.lua -->
 		</Row>
 		<Row> 
 			<ID>76</ID> 
@@ -211578,7 +211578,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_MC_NIHIL_SINE_DEO_SHORT</ShortDescription>
 			<!-- Trait_FreePromotionUnitCombats -->
 			<!-- Trait_GoldenAgeYieldModifiers -->
-			<!-- Has code in Lua\Civilization\Lekmod_romania.lua -->
+			<!-- Has code in Lua\Civilization\Scion_romania.lua -->
 		</Row>
 		<Row> 
 			<ID>83</ID> 
@@ -211595,7 +211595,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_LEADER_HIRAM_SHORT</ShortDescription>
 			<FreeUnit>UNITCLASS_TRIREME</FreeUnit> 
 			<FreeUnitPrereqTech>TECH_SAILING</FreeUnitPrereqTech> 
-			<!-- Has code in Lua\Civilizations\Lekmod_phoenicia.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_phoenicia.lua -->
 		</Row>
 		<Row> 
 			<ID>85</ID> 
@@ -211643,7 +211643,7 @@
 			<Description>TXT_KEY_TRAIT_AKSUM</Description>
 			<ShortDescription>TXT_KEY_TRAIT_AKSUM_SHORT</ShortDescription>
 			<ForeignRelgionPressureModifier>-100</ForeignRelgionPressureModifier>
-			<!-- Has code in Lua\Civilizations\Lekmod_aksum.lua-->
+			<!-- Has code in Lua\Civilizations\Scion_aksum.lua-->
 		</Row>
 		<Row> 
 			<ID>91</ID> 
@@ -211657,14 +211657,14 @@
 			<Type>TRAIT_WHERE_SHE_GOES</Type>
 			<Description>TXT_KEY_TRAIT_WHERE_SHE_GOES</Description>
 			<ShortDescription>TXT_KEY_TRAIT_WHERE_SHE_GOES_SHORT</ShortDescription>
-			<!-- Has code in Lua\Civilizations\Lekmod_newzealand.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_newzealand.lua -->
 		</Row>
 		<Row> 
 			<ID>93</ID> 
 			<Type>TRAIT_MANA</Type>
 			<Description>TXT_KEY_TRAIT_MANA</Description>
 			<ShortDescription>TXT_KEY_TRAIT_MANA_SHORT</ShortDescription>
-			<!-- Has code in Lua\Civilizations\Lekmod_maori.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_maori.lua -->
 		</Row>
 		<Row> 
 			<ID>94</ID> 
@@ -211672,7 +211672,7 @@
 			<Description>TXT_KEY_TRAIT_ISLANDS</Description>
 			<ShortDescription>TXT_KEY_TRAIT_ISLANDS_SHORT</ShortDescription>
 			<MinorFriendshipMinimum>5</MinorFriendshipMinimum>
-			<!-- Has code in Lua\Civilizations\Lekmod_tonga.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_tonga.lua -->
 		</Row>
 		<Row> 
 			<ID>95</ID> 
@@ -211689,7 +211689,7 @@
 			<Type>TRAIT_BELZU</Type>
 			<Description>TXT_KEY_TRAIT_BELZU</Description>
 			<ShortDescription>TXT_KEY_TRAIT_BELZU_SHORT</ShortDescription>
-			<!-- Has code in Lua\Civilizations\Lekmod_bolivia.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_bolivia.lua -->
 			<!-- Uses some Dummy Buildings "BUILDING_BOLIVIA_TRAIT_PRODUCTION" and "BUILDING_BOLIVIA_TRAIT_FOOD" -->
 		</Row>
 		<Row> 
@@ -211698,7 +211698,7 @@
 			<Description>TXT_KEY_TRAIT_CL_UC_REVOLUTION</Description>
 			<ShortDescription>TXT_KEY_TRAIT_CL_UC_REVOLUTION_SHORT</ShortDescription>
 			<IdeologyPressureUnhappinessModifier>-50</IdeologyPressureUnhappinessModifier>
-			<!-- Has code in Lua\Civilizations\Lekmod_cuba.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_cuba.lua -->
 			<!-- Uses several Dummy Buildings "BUILDING_CUBA_TRAIT_UB2" and "POLICY_DUMMY_CUBA" and "BUILDING_CUBA_TRAIT_UB3" -->
 		</Row>
 		<Row> 
@@ -211713,7 +211713,7 @@
 			<Type>TRAIT_YALLAH_HABIBI</Type>
 			<Description>TXT_KEY_TRAIT_YALLAH_HABIBI</Description>
 			<ShortDescription>TXT_KEY_TRAIT_YALLAH_HABIBI_SHORT</ShortDescription>
-			<!-- Has code in in Lua\Civilizations\Lekmod_uae.lua -->
+			<!-- Has code in in Lua\Civilizations\Scion_uae.lua -->
 		</Row>
 		<Row> 
 			<ID>100</ID> 
@@ -211721,7 +211721,7 @@
 			<Description>TXT_KEY_TRAIT_MOOR</Description>
 			<ShortDescription>TXT_KEY_TRAIT_MOOR_SHORT</ShortDescription>
 			<!-- Uses a Dummy Building "BUILDING_MOORS_TRAIT2" -->
-			<!-- Has code in Lua\Civilizations\Lekmod_moors.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_moors.lua -->
 		</Row>
 		<Row> 
 			<ID>101</ID> 
@@ -211731,7 +211731,7 @@
 			<PrereqTech>TECH_MATHEMATICS</PrereqTech>
 			<ObsoleteTech>TECH_CIVIL_SERVICE</ObsoleteTech>
 			<!-- Trait_ImprovementYieldChanges -->
-			<!-- Has Code in Lua\Civilizations\Lekmod_nabatea.lua -->
+			<!-- Has Code in Lua\Civilizations\Scion_nabatea.lua -->
 		</Row>
 		<Row> 
 			<ID>102</ID> 
@@ -211740,7 +211740,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_GOOD_FIGHT_SHORT</ShortDescription>
 			<FriendlyLandsCitizenMoveChange>2</FriendlyLandsCitizenMoveChange>
 			<!-- Uses a Dummy Building "BUILDING_PHILIPPINES_TRAIT" and a Dummy Promotion "PROMOTION_GOOD_FIGHT" -->
-			<!-- Has code in Lua\Civilizations\Lekmod_philippines.lua -->
+			<!-- Has code in Lua\Civilizations\Scion_philippines.lua -->
 		</Row>
 		<Row> 
 			<ID>103</ID> 
@@ -211773,7 +211773,7 @@
 			<ShortDescription>TXT_KEY_TRAIT_ECCLESIASTICAL_ARCHITECTURE_SHORT_DESC</ShortDescription>
 			<!-- Trait_BuildingCostOverride -->
 			<!-- Trait_BuildingClassYieldChanges -->
-			<!-- Has Nontrait related code in Lua\Civilizations\Lekmod_georgia.lua -->
+			<!-- Has Nontrait related code in Lua\Civilizations\Scion_georgia.lua -->
 		</Row>
 		<Row> 
 			<ID>107</ID> 
@@ -211781,7 +211781,7 @@
 			<Description>TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_DESC</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_PEARL_OF_THE_DESERT_SHORT_DESC</ShortDescription> 
 			<!-- Trait_BuildingClassRequiredTerrainRemoval -->
-			<!-- Has Code in Lua\Civilizations\Lekmod_palmyra.lua -->
+			<!-- Has Code in Lua\Civilizations\Scion_palmyra.lua -->
 		</Row>
 		<Row>
 			<ID>108</ID> 
@@ -211789,7 +211789,7 @@
 			<Description>TXT_KEY_TRAIT_SWISS_BANKS_DESC</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_SWISS_BANKS_SHORT_DESC</ShortDescription> 
 			<!-- Trait_SpecialistYieldChanges -->
-			<!-- Has Nontrait related code in Lua\Civilizations\Lekmod_switzerland.lua -->
+			<!-- Has Nontrait related code in Lua\Civilizations\Scion_switzerland.lua -->
 		</Row>
 		<Row> 
 			<ID>109</ID> 
@@ -211797,7 +211797,7 @@
 			<Description>TXT_KEY_TRAIT_NONALIGNED_DESC</Description> 
 			<ShortDescription>TXT_KEY_TRAIT_NONALIGNED_SHORT_DESC</ShortDescription> 
 			<!-- Uses several Dummy Buildings -->
-			<!-- Has Code in Lua\Civilizations\Lekmod_yugoslavia.lua -->
+			<!-- Has Code in Lua\Civilizations\Scion_yugoslavia.lua -->
 		</Row>
 		<Row>
 			<ID>110</ID> 
@@ -285456,14 +285456,14 @@
 		<Row>
 			<Atlas>BUY_CITY_STATE_ACTION_ATLAS</Atlas>
 			<IconSize>64</IconSize>
-			<Filename>lekmod_buy_city_state_64.dds</Filename>
+			<Filename>scion_buy_city_state_64.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
 		<Row>
 			<Atlas>BUY_CITY_STATE_ACTION_ATLAS</Atlas>
 			<IconSize>45</IconSize>
-			<Filename>lekmod_buy_city_state_45.dds</Filename>
+			<Filename>scion_buy_city_state_45.dds</Filename>
 			<IconsPerRow>1</IconsPerRow>
 			<IconsPerColumn>1</IconsPerColumn>
 		</Row>
@@ -292329,12 +292329,12 @@
 	<IconFontTextures>
 		<Row>
 			<IconFontTexture>ICON_FONT_TEXTURE_SPECIAL_CS</IconFontTexture>
-			<IconFontTextureFile>LekmodSpecialCityStateStarFontIcon_22</IconFontTextureFile>
+			<IconFontTextureFile>ScionSpecialCityStateStarFontIcon_22</IconFontTextureFile>
 		</Row>
 		<!-- LEKMOD (2026-10-29): building font icons (art_sources/tools/build_building_font_icons.py) -->
 		<Row>
 			<IconFontTexture>ICON_FONT_TEXTURE_BUILDINGS</IconFontTexture>
-			<IconFontTextureFile>LekmodBuildingFontIcons_22</IconFontTextureFile>
+			<IconFontTextureFile>ScionBuildingFontIcons_22</IconFontTextureFile>
 		</Row>
 	</IconFontTextures>
 	<IconFontMapping>

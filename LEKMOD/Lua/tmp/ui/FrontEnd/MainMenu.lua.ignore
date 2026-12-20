@@ -2,7 +2,7 @@
 -- Main Menu
 -------------------------------------------------
 include( "MPGameDefaults" );
-include( "Lekmod_version.lua" );
+include( "Scion_version.lua" );
 
 -------------------------------------------------
 -- Script Body
@@ -184,7 +184,7 @@ end
 UpdateLekmodVersionLabel();
 
 
--- LEKMOD (2026-11-27): Lekmap Scion ships in the mod's Maps folder. The DLL copies it into Assets\Maps\Lekmap Scion
+-- LEKMOD (2026-11-27): Scion Pangaea ships in the mod's Maps folder. The DLL copies it into Assets\Maps\Scion
 -- when it loads (BUNDLED_MAPS), after the game has already listed the map scripts, so a copy that changed
 -- files (first install, update) only shows in the lobby after a restart. Asked once per main menu load.
 -- Since 2026-11-29 (user) only when the lobby list is out of date: a new map file, a changed GetMapScriptInfo block
@@ -212,8 +212,8 @@ function ShowMapsNotice()
 	end
 	g_MapsNoticeShown = true;
 	-- (2026-11-27, user: only say something when something is wrong) the state as the game sees it:
-	--  * the map list has no Lekmap Scion in Assets\Maps\Lekmap Scion (first install: not scanned yet, or copy failed) -> restart
-	--  * the map list has Lekmap Scion in another folder (an old standalone download) -> name it, ask to delete it
+	--  * the map list has no Scion Pangaea in Assets\Maps\Scion (first install: not scanned yet, or copy failed) -> restart
+	--  * the map list has Scion Pangaea in another folder (an old standalone download) -> name it, ask to delete it
 	local row = GameInfo.Defines{ Name = "MAPS_CHANGED" }();
 	local iChanged = (row ~= nil and tonumber(row.Value)) or 0;
 	local bListed = false;
@@ -221,8 +221,8 @@ function ShowMapsNotice()
 	for script in GameInfo.MapScripts() do
 		local fileName = script.FileName or "";
 		local lower = string.lower( fileName );
-		if string.match( lower, "([^\\/]+)%.lua$" ) == "lekmapscion_fractalpangaea" then
-			if string.find( lower, "maps[\\/]lekmap scion[\\/]" ) ~= nil then
+		if string.match( lower, "([^\\/]+)%.lua$" ) == "scionpangaea" then
+			if string.find( lower, "maps[\\/]scion[\\/]" ) ~= nil then
 				bListed = true;
 			else
 				table.insert( oldFolders, string.match( fileName, "^(.*)[\\/][^\\/]+$" ) or fileName );
@@ -241,7 +241,7 @@ function ShowMapsNotice()
 	if #oldFolders > 0 and iChanged == 0 then
 		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_MAPS_OLD_FOLDER", table.concat( oldFolders, ", " ) ) );
 	end
-	print( "Lekmap Scion: " .. iChanged .. " map list changes this launch, listed: " .. tostring( bListed ) .. ", old folders: " .. #oldFolders );
+	print( "Scion Pangaea: " .. iChanged .. " map list changes this launch, listed: " .. tostring( bListed ) .. ", old folders: " .. #oldFolders );
 	if #parts > 0 then
 		Events.FrontEndPopup.CallImmediate( table.concat( parts, "[NEWLINE][NEWLINE]" ) );
 	end

@@ -4,7 +4,7 @@
 include( "IconSupport" );
 include( "SupportFunctions"  );
 include( "InstanceManager" );
-include( "LekmodCivSummary" );
+include( "ScionCivSummary" );
 
 local g_pLocalTeam = Teams[ Players[ Game.GetActivePlayer() ]:GetTeam() ];
 local g_bRebuildMPList = false;
@@ -330,7 +330,7 @@ end
 
 -------------------------------------------------------------------------------
 -- LEKMOD (user, 2026-12-13; EUI's leader icons, done in the player list instead): hovering another player shows the
--- summary of their civilization that their city banners show (Lua/LekmodCivSummary.lua); clicking them opens a trade
+-- summary of their civilization that their city banners show (Lua/ScionCivSummary.lua); clicking them opens a trade
 -- with them, as a click on their city banner does; your own row shows your summary. Lek Options "Player list:
 -- civilization summary and trade" (on unless switched off; off, a click on the row does nothing).
 -- The whole row opens the trade (2026-12-18: the ping toggle on its left part is gone; pings are a Lek Options setting).

@@ -5,7 +5,7 @@
 
   <!-- Overall Screen Container -->
 
-   <Image Anchor="C,C" Offset="0,-470"  Size="170,61" Texture="lekmodlogo.dds" ID="LekmodLogo" Hidden="0"/>
+   <Image Anchor="C,C" Offset="0,-470"  Size="170,61" Texture="scionlogo.dds" ID="LekmodLogo" Hidden="0"/>
   <Grid Size="960,Full" Anchor="C,B" Offset="0,-39" Padding="0,0" Style="Grid9DetailFive140" ID="MainGrid" >
 
     <Box Style="MenuLeftSideTreatment"/>

@@ -1,4 +1,4 @@
-# Lekmod Scion website
+# Scion website
 
 A static site (plain HTML, CSS, a little JavaScript) built by a Ruby script with ERB templates and published on GitHub Pages. No server, no database, no gems: only Ruby's standard library.
 

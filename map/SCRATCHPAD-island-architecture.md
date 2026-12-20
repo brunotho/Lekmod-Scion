@@ -12,7 +12,7 @@ Goal: one placement engine, per-shape placers unchanged, per-variant **policy** 
 | Placers | `XX_island_{common,uncommon,rare}_*.lua` | `TryPlace*` — paint geometry |
 | Helpers | `X_IslandHelpers.lua` | hex neigh, shared draw utils |
 | Orchestrator | `3_PangaeaIslands.lua` | pools + odds + budget + draft + `runOnce` + `GeneratePangaeaIslands` |
-| Pipeline hook | `Lekmap_PangaeaPipeline.lua` | call / skip / minIslands / outer regen |
+| Pipeline hook | `ScionMap_PangaeaPipeline.lua` | call / skip / minIslands / outer regen |
 | Coastal bonus | `4a` `PlaceCoastalBonusIslands` | guaranteed near-capital shore isles (separate channel) |
 | Inland spray | `RoundInlandSeas` in pipeline | islands *inside* inland seas (not ocean draft) |
 
@@ -26,19 +26,19 @@ Goal: one placement engine, per-shape placers unchanged, per-variant **policy** 
 X_IslandHelpers.lua              -- keep
 XX_island_*.lua                  -- keep (placers only)
 
-Lekmap_IslandEngine.lua          -- extract from 3_PangaeaIslands:
+ScionMap_IslandEngine.lua          -- extract from 3_PangaeaIslands:
                                  --   draft loop, try spots, budget, runOnce,
                                  --   snapshot/restore, GenerateIslands(self, policy)
 
-Lekmap_IslandCatalog.lua         -- optional thin registry:
+ScionMap_IslandCatalog.lua         -- optional thin registry:
                                  --   type → TryPlace + default pullBack/budget/tags
                                  --   (or keep defaults on XX_* exports later)
 
-Lekmap_Islands_FractalPangaea.lua -- policy: pools, odds, TOTAL_BUDGET≈8,
+ScionMap_Islands_FractalPangaea.lua -- policy: pools, odds, TOTAL_BUDGET≈8,
                                  --   siteHints = ew_ocean + polar_ok
                                  --   channels.pangaeaDraft = true
 
-Lekmap_Islands_EquatorRing.lua   -- policy: smaller budget, allowlist,
+ScionMap_Islands_EquatorRing.lua   -- policy: smaller budget, allowlist,
                                  --   siteHints = polar_basins_only,
                                  --   deny wrapSoftLandbridge / polarMerge? / EdgeOfWorld
                                  --   channels.pangaeaDraft = true (when re-enabled)
@@ -135,7 +135,7 @@ Engine should not own (2)(3) in v1.
 ## Migration steps (ordered, each shippable)
 
 1. **Doc only** — this file (now).  
-2. **Extract engine no behavior change** — move `GeneratePangaeaIslands` body → `Lekmap_IslandEngine.lua`; Compact policy = current pools/constants; pipeline still calls `GeneratePangaeaIslands`.  
+2. **Extract engine no behavior change** — move `GeneratePangaeaIslands` body → `ScionMap_IslandEngine.lua`; Compact policy = current pools/constants; pipeline still calls `GeneratePangaeaIslands`.  
 3. **Add Ring policy file** — still `skipIslands` or `policy.channels.pangaeaDraft=false` until ready.  
 4. **Wire ring draft** — enable channel; lower budget; allowlist; polar site filter.  
 5. **Catalog/tags** — optional cleanup; deny by tag instead of commented includes.  
@@ -169,8 +169,8 @@ Engine should not own (2)(3) in v1.
 | Coastal bonus on ring | on (tuning); stays in `4a` |
 | Inland-sea spray | stays in `RoundInlandSeas` / ring seed |
 | Pangaea draft on ring | **on** — v0 allowlist, `totalBudget=4`, polar basins; `polarMerge` denied |
-| Engine extract | **done** — `Lekmap_IslandEngine.lua` |
-| Fractal Pangaea policy | `Lekmap_Islands_FractalPangaea.lua` |
-| Ring policy | `Lekmap_Islands_EquatorRing.lua` |
-| Catalog | `Lekmap_IslandCatalog.lua` |
+| Engine extract | **done** — `ScionMap_IslandEngine.lua` |
+| Fractal Pangaea policy | `ScionMap_Islands_FractalPangaea.lua` |
+| Ring policy | `ScionMap_Islands_EquatorRing.lua` |
+| Catalog | `ScionMap_IslandCatalog.lua` |
 | Loader | `3_PangaeaIslands.lua` (includes only) |

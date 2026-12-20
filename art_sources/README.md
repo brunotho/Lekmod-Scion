@@ -112,7 +112,7 @@ from the sources, so it can be run any number of times (nothing gets shifted or 
   templates directly; our replacements are plain square textures in a 1x1 atlas (`Missions.IconAtlas`).
 
 ## Civilopedia tabs
-- Sources: `civilopedia/` (2026-10-23: `nq_silver_letters_v2.png`, silver-white "NQ" letters on transparency, 1254 px; the NQ tab. The first, gold version is in `old/`). 2026-12-12: `bug_silver_letters_v1.png` (the user's "Bug" letters, 1774x887 on transparency): the Report a bug tab `LekmodPediaTabBug` (not a category: it opens the website form; its 256 px page picture isn't used and isn't kept).
+- Sources: `civilopedia/` (2026-10-23: `nq_silver_letters_v2.png`, silver-white "NQ" letters on transparency, 1254 px; the NQ tab. The first, gold version is in `old/`). 2026-12-12: `bug_silver_letters_v1.png` (the user's "Bug" letters, 1774x887 on transparency): the Report a bug tab `ScionPediaTabBug` (not a category: it opens the website form; its 256 px page picture isn't used and isn't kept).
   `reference_tab_row_2026-10-22.png`: the user's in-game screenshot of the tab row at 1:1 scale, the template for the tab.
 - `python art_sources/tools/build_pedia_tab.py <source> <name> [--preview out.png]`: a 64x256 sheet of 46x50 tab frames
   stacked at 50 px steps (normal, mouseover = the selected tab, pressed, disabled), uncompressed, plus `<name>256.dds` (the
@@ -126,7 +126,7 @@ from the sources, so it can be run any number of times (nothing gets shifted or 
 
 ## Espionage screen icons
 - `python art_sources/tools/build_levelup_icon.py [--preview out.png]` draws the framed 45 px level-up arrow for the diplomat
-  progress bar (`lekmod_esp_levelup45.dds`): gold ring, glossy black-to-blue disc and pale cyan double chevron, matching the
+  progress bar (`scion_esp_levelup45.dds`): gold ring, glossy black-to-blue disc and pale cyan double chevron, matching the
   base game's `Esp_FramedIcons45_Expansion` icons (those are packed in the game archives, so the style was copied from a
   screenshot). Uncompressed, one mip.
 
@@ -136,7 +136,7 @@ Patch 1 `course_of_empire_destruction_v1.jpg`, 2 `course_of_empire_savage_state_
 `course_of_empire_consummation_v1.jpg`, 4 `course_of_empire_desolation_v1.jpg` (all 1920x1200; the full paintings
 are on Wikimedia Commons, linked from the website's Credits page). Each is BC1 (no alpha) with one mip, 1.2 MB:
 `python art_sources/tools/build_menu_background.py <painting> <out.dds> [--keep <1920x1200 source copy>]`.
-The tree holds patch 4's as `LEKMOD/Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` (`FrontEnd.lua` sets it
+The tree holds patch 4's as `LEKMOD/Art/Lekmod (v 1)/UI/scion_menu_background.dds` (`FrontEnd.lua` sets it
 directly); patches 1-3 are `patches/menu_background_patch<P>.dds`, swapped in by `release.py package --patch P`.
 From 2026-10-13 to 2026-11-30 Destruction was the only background.
 The earlier random rotation (11 paintings, the Great Wall DDS) and the old upstream backgrounds (`oracle_background`, `pyramids_background`)
@@ -170,4 +170,4 @@ were deleted on 2026-10-17 (user: one image only); they are in the git history i
 
 ## UI frames
 - `ui_frames/grid9black8_base.dds`: the base game's `Grid9Black8.dds` (style GridBlack8), extracted from `Resource/DX9/UITextures.fpk`.
-- `python art_sources/tools/build_red_frame.py` builds `LEKMOD/Art/Lekmod (v 1)/Art/UI/LekmodGrid9Red8.dds`, a red copy with the same alpha and shading (the pending-pick note's last 30 seconds, MiniMapPanel). A Grid uses it with an inline `Texture=` and GridBlack8's slice attributes (8 px border, 28 px centre).
+- `python art_sources/tools/build_red_frame.py` builds `LEKMOD/Art/Lekmod (v 1)/Art/UI/ScionGrid9Red8.dds`, a red copy with the same alpha and shading (the pending-pick note's last 30 seconds, MiniMapPanel). A Grid uses it with an inline `Texture=` and GridBlack8's slice attributes (8 px border, 28 px centre).

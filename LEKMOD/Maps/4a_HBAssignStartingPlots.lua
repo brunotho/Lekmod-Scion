@@ -14,7 +14,7 @@
 
 include("1_HBMapmakerUtilities");
 
--- Soft deploy: false. Local tuning: true (lobby leaf / Lekmap_PangaeaPipeline.lua overrides).
+-- Soft deploy: false. Local tuning: true (lobby leaf / ScionMap_PangaeaPipeline.lua overrides).
 if _lek_mapgen_logs == nil then
 	_lek_mapgen_logs = false;
 end
@@ -82,7 +82,7 @@ function MapgenAllowMsg(msg)
 	return MapgenChannelEnabled(MapgenInferChannel(msg));
 end
 
--- Windows + macOS path helper lives in Lekmap_PipelineFlowLog.lua (included by the pipeline first).
+-- Windows + macOS path helper lives in ScionMap_PipelineFlowLog.lua (included by the pipeline first).
 function MapgenDiagLogPath()
 	if Civ5LogPath then
 		return Civ5LogPath("LekmapStartSpacing6P.log");
@@ -905,14 +905,14 @@ function AssignStartingPlots:StratPostProcessForResourceSettingFive()
 	AssignStartingPlots.StratAuditRescanHorseIronFromMap(self, "final_map_after_rs5_tune");
 end
 
--- TEST ONLY (see Lekmap_PangaeaPipeline.lua `_lek_strat_extra_balance_smalls`).
+-- TEST ONLY (see ScionMap_PangaeaPipeline.lua `_lek_strat_extra_balance_smalls`).
 -- After OG AddStrategicBalanceResources majors: place 1 small iron + 1 small horse in r4-5
 -- and again in r6-7. Horse uses OG flat primary; small iron uses flat-only (not OG hills primary).
 function AssignStartingPlots.StratExtraBalanceSmallsEnabled()
 	return _lek_strat_extra_balance_smalls == true;
 end
 
--- TEST ONLY (see Lekmap_PangaeaPipeline.lua `_lek_strat_skip_global_horse_iron`).
+-- TEST ONLY (see ScionMap_PangaeaPipeline.lua `_lek_strat_skip_global_horse_iron`).
 function AssignStartingPlots.StratSkipGlobalHorseIronEnabled()
 	return _lek_strat_skip_global_horse_iron == true;
 end
@@ -9160,7 +9160,7 @@ function AssignStartingPlots.GlobalSix_DefaultTupleRelaxationPhases()
 end
 
 --[[
-	Geometry UI — MapGetCustomOption(13) in Lekmap_PangaeaPipeline.lua StartPlotSystem:
+	Geometry UI — MapGetCustomOption(13) in ScionMap_PangaeaPipeline.lua StartPlotSystem:
 
 	1 Legacy: _lek_global_six_skip_tuple_use_legacy = true; tuple skipped; HB legacy placement.
 	2 Global six: _lek_global_six_force_geometry_only = true uses sampled force-geometry packs (no tuple DFS). With force off and
@@ -15364,7 +15364,7 @@ function AssignStartingPlots:PlaceCityStateInRegion(city_state_number, region_nu
 end
 ------------------------------------------------------------------------------
 ------------------------------------------------------------------------------
--- Lekmod Scion: special City-States (MinorCivilizations.LekmodSpecial; the mod draws 0-2 per game).
+-- Scion: special City-States (MinorCivilizations.LekmodSpecial; the mod draws 0-2 per game).
 -- They go between two neighbouring players or into the middle, never outside the circle the players' starts form:
 --   centre = the land plot whose farthest start is nearest, radius = that distance;
 --   a site must lie within 80% of the radius from the centre and at least 5 tiles from every start;
@@ -15503,7 +15503,7 @@ function AssignStartingPlots:PlaceCityStates()
 	self._lek_cs_selected_nil = 0;
 
 	self:AssignCityStatesToRegionsOrToUninhabited()
-	self:PlaceSpecialCityStates() -- Lekmod Scion: special City-States among the players first
+	self:PlaceSpecialCityStates() -- Scion: special City-States among the players first
 	
 	--print("-"); print("--- City State Placement Results ---");
 
@@ -25671,7 +25671,7 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 			MapgenDiagLogAppend(msg);
 		end
 	end
-	-- Lekmod Scion: tell the mod which luxuries belong to the players' regions (Lübeck's cartel acts on them)
+	-- Scion: tell the mod which luxuries belong to the players' regions (Lübeck's cartel acts on them)
 	-- (each with the player whose start region got it: Lubeck's holder's own regional luxuries give +1, all others -1)
 	if Game ~= nil and Game.SetRegionalLuxury ~= nil then
 		local names = {};

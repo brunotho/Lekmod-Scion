@@ -600,7 +600,7 @@ function FlagPromotionsBaseUi()
 	Controls.LekmodFlagPromotions:SetAlpha( bBase and 0.5 or 1 );
 end
 
--- LEKMOD (2026-11-05): promotion templates kept open (option PromoTemplatesShown; Shift+T in LekmodPromotionTemplates.lua)
+-- LEKMOD (2026-11-05): promotion templates kept open (option PromoTemplatesShown; Shift+T in ScionPromotionTemplates.lua)
 function UpdatePromoTemplatesCheck()
 	if Controls.PromoTemplates ~= nil then
 		SetCheckLabel( Controls.PromoTemplates, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_PROMO_TEMPLATES" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_HOTKEY_PROMO_TEMPLATES" ) .. ")" );

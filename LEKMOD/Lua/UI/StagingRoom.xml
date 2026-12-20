@@ -999,7 +999,7 @@
 
       <Stack ID="AdvancedOptions" Anchor="L,T" Offset="10,0" Padding="6" StackGrowth="Bottom" >
 
-        <Image Anchor="C,T" Offset="25,0"  Size="212,60" ID="LekmodLogo" Texture="lekmodlogo.dds" Hidden="0"/>
+        <Image Anchor="C,T" Offset="25,0"  Size="212,60" ID="LekmodLogo" Texture="scionlogo.dds" Hidden="0"/>
         <!-- EAP: Added Lekmod logo to game options overview-->
         <Label Anchor="C,C" String="TXT_KEY_GAME_NAME" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
         <Label Anchor="C,C" ID="NameLabel" String="" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />

@@ -1,6 +1,6 @@
-"""Small gold star for special City-States: on the city banner (LekmodSpecialCityStateStar14.dds, 14x14) and as
-the font icon [ICON_SPECIAL_CS] for tooltips (LekmodSpecialCityStateStar_FontIcon.dds, 22x22, with its
-glyph file LekmodSpecialCityStateStarFontIcon_22.ggxml, the pattern of the resource font icons).
+"""Small gold star for special City-States: on the city banner (ScionSpecialCityStateStar14.dds, 14x14) and as
+the font icon [ICON_SPECIAL_CS] for tooltips (ScionSpecialCityStateStar_FontIcon.dds, 22x22, with its
+glyph file ScionSpecialCityStateStarFontIcon_22.ggxml, the pattern of the resource font icons).
 
 Drawn from scratch in the style of the capital star font icon ([ICON_CAPITAL]): a gold five-pointed star
 with a dark outline, supersampled 16x and scaled down. Written uncompressed (B8G8R8A8) with texconv.
@@ -50,7 +50,7 @@ def write(img, name):
 GGXML = """<?xml version="1.0" encoding="UTF-8" ?>
 <glyphgen>
     <textures width="22" height="22">
-        <texture name="" src="LekmodSpecialCityStateStar_FontIcon.dds" allowcolor="1" alloweffects="1" inuse="1" />
+        <texture name="" src="ScionSpecialCityStateStar_FontIcon.dds" allowcolor="1" alloweffects="1" inuse="1" />
     </textures>
     <styles count="1">
         <style name="">
@@ -75,7 +75,7 @@ GGXML = """<?xml version="1.0" encoding="UTF-8" ?>
 os.makedirs(OUT_DIR, exist_ok=True)
 banner = draw(SIZE)
 banner.resize((SIZE * 8, SIZE * 8), Image.NEAREST).save(os.path.join(ROOT, "art_sources", "citystates", "preview_special_star_x8.png"))
-write(banner, "LekmodSpecialCityStateStar14")
-write(draw(22, 0.85), "LekmodSpecialCityStateStar_FontIcon")
-with open(os.path.join(OUT_DIR, "LekmodSpecialCityStateStarFontIcon_22.ggxml"), "wb") as f:
+write(banner, "ScionSpecialCityStateStar14")
+write(draw(22, 0.85), "ScionSpecialCityStateStar_FontIcon")
+with open(os.path.join(OUT_DIR, "ScionSpecialCityStateStarFontIcon_22.ggxml"), "wb") as f:
     f.write(GGXML.replace(chr(10), chr(13) + chr(10)).encode("utf-8"))

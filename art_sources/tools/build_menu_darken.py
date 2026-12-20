@@ -1,6 +1,6 @@
 """Builds the dark gradient behind the main menu's row of buttons.
 
-Output: LEKMOD/Art/Lekmod (v 1)/UI/LekmodMainMenuDarken.dds (3840x320, BC3): black, fully transparent at the top,
+Output: LEKMOD/Art/Lekmod (v 1)/UI/ScionMainMenuDarken.dds (3840x320, BC3): black, fully transparent at the top,
 rising to 85% opacity at the bottom (ease-in curve, so the painting stays visible above the buttons).
 The main menu shows it at its native size, anchored bottom centre (MainMenu.xml); 3840 px covers 4K screens.
 
@@ -13,7 +13,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(ROOT, 'LEKMOD', 'Art', 'Lekmod (v 1)', 'UI')
-NAME = 'LekmodMainMenuDarken'
+NAME = 'ScionMainMenuDarken'
 W, H = 3840, 320
 MAX_ALPHA = 0.85
 TEXCONV = os.path.join(os.path.dirname(ROOT), 'texconv.exe')

@@ -6,10 +6,10 @@ usage:
                                            opens a new empty UNRELEASED block, sets the release date in
                                            scion_versions.json, freezes the in-game texts of New/Reworked lines
                                            (website/freeze_refs.rb). Review the diff and commit it yourself.
-  python tools/release.py package 1.0.0 [--patch 1-3]   writes dist/Lekmod Scion 1.0.0.zip (with --patch: that topic
+  python tools/release.py package 1.0.0 [--patch 1-3]   writes dist/Scion 1.0.0.zip (with --patch: that topic
                                            patch's data, built by tools/dev/patch_layers.py; default 4 = the full game)
                                            from the committed state (git archive,
-                                           with Lekmap Scion in its Maps folder) and prints the gh command that
+                                           with Scion Pangaea in its Maps folder) and prints the gh command that
                                            publishes it. Nothing is pushed or published here.
 
 Options: --date YYYY-MM-DD (default: today).
@@ -21,10 +21,10 @@ CHANGELOG = os.path.join(REPO, "changelog.txt")
 VERSIONS_JSON = os.path.join(REPO, "LekmodInstaller", "github_setup", "scion_versions.json")
 # Copies downloaded while the mod was called Rosebranch (2026-10-18) check this file; keep it equal to VERSIONS_JSON.
 LEGACY_VERSIONS_JSON = os.path.join(REPO, "LekmodInstaller", "github_setup", "rosebranch_versions.json")
-VERSION_LUA = os.path.join(REPO, "LEKMOD", "Lua", "Utilities", "Lekmod_version.lua")
+VERSION_LUA = os.path.join(REPO, "LEKMOD", "Lua", "Utilities", "Scion_version.lua")
 TEXTS = os.path.join(REPO, "LEKMOD", "Override", "CIV5Units_Mongol.xml")
-# Lekmap Scion: the scripts players get (the DLL copies them into Assets/Maps/Lekmap Scion) and the map changelog.
-MAP_LEAF = os.path.join(REPO, "LEKMOD", "Maps", "LekmapScion_FractalPangaea.lua")
+# Scion Pangaea: the scripts players get (the DLL copies them into Assets/Maps/Scion) and the map changelog.
+MAP_LEAF = os.path.join(REPO, "LEKMOD", "Maps", "ScionPangaea.lua")
 MAP_CHANGELOG = os.path.join(REPO, "map", "CHANGELOG.txt")
 # Files that are always modified locally (ui_check.bat sets a flag in it, see CLAUDE.md).
 ALLOWED_DIRTY = {"LEKMOD/Lua/UI/FrontEnd.lua"}
@@ -54,7 +54,7 @@ def check(version):
     lua = read(VERSION_LUA)
     m = re.search(r'LOCAL_VERSION\s*=\s*"v?([0-9.]+)"', lua)
     if not m or m.group(1) != version:
-        problems.append("Lekmod_version.lua LOCAL_VERSION is %s, not v%s" % (m.group(1) if m else "?", version))
+        problems.append("Scion_version.lua LOCAL_VERSION is %s, not v%s" % (m.group(1) if m else "?", version))
     titles = set(re.findall(r"SCION v([0-9.]+)", read(TEXTS)))
     if titles != {version}:
         problems.append("menu/lobby texts name version(s) %s, not v%s" % (", ".join(sorted(titles)) or "none", version))
@@ -112,7 +112,7 @@ def prepare(version, date):
 def package(version, patch=4):
     dist = os.path.join(REPO, "dist")
     os.makedirs(dist, exist_ok=True)
-    mod_name = "Lekmod Scion %s" % version
+    mod_name = "Scion %s" % version
     mod_zip = os.path.join(dist, mod_name + ".zip")
     subprocess.run(["git", "archive", "--format=zip", "--prefix=%s/" % mod_name, "-o", mod_zip, "HEAD:LEKMOD"],
                    cwd=REPO, check=True)
@@ -128,7 +128,7 @@ def package(version, patch=4):
         swap = {"%s/Override/%s" % (mod_name, f): os.path.join(tmp, f) for f in ("CIV5Units.xml", "CIV5Units_Mongol.xml")}
         # main menu background = the patch's Thomas Cole painting, as on its website page (user, 2026-11-30);
         # the tree holds patch 4's (Desolation), patches/menu_background_patch<P>.dds the others
-        swap["%s/Art/Lekmod (v 1)/UI/lekmod_menu_background.dds" % mod_name] = \
+        swap["%s/Art/Lekmod (v 1)/UI/scion_menu_background.dds" % mod_name] = \
             os.path.join(REPO, "patches", "menu_background_patch%d.dds" % patch)
         new_zip = mod_zip + ".tmp"
         with zipfile.ZipFile(mod_zip) as zin, zipfile.ZipFile(new_zip, "w", zipfile.ZIP_DEFLATED) as zout:

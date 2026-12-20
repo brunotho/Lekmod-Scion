@@ -552,7 +552,7 @@
 			<Stack Anchor="L,T" Offset="38,-35" Size="64,64" StackGrowth="Right" Padding="1">
 				<Button Anchor="C,T" ID="CategoryButton1" Hidden="1" Size="46,50" Offset="0,-10" Texture="CivilopediaTopButtonsHome.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_1_LABEL"/>
 				<!-- LEKMOD: the NQ tab (category 17) sits in the second place; the Lua's g_TabSlot matches this order -->
-				<Button Anchor="C,T" ID="CategoryButton17" Size="46,50" Offset="0,-10" Texture="LekmodPediaTabNQ.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_17_LABEL"/>
+				<Button Anchor="C,T" ID="CategoryButton17" Size="46,50" Offset="0,-10" Texture="ScionPediaTabNQ.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_17_LABEL"/>
 				<Button Anchor="C,T" ID="CategoryButton2" Size="46,50" Offset="0,-10" Texture="CivilopediaTopButtonsGameplay.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_2_LABEL"/>
 				<Button Anchor="C,T" ID="CategoryButton3" Size="46,50" Offset="0,-10" Texture="CivilopediaTopButtonsTechnology.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_3_LABEL"/>
 				<Button Anchor="C,T" ID="CategoryButton4" Size="46,50" Offset="0,-10" Texture="CivilopediaTopButtonsUnit.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_4_LABEL"/>
@@ -569,7 +569,7 @@
 				<Button Anchor="C,T" ID="CategoryButton15" Size="46,50" Offset="0,-10" Texture="CivilopediaTopButtonsReligion.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_15_LABEL"/>
 				<Button Anchor="C,T" ID="CategoryButton16" Size="46,50" Offset="0,-10" Texture="CivilopediaTopButtonsWorldCongress.dds" ToolTip="TXT_KEY_PEDIA_CATEGORY_16_LABEL"/>
 				<!-- LEKMOD (New Specs 28, 2026-12-12): not a category: opens the website's bug report page in the Steam overlay (the hidden Home tab freed its place) -->
-				<Button Anchor="C,T" ID="ReportBugTab" Size="46,50" Offset="0,-10" Texture="LekmodPediaTabBug.dds" ToolTip="TXT_KEY_PEDIA_REPORT_BUG"/>
+				<Button Anchor="C,T" ID="ReportBugTab" Size="46,50" Offset="0,-10" Texture="ScionPediaTabBug.dds" ToolTip="TXT_KEY_PEDIA_REPORT_BUG"/>
 			</Stack>
 			<!-- Selected Button -->
 			<Stack Anchor="L,T" Offset="38,-35" Size="64,64" StackGrowth="Right" Padding="1">

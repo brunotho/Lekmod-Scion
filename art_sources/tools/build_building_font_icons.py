@@ -1,6 +1,6 @@
 """Font icons for buildings that have no base-game font icon, for tooltips: [ICON_BUILDING_SLAVE_MARKET] (1),
 [ICON_BUILDING_FEITORIA] (2). Each is the building's 64 px round icon from LEKMOD_BUILDING_ATLAS scaled to
-22x22, in one 64x64 texture (LekmodBuildingFontIcons.dds) with its glyph file LekmodBuildingFontIcons_22.ggxml
+22x22, in one 64x64 texture (ScionBuildingFontIcons.dds) with its glyph file ScionBuildingFontIcons_22.ggxml
 (the pattern of the resource font icons; glyph ch = IconMapping). Written uncompressed (B8G8R8A8) with texconv.
 To add one: append (atlas index, name) to ICONS, rerun, and add the IconFontMapping row (next number).
 usage: python art_sources/tools/build_building_font_icons.py
@@ -33,7 +33,7 @@ for n, (idx, _name) in enumerate(ICONS):
     glyphs.append('        <glyph ch="%d" u="%d" v="%d" width="%d" height="%d" a="0" b="%d" c="0" originx="0" originy="%d" />'
                   % (n + 1, u, v, SIZE, SIZE, SIZE, SIZE))
 
-png = os.path.join(ART, "LekmodBuildingFontIcons.png")
+png = os.path.join(ART, "ScionBuildingFontIcons.png")
 tex.save(png)
 subprocess.run([TEXCONV, "-f", "B8G8R8A8_UNORM", "-m", "1", "-y", "-o", ART, png], check=True, stdout=subprocess.DEVNULL)
 os.remove(png)
@@ -41,7 +41,7 @@ os.remove(png)
 GGXML = """<?xml version="1.0" encoding="UTF-8" ?>
 <glyphgen>
     <textures width="%d" height="%d">
-        <texture name="" src="LekmodBuildingFontIcons.dds" allowcolor="1" alloweffects="1" inuse="1" />
+        <texture name="" src="ScionBuildingFontIcons.dds" allowcolor="1" alloweffects="1" inuse="1" />
     </textures>
     <styles count="1">
         <style name="">
@@ -62,6 +62,6 @@ GGXML = """<?xml version="1.0" encoding="UTF-8" ?>
     </toolonly>
 </glyphgen>
 """ % (TEX, TEX, len(glyphs), "\n".join(glyphs))
-with open(os.path.join(ART, "LekmodBuildingFontIcons_22.ggxml"), "w", encoding="utf-8", newline="\n") as f:
+with open(os.path.join(ART, "ScionBuildingFontIcons_22.ggxml"), "w", encoding="utf-8", newline="\n") as f:
     f.write(GGXML)
-print("wrote LekmodBuildingFontIcons.dds / _22.ggxml with", len(glyphs), "icons")
+print("wrote ScionBuildingFontIcons.dds / _22.ggxml with", len(glyphs), "icons")

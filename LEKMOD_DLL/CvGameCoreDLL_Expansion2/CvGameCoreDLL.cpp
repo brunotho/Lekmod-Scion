@@ -15,7 +15,7 @@
 #include "LintFree.h"
 
 #ifdef BUNDLED_MAPS
-void SyncMapScripts(HMODULE hModule);	// CvDllDatabaseUtility.cpp: copies Maps\*.lua into Assets\Maps\Lekmap Scion
+void SyncMapScripts(HMODULE hModule);	// CvDllDatabaseUtility.cpp: copies Maps\*.lua into Assets\Maps\Scion
 #endif
 
 //------------------------------------------------------------------------------

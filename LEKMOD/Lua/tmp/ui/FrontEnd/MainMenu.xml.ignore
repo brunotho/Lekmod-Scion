@@ -3,10 +3,10 @@
 
   <!-- LEKMOD (2026-11-28, New Specs 21): the main menu as one row of buttons along the bottom, the logo at the top, so the
        background painting shows; layout taken from the Snowve mod's main menu (with permission). The dark gradient behind
-       the row is LekmodMainMenuDarken.dds (art_sources/tools/build_menu_darken.py). New Multiplayer / Load Multiplayer
+       the row is ScionMainMenuDarken.dds (art_sources/tools/build_menu_darken.py). New Multiplayer / Load Multiplayer
        start the multiplayer menu's buttons directly (LuaEvents.MainMenuMultiplayer in MultiplayerSelect.lua);
        LAN, hotseat and Pitboss are under Other > "Multiplayer: Other Modes". MultiplayerButton stays (hidden) for the Lua. -->
-  <Image Anchor="C,B" Offset="0,0" Size="3840,320" Texture="LekmodMainMenuDarken.dds" ID="LekmodMainMenuDarken" />
+  <Image Anchor="C,B" Offset="0,0" Size="3840,320" Texture="ScionMainMenuDarken.dds" ID="ScionMainMenuDarken" />
 
   <Image Anchor="C,T" Offset="0,0" Size="630,160" Texture="CivilzationV_Logo.dds" ID="Civ5Logo" Hidden="0" />
 

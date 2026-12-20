@@ -22,13 +22,13 @@ _lek_mapgen_log_channels = {
 	other = false,
 };
 
-include("Lekmap_PipelineFlowLog");
+include("ScionMap_PipelineFlowLog");
 _lek_pangaea_land_shape = "equator_ring";
 PipelineFlowReset("leaf_EquatorRing");
 PipelineFlow("leaf_after_shape_set");
 
 PipelineFlow("leaf_before_pipeline_include");
-include("Lekmap_PangaeaPipeline");
+include("ScionMap_PangaeaPipeline");
 PipelineFlow("leaf_after_pipeline_include");
 
 -- Ring forces Legacy starts until a ring-native placer exists — hide Starting Locations.

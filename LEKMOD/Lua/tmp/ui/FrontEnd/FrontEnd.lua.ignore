@@ -44,7 +44,7 @@ function ShowHideHandler( bIsHide, bIsInit )
 		UI:CheckForCommandLineInvitation();
 
     if not bIsHide then
-        Controls.AtlasLogo:SetTexture( "lekmod_menu_background.dds" ); -- LEKMOD: main menu background
+        Controls.AtlasLogo:SetTexture( "scion_menu_background.dds" ); -- LEKMOD: main menu background
     	UIManager:SetUICursor( 0 );
 		if not IsUiCheckConfigured() then
 			-- Manual install without ui_check.bat: block the menus.

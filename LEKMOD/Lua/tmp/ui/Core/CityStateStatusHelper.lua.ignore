@@ -7,7 +7,7 @@
 ------------------------------------------------------
 print("City State Peace Block loaded");
 include( "IconSupport" );
-include( "LekmodCityStateHelper" );
+include( "ScionCityStateHelper" );
 
 ------------------------------------------------------
 -- Global Constants
@@ -875,5 +875,5 @@ function GetCityStateTraitToolTip(iMinor)
 end
 
 -- CS_WAR_DECLARATION_PENALTIES: IsCityStateNemesis, GetCityStateNemesisToolTip, GetCityStateWarPenaltyToolTip and
--- GetCityStateWarPreviewToolTip live in Lua/LekmodCityStateHelper.lua (also used with EUI's version of this file)
+-- GetCityStateWarPreviewToolTip live in Lua/ScionCityStateHelper.lua (also used with EUI's version of this file)
 

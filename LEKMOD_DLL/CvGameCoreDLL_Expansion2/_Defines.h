@@ -943,11 +943,11 @@
 // deal is completed (a deal it can't pay fails for both, MULTIPLE_DEAL_PROPOSALS notification). Before, the
 // amount check while building the offer showed the hidden treasury. (user, 2026-11-26)
 #define HIDDEN_GOLD_ASK_ANY
-// Lekmap Scion ships inside the mod (LEKMOD\Maps\*.lua). The game lists map scripts only from Assets\Maps (and
+// Scion Pangaea ships inside the mod (LEKMOD\Maps\*.lua). The game lists map scripts only from Assets\Maps (and
 // Documents' Maps) and Firaxis' own DLC, so DllMain copies every Maps\*.lua that is missing or differs into
-// Assets\Maps\Lekmap Scion\ and deletes .lua files there the mod no longer has (after snowve's SnowveSyncMapScripts,
+// Assets\Maps\Scion\ (until 2026-12-20: Lekmap Scion) and deletes .lua files there the mod no longer has (after snowve's SnowveSyncMapScripts,
 // megawac). The game scanned the map scripts before the DLL loaded, so when this changed anything the define
-// MAPS_CHANGED > 0 tells the main menu to ask for one restart. xml.log: "Lekmap Scion maps: ...". (user, 2026-11-27)
+// MAPS_CHANGED > 0 tells the main menu to ask for one restart. xml.log: "Scion maps: ...". (user, 2026-11-27)
 // Since 2026-11-29 (user) it also deletes .lua files with the same names in other folders under Assets\Maps (old standalone
 // downloads), so our copy always wins and the player never has to clean up (RemoveOtherCopies).
 // Since 2026-11-29 (user) MAPS_CHANGED only counts changes the map list shows: a new file, a changed
@@ -1291,7 +1291,7 @@ TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TRAIT_VOTES
 //#define LEKMOD_SUBMERGE_MISSION
 // New Unit Mission "Retrain"
 #define LEKMOD_RETRAIN_MISSION
-// Lekmod Scion (user, 2026-12-18): Retrain switched off (canRetrain always false; the mission and its code stay)
+// Scion (user, 2026-12-18): Retrain switched off (canRetrain always false; the mission and its code stay)
 #define NO_RETRAIN
 // Scion (user, 2026-12-20): ideologies rework: Conscript on new units, Beachhead upgrades anywhere, Brain Drain,
 // Soft Power delegates, War Trophies Golden Age points, Medevac, United Front without the common foe
@@ -1979,7 +1979,7 @@ Diversify Spain and Australia's NW Discovery bonus
 // user 2026-12-17: Lua score functions return 0 in multiplayer until the game is over (CvLuaPlayer / CvLuaTeam)
 #define NO_SCORE_IN_MP
 #define SPECIAL_CITY_STATES
-// iExtraGameData of the special City-State notifications: Lua/LekmodAnnouncementBanner.lua also shows them as a banner
+// iExtraGameData of the special City-State notifications: Lua/ScionAnnouncementBanner.lua also shows them as a banner
 #define ANNOUNCEMENT_BANNER_MARKER 4242
 // Special City-State auctions (St. Petersburg, Shanghai, Sparta): % chance per turn inside the era window, once per game
 #define AUCTION_CHANCE_PERCENT 3

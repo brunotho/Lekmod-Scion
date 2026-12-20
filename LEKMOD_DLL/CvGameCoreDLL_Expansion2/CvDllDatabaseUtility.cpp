@@ -46,7 +46,7 @@ size_t MinValue(size_t a, size_t b);
 
 #ifdef BUNDLED_MAPS
 //------------------------------------------------------------------------------
-// Lekmap Scion: copy this DLC folder's Maps\*.lua into Assets\Maps\Lekmap Scion\ (see BUNDLED_MAPS).
+// Scion Pangaea: copy this DLC folder's Maps\*.lua into Assets\Maps\Scion\ (see BUNDLED_MAPS).
 // Two folders up from the DLL (Assets\DLC\<package>); nothing happens if the DLL isn't in an Assets\DLC folder.
 //------------------------------------------------------------------------------
 namespace
@@ -166,8 +166,8 @@ void NoteMapSyncError(std::string& strFirstError, const char* szWhat, const std:
 }
 }
 
-// Lekmap Scion takes precedence (user, 2026-11-29): .lua files with the names of the mod's map scripts in any other
-// folder under Assets\Maps (an old standalone download such as "Lekmap Scion 0.1.8") are deleted, so the game can't
+// Scion Pangaea takes precedence (user, 2026-11-29): .lua files with the names of the mod's map scripts in any other
+// folder under Assets\Maps (an old standalone download such as "Lekmap Scion 0.1.8", or "Lekmap Scion" from before the rename) are deleted, so the game can't
 // list or include() an old copy. Only files with exactly our names; other maps and files stay.
 int RemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::wstring>& aSourceLower, std::string& strFirstError)
 {
@@ -183,7 +183,7 @@ int RemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::wstring
 			if(!(kFind.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
 				continue;
 			const std::wstring szName(kFind.cFileName);
-			if(szName == L"." || szName == L".." || LekmodLower(szName) == L"lekmap scion")
+			if(szName == L"." || szName == L".." || LekmodLower(szName) == L"scion")
 				continue;
 			aDirs.push_back(szMaps + szName + L"\\");
 		}
@@ -232,7 +232,7 @@ void SyncMapScripts(HMODULE hModule)
 	}
 
 	const std::wstring szSource = szPackage + L"\\Maps\\";
-	const std::wstring szTarget = szAssets + L"\\Maps\\Lekmap Scion\\";
+	const std::wstring szTarget = szAssets + L"\\Maps\\Scion\\";
 	std::vector<std::wstring> aSource;
 	ListLuaFiles(szSource, aSource);
 	if(aSource.empty())
@@ -287,7 +287,16 @@ void SyncMapScripts(HMODULE hModule)
 			else
 				NoteMapSyncError(strFirstError, "deleting", aTarget[i]);
 		}
-		iOldCopies = RemoveOtherCopies(szAssets + L"\\Maps\\", aSourceLower, strFirstError);
+		// the map's files before the rename to Scion (2026-12-20) count as old copies too, wherever they are
+		static const wchar_t* aszRetired[] = { L"lekmapscion_fractalpangaea.lua", L"lekmap_config.lua", L"lekmap_islandcatalog.lua",
+			L"lekmap_islandengine.lua", L"lekmap_islands_equatorring.lua", L"lekmap_islands_fractalpangaea.lua", L"lekmap_landmass_equatorring.lua",
+			L"lekmap_landmass_fractalpangaea.lua", L"lekmap_pangaeapipeline.lua", L"lekmap_pipelineflowlog.lua" };
+		std::vector<std::wstring> aOldNames = aSourceLower;
+		for(size_t i = 0; i < sizeof(aszRetired) / sizeof(aszRetired[0]); ++i)
+			aOldNames.push_back(aszRetired[i]);
+		iOldCopies = RemoveOtherCopies(szAssets + L"\\Maps\\", aOldNames, strFirstError);
+		// the folder the map used before the rename: gone once it holds nothing else
+		RemoveDirectoryW((szAssets + L"\\Maps\\Lekmap Scion").c_str());
 	}
 
 	// restart needed only when the game's map list is out of date (old copies elsewhere were listed too)
@@ -540,7 +549,7 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 	}
 #ifdef BUNDLED_MAPS
 	if(!s_strMapSync.empty())
-		LogMsg("Lekmap Scion maps: %s", s_strMapSync.c_str());
+		LogMsg("Scion maps: %s", s_strMapSync.c_str());
 #endif
 
 	db->EndTransaction();

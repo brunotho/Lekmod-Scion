@@ -147,7 +147,7 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvCombatInfo* pkCombatInfo)
 
 //	---------------------------------------------------------------------------
 #ifdef SPECS_2026_11_18
-/// GameEvents.MeleeAttackerDied(owner, unit type): a unit died attacking in melee (Lua/LekmodCombatSounds.lua plays a sound)
+/// GameEvents.MeleeAttackerDied(owner, unit type): a unit died attacking in melee (Lua/ScionCombatSounds.lua plays a sound)
 static void MeleeAttackerDiedHook(const CvUnit* pkAttacker)
 {
 	if (pkAttacker == NULL)

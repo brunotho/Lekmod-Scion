@@ -1,6 +1,6 @@
 name: Website
 
-# Builds the Lekmod Scion website (website/) and publishes it on GitHub Pages.
+# Builds the Scion website (website/) and publishes it on GitHub Pages.
 # Runs when a release is published, or by hand (Actions > Website > Run workflow).
 # One-time setup: repo Settings > Pages > Source = "GitHub Actions".
 

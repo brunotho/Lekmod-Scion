@@ -10,7 +10,7 @@ Declaring the sheet SIZE x 256 / 22 wide and scaling u/v/width/height by the sam
 region while the glyph is drawn SIZE px (the game normalizes u/v by the declared texture size; unverified in game
 as of 2026-11-29: if the icon shows a wrong piece of the sheet, the engine uses the real texture size instead).
 
-Writes LEKMOD/Art/Lekmod (v 1)/UI/LekmodLockFontIcon_22.ggxml; the IconFontTextures / IconFontMapping rows are in
+Writes LEKMOD/Art/Lekmod (v 1)/UI/ScionLockFontIcon_22.ggxml; the IconFontTextures / IconFontMapping rows are in
 CIV5Units.xml.
 
 usage: python art_sources/tools/build_lock_font_icon.py [size]   (default 16)
@@ -51,7 +51,7 @@ def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 16
     k = n / BASE_N
     tw, u, v = round(SHEET * k), round(BASE_U * k), round(BASE_V * k)
-    with open(os.path.join(OUT, "LekmodLockFontIcon_22.ggxml"), "w", newline="\r\n") as f:
+    with open(os.path.join(OUT, "ScionLockFontIcon_22.ggxml"), "w", newline="\r\n") as f:
         f.write(GGXML.format(tw=tw, u=u, v=v, n=n))
     print("wrote ggxml: sheet", tw, "glyph", u, v, n)
 

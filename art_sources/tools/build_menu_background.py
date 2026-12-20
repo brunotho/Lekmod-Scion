@@ -3,7 +3,7 @@
     python art_sources/tools/build_menu_background.py <source image> <out .dds> [--keep <source copy .jpg>]
 
 Cover-scales the picture to 1920x1200 (centre crop), writes BC1 (no alpha) with one mip via texconv, like
-LEKMOD/Art/Lekmod (v 1)/UI/lekmod_menu_background.dds. --keep also saves the 1920x1200 crop as the filed source
+LEKMOD/Art/Lekmod (v 1)/UI/scion_menu_background.dds. --keep also saves the 1920x1200 crop as the filed source
 (art_sources/menu_backgrounds/). See art_sources/README.md, "Main menu backgrounds".
 """
 import os, shutil, subprocess, sys, tempfile

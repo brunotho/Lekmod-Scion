@@ -28,7 +28,7 @@ end
 include( "IconSupport" );
 include( "SupportFunctions"  );
 include( "InstanceManager" );
-include( "Lekmod_version.lua" );
+include( "Scion_version.lua" );
 local g_ChatInstances = {};
 
 local g_iChatTeam   = -1;

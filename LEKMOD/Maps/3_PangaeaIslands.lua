@@ -1,6 +1,6 @@
 ------------------------------------------------------------------------------
 -- 3_PangaeaIslands.lua — load placers + policies + island engine.
--- Draft/place loop lives in Lekmap_IslandEngine.lua (GeneratePangaeaIslands).
+-- Draft/place loop lives in ScionMap_IslandEngine.lua (GeneratePangaeaIslands).
 -- Coastal bonus islands and inland-sea spray are NOT here.
 ------------------------------------------------------------------------------
 if MapgenPrint then
@@ -48,7 +48,7 @@ include("XX_island_rare_HotspotTrail");
 -- include("XX_island_rare_EllipseArchipelago");
 -- include("XX_island_rare_RiverDelta");
 
-include("Lekmap_IslandCatalog");
-include("Lekmap_Islands_FractalPangaea");
-include("Lekmap_Islands_EquatorRing");
-include("Lekmap_IslandEngine");
+include("ScionMap_IslandCatalog");
+include("ScionMap_Islands_FractalPangaea");
+include("ScionMap_Islands_EquatorRing");
+include("ScionMap_IslandEngine");

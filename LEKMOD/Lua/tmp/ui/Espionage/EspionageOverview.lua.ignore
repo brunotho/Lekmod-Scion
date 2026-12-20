@@ -1625,7 +1625,7 @@ end
 -- LEKMOD: the activity icon left of the progress bar; diplomats show a level-up arrow (art_sources/tools/build_levelup_icon.py)
 function SetActivityIcon(control, progressBarState)
 	if (progressBarState.LevelUpIcon) then
-		control:SetTexture("lekmod_esp_levelup45.dds");
+		control:SetTexture("scion_esp_levelup45.dds");
 		control:SetTextureOffsetVal(0, 0);
 	else
 		control:SetTexture("Esp_FramedIcons45_Expansion.dds");

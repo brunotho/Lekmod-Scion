@@ -9,7 +9,7 @@ REM the menu background and the ui_check reminder). See :ui at the end.
 set "LEKEUI="
 for /d %%D in (UI_bc1*) do set "LEKEUI=%cd%\%%D"
 set "LEKKEEP=TradeLogic SimpleDiploTrade DiploTrade CityStateDiploPopup OptionsMenu SocialPolicyPopup FrontEnd"
-IF DEFINED LEKEUI echo EUI found: "%LEKEUI%". Lekmod Scion leaves EUI its own screens.
+IF DEFINED LEKEUI echo EUI found: "%LEKEUI%". Scion leaves EUI its own screens.
 IF EXIST "%patchfolder%\Lua\UI\CityStatePersonalityHelper.lua" (
   copy /y "%patchfolder%\Lua\UI\CityStatePersonalityHelper.lua" "%patchfolder%\CityStatePersonalityHelper.lua.bak" > nul
 )
@@ -120,7 +120,7 @@ REM ----------------------------------------------------------------------------
 call :ui "ui\NotificationPanel\DiploCorner.lua.ignore" "DiploCorner.lua"
 call :ui "ui\NotificationPanel\DiploCorner.xml.ignore" "DiploCorner.xml"
 REM --------------------------------------------------------------------------------------------------
-REM LEKMOD (2026-10-27): GenericPopup includes LekmodAnnexCityPopup (Raze on puppets); standard UI only
+REM LEKMOD (2026-10-27): GenericPopup includes ScionAnnexCityPopup (Raze on puppets); standard UI only
 call :ui "ui\Popups\GenericPopup.lua.ignore" "GenericPopup.lua"
 call :ui "ui\NotificationPanel\DiploList.lua.ignore" "DiploList.lua"
 call :ui "ui\NotificationPanel\NotificationPanel.lua.ignore" "NotificationPanel.lua"

@@ -8324,7 +8324,7 @@ EraTypes CvGame::GetSpecialCityStateEra() const
 	}
 	return (EraTypes)iEra;
 }
-int& CvGame::LekmodAuction(int iAuction, int iField)
+int& CvGame::ScionAuction(int iAuction, int iField)
 {
 	if ((int)m_aiAuctions.size() < NUM_AUCTIONS * AUCTION_STRIDE)
 		m_aiAuctions.resize(NUM_AUCTIONS * AUCTION_STRIDE, 0);
@@ -8426,7 +8426,7 @@ bool CvGame::OfferGreatWork(PlayerTypes ePlayer, int iWork)
 	const int iAuction = AUCTION_CAMBRIDGE;
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || !GET_PLAYER(ePlayer).isAlive() || !GET_PLAYER(ePlayer).isHuman())
 		return false;
-	if (LekmodAuction(iAuction, LAF_STATE) != LAS_OPEN || LekmodAuction(iAuction, LAF_OPEN_TURN) != getGameTurn() || LekmodAuction(iAuction, LAF_BIDS + ePlayer) > 0)
+	if (ScionAuction(iAuction, LAF_STATE) != LAS_OPEN || ScionAuction(iAuction, LAF_OPEN_TURN) != getGameTurn() || ScionAuction(iAuction, LAF_BIDS + ePlayer) > 0)
 		return false;
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	int iLoop;
@@ -8486,9 +8486,9 @@ PlayerTypes CvGame::CambridgeAlly(PlayerTypes eMinor)
 	const int iAuction = AUCTION_CAMBRIDGE;
 	if ((int)m_aiAuctions.size() < NUM_AUCTIONS * AUCTION_STRIDE)
 		return NO_PLAYER;
-	if (LekmodAuction(iAuction, LAF_STATE) != LAS_DONE || LekmodAuction(iAuction, LAF_MINOR) != (int)eMinor || LekmodAuction(iAuction, LAF_END_TURN) <= 0)
+	if (ScionAuction(iAuction, LAF_STATE) != LAS_DONE || ScionAuction(iAuction, LAF_MINOR) != (int)eMinor || ScionAuction(iAuction, LAF_END_TURN) <= 0)
 		return NO_PLAYER;
-	const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
+	const int iWinner = ScionAuction(iAuction, LAF_WINNER);
 	return (iWinner >= 0 && iWinner < MAX_MAJOR_CIVS) ? (PlayerTypes)iWinner : NO_PLAYER;
 }
 // Cambridge's investment winner may keep units on Cambridge's city tile until the payout (not while at war with Cambridge)
@@ -8503,8 +8503,8 @@ bool CvGame::MayStandInCity(PlayerTypes eUnitOwner, const CvCity* pCity)
 // Units of other players on Cambridge's city tile that may no longer stand there move to the nearest valid tile
 void CvGame::EjectCambridgeGuests()
 {
-	const int iMinor = LekmodAuction(AUCTION_CAMBRIDGE, LAF_MINOR);
-	if (iMinor < MAX_MAJOR_CIVS || iMinor >= MAX_CIV_PLAYERS || LekmodAuction(AUCTION_CAMBRIDGE, LAF_STATE) == LAS_NONE)
+	const int iMinor = ScionAuction(AUCTION_CAMBRIDGE, LAF_MINOR);
+	if (iMinor < MAX_MAJOR_CIVS || iMinor >= MAX_CIV_PLAYERS || ScionAuction(AUCTION_CAMBRIDGE, LAF_STATE) == LAS_NONE)
 		return;
 	CvCity* pCity = GET_PLAYER((PlayerTypes)iMinor).getCapitalCity();
 	CvPlot* pPlot = pCity ? pCity->plot() : NULL;
@@ -8526,16 +8526,16 @@ void CvGame::EjectCambridgeGuests()
 void CvGame::SetCambridgeLock(bool bOn)
 {
 	const int iAuction = AUCTION_CAMBRIDGE;
-	const PlayerTypes eMinor = (PlayerTypes)LekmodAuction(iAuction, LAF_MINOR);
-	const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
+	const PlayerTypes eMinor = (PlayerTypes)ScionAuction(iAuction, LAF_MINOR);
+	const int iWinner = ScionAuction(iAuction, LAF_WINNER);
 	if (iWinner < 0 || iWinner >= MAX_MAJOR_CIVS || eMinor < MAX_MAJOR_CIVS || eMinor >= MAX_CIV_PLAYERS)
 		return;
 	CvMinorCivAI* pMinorAI = GET_PLAYER(eMinor).GetMinorCivAI();
 	const int iBefore = pMinorAI->GetEffectiveFriendshipWithMajor((PlayerTypes)iWinner);
 	if (bOn)
-		LekmodAuction(iAuction, LAF_END_TURN) = getGameTurn() + CAMBRIDGE_PAYOUT_TURNS;
+		ScionAuction(iAuction, LAF_END_TURN) = getGameTurn() + CAMBRIDGE_PAYOUT_TURNS;
 	else
-		LekmodAuction(iAuction, LAF_END_TURN) = 0;
+		ScionAuction(iAuction, LAF_END_TURN) = 0;
 	const int iAfter = pMinorAI->GetEffectiveFriendshipWithMajor((PlayerTypes)iWinner);
 	if (GET_PLAYER(eMinor).isAlive() && iBefore != iAfter)
 		pMinorAI->DoFriendshipChangeEffects((PlayerTypes)iWinner, iBefore, iAfter);
@@ -8552,14 +8552,14 @@ bool CvGame::PlaceBid(PlayerTypes ePlayer, int iAuction, int iGold)
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	if (!kPlayer.isAlive() || !kPlayer.isHuman()) // AIs never bid
 		return false;
-	if (LekmodAuction(iAuction, LAF_STATE) != LAS_OPEN || LekmodAuction(iAuction, LAF_OPEN_TURN) != getGameTurn())
+	if (ScionAuction(iAuction, LAF_STATE) != LAS_OPEN || ScionAuction(iAuction, LAF_OPEN_TURN) != getGameTurn())
 		return false;
-	if (LekmodAuction(iAuction, LAF_BIDS + ePlayer) > 0 || kPlayer.GetTreasury()->GetGold() < iGold)
+	if (ScionAuction(iAuction, LAF_BIDS + ePlayer) > 0 || kPlayer.GetTreasury()->GetGold() < iGold)
 		return false;
-	const int iMinor = LekmodAuction(iAuction, LAF_MINOR);
+	const int iMinor = ScionAuction(iAuction, LAF_MINOR);
 	kPlayer.GetTreasury()->ChangeGold(-iGold); // held until the result
-	LekmodAuction(iAuction, LAF_BIDS + ePlayer) = iGold + iWorkValue;
-	LekmodAuction(iAuction, LAF_INFLUENCE + ePlayer) = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).GetMinorCivAI()->GetEffectiveFriendshipWithMajor(ePlayer) : 0;
+	ScionAuction(iAuction, LAF_BIDS + ePlayer) = iGold + iWorkValue;
+	ScionAuction(iAuction, LAF_INFLUENCE + ePlayer) = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).GetMinorCivAI()->GetEffectiveFriendshipWithMajor(ePlayer) : 0;
 	return true;
 }
 // Once per game turn (after the turn number advanced): resolve the auctions of the turn before, end Shanghai's exhibition, open new ones
@@ -8569,12 +8569,12 @@ void CvGame::DoAuctions()
 	EjectCambridgeGuests();
 	for (int iAuction = 0; iAuction < NUM_AUCTIONS; iAuction++)
 	{
-		const int iMinor = LekmodAuction(iAuction, LAF_MINOR);
+		const int iMinor = ScionAuction(iAuction, LAF_MINOR);
 		const char* szMinorKey = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).getNameKey() : "";
 		// Shanghai's exhibition ends
-		if (iAuction == AUCTION_EXHIBITION && LekmodAuction(iAuction, LAF_STATE) == LAS_DONE && LekmodAuction(iAuction, LAF_END_TURN) == iTurn)
+		if (iAuction == AUCTION_EXHIBITION && ScionAuction(iAuction, LAF_STATE) == LAS_DONE && ScionAuction(iAuction, LAF_END_TURN) == iTurn)
 		{
-			const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
+			const int iWinner = ScionAuction(iAuction, LAF_WINNER);
 			if (iWinner >= 0 && iWinner < MAX_MAJOR_CIVS && GET_PLAYER((PlayerTypes)iWinner).isAlive())
 			{
 				GET_PLAYER((PlayerTypes)iWinner).ChangeJONSCultureCityModifier(-EXHIBITION_CULTURE_PERCENT);
@@ -8586,9 +8586,9 @@ void CvGame::DoAuctions()
 			}
 		}
 		// Cambridge's payout
-		if (iAuction == AUCTION_CAMBRIDGE && LekmodAuction(iAuction, LAF_STATE) == LAS_DONE && LekmodAuction(iAuction, LAF_END_TURN) > 0 && LekmodAuction(iAuction, LAF_END_TURN) <= iTurn)
+		if (iAuction == AUCTION_CAMBRIDGE && ScionAuction(iAuction, LAF_STATE) == LAS_DONE && ScionAuction(iAuction, LAF_END_TURN) > 0 && ScionAuction(iAuction, LAF_END_TURN) <= iTurn)
 		{
-			const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
+			const int iWinner = ScionAuction(iAuction, LAF_WINNER);
 			CvCity* pCambridge = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).getCapitalCity() : NULL;
 			const bool bSafe = (pCambridge != NULL && GET_PLAYER((PlayerTypes)iMinor).isAlive());
 			SetCambridgeLock(false);
@@ -8612,15 +8612,15 @@ void CvGame::DoAuctions()
 				AuctionNotify((PlayerTypes)iWinner, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 			}
 		}
-		if (LekmodAuction(iAuction, LAF_STATE) != LAS_OPEN || LekmodAuction(iAuction, LAF_OPEN_TURN) >= iTurn)
+		if (ScionAuction(iAuction, LAF_STATE) != LAS_OPEN || ScionAuction(iAuction, LAF_OPEN_TURN) >= iTurn)
 			continue;
 		// resolve: the highest bid among the living bidders
-		LekmodAuction(iAuction, LAF_STATE) = LAS_DONE;
+		ScionAuction(iAuction, LAF_STATE) = LAS_DONE;
 		int iBest = 0;
 		std::vector<int> aiTop;
 		for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 		{
-			const int iBid = LekmodAuction(iAuction, LAF_BIDS + iPlayer);
+			const int iBid = ScionAuction(iAuction, LAF_BIDS + iPlayer);
 			if (iBid <= 0 || !GET_PLAYER((PlayerTypes)iPlayer).isAlive())
 				continue;
 			if (iBid > iBest) { iBest = iBid; aiTop.clear(); }
@@ -8644,7 +8644,7 @@ void CvGame::DoAuctions()
 		if (iAuction == AUCTION_CAMBRIDGE)
 		{
 			for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
-				if (LekmodAuction(iAuction, LAF_BIDS + iPlayer) <= 0 && CambridgeNumWorks((PlayerTypes)iPlayer) > 0)
+				if (ScionAuction(iAuction, LAF_BIDS + iPlayer) <= 0 && CambridgeNumWorks((PlayerTypes)iPlayer) > 0)
 					ReturnCambridgeWorks((PlayerTypes)iPlayer, true);
 		}
 		// St. Petersburg with a tie for first: every tied bidder gets one Great Work and 67% back
@@ -8657,18 +8657,18 @@ void CvGame::DoAuctions()
 			int iBestInfluence = -1000000;
 			for (uint i = 0; i < aiTop.size(); i++)
 			{
-				const int iInfluence = LekmodAuction(iAuction, LAF_INFLUENCE + aiTop[i]);
+				const int iInfluence = ScionAuction(iAuction, LAF_INFLUENCE + aiTop[i]);
 				if (iInfluence > iBestInfluence) { iBestInfluence = iInfluence; aiBest.clear(); }
 				if (iInfluence == iBestInfluence) aiBest.push_back(aiTop[i]);
 			}
 			iWinner = aiBest[aiBest.size() > 1 ? getJonRandNum(aiBest.size(), "Lekmod auction tie") : 0];
 			aiTop.clear();
 			aiTop.push_back(iWinner);
-			LekmodAuction(iAuction, LAF_WINNER) = iWinner;
+			ScionAuction(iAuction, LAF_WINNER) = iWinner;
 		}
 		for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 		{
-			const int iBid = LekmodAuction(iAuction, LAF_BIDS + iPlayer);
+			const int iBid = ScionAuction(iAuction, LAF_BIDS + iPlayer);
 			CvPlayer& kBidder = GET_PLAYER((PlayerTypes)iPlayer);
 			if (iBid <= 0 || !kBidder.isAlive())
 				continue;
@@ -8690,7 +8690,7 @@ void CvGame::DoAuctions()
 				else if (iAuction == AUCTION_EXHIBITION)
 				{
 					kBidder.ChangeJONSCultureCityModifier(EXHIBITION_CULTURE_PERCENT);
-					LekmodAuction(iAuction, LAF_END_TURN) = iTurn + EXHIBITION_TURNS;
+					ScionAuction(iAuction, LAF_END_TURN) = iTurn + EXHIBITION_TURNS;
 				}
 				else if (iAuction == AUCTION_CAMBRIDGE)
 				{
@@ -8741,18 +8741,18 @@ void CvGame::DoAuctions()
 		EraTypes eFirst = NO_ERA;
 		EraTypes eLast = NO_ERA;
 		const int iAuction = AuctionKindForMinor(kMinor.GetMinorCivAI()->GetMinorCivType(), eFirst, eLast);
-		if (iAuction < 0 || LekmodAuction(iAuction, LAF_STATE) != LAS_NONE || eEra < eFirst || eEra > eLast)
+		if (iAuction < 0 || ScionAuction(iAuction, LAF_STATE) != LAS_NONE || eEra < eFirst || eEra > eLast)
 			continue;
 		if (getJonRandNum(100, "Lekmod auction trigger") >= AUCTION_CHANCE_PERCENT)
 			continue;
-		LekmodAuction(iAuction, LAF_STATE) = LAS_OPEN;
-		LekmodAuction(iAuction, LAF_MINOR) = iMinor;
-		LekmodAuction(iAuction, LAF_OPEN_TURN) = iTurn;
-		LekmodAuction(iAuction, LAF_WINNER) = -1;
+		ScionAuction(iAuction, LAF_STATE) = LAS_OPEN;
+		ScionAuction(iAuction, LAF_MINOR) = iMinor;
+		ScionAuction(iAuction, LAF_OPEN_TURN) = iTurn;
+		ScionAuction(iAuction, LAF_WINNER) = -1;
 		for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 		{
-			LekmodAuction(iAuction, LAF_BIDS + iPlayer) = 0;
-			LekmodAuction(iAuction, LAF_INFLUENCE + iPlayer) = 0;
+			ScionAuction(iAuction, LAF_BIDS + iPlayer) = 0;
+			ScionAuction(iAuction, LAF_INFLUENCE + iPlayer) = 0;
 		}
 		const char* aszOpen[NUM_AUCTIONS] = { "TXT_KEY_AUCTION_OPEN_GREAT_WORKS", "TXT_KEY_AUCTION_OPEN_EXHIBITION", "TXT_KEY_AUCTION_OPEN_VETERAN_GENERAL", "TXT_KEY_AUCTION_OPEN_CAMBRIDGE" };
 		Localization::String strMessage = Localization::Lookup(aszOpen[iAuction]);

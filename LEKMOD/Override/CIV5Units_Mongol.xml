@@ -78,15 +78,6 @@
 		<Row Tag="TXT_KEY_DEFENSEMOD_DOMAIN">
 			<Text>Defense VS {1_DomainTypeName}</Text>
 		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_MENU_DISCORD">
-  			<Text>DISCORD</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_MENU_DISCORD_TT">
-  			<Text>Join the Lekmod Discord</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_MENU_GITHUB">
-  			<Text>GITHUB</Text>
-		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_UNREACHABLE">
 			<Text>Running Scion {1_Version} - [COLOR_WARNING_TEXT]Cannot reach update server[ENDCOLOR]</Text>
 		</Row>
@@ -98,9 +89,6 @@
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_TT_OUTDATED">
 			<Text>A newer Scion build is available. Click to download.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_LEKMOD_MENU_GITHUB_TT">
-  			<Text>Open the Scion GitHub repository</Text>
 		</Row>
 		<Row Tag="TXT_KEY_LEKMOD_MENU_VERSION_CHECKING">
   			<Text>Running Scion {1_Version} - [COLOR_YELLOW]Checking for updates...[ENDCOLOR]</Text>
@@ -147841,7 +147829,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Reformation belief</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MAPS_OLD_FOLDER">
-			<Text>An old Lekmap Scion download is still installed: {1_Folder}[NEWLINE]Delete that folder (Scion brings its own copy in Assets/Maps/Lekmap Scion), then restart the game.</Text>
+			<Text>An old copy of the Scion map is still installed: {1_Folder}[NEWLINE]Delete that folder (Scion brings its own copy in Assets/Maps/Scion), then restart the game.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_UI_BANNERS">
 			<Text>City banners</Text>
@@ -148850,7 +148838,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_UNIT_TYPE_LINE">
 			<Text>Unit type: {1_Type}</Text>
 		</Row>
-		<!-- LEKMOD: promotion templates (2026-11-05, Lua/LekmodPromotionTemplates.lua) -->
+		<!-- LEKMOD: promotion templates (2026-11-05, Lua/ScionPromotionTemplates.lua) -->
 		<Row Tag="TXT_KEY_PT_UNITCOMBAT_RECON">
 			<Text>Recon</Text>
 		</Row>

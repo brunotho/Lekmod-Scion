@@ -23,13 +23,13 @@ Work in `C:\Users\bbruno\civ-tools\lek`, branch `dev`. CLAUDE.md §0b.2 and §9 
 
 ## 2. Bump (one commit "Release <new>")
 Old -> new in exactly these places (count the hits; a different count = stop):
-- `LEKMOD/Lua/Utilities/Lekmod_version.lua` `LOCAL_VERSION = "v<new>"` (1)
+- `LEKMOD/Lua/Utilities/Scion_version.lua` `LOCAL_VERSION = "v<new>"` (1)
 - `LEKMOD/Override/CIV5Units_Mongol.xml` `SCION v<new>` (4)
-- `LekmodInstaller/github_setup/scion_versions.json` and `rosebranch_versions.json` (kept equal): key `"v<new>"`, `release_date` today, `"Lekmod Scion <new>"` (1 each)
+- `LekmodInstaller/github_setup/scion_versions.json` and `rosebranch_versions.json` (kept equal): key `"v<new>"`, `release_date` today, `"Scion <new>"` (1 each)
 - `changelog.txt`: the heading `## <old> (<date>)` -> `## <new> (<today>)` (1; the UNRELEASED block above it stays empty)
-- `map/CHANGELOG.txt`: `# Lekmap Scion <new> (` (1)
+- `map/CHANGELOG.txt`: `# Scion Pangaea <new> (` (1)
 - `website/data/patches.txt`: `version: <new>` (in the current patch's block; no `previous:` line: the History link to the previous build was a one-off for 0.2.10, user 2026-12-18)
-- `website/templates/install.html.erb`: `Lekmod Scion <new>` (2)
+- `website/templates/install.html.erb`: `Scion <new>` (2)
 Keep each file's line endings (Python byte I/O, see CLAUDE.md §4). Then `ruby website/gen_civilopedia.rb` and commit all of it (stage paths explicitly).
 
 ## 3. Frozen texts
@@ -37,8 +37,8 @@ Drop every changelog line starting with `  | `, run `ruby website/freeze_refs.rb
 
 ## 4. Check and package
 - `python tools/release.py check <new>` must print ok.
-- `python tools/release.py package <new> --patch <P>` -> `dist/Lekmod Scion <new>.zip`.
-- Look inside the zip (Python `zipfile`): `PATCH_LEVEL` value = P (last one in `Override/CIV5Units.xml`); `Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` md5 = `patches/menu_background_patch<P>.dds`; DLL md5 = `LEKMOD/CvGameCore_Expansion2.dll`; `SCION v<new>` 4 times in the texts; two or three texts changed since the last release are in it (from `git log <old tag>..HEAD`).
+- `python tools/release.py package <new> --patch <P>` -> `dist/Scion <new>.zip`.
+- Look inside the zip (Python `zipfile`): `PATCH_LEVEL` value = P (last one in `Override/CIV5Units.xml`); `Art/Lekmod (v 1)/UI/scion_menu_background.dds` md5 = `patches/menu_background_patch<P>.dds`; DLL md5 = `LEKMOD/CvGameCore_Expansion2.dll`; `SCION v<new>` 4 times in the texts; two or three texts changed since the last release are in it (from `git log <old tag>..HEAD`).
 
 ## 5. Push and publish
 - `git push origin dev dev:main` (never to `upstream`).

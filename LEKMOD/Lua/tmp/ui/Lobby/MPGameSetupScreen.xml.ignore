@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Context ColorSet="Beige_Black" Font="TwCenMT18" FontStyle="Shadow" >
 
-    <Image Anchor="C,C" Offset="0,-470"  Size="170,61" Texture="lekmodlogo.dds" ID="LekmodLogo" Hidden="0"/>
+    <Image Anchor="C,C" Offset="0,-470"  Size="170,61" Texture="scionlogo.dds" ID="LekmodLogo" Hidden="0"/>
     
     <Instance Name="GameOptionInstance">
       <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Anchor="L,C" TextAnchorSide="Right" Font="TwCenMT20" Offset="10,0" TextOffset="40,0" IsChecked="0" ID="GameOptionRoot" ConsumeMouse="1" />

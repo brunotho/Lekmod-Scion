@@ -7,13 +7,13 @@ include( "InstanceManager" );
 include( "UniqueBonuses" );
 include( "MPGameOptions" );
 include( "TurnStatusBehavior" ); -- for turn status button behavior
-include( "Lekmod_version.lua" );
-include( "Lekmod_staging_draft.lua" );
+include( "Scion_version.lua" );
+include( "Scion_staging_draft.lua" );
 
 -------------------------------------------------
 -- Globals
 -------------------------------------------------
--- m_SlotInstances / m_PlayerNames are globals so Lekmod_staging_draft.lua can
+-- m_SlotInstances / m_PlayerNames are globals so Scion_staging_draft.lua can
 -- align ban boxes and draft icons with the visible player list.
 m_SlotInstances = {};
 local g_ChatInstances = {};

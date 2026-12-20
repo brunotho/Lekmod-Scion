@@ -710,9 +710,9 @@ function ForeignCityInfo( city, player )
 	table.insert( lines, ForeignCivSummary( player ) );
 	return table.concat( lines, "[NEWLINE]" ) .. "[NEWLINE][NEWLINE]";
 end
--- the civilization summary (era, technologies, policies, ...) lives in Lua/LekmodCivSummary.lua, shared with the
+-- the civilization summary (era, technologies, policies, ...) lives in Lua/ScionCivSummary.lua, shared with the
 -- multiplayer player list (MPList.lua)
-include( "LekmodCivSummary" );
+include( "ScionCivSummary" );
 -- hover tooltip of another civilization's city banner: summary (built now) + the text the last refresh kept
 local g_BannerTip = {};
 TTManager:GetTypeControlTable( "CityBannerTooltip", g_BannerTip );

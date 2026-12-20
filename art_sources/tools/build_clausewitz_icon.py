@@ -1,5 +1,5 @@
 """Round Clausewitz portrait for Berlin's "Clausewitz's Legacy" button in the city screen
-(LekmodClausewitz45.dds, 45x45, in LEKMOD/Art/Lekmod (v 1)/Art/CityStates/).
+(ScionClausewitz45.dds, 45x45, in LEKMOD/Art/Lekmod (v 1)/Art/CityStates/).
 
 Source: art_sources/citystates/clausewitz_portrait_v1.jpg (the user's picture, 2026-10-27; a public-domain portrait).
 Cropped to head and collar, circle with the gold rim of round_icon.py, written uncompressed with texconv.
@@ -31,9 +31,9 @@ img = big.resize((SIZE, SIZE), Image.LANCZOS)
 img.putalpha(mask.resize((SIZE, SIZE), Image.BOX))
 img = gold_rim(img, (1, 1, SIZE - 1, SIZE - 1))
 os.makedirs(OUT_DIR, exist_ok=True)
-png = os.path.join(OUT_DIR, "LekmodClausewitz45.png")
+png = os.path.join(OUT_DIR, "ScionClausewitz45.png")
 img.save(png)
 img.resize((SIZE * 4, SIZE * 4), Image.NEAREST).save(os.path.join(ROOT, "art_sources", "citystates", "preview_clausewitz_x4.png"))
 subprocess.run([TEXCONV, "-f", "B8G8R8A8_UNORM", "-m", "1", "-y", "-o", OUT_DIR, png], check=True, stdout=subprocess.DEVNULL)
 os.remove(png)
-print("wrote", os.path.join(OUT_DIR, "LekmodClausewitz45.dds"))
+print("wrote", os.path.join(OUT_DIR, "ScionClausewitz45.dds"))
