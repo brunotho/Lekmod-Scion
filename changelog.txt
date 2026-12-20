@@ -1218,7 +1218,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Literary Tradition[ENDCOLOR][NEWLINE][ICON_BULLET]2 [ICON_GREAT_WORK] Great Works appear in empty slots[NEWLINE][ICON_BULLET]+1 [ICON_CULTURE] Culture from every [COLOR_POSITIVE_TEXT]Trading Post[ENDCOLOR]
 - Reworked: {Aesthetics} POLICY_FINE_ARTS
   | [COLOR_POSITIVE_TEXT]Fine Arts[ENDCOLOR][NEWLINE][ICON_BULLET]Guilds have 1 more specialist slot[NEWLINE][ICON_BULLET]+20% yields from [ICON_GREAT_WORK] Great Works[NEWLINE][ICON_BULLET]+20% [ICON_TOURISM] Tourism from culture buildings
-- Added: {Autocracy} Cult of Personality: +2 Happiness from each Great Work
+- Changed: {Autocracy} Cult of Personality: +2 Happiness from each Great Work
 - New: {Freedom} POLICY_SOFT_POWER
   | [COLOR_POSITIVE_TEXT]Soft Power[ENDCOLOR][NEWLINE]Concert Tours of Great Musicians are 25% stronger.[NEWLINE]World Congress: civilizations you are Popular over count like those you are Influential over (+1 Delegate each).
   - the Delegate part changes the World Congress rule: +1 Delegate for each civilization you are Influential over, -1 for each civilization Influential over you
@@ -1252,9 +1252,9 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   - Oil 18 / 8 (was 7 / 4)
   - Aluminum 24 / 12 (was 8 / 3)
   - Uranium 6 / 2 (was 2 / 1)
-- Added: {Castle (and its unique replacements)} 3 Horses
-- Removed: {Caravansary (and its unique replacements)} the 2 Horses
-- Added: {Ironworks} Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
+- Changed: {Castle (and its unique replacements)} provides 3 Horses
+- Changed: {Caravansary (and its unique replacements)} no longer provides 2 Horses
+- Changed: {Ironworks} Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
 - Changed: {Industrial Buildings} Oil Refinery:
   - no longer needs improved Oil nearby
   - provides 6 Oil and +4 Production on the building
@@ -1266,7 +1266,7 @@ Strategic resources come in bigger deposits and from new buildings and policies,
   - provides 10 Aluminum (was 2)
   - +5 Production on the building and on Aluminum tiles
   - 20 Gold maintenance (was 3)
-- Added: {Great Merchant: Customs House} a Customs House built on a strategic resource gives 50% more of it (rounded down; e.g. 13 instead of 9 Iron)
+- Changed: {Great Merchant: Customs House} a Customs House built on a strategic resource gives 50% more of it (rounded down; e.g. 13 instead of 9 Iron)
 - Added: {Uranium Mapping Project} Uranium Mapping Project (Plastics, cost 250): reveals all Uranium on the map; mining it still needs Atomic Theory
 - Reworked: {Rationalism} POLICY_BRANCH_RATIONALISM
   | Adopting Rationalism:[NEWLINE][ICON_BULLET]Earn [ICON_GREAT_SCIENTIST] Great Scientists 20% faster[NEWLINE][ICON_BULLET]Unlocks building the [ICON_WONDER_PORCELAIN_TOWER] Porcelain Tower[NEWLINE][NEWLINE]Completing the Rationalism tree:[NEWLINE][ICON_BULLET]+10% [ICON_RESEARCH] Science in all cities[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Academies[ENDCOLOR] on strategic resources provide double the resource
@@ -1387,7 +1387,7 @@ Patch: 3
 - Changed: the Wealth process (production into gold) unlocked at Banking instead of Guilds
 - Changed: Mobile Tactics no longer needs Ecology (only Nuclear Fission)
 - Changed: Nuclear Fusion needs Mobile Tactics instead of Satellites, so Satellites (Spaceship Cockpit, Hubble) is an optional end of the tree; Nuclear Fusion sits one row higher, level with Advanced Ballistics
-- Added: Future Tech: each one gives +20% combat strength to all units and +20% Food, Production, Gold, Culture and Tourism in all cities (it stacks)
+- Changed: Future Tech: each one now gives +20% combat strength to all units and +20% Food, Production, Gold, Culture and Tourism in all cities (it stacks)
 - Dev: new define FUTURE_TECH_BONUS_PERCENT (20); FUTURE_TECH_BONUS in CvUnit::GetGenericMaxStrengthModifier(kInfo) and CvCity::getBaseYieldRateModifier; CvPlayer::GetFutureTechBonusModifier counts the team's repeat-tech count
 
 BUILDING PURCHASE COSTS
@@ -1894,10 +1894,10 @@ SETTLE-ON EFFECTS: SALT, STONE, CATTLE, RUBBER, MARBLE
 ------------------------------------------------------
 Tags: tiles and resources
 Patch: 2
-- Added: Salt: a city founded on Salt starts with +1 Population, if you know Pottery
-- Added: Stone: a city founded on Stone gets free Walls, if you know Masonry
-- Added: Cattle: a city founded on Cattle starts with +4 Food in storage, if you know Animal Husbandry
-- Added: Rubber: a city settled on Rubber gets +40% Production towards Armored units
+- Changed: Salt: a city founded on Salt starts with +1 Population, if you know Pottery
+- Changed: Stone: a city founded on Stone gets free Walls, if you know Masonry
+- Changed: Cattle: a city founded on Cattle starts with +4 Food in storage, if you know Animal Husbandry
+- Changed: Rubber: a city settled on Rubber gets +40% Production towards Armored units
 - Changed: Marble: a city settled on Marble gets +20% Production towards Ancient and Classical era Wonders instead of Marble's usual +10%
 - Changed: Obsidian: +10% Production towards Melee units in a city with improved Obsidian, +20% instead when the city stands on Obsidian (was -10% Melee unit cost)
 - Dev: hovering a resource tile and the resource's Civilopedia page list these effects (also on improved tiles)
@@ -2059,7 +2059,7 @@ GREAT MERCHANT: CUSTOMS HOUSE (IMPROVEMENT_CUSTOMS_HOUSE)
 ---------------------------------------------------------
 Tags: units, tiles and resources
 Patch: 3
-- Added: a Customs House built on a strategic resource gives 50% more of it (rounded down; e.g. 13 instead of 9 Iron)
+- Changed: a Customs House built on a strategic resource gives 50% more of it (rounded down; e.g. 13 instead of 9 Iron)
 - DLL: Improvements.ResourceExtractionMod is now read for strategic resources (IMPROVEMENT_STRATEGIC_EXTRACTION); setImprovementType removes the old improvement's amount with that improvement's modifier
 
 CARAVAN AND CARGO SHIP (UNIT_CARAVAN, UNIT_CARGO_SHIP)
@@ -2266,7 +2266,7 @@ Patch: 4
   - +1 Defense if the city is on a Hill, +1 Defense if the city is next to a Mountain
   - enemy units next to the city take 10 damage at the start of their turn, like next to a Citadel (the two do not stack)
   - the city heals 15 HP per turn
-- Added: Castle (and unique replacements): +3 Defense if the city is next to a Mountain, the city heals 20 HP per turn
+- Changed: Castle (and unique replacements): +3 Defense if the city is next to a Mountain, the city heals 20 HP per turn
 - Dev: its 3 Horses come with patch 3 (card Castle: Horses)
 - Changed: Arsenal:
   - needs Chemistry (was Metallurgy)
@@ -2338,8 +2338,8 @@ Salt moves to the Grocer, and the Mint, Gem Cutter and Forge make Mountains work
 - Changed: Textile Mill:
   - no Production of its own (was +1)
   - 3 Gold maintenance (was 2)
-- Added: Mint (and unique replacements): Mountains +2 Gold
-- Added: Forge (and Nubia's Blast Furnace): Mountains +1 Production
+- Changed: Mint (and unique replacements): Mountains +2 Gold
+- Changed: Forge (and Nubia's Blast Furnace): Mountains +1 Production
 - Note: the Mountain bonuses never apply to natural wonders
 - Changed: Censer Maker: costs 67 (was 50), like the other luxury buildings (Brewery, Grocer, Textile Mill, Mint, Gem Cutter)
 - Note: unique replacements keep their costs (Silversmith, Czech Mint: 50)
@@ -2356,7 +2356,7 @@ CASTLE (AND ITS UNIQUE REPLACEMENTS) (BUILDING_CASTLE)
 Tags: buildings
 Subsection: Buildings
 Patch: 3
-- Added: 3 Horses
+- Changed: provides 3 Horses
 
 FACTORY: COAL AND IRON (BUILDING_FACTORY)
 -----------------------------------------
@@ -2370,7 +2370,7 @@ CARAVANSARY (AND ITS UNIQUE REPLACEMENTS) (BUILDING_CARAVANSARY)
 Tags: buildings
 Subsection: Buildings
 Patch: 3
-- Removed: the 2 Horses
+- Changed: no longer provides 2 Horses
 
 HOTEL (AND ITS UNIQUE REPLACEMENTS) (BUILDING_HOTEL)
 ----------------------------------------------------
@@ -2443,7 +2443,7 @@ IRONWORKS (BUILDING_IRONWORKS)
 Tags: buildings
 Subsection: Wonders and projects
 Patch: 3
-- Added: Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
+- Changed: Ironworks (and Sweden's Falu Gruva): provides 8 Iron, worked Mountains +2 Production (not natural wonders)
 
 URANIUM MAPPING PROJECT (NEW) (BUILDING_URANIUM_MAPPING_PROJECT)
 ----------------------------------------------------------------
@@ -2951,7 +2951,7 @@ GREAT WORK BUILDINGS (BUILDING_AMPHITHEATER, BUILDING_OPERA_HOUSE, BUILDING_MUSE
 -------------------------------------------------------------------------------------------------------------
 Tags: tourism, buildings
 Patch: 1
-- Added: Amphitheater and Opera House (and their unique replacements): Great Works in their city yield +1 Tourism each
+- Changed: Amphitheater and Opera House (and their unique replacements): Great Works in their city yield +1 Tourism each
 - Changed: Museum (and its unique replacements): 1 Great Work slot (was 2)
 - Removed: building requirements of the Museum (Amphitheater) and the Broadcast Tower (Opera House), including their unique replacements; the Amphitheater still needs a Monument and the Opera House an Amphitheater
 - Dev: the Amphitheater and Opera House requirements were removed too and came back (user, 2026-11-18); their tooltips name them
@@ -3343,7 +3343,7 @@ RATIONALISM (POLICY_BRANCH_RATIONALISM)
 ---------------------------------------
 Tags: policies
 Patch: 4
-- Changed: Humanism: Science buildings (Library, University, Observatory, Public School, Research Lab) cost 20% less Gold to buy
+- Changed: Humanism: also Science buildings (Library, University, Observatory, Public School, Research Lab) cost 20% less Gold to buy
 - Reworked: POLICY_SOVEREIGNTY
   | [COLOR_POSITIVE_TEXT]Sovereignty[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from [ICON_BUILDING_UNIVERSITY] Universities until you adopt an Ideology[NEWLINE][ICON_BULLET][ICON_BUILDING_BANK] Banks give +1 [ICON_GOLD] Gold for each other civilization that adopts an Ideology after you take this policy and before you adopt yours (same-turn adoptions don't count)
 - Reworked: POLICY_FREE_THOUGHT
@@ -3416,7 +3416,7 @@ Patch: 1
   | [COLOR_POSITIVE_TEXT]Gunboat Diplomacy[ENDCOLOR][NEWLINE]+2 World Congress votes.[NEWLINE]Demanding tribute from a City-State costs no [ICON_INFLUENCE] Influence and does not break your pledge to protect it.
 - Dev: 2026-11-28 (user): the tribute check is the normal one again (military strength near the City-State, low Influence, tributes in the last 20 turns); only the Influence loss and the broken pledge are gone
 - Added: shared tenets Synthetic Industry, War Trophies and Liberated Arts (tier 1), Re-Education (tier 2)
-- Added: Cult of Personality: +2 Happiness from each Great Work
+- Changed: Cult of Personality: +2 Happiness from each Great Work
 - Changed: United Front: Militaristic City-States grant units twice as often, no longer only while you are at war with a common foe
 - Changed: Clausewitz's Legacy: the +25% attack bonus counts for melee attacks only (fighters' air sweeps no longer get it; ranged attacks and bombing already didn't)
 - DLL: Policies.TourismPerCapturedWonder, SpoilsOfWarModifier, StealTechOnSpyCatch (SPY_WONDERS); Policy_ResourceQuantityModifiers; Gunboat (MinorBullyNoPenalty): tribute costs no Influence and keeps the pledge, the tribute score is the normal one (POLICY_REWORK); United Front without the common foe (CvMinorCivAI::GetSpawnBaseTurns, IDEOLOGY_REWORK_2026_12)
@@ -3953,7 +3953,7 @@ RUSSIA (CIVILIZATION_RUSSIA)
 ----------------------------
 Tags: civs, buildings
 Patch: 3
-- Added: UA: Snow tiles yield +1 Production, +1 Gold and +1 Faith
+- Changed: UA: also Snow tiles yield +1 Production, +1 Gold and +1 Faith
 - Reworked: BUILDING_KREPOST
   | costs 60 · 2 Gold maintenance[NEWLINE]Replaces the Barracks. Costs more, 2 [ICON_GOLD] Gold maintenance (instead of 1); available with Mining (instead of Bronze Working).[NEWLINE][NEWLINE]Like the Barracks:[NEWLINE]Units trained in this city start with +15 XP.[NEWLINE][NEWLINE]In addition:[NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_FOOD] Food.[NEWLINE]New tiles cost 25% less [ICON_CULTURE] Culture and [ICON_GOLD] Gold in this city.
 
@@ -3969,7 +3969,7 @@ GAULS (CIVILIZATION_GAUL)
 -------------------------
 Tags: civs, units, promotions
 Patch: 3
-- Added: UA: all land units have Woodsman
+- Changed: UA: also all land units have Woodsman
 - Reworked: UNIT_NOBLE_SWORDSMAN
   | 15 Strength · 2 Movement · costs 60 · needs 3 Iron[NEWLINE]Replaces the Swordsman. Stronger, but needs more Iron.[NEWLINE]Starts with Fear Aura (enemies within 1 tile are weaker).
 - Dev: Fear Aura is lost on upgrade (also for the Berserker and the Giant Death Robot); now on the Fear Aura card
@@ -3987,8 +3987,8 @@ WALES (CIVILIZATION_WALES)
 --------------------------
 Tags: civs, units
 Patch: 3
-- Removed: UA: +10% combat strength on Hills for all units and +1 Gold from Sheep
-- Added: Caer (unique improvement): +1 Production with Chemistry
+- Changed: UA: no longer +10% combat strength on Hills for all units and +1 Gold from Sheep
+- Changed: Caer (unique improvement): +1 Production with Chemistry
 - Reworked: UNIT_US_LONGBOWMAN
   | 12 Strength · 17 Ranged Strength (range 2) · 2 Movement · costs 80[NEWLINE]Replaces the Crossbowman. Can move after attacking and ignores terrain movement costs.
 
@@ -4123,8 +4123,8 @@ GREECE (CIVILIZATION_GREECE)
 ----------------------------
 Tags: civs, buildings
 Patch: 3
-- Added: UA: cities with a Shrine next to a mountain +2 Faith
-- Removed: Odeon: its +1 Gold
+- Changed: UA: also cities with a Shrine next to a mountain +2 Faith
+- Changed: Odeon: no longer +1 Gold
 - Dev: per-city dummy building 284 (class 187); the City-State territory rule was already explained in the UA text
 
 SPAIN (CIVILIZATION_SPAIN)
@@ -4195,7 +4195,7 @@ JERUSALEM (CIVILIZATION_JERUSALEM)
 ----------------------------------
 Tags: civs, units, buildings
 Patch: 3
-- Added: UA: units +15% inside the territory of an enemy city that follows the religion you founded
+- Changed: UA: also units +15% inside the territory of an enemy city that follows the religion you founded
 - Reworked: BUILDING_OUTREMER
   | costs 50 · 2 Gold maintenance[NEWLINE]Replaces the Courthouse.[NEWLINE][NEWLINE]Like the Courthouse:[NEWLINE]No extra [ICON_HAPPINESS_4] Unhappiness from an [ICON_OCCUPIED] Occupied City.[NEWLINE][NEWLINE]In addition:[NEWLINE]When built: spreads your [ICON_CAPITAL] Capital's [ICON_RELIGION] Religion here, and units in or next to the city get +2 [ICON_MOVES] Movement for one turn.
 - Reworked: UNIT_CRUSADER
@@ -4222,7 +4222,7 @@ POLYNESIA (CIVILIZATION_POLYNESIA)
 ----------------------------------
 Tags: civs, units
 Patch: 3
-- Removed: UA: double defense for embarked units
+- Changed: UA: no longer double defense for embarked units
 - Changed: Moai:
   - no longer: +10% combat strength for units next to it
   - no longer: +1 Gold with Flight
@@ -4379,7 +4379,7 @@ JAPAN (CIVILIZATION_JAPAN)
 --------------------------
 Tags: civs, units, promotions
 Patch: 3
-- Removed: UA: +2 Culture from Atolls
+- Changed: UA: no longer +2 Culture from Atolls
 - Reworked: BUILDING_DOJO
   | costs 75 · 1 Gold maintenance[NEWLINE]Unique to Japan; does not replace a building.[NEWLINE][NEWLINE]+1 [ICON_CULTURE] Culture and +1 [ICON_PEACE] Faith in the city for each military unit trained here after it is built (not recon units), up to 3.[NEWLINE][NEWLINE]Always destroyed when the city is captured.
   - the Culture and Faith per trained unit are yields of the city tile
@@ -4454,7 +4454,7 @@ GERMANY (CIVILIZATION_GERMANY)
 ------------------------------
 Tags: civs
 Patch: 3
-- Added: UA: upgrading units costs 10% less Gold
+- Changed: UA: also upgrading units costs 10% less Gold
 - Reworked: BUILDING_HANSE
   | costs 134[NEWLINE]Replaces the Bank.[NEWLINE][NEWLINE]Like the Bank:[NEWLINE]+2 [ICON_GOLD] Gold and +25% [ICON_GOLD] Gold.[NEWLINE]1 Merchant specialist slot.[NEWLINE]Trade routes other players make to this city give you +1 [ICON_GOLD] Gold and the route's owner +1 [ICON_GOLD] Gold.[NEWLINE]City must have a Market.[NEWLINE][NEWLINE]In addition:[NEWLINE]Whoever receives a [ICON_INTERNATIONAL_TRADE] Trade Route from this city gets +2 [ICON_GOLD] Gold per era (2 in the Ancient Era).[NEWLINE][ICON_INTERNATIONAL_TRADE] Trade Routes from this city to your own cities yield +50% for each foreign civilization or City-State that receives a Trade Route from one of your cities with a Hanse.
 - DLL: Buildings.TradeRecipientGoldPerEra, InternalTradePerPartnerMod
@@ -4659,7 +4659,7 @@ SHOSHONE (CIVILIZATION_SHOSHONE)
 --------------------------------
 Tags: civs, units
 Patch: 3
-- Removed: UA: +15% combat strength in own territory
+- Changed: UA: no longer +15% combat strength in own territory
 - Reworked: UNIT_SHOSHONE_PATHFINDER
   | 9 Strength · 2 Movement · costs 27[NEWLINE]Replaces the Warrior, also as a starting unit. Stronger.[NEWLINE]Ignores terrain movement costs.[NEWLINE]Ancient Ruins offer it 3 rewards to choose from instead of 2 (Native Tongue).[NEWLINE]Keeps both on upgrade.[NEWLINE]Upgrades to the Swordsman (Composite Bowman from ruins).
 - Reworked: UNIT_SHOSHONE_COMANCHE_RIDERS
@@ -4797,8 +4797,8 @@ FINLAND (CIVILIZATION_FINLAND)
 ------------------------------
 Tags: civs
 Patch: 3
-- Removed: UA: the 50% stronger flanking bonus
-- Added: Sauna: Snow tiles of the city next to a lake +2 Food and +2 Culture
+- Changed: UA: no longer the 50% stronger flanking bonus
+- Changed: Sauna: Snow tiles of the city next to a lake +2 Food and +2 Culture
 - New: UNIT_SWEDISH_HAKKAPELIITTA
   | 26 Strength · 4 Movement · costs 123 · needs 2 Horses[NEWLINE]Replaces the Lancer for Sweden and Finland.[NEWLINE]Starts with Envelopment and Great Generals II.
 - DLL: Building_PlotYields
