@@ -575,14 +575,15 @@
 
     <!-- NEW: Reset all hotkeys confirmation popup -->
 	<Box ID="ConfirmResetAllHotkeysPopup" Color="Black.128" Size="Full.Full" Hidden="1" ConsumeMouseOver="1" >
-		<Grid Size="400,300" Anchor="C,C" Padding="0,20" Style="Grid9DetailFive140" Hidden="0" >
+		<Grid Size="400,360" Anchor="C,C" Padding="0,20" Style="Grid9DetailFive140" Hidden="0" >
 
 			<!-- Side treatments -->
 			<Box Style="PopupLeftSideTreatment"/>
 			<Box Style="PopupRightSideTreatment"/>
 			<Box Style="PopupNotificationTopTreatment"/>
 
-			<Label ID="OptText46" Anchor="C,T"  Offset="0,74" WrapWidth="300" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_OPSCREEN_CONFIRM" />
+			<!-- LEKMOD (2026-12-20): 60 px taller so a two-line question clears the buttons -->
+			<Label ID="OptText46" Anchor="C,T"  Offset="0,70" WrapWidth="300" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_OPSCREEN_CONFIRM" />
 
 			<Stack Anchor="C,B" Offset="0,80" Padding="24" StackGrowth="Bottom" ID="ButtonStack">
 			  <!-- Yes Button -->

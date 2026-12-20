@@ -4998,7 +4998,7 @@ Patch: 1
 - Added: promotions can also be picked with the number keys 1-9
 - Added: when two things a unit can do right now share a hotkey (e.g. two builds on "D"), their buttons show a number 1-9 instead, which picks them
 - Changed: promotions are sorted by when they become available
-- Added: a keyboard setting in Options > Scion (English, German QWERTZ, French AZERTY): the game's own hotkeys work by the key's place on a US keyboard, so with a German or French keyboard the hotkey labels now show the letter printed on the key that works (German: Y and Z swap)
+- Added: a keyboard setting in Options > Scion (US, German QWERTZ, French AZERTY): the game's own hotkeys work by the key's place on a US keyboard, so with a German or French keyboard the hotkey labels show the letter printed on the key that works (German: Y and Z swap), and a key you set in the Hotkeys tab is the key you pressed
 - Added: the hotkey settings mark a key with a small red bar when it clashes: with a key that works everywhere (screens, camera), with one of Scion's fixed keys (Tab while choosing an air strike target, Alt+P, Shift+T, Shift+D, Shift+3/4/5), or when a key you set is also used by another action; hovering the key lists what else uses it
 - Changed: the hotkey settings show rarely used actions (camera scrolling, save and load, Alert, Route To...) only with "Show all" ticked, at the end of each category; the tick says how many there are, and the search always finds them
 - Changed: the hotkey settings have four lists: Build Actions, Unit Actions (the former Unit Commands, Unit Missions and Interface Modes together), Unit Promotions and Game Controls
@@ -5011,7 +5011,7 @@ Patch: 1
 - Fixed: hotkey settings rows that showed a text key or no name (Civilopedia, the overview screens, Tech Tree, Notification Log, Victory Progress, unit icons) have their names; the city's Ranged Attack is called City Ranged Attack
 - Added: an option to mute the chat message sound
 - Changed: Route To sits with the other unit actions on the left instead of among the worker builds
-- Added: the hotkey settings have a "Scion preset" button: after a confirmation it replaces all your keys with Scion's recommended set
+- Added: the hotkey settings have a "Scion preset" button: after a confirmation it sets all your keys to Scion's recommended set
 - Changed: "Show all" in the hotkey settings is greyed out when the list has no rarely used actions; the selected category keeps the main menu's glowing frame
 - Changed: "Cycle Units (Alt)" in the hotkey settings is called "Cycle Units (second key)" (period: the second key for jumping to the next unit that needs orders)
 - Added: an Options > Scion setting "Always show where a selected unit can move" (off by default): the tiles your selected unit can reach this turn stay marked while it is selected, not only after Move (M)
@@ -5026,7 +5026,7 @@ Patch: 1
 - Dev: key clashes (user, 2026-12-17, after a Tab binding clashed in a multiplayer game): MarkHotkeyConflicts in OptionsMenu; keys shared by default between unit actions stay unmarked (by design only one applies), g_FixedKeys lists the keys InGame.lua and DiploCorner handle in Lua; first the key text itself turned red, then (user 2026-12-18: too loud, many keys are shared on purpose) the text stays white and ConflictMark, a 4x14 red bar at the key box's right end, shows instead
 - Dev: hotkey list tidy-up (user, 2026-12-18): OptionsMenu g_HotkeyRemoved / g_HotkeyObscure / g_HotkeyNames (the base text keys are missing in every language file, Civ IV leftovers); builds grouped by their localized name, copies hidden and kept in step by HotkeyUpdateTwins (on confirm, reset and when the list is built); promotions: CannotBeChosen 0 and a UnitPromotions_UnitCombats row (was: not ABILITY_ATLAS, which let 11 unpickable ones through, e.g. Anti Gunpowder (33))
 - Dev: 2026-12-18 (user): the Lekmod preset button sits right above Reset All instead of next to it; the move range (Lua/ScionMoveRange.lua) blinked out for a moment on each right-click move and stayed hidden after a right-click on the unit itself (WorldView's ClearAllHighlights): ClearAllHighlights now calls LuaEvents.MoveRangeRedraw, which redraws at once, so the old range shows until the new one replaces it. Reset All has a tooltip: the game's default keys, not the preset
-- Dev: keyboard layout option KeyboardLayout (0/1/2), LayoutKey in UnitPanel (button labels and the action tooltip) and MiniMapPanel (option labels); Lua key handlers get layout-aware key codes and need no mapping; the Options hotkey manager is not mapped (user, 2026-11-05)
+- Dev: keyboard layout option KeyboardLayout (0/1/2), LayoutKey in UnitPanel (button labels and the action tooltip) and MiniMapPanel (option labels); Lua key handlers get layout-aware key codes and need no mapping; the Options hotkey manager was not mapped until 2026-12-20: it now stores the pressed key as its US place (KeyPlace) and shows stored keys with the layout's letter (KeyLabel); the Scion preset holds US places (Y/Z swapped from the user's German set)
 
 MULTIPLAYER LOBBY: CIVILIZATION INFO
 ------------------------------------

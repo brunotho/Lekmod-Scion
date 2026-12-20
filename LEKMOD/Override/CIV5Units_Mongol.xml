@@ -148966,13 +148966,16 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Back to the choice</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HOTKEY_RESET_TT">
-			<Text>Sets every hotkey back to the game's default keys (the base game's set, not the Scion preset).[NEWLINE]Keys you set yourself are lost.</Text>
+			<Text>Sets every hotkey to the base game's keys.[NEWLINE]Your current keys are lost.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HOTKEY_PRESET_TT">
-			<Text>Replaces all your hotkeys with Scion's recommended set.</Text>
+			<Text>Sets every hotkey to Scion's recommended keys.[NEWLINE]Your current keys are lost.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_HOTKEY_RESET_CONFIRM">
+			<Text>Set every hotkey to the base game's keys?[NEWLINE]Your current keys are lost.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HOTKEY_PRESET_CONFIRM">
-			<Text>Replace all your hotkeys with the Scion preset?[NEWLINE]Keys you set yourself are lost.</Text>
+			<Text>Set every hotkey to the Scion preset?[NEWLINE]Your current keys are lost.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_HOTKEY_SHOW_ALL_TT">
 			<Text>Also shows rarely used actions, at the end of each category.[NEWLINE]The search always finds them.</Text>
@@ -149050,10 +149053,10 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Keyboard:</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_KEYBOARD_TT">
-			<Text>The game's own hotkeys (promotions, builds, map options) go by the key's place on a US keyboard, not by the letter printed on it.[NEWLINE]Pick your keyboard so the hotkey labels show the letter on the key that works.[NEWLINE][NEWLINE]German: Y and Z swap.[NEWLINE]French: A and Q, Z and W swap, and M is the comma key.</Text>
+			<Text>The game's hotkeys go by where a key sits on a US keyboard, not by the letter printed on it.[NEWLINE]Pick your keyboard so hotkeys and their labels follow the letters on your keys (unit panel, map options and the Hotkeys tab).[NEWLINE][NEWLINE]German: Y and Z swap.[NEWLINE]French: A and Q, Z and W swap, and M is the comma key.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_KEYBOARD_US">
-			<Text>English (QWERTY)</Text>
+			<Text>US (QWERTY)</Text>
 		</Row>
 		<Row Tag="TXT_KEY_OPT_KEYBOARD_DE">
 			<Text>German (QWERTZ)</Text>

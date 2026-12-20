@@ -296,7 +296,34 @@ if Controls.KeyboardPullDown ~= nil then
     pd:RegisterSelectionCallback( function( v1, v2 )
         g_KeyboardLayout = v1
         ShowKeyboardLayout()
+        if RefreshHotkeyLabels ~= nil then RefreshHotkeyLabels() end
     end )
+end
+
+-- LEKMOD (user, 2026-12-20): the game runs hotkeys by the key's place on a US keyboard, but this screen hears the
+-- letter printed on the key. So the Hotkeys tab translates both ways with the Keyboard setting: a key pressed here is
+-- stored as the US key in the same place, and every stored key is shown with the letter printed on the player's key
+-- (the same letters as the unit panel's labels, UnitPanel LayoutKey). Stored keys (and the Scion preset) are US places.
+local g_LayoutLabel = {
+    [1] = { KB_Y = "Z", KB_Z = "Y" },                                                    -- QWERTZ
+    [2] = { KB_A = "Q", KB_Q = "A", KB_W = "Z", KB_Z = "W", KB_M = ",", KB_SEMICOLON = "M" }, -- AZERTY
+}
+local g_LayoutPlace = {
+    [1] = { KB_Y = "KB_Z", KB_Z = "KB_Y" },
+    [2] = { KB_A = "KB_Q", KB_Q = "KB_A", KB_W = "KB_Z", KB_Z = "KB_W", KB_COMMA = "KB_M", KB_M = "KB_SEMICOLON" },
+}
+-- the label of a stored key (US place) on the player's keyboard
+function KeyLabel( key )
+    local map = g_LayoutLabel[g_KeyboardLayout or 0]
+    if key ~= nil and map ~= nil and map[key] ~= nil then
+        return map[key]
+    end
+    return g_KeyMap[key] and g_KeyMap[key][3] or '--'
+end
+-- the stored key (US place) for a key the player pressed, named by the letter on it
+function KeyPlace( key )
+    local map = g_LayoutPlace[g_KeyboardLayout or 0]
+    return map ~= nil and map[key] or key
 end
 
 -- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour (PediaTextColor: 0 white, 1 gray, 2 rose)
@@ -1126,6 +1153,7 @@ function UpdateGameOptionsDisplay()
     end
     g_KeyboardLayout = tonumber( EUI_options.GetValue( "KeyboardLayout" ) ) or 0
     ShowKeyboardLayout()
+    if RefreshHotkeyLabels ~= nil then RefreshHotkeyLabels() end
     for _, c in ipairs( g_PediaChoices ) do
         local v = math.floor( tonumber( EUI_options.GetValue( c[4] ) ) or 0 )
         c[3] = ( v >= 0 and v <= #c[2] ) and v or 0
@@ -2785,7 +2813,7 @@ function OnHotkeyEditMode( Cat, Id )
         local oldId = g_CurrentEditable.HotkeyEditButton:GetVoid2();
         local HK = GetHotkey(oldCat, oldId);
 
-        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
+        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
         g_CurrentEditable.HotkeyOuterBox:SetColorVal(255/255, 255/255, 200/255, 255/255);  -- COLOR_BEIGE
     end
@@ -2814,7 +2842,7 @@ function OnConfirmEditClick( Cat, Id )
             key = 'KB_NONE';   -- LEKMOD: confirmed without a key = cleared
         end
 
-        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[key] and g_KeyMap[key][3] or '--', bCtrl, bAlt, bShift));
+        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(KeyLabel(key), bCtrl, bAlt, bShift));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
         g_CurrentEditable.HotkeyOuterBox:SetColorVal(255/255, 255/255, 200/255, 255/255);  -- COLOR_BEIGE
 
@@ -2838,7 +2866,7 @@ function OnCancelEditClick( Cat, Id )
     if next(g_CurrentEditable) ~= nil then
         local HK = GetHotkey(Cat, Id);
 
-        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
+        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
         g_CurrentEditable.HotkeyOuterBox:SetColorVal(255/255, 255/255, 200/255, 255/255);  -- COLOR_BEIGE
         MarkHotkeyConflicts();
@@ -2859,7 +2887,7 @@ function OnResetHotkeyClick( Cat, Id )
         SendUpdateHotkey(Cat, Id, HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown, 0);
         HotkeyUpdateTwins( Cat, Id, nil );
 
-        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
+        g_CurrentEditable.HotkeyEditFrontLabel:SetText(KeySequenceToString(KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         g_CurrentEditable.HotkeyEditButtonsBox:SetHide(true);
         g_CurrentEditable.HotkeyOuterBox:SetColorVal(255/255, 255/255, 200/255, 255/255);  -- COLOR_BEIGE
         MarkHotkeyConflicts();
@@ -2920,7 +2948,7 @@ function OnResetAllHotkeysClick()
         DeleteHotkeyRow(name);
         local HK = GetHotkey(action[1], action[2], true);
         if g_StackChildren[action[1]] ~= nil and g_StackChildren[action[1]][action[2]] ~= nil then
-            g_StackChildren[action[1]][action[2]].HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
+            g_StackChildren[action[1]][action[2]].HotkeyEditFrontLabel:SetText(KeySequenceToString(KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown));
         end
         SendUpdateHotkey(action[1], action[2], HK.HotKey, HK.CtrlDown, HK.AltDown, HK.ShiftDown, 0);
     end
@@ -2929,8 +2957,10 @@ function OnResetAllHotkeysClick()
 end
 
 -------------------------------------------------
--- LEKMOD (user, 2026-12-18): "Lekmod preset" = the user's own hotkeys (copied from their settings on 2026-12-18;
+-- LEKMOD (user, 2026-12-18): "Scion preset" = the user's own hotkeys (copied from their settings on 2026-12-18;
 -- update this list when they say their set is final). Applying it first resets every key, then sets these.
+-- Keys are US places (what the game runs by). The user set them on a German keyboard, where the screen stored the
+-- printed letter, so Y and Z were swapped to US places on 2026-12-20 (their "Y", next to X and C, is KB_Z).
 -- Each entry: category, action type, key, Ctrl, Alt, Shift. KB_NONE = no key.
 -------------------------------------------------
 local g_HotkeyPreset = {
@@ -3036,28 +3066,28 @@ local g_HotkeyPreset = {
     { "Missions", "MISSION_SPREAD_RELIGION", "KB_D", 0, 0, 0 },
     { "Missions", "MISSION_SWAP_UNITS", "KB_SPACE", 0, 0, 1 },
     { "Missions", "MISSION_TRADE", "KB_D", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_ACCURACY_1", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_ACCURACY_2", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_ACCURACY_3", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_AIR_SIEGE_1", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_AIR_SIEGE_2", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_AIR_SIEGE_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ACCURACY_1", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ACCURACY_2", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_ACCURACY_3", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_AIR_SIEGE_1", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_AIR_SIEGE_2", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_AIR_SIEGE_3", "KB_Z", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_ANTI_NAVAL_HELI_1", "KB_X", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_ANTI_NAVAL_HELI_2", "KB_X", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_ANTI_NAVAL_HELI_3", "KB_X", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_1", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_2", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_1", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_2", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_BOARDING_PARTY_3", "KB_Z", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_DISZIPLIN", "KB_NONE", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_INTERCEPTION_1", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_INTERCEPTION_2", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_INTERCEPTION_3", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_SCOUTING_1", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_SCOUTING_2", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_SCOUTING_3", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_SHOCK_1", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_SHOCK_2", "KB_Y", 0, 0, 0 },
-    { "UnitPromotions", "PROMOTION_SHOCK_3", "KB_Y", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_INTERCEPTION_1", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_INTERCEPTION_2", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_INTERCEPTION_3", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SCOUTING_1", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SCOUTING_2", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SCOUTING_3", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SHOCK_1", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SHOCK_2", "KB_Z", 0, 0, 0 },
+    { "UnitPromotions", "PROMOTION_SHOCK_3", "KB_Z", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_SURVIVALISM_1", "KB_X", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_SURVIVALISM_2", "KB_X", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_SURVIVALISM_3", "KB_X", 0, 0, 0 },
@@ -3065,6 +3095,19 @@ local g_HotkeyPreset = {
     { "UnitPromotions", "PROMOTION_TARGETING_2", "KB_C", 0, 0, 0 },
     { "UnitPromotions", "PROMOTION_TARGETING_3", "KB_C", 0, 0, 0 },
 }
+-- shows every hotkey again (after the Keyboard setting changed)
+function RefreshHotkeyLabels()
+    for cat, list in pairs( g_StackChildren or {} ) do
+        for id, entry in pairs( list ) do
+            if entry ~= nil and entry.HotkeyEditFrontLabel ~= nil then
+                local HK = GetHotkey( cat, id );
+                if HK ~= nil then
+                    entry.HotkeyEditFrontLabel:SetText( KeySequenceToString( KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown ) );
+                end
+            end
+        end
+    end
+end
 function ApplyHotkeyPreset()
     OnResetAllHotkeysClick();
     local catOf = {};
@@ -3081,7 +3124,7 @@ function ApplyHotkeyPreset()
             WriteHotkeyRow( HotkeyStoreName( cat, p[2] ), cat, id, key, bCtrl, bAlt, bShift, 0, p[2] );
             local entry = g_StackChildren[cat] and g_StackChildren[cat][id];
             if entry ~= nil then
-                entry.HotkeyEditFrontLabel:SetText( KeySequenceToString( g_KeyMap[key] and g_KeyMap[key][3] or '--', bCtrl, bAlt, bShift ) );
+                entry.HotkeyEditFrontLabel:SetText( KeySequenceToString( KeyLabel(key), bCtrl, bAlt, bShift ) );
             end
         end
     end
@@ -3115,7 +3158,7 @@ function ShowConfirmResetAllHotkeysPopup()
 
     Controls.ConfirmResetAllHotkeysPopup:SetHide(false);
     g_LekmodConfirmAction = nil;
-    Controls.OptText46:LocalizeAndSetText( "TXT_KEY_OPSCREEN_CONFIRM" );
+    Controls.OptText46:LocalizeAndSetText( "TXT_KEY_HOTKEY_RESET_CONFIRM" );
     ColorOptControl( Controls.OptText46, "label" );
 end
 
@@ -3690,7 +3733,7 @@ function MarkHotkeyConflicts()
                     local B = GetHotkey( cat, id, true );
                     local bChanged = seq ~= KeySeq( B.HotKey, B.CtrlDown, B.AltDown, B.ShiftDown );
                     entry.KeySeq = seq;
-                    entry.KeyText = KeySequenceToString( g_KeyMap[HK.HotKey][3], HK.CtrlDown, HK.AltDown, HK.ShiftDown );
+                    entry.KeyText = KeySequenceToString( KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown );
                     add( seq, { name = Locale.ConvertTextKey( HotkeyNameKey( data[id] ) ), strong = (Categories[cat] == 'Controls') or bChanged, entry = entry } );
                 end
             end
@@ -3852,7 +3895,7 @@ function BuildHotkeyManagerControls()
                     instance.HotkeyEditButton:SetVoid2(i);
                     instance.HotkeyEditButton:RegisterCallback(Mouse.eLClick, OnHotkeyEditMode);
 
-                    instance.HotkeyEditFrontLabel:SetText(KeySequenceToString(g_KeyMap[HK.HotKey] and g_KeyMap[HK.HotKey][3] or '--', HK.CtrlDown, HK.AltDown, HK.ShiftDown));
+                    instance.HotkeyEditFrontLabel:SetText(KeySequenceToString(KeyLabel(HK.HotKey), HK.CtrlDown, HK.AltDown, HK.ShiftDown));
 
                     instance.HotkeyEditCancelButton:SetVoid1(cat);
                     instance.HotkeyEditCancelButton:SetVoid2(i);
@@ -3996,14 +4039,14 @@ function InputHandler( uiMsg, wParam, lParam )
             if wParam ~= 16 and wParam ~= 17 and wParam ~= 18 then
                    for k,v in pairs(g_KeyMap) do
                           if v[1] == wParam then
-                                 g_InputSeqStr[4] = k;
+                                 g_InputSeqStr[4] = KeyPlace(k);
                           end
                    end
             else
                 g_InputSeqStr[4] = (g_InputSeqStr[4] ~= '' and g_InputSeqStr[4]) or '...';
             end
 
-            g_CurrentEditable.HotkeyEditFrontLabel:SetText(g_InputSeqStr[1] .. g_InputSeqStr[2] .. g_InputSeqStr[3] .. (g_InputSeqStr[4] ~= '...' and g_KeyMap[g_InputSeqStr[4]] and g_KeyMap[g_InputSeqStr[4]][3] or '...'));
+            g_CurrentEditable.HotkeyEditFrontLabel:SetText(g_InputSeqStr[1] .. g_InputSeqStr[2] .. g_InputSeqStr[3] .. (g_InputSeqStr[4] ~= '...' and g_KeyMap[g_InputSeqStr[4]] and KeyLabel(g_InputSeqStr[4]) or '...'));
         end
     elseif uiMsg == KeyEvents.KeyDown then
         if wParam == Keys.VK_ESCAPE then
