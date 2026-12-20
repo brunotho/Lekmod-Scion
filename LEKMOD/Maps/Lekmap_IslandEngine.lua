@@ -4,47 +4,47 @@
 -- Coastal bonus + inland-sea spray stay outside this file.
 ------------------------------------------------------------------------------
 
-function LekIslands_ResolvePolicy(explicit)
+function Islands_ResolvePolicy(explicit)
 	if explicit ~= nil then
 		return explicit;
 	end
-	if LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()
-		and LekIslands_GetEquatorRingPolicy then
-		return LekIslands_GetEquatorRingPolicy();
+	if Landmass_IsEquatorRing and Landmass_IsEquatorRing()
+		and Islands_GetEquatorRingPolicy then
+		return Islands_GetEquatorRingPolicy();
 	end
-	if LekIslands_GetFractalPangaeaPolicy then
-		return LekIslands_GetFractalPangaeaPolicy();
+	if Islands_GetFractalPangaeaPolicy then
+		return Islands_GetFractalPangaeaPolicy();
 	end
-	if LekIslands_GetCompactPolicy then
-		return LekIslands_GetCompactPolicy();
+	if Islands_GetCompactPolicy then
+		return Islands_GetCompactPolicy();
 	end
 	return nil;
 end
 
-local function LekIslandProbeLog(msg, minVerb)
+local function IslandProbeLog(msg, minVerb)
 	minVerb = minVerb or 2;
-	if LekMapgenChannelEnabled then
-		if not LekMapgenChannelEnabled("islands") then
+	if MapgenChannelEnabled then
+		if not MapgenChannelEnabled("islands") then
 			return;
 		end
-	elseif LekMapgenLogsEnabled and not LekMapgenLogsEnabled() then
+	elseif MapgenLogsEnabled and not MapgenLogsEnabled() then
 		return;
 	end
 	if _lek_mapgen_world_is_small == true and minVerb < 3 then
 		minVerb = 3;
 	end
-	if LekMapgenLogAtLeast and not LekMapgenLogAtLeast(minVerb) then
+	if MapgenLogAtLeast and not MapgenLogAtLeast(minVerb) then
 		return;
 	end
 	print(msg);
 	pcall(function()
-		if LekMapgenDiagLogAppend then
-			LekMapgenDiagLogAppend({ msg });
+		if MapgenDiagLogAppend then
+			MapgenDiagLogAppend({ msg });
 		end
 	end);
 end
 
-local function LekIslandBudgetFillPct(spent, target)
+local function IslandBudgetFillPct(spent, target)
 	if not target or type(target) ~= "number" or target <= 0 then
 		return 0;
 	end
@@ -52,27 +52,27 @@ local function LekIslandBudgetFillPct(spent, target)
 end
 
 -- Island map tracking (channel islandmap): which island type painted which tile, final accepted run only.
-function LekIslandMapEnabled()
-	return LekMapgenChannelEnabled ~= nil and LekMapgenChannelEnabled("islandmap");
+function IslandMapEnabled()
+	return MapgenChannelEnabled ~= nil and MapgenChannelEnabled("islandmap");
 end
 
 function GenerateIslands(self, policy, genOpts)
 	genOpts = genOpts or {};
 	_lek_island_track = nil;
 	local lastRunTrack = nil;
-	policy = policy or LekIslands_ResolvePolicy(genOpts.policy);
+	policy = policy or Islands_ResolvePolicy(genOpts.policy);
 	if policy == nil then
-		if LekPipelineFlow then LekPipelineFlow("islands_engine_no_policy"); end
+		if PipelineFlow then PipelineFlow("islands_engine_no_policy"); end
 		return 0, true;
 	end
 	if policy.channels and policy.channels.pangaeaDraft == false then
-		if LekPipelineFlow then
-			LekPipelineFlow("islands_draft_skipped", "policy=" .. tostring(policy.id or "?"));
+		if PipelineFlow then
+			PipelineFlow("islands_draft_skipped", "policy=" .. tostring(policy.id or "?"));
 		end
 		return 0, true;
 	end
-	if LekPipelineFlow then
-		LekPipelineFlow("islands_engine_begin",
+	if PipelineFlow then
+		PipelineFlow("islands_engine_begin",
 			"policy=" .. tostring(policy.id or "?")
 			.. " budget=" .. tostring(policy.totalBudget or "?"));
 	end
@@ -87,7 +87,7 @@ function GenerateIslands(self, policy, genOpts)
 	};
 	local IslandTypePlace = LekIslandTypePlace;
 	if not IslandTypePlace then
-		if LekPipelineFlow then LekPipelineFlow("islands_engine_no_catalog"); end
+		if PipelineFlow then PipelineFlow("islands_engine_no_catalog"); end
 		return 0, false;
 	end
 	local PANGAEA_ISLAND_TOTAL_BUDGET = policy.totalBudget or 8;
@@ -225,9 +225,9 @@ function GenerateIslands(self, policy, genOpts)
 	local nominalBudget = PANGAEA_ISLAND_TOTAL_BUDGET;
 
 	local function dbg2(msg)
-		if LekMapgenPrint then
-			LekMapgenPrint(msg);
-		elseif LekMapgenLogsEnabled and LekMapgenLogsEnabled() then
+		if MapgenPrint then
+			MapgenPrint(msg);
+		elseif MapgenLogsEnabled and MapgenLogsEnabled() then
 			print(msg);
 		end
 	end
@@ -419,7 +419,7 @@ function GenerateIslands(self, policy, genOpts)
 	local even = firstRingYIsEven;
 	do
 		local t1 = (os and os.clock) and os.clock() or 0;
-		LekIslandProbeLog("### LekIslandProbe layoutAttempt=" .. tostring(laIsland)
+		IslandProbeLog("### IslandProbe layoutAttempt=" .. tostring(laIsland)
 			.. " phase=snapshot_pangeaMask dt=" .. tostring(t1 - tIslandGen0), 2);
 	end
 
@@ -539,20 +539,20 @@ function GenerateIslands(self, policy, genOpts)
 	local tileOwnerByIndex = {};
 
 	local function islandTilesLogEnabled()
-		if LekMapgenChannelEnabled then
-			return LekMapgenChannelEnabled("islands_tiles");
+		if MapgenChannelEnabled then
+			return MapgenChannelEnabled("islands_tiles");
 		end
-		return LekMapgenLogsEnabled and LekMapgenLogsEnabled();
+		return MapgenLogsEnabled and MapgenLogsEnabled();
 	end
 
 	local function emitIslandLogLine(msg)
-		if LekMapgenPrintAndDiagFile then
-			LekMapgenPrintAndDiagFile(msg);
+		if MapgenPrintAndDiagFile then
+			MapgenPrintAndDiagFile(msg);
 		else
 			print(msg);
 			pcall(function()
-				if LekMapgenDiagLogAppend then
-					LekMapgenDiagLogAppend(msg);
+				if MapgenDiagLogAppend then
+					MapgenDiagLogAppend(msg);
 				end
 			end);
 		end
@@ -585,7 +585,7 @@ function GenerateIslands(self, policy, genOpts)
 	end
 
 	-- Lightweight owner tracking: land mask diff after each successful placement.
-	local trackOn = LekIslandMapEnabled();
+	local trackOn = IslandMapEnabled();
 	local trackLand = trackOn and captureIslandLandState() or nil;
 	local trackPlacements = {};
 	local trackOwner = {};
@@ -650,7 +650,7 @@ function GenerateIslands(self, policy, genOpts)
 			if prev ~= nil then
 				prevPart = " overwrite=" .. tostring(prev);
 			end
-			emitIslandLogLine("### LekIslandTile runId=" .. tostring(_lek_run_id or "na")
+			emitIslandLogLine("### IslandTile runId=" .. tostring(_lek_run_id or "na")
 				.. " layoutAttempt=" .. tostring(laIsland)
 				.. " outerAttempt=" .. tostring(outerIsland)
 				.. " budgetTry=" .. tostring(islandRunTry)
@@ -660,7 +660,7 @@ function GenerateIslands(self, policy, genOpts)
 				.. " plot=" .. islandPlotTypeTag(row.t)
 				.. prevPart);
 		end
-		emitIslandLogLine("### LekIslandFootprint runId=" .. tostring(_lek_run_id or "na")
+		emitIslandLogLine("### IslandFootprint runId=" .. tostring(_lek_run_id or "na")
 			.. " layoutAttempt=" .. tostring(laIsland)
 			.. " outerAttempt=" .. tostring(outerIsland)
 			.. " budgetTry=" .. tostring(islandRunTry)
@@ -671,7 +671,7 @@ function GenerateIslands(self, policy, genOpts)
 			.. "-" .. tostring(maxX or "na") .. "," .. tostring(maxY or "na"));
 	end
 
-	-- Fired only when a placer returns true (budget retries may wipe later; match final LekIslandRollSummary).
+	-- Fired only when a placer returns true (budget retries may wipe later; match final IslandRollSummary).
 	local function recordIslandPlaced(islandType, atX, atY, nearLandX, nearLandY)
 		rollIslandSequence[#rollIslandSequence + 1] = islandType;
 		rollIslandCounts[islandType] = (rollIslandCounts[islandType] or 0) + 1;
@@ -686,7 +686,7 @@ function GenerateIslands(self, policy, genOpts)
 		if nearLandX ~= nil and nearLandY ~= nil then
 			nearPart = " nearLand=" .. tostring(nearLandX) .. "," .. tostring(nearLandY);
 		end
-		emitIslandLogLine("### LekIslandPlaced runId=" .. tostring(_lek_run_id or "na")
+		emitIslandLogLine("### IslandPlaced runId=" .. tostring(_lek_run_id or "na")
 			.. " layoutAttempt=" .. tostring(laIsland)
 			.. " outerAttempt=" .. tostring(outerIsland)
 			.. " budgetTry=" .. tostring(islandRunTry)
@@ -706,7 +706,7 @@ function GenerateIslands(self, policy, genOpts)
 		for _, k in ipairs(keys) do
 			countParts[#countParts + 1] = tostring(k) .. "=" .. tostring(rollIslandCounts[k]);
 		end
-		local summary = "### LekIslandRollSummary runId=" .. tostring(_lek_run_id or "na")
+		local summary = "### IslandRollSummary runId=" .. tostring(_lek_run_id or "na")
 			.. " layoutAttempt=" .. tostring(laIsland)
 			.. " outerAttempt=" .. tostring(outerIsland)
 			.. " budgetTry=" .. tostring(islandRunTry)
@@ -993,8 +993,8 @@ function GenerateIslands(self, policy, genOpts)
 			placeAndCount(islandType, maxAttempts);
 		else
 			dbg2("### placeDraftedOne: no placer for " .. tostring(islandType) .. " ###");
-			if LekPipelineFlow then
-				LekPipelineFlow("islands_no_placer", tostring(islandType));
+			if PipelineFlow then
+				PipelineFlow("islands_no_placer", tostring(islandType));
 			end
 		end
 	end
@@ -1002,8 +1002,8 @@ function GenerateIslands(self, policy, genOpts)
 	for _, islandType in ipairs(draftedSpecials) do
 		placeDraftedOne(islandType);
 	end
-	if LekPipelineFlow then
-		LekPipelineFlow("islands_specials_done",
+	if PipelineFlow then
+		PipelineFlow("islands_specials_done",
 			"n=" .. tostring(#draftedSpecials)
 			.. " placed=" .. tostring(islandsPlaced)
 			.. " spent=" .. string.format("%.2f", spentBudget));
@@ -1119,7 +1119,7 @@ function GenerateIslands(self, policy, genOpts)
 	end
 	local tAfterCommonFill = (os and os.clock) and os.clock() or 0;
 		local runTotal = tAfterCommonFill - tR0;
-		LekIslandProbeLog("### LekIslandProbe layoutAttempt=" .. tostring(laIsland)
+		IslandProbeLog("### IslandProbe layoutAttempt=" .. tostring(laIsland)
 			.. " runOnce budgetTarget=" .. tostring(TOTAL_BUDGET)
 			.. " retryTry=" .. tostring(islandRunTry) .. "/" .. tostring(maxTriesPerBudget)
 			.. " draft_dt=" .. tostring(tAfterDraft - tR0)
@@ -1131,9 +1131,9 @@ function GenerateIslands(self, policy, genOpts)
 			.. " spentBudget=" .. string.format("%.3f", spentBudget)
 			.. " runOnce_total_dt=" .. tostring(runTotal)
 			.. " abort=" .. tostring(runOnceAbortReason or "none"), 3);
-		local fillPct = LekIslandBudgetFillPct(spentBudget, TOTAL_BUDGET);
+		local fillPct = IslandBudgetFillPct(spentBudget, TOTAL_BUDGET);
 		local shortfall = math.max(0, TOTAL_BUDGET - spentBudget);
-		LekIslandProbeLog("### LekIslandProbe runOnce_summary layoutAttempt=" .. tostring(laIsland)
+		IslandProbeLog("### IslandProbe runOnce_summary layoutAttempt=" .. tostring(laIsland)
 			.. " target=" .. tostring(TOTAL_BUDGET)
 			.. " spent=" .. string.format("%.3f", spentBudget)
 			.. " fillPct=" .. string.format("%.1f", fillPct)
@@ -1159,15 +1159,15 @@ function GenerateIslands(self, policy, genOpts)
 		dbg2("### GeneratePangaeaIslands: islands placed = " .. tostring(ip) .. " spent " .. string.format("%.2f", sp) .. "/" .. PANGAEA_ISLAND_TOTAL_BUDGET .. " ###");
 		do
 			local tEnd = (os and os.clock) and os.clock() or 0;
-			LekIslandProbeLog("### LekIslandProbe layoutAttempt=" .. tostring(laIsland)
+			IslandProbeLog("### IslandProbe layoutAttempt=" .. tostring(laIsland)
 				.. " exit=no_budget_retry ok=1 generatePangaeaIslands_total_dt=" .. tostring(tEnd - tIslandGen0), 1);
-			LekIslandProbeLog("### LekIslandProbe budgetOutcome layoutAttempt=" .. tostring(laIsland)
+			IslandProbeLog("### IslandProbe budgetOutcome layoutAttempt=" .. tostring(laIsland)
 				.. " path=no_budget_retry islandsPlaced=" .. tostring(ip)
 				.. " spent=" .. string.format("%.3f", sp)
 				.. " nominalTarget=" .. tostring(nominalBudget)
-				.. " fillPctOfNominal=" .. string.format("%.1f", LekIslandBudgetFillPct(sp, nominalBudget))
+				.. " fillPctOfNominal=" .. string.format("%.1f", IslandBudgetFillPct(sp, nominalBudget))
 				.. " runOnceAbortsThisGen=" .. tostring(tallyRunOnceAborts), 2);
-			LekIslandProbeLog("### LekIslandProbe innerSuccessProfile layoutAttempt=" .. tostring(laIsland)
+			IslandProbeLog("### IslandProbe innerSuccessProfile layoutAttempt=" .. tostring(laIsland)
 				.. " outer=" .. tostring(outerIsland)
 				.. " acceptedTier=" .. tostring(nominalBudget)
 				.. " winningTry=1"
@@ -1195,7 +1195,7 @@ function GenerateIslands(self, policy, genOpts)
 			if b == nominalBudget and type(maxRunOnceNominal) == "number" and maxRunOnceNominal > 0
 				and nominalRunOnceCount >= maxRunOnceNominal then
 				nominalTierLoopExit = "nominal_runOnce_cap";
-				LekIslandProbeLog("### LekIslandProbe budgetTierCap budget=" .. tostring(b)
+				IslandProbeLog("### IslandProbe budgetTierCap budget=" .. tostring(b)
 					.. " reason=nominal_runOnce_cap triesUsed=" .. tostring(_t - 1)
 					.. " cap=" .. tostring(maxRunOnceNominal), 2);
 				break;
@@ -1214,23 +1214,23 @@ function GenerateIslands(self, policy, genOpts)
 				dbg2("### GeneratePangaeaIslands: islands placed = " .. tostring(ip) .. ", budget target " .. b .. " met ###");
 				do
 					local tEnd = (os and os.clock) and os.clock() or 0;
-					LekIslandProbeLog("### LekIslandProbe layoutAttempt=" .. tostring(laIsland)
+					IslandProbeLog("### IslandProbe layoutAttempt=" .. tostring(laIsland)
 						.. " exit=budget_met budgetFinal=" .. tostring(b)
 						.. " spentFinal=" .. string.format("%.3f", sp)
 						.. " islandsPlaced=" .. tostring(ip)
 						.. " generatePangaeaIslands_total_dt=" .. tostring(tEnd - tIslandGen0), 1);
-					LekIslandProbeLog("### LekIslandProbe budgetOutcome layoutAttempt=" .. tostring(laIsland)
+					IslandProbeLog("### IslandProbe budgetOutcome layoutAttempt=" .. tostring(laIsland)
 						.. " path=budget_retry_success acceptedTier=" .. tostring(b)
 						.. " islandsPlaced=" .. tostring(ip)
 						.. " spent=" .. string.format("%.3f", sp)
-						.. " fillPctOfAcceptedTier=" .. string.format("%.1f", LekIslandBudgetFillPct(sp, b))
+						.. " fillPctOfAcceptedTier=" .. string.format("%.1f", IslandBudgetFillPct(sp, b))
 						.. " nominalTarget=" .. tostring(nominalBudget)
-						.. " fillPctOfNominal=" .. string.format("%.1f", LekIslandBudgetFillPct(sp, nominalBudget))
+						.. " fillPctOfNominal=" .. string.format("%.1f", IslandBudgetFillPct(sp, nominalBudget))
 						.. " tiersBelowNominal=" .. tostring(math.max(0, nominalBudget - b))
 						.. " runOnceAbortsThisGen=" .. tostring(tallyRunOnceAborts)
 						.. " tierClockStops=" .. tostring(tierClockStopCount)
 						.. " fastFailStops=" .. tostring(fastFailStopCount), 2);
-					LekIslandProbeLog("### LekIslandProbe innerSuccessProfile layoutAttempt=" .. tostring(laIsland)
+					IslandProbeLog("### IslandProbe innerSuccessProfile layoutAttempt=" .. tostring(laIsland)
 						.. " outer=" .. tostring(outerIsland)
 						.. " acceptedTier=" .. tostring(b)
 						.. " winningTry=" .. tostring(_t)
@@ -1245,10 +1245,10 @@ function GenerateIslands(self, policy, genOpts)
 			if sp > globalBestSpent then
 				globalBestSpent = sp;
 			end
-			LekIslandProbeLog("### LekIslandProbe budgetMiss budget=" .. tostring(b)
+			IslandProbeLog("### IslandProbe budgetMiss budget=" .. tostring(b)
 				.. " try=" .. tostring(_t) .. "/" .. tostring(maxTriesPerBudget)
 				.. " spent=" .. string.format("%.3f", sp)
-				.. " fillPctOfTier=" .. string.format("%.1f", LekIslandBudgetFillPct(sp, b))
+				.. " fillPctOfTier=" .. string.format("%.1f", IslandBudgetFillPct(sp, b))
 				.. " try_dt=" .. string.format("%.2f", tryDt)
 				.. " bestSoFar=" .. string.format("%.3f", bestSpentTry)
 				.. " gapToTier=" .. string.format("%.3f", math.max(0, b - budgetSlack - sp)), 2);
@@ -1256,11 +1256,11 @@ function GenerateIslands(self, policy, genOpts)
 				if (os.clock() - tierClock0) > PANGAEA_BUDGET_TIER_MAX_CLOCK then
 					nominalTierLoopExit = "tier_clock_cap";
 					tierClockStopCount = tierClockStopCount + 1;
-					LekIslandProbeLog("### LekIslandProbe budgetTierCap budget=" .. tostring(b)
+					IslandProbeLog("### IslandProbe budgetTierCap budget=" .. tostring(b)
 						.. " reason=tier_clock_cap triesUsed=" .. tostring(_t)
 						.. " tier_dt=" .. string.format("%.2f", os.clock() - tierClock0)
 						.. " bestSpent=" .. string.format("%.3f", bestSpentTry)
-						.. " tierFillPct=" .. string.format("%.1f", LekIslandBudgetFillPct(bestSpentTry, b)), 2);
+						.. " tierFillPct=" .. string.format("%.1f", IslandBudgetFillPct(bestSpentTry, b)), 2);
 					break;
 				end
 			end
@@ -1270,9 +1270,9 @@ function GenerateIslands(self, policy, genOpts)
 				if bestSpentTry + budgetSlack < b * PANGAEA_BUDGET_FAST_FAIL_SPENT_FRAC then
 					nominalTierLoopExit = "fast_fail_hopeless";
 					fastFailStopCount = fastFailStopCount + 1;
-					LekIslandProbeLog("### LekIslandProbe budgetTierCap budget=" .. tostring(b)
+					IslandProbeLog("### IslandProbe budgetTierCap budget=" .. tostring(b)
 						.. " reason=fast_fail_hopeless bestSpent=" .. string.format("%.3f", bestSpentTry)
-						.. " tierFillPct=" .. string.format("%.1f", LekIslandBudgetFillPct(bestSpentTry, b))
+						.. " tierFillPct=" .. string.format("%.1f", IslandBudgetFillPct(bestSpentTry, b))
 						.. " gate=b*" .. tostring(PANGAEA_BUDGET_FAST_FAIL_SPENT_FRAC)
 						.. " triesUsed=" .. tostring(_t), 2);
 					break;
@@ -1284,7 +1284,7 @@ function GenerateIslands(self, policy, genOpts)
 		end
 		if relaxBudgetTier == false and b == nominalBudget then
 			island_nominal_tier_abort_no_relax = true;
-			LekIslandProbeLog("### LekIslandProbe innerFailProfile layoutAttempt=" .. tostring(laIsland)
+			IslandProbeLog("### IslandProbe innerFailProfile layoutAttempt=" .. tostring(laIsland)
 				.. " outer=" .. tostring(outerIsland)
 				.. " reason=" .. tostring(nominalTierLoopExit or "nominal_tier_exhausted_skip_relax")
 				.. " lastBudget=" .. tostring(b)
@@ -1294,10 +1294,10 @@ function GenerateIslands(self, policy, genOpts)
 				.. " note=next_step_Pangaea_outer_regen", 2);
 			break;
 		end
-		LekIslandProbeLog("### LekIslandProbe tierDrop layoutAttempt=" .. tostring(laIsland)
+		IslandProbeLog("### IslandProbe tierDrop layoutAttempt=" .. tostring(laIsland)
 			.. " fromBudget=" .. tostring(b)
 			.. " tierBestSpent=" .. string.format("%.3f", bestSpentTry)
-			.. " tierFillPct=" .. string.format("%.1f", LekIslandBudgetFillPct(bestSpentTry, b))
+			.. " tierFillPct=" .. string.format("%.1f", IslandBudgetFillPct(bestSpentTry, b))
 			.. " nominalTarget=" .. tostring(nominalBudget)
 			.. " globalBestSpentSoFar=" .. string.format("%.3f", globalBestSpent), 2);
 		dbg2("### GeneratePangaeaIslands: budget " .. b .. " incomplete after tier attempts/caps; lowering target ###");
@@ -1309,23 +1309,23 @@ function GenerateIslands(self, policy, genOpts)
 	dbg2("### GeneratePangaeaIslands: budget retry exhausted, islands cleared ###");
 	do
 		local tEnd = (os and os.clock) and os.clock() or 0;
-		LekIslandProbeLog("### LekIslandProbe layoutAttempt=" .. tostring(laIsland)
+		IslandProbeLog("### IslandProbe layoutAttempt=" .. tostring(laIsland)
 			.. " exit=budget_retry_exhausted ok=0 generatePangaeaIslands_total_dt=" .. tostring(tEnd - tIslandGen0)
 			.. " globalBestSpent=" .. string.format("%.3f", globalBestSpent)
-			.. " bestFillPctOfNominal=" .. string.format("%.1f", LekIslandBudgetFillPct(globalBestSpent, nominalBudget))
+			.. " bestFillPctOfNominal=" .. string.format("%.1f", IslandBudgetFillPct(globalBestSpent, nominalBudget))
 			.. " runOnceAborts=" .. tostring(tallyRunOnceAborts)
 			.. " tierClockStops=" .. tostring(tierClockStopCount)
 			.. " fastFailStops=" .. tostring(fastFailStopCount), 1);
-		LekIslandProbeLog("### LekIslandProbe budgetOutcome layoutAttempt=" .. tostring(laIsland)
+		IslandProbeLog("### IslandProbe budgetOutcome layoutAttempt=" .. tostring(laIsland)
 			.. " path=budget_retry_exhausted islandsPlaced=0 spent=0.000"
 			.. " nominalTarget=" .. tostring(nominalBudget)
 			.. " globalBestSpentSeen=" .. string.format("%.3f", globalBestSpent)
-			.. " bestFillPctOfNominal=" .. string.format("%.1f", LekIslandBudgetFillPct(globalBestSpent, nominalBudget))
+			.. " bestFillPctOfNominal=" .. string.format("%.1f", IslandBudgetFillPct(globalBestSpent, nominalBudget))
 			.. " runOnceAborts=" .. tostring(tallyRunOnceAborts)
 			.. " tierClockStops=" .. tostring(tierClockStopCount)
 			.. " fastFailStops=" .. tostring(fastFailStopCount), 2);
 		if not island_nominal_tier_abort_no_relax then
-			LekIslandProbeLog("### LekIslandProbe innerFailProfile layoutAttempt=" .. tostring(laIsland)
+			IslandProbeLog("### IslandProbe innerFailProfile layoutAttempt=" .. tostring(laIsland)
 				.. " outer=" .. tostring(outerIsland)
 				.. " reason=budget_retry_exhausted_all_tiers"
 				.. " cumulativeRunOnceCalls=" .. tostring(cumulativeRunOnce)
@@ -1339,7 +1339,7 @@ end
 
 function GeneratePangaeaIslands(self, genOpts)
 	genOpts = genOpts or {};
-	return GenerateIslands(self, LekIslands_ResolvePolicy(genOpts.policy), genOpts);
+	return GenerateIslands(self, Islands_ResolvePolicy(genOpts.policy), genOpts);
 end
 
 ------------------------------------------------------------------------------
@@ -1348,7 +1348,7 @@ end
 ------------------------------------------------------------------------------
 _lek_island_extra = {};
 
-function LekRegisterExtraIsland(islandType, tiles)
+function RegisterExtraIsland(islandType, tiles)
 	if _lek_island_extra == nil then _lek_island_extra = {}; end
 	_lek_island_extra[#_lek_island_extra + 1] = { type = islandType, tiles = tiles };
 end
@@ -1358,7 +1358,7 @@ end
 -- (hex distance 2 from mainland land, never adjacent to any land). Runs after the budgeted draft;
 -- does not count toward the island budget. Counts come from policy.shoreSpecks.
 ------------------------------------------------------------------------------
-function LekPlaceShoreSpecks(self, policy)
+function PlaceShoreSpecks(self, policy)
 	local cfg = policy and policy.shoreSpecks;
 	if not cfg then
 		return 0, 0;
@@ -1499,7 +1499,7 @@ function LekPlaceShoreSpecks(self, policy)
 			end
 			if #tiles >= (cfg.stripLenMin or 3) then
 				paint(tiles, cfg.hillsPct or 55);
-				LekRegisterExtraIsland("shoreStrip", tiles);
+				RegisterExtraIsland("shoreStrip", tiles);
 				placedStrip = placedStrip + 1;
 				break;
 			end
@@ -1520,12 +1520,12 @@ function LekPlaceShoreSpecks(self, policy)
 			end
 		end
 		paint(tiles, cfg.hillsPct or 55);
-		LekRegisterExtraIsland("shoreTiny", tiles);
+		RegisterExtraIsland("shoreTiny", tiles);
 		placedTiny = placedTiny + 1;
 	end
 
-	if LekPipelineFlow then
-		LekPipelineFlow("shore_specks", "tiny=" .. tostring(placedTiny) .. "/" .. tostring(wantTiny)
+	if PipelineFlow then
+		PipelineFlow("shore_specks", "tiny=" .. tostring(placedTiny) .. "/" .. tostring(wantTiny)
 			.. " strips=" .. tostring(placedStrip) .. "/" .. tostring(wantStrip)
 			.. " seeds=" .. tostring(#seeds));
 	end

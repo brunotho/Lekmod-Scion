@@ -44,15 +44,15 @@
 size_t MinValue(size_t a, size_t b);
 #endif
 
-#ifdef LEKMOD_BUNDLED_MAPS
+#ifdef BUNDLED_MAPS
 //------------------------------------------------------------------------------
-// Lekmap Scion: copy this DLC folder's Maps\*.lua into Assets\Maps\Lekmap Scion\ (see LEKMOD_BUNDLED_MAPS).
+// Lekmap Scion: copy this DLC folder's Maps\*.lua into Assets\Maps\Lekmap Scion\ (see BUNDLED_MAPS).
 // Two folders up from the DLL (Assets\DLC\<package>); nothing happens if the DLL isn't in an Assets\DLC folder.
 //------------------------------------------------------------------------------
 namespace
 {
-std::string s_strLekmodMapSync;		// what LekmodSyncMapScripts did, for xml.log
-int s_iLekmodMapsChanged = 0;		// files copied or removed by the last sync
+std::string s_strMapSync;		// what SyncMapScripts did, for xml.log
+int s_iMapsChanged = 0;		// files copied or removed by the last sync
 
 std::wstring LekmodLower(const std::wstring& sz)
 {
@@ -63,7 +63,7 @@ std::wstring LekmodLower(const std::wstring& sz)
 }
 
 // Last path component of szPath, lowercased; szParent gets the rest.
-std::wstring LekmodSplitLast(const std::wstring& szPath, std::wstring& szParent)
+std::wstring SplitLast(const std::wstring& szPath, std::wstring& szParent)
 {
 	const size_t iSep = szPath.find_last_of(L"\\/");
 	if(iSep == std::wstring::npos)
@@ -75,7 +75,7 @@ std::wstring LekmodSplitLast(const std::wstring& szPath, std::wstring& szParent)
 	return LekmodLower(szPath.substr(iSep + 1));
 }
 
-std::string LekmodToUtf8(const std::wstring& sz)
+std::string ToUtf8(const std::wstring& sz)
 {
 	if(sz.empty())
 		return std::string();
@@ -87,7 +87,7 @@ std::string LekmodToUtf8(const std::wstring& sz)
 }
 
 // Names of the .lua files directly in szDir (which ends in a separator).
-void LekmodListLuaFiles(const std::wstring& szDir, std::vector<std::wstring>& aNames)
+void ListLuaFiles(const std::wstring& szDir, std::vector<std::wstring>& aNames)
 {
 	WIN32_FIND_DATAW kFind;
 	HANDLE hFind = FindFirstFileW((szDir + L"*.lua").c_str(), &kFind);
@@ -135,7 +135,7 @@ bool LekmodReadFile(const std::wstring& szPath, std::vector<unsigned char>& aByt
 // The part of a map script the game reads when it lists maps (user, 2026-11-29): GetMapScriptInfo up to the first
 // line that is just "end". Everything else is read fresh from disk when a map is generated, so a change outside this
 // block needs no restart. Empty when the file has no such function (an include library).
-std::string LekmodMapMenuBlock(const std::vector<unsigned char>& aBytes)
+std::string MapMenuBlock(const std::vector<unsigned char>& aBytes)
 {
 	const std::string strText(aBytes.begin(), aBytes.end());
 	const size_t iStart = strText.find("function GetMapScriptInfo");
@@ -156,20 +156,20 @@ std::string LekmodMapMenuBlock(const std::vector<unsigned char>& aBytes)
 	return strText.substr(iStart);
 }
 
-void LekmodNoteMapSyncError(std::string& strFirstError, const char* szWhat, const std::wstring& szName)
+void NoteMapSyncError(std::string& strFirstError, const char* szWhat, const std::wstring& szName)
 {
 	if(!strFirstError.empty())
 		return;
 	char szCode[32];
 	sprintf_s(szCode, " (error %lu)", GetLastError());
-	strFirstError = std::string(szWhat) + " " + LekmodToUtf8(szName) + szCode;
+	strFirstError = std::string(szWhat) + " " + ToUtf8(szName) + szCode;
 }
 }
 
 // Lekmap Scion takes precedence (user, 2026-11-29): .lua files with the names of the mod's map scripts in any other
 // folder under Assets\Maps (an old standalone download such as "Lekmap Scion 0.1.8") are deleted, so the game can't
 // list or include() an old copy. Only files with exactly our names; other maps and files stay.
-int LekmodRemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::wstring>& aSourceLower, std::string& strFirstError)
+int RemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::wstring>& aSourceLower, std::string& strFirstError)
 {
 	int iRemoved = 0;
 	std::vector<std::wstring> aDirs;
@@ -193,7 +193,7 @@ int LekmodRemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::w
 	for(size_t d = 0; d < aDirs.size(); ++d)
 	{
 		std::vector<std::wstring> aFiles;
-		LekmodListLuaFiles(aDirs[d], aFiles);
+		ListLuaFiles(aDirs[d], aFiles);
 		for(size_t i = 0; i < aFiles.size(); ++i)
 		{
 			if(std::find(aSourceLower.begin(), aSourceLower.end(), LekmodLower(aFiles[i])) == aSourceLower.end())
@@ -201,43 +201,43 @@ int LekmodRemoveOtherCopies(const std::wstring& szMaps, const std::vector<std::w
 			if(DeleteFileW((aDirs[d] + aFiles[i]).c_str()))
 				++iRemoved;
 			else
-				LekmodNoteMapSyncError(strFirstError, "deleting an old copy", aFiles[i]);
+				NoteMapSyncError(strFirstError, "deleting an old copy", aFiles[i]);
 		}
 	}
 	return iRemoved;
 }
 
-void LekmodSyncMapScripts(HMODULE hModule)
+void SyncMapScripts(HMODULE hModule)
 {
-	s_strLekmodMapSync.clear();
-	s_iLekmodMapsChanged = 0;
+	s_strMapSync.clear();
+	s_iMapsChanged = 0;
 
 	wchar_t szModule[MAX_PATH * 4];
 	const DWORD uiLen = GetModuleFileNameW(hModule, szModule, sizeof(szModule) / sizeof(szModule[0]));
 	if(uiLen == 0 || uiLen >= sizeof(szModule) / sizeof(szModule[0]))
 	{
-		s_strLekmodMapSync = "skipped: the DLL's own path is unavailable";
+		s_strMapSync = "skipped: the DLL's own path is unavailable";
 		return;
 	}
 	// ...\Assets\DLC\<package>\CvGameCore_Expansion2.dll
 	std::wstring szPackage, szDlc, szAssets, szAbove;
-	LekmodSplitLast(std::wstring(szModule, uiLen), szPackage);
-	LekmodSplitLast(szPackage, szDlc);
-	const std::wstring szDlcName = LekmodSplitLast(szDlc, szAssets);
-	const std::wstring szAssetsName = LekmodSplitLast(szAssets, szAbove);
+	SplitLast(std::wstring(szModule, uiLen), szPackage);
+	SplitLast(szPackage, szDlc);
+	const std::wstring szDlcName = SplitLast(szDlc, szAssets);
+	const std::wstring szAssetsName = SplitLast(szAssets, szAbove);
 	if(szDlcName != L"dlc" || szAssetsName != L"assets")
 	{
-		s_strLekmodMapSync = "skipped: the DLL is not in an Assets\\DLC folder";
+		s_strMapSync = "skipped: the DLL is not in an Assets\\DLC folder";
 		return;
 	}
 
 	const std::wstring szSource = szPackage + L"\\Maps\\";
 	const std::wstring szTarget = szAssets + L"\\Maps\\Lekmap Scion\\";
 	std::vector<std::wstring> aSource;
-	LekmodListLuaFiles(szSource, aSource);
+	ListLuaFiles(szSource, aSource);
 	if(aSource.empty())
 	{
-		s_strLekmodMapSync = "skipped: no map scripts in the mod's Maps folder";
+		s_strMapSync = "skipped: no map scripts in the mod's Maps folder";
 		return;
 	}
 
@@ -245,7 +245,7 @@ void LekmodSyncMapScripts(HMODULE hModule)
 	std::string strFirstError;
 	if(!CreateDirectoryW(szTarget.c_str(), NULL) && GetLastError() != ERROR_ALREADY_EXISTS)
 	{
-		LekmodNoteMapSyncError(strFirstError, "creating", szTarget);
+		NoteMapSyncError(strFirstError, "creating", szTarget);
 	}
 	else
 	{
@@ -267,36 +267,36 @@ void LekmodSyncMapScripts(HMODULE hModule)
 			{
 				++iCopied;
 				// the game's map list only goes stale for a new file or a changed GetMapScriptInfo block
-				if(!bTargetExisted || !bFromRead || LekmodMapMenuBlock(aFrom) != LekmodMapMenuBlock(aTo))
+				if(!bTargetExisted || !bFromRead || MapMenuBlock(aFrom) != MapMenuBlock(aTo))
 					++iMenuChanges;
 			}
 			else
-				LekmodNoteMapSyncError(strFirstError, "copying", aSource[i]);
+				NoteMapSyncError(strFirstError, "copying", aSource[i]);
 		}
 
 		std::vector<std::wstring> aTarget;
-		LekmodListLuaFiles(szTarget, aTarget);
+		ListLuaFiles(szTarget, aTarget);
 		for(size_t i = 0; i < aTarget.size(); ++i)
 		{
 			if(std::find(aSourceLower.begin(), aSourceLower.end(), LekmodLower(aTarget[i])) != aSourceLower.end())
 				continue;
-			if(LekmodReadFile(szTarget + aTarget[i], aTo) && !LekmodMapMenuBlock(aTo).empty())
+			if(LekmodReadFile(szTarget + aTarget[i], aTo) && !MapMenuBlock(aTo).empty())
 				++iMenuChanges;	// a listed map goes away
 			if(DeleteFileW((szTarget + aTarget[i]).c_str()))
 				++iRemoved;
 			else
-				LekmodNoteMapSyncError(strFirstError, "deleting", aTarget[i]);
+				NoteMapSyncError(strFirstError, "deleting", aTarget[i]);
 		}
-		iOldCopies = LekmodRemoveOtherCopies(szAssets + L"\\Maps\\", aSourceLower, strFirstError);
+		iOldCopies = RemoveOtherCopies(szAssets + L"\\Maps\\", aSourceLower, strFirstError);
 	}
 
 	// restart needed only when the game's map list is out of date (old copies elsewhere were listed too)
-	s_iLekmodMapsChanged = iMenuChanges + iOldCopies;
+	s_iMapsChanged = iMenuChanges + iOldCopies;
 	char szSummary[256];
 	sprintf_s(szSummary, "%d copied (%d change the map list), %d unchanged, %d removed, %d old copies elsewhere deleted", iCopied, iMenuChanges, iSame, iRemoved, iOldCopies);
-	s_strLekmodMapSync = LekmodToUtf8(szTarget) + ": " + szSummary;
+	s_strMapSync = ToUtf8(szTarget) + ": " + szSummary;
 	if(!strFirstError.empty())
-		s_strLekmodMapSync += "; FAILED " + strFirstError;
+		s_strMapSync += "; FAILED " + strFirstError;
 }
 #endif
 
@@ -534,13 +534,13 @@ bool CvDllDatabaseUtility::PerformDatabasePostProcessing()
 		InsertGameDefine(kInsertDefine, "CITY_HOME_PLOT", CITY_HOME_PLOT);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_RADIUS", CITY_PLOTS_RADIUS);
 		InsertGameDefine(kInsertDefine, "CITY_PLOTS_DIAMETER", CITY_PLOTS_DIAMETER);
-#ifdef LEKMOD_BUNDLED_MAPS
-		InsertGameDefine(kInsertDefine, "LEKMOD_MAPS_CHANGED", s_iLekmodMapsChanged);
+#ifdef BUNDLED_MAPS
+		InsertGameDefine(kInsertDefine, "MAPS_CHANGED", s_iMapsChanged);
 #endif
 	}
-#ifdef LEKMOD_BUNDLED_MAPS
-	if(!s_strLekmodMapSync.empty())
-		LogMsg("Lekmap Scion maps: %s", s_strLekmodMapSync.c_str());
+#ifdef BUNDLED_MAPS
+	if(!s_strMapSync.empty())
+		LogMsg("Lekmap Scion maps: %s", s_strMapSync.c_str());
 #endif
 
 	db->EndTransaction();

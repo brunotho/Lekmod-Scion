@@ -70,7 +70,7 @@
 
   <!-- Background -->
 
-  <Grid Anchor="L,B" Offset="-37,-39" Size="400,208" Padding="0,0" Style="Grid9DetailFive140" Hidden="0"  ConsumeMouse="1" ID="LekmodUnitInfoFrame">
+  <Grid Anchor="L,B" Offset="-37,-39" Size="400,208" Padding="0,0" Style="Grid9DetailFive140" Hidden="0"  ConsumeMouse="1" ID="UnitInfoFrame">
 
     <Box Anchor="R,T" Size="400,128" Offset="17,45" Color="White,0" HideBox="0" >
 
@@ -141,8 +141,8 @@
     <GridButton Anchor="R,T" ID="UnitActionButton" Size="36,36" Offset="0,0"  Style="SmallButton2"  Hidden="0" ToolTipType="TypeUnitAction">
       <Image Anchor="C,C" Offset="0,0" Size="45,45" Texture="UnitActions360.dds" ID="UnitActionIcon" />
       <!-- LEKMOD: the action's hotkey right of the button, a modifier (Alt/Shift/Ctrl) above it (options for promotions and for worker builds, default on) -->
-      <Label Anchor="R,B" AnchorSide="O.I" Offset="2,2" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodHotKeyLabel" String="" />
-      <Label Anchor="R,T" AnchorSide="O.I" Offset="2,1" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodHotKeyModLabel" String="" />
+      <Label Anchor="R,B" AnchorSide="O.I" Offset="2,2" Font="TwCenMT16" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="HotKeyLabel" String="" />
+      <Label Anchor="R,T" AnchorSide="O.I" Offset="2,1" Font="TwCenMT14" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="HotKeyModLabel" String="" />
     </GridButton>
   </Instance>
 

@@ -59,7 +59,7 @@ function OnMouseOverHex( hexX, hexY )
 		end
 
 		-- LEKMOD: resource details (improvement, production bonus, effects for a city founded on it), after an empty line
-		local strResourceDetails = LekmodResourceDetailsString(plot);
+		local strResourceDetails = ResourceDetailsString(plot);
 		if (strResourceDetails ~= "") then
 			TextString = TextString .. "[NEWLINE]" .. strResourceDetails;
 		end

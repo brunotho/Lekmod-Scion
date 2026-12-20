@@ -535,8 +535,8 @@ void CvNotifications::Dismiss(int iLookupIndex, bool bUserInvoked)
 	}
 }
 
-#ifdef LEKMOD_PANTHEON_NOTIFICATION_EACH_TURN
-void CvNotifications::LekmodDismissType(NotificationTypes eType)
+#ifdef PANTHEON_NOTIFICATION_EACH_TURN
+void CvNotifications::DismissType(NotificationTypes eType)
 {
 	int iIndex = m_iNotificationsBeginIndex;
 	while(iIndex != m_iNotificationsEndIndex)
@@ -670,7 +670,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_POLICY:
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_POLICY;
@@ -679,7 +679,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_FREE_POLICY:
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_FREE_POLICY;
@@ -694,7 +694,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_FREE_TECH:
-#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+#if defined(POLICY_PICK_FREEZE) && defined(FREE_CHOICE_FREEZE)
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_FREE_TECH;
@@ -703,7 +703,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_FREE_GREAT_PERSON:
-#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+#if defined(POLICY_PICK_FREEZE) && defined(FREE_CHOICE_FREEZE)
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_FREE_ITEMS;
@@ -712,7 +712,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_FOUND_PANTHEON:
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_FOUND_PANTHEON;
@@ -721,7 +721,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_FOUND_RELIGION:
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_FOUND_RELIGION;
@@ -730,7 +730,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_ENHANCE_RELIGION:
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_ENHANCE_RELIGION;
@@ -745,7 +745,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_MAYA_LONG_COUNT:
-#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+#if defined(POLICY_PICK_FREEZE) && defined(FREE_CHOICE_FREEZE)
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_MAYA_LONG_COUNT;
@@ -760,7 +760,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_ADD_REFORMATION_BELIEF:
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_ADD_REFORMATION_BELIEF;
@@ -787,7 +787,7 @@ bool CvNotifications::GetEndTurnBlockedType(EndTurnBlockingTypes& eBlockingType,
 				break;
 
 			case NOTIFICATION_CHOOSE_IDEOLOGY:
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 				break;
 #endif
 				eBlockingType = ENDTURN_BLOCKING_CHOOSE_IDEOLOGY;

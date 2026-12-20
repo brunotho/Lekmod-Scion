@@ -172,11 +172,11 @@ public:
 	void FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, CvCity* pkHolyCity);
 	void EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligion, BeliefTypes eBelief1, BeliefTypes eBelief2);
 	void AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eReligion, BeliefTypes eBelief1);
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// one-time effects when a player adopts a belief (Charter of Settlement, Sacred Sites' free Vihara)
-	void LekmodOnBeliefAdopted(PlayerTypes ePlayer, BeliefTypes eBelief);
+	void OnBeliefAdopted(PlayerTypes ePlayer, BeliefTypes eBelief);
 	// does any belief of the player's founded religion stop Great Prophets from spawning? (Jesuit Education, Work Ethic)
-	bool LekmodIsProphetSpawnBlocked(PlayerTypes ePlayer) const;
+	bool IsProphetSpawnBlocked(PlayerTypes ePlayer) const;
 #endif
 	void SetHolyCity(ReligionTypes eReligion, CvCity* pkHolyCity);
 	void SetFounder(ReligionTypes eReligion, PlayerTypes eFounder);
@@ -185,11 +185,11 @@ public:
 	// General religion information functions
 	const CvReligion* GetReligion(ReligionTypes eReligion, PlayerTypes ePlayer) const;
 	bool IsInSomeReligion(BeliefTypes eBelief) const;
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// may ePlayer no longer pick this belief? (in the player's own pantheon/religion, or first taken before this turn)
-	bool LekmodIsBeliefTaken(BeliefTypes eBelief, PlayerTypes ePlayer) const;
-	void LekmodRecordBeliefTaken(BeliefTypes eBelief);
-	std::vector<int> m_aiLekmodBeliefFirstTurn;
+	bool IsBeliefTaken(BeliefTypes eBelief, PlayerTypes ePlayer) const;
+	void RecordBeliefTaken(BeliefTypes eBelief);
+	std::vector<int> m_aiBeliefFirstTurn;
 #endif
 
 	// Pantheon information functions
@@ -410,16 +410,16 @@ public:
 	BeliefTypes GetSecondaryReligionPantheonBelief();
 	int GetFollowersOtherReligions(ReligionTypes eReligion);
 #endif
-#ifdef LEKMOD_EXTRA_PANTHEONS
+#ifdef EXTRA_PANTHEONS
 	// (not const: the Constify branch above is off) pantheon beliefs this city uses besides those of its majority religion
-	int LekmodGetNumExtraPantheons();
-	BeliefTypes LekmodGetExtraPantheon(int iIndex);
-	bool LekmodIsExtraPantheon(BeliefTypes eBelief);
-	void LekmodGetExtraPantheons(std::vector<BeliefTypes>& aeBeliefs);
+	int GetNumExtraPantheons();
+	BeliefTypes GetExtraPantheon(int iIndex);
+	bool IsExtraPantheon(BeliefTypes eBelief);
+	void GetExtraPantheons(std::vector<BeliefTypes>& aeBeliefs);
 #endif
-#ifdef LEKMOD_CAPTURE_SCALES_PRESSURE
+#ifdef CAPTURE_SCALES_PRESSURE
 	// every religion's pressure x iNumerator / iDenominator (followers keep their shares)
-	void LekmodScalePressure(int iNumerator, int iDenominator);
+	void ScalePressure(int iNumerator, int iDenominator);
 #endif
 	bool HasPaidAdoptionBonus() const
 	{

@@ -293,7 +293,7 @@ function PopulateScoreBreakdown()
 		Controls.ScoreDetails:SetHide(true);
 		Controls.ScoreLabelStack:SetHide(true);
 		Controls.ScoreDetailsStack:SetHide(true);
-		Controls.LekmodScoreHeader:SetText(Locale.ConvertTextKey(GameInfo.Victories["VICTORY_TIME"].Description));
+		Controls.ScoreHeader:SetText(Locale.ConvertTextKey(GameInfo.Victories["VICTORY_TIME"].Description));
 	end
 end
 

@@ -39,7 +39,7 @@ end
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 -- LEKMOD: a team sorts by its first player in the lobby (the sort puts higher keys first)
-function LekmodTeamSortKey( iTeam )
+function TeamSortKey( iTeam )
 	for iPlayer = 0, GameDefines.MAX_PLAYERS - 1 do
 		local pPlayer = Players[ iPlayer ];
 		if( pPlayer ~= nil and pPlayer:GetTeam() == iTeam ) then
@@ -91,16 +91,16 @@ function BuildStaticTeamsList()
 end
 
 -- LEKMOD (New Specs, user 2026-12-18): pings always show in internet games unless Lek Options "Hide pings in the
--- player list" (LEK_UiHidePings) is on; Ctrl+1 switches that setting (InGame.lua). The click area that toggled them is gone.
+-- player list" (UiHidePings) is on; Ctrl+1 switches that setting (InGame.lua). The click area that toggled them is gone.
 local g_bShowPings = false;
-function LekmodReadShowPings()
+function ReadShowPings()
 	local bHide = false;
 	pcall( function()
-		bHide = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "LEK_UiHidePings" ) == 1;
+		bHide = Modding.OpenUserData( "Enhanced User Interface Options", 1 ).GetValue( "UiHidePings" ) == 1;
 	end );
 	g_bShowPings = PreGame.IsInternetGame() and not bHide;	-- pings are only valid with the Steam transport
 end
-LekmodReadShowPings();
+ReadShowPings();
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
@@ -312,8 +312,8 @@ end
 function MPListEntryClick()
 	-- LEKMOD (user, 2026-12-18): a click no longer toggles the pings (Lek Options setting / Ctrl+1 instead)
 end
-function LekmodRefreshPings()
-	LekmodReadShowPings();
+function RefreshPings()
+	ReadShowPings();
 	do
 		UpdateAndSort();
 			
@@ -335,35 +335,35 @@ end
 -- civilization summary and trade" (on unless switched off; off, a click on the row does nothing).
 -- The whole row opens the trade (2026-12-18: the ping toggle on its left part is gone; pings are a Lek Options setting).
 -------------------------------------------------------------------------------
-local g_LekmodUiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-local g_LekmodUiOptionCache = {};
-function LekmodUiOption( key )
-	local cached = g_LekmodUiOptionCache[key];
+local g_UiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_UiOptionCache = {};
+function UiOption( key )
+	local cached = g_UiOptionCache[key];
 	if cached ~= nil then
 		return cached;
 	end
 	local bOn = true;
-	if g_LekmodUiOptions ~= nil then
-		if g_LekmodUiOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
+	if g_UiOptions ~= nil then
+		if g_UiOptions.GetValue( "UiBaseUI" ) ~= 0 then
 			bOn = false;
 		else
-			local v = g_LekmodUiOptions.GetValue( key );
+			local v = g_UiOptions.GetValue( key );
 			if v == nil then
-				v = g_LekmodUiOptions.GetValue( "LEK_EuiStyleUI" );
+				v = g_UiOptions.GetValue( "EuiStyleUI" );
 			end
 			bOn = v ~= 0;
 		end
 	end
-	g_LekmodUiOptionCache[key] = bOn;
+	g_UiOptionCache[key] = bOn;
 	return bOn;
 end
-LuaEvents.LekmodEuiStyleChanged.Add( function()
-	g_LekmodUiOptionCache = {};
-	LekmodResetCivSummaryCache();
+LuaEvents.EuiStyleChanged.Add( function()
+	g_UiOptionCache = {};
+	ResetCivSummaryCache();
 end );
 
 -- another living civilization you have met (not your team, not an observer)
-function LekmodIsOtherMetPlayer( iPlayer )
+function IsOtherMetPlayer( iPlayer )
 	local pPlayer = Players[iPlayer];
 	if pPlayer == nil or iPlayer == Game.GetActivePlayer() or not pPlayer:IsAlive() or pPlayer:IsObserver() or pPlayer:IsMinorCiv() then
 		return false;
@@ -372,36 +372,36 @@ function LekmodIsOtherMetPlayer( iPlayer )
 	return iTeam ~= Game.GetActiveTeam() and g_pLocalTeam:IsHasMet( iTeam );
 end
 
-local g_LekmodMPTip = {};
-TTManager:GetTypeControlTable( "LekmodMPListTooltip", g_LekmodMPTip );
-function LekmodPlayerTipHandler( iPlayer )
+local g_MPTip = {};
+TTManager:GetTypeControlTable( "MPListTooltip", g_MPTip );
+function PlayerTipHandler( iPlayer )
 	local s = "";
-	if LekmodUiOption( "LEK_UiPlayerList" ) then
-		if LekmodIsOtherMetPlayer( iPlayer ) then
-			s = LekmodForeignCivSummary( Players[iPlayer] ) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MPLIST_CLICK_TRADE" );
+	if UiOption( "UiPlayerList" ) then
+		if IsOtherMetPlayer( iPlayer ) then
+			s = ForeignCivSummary( Players[iPlayer] ) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_MPLIST_CLICK_TRADE" );
 		elseif iPlayer == Game.GetActivePlayer() then
-			s = LekmodForeignCivSummary( Players[iPlayer] );	-- your own summary (user, 2026-12-13)
+			s = ForeignCivSummary( Players[iPlayer] );	-- your own summary (user, 2026-12-13)
 		end
 	end
-	g_LekmodMPTip.LekmodMPTipLabel:SetText( s );
-	g_LekmodMPTip.LekmodMPTipBox:SetHide( s == "" );
-	g_LekmodMPTip.LekmodMPTipBox:DoAutoSize();
+	g_MPTip.MPTipLabel:SetText( s );
+	g_MPTip.MPTipBox:SetHide( s == "" );
+	g_MPTip.MPTipBox:DoAutoSize();
 end
 
-function LekmodPlayerEntryClick( iPlayer )
-	if LekmodUiOption( "LEK_UiPlayerList" ) and LekmodIsOtherMetPlayer( iPlayer ) then
+function PlayerEntryClick( iPlayer )
+	if UiOption( "UiPlayerList" ) and IsOtherMetPlayer( iPlayer ) then
 		OnDiploWaiting( iPlayer );
 	end
 end
 
-function LekmodHookPlayerEntry( controlTable, pPlayer )
+function HookPlayerEntry( controlTable, pPlayer )
 	local iPlayer = pPlayer:GetID();
-	controlTable.ClickEntry:RegisterCallback( Mouse.eLClick, LekmodPlayerEntryClick );
+	controlTable.ClickEntry:RegisterCallback( Mouse.eLClick, PlayerEntryClick );
 	controlTable.ClickEntry:SetVoid1( iPlayer );
-	controlTable.ClickEntry:SetToolTipType( "LekmodMPListTooltip" );
-	controlTable.ClickEntry:SetToolTipCallback( function() LekmodPlayerTipHandler( iPlayer ); end );
+	controlTable.ClickEntry:SetToolTipType( "MPListTooltip" );
+	controlTable.ClickEntry:SetToolTipCallback( function() PlayerTipHandler( iPlayer ); end );
 end
-LuaEvents.LekmodPingsChanged.Add( LekmodRefreshPings );
+LuaEvents.PingsChanged.Add( RefreshPings );
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
@@ -471,7 +471,7 @@ function BuildControls()
 								controlTable.KickButton:SetVoid1(pPlayer:GetID());
 								controlTable.DiploWaiting:RegisterCallback( Mouse.eLClick, OnDiploWaiting );
 								controlTable.DiploWaiting:SetVoid1(pPlayer:GetID());
-								LekmodHookPlayerEntry( controlTable, pPlayer );
+								HookPlayerEntry( controlTable, pPlayer );
 
                 UpdatePlayerData( pPlayer, controlTable );
             end
@@ -491,7 +491,7 @@ function BuildControls()
 										controlTable.KickButton:SetVoid1(pPlayer:GetID());
 										controlTable.DiploWaiting:RegisterCallback( Mouse.eLClick, OnDiploWaiting );
 										controlTable.DiploWaiting:SetVoid1(pPlayer:GetID());
-										LekmodHookPlayerEntry( controlTable, pPlayer );
+										HookPlayerEntry( controlTable, pPlayer );
 																		
                     UpdatePlayerData( pPlayer, controlTable );
                 end
@@ -511,7 +511,7 @@ function BuildControls()
             teamEntry.Root:SetSizeY( teamEntry.TeamStack:GetSizeY() + teamEntry.TeamName:GetSizeY() );
 
             g_TeamEntries[ iTeam ] = teamEntry;
-            g_SortTable[ tostring( teamEntry.Root ) ] = LekmodTeamSortKey( iTeam );
+            g_SortTable[ tostring( teamEntry.Root ) ] = TeamSortKey( iTeam );
         end
     end
     
@@ -546,7 +546,7 @@ function UpdateAndSort()
     teamEntry.TeamSeparator:SetSizeX( teamEntry.TeamStack:GetSizeX() - SEPARATOR_MARGIN);
     teamEntry.TeamHeaderSeparator:SetSizeX( teamEntry.TeamStack:GetSizeX() - SEPARATOR_MARGIN);
                   
-    g_SortTable[ tostring( teamEntry.Root ) ] = LekmodTeamSortKey( iTeam );
+    g_SortTable[ tostring( teamEntry.Root ) ] = TeamSortKey( iTeam );
         
     -- sort all the players on the team
     teamEntry.TeamStack:SortChildren( MPListSort );

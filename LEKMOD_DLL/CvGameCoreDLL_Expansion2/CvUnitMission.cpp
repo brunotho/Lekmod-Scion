@@ -91,7 +91,7 @@ void CvUnitMission::PushMission(UnitHandle hUnit, MissionTypes eMission, int iDa
 
 	CvAssert(hUnit->getOwner() != NO_PLAYER);
 
-#ifdef LEKMOD_NO_QUEUED_ORDERS
+#ifdef NO_QUEUED_ORDERS
 	// Shift + click sends bAppend; a player's order always replaces the queue
 	if(bManual && CvPreGame::isHuman(hUnit->getOwner()))
 	{
@@ -810,11 +810,11 @@ void CvUnitMission::ContinueMission(UnitHandle hUnit, int iSteps, int iETA)
 #if defined(LEKMOD_RETRAIN_MISSION)
 					|| kMissionData.eMissionType == CvTypes::getMISSION_RETRAIN()
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-					|| kMissionData.eMissionType == CvTypes::getMISSION_LEKMOD_BLESS()
+#ifdef SPREAD_ABILITIES
+					|| kMissionData.eMissionType == CvTypes::getMISSION_BLESS()
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-					|| kMissionData.eMissionType == CvTypes::getMISSION_LEKMOD_RETIRE()
+#ifdef SPECS_2026_10_24
+					|| kMissionData.eMissionType == CvTypes::getMISSION_RETIRE()
 #endif
 					)
 #else
@@ -1363,19 +1363,19 @@ bool CvUnitMission::CanStartMission(UnitHandle hUnit, int iMission, int iData1, 
 		}
 	}
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	else if (iMission == CvTypes::getMISSION_LEKMOD_BLESS())
+#ifdef SPREAD_ABILITIES
+	else if (iMission == CvTypes::getMISSION_BLESS())
 	{
-		if (hUnit->canLekmodBless(pPlot, bTestVisible))
+		if (hUnit->canBless(pPlot, bTestVisible))
 		{
 			return true;
 		}
 	}
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	else if (iMission == CvTypes::getMISSION_LEKMOD_RETIRE())
+#ifdef SPECS_2026_10_24
+	else if (iMission == CvTypes::getMISSION_RETIRE())
 	{
-		if (hUnit->canLekmodRetire(pPlot, bTestVisible))
+		if (hUnit->canRetire(pPlot, bTestVisible))
 		{
 			return true;
 		}
@@ -1872,8 +1872,8 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 				bAction = true;
 			}
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-			else if (pkQueueData->eMissionType == CvTypes::getMISSION_LEKMOD_BLESS())
+#ifdef SPREAD_ABILITIES
+			else if (pkQueueData->eMissionType == CvTypes::getMISSION_BLESS())
 			{
 				if (hUnit->lekmodBless())
 				{
@@ -1881,8 +1881,8 @@ void CvUnitMission::StartMission(UnitHandle hUnit)
 				}
 			}
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-			else if (pkQueueData->eMissionType == CvTypes::getMISSION_LEKMOD_RETIRE())
+#ifdef SPECS_2026_10_24
+			else if (pkQueueData->eMissionType == CvTypes::getMISSION_RETIRE())
 			{
 				if (hUnit->lekmodRetire())
 				{

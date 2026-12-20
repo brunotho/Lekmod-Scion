@@ -391,7 +391,7 @@
       <Stack ID="GameOptionsFullStack" Anchor="L,T" Offset="0,0" Padding="0" StackGrowth="Bottom" >
 
         <!-- City State Options -->
-        <Box Anchor="L,T" Size="480,36" Offset="0,0" Color="255.255.255.0" ID="LekmodCityStateBox">
+        <Box Anchor="L,T" Size="480,36" Offset="0,0" Color="255.255.255.0" ID="CityStateBox">
           <Stack ID="CityStateStack" Anchor="L,T" Size="463,32" StackGrowth="Right">
             <Box Anchor="L,C" Size="160,32" Offset="10,5" Color="255.255.255.0" >
               <Label Anchor="L,T" Offset="10,0" Font="TwCenMT20" String="" ID="MinorCivsLabel" />
@@ -408,17 +408,17 @@
             <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="MapTypePullDown"/>
           </Container>
 
-          <Container Anchor="L,T" Size="450,32" Offset="20,0" ID="LekmodMapSizeRoot">
+          <Container Anchor="L,T" Size="450,32" Offset="20,0" ID="MapSizeRoot">
             <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_MAP_SIZE" />
             <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="MapSizePullDown"/>
           </Container>
 
-          <Container Anchor="L,T" Size="450,32" Offset="20,0" ID="LekmodGameSpeedRoot">
+          <Container Anchor="L,T" Size="450,32" Offset="20,0" ID="GameSpeedRoot">
             <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_GAME_SPEED" />
             <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="GameSpeedPullDown"/>
           </Container>
 
-          <Container Anchor="L,T" Size="450,32" Offset="20,0" ID="LekmodEraRoot">
+          <Container Anchor="L,T" Size="450,32" Offset="20,0" ID="EraRoot">
             <Label Anchor="L,C" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" String="TXT_KEY_AD_SETUP_GAME_ERA" />
             <PullDown Style="GenericPullDown" ScrollThreshold="400" Offset="150,0" Size="300,27" SpaceForScroll="0" ID="EraPull"/>
           </Container>
@@ -431,14 +431,14 @@
 
         <!-- Victory Conditions -->
         <!-- Victory Conditions -->
-        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" ID="LekmodVictoryHeader">
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" ID="VictoryHeader">
           <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
           <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_VICTORYS_FORMAT" Font="TwCenMT20" />
           <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
         </Box>
         <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="VictoryConditionsStack" />
 
-        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" ID="LekmodAdvancedHeader">
+        <Box Anchor="C,T" Size="500,30" Offset="0,0" Color="White.0" ID="AdvancedHeader">
           <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
           <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_ADVANCED_OPTIONS" Font="TwCenMT20" />
           <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
@@ -446,7 +446,7 @@
 
 
         <!-- Max Turn Check & Edit Box -->
-        <Box Anchor="L,T" Size="480,24" Offset="20,0" Color="255,255,255,0" ID="LekmodMaxTurnsBox">
+        <Box Anchor="L,T" Size="480,24" Offset="20,0" Color="255,255,255,0" ID="MaxTurnsBox">
           <Stack ID="MaxTurnStack" Anchor="L,T" Size="463,32" Offset="10,0" StackGrowth="Right" Padding="8">
             <Box Anchor="L,C"  Size="32,32" Color="255,255,200,0">
               <CheckBox ButtonTexture="assets/UI/Art/Controls/CheckBox2TheBox.dds" Font="TwCenMT20" Anchor="L,C" TextAnchorSide="Right" TextOffset="40,0" String="TXT_KEY_AD_SETUP_MAX_TURNS" ToolTip="TXT_KEY_AD_SETUP_MAX_TURNS_TT" IsChecked="0" ID="MaxTurnsCheck" ConsumeMouse="1" />
@@ -461,7 +461,7 @@
         </Box>
 
         <!-- Turn Timer Check & Edit Box -->
-        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" ID="LekmodTurnTimerBox">
+        <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" ID="TurnTimerBox">
 
           <Stack ID="TurnTimerStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right" Padding="8" >
             <Box Anchor="L,C"  Size="32,32" Color="255,255,200,0" >
@@ -481,7 +481,7 @@
         <Stack Anchor="L,T" Offset="20,0" Padding="-7" StackGrowth="Bottom" ID="GameOptionsStack" />
 
             <!-- AI Options Check -->
-            <Box Anchor="L,T" Size="480,25" Offset="30,-7" Color="255,255,255,0" ID="LekmodAIOptionsBox">
+            <Box Anchor="L,T" Size="480,25" Offset="30,-7" Color="255,255,255,0" ID="AIOptionsBox">
 
               <Stack ID="AIOptionsStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
                 <Box Anchor="L,C"  Size="200,32" Color="255,255,200,0" >
@@ -658,7 +658,7 @@
 
 
             <!-- Additional Options Check -->
-            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" ID="LekmodAdditionalOptionsBox">
+            <Box Anchor="L,T" Size="480,25" Offset="30,0" Color="255,255,255,0" ID="AdditionalOptionsBox">
 
               <Stack ID="AdditionalOptionsStack" Anchor="L,T" Size="463,32" Offset="0,0" StackGrowth="Right">
                 <Box Anchor="L,C"  Size="200,32" Color="255,255,200,0" >
@@ -800,7 +800,7 @@
             </Box>
 
         <!-- DLC -->
-        <Box Anchor="C,T" Size="500,30" Offset="0,7" Color="White.0" ID="LekmodDLCHeader">
+        <Box Anchor="C,T" Size="500,30" Offset="0,7" Color="White.0" ID="DLCHeader">
           <Image  Anchor="C,T"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
           <Label  Anchor="C,B"  Offset="0,5" String="TXT_KEY_DLC_ALLOWED" Font="TwCenMT20" />
           <Image  Anchor="C,B"  Offset="0,0" Texture="bar500x2.dds" Size="500.1" />
@@ -1108,11 +1108,11 @@
   <LuaContext FileName="Assets/DLC/Shared/UI/InGame/Popups/ConfirmKick" ID="ConfirmKick" Hidden="1" />
   <LuaContext FileName="Assets/UI/InGame/Menus/SaveMenu" ID="SaveMenu" Hidden="1" />
   <!-- LEKMOD: civ info while hovering a civ (portraits, bans, draft icons, pull-down entries), left of the lobby; sized and placed by Draft_ShowCivInfoPanel -->
-  <Grid Anchor="L,C" Offset="16,0" Size="400,200" Padding="0,0" Style="Grid9DetailFive140" ID="LekmodCivInfoPanel" Hidden="1" ConsumeMouse="0">
-    <Box Anchor="C,C" Offset="0,0" Size="392,192" Color="0,0,0,235" ID="LekmodCivInfoBack" />
-    <Stack Anchor="L,T" Offset="14,14" StackGrowth="Bottom" Padding="8" ID="LekmodCivInfoStack">
-      <Label ID="LekmodCivInfoTitle" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="370" />
-      <Label ID="LekmodCivInfoText" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="370" LeadingOffset="-2" />
+  <Grid Anchor="L,C" Offset="16,0" Size="400,200" Padding="0,0" Style="Grid9DetailFive140" ID="CivInfoPanel" Hidden="1" ConsumeMouse="0">
+    <Box Anchor="C,C" Offset="0,0" Size="392,192" Color="0,0,0,235" ID="CivInfoBack" />
+    <Stack Anchor="L,T" Offset="14,14" StackGrowth="Bottom" Padding="8" ID="CivInfoStack">
+      <Label ID="CivInfoTitle" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="370" />
+      <Label ID="CivInfoText" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" WrapWidth="370" LeadingOffset="-2" />
     </Stack>
   </Grid>
 

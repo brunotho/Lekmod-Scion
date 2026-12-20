@@ -286,7 +286,7 @@ void CvCityCitizens::DoTurn()
 
 	if(m_pCity->IsPuppet())
 	{
-#ifdef LEKMOD_PUPPET_PRODUCTION_FOCUS
+#ifdef PUPPET_PRODUCTION_FOCUS
 		SetFocusType(CITY_AI_FOCUS_TYPE_PRODUCTION);
 #else
 		SetFocusType(CITY_AI_FOCUS_TYPE_GOLD);
@@ -3220,9 +3220,9 @@ int CvCityCitizens::GetNumSpecialistsAllowedByBuilding(const CvBuildingEntry& kB
 int CvCityCitizens::GetNumSpecialistsAllowedByBuilding(const CvBuildingEntry& kBuilding)
 #endif
 {
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+#ifdef POLICY_SPECIALIST_SLOTS
 	if (kBuilding.GetSpecialistCount() > 0)
-		return kBuilding.GetSpecialistCount() + GET_PLAYER(GetOwner()).GetPlayerPolicies()->LekmodGetBuildingClassSpecialistChange((BuildingClassTypes)kBuilding.GetBuildingClassType());
+		return kBuilding.GetSpecialistCount() + GET_PLAYER(GetOwner()).GetPlayerPolicies()->GetBuildingClassSpecialistChange((BuildingClassTypes)kBuilding.GetBuildingClassType());
 #endif
 	return kBuilding.GetSpecialistCount();
 }

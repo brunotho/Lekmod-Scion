@@ -26,15 +26,15 @@ if _lek_pangaea_land_shape == nil then _lek_pangaea_land_shape = "fractal_pangae
 if _lek_mapgen_world_is_small == nil then _lek_mapgen_world_is_small = false; end
 
 -- Pipeline flow log (always on; dedicated LekmapPipelineFlow.log)
-if not LekPipelineFlow then
+if not PipelineFlow then
 	include("Lekmap_PipelineFlowLog");
 end
-if LekPipelineFlow then
-	LekPipelineFlow("pipeline_file_body_start");
+if PipelineFlow then
+	PipelineFlow("pipeline_file_body_start");
 end
 
 
--- TEST ONLY: not used in normal maps. When true, PlaceResources ends with LekTestCopperOnAllWater (ocean/lake copper); engine may skip tiles.
+-- TEST ONLY: not used in normal maps. When true, PlaceResources ends with TestCopperOnAllWater (ocean/lake copper); engine may skip tiles.
 _lek_test_copper_on_all_water = false;
 
 -- RS5: after OG balance majors, place small iron+horse in r4-5 and r6-7 (iron flat-only; horse OG flat primary).
@@ -46,24 +46,24 @@ _lek_strat_skip_global_horse_iron = false;
 -- Oil: major r1-3, major/minor r4-5, major/minor r6-7. Uran: 50/50 major/minor r3-5 + qty1 r6-8.
 -- Land oil globals off (majors + small_strat); CS minor oil kept. Uran majors/backfill spaced.
 _lek_strat_ou_bands = true;
--- Per-tile horse/iron/oil/uran placement lines (`### LEK_STRAT_HIT`). On with strat testing.
+-- Per-tile horse/iron/oil/uran placement lines (`### STRAT_HIT`). On with strat testing.
 _lek_strat_audit_log_each_hit = false;
 
 -- Fish: place mainland fish per coast ring (shore ring densest) instead of one even draw over the 3-ring band.
 -- Rates are "1 fish per N tiles" before the resource-setting multiplier (0.65 on default resources).
-LEK_FISH_RING_BIAS = true;
+FISH_RING_BIAS = true;
 -- 2026-10-17 (user: too many fish): the 2026-09-26 ring rates { 3.5, 7, 16 } gave about 64% more fish than the old even
 -- draw (1 per 10 tiles over all 3 rings); scaled back to that total, keeping the shore-heavy shape.
-LEK_FISH_RING_FREQ = { 5.75, 11.5, 26 }; -- shore ring, second ring, third ring
+FISH_RING_FREQ = { 5.75, 11.5, 26 }; -- shore ring, second ring, third ring
 -- Regional luxuries: max hex distance from the region's capital (placement, fallback and shortfall repair).
-LEK_REGIONAL_LUX_MAX_DIST = 6;
+REGIONAL_LUX_MAX_DIST = 6;
 -- Capitals keep this hex distance from the central volcano peak (natural wonder spacing).
-LEK_CENTRAL_NW_START_CLEAR = 5;
+CENTRAL_NW_START_CLEAR = 5;
 
 -- Debug: paint region AABB outlines/centers as snow (visual only). Off for normal play.
 _lek_debug_paint_region_snow = false;
 
--- Setup UI shows only two map script rows; code still uses legacy indices 1–19 via LekMapGetCustomOption.
+-- Setup UI shows only two map script rows; code still uses legacy indices 1–19 via MapGetCustomOption.
 -- Engine Map.GetCustomOption(1..2) are those rows, mapped by _lek_map_visible_ui_order to old 13, 17.
 -- Start Quality (legacy index 5) is stubbed in _lek_map_hidden_option_defaults, not shown in Advanced Setup.
 -- All other legacy indices return fixed defaults matching the former full menu DefaultValues.
@@ -78,7 +78,7 @@ _lek_map_hidden_option_defaults = {
 }
 _lek_map_visible_option_defaults = { [13] = 2, [17] = 1 }
 
-function LekMapGetCustomOption(oldindex)
+function MapGetCustomOption(oldindex)
 	for ui_slot = 1, #_lek_map_visible_ui_order do
 		if _lek_map_visible_ui_order[ui_slot] == oldindex then
 			if Map and Map.GetCustomOption then
@@ -97,39 +97,39 @@ function LekMapGetCustomOption(oldindex)
 	return 1
 end
 
-if LekPipelineFlow then LekPipelineFlow("include_begin", "4_HBMapGenerator"); end
+if PipelineFlow then PipelineFlow("include_begin", "4_HBMapGenerator"); end
 include("4_HBMapGenerator");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "4_HBMapGenerator"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "2_HBFractalWorld"); end
+if PipelineFlow then PipelineFlow("include_ok", "4_HBMapGenerator"); end
+if PipelineFlow then PipelineFlow("include_begin", "2_HBFractalWorld"); end
 include("2_HBFractalWorld");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "2_HBFractalWorld"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "6_HBFeatureGenerator"); end
+if PipelineFlow then PipelineFlow("include_ok", "2_HBFractalWorld"); end
+if PipelineFlow then PipelineFlow("include_begin", "6_HBFeatureGenerator"); end
 include("6_HBFeatureGenerator");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "6_HBFeatureGenerator"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "5_HBTerrainGenerator"); end
+if PipelineFlow then PipelineFlow("include_ok", "6_HBFeatureGenerator"); end
+if PipelineFlow then PipelineFlow("include_begin", "5_HBTerrainGenerator"); end
 include("5_HBTerrainGenerator");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "5_HBTerrainGenerator"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "IslandMaker"); end
+if PipelineFlow then PipelineFlow("include_ok", "5_HBTerrainGenerator"); end
+if PipelineFlow then PipelineFlow("include_begin", "IslandMaker"); end
 include("IslandMaker");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "IslandMaker"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "MultilayeredFractal"); end
+if PipelineFlow then PipelineFlow("include_ok", "IslandMaker"); end
+if PipelineFlow then PipelineFlow("include_begin", "MultilayeredFractal"); end
 include("MultilayeredFractal");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "MultilayeredFractal"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "3_PangaeaIslands"); end
+if PipelineFlow then PipelineFlow("include_ok", "MultilayeredFractal"); end
+if PipelineFlow then PipelineFlow("include_begin", "3_PangaeaIslands"); end
 include("3_PangaeaIslands");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "3_PangaeaIslands"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "X_IslandHelpers"); end
+if PipelineFlow then PipelineFlow("include_ok", "3_PangaeaIslands"); end
+if PipelineFlow then PipelineFlow("include_begin", "X_IslandHelpers"); end
 include("X_IslandHelpers");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "X_IslandHelpers"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "Lekmap_Landmass_FractalPangaea"); end
+if PipelineFlow then PipelineFlow("include_ok", "X_IslandHelpers"); end
+if PipelineFlow then PipelineFlow("include_begin", "Lekmap_Landmass_FractalPangaea"); end
 include("Lekmap_Landmass_FractalPangaea");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "Lekmap_Landmass_FractalPangaea"); end
-if LekPipelineFlow then LekPipelineFlow("include_begin", "Lekmap_Landmass_EquatorRing"); end
+if PipelineFlow then PipelineFlow("include_ok", "Lekmap_Landmass_FractalPangaea"); end
+if PipelineFlow then PipelineFlow("include_begin", "Lekmap_Landmass_EquatorRing"); end
 include("Lekmap_Landmass_EquatorRing");
-if LekPipelineFlow then LekPipelineFlow("include_ok", "Lekmap_Landmass_EquatorRing"); end
-if LekPipelineFlow then LekPipelineFlow("includes_all_done"); end
-if LekMapgenPrint then
-	LekMapgenPrint("### Lekmap_PangaeaPipeline: includes done shape=" .. tostring(_lek_pangaea_land_shape) .. " ###");
+if PipelineFlow then PipelineFlow("include_ok", "Lekmap_Landmass_EquatorRing"); end
+if PipelineFlow then PipelineFlow("includes_all_done"); end
+if MapgenPrint then
+	MapgenPrint("### Lekmap_PangaeaPipeline: includes done shape=" .. tostring(_lek_pangaea_land_shape) .. " ###");
 end
 
 -- Option 13 "Geometric Balance": Legacy = HB only. Global six = one-map tuple: extra relax phases on the current landmask,
@@ -140,15 +140,15 @@ _lek_fjord_distance_setting_fixed = 1;
 _lek_fjord_length_setting_fixed = 1;
 -- Pangaea inner loop: redraw fractal+Pangaea until land/islands pass (per single GeneratePlotTypes call). Tuple regen does NOT bump this counter.
 _lek_pangaea_max_outer_failed = false;
--- Regen loop: GenerateMap() may re-run LekHB_GenerateMap_Core when code still requests layout regen (e.g. some non-Pangaea maps).
+-- Regen loop: GenerateMap() may re-run HB_GenerateMap_Core when code still requests layout regen (e.g. some non-Pangaea maps).
 -- Pangaea global-six enables one-map mode so tuple/search does not burn layouts for tuple-fail or post-placement gates; outer fractal failure still uses regen.
 _lek_enable_hb_generatemap_regen_loop = true;
 _lek_map_layout_attempt = nil;
 _lek_global_six_request_map_regen = false;
 
 -- Flow-log civ census. Does not change game state. iNumCivs for regions = same IsEverAlive rule.
-function LekPipelineLogCivCensus(tag)
-	if not LekPipelineFlow then return; end
+function PipelineLogCivCensus(tag)
+	if not PipelineFlow then return; end
 	local nEver, ids = 0, {};
 	local slotBits = {};
 	if GameDefines and Players then
@@ -169,7 +169,7 @@ function LekPipelineLogCivCensus(tag)
 			end
 		end
 	end
-	LekPipelineFlow(tag or "civ_census",
+	PipelineFlow(tag or "civ_census",
 		"everAliveMajors=" .. tostring(nEver)
 		.. " ids=" .. table.concat(ids, ",")
 		.. " slots=[" .. table.concat(slotBits, " ") .. "]");
@@ -178,28 +178,28 @@ end
 ------------------------------------------------------------------------------
 function GetMapInitData(worldSize)
 
-		if LekPipelineFlow then LekPipelineFlow("GetMapInitData_entry"); end
+		if PipelineFlow then PipelineFlow("GetMapInitData_entry"); end
 	-- Early census: if this already shows 2, nothing later in our pipeline "turned 6 into 2".
-	LekPipelineLogCivCensus("GetMapInitData_civ_census");
+	PipelineLogCivCensus("GetMapInitData_civ_census");
 	_lek_mapgen_world_is_small = false;
 
-	local LandSizeXDuel = 22 + (LekMapGetCustomOption(11) * 2);
-	local LandSizeYDuel = 18 + (LekMapGetCustomOption(12) * 2);
+	local LandSizeXDuel = 22 + (MapGetCustomOption(11) * 2);
+	local LandSizeYDuel = 18 + (MapGetCustomOption(12) * 2);
 
-	local LandSizeXTiny = 36 + (LekMapGetCustomOption(11) * 2);
-	local LandSizeYTiny = 30 + (LekMapGetCustomOption(12) * 2);
+	local LandSizeXTiny = 36 + (MapGetCustomOption(11) * 2);
+	local LandSizeYTiny = 30 + (MapGetCustomOption(12) * 2);
 
-	local LandSizeXSmall = 32 + (LekMapGetCustomOption(11) * 2);
-	local LandSizeYSmall = 40 + (LekMapGetCustomOption(12) * 2);
+	local LandSizeXSmall = 32 + (MapGetCustomOption(11) * 2);
+	local LandSizeYSmall = 40 + (MapGetCustomOption(12) * 2);
 
-	local LandSizeXStandard = 54 + (LekMapGetCustomOption(11) * 2);
-	local LandSizeYStandard = 48 + (LekMapGetCustomOption(12) * 2);
+	local LandSizeXStandard = 54 + (MapGetCustomOption(11) * 2);
+	local LandSizeYStandard = 48 + (MapGetCustomOption(12) * 2);
 
-	local LandSizeXLarge = 62 + (LekMapGetCustomOption(11) * 2);
-	local LandSizeYLarge = 54 + (LekMapGetCustomOption(12) * 2);
+	local LandSizeXLarge = 62 + (MapGetCustomOption(11) * 2);
+	local LandSizeYLarge = 54 + (MapGetCustomOption(12) * 2);
 
-	local LandSizeXHuge = 70 + (LekMapGetCustomOption(11) * 2);
-	local LandSizeYHuge = 62 + (LekMapGetCustomOption(12) * 2);
+	local LandSizeXHuge = 70 + (MapGetCustomOption(11) * 2);
+	local LandSizeYHuge = 62 + (MapGetCustomOption(12) * 2);
 
 	local worldsizes = {};
 
@@ -221,11 +221,11 @@ function GetMapInitData(worldSize)
 		local width = grid_size[1];
 		local height = grid_size[2];
 		-- Equator Ring: narrower canvas (no EW water gap); Compact keeps the classic sizes.
-		if LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing() then
+		if Landmass_IsEquatorRing and Landmass_IsEquatorRing() then
 			width = math.max(16, width - 6);
 		end
-		if LekPipelineFlow then
-			LekPipelineFlow("GetMapInitData_size",
+		if PipelineFlow then
+			PipelineFlow("GetMapInitData_size",
 				"shape=" .. tostring(_lek_pangaea_land_shape or "?")
 				.. " W=" .. tostring(width) .. " H=" .. tostring(height));
 		end
@@ -273,7 +273,7 @@ end
 -- Before PangaeaIslands: demote mountains with at least one OCEAN neighbor (main + inland-sea mask).
 -- pctRoll: 0-100, fraction to demote (100 = all). Returns count demoted.
 ------------------------------------------------------------------------------
-function LekDemoteMountainsTouchingOcean(plotTypes, iW, iH, wrapX, wrapY, pctRoll)
+function DemoteMountainsTouchingOcean(plotTypes, iW, iH, wrapX, wrapY, pctRoll)
 	if not GetHexNeighbor or not plotTypes or type(pctRoll) ~= "number" then
 		return 0;
 	end
@@ -307,9 +307,9 @@ end
 
 ------------------------------------------------------------------------------
 -- After majors are placed: demote only mountains that touch ocean, are PlotDistance 4 from a coastal
--- major start, and are still mountains on the live map. Replaces broad LekDemoteMountainsTouchingOcean(100).
+-- major start, and are still mountains on the live map. Replaces broad DemoteMountainsTouchingOcean(100).
 ------------------------------------------------------------------------------
-function LekDemoteRing4CoastalMountainsNearCoastalMajors(start_plot_database)
+function DemoteRing4CoastalMountainsNearCoastalMajors(start_plot_database)
 	if not start_plot_database or not GetHexNeighbor then
 		return 0;
 	end
@@ -380,7 +380,7 @@ end
 --   within r4 (PlotDistance 1..4): at most 4 mountains
 -- Excess demoted to hills (random). r4 applied first, then r1.
 ------------------------------------------------------------------------------
-function LekCapRing1MountainsNearCoastalMajors(start_plot_database)
+function CapRing1MountainsNearCoastalMajors(start_plot_database)
 	if not start_plot_database or not GetHexNeighbor then
 		return 0, 0;
 	end
@@ -455,11 +455,11 @@ end
 -- main-ocean salt water whose water body reaches 300 tiles, as IsCoastalLand(300)); otherwise that start's
 -- edits are undone. Returns starts cleared, tiles changed, starts reverted.
 ------------------------------------------------------------------------------
-LEK_COASTAL_CENTER_CLEAR_MIN_SEA = 300;
+COASTAL_CENTER_CLEAR_MIN_SEA = 300;
 
 -- Center-facing half of rings 1 and 2 around (sx, sy): returns targets (3 ring-1 + 6 ring-2 tiles, {x, y})
 -- and ring1Rest (the 3 ring-1 tiles facing away). nil when the start is the map center.
-function LekCenterFacingRingTiles(sx, sy)
+function CenterFacingRingTiles(sx, sy)
 	local iW, iH = Map.GetGridSize();
 	local wrapX = Map:IsWrapX();
 	local cx, cy = math.floor(iW / 2), math.floor(iH / 2);
@@ -493,28 +493,28 @@ function LekCenterFacingRingTiles(sx, sy)
 end
 
 -- Placement gate (Fractal only): a coastal candidate must keep main-ocean salt water on a ring-1 tile the
--- center clear never touches, so LekClearCoastalStartsTowardCenter cannot make it non-coastal.
-function LekCoastalCandidateSurvivesCenterClear(x, y)
-	if not (LekLandmass_IsFractalPangaea and LekLandmass_IsFractalPangaea()) then return true; end
-	local _, rest = LekCenterFacingRingTiles(x, y);
+-- center clear never touches, so ClearCoastalStartsTowardCenter cannot make it non-coastal.
+function CoastalCandidateSurvivesCenterClear(x, y)
+	if not (Landmass_IsFractalPangaea and Landmass_IsFractalPangaea()) then return true; end
+	local _, rest = CenterFacingRingTiles(x, y);
 	if rest == nil then return true; end
 	for _, tt in ipairs(rest) do
 		local p = Map.GetPlot(tt[1], tt[2]);
-		if p and p:IsWater() and not p:IsLake() and not (LekIsInlandSeaPlot and LekIsInlandSeaPlot(p)) then
+		if p and p:IsWater() and not p:IsLake() and not (IsInlandSeaPlot and IsInlandSeaPlot(p)) then
 			return true;
 		end
 	end
 	return false;
 end
 
-function LekClearCoastalStartsTowardCenter(start_plot_database)
+function ClearCoastalStartsTowardCenter(start_plot_database)
 	if not start_plot_database or not GetHexRingAtRadius or not AdjacentToSaltWater then
 		return 0, 0, 0;
 	end
 	local iW, iH = Map.GetGridSize();
 	local wrapX = Map:IsWrapX();
 	local function isPurgeWater(p)
-		return p:IsWater() and (not p:IsLake() or (LekIsInlandSeaPlot and LekIsInlandSeaPlot(p)));
+		return p:IsWater() and (not p:IsLake() or (IsInlandSeaPlot and IsInlandSeaPlot(p)));
 	end
 	-- Start still coastal: adjacent main-ocean salt water, and that water body has >= MIN_SEA tiles.
 	local function stillCoastal(sx, sy)
@@ -525,7 +525,7 @@ function LekClearCoastalStartsTowardCenter(start_plot_database)
 			if nx >= 0 and nx < iW and ny >= 0 and ny < iH then
 				local p = Map.GetPlot(nx, ny);
 				local k = ny * iW + nx;
-				if p and p:IsWater() and not p:IsLake() and not (LekIsInlandSeaPlot and LekIsInlandSeaPlot(p)) and not seen[k] then
+				if p and p:IsWater() and not p:IsLake() and not (IsInlandSeaPlot and IsInlandSeaPlot(p)) and not seen[k] then
 					seen[k] = true;
 					q[#q + 1] = k;
 				end
@@ -533,7 +533,7 @@ function LekClearCoastalStartsTowardCenter(start_plot_database)
 		end
 		local h = 1;
 		while h <= #q do
-			if #q >= LEK_COASTAL_CENTER_CLEAR_MIN_SEA then return true; end
+			if #q >= COASTAL_CENTER_CLEAR_MIN_SEA then return true; end
 			local k = q[h];
 			h = h + 1;
 			for d = 1, 6 do
@@ -548,7 +548,7 @@ function LekClearCoastalStartsTowardCenter(start_plot_database)
 				end
 			end
 		end
-		return #q >= LEK_COASTAL_CENTER_CLEAR_MIN_SEA;
+		return #q >= COASTAL_CENTER_CLEAR_MIN_SEA;
 	end
 
 	local nStarts, nTiles, nReverted = 0, 0, 0;
@@ -557,7 +557,7 @@ function LekClearCoastalStartsTowardCenter(start_plot_database)
 		local t = start_plot_database.startingPlots and start_plot_database.startingPlots[r];
 		local sx, sy = t and t[1], t and t[2];
 		if type(sx) == "number" and type(sy) == "number" and AdjacentToSaltWater(sx, sy) then
-			local targets = LekCenterFacingRingTiles(sx, sy);
+			local targets = CenterFacingRingTiles(sx, sy);
 			if targets then
 				local undo, changed = {}, {};
 				for _, tt in ipairs(targets) do
@@ -632,7 +632,7 @@ function LekClearCoastalStartsTowardCenter(start_plot_database)
 			end
 		end
 	end
-	LekLandStatsLog("### LekCoastalCenterClear starts=" .. nStarts .. " tiles=" .. nTiles
+	LandStatsLog("### CoastalCenterClear starts=" .. nStarts .. " tiles=" .. nTiles
 		.. " reverted=" .. nReverted .. " " .. table.concat(parts, " "));
 	return nStarts, nTiles, nReverted;
 end
@@ -641,7 +641,7 @@ end
 -- Break oversized connected mountain blobs (6-neighbor). Demote highest-degree
 -- peaks to hills until each component is <= maxCompSize. Returns tiles demoted.
 ------------------------------------------------------------------------------
-function LekBreakLargeMountainComponents(plotTypes, iW, iH, wrapX, wrapY, maxCompSize)
+function BreakLargeMountainComponents(plotTypes, iW, iH, wrapX, wrapY, maxCompSize)
 	if not GetHexNeighbor or not plotTypes or type(maxCompSize) ~= "number" or maxCompSize < 1 then
 		return 0;
 	end
@@ -723,7 +723,7 @@ end
 -- (mountains OR inland water) has >= minMtn mountains, keep one mountain and
 -- demote the rest to hills. Inland water unchanged. Returns mountains demoted.
 ------------------------------------------------------------------------------
-function LekBreakMountainInlandWaterBarriers(plotTypes, iW, iH, wrapX, wrapY, minMtn)
+function BreakMountainInlandWaterBarriers(plotTypes, iW, iH, wrapX, wrapY, minMtn)
 	if not GetHexNeighbor or not plotTypes then
 		return 0;
 	end
@@ -911,8 +911,8 @@ function RoundInlandSeas(self)
 		end
 	end
 	if next(inlandSet) == nil then
-		if LekPipelineFlow then
-			LekPipelineFlow("round_inland_seas_noop", "no_enclosed_ocean (needs landlocked ocean pockets; ring solid belt + bays off usually empty)");
+		if PipelineFlow then
+			PipelineFlow("round_inland_seas_noop", "no_enclosed_ocean (needs landlocked ocean pockets; ring solid belt + bays off usually empty)");
 		end
 		return;
 	end
@@ -948,7 +948,7 @@ function RoundInlandSeas(self)
 
 	-- Hex distance from every tile to nearest main-ocean water. Inland-sea water must stay at
 	-- dist >= MIN_INLAND_TO_OPEN_WATER_DIST (6 => at least 5 land tiles between the water bodies).
-	local MIN_INLAND_TO_OPEN_WATER_DIST = LEK_INLAND_SEA_MIN_OCEAN_DIST or 6;
+	local MIN_INLAND_TO_OPEN_WATER_DIST = INLAND_SEA_MIN_OCEAN_DIST or 6;
 	local distFromOpenWater = {};
 	queue = {};
 	for k, _ in pairs(openOcean) do
@@ -1011,7 +1011,7 @@ function RoundInlandSeas(self)
 
 	-- Thicken inland seas: random ocean seeds, paint ring-1 land→ocean with noise (no touch to open ocean).
 	local MIN_SIZE = 6;
-	local MIN_DIST_FROM_OPEN_OCEAN = LEK_INLAND_SEA_MIN_OCEAN_DIST or 6;
+	local MIN_DIST_FROM_OPEN_OCEAN = INLAND_SEA_MIN_OCEAN_DIST or 6;
 	local BLOB_PAINT_ITERS = 12;
 	local BLOB_EDGE_PAINT_PCT = 70;
 	for _, comp in ipairs(components) do
@@ -1156,25 +1156,25 @@ end
 
 ------------------------------------------------------------------------------
 -- Inland-sea curation (fractal pangaea). Inland sea = ocean not connected to the map-edge ocean.
---   * water must be >= LEK_INLAND_SEA_MIN_OCEAN_DIST hexes from main-ocean water (closer water -> land)
---   * span <= LEK_INLAND_SEA_MAX_SPAN tiles in any direction (water outside the disk around the
+--   * water must be >= INLAND_SEA_MIN_OCEAN_DIST hexes from main-ocean water (closer water -> land)
+--   * span <= INLAND_SEA_MAX_SPAN tiles in any direction (water outside the disk around the
 --     sea's most central tile -> land)
---   * no inland-sea water within LEK_INLAND_SEA_CAPITAL_CLEAR hexes of a capital (whole sea -> land,
+--   * no inland-sea water within INLAND_SEA_CAPITAL_CLEAR hexes of a capital (whole sea -> land,
 --     after StartPlotSystem; start placement also ignores inland-sea shores as "coast")
 ------------------------------------------------------------------------------
-LEK_INLAND_SEA_MIN_OCEAN_DIST = 6;
-LEK_INLAND_SEA_MAX_SPAN = 7;
-LEK_INLAND_SEA_CAPITAL_CLEAR = 3;
+INLAND_SEA_MIN_OCEAN_DIST = 6;
+INLAND_SEA_MAX_SPAN = 7;
+INLAND_SEA_CAPITAL_CLEAR = 3;
 -- Final inland-sea water after plot types: key = plot index (y * iW + x). Nil when not curated.
 _lek_inland_sea_plots = nil;
 
 -- Fractal Pangaea only (Equator Ring keeps its own inland-sea behaviour).
-function LekInlandSeaCurationActive()
-	return LekLandmass_IsFractalPangaea ~= nil and LekLandmass_IsFractalPangaea();
+function InlandSeaCurationActive()
+	return Landmass_IsFractalPangaea ~= nil and Landmass_IsFractalPangaea();
 end
 
 -- True when plot is water belonging to a curated inland sea (not main ocean).
-function LekIsInlandSeaPlot(plot)
+function IsInlandSeaPlot(plot)
 	local set = _lek_inland_sea_plots;
 	if set == nil or plot == nil then
 		return false;
@@ -1185,7 +1185,7 @@ end
 
 -- Fill water of one inland sea outside the disk (radius (maxSpan-1)/2) around its most central tile.
 -- comp: set of keys y*iW+x. Returns number of tiles filled.
-function LekTrimInlandSeaSpan(plotTypes, iW, comp, maxSpan)
+function TrimInlandSeaSpan(plotTypes, iW, comp, maxSpan)
 	local radius = math.floor((maxSpan - 1) / 2);
 	local keys = {};
 	for k in pairs(comp) do
@@ -1231,7 +1231,7 @@ end
 
 -- Main ocean = water flood-filled from the map edges. Returns openOcean set and hex distance
 -- (through anything) from main-ocean water, both keyed y*iW+x.
-function LekOpenOceanDistances(plotTypes, iW, iH, wrapX, wrapY)
+function OpenOceanDistances(plotTypes, iW, iH, wrapX, wrapY)
 	local openOcean = {};
 	local queue = {};
 	local function seedOpen(x, y)
@@ -1288,19 +1288,19 @@ function LekOpenOceanDistances(plotTypes, iW, iH, wrapX, wrapY)
 end
 
 ------------------------------------------------------------------------------
--- Central inland sea (Fractal Pangaea): LEK_CENTRAL_SEA_CHANCE % of maps get one sea painted near the
+-- Central inland sea (Fractal Pangaea): CENTRAL_SEA_CHANCE % of maps get one sea painted near the
 -- canvas centre (+-2 tiles), a noisy hex disk of radius 2-3 (span <= 7), with sprayed islands inside.
--- Tiles closer than LEK_INLAND_SEA_MIN_OCEAN_DIST to main ocean are skipped. No pre-existing water needed.
+-- Tiles closer than INLAND_SEA_MIN_OCEAN_DIST to main ocean are skipped. No pre-existing water needed.
 ------------------------------------------------------------------------------
-LEK_CENTRAL_SEA_CHANCE = 30;
-LEK_CENTRAL_SEA_R3_PCT = 60;      -- else radius 2
-LEK_CENTRAL_SEA_EDGE_PCT = 65;    -- chance an outer-ring tile becomes water (ragged edge)
-LEK_CENTRAL_SEA_MIN_TILES = 7;
-LEK_CENTRAL_SEA_ISLAND_PCT = 75;  -- per interior tile (2+ from shore), like the old inland spray
+CENTRAL_SEA_CHANCE = 30;
+CENTRAL_SEA_R3_PCT = 60;      -- else radius 2
+CENTRAL_SEA_EDGE_PCT = 65;    -- chance an outer-ring tile becomes water (ragged edge)
+CENTRAL_SEA_MIN_TILES = 7;
+CENTRAL_SEA_ISLAND_PCT = 75;  -- per interior tile (2+ from shore), like the old inland spray
 -- Plot indices (y*iW+x) of the painted sea; island draft skips them. Nil when none.
 _lek_central_sea_plots = nil;
 
-LEK_BAY_MAX_MOUTH_STEPS = 3;   -- bay tiles further than this (through the bay) from its sea mouth are refilled
+BAY_MAX_MOUTH_STEPS = 3;   -- bay tiles further than this (through the bay) from its sea mouth are refilled
 
 ------------------------------------------------------------------------------
 -- Central volcano (Fractal Pangaea, rare): the JunglePeak island (peak, caldera, broken ring of islets)
@@ -1309,25 +1309,25 @@ LEK_BAY_MAX_MOUTH_STEPS = 3;   -- bay tiles further than this (through the bay) 
 -- sea on that map. This sea is exempt from the 7-tile span cap, the capital-clearance fill and the
 -- mountain/inland-water barrier breaker.
 ------------------------------------------------------------------------------
-LEK_CENTRAL_VOLCANO_CHANCE = 5;     -- % of Fractal Pangaea maps
-LEK_CENTRAL_VOLCANO_ANCHOR_R = 6;   -- anchor: any tile within this hex radius of the canvas centre
-LEK_CENTRAL_VOLCANO_NW = { krakatoa = 10, sripada = 10 };  -- else the peak is a jungle hill/flat tile
-LEK_CENTRAL_VOLCANO_JUNGLE_MIN = 60;  -- % of the island's non-mountain tiles with jungle (min + 0..range)
-LEK_CENTRAL_VOLCANO_JUNGLE_RANGE = 20;
-LEK_CENTRAL_VOLCANO_NOISE_MIN = 3;    -- random land<->water flips on the island / moat / outer shore (3..5)
-LEK_CENTRAL_VOLCANO_NOISE_RANGE = 2;
+CENTRAL_VOLCANO_CHANCE = 5;     -- % of Fractal Pangaea maps
+CENTRAL_VOLCANO_ANCHOR_R = 6;   -- anchor: any tile within this hex radius of the canvas centre
+CENTRAL_VOLCANO_NW = { krakatoa = 10, sripada = 10 };  -- else the peak is a jungle hill/flat tile
+CENTRAL_VOLCANO_JUNGLE_MIN = 60;  -- % of the island's non-mountain tiles with jungle (min + 0..range)
+CENTRAL_VOLCANO_JUNGLE_RANGE = 20;
+CENTRAL_VOLCANO_NOISE_MIN = 3;    -- random land<->water flips on the island / moat / outer shore (3..5)
+CENTRAL_VOLCANO_NOISE_RANGE = 2;
 _lek_central_volcano = false;
 _lek_central_volcano_nw = nil;        -- { plot = plotIndex1, kind = "krakatoa" | "sripada" }
 _lek_central_volcano_island = nil;    -- list of plot indices (0-based) of the island's land
 
-function LekPaintCentralVolcano(self, dist)
+function PaintCentralVolcano(self, dist)
 	local iW, iH = self.iNumPlotsX, self.iNumPlotsY;
 	local wrapX = Map:IsWrapX();
 	local pt = self.plotTypes;
-	local function gapOk(x, y) return (dist[y * iW + x] or 0) >= LEK_INLAND_SEA_MIN_OCEAN_DIST; end
-	-- Anchor: random tile within LEK_CENTRAL_VOLCANO_ANCHOR_R of the canvas centre whose radius-3 core
+	local function gapOk(x, y) return (dist[y * iW + x] or 0) >= INLAND_SEA_MIN_OCEAN_DIST; end
+	-- Anchor: random tile within CENTRAL_VOLCANO_ANCHOR_R of the canvas centre whose radius-3 core
 	-- keeps the main-ocean gap.
-	local anchors = GetHexDisk(math.floor(iW / 2), math.floor(iH / 2), LEK_CENTRAL_VOLCANO_ANCHOR_R, iW, iH, wrapX, false);
+	local anchors = GetHexDisk(math.floor(iW / 2), math.floor(iH / 2), CENTRAL_VOLCANO_ANCHOR_R, iW, iH, wrapX, false);
 	for i = #anchors, 2, -1 do
 		local j = 1 + Map.Rand(i, "central_volcano_shuffle");
 		anchors[i], anchors[j] = anchors[j], anchors[i];
@@ -1342,7 +1342,7 @@ function LekPaintCentralVolcano(self, dist)
 		if ok then cx, cy = tx, ty; break; end
 	end
 	if not cx then
-		LekLandStatsLog("### LekInlandSeaCentral volcano=0 reason=too_close_to_ocean");
+		LandStatsLog("### InlandSeaCentral volcano=0 reason=too_close_to_ocean");
 		return false;
 	end
 
@@ -1395,24 +1395,24 @@ function LekPaintCentralVolcano(self, dist)
 	for k in pairs(sea) do pt[k + 1] = PlotTypes.PLOT_OCEAN; end
 
 	-- Natural wonder on the peak: Krakatoa / Sri Pada (re-applied after the island engine); otherwise the peak
-	-- becomes a hill or flat tile that LekJungleCentralVolcano always covers with jungle.
+	-- becomes a hill or flat tile that JungleCentralVolcano always covers with jungle.
 	_lek_central_volcano_nw = nil;
 	local r = Map.Rand(100, "central_volcano_nw");
 	local peak = cy * iW + cx + 1;
-	if r < LEK_CENTRAL_VOLCANO_NW.krakatoa then
+	if r < CENTRAL_VOLCANO_NW.krakatoa then
 		_lek_central_volcano_nw = { plot = peak, kind = "krakatoa" };
-	elseif r < LEK_CENTRAL_VOLCANO_NW.krakatoa + LEK_CENTRAL_VOLCANO_NW.sripada then
+	elseif r < CENTRAL_VOLCANO_NW.krakatoa + CENTRAL_VOLCANO_NW.sripada then
 		_lek_central_volcano_nw = { plot = peak, kind = "sripada" };
 	else
 		pt[peak] = (Map.Rand(2, "central_volcano_peak_flat") == 0) and PlotTypes.PLOT_HILLS or PlotTypes.PLOT_LAND;
 	end
-	LekApplyCentralVolcanoWonder();
+	ApplyCentralVolcanoWonder();
 
 	-- Shoreline noise: a few random flips so the moat is not an exact outline of the island.
 	do
 		local peakNear = {};
 		for _, t in ipairs(GetHexDisk(cx, cy, 1, iW, iH, wrapX, false)) do peakNear[t[2] * iW + t[1]] = true; end
-		local flips = LEK_CENTRAL_VOLCANO_NOISE_MIN + Map.Rand(LEK_CENTRAL_VOLCANO_NOISE_RANGE + 1, "central_volcano_noise");
+		local flips = CENTRAL_VOLCANO_NOISE_MIN + Map.Rand(CENTRAL_VOLCANO_NOISE_RANGE + 1, "central_volcano_noise");
 		local done = 0;
 		for _ = 1, 40 do
 			if done >= flips then break; end
@@ -1466,17 +1466,17 @@ function LekPaintCentralVolcano(self, dist)
 	_lek_central_sea_plots = sea;
 	_lek_central_volcano = true;
 	_lek_central_volcano_island = land;
-	if LekRegisterExtraIsland and #land > 0 then LekRegisterExtraIsland("centralVolcano", land); end
+	if RegisterExtraIsland and #land > 0 then RegisterExtraIsland("centralVolcano", land); end
 	local nSea = 0;
 	for _ in pairs(sea) do nSea = nSea + 1; end
-	LekLandStatsLog("### LekInlandSeaCentral volcano=1 at=" .. tostring(cx) .. "," .. tostring(cy)
+	LandStatsLog("### InlandSeaCentral volcano=1 at=" .. tostring(cx) .. "," .. tostring(cy)
 		.. " placerOk=" .. tostring(ok) .. " nw=" .. tostring(_lek_central_volcano_nw and _lek_central_volcano_nw.kind or "none_jungle")
 		.. " islandTiles=" .. tostring(#land) .. " waterTiles=" .. tostring(nSea - #land));
 	return true;
 end
 
 -- Point the island natural-wonder markers at the central peak (the island engine resets them per run).
-function LekApplyCentralVolcanoWonder()
+function ApplyCentralVolcanoWonder()
 	local nw = _lek_central_volcano_nw;
 	if not nw then return; end
 	-- Only set our own marker: the other one may belong to a Geothermal Krakatoa (no engine JunglePeak exists
@@ -1489,10 +1489,10 @@ function LekApplyCentralVolcanoWonder()
 end
 
 -- After features: jungle on 60-80% of the central island's flat/hill tiles.
-function LekJungleCentralVolcano()
+function JungleCentralVolcano()
 	local land = _lek_central_volcano_island;
 	if not (_lek_central_volcano and land) then return; end
-	local pct = LEK_CENTRAL_VOLCANO_JUNGLE_MIN + Map.Rand(LEK_CENTRAL_VOLCANO_JUNGLE_RANGE + 1, "central_volcano_jungle_pct");
+	local pct = CENTRAL_VOLCANO_JUNGLE_MIN + Map.Rand(CENTRAL_VOLCANO_JUNGLE_RANGE + 1, "central_volcano_jungle_pct");
 	local n = 0;
 	for _, k in ipairs(land) do
 		local plot = Map.GetPlotByIndex(k);
@@ -1509,10 +1509,10 @@ function LekJungleCentralVolcano()
 			end
 		end
 	end
-	if LekPipelineFlow then LekPipelineFlow("central_volcano_jungle", "pct=" .. tostring(pct) .. " jungle=" .. tostring(n)); end
+	if PipelineFlow then PipelineFlow("central_volcano_jungle", "pct=" .. tostring(pct) .. " jungle=" .. tostring(n)); end
 end
 
-function LekPaintCentralInlandSea(self)
+function PaintCentralInlandSea(self)
 	_lek_central_sea_plots = nil;
 	_lek_central_volcano = false;
 	_lek_central_volcano_nw = nil;
@@ -1521,22 +1521,22 @@ function LekPaintCentralInlandSea(self)
 	local iW, iH = self.iNumPlotsX, self.iNumPlotsY;
 	local wrapX = Map:IsWrapX();
 	local pt = self.plotTypes;
-	if Map.Rand(100, "central_volcano_roll") < LEK_CENTRAL_VOLCANO_CHANCE then
-		local _, vdist = LekOpenOceanDistances(pt, iW, iH, wrapX, false);
-		if LekPaintCentralVolcano(self, vdist) then
+	if Map.Rand(100, "central_volcano_roll") < CENTRAL_VOLCANO_CHANCE then
+		local _, vdist = OpenOceanDistances(pt, iW, iH, wrapX, false);
+		if PaintCentralVolcano(self, vdist) then
 			return;
 		end
 	end
 	local roll = Map.Rand(100, "central_sea_roll");
-	if roll >= LEK_CENTRAL_SEA_CHANCE then
-		LekLandStatsLog("### LekInlandSeaCentral painted=0 reason=roll roll=" .. tostring(roll)
-			.. " chance=" .. tostring(LEK_CENTRAL_SEA_CHANCE));
+	if roll >= CENTRAL_SEA_CHANCE then
+		LandStatsLog("### InlandSeaCentral painted=0 reason=roll roll=" .. tostring(roll)
+			.. " chance=" .. tostring(CENTRAL_SEA_CHANCE));
 		return;
 	end
-	local _, dist = LekOpenOceanDistances(pt, iW, iH, wrapX, false);
+	local _, dist = OpenOceanDistances(pt, iW, iH, wrapX, false);
 	local cx = math.floor(iW / 2) + Map.Rand(5, "central_sea_dx") - 2;
 	local cy = math.floor(iH / 2) + Map.Rand(5, "central_sea_dy") - 2;
-	local R = (Map.Rand(100, "central_sea_r") < LEK_CENTRAL_SEA_R3_PCT) and 3 or 2;
+	local R = (Map.Rand(100, "central_sea_r") < CENTRAL_SEA_R3_PCT) and 3 or 2;
 
 	local sea = {};
 	local seaList = {};
@@ -1544,14 +1544,14 @@ function LekPaintCentralInlandSea(self)
 		local x, y = t[1], t[2];
 		local k = y * iW + x;
 		local d = Map.PlotDistance(cx, cy, x, y);
-		local keep = (d < R) or (Map.Rand(100, "central_sea_edge") < LEK_CENTRAL_SEA_EDGE_PCT);
-		if keep and (dist[k] or 0) >= LEK_INLAND_SEA_MIN_OCEAN_DIST then
+		local keep = (d < R) or (Map.Rand(100, "central_sea_edge") < CENTRAL_SEA_EDGE_PCT);
+		if keep and (dist[k] or 0) >= INLAND_SEA_MIN_OCEAN_DIST then
 			sea[k] = true;
 			seaList[#seaList + 1] = k;
 		end
 	end
-	if #seaList < LEK_CENTRAL_SEA_MIN_TILES then
-		LekLandStatsLog("### LekInlandSeaCentral painted=0 reason=too_close_to_ocean tiles=" .. tostring(#seaList)
+	if #seaList < CENTRAL_SEA_MIN_TILES then
+		LandStatsLog("### InlandSeaCentral painted=0 reason=too_close_to_ocean tiles=" .. tostring(#seaList)
 			.. " at=" .. tostring(cx) .. "," .. tostring(cy) .. " R=" .. tostring(R));
 		return;
 	end
@@ -1591,7 +1591,7 @@ function LekPaintCentralInlandSea(self)
 	end
 	local islandTiles = 0;
 	for _, k in ipairs(seaList) do
-		if (shoreDist[k] or 99) >= 2 and Map.Rand(100, "central_sea_isle") < LEK_CENTRAL_SEA_ISLAND_PCT then
+		if (shoreDist[k] or 99) >= 2 and Map.Rand(100, "central_sea_isle") < CENTRAL_SEA_ISLAND_PCT then
 			local r = Map.Rand(100, "central_sea_isle_type");
 			if r < 3 then
 				pt[k + 1] = PlotTypes.PLOT_MOUNTAIN;
@@ -1604,14 +1604,14 @@ function LekPaintCentralInlandSea(self)
 		end
 	end
 	_lek_central_sea_plots = sea;
-	if LekRegisterExtraIsland then
+	if RegisterExtraIsland then
 		local isl = {};
 		for _, k in ipairs(seaList) do
 			if pt[k + 1] ~= PlotTypes.PLOT_OCEAN then isl[#isl + 1] = k; end
 		end
-		if #isl > 0 then LekRegisterExtraIsland("centralSeaIslands", isl); end
+		if #isl > 0 then RegisterExtraIsland("centralSeaIslands", isl); end
 	end
-	LekLandStatsLog("### LekInlandSeaCentral painted=1 at=" .. tostring(cx) .. "," .. tostring(cy)
+	LandStatsLog("### InlandSeaCentral painted=1 at=" .. tostring(cx) .. "," .. tostring(cy)
 		.. " R=" .. tostring(R)
 		.. " seaTiles=" .. tostring(#seaList - islandTiles)
 		.. " islandTiles=" .. tostring(islandTiles));
@@ -1619,11 +1619,11 @@ end
 
 -- Final plot-type pass: re-derive inland seas from scratch (islands and carves ran after RoundInlandSeas)
 -- and enforce ocean gap + span. Records _lek_inland_sea_plots. Returns stats table.
-function LekCurateInlandSeas(plotTypes, iW, iH, wrapX, wrapY)
+function CurateInlandSeas(plotTypes, iW, iH, wrapX, wrapY)
 	local function isOcean(x, y)
 		return plotTypes[y * iW + x + 1] == PlotTypes.PLOT_OCEAN;
 	end
-	local openOcean, dist = LekOpenOceanDistances(plotTypes, iW, iH, wrapX, wrapY);
+	local openOcean, dist = OpenOceanDistances(plotTypes, iW, iH, wrapX, wrapY);
 	local queue, q;
 
 	local stats = { seas = 0, water = 0, gapFilled = 0, spanFilled = 0, secondaryFilled = 0 };
@@ -1632,7 +1632,7 @@ function LekCurateInlandSeas(plotTypes, iW, iH, wrapX, wrapY)
 		for x = 0, iW - 1 do
 			local k = y * iW + x;
 			if isOcean(x, y) and not openOcean[k] then
-				if (dist[k] or 0) < LEK_INLAND_SEA_MIN_OCEAN_DIST then
+				if (dist[k] or 0) < INLAND_SEA_MIN_OCEAN_DIST then
 					plotTypes[k + 1] = PlotTypes.PLOT_LAND;
 					stats.gapFilled = stats.gapFilled + 1;
 				else
@@ -1692,7 +1692,7 @@ function LekCurateInlandSeas(plotTypes, iW, iH, wrapX, wrapY)
 						end
 					end
 					if not (isCentral and _lek_central_volcano) then
-						stats.spanFilled = stats.spanFilled + LekTrimInlandSeaSpan(plotTypes, iW, comp, LEK_INLAND_SEA_MAX_SPAN);
+						stats.spanFilled = stats.spanFilled + TrimInlandSeaSpan(plotTypes, iW, comp, INLAND_SEA_MAX_SPAN);
 					end
 				end
 				local n = 0;
@@ -1712,8 +1712,8 @@ function LekCurateInlandSeas(plotTypes, iW, iH, wrapX, wrapY)
 end
 
 -- After StartPlotSystem (areas may be recalculated again): fill every inland sea that has water within
--- LEK_INLAND_SEA_CAPITAL_CLEAR of a major capital. Seas holding a natural wonder are left alone.
-function LekFillInlandSeasNearCapitals()
+-- INLAND_SEA_CAPITAL_CLEAR of a major capital. Seas holding a natural wonder are left alone.
+function FillInlandSeasNearCapitals()
 	local set = _lek_inland_sea_plots;
 	if set == nil or next(set) == nil then
 		return;
@@ -1741,7 +1741,7 @@ function LekFillInlandSeasNearCapitals()
 		local peakPlot = Map.GetPlot(px, py);
 		local ft = peakPlot and peakPlot:GetFeatureType() or -1;
 		local fname = (ft ~= FeatureTypes.NO_FEATURE and GameInfo.Features[ft]) and GameInfo.Features[ft].Type or "none";
-		LekLandStatsLog("### LekCentralVolcanoCheck peak=" .. px .. "," .. py .. " nearestCapital=" .. tostring(nearest)
+		LandStatsLog("### CentralVolcanoCheck peak=" .. px .. "," .. py .. " nearestCapital=" .. tostring(nearest)
 			.. " wantedNW=" .. tostring(_lek_central_volcano_nw and _lek_central_volcano_nw.kind or "none_jungle")
 			.. " featureOnPeak=" .. fname);
 	end
@@ -1787,7 +1787,7 @@ function LekFillInlandSeasNearCapitals()
 					hasNW = true;
 				end
 				for _, c in ipairs(caps) do
-					if Map.PlotDistance(x, y, c[1], c[2]) <= LEK_INLAND_SEA_CAPITAL_CLEAR then
+					if Map.PlotDistance(x, y, c[1], c[2]) <= INLAND_SEA_CAPITAL_CLEAR then
 						nearCap = true;
 					end
 				end
@@ -1834,11 +1834,11 @@ function LekFillInlandSeasNearCapitals()
 	if seasFilled > 0 then
 		Map.RecalculateAreas();
 	end
-	LekLandStatsLog("### LekInlandSeaCapitalClear capitals=" .. tostring(#caps)
+	LandStatsLog("### InlandSeaCapitalClear capitals=" .. tostring(#caps)
 		.. " seasFilled=" .. tostring(seasFilled)
 		.. " tilesFilled=" .. tostring(tilesFilled)
 		.. " seasSkippedNaturalWonder=" .. tostring(seasSkippedNW)
-		.. " clearRadius=" .. tostring(LEK_INLAND_SEA_CAPITAL_CLEAR));
+		.. " clearRadius=" .. tostring(INLAND_SEA_CAPITAL_CLEAR));
 end
 
 ------------------------------------------------------------------------------
@@ -1847,20 +1847,20 @@ end
 --   Logs/LekmapPipelineFlow.log same line as a flow entry (file is reset per map load)
 -- Mainland = biggest connected land component (flat+hills+mountains). Islands touching it count as mainland.
 ------------------------------------------------------------------------------
-function LekLandStatsLog(line)
-	if not (LekMapgenChannelEnabled and LekMapgenChannelEnabled("landstats")) then
+function LandStatsLog(line)
+	if not (MapgenChannelEnabled and MapgenChannelEnabled("landstats")) then
 		return;
 	end
-	if LekAppendCiv5Log then
-		LekAppendCiv5Log("LekmapLandStats.log", line);
+	if AppendCiv5Log then
+		AppendCiv5Log("LekmapLandStats.log", line);
 	end
-	if LekPipelineFlow then
-		LekPipelineFlow("land_stats", line);
+	if PipelineFlow then
+		PipelineFlow("land_stats", line);
 	end
 end
 
 -- plotTypes: 1-based array (index y * iW + x + 1).
-function LekCountLandStats(plotTypes, iW, iH, wrapX, wrapY)
+function CountLandStats(plotTypes, iW, iH, wrapX, wrapY)
 	local seen = {};
 	local total, landmasses = 0, 0;
 	local best = { n = 0, hills = 0, mtn = 0 };
@@ -1914,13 +1914,13 @@ function LekCountLandStats(plotTypes, iW, iH, wrapX, wrapY)
 	};
 end
 
-function LekLogLandStats(stage, plotTypes, iW, iH, wrapX, wrapY)
-	if not (LekMapgenChannelEnabled and LekMapgenChannelEnabled("landstats")) then
+function LogLandStats(stage, plotTypes, iW, iH, wrapX, wrapY)
+	if not (MapgenChannelEnabled and MapgenChannelEnabled("landstats")) then
 		return;
 	end
-	local s = LekCountLandStats(plotTypes, iW, iH, wrapX, wrapY);
+	local s = CountLandStats(plotTypes, iW, iH, wrapX, wrapY);
 	local canvas = iW * iH;
-	LekLandStatsLog("### LekLandStats stage=" .. tostring(stage)
+	LandStatsLog("### LandStats stage=" .. tostring(stage)
 		.. " shape=" .. tostring(_lek_pangaea_land_shape or "na")
 		.. " W=" .. tostring(iW) .. " H=" .. tostring(iH)
 		.. " waterPct=" .. tostring(_lek_last_water_percent or "?")
@@ -1936,15 +1936,15 @@ function LekLogLandStats(stage, plotTypes, iW, iH, wrapX, wrapY)
 end
 
 ------------------------------------------------------------------------------
--- Polar snow rows: every land tile in the LEK_POLAR_SNOW_ROWS rows at the north and south map edge is snow
+-- Polar snow rows: every land tile in the POLAR_SNOW_ROWS rows at the north and south map edge is snow
 -- (islands can paint other terrain there). Land features on those tiles are cleared, natural wonders kept.
 -- Runs after AddFeatures and again after the coastal bonus islands (both before resources).
 ------------------------------------------------------------------------------
-LEK_POLAR_SNOW_ROWS = 2;
+POLAR_SNOW_ROWS = 2;
 
-function LekForcePolarSnowRows()
+function ForcePolarSnowRows()
 	local iW, iH = Map.GetGridSize();
-	local rows = LEK_POLAR_SNOW_ROWS;
+	local rows = POLAR_SNOW_ROWS;
 	local changed = 0;
 	for y = 0, iH - 1 do
 		if y < rows or y >= iH - rows then
@@ -1998,8 +1998,8 @@ function LekForcePolarSnowRows()
 			end
 		end
 	end
-	if LekPipelineFlow then
-		LekPipelineFlow("polar_snow_rows", "rows=" .. tostring(rows) .. " changed=" .. tostring(changed)
+	if PipelineFlow then
+		PipelineFlow("polar_snow_rows", "rows=" .. tostring(rows) .. " changed=" .. tostring(changed)
 			.. " tundraBuffer=" .. tostring(buffered));
 	end
 	return changed;
@@ -2009,13 +2009,13 @@ end
 -- Medium mountain ridges (Fractal Pangaea). The clump breaker keeps every mountain group <= 4 tiles, which
 -- leaves few real ridges. This pass tops the map up to 3-5 ridges of 3-4 mountains (length <= 4 tiles in
 -- any direction, never touching another mountain group or inland water), with a
--- LEK_RIDGE_CLUMP_PCT chance that one of them is a compact 5-6 tile clump (fits a radius-1 hex).
+-- RIDGE_CLUMP_PCT chance that one of them is a compact 5-6 tile clump (fits a radius-1 hex).
 ------------------------------------------------------------------------------
-LEK_RIDGE_TARGET_MIN = 3;
-LEK_RIDGE_TARGET_RANGE = 2;   -- target = min + 0..range
-LEK_RIDGE_CLUMP_PCT = 25;
+RIDGE_TARGET_MIN = 3;
+RIDGE_TARGET_RANGE = 2;   -- target = min + 0..range
+RIDGE_CLUMP_PCT = 25;
 
-function LekAddMediumMountainRidges(plotTypes, iW, iH, wrapX)
+function AddMediumMountainRidges(plotTypes, iW, iH, wrapX)
 	local n = iW * iH;
 	local function isOceanK(k) return plotTypes[k + 1] == PlotTypes.PLOT_OCEAN; end
 	local function isMtnK(k) return plotTypes[k + 1] == PlotTypes.PLOT_MOUNTAIN; end
@@ -2029,7 +2029,7 @@ function LekAddMediumMountainRidges(plotTypes, iW, iH, wrapX)
 		end
 		return out;
 	end
-	local openOcean = LekOpenOceanDistances(plotTypes, iW, iH, wrapX, false);
+	local openOcean = OpenOceanDistances(plotTypes, iW, iH, wrapX, false);
 
 	-- Mountain groups.
 	local compOf, comps = {}, {};
@@ -2054,15 +2054,15 @@ function LekAddMediumMountainRidges(plotTypes, iW, iH, wrapX)
 	for _, c in ipairs(comps) do
 		if #c >= 3 then existing = existing + 1; end
 	end
-	local target = LEK_RIDGE_TARGET_MIN + Map.Rand(LEK_RIDGE_TARGET_RANGE + 1, "lek_ridge_target");
+	local target = RIDGE_TARGET_MIN + Map.Rand(RIDGE_TARGET_RANGE + 1, "lek_ridge_target");
 	local need = target - existing;
 	local added, clumpMade = 0, 0;
 	if need <= 0 then
-		LekLandStatsLog("### LekMountainRidges existing=" .. tostring(existing) .. " target=" .. tostring(target) .. " added=0");
+		LandStatsLog("### MountainRidges existing=" .. tostring(existing) .. " target=" .. tostring(target) .. " added=0");
 		return 0;
 	end
 
-	local yMin, yMax = LEK_POLAR_SNOW_ROWS + 1, iH - LEK_POLAR_SNOW_ROWS - 2;
+	local yMin, yMax = POLAR_SNOW_ROWS + 1, iH - POLAR_SNOW_ROWS - 2;
 	-- A tile may join ridge `own` if it is land, off the polar rows, not beside inland water,
 	-- and every mountain neighbour belongs to `own` (so ridges never merge into bigger groups).
 	local function canJoin(k, own)
@@ -2100,7 +2100,7 @@ function LekAddMediumMountainRidges(plotTypes, iW, iH, wrapX)
 	end
 
 	-- One roll per map: if it hits, the first ridge built is a compact clump.
-	local wantClump = (Map.Rand(100, "lek_ridge_clump") < LEK_RIDGE_CLUMP_PCT);
+	local wantClump = (Map.Rand(100, "lek_ridge_clump") < RIDGE_CLUMP_PCT);
 	local tries = 0;
 	while need > 0 and tries < 200 do
 		tries = tries + 1;
@@ -2176,7 +2176,7 @@ function LekAddMediumMountainRidges(plotTypes, iW, iH, wrapX)
 			end
 		end
 	end
-	LekLandStatsLog("### LekMountainRidges existing=" .. tostring(existing) .. " target=" .. tostring(target)
+	LandStatsLog("### MountainRidges existing=" .. tostring(existing) .. " target=" .. tostring(target)
 		.. " added=" .. tostring(added) .. " clump=" .. tostring(clumpMade));
 	return added;
 end
@@ -2188,7 +2188,7 @@ end
 -- land, not a mountain, and touch no other mountain group; if neither side works the end just becomes hills.
 -- Runs last on the final plot types (after ridges, breakers and islands), before terrain.
 ------------------------------------------------------------------------------
-function LekBendHorizontalMountainRuns(plotTypes, iW, iH, wrapX)
+function BendHorizontalMountainRuns(plotTypes, iW, iH, wrapX)
 	local MTN, HILLS, LAND = PlotTypes.PLOT_MOUNTAIN, PlotTypes.PLOT_HILLS, PlotTypes.PLOT_LAND;
 	local function nb(k, d)
 		local nx, ny = GetHexNeighbor(k % iW, math.floor(k / iW), d, iW, iH, wrapX, false);
@@ -2273,7 +2273,7 @@ function LekBendHorizontalMountainRuns(plotTypes, iW, iH, wrapX)
 			end
 		end
 	end
-	LekLandStatsLog("### LekFlatRidges runs=" .. tostring(runs) .. " bent=" .. tostring(bent) .. " shortened=" .. tostring(shortened));
+	LandStatsLog("### FlatRidges runs=" .. tostring(runs) .. " bent=" .. tostring(bent) .. " shortened=" .. tostring(shortened));
 	return bent, shortened;
 end
 
@@ -2281,7 +2281,7 @@ end
 -- Central volcano: no mountain groups near its water. Any mountain within 2 hexes of the centerpiece
 -- water that touches another mountain becomes hills (repeat until only single peaks remain there).
 ------------------------------------------------------------------------------
-function LekClearMountainGroupsNearCentralSea(plotTypes, iW, iH, wrapX)
+function ClearMountainGroupsNearCentralSea(plotTypes, iW, iH, wrapX)
 	if not (_lek_central_volcano and _lek_central_sea_plots) then return 0; end
 	local peakK = _lek_central_volcano_peak;
 	local near, q = {}, {};
@@ -2324,19 +2324,19 @@ function LekClearMountainGroupsNearCentralSea(plotTypes, iW, iH, wrapX)
 			end
 		end
 	end
-	if LekPipelineFlow then LekPipelineFlow("central_volcano_mtn_clear", "demoted=" .. tostring(demoted)); end
+	if PipelineFlow then PipelineFlow("central_volcano_mtn_clear", "demoted=" .. tostring(demoted)); end
 	return demoted;
 end
 
 ------------------------------------------------------------------------------
--- Island vegetation (both shapes): on every landmass that is not the mainland, LEK_ISLAND_VEG_PCT of the
+-- Island vegetation (both shapes): on every landmass that is not the mainland, ISLAND_VEG_PCT of the
 -- bare flat/hill tiles get forest, or jungle (on plains) in the tropical band. Snow, desert, mountains,
 -- natural wonders and the central volcano island (own jungle rule) are skipped. Runs after AddFeatures.
 ------------------------------------------------------------------------------
-LEK_ISLAND_VEG_PCT = 80;
-LEK_ISLAND_JUNGLE_BAND = 0.36;  -- |latitude| as a share of the half map height that counts as tropical
+ISLAND_VEG_PCT = 80;
+ISLAND_JUNGLE_BAND = 0.36;  -- |latitude| as a share of the half map height that counts as tropical
 
-function LekIslandVegetation()
+function IslandVegetation()
 	local main = Map.FindBiggestArea(false);
 	if not main then return; end
 	local mainId = main:GetID();
@@ -2346,14 +2346,14 @@ function LekIslandVegetation()
 	local eq = (iH - 1) / 2;
 	local forest, jungle = 0, 0;
 	for y = 0, iH - 1 do
-		local tropical = math.abs(y - eq) / (iH / 2) <= LEK_ISLAND_JUNGLE_BAND;
+		local tropical = math.abs(y - eq) / (iH / 2) <= ISLAND_JUNGLE_BAND;
 		for x = 0, iW - 1 do
 			local plot = Map.GetPlot(x, y);
 			if plot and not plot:IsWater() and not plot:IsMountain() and plot:GetArea() ~= mainId
 				and not central[y * iW + x] and plot:GetFeatureType() == FeatureTypes.NO_FEATURE then
 				local tt = plot:GetTerrainType();
 				local green = (tt == TerrainTypes.TERRAIN_GRASS or tt == TerrainTypes.TERRAIN_PLAINS);
-				if (green or tt == TerrainTypes.TERRAIN_TUNDRA) and Map.Rand(100, "lek_island_veg") < LEK_ISLAND_VEG_PCT then
+				if (green or tt == TerrainTypes.TERRAIN_TUNDRA) and Map.Rand(100, "lek_island_veg") < ISLAND_VEG_PCT then
 					if tropical and green then
 						if tt ~= TerrainTypes.TERRAIN_PLAINS then plot:SetTerrainType(TerrainTypes.TERRAIN_PLAINS, false, true); end
 						plot:SetFeatureType(FeatureTypes.FEATURE_JUNGLE, -1);
@@ -2366,7 +2366,7 @@ function LekIslandVegetation()
 			end
 		end
 	end
-	if LekPipelineFlow then LekPipelineFlow("island_vegetation", "forest=" .. tostring(forest) .. " jungle=" .. tostring(jungle)); end
+	if PipelineFlow then PipelineFlow("island_vegetation", "forest=" .. tostring(forest) .. " jungle=" .. tostring(jungle)); end
 end
 
 ------------------------------------------------------------------------------
@@ -2374,8 +2374,8 @@ end
 -- Every island tile with the island type that painted it, plus all non-mainland land.
 -- Lookup: grep "xy=X,Y " (Civ plot coords, 0,0 = bottom-left).
 ------------------------------------------------------------------------------
-function LekDumpIslandMap()
-	if not (LekMapgenChannelEnabled and LekMapgenChannelEnabled("islandmap")) then
+function DumpIslandMap()
+	if not (MapgenChannelEnabled and MapgenChannelEnabled("islandmap")) then
 		return;
 	end
 	local iW, iH = Map.GetGridSize();
@@ -2416,7 +2416,7 @@ function LekDumpIslandMap()
 
 	local srcOf = {};
 	local lines = {};
-	lines[#lines + 1] = "### LekIslandMap BEGIN date=" .. ((os and os.date) and os.date("%Y-%m-%d %H:%M:%S") or "?")
+	lines[#lines + 1] = "### IslandMap BEGIN date=" .. ((os and os.date) and os.date("%Y-%m-%d %H:%M:%S") or "?")
 		.. " runId=" .. tostring(_lek_run_id or "na")
 		.. " shape=" .. tostring(_lek_pangaea_land_shape or "na")
 		.. " W=" .. tostring(iW) .. " H=" .. tostring(iH);
@@ -2453,7 +2453,7 @@ function LekDumpIslandMap()
 			end
 		end
 		table.sort(pieceSizes, function(p1, p2) return p1 > p2; end);
-		lines[#lines + 1] = "### LekIslandMap island src=" .. label
+		lines[#lines + 1] = "### IslandMap island src=" .. label
 			.. " tilesLandNow=" .. tostring(nowLand) .. "/" .. tostring(#tiles)
 			.. " pieces=" .. (#pieceSizes > 0 and table.concat(pieceSizes, "+") or "0")
 			.. " onMainland=" .. tostring(merged)
@@ -2467,7 +2467,7 @@ function LekDumpIslandMap()
 				" at=" .. tostring(pl.atX) .. "," .. tostring(pl.atY) .. " carvedWater=" .. tostring(pl.carved));
 		end
 	else
-		lines[#lines + 1] = "### LekIslandMap note=no_island_draft_tracking";
+		lines[#lines + 1] = "### IslandMap note=no_island_draft_tracking";
 	end
 	for i, e in ipairs(_lek_island_extra or {}) do
 		-- Split into connected pieces (coastal bonus islands arrive as one batch per map).
@@ -2506,7 +2506,7 @@ function LekDumpIslandMap()
 			baySrc[k] = "bay#" .. tostring(bi);
 			if not land[k] then nowWater = nowWater + 1; end
 		end
-		lines[#lines + 1] = "### LekIslandMap bay src=bay#" .. tostring(bi)
+		lines[#lines + 1] = "### IslandMap bay src=bay#" .. tostring(bi)
 			.. " kind=" .. (b.opens and "bay" or "inland_puddle")
 			.. " carved=" .. tostring(#b.tiles) .. " waterNow=" .. tostring(nowWater)
 			.. " depth=" .. tostring(b.depth)
@@ -2514,58 +2514,58 @@ function LekDumpIslandMap()
 	end
 	for k, lbl in pairs(baySrc) do
 		if not srcOf[k] then
-			lines[#lines + 1] = "### LekIslandMap tile xy=" .. xy(k) .. " src=" .. lbl .. " now=" .. where(k);
+			lines[#lines + 1] = "### IslandMap tile xy=" .. xy(k) .. " src=" .. lbl .. " now=" .. where(k);
 		end
 	end
 	-- Per-tile index: every attributed tile + every non-mainland land tile.
 	for k = 0, n - 1 do
 		if srcOf[k] or (land[k] and comp[k] ~= best) then
-			lines[#lines + 1] = "### LekIslandMap tile xy=" .. xy(k) .. " src=" .. tostring(srcOf[k] or "fractal_or_other")
+			lines[#lines + 1] = "### IslandMap tile xy=" .. xy(k) .. " src=" .. tostring(srcOf[k] or "fractal_or_other")
 				.. " now=" .. where(k);
 		end
 	end
-	lines[#lines + 1] = "### LekIslandMap END";
-	if LekAppendCiv5Log then
-		LekAppendCiv5Log("LekmapIslandMap.log", lines, true);
+	lines[#lines + 1] = "### IslandMap END";
+	if AppendCiv5Log then
+		AppendCiv5Log("LekmapIslandMap.log", lines, true);
 	end
 end
 
--- Final map (called from LekHB_GenerateMap_Core after StartPlotSystem).
-function LekLogFinalLandStats()
+-- Final map (called from HB_GenerateMap_Core after StartPlotSystem).
+function LogFinalLandStats()
 	local iW, iH = Map.GetGridSize();
 	local pts = {};
 	for i = 0, iW * iH - 1 do
 		pts[i + 1] = Map.GetPlotByIndex(i):GetPlotType();
 	end
-	LekLogLandStats("final", pts, iW, iH, Map:IsWrapX(), false);
+	LogLandStats("final", pts, iW, iH, Map:IsWrapX(), false);
 end
 
 ------------------------------------------------------------------------------
-local function LekPangaeaProbeLog(msg, minVerb)
+local function PangaeaProbeLog(msg, minVerb)
 	minVerb = minVerb or 2;
-	if LekMapgenChannelEnabled then
-		if not LekMapgenChannelEnabled("pangaea") then
+	if MapgenChannelEnabled then
+		if not MapgenChannelEnabled("pangaea") then
 			return;
 		end
-	elseif LekMapgenLogsEnabled and not LekMapgenLogsEnabled() then
+	elseif MapgenLogsEnabled and not MapgenLogsEnabled() then
 		return;
 	end
 	if _lek_mapgen_world_is_small == true and minVerb < 3 then
 		minVerb = 3;
 	end
-	if LekMapgenLogAtLeast and not LekMapgenLogAtLeast(minVerb) then
+	if MapgenLogAtLeast and not MapgenLogAtLeast(minVerb) then
 		return;
 	end
 	print(msg);
 	pcall(function()
-		if LekMapgenDiagLogAppend then
-			LekMapgenDiagLogAppend({ msg });
+		if MapgenDiagLogAppend then
+			MapgenDiagLogAppend({ msg });
 		end
 	end);
 end
 
 -- Outer-loop reject: row land < thinMax with rows at y±2 both > thickMin (horizontal water sliver).
-local function LekPangaeaWaterSliceReject(plotTypes, iW, iH, thinMax, thickMin)
+local function PangaeaWaterSliceReject(plotTypes, iW, iH, thinMax, thickMin)
 	if not plotTypes or type(iW) ~= "number" or type(iH) ~= "number" or iH < 5 then
 		return false;
 	end
@@ -2583,7 +2583,7 @@ local function LekPangaeaWaterSliceReject(plotTypes, iW, iH, thinMax, thickMin)
 	end
 	for y = 2, iH - 3 do
 		if rowN[y] < thinMax and rowN[y - 2] > thickMin and rowN[y + 2] > thickMin then
-			LekPangaeaProbeLog("### LekPangaea waterSliceReject row=" .. tostring(y)
+			PangaeaProbeLog("### LekPangaea waterSliceReject row=" .. tostring(y)
 				.. " land=" .. tostring(rowN[y])
 				.. " rowN_y-2=" .. tostring(rowN[y - 2])
 				.. " rowN_y+2=" .. tostring(rowN[y + 2])
@@ -2596,7 +2596,7 @@ end
 
 function PangaeaFractalWorld:GeneratePlotTypes(args)
 
-		if LekPipelineFlow then LekPipelineFlow("PangaeaFractalWorld_GeneratePlotTypes_entry"); end
+		if PipelineFlow then PipelineFlow("PangaeaFractalWorld_GeneratePlotTypes_entry"); end
 	if(args == nil) then args = {}; end
 	_lek_pangaea_max_outer_failed = false;
 	_lek_inland_sea_plots = nil;
@@ -2611,10 +2611,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 	while allcomplete == false do
 		outerAttempts = outerAttempts + 1;
 
-		if LekPipelineFlow then LekPipelineFlow("outer_attempt_begin"); end
+		if PipelineFlow then PipelineFlow("outer_attempt_begin"); end
 		_lek_pangaea_outer_attempt = outerAttempts;
 		if not _lek_mapgen_world_is_small then
-			if LekMapgenPrint then LekMapgenPrint("### Pangaea attempt " .. outerAttempts .. "/" .. MAX_OUTER .. " ###"); end
+			if MapgenPrint then MapgenPrint("### Pangaea attempt " .. outerAttempts .. "/" .. MAX_OUTER .. " ###"); end
 		end
 		if outerAttempts > MAX_OUTER then
 			_lek_pangaea_max_outer_failed = true;
@@ -2622,7 +2622,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			print("[Lekmap] Pangaea failed: " .. tostring(MAX_OUTER) .. " redraws, land/islands check never passed.");
 			print("Game will load with NO major starting plots — everyone dead on spawn (intentional fail).");
 			print("########################################################################");
-			LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe outcome=max_outer_no_starts outerAttempts=" .. tostring(outerAttempts), 1);
+			PangaeaProbeLog("### PangaeaPlotTypesProbe outcome=max_outer_no_starts outerAttempts=" .. tostring(outerAttempts), 1);
 			break;
 		end
 
@@ -2640,7 +2640,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			sea_level_high = 60;
 			-- Fractal Pangaea: one point less water than Ring (measured ~+3.5% mainland on the 44x52 Small canvas:
 			-- ~1101 vs ~1073 tiles at 57). Ring keeps 54/57/60.
-			if LekLandmass_IsFractalPangaea and LekLandmass_IsFractalPangaea() then
+			if Landmass_IsFractalPangaea and Landmass_IsFractalPangaea() then
 				sea_level_low = 53;
 				sea_level_normal = 56;
 				sea_level_high = 59;
@@ -2666,11 +2666,11 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local xstart, xend = 0,0;
 		local ystart, yend = 0,0;
 
-		local sea_level = LekMapGetCustomOption(4)
+		local sea_level = MapGetCustomOption(4)
 		if sea_level == 4 then
 			sea_level = 1 + Map.Rand(3, "Random Sea Level - Lua");
 		end
-		local world_age = LekMapGetCustomOption(1)
+		local world_age = MapGetCustomOption(1)
 		if world_age == 5 then
 			world_age = 1 + Map.Rand(3, "Random World Age - Lua");
 		end
@@ -2751,9 +2751,9 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local middleAttempts = 0;
 		local MAX_MIDDLE = 200;
 		local ringSkipMargin = false;
-		if LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing() then
+		if Landmass_IsEquatorRing and Landmass_IsEquatorRing() then
 
-		if LekPipelineFlow then LekPipelineFlow("landmass_branch_equator_ring"); end
+		if PipelineFlow then PipelineFlow("landmass_branch_equator_ring"); end
 			local ringEnv = {
 				water_percent = water_percent,
 				grain = grain,
@@ -2769,7 +2769,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				hillsNearMountains = hillsNearMountains,
 				mountains = mountains,
 			};
-			local ringRes = LekLandmass_EquatorRing_Build(self, ringEnv);
+			local ringRes = Landmass_EquatorRing_Build(self, ringEnv);
 			if ringRes and ringRes.ok then
 				xshift = ringRes.xshift or 0;
 				yshift = ringRes.yshift or 0;
@@ -2788,7 +2788,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		else
 		while bMapOK == false do
 
-		if LekPipelineFlow then LekPipelineFlow("landmass_branch_fractal_pangaea"); end
+		if PipelineFlow then PipelineFlow("landmass_branch_fractal_pangaea"); end
 			middleAttempts = middleAttempts + 1;
 			if middleAttempts >= MAX_MIDDLE then
 				print("[Pangaea] MAX_MIDDLE reached, accepting last draw");
@@ -3146,8 +3146,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				print("Y Check: True");
 			end
 
-			if LekPipelineFlow then
-				LekPipelineFlow("choke_check", "middle=" .. tostring(middleAttempts)
+			if PipelineFlow then
+				PipelineFlow("choke_check", "middle=" .. tostring(middleAttempts)
 					.. " xFail=" .. (bXChkFail and "1" or "0")
 					.. " yFail=" .. (bYChkFail and "1" or "0")
 					.. " landCols=" .. tostring(xstart) .. ".." .. tostring(xend)
@@ -3203,13 +3203,13 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		end
 		end -- compact vs equator_ring middle generation
 
-		if LekPipelineFlow then LekPipelineFlow("landmass_middle_done"); end
+		if PipelineFlow then PipelineFlow("landmass_middle_done"); end
 		--####################################################
 		--clear area around pangaea (compact only; ring already wraps)
 		local iW, iH = Map.GetGridSize();
 		if not ringSkipMargin then
 
-		if LekPipelineFlow then LekPipelineFlow("margin_clear_begin"); end
+		if PipelineFlow then PipelineFlow("margin_clear_begin"); end
 		for x = 0, xstart - 1 do --clear west side of map
 			for y = 0, iH - 1 do
 				destPlotIndex = iW * y + x + 1;
@@ -3241,10 +3241,10 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		end -- not ringSkipMargin (EW/NS ocean margin clear)
 
-		if LekPipelineFlow then LekPipelineFlow("margin_clear_done"); end
+		if PipelineFlow then PipelineFlow("margin_clear_done"); end
 		--map generated now shift to center
 
-		if LekPipelineFlow then LekPipelineFlow("shift_begin"); end		-- Copy-on-shift: read from a scratch snapshot, write plotTypes. Avoids in-place races
+		if PipelineFlow then PipelineFlow("shift_begin"); end		-- Copy-on-shift: read from a scratch snapshot, write plotTypes. Avoids in-place races
 		-- and replaces nil/OOB reads (whole-row ocean "slices") with explicit margin ocean.
 		local plotCount = iW * iH;
 		local shiftScratch = {};
@@ -3345,7 +3345,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		--Fjordgenerator by t0m:
 
-		if LekPipelineFlow then LekPipelineFlow("fjords_begin"); end
+		if PipelineFlow then PipelineFlow("fjords_begin"); end
 		fjord_distance_setting = _lek_fjord_distance_setting_fixed;
 		if fjord_distance_setting ~= 1 then
 			if fjord_distance_setting == 2 then
@@ -3600,7 +3600,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			end
 		end --fjord-process ends
 
-		if LekPipelineFlow then LekPipelineFlow("fjords_done"); end		
+		if PipelineFlow then PipelineFlow("fjords_done"); end		
 		--#####################
 		--add bays to the outter edge of the biggest landmass
 		--[[
@@ -3628,16 +3628,16 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local iW, iH = Map.GetGridSize();
 		-- Compact ellipse "bays" carve assumes a centered blob; on equator_ring it
 		-- punches the belt and forces dozens of outer redraws. Skip for ring.
-		local skipBays = LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing();
+		local skipBays = Landmass_IsEquatorRing and Landmass_IsEquatorRing();
 		if skipBays then
-			if LekPipelineFlow then LekPipelineFlow("bays_skipped_equator_ring"); end
+			if PipelineFlow then PipelineFlow("bays_skipped_equator_ring"); end
 		else
 		local centerX = iW / 2;
 		local centerY = iH / 2;
 		local fracFlags = {FRAC_POLAR = true};
 		local baysFrac = Fractal.Create(iW, iH, 3, fracFlags, -1, -1);
 
-		if LekPipelineFlow then LekPipelineFlow("bays_begin"); end
+		if PipelineFlow then PipelineFlow("bays_begin"); end
 		local iBaysThreshold = baysFrac:GetHeight(96);  --lakes lavel size
 		local axis_list = {0.87, 0.81, 0.75};
 		local axis_multiplier = axis_list[sea_level];
@@ -3668,7 +3668,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			end
 		end
 		-- Bays must open broadly to the sea: mouth = carved tiles touching pre-bay water; carved tiles more than
-		-- LEK_BAY_MAX_MOUTH_STEPS steps (through the bay) from a mouth become land again. Kills canals that run
+		-- BAY_MAX_MOUTH_STEPS steps (through the bay) from a mouth become land again. Kills canals that run
 		-- along the coast behind a thin peninsula; wide shallow bays are untouched. Inland puddles are left as is.
 		do
 			local wrapXB = Map:IsWrapX();
@@ -3705,17 +3705,17 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			end
 			local trimmed = 0;
 			for k, d in pairs(distB) do
-				if d > LEK_BAY_MAX_MOUTH_STEPS then
+				if d > BAY_MAX_MOUTH_STEPS then
 					self.plotTypes[k + 1] = preBaysPlotTypes[k + 1];
 					trimmed = trimmed + 1;
 				end
 			end
-			if LekPipelineFlow then LekPipelineFlow("bays_trimmed", "tiles=" .. tostring(trimmed)); end
+			if PipelineFlow then PipelineFlow("bays_trimmed", "tiles=" .. tostring(trimmed)); end
 		end
 		-- Bay tracking (island map log): carved components, how deep each cuts (steps from the pre-bay
 		-- water), and whether it opens to that water (bay) or sits inland (puddle).
 		_lek_bay_track = nil;
-		if LekMapgenChannelEnabled and LekMapgenChannelEnabled("islandmap") then
+		if MapgenChannelEnabled and MapgenChannelEnabled("islandmap") then
 			local depth, q = {}, {};
 			for i = 1, iW * iH do
 				if preBaysPlotTypes[i] == PlotTypes.PLOT_OCEAN then
@@ -3784,7 +3784,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 				end
 			end
 			table.sort(depths, function(a, b) return a > b; end);
-			LekLandStatsLog("### LekBays bays=" .. tostring(nb) .. " inlandPuddles=" .. tostring(np)
+			LandStatsLog("### LekBays bays=" .. tostring(nb) .. " inlandPuddles=" .. tostring(np)
 				.. " carvedTiles=" .. tostring(carvedT) .. " bayDepths=" .. table.concat(depths, ","));
 		end
 
@@ -3911,42 +3911,42 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		-- Round thin inland seas (elongated from BuildRidges) so center can fit islands.
 		local tBeforeRoundInland = (os and os.clock) and os.clock() or 0;
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
+		PangaeaProbeLog("### PangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
 			.. " layoutAttempt=" .. tostring(laProbe)
 			.. " preRoundInlandSeas_dt=" .. tostring(tBeforeRoundInland - tPass0), 2);
 		-- Equator ring: solid belt has no enclosed ocean — seed 0–2 landlocked pockets first.
-		if LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()
-			and LekLandmass_EquatorRing_SeedInlandSeas then
-			LekLandmass_EquatorRing_SeedInlandSeas(self);
+		if Landmass_IsEquatorRing and Landmass_IsEquatorRing()
+			and Landmass_EquatorRing_SeedInlandSeas then
+			Landmass_EquatorRing_SeedInlandSeas(self);
 		end
-		if LekInlandSeaCurationActive() then
+		if InlandSeaCurationActive() then
 			-- Fractal Pangaea: incidental puddles stay as drawn; maybe paint one central sea instead.
-			LekPaintCentralInlandSea(self);
+			PaintCentralInlandSea(self);
 		else
 			RoundInlandSeas(self);
 		end
 
-		if LekPipelineFlow then LekPipelineFlow("round_inland_seas_done"); end
+		if PipelineFlow then PipelineFlow("round_inland_seas_done"); end
 		local tAfterRoundInland = (os and os.clock) and os.clock() or 0;
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
+		PangaeaProbeLog("### PangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
 			.. " layoutAttempt=" .. tostring(laProbe)
 			.. " roundInlandSeas_dt=" .. tostring(tAfterRoundInland - tBeforeRoundInland), 2);
 
 		local tM0 = (os and os.clock) and os.clock() or 0;
-		local nDem = LekDemoteMountainsTouchingOcean(self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false, 0);
+		local nDem = DemoteMountainsTouchingOcean(self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false, 0);
 		local tM1 = (os and os.clock) and os.clock() or 0;
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe demoteOceanAdjMountains_pct=0 n=" .. tostring(nDem)
+		PangaeaProbeLog("### PangaeaPlotTypesProbe demoteOceanAdjMountains_pct=0 n=" .. tostring(nDem)
 			.. " dt=" .. tostring(tM1 - tM0), 2);
 
-		local islandsOpt = LekMapGetCustomOption(16);
+		local islandsOpt = MapGetCustomOption(16);
 		local minIslands = (islandsOpt and islandsOpt > 1) and (islandsOpt - 1) or 0;
 		local islandGenOpts = nil;
 		if minIslands == 0 then
 			islandGenOpts = { budgetRetry = false };
 		end
 		-- Ring: lobby island-count min does not apply until we opt in via policy.minPlaced.
-		if LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing() then
-			local pol = LekIslands_GetEquatorRingPolicy and LekIslands_GetEquatorRingPolicy();
+		if Landmass_IsEquatorRing and Landmass_IsEquatorRing() then
+			local pol = Islands_GetEquatorRingPolicy and Islands_GetEquatorRingPolicy();
 			if pol and type(pol.minPlaced) == "number" then
 				minIslands = pol.minPlaced;
 			else
@@ -3958,31 +3958,31 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		local islandsPlaced = 0;
 		local islandsBudgetOk = true;
 		local tIs0 = (os and os.clock) and os.clock() or 0;
-		-- Ring pangaea-draft off via LekIslands_GetEquatorRingPolicy().channels.pangaeaDraft;
+		-- Ring pangaea-draft off via Islands_GetEquatorRingPolicy().channels.pangaeaDraft;
 		-- coastal bonus + inland spray stay outside GeneratePangaeaIslands.
 		local ok, retPlaced, retBudgetOk = pcall(GeneratePangaeaIslands, self, islandGenOpts);
 
-		if LekPipelineFlow then LekPipelineFlow("islands_pcall_returned"); end
+		if PipelineFlow then PipelineFlow("islands_pcall_returned"); end
 		local tIs1 = (os and os.clock) and os.clock() or 0;
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
+		PangaeaProbeLog("### PangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
 			.. " layoutAttempt=" .. tostring(laProbe)
 			.. " generatePangaeaIslands_dt=" .. tostring(tIs1 - tIs0)
 			.. " islandsOk=" .. (ok and "1" or "0"), 1);
 		if not ok then
-			if LekMapgenPrint then LekMapgenPrint("### GeneratePangaeaIslands ERROR (islands skipped): " .. tostring(retPlaced) .. " ###"); end
-			if LekPipelineFlow then LekPipelineFlow("islands_error", tostring(retPlaced)); end
+			if MapgenPrint then MapgenPrint("### GeneratePangaeaIslands ERROR (islands skipped): " .. tostring(retPlaced) .. " ###"); end
+			if PipelineFlow then PipelineFlow("islands_error", tostring(retPlaced)); end
 			islandsPlaced = 0;
 			islandsBudgetOk = false;
 		else
 			islandsPlaced = tonumber(retPlaced) or 0;
 			islandsBudgetOk = (retBudgetOk ~= false);
 			-- Shore specks: extra tiny islands / strips one water tile off the mainland (outside the budget).
-			if islandsBudgetOk and LekPlaceShoreSpecks and LekIslands_ResolvePolicy then
-				local okS, errS = pcall(LekPlaceShoreSpecks, self, LekIslands_ResolvePolicy(nil));
-				if not okS and LekPipelineFlow then LekPipelineFlow("shore_specks_error", tostring(errS)); end
+			if islandsBudgetOk and PlaceShoreSpecks and Islands_ResolvePolicy then
+				local okS, errS = pcall(PlaceShoreSpecks, self, Islands_ResolvePolicy(nil));
+				if not okS and PipelineFlow then PipelineFlow("shore_specks_error", tostring(errS)); end
 			end
 			-- The island engine resets island NW markers each run; re-point them at the central peak.
-			if LekApplyCentralVolcanoWonder then LekApplyCentralVolcanoWonder(); end
+			if ApplyCentralVolcanoWonder then ApplyCentralVolcanoWonder(); end
 		end
 
 		--check to make sure map has not failed
@@ -4009,8 +4009,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 
 		local tPass1 = (os and os.clock) and os.clock() or 0;
 		local waterSliceBad = false;
-		if not (LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()) then
-			waterSliceBad = LekPangaeaWaterSliceReject(self.plotTypes, iW, iH, 10, 18);
+		if not (Landmass_IsEquatorRing and Landmass_IsEquatorRing()) then
+			waterSliceBad = PangaeaWaterSliceReject(self.plotTypes, iW, iH, 10, 18);
 		end
 		-- Islands: the budget is the rule; the island count is logged only (a few big islands can fill it).
 		local basePass = (iNumLandTilesInUse >= iPercent and islandsBudgetOk);
@@ -4020,7 +4020,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 		if basePass and not waterSliceBad then
 			allcomplete = true;
 
-		if LekPipelineFlow then LekPipelineFlow("outer_pass_ok"); end
+		if PipelineFlow then PipelineFlow("outer_pass_ok"); end
 			_lek_bench_islands_dt = tIs1 - tIs0;
 			if not _lek_mapgen_world_is_small then
 				print("######### Map Pass #########");
@@ -4029,8 +4029,8 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 			if not _lek_mapgen_world_is_small then
 				print("######### Map Failure #########");
 			end
-			if LekPipelineFlow then
-				LekPipelineFlow("outer_pass_fail", "land=" .. tostring(iNumLandTilesInUse)
+			if PipelineFlow then
+				PipelineFlow("outer_pass_fail", "land=" .. tostring(iNumLandTilesInUse)
 					.. " landFloor=" .. tostring(math.floor(iPercent))
 					.. " islands=" .. tostring(islandsPlaced) .. "/" .. tostring(minIslands)
 					.. " islandsBudgetOk=" .. (islandsBudgetOk and "1" or "0")
@@ -4038,7 +4038,7 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 					.. " middleAttempts=" .. tostring(middleAttempts));
 			end
 		end
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
+		PangaeaProbeLog("### PangaeaPlotTypesProbe outer=" .. tostring(outerAttempts)
 			.. " layoutAttempt=" .. tostring(laProbe)
 			.. " outerPassTotal_dt=" .. tostring(tPass1 - tPass0)
 			.. " waterSliceReject=" .. (waterSliceBad and "1" or "0")
@@ -4048,43 +4048,43 @@ function PangaeaFractalWorld:GeneratePlotTypes(args)
 	if allcomplete then
 		local nClump, nInland = 0, 0;
 		-- Equator ring: keep mountain+lake chains intact (no clump / inland-barrier breakers).
-		if not (LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()) then
-			nClump = LekBreakLargeMountainComponents(
+		if not (Landmass_IsEquatorRing and Landmass_IsEquatorRing()) then
+			nClump = BreakLargeMountainComponents(
 				self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false, 4);
-			nInland = LekBreakMountainInlandWaterBarriers(
+			nInland = BreakMountainInlandWaterBarriers(
 				self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false, 3);
-		elseif LekPipelineFlow then
-			LekPipelineFlow("mtn_breakers_skipped_equator_ring");
+		elseif PipelineFlow then
+			PipelineFlow("mtn_breakers_skipped_equator_ring");
 		end
-		if LekInlandSeaCurationActive() then
-			local okR, errR = pcall(LekAddMediumMountainRidges, self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX());
-			if not okR and LekPipelineFlow then LekPipelineFlow("ridges_error", tostring(errR)); end
-			pcall(LekClearMountainGroupsNearCentralSea, self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX());
+		if InlandSeaCurationActive() then
+			local okR, errR = pcall(AddMediumMountainRidges, self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX());
+			if not okR and PipelineFlow then PipelineFlow("ridges_error", tostring(errR)); end
+			pcall(ClearMountainGroupsNearCentralSea, self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX());
 		end
-		if LekInlandSeaCurationActive() then
-			local cs = LekCurateInlandSeas(self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false);
-			LekLandStatsLog("### LekInlandSeaCuration stage=plotTypes seas=" .. tostring(cs.seas)
+		if InlandSeaCurationActive() then
+			local cs = CurateInlandSeas(self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false);
+			LandStatsLog("### InlandSeaCuration stage=plotTypes seas=" .. tostring(cs.seas)
 				.. " water=" .. tostring(cs.water)
 				.. " gapFilled=" .. tostring(cs.gapFilled)
 				.. " spanFilled=" .. tostring(cs.spanFilled)
 				.. " secondaryFilled=" .. tostring(cs.secondaryFilled)
-				.. " minOceanDist=" .. tostring(LEK_INLAND_SEA_MIN_OCEAN_DIST)
-				.. " maxSpan=" .. tostring(LEK_INLAND_SEA_MAX_SPAN));
+				.. " minOceanDist=" .. tostring(INLAND_SEA_MIN_OCEAN_DIST)
+				.. " maxSpan=" .. tostring(INLAND_SEA_MAX_SPAN));
 		end
-		local okB, errB = pcall(LekBendHorizontalMountainRuns, self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX());
-		if not okB and LekPipelineFlow then LekPipelineFlow("flat_ridges_error", tostring(errB)); end
-		LekLogLandStats("plotTypes", self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false);
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe islandOuterRegen_summary layoutAttempt=" .. tostring(laProbe)
+		local okB, errB = pcall(BendHorizontalMountainRuns, self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX());
+		if not okB and PipelineFlow then PipelineFlow("flat_ridges_error", tostring(errB)); end
+		LogLandStats("plotTypes", self.plotTypes, self.iNumPlotsX, self.iNumPlotsY, Map:IsWrapX(), false);
+		PangaeaProbeLog("### PangaeaPlotTypesProbe islandOuterRegen_summary layoutAttempt=" .. tostring(laProbe)
 			.. " outcome=pass outerAttemptsToPass=" .. tostring(outerAttempts)
 			.. " outerRedrawsBeforePass=" .. tostring(math.max(0, outerAttempts - 1))
 			.. " mtnClumpBreak_demoted=" .. tostring(nClump) .. " maxComp=4"
 			.. " mtnInlandBarrier_demoted=" .. tostring(nInland) .. " minMtn=3", 2);
 	elseif outerAttempts > MAX_OUTER then
-		LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe islandOuterRegen_summary layoutAttempt=" .. tostring(laProbe)
+		PangaeaProbeLog("### PangaeaPlotTypesProbe islandOuterRegen_summary layoutAttempt=" .. tostring(laProbe)
 			.. " outcome=max_outer_no_pass outerAttempts=" .. tostring(outerAttempts), 1);
 	end
 
-	if LekPipelineFlow then LekPipelineFlow("PangaeaFractalWorld_GeneratePlotTypes_return"); end
+	if PipelineFlow then PipelineFlow("PangaeaFractalWorld_GeneratePlotTypes_return"); end
 	return self.plotTypes;
 end
 
@@ -4092,15 +4092,15 @@ end
 
 ------------------------------------------------------------------------------
 local function dbg(msg)
-	if LekMapgenPrint then
-		LekMapgenPrint(msg);
-	elseif LekMapgenLogsEnabled and LekMapgenLogsEnabled() then
+	if MapgenPrint then
+		MapgenPrint(msg);
+	elseif MapgenLogsEnabled and MapgenLogsEnabled() then
 		print(msg);
 	end
 end
 
 function GeneratePlotTypes()
-	if LekPipelineFlow then LekPipelineFlow("GeneratePlotTypes_entry"); end
+	if PipelineFlow then PipelineFlow("GeneratePlotTypes_entry"); end
 	_lek_no_mountain_plots = {};	-- tiles that must never become mountains (filled by island types, read by the ridges pass)
 	if not _lek_mapgen_world_is_small then
 		dbg("### STAGE: GeneratePlotTypes ENTRY ###");
@@ -4110,7 +4110,7 @@ function GeneratePlotTypes()
 	local t0 = (os and os.clock) and os.clock() or 0;
 	local fractal_world = PangaeaFractalWorld.Create();
 
-		if LekPipelineFlow then LekPipelineFlow("GeneratePlotTypes_after_Create"); end
+		if PipelineFlow then PipelineFlow("GeneratePlotTypes_after_Create"); end
 	if not _lek_mapgen_world_is_small then
 		dbg("### STAGE: fractal created ###");
 		dbg("### STAGE: calling fractal_world:GeneratePlotTypes (may take 1-2 min) ###");
@@ -4118,7 +4118,7 @@ function GeneratePlotTypes()
 	local tF0 = (os and os.clock) and os.clock() or 0;
 	local plotTypes = fractal_world:GeneratePlotTypes();
 
-		if LekPipelineFlow then LekPipelineFlow("GeneratePlotTypes_after_world_GeneratePlotTypes"); end
+		if PipelineFlow then PipelineFlow("GeneratePlotTypes_after_world_GeneratePlotTypes"); end
 	local tF1 = (os and os.clock) and os.clock() or 0;
 	if not _lek_mapgen_world_is_small then
 		dbg("### STAGE: plotTypes generated ###");
@@ -4126,21 +4126,21 @@ function GeneratePlotTypes()
 	local tS0 = (os and os.clock) and os.clock() or 0;
 	SetPlotTypes(plotTypes);
 
-		if LekPipelineFlow then LekPipelineFlow("GeneratePlotTypes_after_SetPlotTypes"); end
+		if PipelineFlow then PipelineFlow("GeneratePlotTypes_after_SetPlotTypes"); end
 	local tS1 = (os and os.clock) and os.clock() or 0;
 	if not _lek_mapgen_world_is_small then
 		dbg("### STAGE: SetPlotTypes done ###");
 	end
 	Map.RecalculateAreas();
-	if LekPipelineFlow then
+	if PipelineFlow then
 		local ba = Map.FindBiggestArea(false);
-		LekPipelineFlow("GeneratePlotTypes_after_RecalculateAreas",
+		PipelineFlow("GeneratePlotTypes_after_RecalculateAreas",
 			ba and ("area=" .. tostring(ba:GetID())) or "no_biggest_area");
 	end
 	local tC0 = (os and os.clock) and os.clock() or 0;
 	GenerateCoasts();
 
-		if LekPipelineFlow then LekPipelineFlow("GeneratePlotTypes_after_GenerateCoasts"); end
+		if PipelineFlow then PipelineFlow("GeneratePlotTypes_after_GenerateCoasts"); end
 	Map.RecalculateAreas();
 	local tC1 = (os and os.clock) and os.clock() or 0;
 	if not _lek_mapgen_world_is_small then
@@ -4148,7 +4148,7 @@ function GeneratePlotTypes()
 	end
 	_lek_bench_fractal_world_dt = tF1 - tF0;
 	_lek_bench_generate_plot_types_lua_total_dt = tC1 - t0;
-	LekPangaeaProbeLog("### LekPangaeaPlotTypesProbe layoutAttempt=" .. tostring(laTop)
+	PangaeaProbeLog("### PangaeaPlotTypesProbe layoutAttempt=" .. tostring(laTop)
 		.. " fractalWorldGeneratePlotTypes_dt=" .. tostring(tF1 - tF0)
 		.. " setPlotTypes_dt=" .. tostring(tS1 - tS0)
 		.. " generateCoasts_dt=" .. tostring(tC1 - tC0)
@@ -4157,17 +4157,17 @@ end
 ------------------------------------------------------------------------------
 function GenerateTerrain()
 
-		if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_entry"); end
+		if PipelineFlow then PipelineFlow("GenerateTerrain_entry"); end
 	local DesertPercent = 22;
 
 	-- Get Temperature setting input by user.
-	local temp = LekMapGetCustomOption(2)
+	local temp = MapGetCustomOption(2)
 	if temp == 4 then
 		temp = 1 + Map.Rand(3, "Random Temperature - Lua");
 	end
 
-	local grassMoist = LekMapGetCustomOption(8);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_options", "temp=" .. tostring(temp)); end
+	local grassMoist = MapGetCustomOption(8);
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_options", "temp=" .. tostring(temp)); end
 
 	local args = {
 			temperature = temp,
@@ -4176,7 +4176,7 @@ function GenerateTerrain()
 			};
 
 	local okCreate, terraingen = pcall(TerrainGenerator.Create, args);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_Create", okCreate and "ok" or tostring(terraingen)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_Create", okCreate and "ok" or tostring(terraingen)); end
 	if not okCreate then
 		print("### GenerateTerrain TerrainGenerator.Create FAIL " .. tostring(terraingen));
 		return;
@@ -4186,7 +4186,7 @@ function GenerateTerrain()
 	local okGen, terrainTypesOrErr = pcall(function()
 		return terraingen:GenerateTerrain();
 	end);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_GenerateTerrain", okGen and "ok" or tostring(terrainTypesOrErr)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_GenerateTerrain", okGen and "ok" or tostring(terrainTypesOrErr)); end
 	if not okGen then
 		print("### GenerateTerrain GenerateTerrain FAIL " .. tostring(terrainTypesOrErr));
 		return;
@@ -4194,28 +4194,28 @@ function GenerateTerrain()
 	local terrainTypes = terrainTypesOrErr;
 	
 	SetTerrainTypes(terrainTypes);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_SetTerrainTypes"); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_SetTerrainTypes"); end
 
 	-- MOD.EAP: New
 	local okFix, errFix = pcall(FixCoastLine);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_FixCoastLine", okFix and "ok" or tostring(errFix)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_FixCoastLine", okFix and "ok" or tostring(errFix)); end
 	
 	okFix, errFix = pcall(FixIslands);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_FixIslands", okFix and "ok" or tostring(errFix)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_FixIslands", okFix and "ok" or tostring(errFix)); end
 
 	okFix, errFix = pcall(FixSolomonsMinesIslandDesert);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_FixSolomons", okFix and "ok" or tostring(errFix)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_FixSolomons", okFix and "ok" or tostring(errFix)); end
 
 	okFix, errFix = pcall(FixSinaiIslandDesert);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_FixSinai", okFix and "ok" or tostring(errFix)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_FixSinai", okFix and "ok" or tostring(errFix)); end
 
 	okFix, errFix = pcall(FixGeothermalIslandSnow);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_FixGeoSnow", okFix and "ok" or tostring(errFix)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_FixGeoSnow", okFix and "ok" or tostring(errFix)); end
 
 	okFix, errFix = pcall(FixGeothermalIslandForest);
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_after_FixGeoForest", okFix and "ok" or tostring(errFix)); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_after_FixGeoForest", okFix and "ok" or tostring(errFix)); end
 
-	if LekPipelineFlow then LekPipelineFlow("GenerateTerrain_done"); end
+	if PipelineFlow then PipelineFlow("GenerateTerrain_done"); end
 end
 
 ------------------------------------------------------------------------------
@@ -4363,7 +4363,7 @@ function FixIslands()
 	local iW, iH = Map.GetGridSize();
 	local biggest_area = Map.FindBiggestArea(false);
 	if biggest_area == nil then
-		if LekPipelineFlow then LekPipelineFlow("FixIslands_no_biggest_area"); end
+		if PipelineFlow then PipelineFlow("FixIslands_no_biggest_area"); end
 		return;
 	end
 	local iAreaID = biggest_area:GetID();
@@ -4396,7 +4396,7 @@ function FixCoastLine()
 	local iW, iH = Map.GetGridSize();
 	local biggest_area = Map.FindBiggestArea(false);
 	if biggest_area == nil then
-		if LekPipelineFlow then LekPipelineFlow("FixCoastLine_no_biggest_area"); end
+		if PipelineFlow then PipelineFlow("FixCoastLine_no_biggest_area"); end
 		return;
 	end
 	local iAreaID = biggest_area:GetID();
@@ -4512,7 +4512,7 @@ function FixInlandPancakes()
 	end
 end
 
-function LekPurgeIceAdjacentMainlandNearPoles(edgeRows)
+function PurgeIceAdjacentMainlandNearPoles(edgeRows)
 	edgeRows = edgeRows or 4;
 	local iW, iH = Map.GetGridSize();
 	if iW < 1 or iH < 1 then
@@ -4559,15 +4559,15 @@ function LekPurgeIceAdjacentMainlandNearPoles(edgeRows)
 		end
 	end
 	if removed > 0 then
-		if LekMapgenPrint then LekMapgenPrint("### LekPurgeIceAdjacentMainlandNearPoles removed=" .. tostring(removed) .. " edgeRows=" .. tostring(edgeRows)); end
+		if MapgenPrint then MapgenPrint("### PurgeIceAdjacentMainlandNearPoles removed=" .. tostring(removed) .. " edgeRows=" .. tostring(edgeRows)); end
 	end
 end
 ------------------------------------------------------------------------------
 function AddFeatures()
 
-		if LekPipelineFlow then LekPipelineFlow("AddFeatures_entry"); end
+		if PipelineFlow then PipelineFlow("AddFeatures_entry"); end
 	-- Get Rainfall setting input by user.
-	local rain = LekMapGetCustomOption(3)
+	local rain = MapGetCustomOption(3)
 	if rain == 4 then
 		rain = 1 + Map.Rand(3, "Random Rainfall - Lua");
 	end
@@ -4595,31 +4595,31 @@ function AddFeatures()
 		end
 	end
 
-	LekPurgeIceAdjacentMainlandNearPoles(4);
-	pcall(LekJungleCentralVolcano);
-	pcall(LekIslandVegetation);
-	pcall(LekForcePolarSnowRows);
+	PurgeIceAdjacentMainlandNearPoles(4);
+	pcall(JungleCentralVolcano);
+	pcall(IslandVegetation);
+	pcall(ForcePolarSnowRows);
 end
 ------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
 function StartPlotSystem()
 
-		if LekPipelineFlow then LekPipelineFlow("StartPlotSystem_entry"); end
+		if PipelineFlow then PipelineFlow("StartPlotSystem_entry"); end
 	_lek_run_id = tostring(math.floor((os.clock and os.clock() or 0) * 1000));
-	LekPipelineLogCivCensus("StartPlotSystem_civ_census");
+	PipelineLogCivCensus("StartPlotSystem_civ_census");
 	local function appendLekLog(lines)
-		if LekMapgenAllowMsg and not LekMapgenAllowMsg(lines) then
+		if MapgenAllowMsg and not MapgenAllowMsg(lines) then
 			return;
-		elseif (not LekMapgenAllowMsg) and LekMapgenLogsEnabled and not LekMapgenLogsEnabled() then
+		elseif (not MapgenAllowMsg) and MapgenLogsEnabled and not MapgenLogsEnabled() then
 			return;
 		end
 		if _lek_mapgen_tuple_benchmark_mode or _lek_mapgen_world_is_small then
 			return;
 		end
 		pcall(function()
-			if type(LekMapgenDiagLogAppend) == "function" then
-				LekMapgenDiagLogAppend(lines);
+			if type(MapgenDiagLogAppend) == "function" then
+				MapgenDiagLogAppend(lines);
 			end
 		end);
 	end
@@ -4686,9 +4686,9 @@ function StartPlotSystem()
 			.. " regenReq=" .. tostring(_lek_global_six_request_map_regen == true)
 			.. " | " .. table.concat(bits, " ");
 		if not _lek_mapgen_tuple_benchmark_mode then
-			if LekMapgenPrint then
-				LekMapgenPrint(msg);
-			elseif LekMapgenLogsEnabled and LekMapgenLogsEnabled() then
+			if MapgenPrint then
+				MapgenPrint(msg);
+			elseif MapgenLogsEnabled and MapgenLogsEnabled() then
 				print(msg);
 			end
 			appendLekLog({ msg });
@@ -4703,8 +4703,8 @@ function StartPlotSystem()
 	local function DebugPaintRegionsTerrains(start_plot_database)
 		if not start_plot_database or not start_plot_database.regionData then return; end
 		local regionCount = table.maxn(start_plot_database.regionData);
-		if LekMapgenPrint then
-			LekMapgenPrint("### DebugPaintRegionsTerrains: regionCount=", tostring(regionCount));
+		if MapgenPrint then
+			MapgenPrint("### DebugPaintRegionsTerrains: regionCount=", tostring(regionCount));
 		end
 
 		local iW, iH = Map.GetGridSize();
@@ -4790,9 +4790,9 @@ function StartPlotSystem()
 			local rcx, rcy = regionCenter(region);
 			local ok = paintNearestLand(rcx, rcy, targetTerrain, 1);
 			if ok then
-				if LekMapgenPrint then LekMapgenPrint("### DebugPaintRegionsTerrains: region", tostring(idx), "center approx", tostring(rcx), tostring(rcy), "painted"); end
+				if MapgenPrint then MapgenPrint("### DebugPaintRegionsTerrains: region", tostring(idx), "center approx", tostring(rcx), tostring(rcy), "painted"); end
 			else
-				if LekMapgenPrint then LekMapgenPrint("### DebugPaintRegionsTerrains: region", tostring(idx), "center approx", tostring(rcx), tostring(rcy), "no land found"); end
+				if MapgenPrint then MapgenPrint("### DebugPaintRegionsTerrains: region", tostring(idx), "center approx", tostring(rcx), tostring(rcy), "no land found"); end
 			end
 
 			local stepX = math.max(1, math.floor(width / 25));
@@ -4812,15 +4812,15 @@ function StartPlotSystem()
 				paintOutlineIfLand(rightX, y, targetTerrain);
 			end
 		end
-		if LekPipelineFlow then
-			LekPipelineFlow("region_snow_paint_done", "regions=" .. tostring(#regions) .. " outlineTiles=" .. tostring(outlinePaintCount));
+		if PipelineFlow then
+			PipelineFlow("region_snow_paint_done", "regions=" .. tostring(#regions) .. " outlineTiles=" .. tostring(outlinePaintCount));
 		end
 	end
 
 	-- Get Resources setting input by user.
-	local AllowInlandSea = LekMapGetCustomOption(19)
-	local res = LekMapGetCustomOption(14) or 5
-	local starts = LekMapGetCustomOption(5)
+	local AllowInlandSea = MapGetCustomOption(19)
+	local res = MapGetCustomOption(14) or 5
+	local starts = MapGetCustomOption(5)
 	--if starts == 7 then
 		--starts = 1 + Map.Rand(8, "Random Resources Option - Lua");
 	--end
@@ -4831,30 +4831,30 @@ function StartPlotSystem()
 	local BalancedCoastalExactTwo = false;
 	local ForceAllInlandPlayerSpawns = false;
 	-- Option 17 "Coastal Spawns": 1=Civs Only, 2=Force 2, 3=All Inland, 4=Pure Random (must match CustomOptions order).
-	if LekMapGetCustomOption(17) == 1 then
+	if MapGetCustomOption(17) == 1 then
 		OnlyCoastal = true;
 		BalancedCoastal = false;
 	end
-	if LekMapGetCustomOption(17) == 2 then
+	if MapGetCustomOption(17) == 2 then
 		OnlyCoastal = false;
 		BalancedCoastal = true;
 		BalancedCoastalExactTwo = true;
 	end
-	if LekMapGetCustomOption(17) == 3 then
+	if MapGetCustomOption(17) == 3 then
 		BalancedCoastal = false;
 		OnlyCoastal = false;
 		ForceAllInlandPlayerSpawns = true;
 	end
-	if LekMapGetCustomOption(17) == 4 then
+	if MapGetCustomOption(17) == 4 then
 		BalancedCoastal = false;
 		OnlyCoastal = false;
 	end
 	
-	if LekMapGetCustomOption(18) == 1 then
+	if MapGetCustomOption(18) == 1 then
 	CoastLux = true
 	end
 
-	if LekMapGetCustomOption(18) == 2 then
+	if MapGetCustomOption(18) == 2 then
 	CoastLux = false
 	end
 
@@ -4872,26 +4872,26 @@ function StartPlotSystem()
 		if type(maxL) ~= "number" or maxL < 1 then
 			maxL = 4;
 		end
-		local msg = "### LekMapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
+		local msg = "### MapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
 			.. " layout=" .. tostring(att) .. "/" .. tostring(maxL)
 			.. " reason=_lek_global_six_request_map_regen"
 			.. " regenReason=" .. tostring(_lek_global_six_request_map_regen_reason or "na")
 			.. " stage=" .. tostring(stageTag);
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, msg);
-		elseif LekPlacementProbeLog then
-			LekPlacementProbeLog(msg);
+		if PlacementProbeAt then
+			PlacementProbeAt(1, msg);
+		elseif PlacementProbeLog then
+			PlacementProbeLog(msg);
 		else
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			else
 				appendLekLog({ msg });
 			end
 		end
-		if LekMapgenFormatBench6SummaryLine and LekMapgenEmitBench6OneLine then
-			local benchLine = LekMapgenFormatBench6SummaryLine(start_plot_database);
+		if MapgenFormatBench6SummaryLine and MapgenEmitBench6OneLine then
+			local benchLine = MapgenFormatBench6SummaryLine(start_plot_database);
 			if benchLine then
-				LekMapgenEmitBench6OneLine(benchLine);
+				MapgenEmitBench6OneLine(benchLine);
 			end
 		end
 		return true;
@@ -4902,7 +4902,7 @@ function StartPlotSystem()
 		-- Equator ring: Geometric Balance is blob-era; force Legacy until a ring-native placer exists.
 		local paceSel = 2;
 		local okP, vP = pcall(function()
-			return LekMapGetCustomOption(13);
+			return MapGetCustomOption(13);
 		end);
 		if okP and type(vP) == "number" and vP >= 1 then
 			paceSel = math.floor(vP + 0.5);
@@ -4912,7 +4912,7 @@ function StartPlotSystem()
 		elseif paceSel > 2 then
 			paceSel = 2;
 		end
-		local ringForceLegacy = LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing();
+		local ringForceLegacy = Landmass_IsEquatorRing and Landmass_IsEquatorRing();
 		if ringForceLegacy then
 			paceSel = 1;
 		end
@@ -4932,17 +4932,17 @@ function StartPlotSystem()
 			start_plot_database._lek_global_six_pace_fast = false;
 			start_plot_database._lek_global_six_fatal_on_exhausted = false;
 			-- Lekmod spacing rules (2026-10-18): no passing set of capitals after all phases on a map = new map,
-			-- up to 8 maps; the 8th takes the best set seen (4a LekSpacingRulesPass)
+			-- up to 8 maps; the 8th takes the best set seen (4a SpacingRulesPass)
 			start_plot_database._lek_global_six_regen_max_layouts = 8;
 			start_plot_database._lek_global_six_tuple_regen_on_solver_fail = true;
 			start_plot_database._lek_global_six_tuple_relax_min_layout = false;
 			start_plot_database._lek_global_six_tuple_minimal_s2_fallback_max_layout = false;
-			-- nil relaxation_phases → 4a LekGlobalSix_DefaultTupleRelaxationPhases()
+			-- nil relaxation_phases → 4a GlobalSix_DefaultTupleRelaxationPhases()
 		end
-		if LekPipelineFlow then
+		if PipelineFlow then
 			local pathName = (paceSel == 1) and "Legacy" or "GeometricBalance";
 			local extra = ringForceLegacy and " ringForceLegacy=1" or "";
-			LekPipelineFlow("geom_balance_ui", "pace=" .. tostring(paceSel) .. " path=" .. pathName .. extra);
+			PipelineFlow("geom_balance_ui", "pace=" .. tostring(paceSel) .. " path=" .. pathName .. extra);
 		end
 	end
 
@@ -4999,9 +4999,9 @@ function StartPlotSystem()
 	-- Regional Division Method 1: Biggest Landmass
 	-- Equator ring @ 6 civs: CustomOverride swaps HB chops for staggered 3×2 brick AABBs
 	-- before MeasureTerrainInRegions / regionTypes (still inside GenerateRegions).
-	if LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing() then
+	if Landmass_IsEquatorRing and Landmass_IsEquatorRing() then
 		start_plot_database.CustomOverride = function(db)
-			LekLandmass_EquatorRing_ApplyBrickRegions(db);
+			Landmass_EquatorRing_ApplyBrickRegions(db);
 		end
 		-- Coastal bonus islands on (guaranteed near-capital shore isles). PangaeaIslands still skipped.
 		-- Narrow ring + Legacy: do not fatal-error out of B&A / lux gates (soft proceed).
@@ -5025,7 +5025,7 @@ function StartPlotSystem()
 		local ok, err = pcall(function() start_plot_database:GenerateRegions(args) end);
 		if not ok then
 			local msg = "### GenerateRegions CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
-			if LekMapgenPrintAndDiagFile then LekMapgenPrintAndDiagFile(msg); else appendLekLog({ msg }); end
+			if MapgenPrintAndDiagFile then MapgenPrintAndDiagFile(msg); else appendLekLog({ msg }); end
 		end
 	end
 
@@ -5076,7 +5076,7 @@ function StartPlotSystem()
 		local ok, err = pcall(function() start_plot_database:ChooseLocations() end);
 		if not ok then
 			local msg = "### ChooseLocations CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
-			if LekMapgenPrintAndDiagFile then LekMapgenPrintAndDiagFile(msg); else appendLekLog({ msg }); end
+			if MapgenPrintAndDiagFile then MapgenPrintAndDiagFile(msg); else appendLekLog({ msg }); end
 			local maxRegenL = _lek_global_six_regen_max_layouts;
 			if type(maxRegenL) ~= "number" or maxRegenL < 1 then
 				maxRegenL = 4;
@@ -5086,21 +5086,21 @@ function StartPlotSystem()
 				return Game.GetCustomOption("GAMEOPTION_DISABLE_START_BIAS");
 			end);
 			local biasSkipsSix = (dsbOk and dsbV == 1);
-			if AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(start_plot_database)
+			if AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(start_plot_database)
 				and start_plot_database._lek_global_six_solver == true
 				and not biasSkipsSix
 				and start_plot_database.iNumCivs == 6
 				and att < maxRegenL then
 				_lek_global_six_request_map_regen_reason = "ChooseLocations_pcall_err";
 				_lek_global_six_request_map_regen = true;
-				local rq = "### LekGlobalSix mapRegen request runId=" .. tostring(_lek_run_id or "na")
+				local rq = "### GlobalSix mapRegen request runId=" .. tostring(_lek_run_id or "na")
 					.. " layout=" .. tostring(att) .. "/" .. tostring(maxRegenL)
 					.. " reason=ChooseLocations_pcall_err";
 				appendLekLog({ rq });
-				if LekPlacementProbeAt then
-					LekPlacementProbeAt(1, rq);
-				elseif LekPlacementProbeLog then
-					LekPlacementProbeLog(rq);
+				if PlacementProbeAt then
+					PlacementProbeAt(1, rq);
+				elseif PlacementProbeLog then
+					PlacementProbeLog(rq);
 				else
 					print(rq);
 				end
@@ -5113,23 +5113,23 @@ function StartPlotSystem()
 	end
 
 	startPlacementSanity(start_plot_database, "after_ChooseLocations", false);
-	if LekLandmass_IsFractalPangaea and LekLandmass_IsFractalPangaea() then
+	if Landmass_IsFractalPangaea and Landmass_IsFractalPangaea() then
 		local ok, err = pcall(function()
-			local nS, nT, nR = LekClearCoastalStartsTowardCenter(start_plot_database);
+			local nS, nT, nR = ClearCoastalStartsTowardCenter(start_plot_database);
 			if nT > 0 then
 				-- Coast data feeds city states / resources later; rebuild it on the edited terrain.
-				AssignStartingPlots.LekBuildCoastTables(start_plot_database);
+				AssignStartingPlots.BuildCoastTables(start_plot_database);
 				start_plot_database.plotDataMainlandCoastWater, start_plot_database.plotDataExpandedMainlandCoastWater = GenerateMainlandExpandedCoastData();
 			end
-			if LekPipelineFlow then
-				LekPipelineFlow("coastal_center_clear", "starts=" .. nS .. " tiles=" .. nT .. " reverted=" .. nR);
+			if PipelineFlow then
+				PipelineFlow("coastal_center_clear", "starts=" .. nS .. " tiles=" .. nT .. " reverted=" .. nR);
 			end
 		end);
-		if not ok and LekPipelineFlow then
-			LekPipelineFlow("coastal_center_clear_error", tostring(err));
+		if not ok and PipelineFlow then
+			PipelineFlow("coastal_center_clear_error", tostring(err));
 		end
 	end
-	if LekPipelineFlow then
+	if PipelineFlow then
 		local pace = start_plot_database._lek_ui_starting_locations_pace or -1;
 		local pathName = (pace == 1) and "Legacy" or ((pace == 2) and "GeometricBalance" or "unknown");
 		local skipLegacy = (start_plot_database._lek_global_six_skip_tuple_use_legacy == true);
@@ -5137,7 +5137,7 @@ function StartPlotSystem()
 		local tier = tostring(start_plot_database._lek_global_six_placement_tier or "?");
 		-- ranGeom=1 means UI asked for Geometric Balance and ChooseLocations did not take the legacy-menu skip path.
 		local ranGeom = (pace == 2 and not skipLegacy and tier ~= "legacy_menu_skip_tuple") and "1" or "0";
-		LekPipelineFlow("geom_balance_after_ChooseLocations",
+		PipelineFlow("geom_balance_after_ChooseLocations",
 			"path=" .. pathName
 			.. " ranGeom=" .. ranGeom
 			.. " forceGeom=" .. (forceGeom and "1" or "0")
@@ -5148,16 +5148,16 @@ function StartPlotSystem()
 	if not _lek_mapgen_tuple_benchmark_mode then
 		print("Normalizing start locations and assigning them to Players.");
 	end
-	if LekPipelineFlow then LekPipelineFlow("BalanceAndAssign_begin"); end
+	if PipelineFlow then PipelineFlow("BalanceAndAssign_begin"); end
 	do
 		local ok, err = pcall(function() start_plot_database:BalanceAndAssign(args) end);
-		if LekPipelineFlow then
-			LekPipelineFlow("BalanceAndAssign_done", ok and "ok" or tostring(err));
+		if PipelineFlow then
+			PipelineFlow("BalanceAndAssign_done", ok and "ok" or tostring(err));
 		end
 		if not ok then
 			local msg = "### BalanceAndAssign CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			else
 				appendLekLog({ msg });
 			end
@@ -5165,14 +5165,14 @@ function StartPlotSystem()
 	end
 	do
 		local ok, err = pcall(function()
-			if start_plot_database and start_plot_database.LekGlobalSix_ForceApplyExpectedPlayerStarts then
-				start_plot_database:LekGlobalSix_ForceApplyExpectedPlayerStarts();
+			if start_plot_database and start_plot_database.GlobalSix_ForceApplyExpectedPlayerStarts then
+				start_plot_database:GlobalSix_ForceApplyExpectedPlayerStarts();
 			end
 		end);
 		if not ok then
-			local msg = "### LekGlobalSix forceBiasApply CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			local msg = "### GlobalSix forceBiasApply CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			else
 				appendLekLog({ msg });
 			end
@@ -5180,14 +5180,14 @@ function StartPlotSystem()
 	end
 	do
 		local ok, err = pcall(function()
-			if start_plot_database and start_plot_database.LekGlobalSix_LogForceBiasAssignmentAudit then
-				start_plot_database:LekGlobalSix_LogForceBiasAssignmentAudit();
+			if start_plot_database and start_plot_database.GlobalSix_LogForceBiasAssignmentAudit then
+				start_plot_database:GlobalSix_LogForceBiasAssignmentAudit();
 			end
 		end);
 		if not ok then
-			local msg = "### LekGlobalSix forceBiasAudit CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			local msg = "### GlobalSix forceBiasAudit CRASH runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			else
 				appendLekLog({ msg });
 			end
@@ -5195,15 +5195,15 @@ function StartPlotSystem()
 	end
 
 	do
-		local nR4Coast = LekDemoteRing4CoastalMountainsNearCoastalMajors(start_plot_database);
-		local nR1, nR4Cap = LekCapRing1MountainsNearCoastalMajors(start_plot_database);
+		local nR4Coast = DemoteRing4CoastalMountainsNearCoastalMajors(start_plot_database);
+		local nR1, nR4Cap = CapRing1MountainsNearCoastalMajors(start_plot_database);
 		if not _lek_mapgen_tuple_benchmark_mode then
-			local msg = "### LekMapGen demote_ring4_coastal_mtn n=" .. tostring(nR4Coast)
+			local msg = "### MapGen demote_ring4_coastal_mtn n=" .. tostring(nR4Coast)
 				.. " cap_r1_coastal_mtn n=" .. tostring(nR1)
 				.. " cap_r4_coastal_mtn n=" .. tostring(nR4Cap)
 				.. " runId=" .. tostring(_lek_run_id or "na");
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			else
 				appendLekLog({ msg });
 			end
@@ -5287,8 +5287,8 @@ function StartPlotSystem()
 			local msg = "### StartPlotSystem RESCUE runId=" .. tostring(_lek_run_id or "na")
 				.. " rescued=" .. #missing_pids .. " " .. table.concat(rescue_log, " | ");
 			if not _lek_mapgen_tuple_benchmark_mode then
-				if LekMapgenPrintAndDiagFile then
-					LekMapgenPrintAndDiagFile(msg);
+				if MapgenPrintAndDiagFile then
+					MapgenPrintAndDiagFile(msg);
 				else
 					appendLekLog({ msg });
 				end
@@ -5308,7 +5308,7 @@ function StartPlotSystem()
 						maxRegenL = 4;
 					end
 					local att = _lek_map_layout_attempt or 1;
-					local canRegen = AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(start_plot_database)
+					local canRegen = AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(start_plot_database)
 						and (att < maxRegenL);
 					local rmsg = "### StartPlotSystem RESCUE strict_global_six incomplete runId="
 						.. tostring(_lek_run_id or "na")
@@ -5321,9 +5321,9 @@ function StartPlotSystem()
 					if canRegen then
 						_lek_global_six_request_map_regen_reason = "after_BA_missing_major_start_strict_rescue";
 						_lek_global_six_request_map_regen = true;
-					elseif LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing() then
-						if LekPipelineFlow then
-							LekPipelineFlow("rescue_incomplete_soft_proceed", "ring=1");
+					elseif Landmass_IsEquatorRing and Landmass_IsEquatorRing() then
+						if PipelineFlow then
+							PipelineFlow("rescue_incomplete_soft_proceed", "ring=1");
 						end
 						print("### StartPlotSystem RESCUE incomplete soft_proceed equator_ring");
 					else
@@ -5362,7 +5362,7 @@ function StartPlotSystem()
 
 	startPlacementSanity(start_plot_database, "after_BalanceAndAssign_rescue", true);
 
-	-- Post-pass: major start pairwise distances (always → LekPipelineFlow; Small/quiet maps
+	-- Post-pass: major start pairwise distances (always → PipelineFlow; Small/quiet maps
 	-- used to skip LekmapStartSpacing6P entirely via appendLekLog gates).
 	do
 		local iNumCivs = start_plot_database.iNumCivs or 0;
@@ -5379,8 +5379,8 @@ function StartPlotSystem()
 					if sp then
 						local x, y = sp:GetX(), sp:GetY();
 						local coast = false;
-						if AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY then
-							local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(start_plot_database, x, y);
+						if AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY then
+							local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(start_plot_database, x, y);
 							local saltOnly = (start_plot_database._lek_global_six_coastal_bias_requires_salt == true);
 							if saltOnly then
 								coast = (m.alongOcean == true);
@@ -5427,8 +5427,8 @@ function StartPlotSystem()
 					table.sort(dists);
 					nearest[i] = dists[1] or -1;
 					secondNearest[i] = dists[2] or -1;
-					if LekPipelineFlow then
-						LekPipelineFlow("player_distances",
+					if PipelineFlow then
+						PipelineFlow("player_distances",
 							"p" .. tostring(starts[i].pid)
 							.. " xy=" .. tostring(starts[i].x) .. "," .. tostring(starts[i].y)
 							.. " coastal=" .. (starts[i].coastal and "1" or "0")
@@ -5457,8 +5457,8 @@ function StartPlotSystem()
 				for i = 1, #nearestSorted do sum = sum + nearestSorted[i]; end
 				local avgNearest = (#nearestSorted > 0) and (sum / #nearestSorted) or -1;
 
-				if LekPipelineFlow then
-					LekPipelineFlow("player_distances_summary",
+				if PipelineFlow then
+					PipelineFlow("player_distances_summary",
 						"n=" .. tostring(#starts)
 						.. " minPair=" .. tostring(minPair)
 						.. " nearestSorted=" .. table.concat(nearestSorted, ",")
@@ -5489,8 +5489,8 @@ function StartPlotSystem()
 					end
 					-- Bypass Small/quiet gates: always try diag file for A/B vs compact.
 					pcall(function()
-						if type(LekMapgenDiagLogAppend) == "function" then
-							LekMapgenDiagLogAppend(lines);
+						if type(MapgenDiagLogAppend) == "function" then
+							MapgenDiagLogAppend(lines);
 						end
 					end);
 				end
@@ -5513,8 +5513,8 @@ function StartPlotSystem()
 					end
 					_lek_bench_spacing_coastal_n = cn;
 				end
-			elseif LekPipelineFlow then
-				LekPipelineFlow("player_distances_fail",
+			elseif PipelineFlow then
+				PipelineFlow("player_distances_fail",
 					"got=" .. tostring(#starts) .. " need>=2 iNumCivs=" .. tostring(iNumCivs));
 			end
 		end
@@ -5523,7 +5523,7 @@ function StartPlotSystem()
 	if not _lek_mapgen_tuple_benchmark_mode then
 		print("Placing Natural Wonders.");
 	end
-	local wonders = LekMapGetCustomOption(7)
+	local wonders = MapGetCustomOption(7)
 	if wonders == 14 then
 		wonders = Map.Rand(13, "Number of Wonders To Spawn - Lua");
 	elseif wonders == 15 then
@@ -5557,10 +5557,10 @@ function StartPlotSystem()
 
 	startPlacementSanity(start_plot_database, "after_PlaceResourcesAndCityStates", true);
 
-	if LekMapgenFormatBench6SummaryLine and LekMapgenEmitBench6OneLine then
-		local benchLine = LekMapgenFormatBench6SummaryLine(start_plot_database);
+	if MapgenFormatBench6SummaryLine and MapgenEmitBench6OneLine then
+		local benchLine = MapgenFormatBench6SummaryLine(start_plot_database);
 		if benchLine then
-			LekMapgenEmitBench6OneLine(benchLine);
+			MapgenEmitBench6OneLine(benchLine);
 		end
 	end
 
@@ -5570,16 +5570,16 @@ function StartPlotSystem()
 		if type(maxL) ~= "number" or maxL < 1 then
 			maxL = 4;
 		end
-		local msg = "### LekMapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
+		local msg = "### MapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
 			.. " layout=" .. tostring(att) .. "/" .. tostring(maxL)
 			.. " skip=post_PlaceResources capital_lux_minimum_or_other_regen";
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, msg);
-		elseif LekPlacementProbeLog then
-			LekPlacementProbeLog(msg);
+		if PlacementProbeAt then
+			PlacementProbeAt(1, msg);
+		elseif PlacementProbeLog then
+			PlacementProbeLog(msg);
 		else
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			else
 				appendLekLog({ msg });
 			end
@@ -5589,12 +5589,12 @@ function StartPlotSystem()
 
 	-- Region snow outline (AABB) for start-region tuning. Off by default.
 	if _lek_debug_paint_region_snow then
-		if LekPipelineFlow then LekPipelineFlow("region_snow_paint_begin"); end
+		if PipelineFlow then PipelineFlow("region_snow_paint_begin"); end
 		DebugPaintRegionsTerrains(start_plot_database)
-	elseif LekPipelineFlow then
-		LekPipelineFlow("region_snow_paint_skipped");
+	elseif PipelineFlow then
+		PipelineFlow("region_snow_paint_skipped");
 	end
-	if LekPipelineFlow then LekPipelineFlow("StartPlotSystem_done"); end
+	if PipelineFlow then PipelineFlow("StartPlotSystem_done"); end
 end
 
 ------------------------------------------------------------------------------
@@ -5788,11 +5788,11 @@ function LekRepairDeadEndRivers()
 					if p ~= nil then
 						for dir = 0, 5 do
 							local np = nb(p, dir);
-							if np ~= nil and LekPlotIsNaturalWonder(np) then nextToWonder = true; end
+							if np ~= nil and PlotIsNaturalWonder(np) then nextToWonder = true; end
 						end
 					end
 					if p ~= nil and not made and not startPlots[idx(p)] and p:GetResourceType(-1) == -1
-						and not LekPlotIsNaturalWonder(p) and not p:IsMountain() and not nextToWonder then
+						and not PlotIsNaturalWonder(p) and not p:IsMountain() and not nextToWonder then
 						-- the plot opposite the incoming edge: not one of the two plots the edge separates
 						local ee = edgeBetween(d.c.plots[(i % 3) + 1], d.c.plots[((i + 1) % 3) + 1]);
 						if ee ~= nil and sameEdge(ee, d.e) then

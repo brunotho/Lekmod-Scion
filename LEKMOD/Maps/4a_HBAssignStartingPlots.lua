@@ -23,12 +23,12 @@ if _lek_mapgen_log_channels == nil then
 	_lek_mapgen_log_channels = nil;
 end
 
-function LekMapgenLogsEnabled()
+function MapgenLogsEnabled()
 	return _lek_mapgen_logs == true;
 end
 
-function LekMapgenChannelEnabled(channel)
-	if not LekMapgenLogsEnabled() then
+function MapgenChannelEnabled(channel)
+	if not MapgenLogsEnabled() then
 		return false;
 	end
 	local t = _lek_mapgen_log_channels;
@@ -43,58 +43,58 @@ function LekMapgenChannelEnabled(channel)
 	return v == true;
 end
 
-function LekMapgenInferChannel(msg)
+function MapgenInferChannel(msg)
 	local s;
 	if type(msg) == "table" then
 		s = tostring(msg[1] or "");
 	else
 		s = tostring(msg or "");
 	end
-	if string.find(s, "LekIslandTile", 1, true) or string.find(s, "LekIslandFootprint", 1, true) then
+	if string.find(s, "IslandTile", 1, true) or string.find(s, "IslandFootprint", 1, true) then
 		return "islands_tiles";
 	end
 	if string.find(s, "LekIsland", 1, true) then
 		return "islands";
 	end
-	if string.find(s, "LEK_STRAT", 1, true) or string.find(s, "LEK_RESOURCE_SETTING", 1, true) then
+	if string.find(s, "STRAT", 1, true) or string.find(s, "RESOURCE_SETTING", 1, true) then
 		return "strategics";
 	end
-	if string.find(s, "LekBench6", 1, true) then
+	if string.find(s, "Bench6", 1, true) then
 		return "bench";
 	end
-	if string.find(s, "LekMapGen", 1, true) then
+	if string.find(s, "MapGen", 1, true) then
 		return "mapgen";
 	end
 	if string.find(s, "LekPangaea", 1, true) then
 		return "pangaea";
 	end
-	if string.find(s, "LekGlobalSix", 1, true)
+	if string.find(s, "GlobalSix", 1, true)
 		or string.find(s, "ChooseLocations", 1, true)
 		or string.find(s, "StartSpacing", 1, true)
 		or string.find(s, "forceGeom", 1, true)
-		or string.find(s, "LekSpacingRules", 1, true) then
+		or string.find(s, "SpacingRules", 1, true) then
 		return "starts";
 	end
 	return "other";
 end
 
-function LekMapgenAllowMsg(msg)
-	return LekMapgenChannelEnabled(LekMapgenInferChannel(msg));
+function MapgenAllowMsg(msg)
+	return MapgenChannelEnabled(MapgenInferChannel(msg));
 end
 
 -- Windows + macOS path helper lives in Lekmap_PipelineFlowLog.lua (included by the pipeline first).
-function LekMapgenDiagLogPath()
-	if LekCiv5LogPath then
-		return LekCiv5LogPath("LekmapStartSpacing6P.log");
+function MapgenDiagLogPath()
+	if Civ5LogPath then
+		return Civ5LogPath("LekmapStartSpacing6P.log");
 	end
 	return nil;
 end
 
-function LekMapgenDiagLogAppend(lineOrLines)
-	if not LekMapgenAllowMsg(lineOrLines) then
+function MapgenDiagLogAppend(lineOrLines)
+	if not MapgenAllowMsg(lineOrLines) then
 		return;
 	end
-	local path = LekMapgenDiagLogPath();
+	local path = MapgenDiagLogPath();
 	if not path or not (io and io.open) then
 		return;
 	end
@@ -130,22 +130,22 @@ if _lek_strat_audit_log_each_hit == nil then
 	_lek_strat_audit_log_each_hit = false;
 end
 
-function LekMapgenTupleBenchmarkMode()
+function MapgenTupleBenchmarkMode()
 	return _lek_mapgen_tuple_benchmark_mode == true;
 end
 
-function LekMapgenEmitBench6OneLine(line)
-	if not LekMapgenTupleBenchmarkMode() or not LekMapgenChannelEnabled("bench") then
+function MapgenEmitBench6OneLine(line)
+	if not MapgenTupleBenchmarkMode() or not MapgenChannelEnabled("bench") then
 		return;
 	end
 	print(line);
 	pcall(function()
-		LekMapgenDiagLogAppend(line);
+		MapgenDiagLogAppend(line);
 	end);
 end
 
-function LekMapgenFormatBench6SummaryLine(startDb)
-	if not LekMapgenTupleBenchmarkMode() or startDb == nil then
+function MapgenFormatBench6SummaryLine(startDb)
+	if not MapgenTupleBenchmarkMode() or startDb == nil then
 		return nil;
 	end
 	local rid = tostring(_lek_run_id or "na");
@@ -183,7 +183,7 @@ function LekMapgenFormatBench6SummaryLine(startDb)
 	local regenReq = (_lek_global_six_request_map_regen == true) and "1" or "0";
 	local regenWhy = tostring(_lek_global_six_request_map_regen_reason or "na");
 	local scs = tostring(_lek_bench_short_circuit_stage or "na");
-	return "### LekBench6 runId=" .. rid
+	return "### Bench6 runId=" .. rid
 		.. " layout=" .. la .. "/" .. tostring(maxL)
 		.. " pangaeaOuter=" .. outer
 		.. " pangaeaOuterFail=" .. po
@@ -222,7 +222,7 @@ function LekMapgenFormatBench6SummaryLine(startDb)
 		.. " feas_k=" .. tostring(_lek_bench_feas_k or "?");
 end
 
-function LekMapgenVerbosity()
+function MapgenVerbosity()
 	local v = tonumber(_lek_mapgen_log_verbosity);
 	if v == nil then
 		return 2;
@@ -236,58 +236,58 @@ function LekMapgenVerbosity()
 	return v;
 end
 
-function LekMapgenLogAtLeast(minLevel)
-	if not LekMapgenLogsEnabled() then
+function MapgenLogAtLeast(minLevel)
+	if not MapgenLogsEnabled() then
 		return false;
 	end
-	return LekMapgenVerbosity() >= minLevel;
+	return MapgenVerbosity() >= minLevel;
 end
 
-function LekPlacementProbeAt(minLevel, msg)
-	if not LekMapgenLogAtLeast(minLevel) or not LekMapgenAllowMsg(msg) then
+function PlacementProbeAt(minLevel, msg)
+	if not MapgenLogAtLeast(minLevel) or not MapgenAllowMsg(msg) then
 		return;
 	end
 	print(msg);
 	pcall(function()
-		LekMapgenDiagLogAppend(msg);
+		MapgenDiagLogAppend(msg);
 	end);
 end
 
-function LekMapgenPrintAndDiagFile(msg)
-	if not LekMapgenAllowMsg(msg) then
+function MapgenPrintAndDiagFile(msg)
+	if not MapgenAllowMsg(msg) then
 		return;
 	end
 	print(msg);
 	pcall(function()
-		LekMapgenDiagLogAppend(msg);
+		MapgenDiagLogAppend(msg);
 	end);
 end
 
 -- Optional print-only path (master + channel inferred from first arg when string).
-function LekMapgenPrint(...)
-	if not LekMapgenLogsEnabled() then
+function MapgenPrint(...)
+	if not MapgenLogsEnabled() then
 		return;
 	end
 	local first = select(1, ...);
-	if first ~= nil and not LekMapgenAllowMsg(first) then
+	if first ~= nil and not MapgenAllowMsg(first) then
 		return;
 	end
 	print(...);
 end
 
-function LekPlacementProbeLog(msg)
-	LekPlacementProbeAt(2, msg);
+function PlacementProbeLog(msg)
+	PlacementProbeAt(2, msg);
 end
 
-function LekMapgenDiagAt(minLevel, lineOrLines)
-	if not LekMapgenLogAtLeast(minLevel) then
+function MapgenDiagAt(minLevel, lineOrLines)
+	if not MapgenLogAtLeast(minLevel) then
 		return;
 	end
-	LekMapgenDiagLogAppend(lineOrLines);
+	MapgenDiagLogAppend(lineOrLines);
 end
 
-function LekMapgenFileTrace(...)
-	if not LekMapgenLogsEnabled() or LekMapgenTupleBenchmarkMode() then
+function MapgenFileTrace(...)
+	if not MapgenLogsEnabled() or MapgenTupleBenchmarkMode() then
 		return;
 	end
 	local n = select("#", ...);
@@ -299,21 +299,21 @@ function LekMapgenFileTrace(...)
 		parts[i] = tostring(select(i, ...));
 	end
 	local line = table.concat(parts, " ");
-	if not LekMapgenAllowMsg(line) then
+	if not MapgenAllowMsg(line) then
 		return;
 	end
 	pcall(function()
-		LekMapgenDiagLogAppend(line);
+		MapgenDiagLogAppend(line);
 	end);
 end
 
-function LekAllowLuxuryIndex(allowed_luxuries, resId)
+function AllowLuxuryIndex(allowed_luxuries, resId)
 	if resId ~= nil and allowed_luxuries ~= nil then
 		allowed_luxuries[resId] = true;
 	end
 end
 
-function LekSafeMajorPlayer(pid)
+function SafeMajorPlayer(pid)
 	if type(pid) ~= "number" then
 		return nil;
 	end
@@ -326,7 +326,7 @@ function LekSafeMajorPlayer(pid)
 	return nil;
 end
 
-local function LekSafeGetDisableStartBiasOption()
+local function SafeGetDisableStartBiasOption()
 	local ok, v = pcall(function()
 		return Game.GetCustomOption("GAMEOPTION_DISABLE_START_BIAS");
 	end);
@@ -336,7 +336,7 @@ local function LekSafeGetDisableStartBiasOption()
 	return nil;
 end
 
-local function LekHBPlotListLen(plot_list)
+local function HBPlotListLen(plot_list)
 	if plot_list == nil then
 		return 0;
 	end
@@ -347,7 +347,7 @@ local function LekHBPlotListLen(plot_list)
 	return table.maxn(plot_list) or 0;
 end
 
-local function LekStratIsBalanceAuditPass(pass)
+local function StratIsBalanceAuditPass(pass)
 	-- Place labels are strat_balance_{iron|horse}_{primary|fallback}:region=N
 	-- (older path also used strat_balance_region=N). Must match all of these or trim
 	-- treats balance majors as extras and deletes them down to the cap.
@@ -355,14 +355,14 @@ local function LekStratIsBalanceAuditPass(pass)
 end
 
 -- Legacy: post-place major trim. Unused for volume (freqs own density). Kept for optional experiments.
-local LEK_RS5_MAX_NON_BALANCE_MAJOR_PER_TYPE = 4;
+local RS5_MAX_NON_BALANCE_MAJOR_PER_TYPE = 4;
 
 ------------------------------------------------------------------------------
 -- Strategic audit (horse/iron/oil/uranium/coal/aluminum): active when self.resource_setting == 5.
 -- Call sites set self._lek_strat_audit_context to a short pass label before placing.
 ------------------------------------------------------------------------------
 AssignStartingPlots = AssignStartingPlots or {};
-function AssignStartingPlots.LekStratAuditReset(self)
+function AssignStartingPlots.StratAuditReset(self)
 	if (self.resource_setting or 0) ~= 5 then
 		self._lek_strat_audit = nil;
 		self._lek_strat_audit_context = nil;
@@ -372,7 +372,7 @@ function AssignStartingPlots.LekStratAuditReset(self)
 	self._lek_strat_audit_context = nil;
 end
 
-function AssignStartingPlots.LekStratAuditEnsure(self)
+function AssignStartingPlots.StratAuditEnsure(self)
 	if (self.resource_setting or 0) ~= 5 then
 		return false;
 	end
@@ -382,7 +382,7 @@ function AssignStartingPlots.LekStratAuditEnsure(self)
 	return true;
 end
 
-function AssignStartingPlots.LekStratAuditResName(self, resId)
+function AssignStartingPlots.StratAuditResName(self, resId)
 	if resId == self.horse_ID then return "horse"; end
 	if resId == self.iron_ID then return "iron"; end
 	if resId == self.oil_ID then return "oil"; end
@@ -392,7 +392,7 @@ function AssignStartingPlots.LekStratAuditResName(self, resId)
 	return nil;
 end
 
-function AssignStartingPlots.LekStratAuditClassifyHorseIronSize(self, resId, qty)
+function AssignStartingPlots.StratAuditClassifyHorseIronSize(self, resId, qty)
 	-- Kept for trim path; oil/uranium/coal/alum use ClassifyStrategicSize.
 	if type(qty) ~= "number" then
 		return "?";
@@ -406,7 +406,7 @@ function AssignStartingPlots.LekStratAuditClassifyHorseIronSize(self, resId, qty
 	return "?";
 end
 
-function AssignStartingPlots.LekStratAuditClassifyStrategicSize(self, resId, qty, pass)
+function AssignStartingPlots.StratAuditClassifyStrategicSize(self, resId, qty, pass)
 	if type(qty) ~= "number" then
 		return "?";
 	end
@@ -457,12 +457,12 @@ function AssignStartingPlots.LekStratAuditClassifyStrategicSize(self, resId, qty
 	return "?";
 end
 
-function AssignStartingPlots.LekStratAuditRecordHorseIron(self, resId, qty, plot, x, y)
+function AssignStartingPlots.StratAuditRecordHorseIron(self, resId, qty, plot, x, y)
 	-- Name historical; records horse/iron/oil/uranium/coal/aluminum.
-	if not AssignStartingPlots.LekStratAuditEnsure(self) then
+	if not AssignStartingPlots.StratAuditEnsure(self) then
 		return;
 	end
-	local resName = AssignStartingPlots.LekStratAuditResName(self, resId);
+	local resName = AssignStartingPlots.StratAuditResName(self, resId);
 	if resName == nil then
 		return;
 	end
@@ -477,10 +477,10 @@ function AssignStartingPlots.LekStratAuditRecordHorseIron(self, resId, qty, plot
 		pt = p:GetPlotType();
 	end
 	local pass = tostring(self._lek_strat_audit_context or "unknown_pass");
-	local sz = AssignStartingPlots.LekStratAuditClassifyStrategicSize(self, resId, qty, pass);
+	local sz = AssignStartingPlots.StratAuditClassifyStrategicSize(self, resId, qty, pass);
 	local dStart = -1;
 	if type(x) == "number" and type(y) == "number" then
-		local d = self:LekStratMinDistanceToAnyMajorStart(x, y);
+		local d = self:StratMinDistanceToAnyMajorStart(x, y);
 		if type(d) == "number" and d < 999999 then
 			dStart = d;
 		end
@@ -500,7 +500,7 @@ function AssignStartingPlots.LekStratAuditRecordHorseIron(self, resId, qty, plot
 	local t = self._lek_strat_audit.entries;
 	t[#t + 1] = ent;
 	if _lek_strat_audit_log_each_hit == true and #t <= 4000 then
-		LekMapgenPrintAndDiagFile("### LEK_STRAT_HIT runId=" .. tostring(_lek_run_id or "na")
+		MapgenPrintAndDiagFile("### STRAT_HIT runId=" .. tostring(_lek_run_id or "na")
 			.. " pass=" .. pass
 			.. " res=" .. resName
 			.. " qty=" .. tostring(qty)
@@ -511,7 +511,7 @@ function AssignStartingPlots.LekStratAuditRecordHorseIron(self, resId, qty, plot
 	end
 end
 
-function AssignStartingPlots.LekStratAuditClassifyPassBucket(pass)
+function AssignStartingPlots.StratAuditClassifyPassBucket(pass)
 	-- player = NormalizeStartLocation / BalanceAndAssign (per-start).
 	-- global = PlaceStrategicAndBonusResources biome/frequency passes + sea oil + CS extras.
 	-- rescan = post-process map wipe (labels collapsed; not separable).
@@ -536,7 +536,7 @@ function AssignStartingPlots.LekStratAuditClassifyPassBucket(pass)
 	return "other";
 end
 
-local function LekStratAuditEmptyCounts()
+local function StratAuditEmptyCounts()
 	return {
 		horse_major = 0, horse_small = 0,
 		iron_major = 0, iron_small = 0,
@@ -548,7 +548,7 @@ local function LekStratAuditEmptyCounts()
 	};
 end
 
-function AssignStartingPlots.LekStratAuditPrintSpacingForRes(self, stageTag, resName)
+function AssignStartingPlots.StratAuditPrintSpacingForRes(self, stageTag, resName)
 	-- Nearest-neighbor + close-pair counts for clump baseline (uranium primary use).
 	if not self._lek_strat_audit or not self._lek_strat_audit.entries then
 		return;
@@ -570,7 +570,7 @@ function AssignStartingPlots.LekStratAuditPrintSpacingForRes(self, stageTag, res
 		local best = 999999;
 		for j = 1, n do
 			if i ~= j then
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, pts[i].x, pts[i].y, pts[j].x, pts[j].y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, pts[i].x, pts[i].y, pts[j].x, pts[j].y);
 				if type(d) == "number" then
 					if d < best then
 						best = d;
@@ -598,7 +598,7 @@ function AssignStartingPlots.LekStratAuditPrintSpacingForRes(self, stageTag, res
 		end
 	end
 	local meanNN = (nnCount > 0) and (sumNN / nnCount) or -1;
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_OU_SPACING runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_OU_SPACING runId=" .. tostring(_lek_run_id or "na")
 		.. " stage=" .. tostring(stageTag or "na")
 		.. " res=" .. resName
 		.. " nodes=" .. tostring(n)
@@ -609,27 +609,27 @@ function AssignStartingPlots.LekStratAuditPrintSpacingForRes(self, stageTag, res
 		.. " pairs_dLe3=" .. tostring(pairsLe3));
 end
 
-function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
+function AssignStartingPlots:StratAuditPrintSummary(stageTag)
 	if (self.resource_setting or 0) ~= 5 or not self._lek_strat_audit or not self._lek_strat_audit.entries then
 		return;
 	end
 	local rid = tostring(_lek_run_id or "na");
-	local tot = LekStratAuditEmptyCounts();
+	local tot = StratAuditEmptyCounts();
 	local byPass = {};
 	local byBucket = {
-		player = LekStratAuditEmptyCounts(),
-		global = LekStratAuditEmptyCounts(),
-		rescan = LekStratAuditEmptyCounts(),
-		other = LekStratAuditEmptyCounts(),
+		player = StratAuditEmptyCounts(),
+		global = StratAuditEmptyCounts(),
+		rescan = StratAuditEmptyCounts(),
+		other = StratAuditEmptyCounts(),
 	};
 	local function bump(dst, key)
 		dst[key] = (dst[key] or 0) + 1;
 	end
 	for _, e in ipairs(self._lek_strat_audit.entries) do
 		local p = e.pass;
-		byPass[p] = byPass[p] or LekStratAuditEmptyCounts();
+		byPass[p] = byPass[p] or StratAuditEmptyCounts();
 		local b = byPass[p];
-		local bucket = AssignStartingPlots.LekStratAuditClassifyPassBucket(p);
+		local bucket = AssignStartingPlots.StratAuditClassifyPassBucket(p);
 		local bk = byBucket[bucket] or byBucket.other;
 		b.nodes = b.nodes + 1;
 		bk.nodes = bk.nodes + 1;
@@ -660,16 +660,16 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 		keys[#keys + 1] = k;
 	end
 	table.sort(keys);
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_SUMMARY runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
+	MapgenPrintAndDiagFile("### STRAT_SUMMARY runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
 		.. " resource_setting=5 entries=" .. tostring(#self._lek_strat_audit.entries));
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_TOTAL runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
+	MapgenPrintAndDiagFile("### STRAT_TOTAL runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
 		.. " horse_majorN=" .. tostring(tot.horse_major)
 		.. " horse_smallN=" .. tostring(tot.horse_small)
 		.. " iron_majorN=" .. tostring(tot.iron_major)
 		.. " iron_smallN=" .. tostring(tot.iron_small)
 		.. " horse_nodes=" .. tostring(tot.horse_major + tot.horse_small)
 		.. " iron_nodes=" .. tostring(tot.iron_major + tot.iron_small));
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_OU_TOTAL runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
+	MapgenPrintAndDiagFile("### STRAT_OU_TOTAL runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
 		.. " oil_majorN=" .. tostring(tot.oil_major)
 		.. " oil_smallN=" .. tostring(tot.oil_small)
 		.. " oil_seaN=" .. tostring(tot.oil_sea)
@@ -679,7 +679,7 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 		.. " uran_nodes=" .. tostring(tot.uran_major + tot.uran_small)
 		.. " oil_units=" .. tostring(self.amounts_of_resources_placed and (self.amounts_of_resources_placed[self.oil_ID + 1] or 0) or 0)
 		.. " uran_units=" .. tostring(self.amounts_of_resources_placed and (self.amounts_of_resources_placed[self.uranium_ID + 1] or 0) or 0));
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_CA_TOTAL runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
+	MapgenPrintAndDiagFile("### STRAT_CA_TOTAL runId=" .. rid .. " stage=" .. tostring(stageTag or "na")
 		.. " coal_majorN=" .. tostring(tot.coal_major)
 		.. " coal_smallN=" .. tostring(tot.coal_small)
 		.. " alum_majorN=" .. tostring(tot.alum_major)
@@ -691,7 +691,7 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 	for _, bucketName in ipairs({ "player", "global", "rescan", "other" }) do
 		local bk = byBucket[bucketName];
 		if bk.nodes > 0 then
-			LekMapgenPrintAndDiagFile("### LEK_STRAT_BUCKET runId=" .. rid
+			MapgenPrintAndDiagFile("### STRAT_BUCKET runId=" .. rid
 				.. " stage=" .. tostring(stageTag or "na")
 				.. " bucket=" .. bucketName
 				.. " horse_majorN=" .. tostring(bk.horse_major)
@@ -701,7 +701,7 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 				.. " nodes=" .. tostring(bk.nodes));
 			local ouNodes = bk.oil_major + bk.oil_small + bk.oil_sea + bk.uran_major + bk.uran_small;
 			if ouNodes > 0 then
-				LekMapgenPrintAndDiagFile("### LEK_STRAT_OU_BUCKET runId=" .. rid
+				MapgenPrintAndDiagFile("### STRAT_OU_BUCKET runId=" .. rid
 					.. " stage=" .. tostring(stageTag or "na")
 					.. " bucket=" .. bucketName
 					.. " oil_majorN=" .. tostring(bk.oil_major)
@@ -713,7 +713,7 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 			end
 			local caNodes = bk.coal_major + bk.coal_small + bk.alum_major + bk.alum_small;
 			if caNodes > 0 then
-				LekMapgenPrintAndDiagFile("### LEK_STRAT_CA_BUCKET runId=" .. rid
+				MapgenPrintAndDiagFile("### STRAT_CA_BUCKET runId=" .. rid
 					.. " stage=" .. tostring(stageTag or "na")
 					.. " bucket=" .. bucketName
 					.. " coal_majorN=" .. tostring(bk.coal_major)
@@ -724,13 +724,13 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 			end
 		end
 	end
-	AssignStartingPlots.LekStratAuditPrintSpacingForRes(self, stageTag, "uranium");
-	AssignStartingPlots.LekStratAuditPrintSpacingForRes(self, stageTag, "oil");
+	AssignStartingPlots.StratAuditPrintSpacingForRes(self, stageTag, "uranium");
+	AssignStartingPlots.StratAuditPrintSpacingForRes(self, stageTag, "oil");
 	for _, k in ipairs(keys) do
 		local b = byPass[k];
-		LekMapgenPrintAndDiagFile("### LEK_STRAT_PHASE runId=" .. rid
+		MapgenPrintAndDiagFile("### STRAT_PHASE runId=" .. rid
 			.. " pass=" .. k
-			.. " bucket=" .. AssignStartingPlots.LekStratAuditClassifyPassBucket(k)
+			.. " bucket=" .. AssignStartingPlots.StratAuditClassifyPassBucket(k)
 			.. " horse_majorN=" .. tostring(b.horse_major)
 			.. " horse_smallN=" .. tostring(b.horse_small)
 			.. " iron_majorN=" .. tostring(b.iron_major)
@@ -747,13 +747,13 @@ function AssignStartingPlots:LekStratAuditPrintSummary(stageTag)
 	end
 end
 
-function AssignStartingPlots:LekStratMinDistanceToAnyMajorStart(x, y)
+function AssignStartingPlots:StratMinDistanceToAnyMajorStart(x, y)
 	local best = 999999;
 	local n = self.iNumCivs or 0;
 	for r = 1, n do
 		local sp = self.startingPlots[r];
 		if sp and type(sp[1]) == "number" and type(sp[2]) == "number" then
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sp[1], sp[2], x, y);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sp[1], sp[2], x, y);
 			if type(d) == "number" and d < best then
 				best = d;
 			end
@@ -762,7 +762,7 @@ function AssignStartingPlots:LekStratMinDistanceToAnyMajorStart(x, y)
 	return best;
 end
 
-function AssignStartingPlots:LekStratDecrementPlacedAmounts(resId, qty)
+function AssignStartingPlots:StratDecrementPlacedAmounts(resId, qty)
 	if not self.amounts_of_resources_placed or type(resId) ~= "number" or type(qty) ~= "number" then
 		return;
 	end
@@ -770,7 +770,7 @@ function AssignStartingPlots:LekStratDecrementPlacedAmounts(resId, qty)
 	self.amounts_of_resources_placed[i] = math.max(0, (self.amounts_of_resources_placed[i] or 0) - qty);
 end
 
-function AssignStartingPlots:LekStratTrimNonBalanceMajorHorseIron(maxExtraPerType)
+function AssignStartingPlots:StratTrimNonBalanceMajorHorseIron(maxExtraPerType)
 	if maxExtraPerType == nil then
 		maxExtraPerType = 4;
 	end
@@ -780,7 +780,7 @@ function AssignStartingPlots:LekStratTrimNonBalanceMajorHorseIron(maxExtraPerTyp
 	local function trimOneKind(resName, resId)
 		local byKey = {};
 		for _, e in ipairs(self._lek_strat_audit.entries) do
-			if e.res == resName and e.sz == "major" and not LekStratIsBalanceAuditPass(e.pass)
+			if e.res == resName and e.sz == "major" and not StratIsBalanceAuditPass(e.pass)
 				and type(e.x) == "number" and type(e.y) == "number" then
 				local key = tostring(e.x) .. "_" .. tostring(e.y);
 				byKey[key] = { x = e.x, y = e.y, resId = resId };
@@ -788,7 +788,7 @@ function AssignStartingPlots:LekStratTrimNonBalanceMajorHorseIron(maxExtraPerTyp
 		end
 		local list = {};
 		for _, row in pairs(byKey) do
-			row.d = self:LekStratMinDistanceToAnyMajorStart(row.x, row.y);
+			row.d = self:StratMinDistanceToAnyMajorStart(row.x, row.y);
 			list[#list + 1] = row;
 		end
 		if #list <= maxExtraPerType then
@@ -803,10 +803,10 @@ function AssignStartingPlots:LekStratTrimNonBalanceMajorHorseIron(maxExtraPerTyp
 			if plot and plot:GetResourceType(-1) == row.resId and plot.GetNumResource then
 				local q = plot:GetNumResource();
 				if type(q) == "number" then
-					local sz = AssignStartingPlots.LekStratAuditClassifyHorseIronSize(self, row.resId, q);
+					local sz = AssignStartingPlots.StratAuditClassifyHorseIronSize(self, row.resId, q);
 					if sz == "major" then
 						plot:SetResourceType(-1);
-						self:LekStratDecrementPlacedAmounts(row.resId, q);
+						self:StratDecrementPlacedAmounts(row.resId, q);
 					end
 				end
 			end
@@ -816,7 +816,7 @@ function AssignStartingPlots:LekStratTrimNonBalanceMajorHorseIron(maxExtraPerTyp
 	trimOneKind("iron", self.iron_ID);
 end
 
-function AssignStartingPlots:LekStratStripSmallIronOnHillsFromMap()
+function AssignStartingPlots:StratStripSmallIronOnHillsFromMap()
 	-- Legacy hygiene. Unused when placers enforce flat-only small iron (extras + RS5 small_strat).
 	local iW, iH = Map.GetGridSize();
 	for y = 0, iH - 1 do
@@ -826,16 +826,16 @@ function AssignStartingPlots:LekStratStripSmallIronOnHillsFromMap()
 				local q = plot:GetNumResource();
 				if type(q) == "number" and q < 5 then
 					plot:SetResourceType(-1);
-					self:LekStratDecrementPlacedAmounts(self.iron_ID, q);
+					self:StratDecrementPlacedAmounts(self.iron_ID, q);
 				end
 			end
 		end
 	end
 end
 
-function AssignStartingPlots.LekStratAuditRescanHorseIronFromMap(self, passLabel)
+function AssignStartingPlots.StratAuditRescanHorseIronFromMap(self, passLabel)
 	-- Name historical; rescans horse/iron/oil/uranium/coal/aluminum.
-	if not AssignStartingPlots.LekStratAuditEnsure(self) then
+	if not AssignStartingPlots.StratAuditEnsure(self) then
 		return;
 	end
 	self._lek_strat_audit.entries = {};
@@ -852,20 +852,20 @@ function AssignStartingPlots.LekStratAuditRescanHorseIronFromMap(self, passLabel
 					qty = 0;
 				end
 				self._lek_strat_audit_context = passLabel or "map_scan";
-				AssignStartingPlots.LekStratAuditRecordHorseIron(self, rt, qty, plot, x, y);
+				AssignStartingPlots.StratAuditRecordHorseIron(self, rt, qty, plot, x, y);
 			end
 		end
 	end
 	self._lek_strat_audit_context = nil;
 end
 
-function AssignStartingPlots:LekStratSmallAluminumQty()
+function AssignStartingPlots:StratSmallAluminumQty()
 	-- GetSmallStrategicResourceQuantityValues returns uranium, horse, oil, iron, coal, aluminum (see its comment)
 	local v = { self:GetSmallStrategicResourceQuantityValues() };
 	return v[6] or 3;
 end
 
-function AssignStartingPlots:LekStratTrimFarAluminum()
+function AssignStartingPlots:StratTrimFarAluminum()
 	-- Removes random aluminum deposits more than 7 tiles from every capital until as many units are gone as the
 	-- second capital deposits added (rounding up to whole deposits).
 	local toRemove = self._lek_alum_band_units or 0;
@@ -878,7 +878,7 @@ function AssignStartingPlots:LekStratTrimFarAluminum()
 		for x = 0, iW - 1 do
 			local plot = Map.GetPlot(x, y);
 			if plot:GetResourceType(-1) == self.aluminum_ID and plot.GetNumResource
-				and self:LekStratMinDistanceToAnyMajorStart(x, y) > 7 then
+				and self:StratMinDistanceToAnyMajorStart(x, y) > 7 then
 				cands[#cands + 1] = { x = x, y = y };
 			end
 		end
@@ -890,39 +890,39 @@ function AssignStartingPlots:LekStratTrimFarAluminum()
 		local plot = Map.GetPlot(c.x, c.y);
 		local q = plot:GetNumResource();
 		plot:SetResourceType(-1);
-		self:LekStratDecrementPlacedAmounts(self.aluminum_ID, q);
+		self:StratDecrementPlacedAmounts(self.aluminum_ID, q);
 		removed = removed + (type(q) == "number" and q or 0);
 	end
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_ALUM_TRIM runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_ALUM_TRIM runId=" .. tostring(_lek_run_id or "na")
 		.. " added=" .. tostring(toRemove) .. " removed=" .. tostring(removed));
 	self._lek_alum_band_units = 0;
 end
 
-function AssignStartingPlots:LekStratPostProcessForResourceSettingFive()
+function AssignStartingPlots:StratPostProcessForResourceSettingFive()
 	-- Volume = freqs only (no trim). Small iron flat = place-time (extras + small_strat); no strip.
-	self:LekStratTrimFarAluminum();
-	AssignStartingPlots.LekStratAuditReset(self);
-	AssignStartingPlots.LekStratAuditRescanHorseIronFromMap(self, "final_map_after_rs5_tune");
+	self:StratTrimFarAluminum();
+	AssignStartingPlots.StratAuditReset(self);
+	AssignStartingPlots.StratAuditRescanHorseIronFromMap(self, "final_map_after_rs5_tune");
 end
 
 -- TEST ONLY (see Lekmap_PangaeaPipeline.lua `_lek_strat_extra_balance_smalls`).
 -- After OG AddStrategicBalanceResources majors: place 1 small iron + 1 small horse in r4-5
 -- and again in r6-7. Horse uses OG flat primary; small iron uses flat-only (not OG hills primary).
-function AssignStartingPlots.LekStratExtraBalanceSmallsEnabled()
+function AssignStartingPlots.StratExtraBalanceSmallsEnabled()
 	return _lek_strat_extra_balance_smalls == true;
 end
 
 -- TEST ONLY (see Lekmap_PangaeaPipeline.lua `_lek_strat_skip_global_horse_iron`).
-function AssignStartingPlots.LekStratSkipGlobalHorseIronEnabled()
+function AssignStartingPlots.StratSkipGlobalHorseIronEnabled()
 	return _lek_strat_skip_global_horse_iron == true;
 end
 
 -- RS5 oil/uranium balance recipe: band guarantees (see `_lek_strat_ou_bands`).
-function AssignStartingPlots.LekStratOuBandsEnabled()
+function AssignStartingPlots.StratOuBandsEnabled()
 	return _lek_strat_ou_bands == true;
 end
 
-function AssignStartingPlots:LekStratBuildHorseIronListsForRingBand(x, y, dMin, dMax, ironFlatOnly)
+function AssignStartingPlots:StratBuildHorseIronListsForRingBand(x, y, dMin, dMax, ironFlatOnly)
 	-- Horse: OG balance-style flat primary. Iron: OG hills primary unless ironFlatOnly (extra smalls).
 	-- Primary when ripple_radius < dMax; fallback on outer ring of the band (+ flat iron fallbacks when not flat-only).
 	local iW, iH = Map.GetGridSize();
@@ -1019,7 +1019,7 @@ function AssignStartingPlots:LekStratBuildHorseIronListsForRingBand(x, y, dMin, 
 	return iron_list, iron_fallback, horse_list, horse_fallback;
 end
 
-function AssignStartingPlots:LekStratPlaceOneWithPrimaryFallback(resId, qty, primary_list, fallback_list, auditLabel, impact_table_number, min_radius, max_radius)
+function AssignStartingPlots:StratPlaceOneWithPrimaryFallback(resId, qty, primary_list, fallback_list, auditLabel, impact_table_number, min_radius, max_radius)
 	-- Optional strategic/luxury/… impact: impact_table_number (-1 ignore), min/max radius.
 	local impactTbl = impact_table_number;
 	if impactTbl == nil then
@@ -1028,7 +1028,7 @@ function AssignStartingPlots:LekStratPlaceOneWithPrimaryFallback(resId, qty, pri
 	local minR = min_radius or 0;
 	local maxR = max_radius or 0;
 	local prevCtx = self._lek_strat_audit_context;
-	local resName = AssignStartingPlots.LekStratAuditResName(self, resId) or ("id" .. tostring(resId));
+	local resName = AssignStartingPlots.StratAuditResName(self, resId) or ("id" .. tostring(resId));
 	local pN = table.maxn(primary_list or {});
 	local fN = table.maxn(fallback_list or {});
 	local listUsed = "none";
@@ -1053,7 +1053,7 @@ function AssignStartingPlots:LekStratPlaceOneWithPrimaryFallback(resId, qty, pri
 			listUsed = "fallback";
 		end
 	end
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_PLACE runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_PLACE runId=" .. tostring(_lek_run_id or "na")
 		.. " label=" .. tostring(auditLabel)
 		.. " res=" .. resName
 		.. " qty=" .. tostring(qty)
@@ -1065,14 +1065,14 @@ function AssignStartingPlots:LekStratPlaceOneWithPrimaryFallback(resId, qty, pri
 	return placed;
 end
 
-function AssignStartingPlots:LekStratPlaceExtraBalanceSmallsForRegion(region_number)
+function AssignStartingPlots:StratPlaceExtraBalanceSmallsForRegion(region_number)
 	local start_point_data = self.startingPlots[region_number];
 	if start_point_data == nil then
 		return;
 	end
 	local x, y = start_point_data[1], start_point_data[2];
 	local _, horse_small, _, iron_small = self:GetSmallStrategicResourceQuantityValues();
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_EXTRA_SMALLS region_begin runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_EXTRA_SMALLS region_begin runId=" .. tostring(_lek_run_id or "na")
 		.. " region=" .. tostring(region_number)
 		.. " startX=" .. tostring(x) .. " startY=" .. tostring(y)
 		.. " iron_small_qty=" .. tostring(iron_small)
@@ -1082,31 +1082,31 @@ function AssignStartingPlots:LekStratPlaceExtraBalanceSmallsForRegion(region_num
 	for _, band in ipairs(bands) do
 		local dMin, dMax, tag = band[1], band[2], band[3];
 		local iron_list, iron_fallback, horse_list, horse_fallback =
-			self:LekStratBuildHorseIronListsForRingBand(x, y, dMin, dMax, true);
-		LekMapgenPrintAndDiagFile("### LEK_STRAT_EXTRA_SMALLS band_lists runId=" .. tostring(_lek_run_id or "na")
+			self:StratBuildHorseIronListsForRingBand(x, y, dMin, dMax, true);
+		MapgenPrintAndDiagFile("### STRAT_EXTRA_SMALLS band_lists runId=" .. tostring(_lek_run_id or "na")
 			.. " region=" .. tostring(region_number) .. " band=" .. tag
 			.. " iron_primaryN=" .. tostring(table.maxn(iron_list))
 			.. " iron_fallbackN=" .. tostring(table.maxn(iron_fallback))
 			.. " horse_primaryN=" .. tostring(table.maxn(horse_list))
 			.. " horse_fallbackN=" .. tostring(table.maxn(horse_fallback)));
 		-- 2026-10-23 (user): no small iron at 4-5 tiles, only at 6-7
-		if dMin >= 6 and self:LekStratPlaceOneWithPrimaryFallback(
+		if dMin >= 6 and self:StratPlaceOneWithPrimaryFallback(
 			self.iron_ID, iron_small, iron_list, iron_fallback,
 			"extra_small:" .. tag .. "_iron:region=" .. tostring(region_number)) then
 			okN = okN + 1;
 		end
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.horse_ID, horse_small, horse_list, horse_fallback,
 			"extra_small:" .. tag .. "_horse:region=" .. tostring(region_number)) then
 			okN = okN + 1;
 		end
 	end
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_EXTRA_SMALLS region_done runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_EXTRA_SMALLS region_done runId=" .. tostring(_lek_run_id or "na")
 		.. " region=" .. tostring(region_number)
 		.. " placed=" .. tostring(okN) .. "/3");
 end
 
-function AssignStartingPlots:LekStratBuildOilListsForRingBand(x, y, dMin, dMax)
+function AssignStartingPlots:StratBuildOilListsForRingBand(x, y, dMin, dMax)
 	-- Primary = OG oil_list terrain (desert/tundra/snow/marsh). Fallback = plains/grass/forest/jungle/flood.
 	local iW, iH = Map.GetGridSize();
 	local wrapX = Map:IsWrapX();
@@ -1176,7 +1176,7 @@ function AssignStartingPlots:LekStratBuildOilListsForRingBand(x, y, dMin, dMax)
 	return oil_list, oil_fallback;
 end
 
-function AssignStartingPlots:LekStratBuildAlumListsForRingBand(x, y, dMin, dMax)
+function AssignStartingPlots:StratBuildAlumListsForRingBand(x, y, dMin, dMax)
 	-- Primary = hills and flat featureless land (not desert) and marsh inside the band; fallback = outer ring,
 	-- desert, forest, jungle, flood plains.
 	local iW, iH = Map.GetGridSize();
@@ -1248,7 +1248,7 @@ function AssignStartingPlots:LekStratBuildAlumListsForRingBand(x, y, dMin, dMax)
 	return alum_list, alum_fallback;
 end
 
-function AssignStartingPlots:LekStratBuildUranListsForRingBand(x, y, dMin, dMax)
+function AssignStartingPlots:StratBuildUranListsForRingBand(x, y, dMin, dMax)
 	-- Primary: marsh/jungle/forest + tundra/desert/snow land. Fallback: grass/plains + hills land.
 	local iW, iH = Map.GetGridSize();
 	local wrapX = Map:IsWrapX();
@@ -1315,14 +1315,14 @@ function AssignStartingPlots:LekStratBuildUranListsForRingBand(x, y, dMin, dMax)
 	return uran_list, uran_fallback;
 end
 
-function AssignStartingPlots:LekStratPickMajorOrMinorQty(majorQty, minorQty)
+function AssignStartingPlots:StratPickMajorOrMinorQty(majorQty, minorQty)
 	if Map.Rand(2, "LekStrat OU major/minor coin - Lua") == 0 then
 		return majorQty, "major";
 	end
 	return minorQty, "small";
 end
 
-function AssignStartingPlots:LekStratPlaceOuBandsForRegion(region_number)
+function AssignStartingPlots:StratPlaceOuBandsForRegion(region_number)
 	local start_point_data = self.startingPlots[region_number];
 	if start_point_data == nil then
 		return;
@@ -1330,7 +1330,7 @@ function AssignStartingPlots:LekStratPlaceOuBandsForRegion(region_number)
 	local x, y = start_point_data[1], start_point_data[2];
 	local uran_major, horse_major, oil_major, iron_major = self:GetMajorStrategicResourceQuantityValues();
 	local uran_small, horse_small, oil_small, iron_small = self:GetSmallStrategicResourceQuantityValues();
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_OU_BANDS region_begin runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_OU_BANDS region_begin runId=" .. tostring(_lek_run_id or "na")
 		.. " region=" .. tostring(region_number)
 		.. " startX=" .. tostring(x) .. " startY=" .. tostring(y)
 		.. " oil_major_qty=" .. tostring(oil_major) .. " oil_small_qty=" .. tostring(oil_small)
@@ -1339,26 +1339,26 @@ function AssignStartingPlots:LekStratPlaceOuBandsForRegion(region_number)
 	local oilOk, uranOk = 0, 0;
 	-- Oil: 1 major r1-3; 1 major/minor r4-5; 1 major/minor r6-7.
 	do
-		local oil_list, oil_fallback = self:LekStratBuildOilListsForRingBand(x, y, 1, 3);
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		local oil_list, oil_fallback = self:StratBuildOilListsForRingBand(x, y, 1, 3);
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.oil_ID, oil_major, oil_list, oil_fallback,
 			"guaranteed_band:oil_r1-3_major:region=" .. tostring(region_number)) then
 			oilOk = oilOk + 1;
 		end
 	end
 	do
-		local qty, szTag = self:LekStratPickMajorOrMinorQty(oil_major, oil_small);
-		local oil_list, oil_fallback = self:LekStratBuildOilListsForRingBand(x, y, 4, 5);
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		local qty, szTag = self:StratPickMajorOrMinorQty(oil_major, oil_small);
+		local oil_list, oil_fallback = self:StratBuildOilListsForRingBand(x, y, 4, 5);
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.oil_ID, qty, oil_list, oil_fallback,
 			"guaranteed_band:oil_r4-5_" .. szTag .. ":region=" .. tostring(region_number)) then
 			oilOk = oilOk + 1;
 		end
 	end
 	do
-		local qty, szTag = self:LekStratPickMajorOrMinorQty(oil_major, oil_small);
-		local oil_list, oil_fallback = self:LekStratBuildOilListsForRingBand(x, y, 6, 7);
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		local qty, szTag = self:StratPickMajorOrMinorQty(oil_major, oil_small);
+		local oil_list, oil_fallback = self:StratBuildOilListsForRingBand(x, y, 6, 7);
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.oil_ID, qty, oil_list, oil_fallback,
 			"guaranteed_band:oil_r6-7_" .. szTag .. ":region=" .. tostring(region_number)) then
 			oilOk = oilOk + 1;
@@ -1369,9 +1369,9 @@ function AssignStartingPlots:LekStratPlaceOuBandsForRegion(region_number)
 	-- Uranium-only impact layer (9) so deadzone does not block coal/alum/other strategics.
 	local uran_band_impact_min, uran_band_impact_max = 4, 6;
 	do
-		local qty, szTag = self:LekStratPickMajorOrMinorQty(uran_major, uran_small);
-		local uran_list, uran_fallback = self:LekStratBuildUranListsForRingBand(x, y, 3, 5);
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		local qty, szTag = self:StratPickMajorOrMinorQty(uran_major, uran_small);
+		local uran_list, uran_fallback = self:StratBuildUranListsForRingBand(x, y, 3, 5);
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.uranium_ID, qty, uran_list, uran_fallback,
 			"guaranteed_band:uran_r3-5_" .. szTag .. ":region=" .. tostring(region_number),
 			9, uran_band_impact_min, uran_band_impact_max) then
@@ -1380,8 +1380,8 @@ function AssignStartingPlots:LekStratPlaceOuBandsForRegion(region_number)
 	end
 	do
 		local uran_band_qty = 1;
-		local uran_list, uran_fallback = self:LekStratBuildUranListsForRingBand(x, y, 6, 8);
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		local uran_list, uran_fallback = self:StratBuildUranListsForRingBand(x, y, 6, 8);
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.uranium_ID, uran_band_qty, uran_list, uran_fallback,
 			"guaranteed_band:uran_r6-8_qty1:region=" .. tostring(region_number),
 			9, uran_band_impact_min, uran_band_impact_max) then
@@ -1390,20 +1390,20 @@ function AssignStartingPlots:LekStratPlaceOuBandsForRegion(region_number)
 	end
 
 	-- Aluminum (2026-10-23, user): a second deposit at 5-7 tiles, major or minor (even chance). The same amount
-	-- is taken off far-away aluminum afterwards (LekStratTrimFarAluminum), so the map total stays the same.
+	-- is taken off far-away aluminum afterwards (StratTrimFarAluminum), so the map total stays the same.
 	do
 		local _, _, _, _, _, alum_major = self:GetMajorStrategicResourceQuantityValues();
-		local alum_small = self:LekStratSmallAluminumQty();
-		local qty, szTag = self:LekStratPickMajorOrMinorQty(alum_major, alum_small);
-		local alum_list, alum_fallback = self:LekStratBuildAlumListsForRingBand(x, y, 5, 7);
-		if self:LekStratPlaceOneWithPrimaryFallback(
+		local alum_small = self:StratSmallAluminumQty();
+		local qty, szTag = self:StratPickMajorOrMinorQty(alum_major, alum_small);
+		local alum_list, alum_fallback = self:StratBuildAlumListsForRingBand(x, y, 5, 7);
+		if self:StratPlaceOneWithPrimaryFallback(
 			self.aluminum_ID, qty, alum_list, alum_fallback,
 			"guaranteed_band:alum_r5-7_" .. szTag .. ":region=" .. tostring(region_number)) then
 			self._lek_alum_band_units = (self._lek_alum_band_units or 0) + qty;
 		end
 	end
 
-	LekMapgenPrintAndDiagFile("### LEK_STRAT_OU_BANDS region_done runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### STRAT_OU_BANDS region_done runId=" .. tostring(_lek_run_id or "na")
 		.. " region=" .. tostring(region_number)
 		.. " oil_placed=" .. tostring(oilOk) .. "/3"
 		.. " uran_placed=" .. tostring(uranOk) .. "/2");
@@ -1441,8 +1441,8 @@ function NWCustomPlacement(x, y, row_number, method_number) end
 -- Lekmap naming (capital / rings near start): regional luxury bundle and
 -- second-lux cascade are luxuries only. Strategics (iron, horses, …) use
 -- other passes and are not part of the "capital goodies" counter. Capital
--- goodies = fish plus LekResourceIsBonus tiles (wheat, sheep, stone, …) in
--- LekCountCapitalGoodiesBudgetNearStart; coastal fish uses goodies_cap=3 for
+-- goodies = fish plus ResourceIsBonus tiles (wheat, sheep, stone, …) in
+-- CountCapitalGoodiesBudgetNearStart; coastal fish uses goodies_cap=3 for
 -- that combined budget. AttemptToPlaceBonusResourceAtPlot uses a separate
 -- per-call maxCapitalGoodiesLeft counter for legacy ring placement.
 
@@ -1508,22 +1508,22 @@ function AssignStartingPlots.Create()
 		ApplyHexAdjustment = AssignStartingPlots.ApplyHexAdjustment,
 		GenerateRegions = AssignStartingPlots.GenerateRegions,
 		ChooseLocations = AssignStartingPlots.ChooseLocations,
-		LekGlobalSixChooseLocations = AssignStartingPlots.LekGlobalSixChooseLocations,
-		LekGlobalSix_ForceApplyExpectedPlayerStarts = AssignStartingPlots.LekGlobalSix_ForceApplyExpectedPlayerStarts,
-		LekGlobalSix_LogForceBiasAssignmentAudit = AssignStartingPlots.LekGlobalSix_LogForceBiasAssignmentAudit,
-		LekGlobalSix_OK_RunAll = AssignStartingPlots.LekGlobalSix_OK_RunAll,
-		LekGlobalSix_GatherRawFindStartStyleCandidateIndices = AssignStartingPlots.LekGlobalSix_GatherRawFindStartStyleCandidateIndices,
-		LekGlobalSix_GatherTupleStyleCandidateIndices = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices,
-		LekGlobalSix_CountRawFindStartStyleCandidates = AssignStartingPlots.LekGlobalSix_CountRawFindStartStyleCandidates,
-		LekGlobalSix_CountEvaluateMeetsMinInRawPool = AssignStartingPlots.LekGlobalSix_CountEvaluateMeetsMinInRawPool,
-		LekGlobalSix_ApplyDistanceRipplesForStartOnly = AssignStartingPlots.LekGlobalSix_ApplyDistanceRipplesForStartOnly,
-		LekGlobalSix_LogRippleOrderedSampleDryRun = AssignStartingPlots.LekGlobalSix_LogRippleOrderedSampleDryRun,
-		LekGlobalSix_RunTupleSearch = AssignStartingPlots.LekGlobalSix_RunTupleSearch,
-		LekGlobalSix_OK_LogDiagnostics = AssignStartingPlots.LekGlobalSix_OK_LogDiagnostics,
+		GlobalSixChooseLocations = AssignStartingPlots.GlobalSixChooseLocations,
+		GlobalSix_ForceApplyExpectedPlayerStarts = AssignStartingPlots.GlobalSix_ForceApplyExpectedPlayerStarts,
+		GlobalSix_LogForceBiasAssignmentAudit = AssignStartingPlots.GlobalSix_LogForceBiasAssignmentAudit,
+		GlobalSix_OK_RunAll = AssignStartingPlots.GlobalSix_OK_RunAll,
+		GlobalSix_GatherRawFindStartStyleCandidateIndices = AssignStartingPlots.GlobalSix_GatherRawFindStartStyleCandidateIndices,
+		GlobalSix_GatherTupleStyleCandidateIndices = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices,
+		GlobalSix_CountRawFindStartStyleCandidates = AssignStartingPlots.GlobalSix_CountRawFindStartStyleCandidates,
+		GlobalSix_CountEvaluateMeetsMinInRawPool = AssignStartingPlots.GlobalSix_CountEvaluateMeetsMinInRawPool,
+		GlobalSix_ApplyDistanceRipplesForStartOnly = AssignStartingPlots.GlobalSix_ApplyDistanceRipplesForStartOnly,
+		GlobalSix_LogRippleOrderedSampleDryRun = AssignStartingPlots.GlobalSix_LogRippleOrderedSampleDryRun,
+		GlobalSix_RunTupleSearch = AssignStartingPlots.GlobalSix_RunTupleSearch,
+		GlobalSix_OK_LogDiagnostics = AssignStartingPlots.GlobalSix_OK_LogDiagnostics,
 		BalanceAndAssign = AssignStartingPlots.BalanceAndAssign,
 		PlaceNaturalWonders = AssignStartingPlots.PlaceNaturalWonders,
 		PlaceResourcesAndCityStates = AssignStartingPlots.PlaceResourcesAndCityStates,
-		LekTestCopperOnAllWater = AssignStartingPlots.LekTestCopperOnAllWater,
+		TestCopperOnAllWater = AssignStartingPlots.TestCopperOnAllWater,
 		
 		-- Generate Regions member methods
 		MeasureStartPlacementFertilityOfPlot = AssignStartingPlots.MeasureStartPlacementFertilityOfPlot,
@@ -1545,9 +1545,9 @@ function AssignStartingPlots.Create()
 		FindStart = AssignStartingPlots.FindStart,
 		FindCoastalStart = AssignStartingPlots.FindCoastalStart,
 		FindStartWithoutRegardToAreaID = AssignStartingPlots.FindStartWithoutRegardToAreaID,
-		LekMinNearestAmongSix = AssignStartingPlots.LekMinNearestAmongSix,
-		LekRunOneStartPlacementPass = AssignStartingPlots.LekRunOneStartPlacementPass,
-		LekVirtualSixInlandOceanUndesirable = AssignStartingPlots.LekVirtualSixInlandOceanUndesirable,
+		MinNearestAmongSix = AssignStartingPlots.MinNearestAmongSix,
+		RunOneStartPlacementPass = AssignStartingPlots.RunOneStartPlacementPass,
+		VirtualSixInlandOceanUndesirable = AssignStartingPlots.VirtualSixInlandOceanUndesirable,
 
 		-- Balance and Assign member methods
 		AttemptToPlaceBonusResourceAtPlot = AssignStartingPlots.AttemptToPlaceBonusResourceAtPlot,
@@ -1556,11 +1556,11 @@ function AssignStartingPlots.Create()
 		FindFallbackForUnmatchedRegionPriority = AssignStartingPlots.FindFallbackForUnmatchedRegionPriority,
 		AddStrategicBalanceResources = AssignStartingPlots.AddStrategicBalanceResources,
 		AttemptToPlaceStoneAtGrassPlot = AssignStartingPlots.AttemptToPlaceStoneAtGrassPlot,
-		LekTryPlaceStoneOnRingPrefHills = AssignStartingPlots.LekTryPlaceStoneOnRingPrefHills,
-		LekTryStripOneStoneFromRing2NearStart = AssignStartingPlots.LekTryStripOneStoneFromRing2NearStart,
-		LekTryStripOneBonusFromRingsNearStart = AssignStartingPlots.LekTryStripOneBonusFromRingsNearStart,
+		TryPlaceStoneOnRingPrefHills = AssignStartingPlots.TryPlaceStoneOnRingPrefHills,
+		TryStripOneStoneFromRing2NearStart = AssignStartingPlots.TryStripOneStoneFromRing2NearStart,
+		TryStripOneBonusFromRingsNearStart = AssignStartingPlots.TryStripOneBonusFromRingsNearStart,
 		NormalizeStartLocation = AssignStartingPlots.NormalizeStartLocation,
-		LekApplyStartRingsHillMountainPolicy = AssignStartingPlots.LekApplyStartRingsHillMountainPolicy,
+		ApplyStartRingsHillMountainPolicy = AssignStartingPlots.ApplyStartRingsHillMountainPolicy,
 		NormalizeTeamLocations = AssignStartingPlots.NormalizeTeamLocations,
 		
 		-- Natural Wonders member methods
@@ -1578,8 +1578,8 @@ function AssignStartingPlots.Create()
 		PlaceCityState = AssignStartingPlots.PlaceCityState,
 		PlaceCityStateInRegion = AssignStartingPlots.PlaceCityStateInRegion,
 		PlaceCityStates = AssignStartingPlots.PlaceCityStates,
-		LekIsSpecialCityState = AssignStartingPlots.LekIsSpecialCityState,
-		LekPlaceSpecialCityStates = AssignStartingPlots.LekPlaceSpecialCityStates,	-- Dependent on AssignLuxuryRoles being executed first, so beware.
+		IsSpecialCityState = AssignStartingPlots.IsSpecialCityState,
+		PlaceSpecialCityStates = AssignStartingPlots.PlaceSpecialCityStates,	-- Dependent on AssignLuxuryRoles being executed first, so beware.
 		NormalizeCityState = AssignStartingPlots.NormalizeCityState,
 		NormalizeCityStateLocations = AssignStartingPlots.NormalizeCityStateLocations, -- Dependent on PlaceLuxuries being executed first.
 
@@ -1593,50 +1593,50 @@ function AssignStartingPlots.Create()
 		PlaceSpecificNumberOfResources = AssignStartingPlots.PlaceSpecificNumberOfResources,
 		IdentifyRegionsOfThisType = AssignStartingPlots.IdentifyRegionsOfThisType,
 		SortRegionsByType = AssignStartingPlots.SortRegionsByType,
-		LekIsSeaLuxuryResourceId = AssignStartingPlots.LekIsSeaLuxuryResourceId,
-		LekResourceIsLuxury = AssignStartingPlots.LekResourceIsLuxury,
-		LekResourceIsBonus = AssignStartingPlots.LekResourceIsBonus,
-		LekCollectFishPlotIndicesNearStart = AssignStartingPlots.LekCollectFishPlotIndicesNearStart,
-		LekPlaceFishNearStart = AssignStartingPlots.LekPlaceFishNearStart,
-		LekCountCapitalGoodiesBudgetNearStart = AssignStartingPlots.LekCountCapitalGoodiesBudgetNearStart,
-		LekCountGranaryBudgetNearStart = AssignStartingPlots.LekCountCapitalGoodiesBudgetNearStart,
-		LekSortPlotIndicesMainlandFirst = AssignStartingPlots.LekSortPlotIndicesMainlandFirst,
-		LekCountWorkableLandTilesInRadiusFromXY = AssignStartingPlots.LekCountWorkableLandTilesInRadiusFromXY,
-		LekCoastalRegionalTilePassesWorkableLandRule = AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule,
-		LekIsPlotWithinDistanceOfAnyCityState = AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState,
-		LekVisitPlotsHexRingsFromCenter = AssignStartingPlots.LekVisitPlotsHexRingsFromCenter,
-		LekCountLuxuriesNearCapital = AssignStartingPlots.LekCountLuxuriesNearCapital,
-		LekPlotXYInRegionRectangle = AssignStartingPlots.LekPlotXYInRegionRectangle,
-		LekSyncStartingPlotsFromMajorPlayersByRegionRect = AssignStartingPlots.LekSyncStartingPlotsFromMajorPlayersByRegionRect,
-		LekStripLuxuryResourcesNearStart = AssignStartingPlots.LekStripLuxuryResourcesNearStart,
-		LekCountLandLuxuriesNearCapital = AssignStartingPlots.LekCountLandLuxuriesNearCapital,
-		LekPlaceFishForCoastalLuxPackage = AssignStartingPlots.LekPlaceFishForCoastalLuxPackage,
-		LekSanitizeFishNearMajorLakeCells = AssignStartingPlots.LekSanitizeFishNearMajorLakeCells,
-		LekSanitizeSeaLuxuriesOnLakeTiles = AssignStartingPlots.LekSanitizeSeaLuxuriesOnLakeTiles,
-		LekCascadePlaceSecondLuxAtStart = AssignStartingPlots.LekCascadePlaceSecondLuxAtStart,
-		LekPickSecondLuxCandidateWithCoastalBias = AssignStartingPlots.LekPickSecondLuxCandidateWithCoastalBias,
-		LekEnsureCapitalLuxuryMinimumNearStart = AssignStartingPlots.LekEnsureCapitalLuxuryMinimumNearStart,
-		LekAssertCapitalLuxuryTilesMinimumOrRegen = AssignStartingPlots.LekAssertCapitalLuxuryTilesMinimumOrRegen,
-		LekAssertRegionalLuxuryNoShortfallAfterFallbackOrRegen = AssignStartingPlots.LekAssertRegionalLuxuryNoShortfallAfterFallbackOrRegen,
-		LekAssertBalancedCoastalExactTwoOrRegen = AssignStartingPlots.LekAssertBalancedCoastalExactTwoOrRegen,
-		LekEnforceBalancedCoastalExactTwoAfterBalanceAndAssign = AssignStartingPlots.LekEnforceBalancedCoastalExactTwoAfterBalanceAndAssign,
-		LekCountMajorPlayerStartsAdjacentToSaltWater = AssignStartingPlots.LekCountMajorPlayerStartsAdjacentToSaltWater,
-		LekAssertGlobalSixPlayerMinPairwiseOrRegen = AssignStartingPlots.LekAssertGlobalSixPlayerMinPairwiseOrRegen,
-		LekGlobalSix_MinPairwiseAmongMajorPlayers = AssignStartingPlots.LekGlobalSix_MinPairwiseAmongMajorPlayers,
-		LekCountMajorStartsAdjacentToSaltWater = AssignStartingPlots.LekCountMajorStartsAdjacentToSaltWater,
-		LekPlaceStartingRegionalLuxBundleForRegion = AssignStartingPlots.LekPlaceStartingRegionalLuxBundleForRegion,
-		LekRunSecondaryLuxuryForSingleRegion = AssignStartingPlots.LekRunSecondaryLuxuryForSingleRegion,
-		LekSecondLuxUnfilteredPool = AssignStartingPlots.LekSecondLuxUnfilteredPool,
-		LekFilterLakeFishIndicesAwayFromMajorStarts = AssignStartingPlots.LekFilterLakeFishIndicesAwayFromMajorStarts,
-		LekFilterFishIndicesExcludingLakeAdjacent = AssignStartingPlots.LekFilterFishIndicesExcludingLakeAdjacent,
-		LekShouldExcludeLuxuryFromRegionalAssignment = AssignStartingPlots.LekShouldExcludeLuxuryFromRegionalAssignment,
+		IsSeaLuxuryResourceId = AssignStartingPlots.IsSeaLuxuryResourceId,
+		ResourceIsLuxury = AssignStartingPlots.ResourceIsLuxury,
+		ResourceIsBonus = AssignStartingPlots.ResourceIsBonus,
+		CollectFishPlotIndicesNearStart = AssignStartingPlots.CollectFishPlotIndicesNearStart,
+		PlaceFishNearStart = AssignStartingPlots.PlaceFishNearStart,
+		CountCapitalGoodiesBudgetNearStart = AssignStartingPlots.CountCapitalGoodiesBudgetNearStart,
+		CountGranaryBudgetNearStart = AssignStartingPlots.CountCapitalGoodiesBudgetNearStart,
+		SortPlotIndicesMainlandFirst = AssignStartingPlots.SortPlotIndicesMainlandFirst,
+		CountWorkableLandTilesInRadiusFromXY = AssignStartingPlots.CountWorkableLandTilesInRadiusFromXY,
+		CoastalRegionalTilePassesWorkableLandRule = AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule,
+		IsPlotWithinDistanceOfAnyCityState = AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState,
+		VisitPlotsHexRingsFromCenter = AssignStartingPlots.VisitPlotsHexRingsFromCenter,
+		CountLuxuriesNearCapital = AssignStartingPlots.CountLuxuriesNearCapital,
+		PlotXYInRegionRectangle = AssignStartingPlots.PlotXYInRegionRectangle,
+		SyncStartingPlotsFromMajorPlayersByRegionRect = AssignStartingPlots.SyncStartingPlotsFromMajorPlayersByRegionRect,
+		StripLuxuryResourcesNearStart = AssignStartingPlots.StripLuxuryResourcesNearStart,
+		CountLandLuxuriesNearCapital = AssignStartingPlots.CountLandLuxuriesNearCapital,
+		PlaceFishForCoastalLuxPackage = AssignStartingPlots.PlaceFishForCoastalLuxPackage,
+		SanitizeFishNearMajorLakeCells = AssignStartingPlots.SanitizeFishNearMajorLakeCells,
+		SanitizeSeaLuxuriesOnLakeTiles = AssignStartingPlots.SanitizeSeaLuxuriesOnLakeTiles,
+		CascadePlaceSecondLuxAtStart = AssignStartingPlots.CascadePlaceSecondLuxAtStart,
+		PickSecondLuxCandidateWithCoastalBias = AssignStartingPlots.PickSecondLuxCandidateWithCoastalBias,
+		EnsureCapitalLuxuryMinimumNearStart = AssignStartingPlots.EnsureCapitalLuxuryMinimumNearStart,
+		AssertCapitalLuxuryTilesMinimumOrRegen = AssignStartingPlots.AssertCapitalLuxuryTilesMinimumOrRegen,
+		AssertRegionalLuxuryNoShortfallAfterFallbackOrRegen = AssignStartingPlots.AssertRegionalLuxuryNoShortfallAfterFallbackOrRegen,
+		AssertBalancedCoastalExactTwoOrRegen = AssignStartingPlots.AssertBalancedCoastalExactTwoOrRegen,
+		EnforceBalancedCoastalExactTwoAfterBalanceAndAssign = AssignStartingPlots.EnforceBalancedCoastalExactTwoAfterBalanceAndAssign,
+		CountMajorPlayerStartsAdjacentToSaltWater = AssignStartingPlots.CountMajorPlayerStartsAdjacentToSaltWater,
+		AssertGlobalSixPlayerMinPairwiseOrRegen = AssignStartingPlots.AssertGlobalSixPlayerMinPairwiseOrRegen,
+		GlobalSix_MinPairwiseAmongMajorPlayers = AssignStartingPlots.GlobalSix_MinPairwiseAmongMajorPlayers,
+		CountMajorStartsAdjacentToSaltWater = AssignStartingPlots.CountMajorStartsAdjacentToSaltWater,
+		PlaceStartingRegionalLuxBundleForRegion = AssignStartingPlots.PlaceStartingRegionalLuxBundleForRegion,
+		RunSecondaryLuxuryForSingleRegion = AssignStartingPlots.RunSecondaryLuxuryForSingleRegion,
+		SecondLuxUnfilteredPool = AssignStartingPlots.SecondLuxUnfilteredPool,
+		FilterLakeFishIndicesAwayFromMajorStarts = AssignStartingPlots.FilterLakeFishIndicesAwayFromMajorStarts,
+		FilterFishIndicesExcludingLakeAdjacent = AssignStartingPlots.FilterFishIndicesExcludingLakeAdjacent,
+		ShouldExcludeLuxuryFromRegionalAssignment = AssignStartingPlots.ShouldExcludeLuxuryFromRegionalAssignment,
 		AssignLuxuryToRegion = AssignStartingPlots.AssignLuxuryToRegion,
 		GetLuxuriesSplitCap = AssignStartingPlots.GetLuxuriesSplitCap,		-- New for Expansion, because we have more luxuries now.
 		GetCityStateLuxuriesTargetNumber = AssignStartingPlots.GetCityStateLuxuriesTargetNumber,	-- New for Expansion
 		GetDisabledLuxuriesTargetNumber = AssignStartingPlots.GetDisabledLuxuriesTargetNumber,
 		AssignLuxuryRoles = AssignStartingPlots.AssignLuxuryRoles,
-		LekLocIsCoastalForLuxAllowAtXY = AssignStartingPlots.LekLocIsCoastalForLuxAllowAtXY,
-		LekRegionHasCoastalMajorStartForLux = AssignStartingPlots.LekRegionHasCoastalMajorStartForLux,
+		LocIsCoastalForLuxAllowAtXY = AssignStartingPlots.LocIsCoastalForLuxAllowAtXY,
+		RegionHasCoastalMajorStartForLux = AssignStartingPlots.RegionHasCoastalMajorStartForLux,
 		GetListOfAllowableLuxuriesAtCitySite = AssignStartingPlots.GetListOfAllowableLuxuriesAtCitySite,
 		GetRandomLuxuriesTargetNumber = AssignStartingPlots.GetRandomLuxuriesTargetNumber,	-- MOD.Barathor: New
 		GetListOfAllowableLuxuriesNearCitySite = AssignStartingPlots.GetListOfAllowableLuxuriesNearCitySite,
@@ -1644,19 +1644,19 @@ function AssignStartingPlots.Create()
 		GenerateLuxuryPlotListsNearCitySite = AssignStartingPlots.GenerateLuxuryPlotListsNearCitySite,
 		GenerateLuxuryPlotListsInRegion = AssignStartingPlots.GenerateLuxuryPlotListsInRegion,
 		FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart = AssignStartingPlots.FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart,
-		LekEnumeratePlotIndicesOnHexRing = AssignStartingPlots.LekEnumeratePlotIndicesOnHexRing,
-		LekMarblePerfumeCoerceHillAtPlot = AssignStartingPlots.LekMarblePerfumeCoerceHillAtPlot,
-		LekEnsureHillForMarblePerfumePlot = AssignStartingPlots.LekEnsureHillForMarblePerfumePlot,
-		LekBuildMarblePerfumeStartPlotListRing3Hill = AssignStartingPlots.LekBuildMarblePerfumeStartPlotListRing3Hill,
+		EnumeratePlotIndicesOnHexRing = AssignStartingPlots.EnumeratePlotIndicesOnHexRing,
+		MarblePerfumeCoerceHillAtPlot = AssignStartingPlots.MarblePerfumeCoerceHillAtPlot,
+		EnsureHillForMarblePerfumePlot = AssignStartingPlots.EnsureHillForMarblePerfumePlot,
+		BuildMarblePerfumeStartPlotListRing3Hill = AssignStartingPlots.BuildMarblePerfumeStartPlotListRing3Hill,
 		GetIndicesForLuxuryType = AssignStartingPlots.GetIndicesForLuxuryType,
 		GetRegionLuxuryTargetNumbers = AssignStartingPlots.GetRegionLuxuryTargetNumbers,
 		GetWorldLuxuryTargetNumbers = AssignStartingPlots.GetWorldLuxuryTargetNumbers,
 		PlaceMarble = AssignStartingPlots.PlaceMarble,
 		PlaceLuxuries = AssignStartingPlots.PlaceLuxuries,
-		LekPlaceRegionalLuxuryShortfallFallback = AssignStartingPlots.LekPlaceRegionalLuxuryShortfallFallback,
-		LekBuildRegionalLuxuryRepairPoolInBand = AssignStartingPlots.LekBuildRegionalLuxuryRepairPoolInBand,
-		LekOrderSeaRegionalRepairPool = AssignStartingPlots.LekOrderSeaRegionalRepairPool,
-		LekCollectCoastSeaPlotIndicesInBandFromXY = AssignStartingPlots.LekCollectCoastSeaPlotIndicesInBandFromXY,
+		PlaceRegionalLuxuryShortfallFallback = AssignStartingPlots.PlaceRegionalLuxuryShortfallFallback,
+		BuildRegionalLuxuryRepairPoolInBand = AssignStartingPlots.BuildRegionalLuxuryRepairPoolInBand,
+		OrderSeaRegionalRepairPool = AssignStartingPlots.OrderSeaRegionalRepairPool,
+		CollectCoastSeaPlotIndicesInBandFromXY = AssignStartingPlots.CollectCoastSeaPlotIndicesInBandFromXY,
 		PlaceSmallQuantitiesOfStrategics = AssignStartingPlots.PlaceSmallQuantitiesOfStrategics,
 		PlaceFish = AssignStartingPlots.PlaceFish,
 		PlaceFishMainland = AssignStartingPlots.PlaceFishMainland,
@@ -1664,35 +1664,35 @@ function AssignStartingPlots.Create()
 		PlaceCoastalBonusIslands = AssignStartingPlots.PlaceCoastalBonusIslands,
 		AddExtraBonusesToHillsRegions = AssignStartingPlots.AddExtraBonusesToHillsRegions,
 		AddModernMinorStrategicsToCityStates = AssignStartingPlots.AddModernMinorStrategicsToCityStates,
-		LekAddCenterCityStateStrategics = AssignStartingPlots.LekAddCenterCityStateStrategics,
-		LekCountNonWaterTilesInRingsFromXY = AssignStartingPlots.LekCountNonWaterTilesInRingsFromXY,
-		LekCityStatePassesLandPackingRule = AssignStartingPlots.LekCityStatePassesLandPackingRule,
+		AddCenterCityStateStrategics = AssignStartingPlots.AddCenterCityStateStrategics,
+		CountNonWaterTilesInRingsFromXY = AssignStartingPlots.CountNonWaterTilesInRingsFromXY,
+		CityStatePassesLandPackingRule = AssignStartingPlots.CityStatePassesLandPackingRule,
 		PlaceOilInTheSea = AssignStartingPlots.PlaceOilInTheSea,
 		FixResourceGraphics = AssignStartingPlots.FixResourceGraphics, -- Sugar could not be made visible enough in jungle, so turn any sugar jungle to marsh.
 		PrintFinalResourceTotalsToLog = AssignStartingPlots.PrintFinalResourceTotalsToLog,
 		GetMajorStrategicResourceQuantityValues = AssignStartingPlots.GetMajorStrategicResourceQuantityValues,
 		GetSmallStrategicResourceQuantityValues = AssignStartingPlots.GetSmallStrategicResourceQuantityValues,
 		PlaceStrategicAndBonusResources = AssignStartingPlots.PlaceStrategicAndBonusResources,
-		LekStratPostProcessForResourceSettingFive = AssignStartingPlots.LekStratPostProcessForResourceSettingFive,
-		LekStratExtraBalanceSmallsEnabled = AssignStartingPlots.LekStratExtraBalanceSmallsEnabled,
-		LekStratSkipGlobalHorseIronEnabled = AssignStartingPlots.LekStratSkipGlobalHorseIronEnabled,
-		LekStratOuBandsEnabled = AssignStartingPlots.LekStratOuBandsEnabled,
-		LekStratBuildHorseIronListsForRingBand = AssignStartingPlots.LekStratBuildHorseIronListsForRingBand,
-		LekStratBuildOilListsForRingBand = AssignStartingPlots.LekStratBuildOilListsForRingBand,
-		LekStratBuildAlumListsForRingBand = AssignStartingPlots.LekStratBuildAlumListsForRingBand,
-		LekStratSmallAluminumQty = AssignStartingPlots.LekStratSmallAluminumQty,
-		LekStratTrimFarAluminum = AssignStartingPlots.LekStratTrimFarAluminum,
-		LekRareResourceSpots = AssignStartingPlots.LekRareResourceSpots,
-		LekGlobalSix_PlotDistance = AssignStartingPlots.LekGlobalSix_PlotDistance,
-		LekStratBuildUranListsForRingBand = AssignStartingPlots.LekStratBuildUranListsForRingBand,
-		LekStratPickMajorOrMinorQty = AssignStartingPlots.LekStratPickMajorOrMinorQty,
-		LekStratPlaceOneWithPrimaryFallback = AssignStartingPlots.LekStratPlaceOneWithPrimaryFallback,
-		LekStratPlaceExtraBalanceSmallsForRegion = AssignStartingPlots.LekStratPlaceExtraBalanceSmallsForRegion,
-		LekStratPlaceOuBandsForRegion = AssignStartingPlots.LekStratPlaceOuBandsForRegion,
-		LekStratTrimNonBalanceMajorHorseIron = AssignStartingPlots.LekStratTrimNonBalanceMajorHorseIron,
-		LekStratStripSmallIronOnHillsFromMap = AssignStartingPlots.LekStratStripSmallIronOnHillsFromMap,
-		LekStratMinDistanceToAnyMajorStart = AssignStartingPlots.LekStratMinDistanceToAnyMajorStart,
-		LekStratDecrementPlacedAmounts = AssignStartingPlots.LekStratDecrementPlacedAmounts,
+		StratPostProcessForResourceSettingFive = AssignStartingPlots.StratPostProcessForResourceSettingFive,
+		StratExtraBalanceSmallsEnabled = AssignStartingPlots.StratExtraBalanceSmallsEnabled,
+		StratSkipGlobalHorseIronEnabled = AssignStartingPlots.StratSkipGlobalHorseIronEnabled,
+		StratOuBandsEnabled = AssignStartingPlots.StratOuBandsEnabled,
+		StratBuildHorseIronListsForRingBand = AssignStartingPlots.StratBuildHorseIronListsForRingBand,
+		StratBuildOilListsForRingBand = AssignStartingPlots.StratBuildOilListsForRingBand,
+		StratBuildAlumListsForRingBand = AssignStartingPlots.StratBuildAlumListsForRingBand,
+		StratSmallAluminumQty = AssignStartingPlots.StratSmallAluminumQty,
+		StratTrimFarAluminum = AssignStartingPlots.StratTrimFarAluminum,
+		RareResourceSpots = AssignStartingPlots.RareResourceSpots,
+		GlobalSix_PlotDistance = AssignStartingPlots.GlobalSix_PlotDistance,
+		StratBuildUranListsForRingBand = AssignStartingPlots.StratBuildUranListsForRingBand,
+		StratPickMajorOrMinorQty = AssignStartingPlots.StratPickMajorOrMinorQty,
+		StratPlaceOneWithPrimaryFallback = AssignStartingPlots.StratPlaceOneWithPrimaryFallback,
+		StratPlaceExtraBalanceSmallsForRegion = AssignStartingPlots.StratPlaceExtraBalanceSmallsForRegion,
+		StratPlaceOuBandsForRegion = AssignStartingPlots.StratPlaceOuBandsForRegion,
+		StratTrimNonBalanceMajorHorseIron = AssignStartingPlots.StratTrimNonBalanceMajorHorseIron,
+		StratStripSmallIronOnHillsFromMap = AssignStartingPlots.StratStripSmallIronOnHillsFromMap,
+		StratMinDistanceToAnyMajorStart = AssignStartingPlots.StratMinDistanceToAnyMajorStart,
+		StratDecrementPlacedAmounts = AssignStartingPlots.StratDecrementPlacedAmounts,
 		
 		-- Civ start position variables
 		startingPlots = {},				-- Stores x and y coordinates (and "score") of starting plots for civs, indexed by region number
@@ -2069,8 +2069,8 @@ function AssignStartingPlots.Create()
 	return findStarts
 end
 ------------------------------------------------------------------------------
--- Coast distance tables (also rebuilt after start-area terrain edits, e.g. LekClearCoastalStartsTowardCenter).
-function AssignStartingPlots.LekBuildCoastTables(self)
+-- Coast distance tables (also rebuilt after start-area terrain edits, e.g. ClearCoastalStartsTowardCenter).
+function AssignStartingPlots.BuildCoastTables(self)
 	-- Set up data tables that record whether a plot is coastal land and whether a plot is adjacent to coastal land.
 	self.plotDataIsCoastal, self.plotDataIsNextToCoast = GenerateNextToCoastalLandDataTables()
 	self.plotDataIsThreeFromCoast = GenerateThreeFromCoastTable(self.plotDataIsCoastal, self.plotDataIsNextToCoast)
@@ -2116,12 +2116,12 @@ function AssignStartingPlots.LekBuildCoastTables(self)
 				end
 			end
 		end
-		LekLandStatsLog("### LekInlandSeaStartRing nextToCoast+=" .. nNext .. " threeFromCoast+=" .. nThree);
+		LandStatsLog("### InlandSeaStartRing nextToCoast+=" .. nNext .. " threeFromCoast+=" .. nThree);
 	end
 end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:__Init()
-	AssignStartingPlots.LekBuildCoastTables(self);
+	AssignStartingPlots.BuildCoastTables(self);
 	-- Lekmap: mainland coastal water (for city state island-near-mainland check)
 	self.plotDataMainlandCoastWater, self.plotDataExpandedMainlandCoastWater = GenerateMainlandExpandedCoastData()
 	--
@@ -3430,7 +3430,7 @@ end
 -- 		};
 
 function AssignStartingPlots:GenerateRegions(args)
-	if not LekMapgenTupleBenchmarkMode() then
+	if not MapgenTupleBenchmarkMode() then
 		print("Map Generation - Dividing the map in to Regions");
 	end
 	-- This function stores its data in the instance (self) data table.
@@ -3447,10 +3447,10 @@ function AssignStartingPlots:GenerateRegions(args)
 	self.method = args.method or self.method; -- Continental method is default.
 	self.start_locations = args.start_locations or 2; -- Each map script has to pass in parameter for Resource setting chosen by user.
 	self.resource_setting = args.resources or 5;
-	LekMapgenPrintAndDiagFile("### LEK_RESOURCE_SETTING runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### RESOURCE_SETTING runId=" .. tostring(_lek_run_id or "na")
 		.. " args.resources=" .. tostring(args.resources)
 		.. " resolved_resource_setting=" .. tostring(self.resource_setting));
-	AssignStartingPlots.LekStratAuditReset(self);
+	AssignStartingPlots.StratAuditReset(self);
 	self.CoastLux = args.CoastLux or false;
 	self.AllowInlandSea = args.AllowInlandSea or 1;
 	self.NoCoastInland = args.NoCoastInland;
@@ -3464,7 +3464,7 @@ function AssignStartingPlots:GenerateRegions(args)
 	-- Determine number of civilizations and city states present in this game.
 	self.iNumCivs, self.iNumCityStates, self.player_ID_list, self.bTeamGame, self.teams_with_major_civs, self.number_civs_per_team = GetPlayerAndTeamInfo()
 	self.iNumCityStatesUnassigned = self.iNumCityStates;
-	if not LekMapgenTupleBenchmarkMode() then
+	if not MapgenTupleBenchmarkMode() then
 		print("-"); print("Civs:", self.iNumCivs); print("City States:", self.iNumCityStates);
 	end
 
@@ -4406,7 +4406,7 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 	local wrapY = Map:IsWrapY();
 	local impact_value = 99;
 
-	local ripple_decider = LekMapGetCustomOption(6);
+	local ripple_decider = MapGetCustomOption(6);
 	local ripple_values = {97, 95, 92, 88, 83, 77, 70, 62, 51, 41, 30, 18};	
 	if ripple_decider == 1 then
 		local ripple_values = {97, 95, 92, 89, 69, 57, 24, 15};
@@ -4509,7 +4509,7 @@ function AssignStartingPlots:PlaceImpactAndRipples(x, y)
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekGlobalSix_ApplyDistanceRipplesForStartOnly(x, y)
+function AssignStartingPlots:GlobalSix_ApplyDistanceRipplesForStartOnly(x, y)
 	local iW, iH = Map.GetGridSize();
 	local gridMax = iW * iH;
 	if gridMax < 1 then
@@ -4520,7 +4520,7 @@ function AssignStartingPlots:LekGlobalSix_ApplyDistanceRipplesForStartOnly(x, y)
 	local impact_value = 99;
 	local ripple_decider = 0;
 	local okOpt, optVal = pcall(function()
-		return LekMapGetCustomOption(6);
+		return MapGetCustomOption(6);
 	end);
 	if okOpt and type(optVal) == "number" then
 		ripple_decider = optVal;
@@ -5095,8 +5095,8 @@ function AssignStartingPlots:IterateThroughCandidatePlotList(plot_list, region_t
 end
 ------------------------------------------------------------------------------
 -- Vanilla HB-style scan with center/middle/outer tier bookkeeping (same plot set as full rectangle).
--- Global-six tuple search uses LekGlobalSix_GatherTupleStyleCandidateIndices + map-centre ring sort instead.
-function AssignStartingPlots:LekGlobalSix_GatherRawFindStartStyleCandidateIndices(region_number, NoCoast)
+-- Global-six tuple search uses GlobalSix_GatherTupleStyleCandidateIndices + map-centre ring sort instead.
+function AssignStartingPlots:GlobalSix_GatherRawFindStartStyleCandidateIndices(region_number, NoCoast)
 	local region_data_table = self.regionData[region_number];
 	if not region_data_table then
 		return {};
@@ -5185,7 +5185,7 @@ end
 -- Global-six tuple path: same land/area/coast filters as GatherRawFindStartStyleCandidateIndices
 -- but scans the full region rectangle without center/middle/outer tier scheduling (spec: ideal map-centre
 -- ring ordering is applied in GatherSearchCandidatesOrdered, not HB FindStart donuts).
-function AssignStartingPlots:LekGlobalSix_GatherTupleStyleCandidateIndices(region_number, NoCoast)
+function AssignStartingPlots:GlobalSix_GatherTupleStyleCandidateIndices(region_number, NoCoast)
 	local region_data_table = self.regionData[region_number];
 	if not region_data_table then
 		return {};
@@ -5234,12 +5234,12 @@ function AssignStartingPlots:LekGlobalSix_GatherTupleStyleCandidateIndices(regio
 	return list;
 end
 
-function AssignStartingPlots:LekGlobalSix_CountRawFindStartStyleCandidates(region_number, NoCoast)
-	return #AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, region_number, NoCoast);
+function AssignStartingPlots:GlobalSix_CountRawFindStartStyleCandidates(region_number, NoCoast)
+	return #AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, region_number, NoCoast);
 end
 
-function AssignStartingPlots:LekGlobalSix_CountEvaluateMeetsMinInRawPool(region_number, NoCoast)
-	local list = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, region_number, NoCoast);
+function AssignStartingPlots:GlobalSix_CountEvaluateMeetsMinInRawPool(region_number, NoCoast)
+	local list = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, region_number, NoCoast);
 	local rawCount = #list;
 	local rt = self.regionTypes[region_number];
 	if not rt or rawCount == 0 then
@@ -5259,7 +5259,7 @@ function AssignStartingPlots:LekGlobalSix_CountEvaluateMeetsMinInRawPool(region_
 	return pass, rawCount;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekGlobalSix_LogRippleOrderedSampleDryRun()
+function AssignStartingPlots:GlobalSix_LogRippleOrderedSampleDryRun()
 	if self.iNumCivs ~= 6 then
 		return;
 	end
@@ -5295,7 +5295,7 @@ function AssignStartingPlots:LekGlobalSix_LogRippleOrderedSampleDryRun()
 	local pickLine = {};
 	local failPick = nil;
 	for r = 1, 6 do
-		local list = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, r, false);
+		local list = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, r, false);
 		local rt = self.regionTypes[r];
 		if not rt then
 			failPick = "nil_regionType_r=" .. tostring(r);
@@ -5316,41 +5316,41 @@ function AssignStartingPlots:LekGlobalSix_LogRippleOrderedSampleDryRun()
 			failPick = "no_eligible_plot_r=" .. tostring(r);
 			break;
 		end
-		local pickIdx = 1 + Map.Rand(#elig, "LekGlobalSixRippleDryRun");
+		local pickIdx = 1 + Map.Rand(#elig, "GlobalSixRippleDryRun");
 		local plotIndex = elig[pickIdx];
 		local x = (plotIndex - 1) % iW;
 		local y = (plotIndex - x - 1) / iW;
 		self.startingPlots[r] = { x, y, 0 };
 		pickLine[#pickLine + 1] = string.format("%d@%d,%d", r, x, y);
-		self:LekGlobalSix_ApplyDistanceRipplesForStartOnly(x, y);
+		self:GlobalSix_ApplyDistanceRipplesForStartOnly(x, y);
 	end
 	if failPick then
 		restoreAll();
-		LekPlacementProbeAt(2, "### LekGlobalSix rippleOrderDryRun runId=" .. rid ..
+		PlacementProbeAt(2, "### GlobalSix rippleOrderDryRun runId=" .. rid ..
 			" mode=rippleOnlyNoResourceImpact status=in_order_pick_failed " .. failPick);
 		return;
 	end
-	local R = AssignStartingPlots.LekGlobalSix_OK_RunAll(self);
+	local R = AssignStartingPlots.GlobalSix_OK_RunAll(self);
 	restoreAll();
-	LekPlacementProbeAt(2, "### LekGlobalSix rippleOrderDryRun runId=" .. rid ..
+	PlacementProbeAt(2, "### GlobalSix rippleOrderDryRun runId=" .. rid ..
 		" mode=rippleOnlyNoResourceImpact status=complete order=r123456 randomAmongEligPerRegion=1" ..
 		" picks=" .. table.concat(pickLine, ";") ..
 		" first_fail=" .. tostring(R.first_fail or "none") ..
 		" all_hard_pass=" .. (R.all_hard_pass and "1" or "0"));
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekErrorIfLegacyForbidForcedCorner(region_number, where)
+function AssignStartingPlots:ErrorIfLegacyForbidForcedCorner(region_number, where)
 	if self._lek_legacy_forbid_forced_start_placement ~= true then
 		return;
 	end
 	local rid = tostring(_lek_run_id or "na");
-	LekPlacementProbeLog("### LekGlobalSix FATAL runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix FATAL runId=" .. rid ..
 		" legacy_forced_SW_corner_blocked region=" .. tostring(region_number) ..
 		" where=" .. tostring(where));
 	if self._lek_major_min_pairwise_soft == true
-		or (LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()) then
-		if LekPipelineFlow then
-			LekPipelineFlow("legacy_force_corner_soft", "r=" .. tostring(region_number));
+		or (Landmass_IsEquatorRing and Landmass_IsEquatorRing()) then
+		if PipelineFlow then
+			PipelineFlow("legacy_force_corner_soft", "r=" .. tostring(region_number));
 		end
 		return;
 	end
@@ -5758,7 +5758,7 @@ function AssignStartingPlots:FindStart(region_number, NoCoast)
 		self:PlaceImpactAndRipples(best_fallback_x, best_fallback_y)
 		bSuccessFlag = true;
 	else
-		AssignStartingPlots.LekErrorIfLegacyForbidForcedCorner(self, region_number, "FindStart");
+		AssignStartingPlots.ErrorIfLegacyForbidForcedCorner(self, region_number, "FindStart");
 		local forcePlot = Map.GetPlot(iWestX, iSouthY);
 		bSuccessFlag = true;
 		bForcedPlacementFlag = true;
@@ -6277,7 +6277,7 @@ function AssignStartingPlots:FindStartWithoutRegardToAreaID(region_number, bMust
 		self:PlaceImpactAndRipples(best_fallback_x, best_fallback_y)
 		bSuccessFlag = true;
 	else
-		AssignStartingPlots.LekErrorIfLegacyForbidForcedCorner(self, region_number, "FindStartWithoutRegardToAreaID");
+		AssignStartingPlots.ErrorIfLegacyForbidForcedCorner(self, region_number, "FindStartWithoutRegardToAreaID");
 		local forcePlot = Map.GetPlot(iWestX, iSouthY);
 		bForcedPlacementFlag = true;
 		forcePlot:SetPlotType(PlotTypes.PLOT_LAND, false, true);
@@ -6294,9 +6294,9 @@ end
 -- Lekmap v1 virtual six-start pass (deprecated vs SCRATCHPAD-placement-spec-v0.md global OK).
 -- Off unless start_plot_database._lek_enable_virtual_six_retries == true and
 -- _lek_disable_virtual_six ~= true. Snapshot/restore distance/collision/cityState between tries.
-local LEK_VIRTUAL_SIX_ATTEMPTS = 32;
+local VIRTUAL_SIX_ATTEMPTS = 32;
 
-function AssignStartingPlots:LekMinNearestAmongSix()
+function AssignStartingPlots:MinNearestAmongSix()
 	local pts = {};
 	for r = 1, self.iNumCivs do
 		local t = self.startingPlots[r];
@@ -6330,7 +6330,7 @@ function AssignStartingPlots:LekMinNearestAmongSix()
 	return nearestList[1], nearestList[2];
 end
 
-function AssignStartingPlots:LekVirtualSixInlandOceanUndesirable()
+function AssignStartingPlots:VirtualSixInlandOceanUndesirable()
 	local iW, iH = Map.GetGridSize();
 	local hexR = 4;
 	local maxSaltSea = 4;
@@ -6382,7 +6382,7 @@ function AssignStartingPlots:LekVirtualSixInlandOceanUndesirable()
 	return totalExcess, breakdown;
 end
 
-function AssignStartingPlots:LekRunOneStartPlacementPass(regionAssignList, iNumRegions, res_reg, iNumCoastNeeded)
+function AssignStartingPlots:RunOneStartPlacementPass(regionAssignList, iNumRegions, res_reg, iNumCoastNeeded)
 	local coastQuotaStart = iNumCoastNeeded;
 	for assignIndex = 1, iNumRegions do
 		local currentRegionNumber = regionAssignList[assignIndex];
@@ -6414,7 +6414,7 @@ function AssignStartingPlots:LekRunOneStartPlacementPass(regionAssignList, iNumR
 	return true, iNumCoastNeeded;
 end
 
-function AssignStartingPlots:LekGlobalSix_PlotDistance(x1, y1, x2, y2)
+function AssignStartingPlots:GlobalSix_PlotDistance(x1, y1, x2, y2)
 	if Map.PlotDistance then
 		return Map.PlotDistance(x1, y1, x2, y2);
 	end
@@ -6425,14 +6425,14 @@ function AssignStartingPlots:LekGlobalSix_PlotDistance(x1, y1, x2, y2)
 end
 
 -- SCRATCHPAD-placement-spec-v0.11 global-six geometry (§1 annulus, §2 spacing).
-local LEK_G6_S1_D_MIN = 9;
-local LEK_G6_S1_D_MAX = 18;
-local LEK_G6_S1_RELAX_MAX = 19;
-local LEK_G6_S1_TARGET_D = 13;
-local LEK_G6_S2_SECOND_NEAREST_MAX = 15;
-local LEK_G6_MIN_PAIRWISE_PLOTDIST_FALLBACK = 9;
+local G6_S1_D_MIN = 9;
+local G6_S1_D_MAX = 18;
+local G6_S1_RELAX_MAX = 19;
+local G6_S1_TARGET_D = 13;
+local G6_S2_SECOND_NEAREST_MAX = 15;
+local G6_MIN_PAIRWISE_PLOTDIST_FALLBACK = 9;
 
-function AssignStartingPlots:LekGlobalSix_NoCoastInlandEnforced()
+function AssignStartingPlots:GlobalSix_NoCoastInlandEnforced()
 	if self.NoCoastInland ~= true then
 		return false;
 	end
@@ -6446,7 +6446,7 @@ function AssignStartingPlots:LekGlobalSix_NoCoastInlandEnforced()
 end
 
 -- Map script "Start Distance" (legacy custom option 6): minimum PlotDistance between any two majors (tuple + post-BA).
-function AssignStartingPlots.LekGlobalSix_MapOpt6ToMinPairwisePlotDist(v)
+function AssignStartingPlots.GlobalSix_MapOpt6ToMinPairwisePlotDist(v)
 	if v == 1 then
 		return 7;
 	end
@@ -6459,13 +6459,13 @@ function AssignStartingPlots.LekGlobalSix_MapOpt6ToMinPairwisePlotDist(v)
 	return nil;
 end
 
-function AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption()
+function AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption()
 	local ok, v = pcall(function()
-		return LekMapGetCustomOption(6);
+		return MapGetCustomOption(6);
 	end);
 	local mapped = nil;
 	if ok and type(v) == "number" then
-		mapped = AssignStartingPlots.LekGlobalSix_MapOpt6ToMinPairwisePlotDist(v);
+		mapped = AssignStartingPlots.GlobalSix_MapOpt6ToMinPairwisePlotDist(v);
 	end
 	if mapped ~= nil then
 		return mapped;
@@ -6475,20 +6475,20 @@ function AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOp
 		h = _lek_map_hidden_option_defaults[6];
 	end
 	if type(h) == "number" then
-		local m2 = AssignStartingPlots.LekGlobalSix_MapOpt6ToMinPairwisePlotDist(h);
+		local m2 = AssignStartingPlots.GlobalSix_MapOpt6ToMinPairwisePlotDist(h);
 		if m2 ~= nil then
 			return m2;
 		end
 	end
-	return LEK_G6_MIN_PAIRWISE_PLOTDIST_FALLBACK;
+	return G6_MIN_PAIRWISE_PLOTDIST_FALLBACK;
 end
 
-function AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, ax, ay, bx, by, baseMin)
+function AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, ax, ay, bx, by, baseMin)
 	if type(baseMin) ~= "number" or baseMin < 2 then
 		return baseMin;
 	end
-	local mA = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, ax, ay);
-	local mB = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, bx, by);
+	local mA = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, ax, ay);
+	local mB = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, bx, by);
 	local req = baseMin;
 	if mA.alongOcean == true and mB.alongOcean == true and req < 11 then
 		req = 11;
@@ -6496,7 +6496,7 @@ function AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, 
 	return req;
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_Section1_CentreBand()
+function AssignStartingPlots:GlobalSix_OK_Section1_CentreBand()
 	local iW, iH = Map.GetGridSize();
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
@@ -6505,12 +6505,12 @@ function AssignStartingPlots:LekGlobalSix_OK_Section1_CentreBand()
 		if not sp or type(sp[1]) ~= "number" or type(sp[2]) ~= "number" then
 			return false, "missing_r=" .. tostring(r);
 		end
-		local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sp[1], sp[2], cx, cy);
+		local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sp[1], sp[2], cx, cy);
 		if d == nil then
 			return false, "no_PlotDistance";
 		end
-		local dLo = self._lek_g6_runtime_s1_min or LEK_G6_S1_D_MIN;
-		local dHi = self._lek_g6_runtime_s1_max or LEK_G6_S1_D_MAX;
+		local dLo = self._lek_g6_runtime_s1_min or G6_S1_D_MIN;
+		local dHi = self._lek_g6_runtime_s1_max or G6_S1_D_MAX;
 		if d < dLo or d > dHi then
 			return false, string.format("r=%d d=%d xy=%d,%d", r, d, sp[1], sp[2]);
 		end
@@ -6518,7 +6518,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section1_CentreBand()
 	return true, "";
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_Section2_d2()
+function AssignStartingPlots:GlobalSix_OK_Section2_d2()
 	for i = 1, self.iNumCivs do
 		local ti = self.startingPlots[i];
 		if not ti or type(ti[1]) ~= "number" or type(ti[2]) ~= "number" then
@@ -6531,7 +6531,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section2_d2()
 				if not tj or type(tj[1]) ~= "number" or type(tj[2]) ~= "number" then
 					return false, "missing_j=" .. tostring(j);
 				end
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
 				if d == nil then
 					return false, "no_PlotDistance";
 				end
@@ -6540,12 +6540,12 @@ function AssignStartingPlots:LekGlobalSix_OK_Section2_d2()
 		end
 		table.sort(dists);
 		local d2 = dists[2];
-		local s2cap = self._lek_g6_runtime_s2_max or LEK_G6_S2_SECOND_NEAREST_MAX;
+		local s2cap = self._lek_g6_runtime_s2_max or G6_S2_SECOND_NEAREST_MAX;
 		if d2 > s2cap then
 			return false, string.format("i=%d secondNearest=%d", i, d2);
 		end
 	end
-	local dMinPair = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local dMinPair = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	if type(dMinPair) == "number" and dMinPair >= 2 then
 		for i = 1, self.iNumCivs do
 			local ti = self.startingPlots[i];
@@ -6557,11 +6557,11 @@ function AssignStartingPlots:LekGlobalSix_OK_Section2_d2()
 				if not tj or type(tj[1]) ~= "number" or type(tj[2]) ~= "number" then
 					return false, "missing_j_pair=" .. tostring(j);
 				end
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
 				if d == nil then
 					return false, "no_PlotDistance_pair";
 				end
-				local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, ti[1], ti[2], tj[1], tj[2], dMinPair);
+				local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, ti[1], ti[2], tj[1], tj[2], dMinPair);
 				if d < req then
 					return false, string.format("pair_ij=%d,%d dist=%d minPair=%d opt6", i, j, d, req);
 				end
@@ -6571,7 +6571,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section2_d2()
 	return true, "";
 end
 
-function AssignStartingPlots.LekGlobalSix_SecondNearestD2ForRegion_i(self, i)
+function AssignStartingPlots.GlobalSix_SecondNearestD2ForRegion_i(self, i)
 	local ti = self.startingPlots[i];
 	if not ti or type(ti[1]) ~= "number" or type(ti[2]) ~= "number" then
 		return nil;
@@ -6583,7 +6583,7 @@ function AssignStartingPlots.LekGlobalSix_SecondNearestD2ForRegion_i(self, i)
 			if not tj or type(tj[1]) ~= "number" or type(tj[2]) ~= "number" then
 				return nil;
 			end
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
 			if d == nil then
 				return nil;
 			end
@@ -6594,8 +6594,8 @@ function AssignStartingPlots.LekGlobalSix_SecondNearestD2ForRegion_i(self, i)
 	return dists[2];
 end
 
-function AssignStartingPlots.LekGlobalSix_OK_Section2_MinPairSubclauseOnly(self)
-	local dMinPair = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+function AssignStartingPlots.GlobalSix_OK_Section2_MinPairSubclauseOnly(self)
+	local dMinPair = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	if type(dMinPair) ~= "number" or dMinPair < 2 then
 		return true, "";
 	end
@@ -6609,11 +6609,11 @@ function AssignStartingPlots.LekGlobalSix_OK_Section2_MinPairSubclauseOnly(self)
 			if not tj or type(tj[1]) ~= "number" or type(tj[2]) ~= "number" then
 				return false, "missing_j_pair=" .. tostring(j);
 			end
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
 			if d == nil then
 				return false, "no_PlotDistance_pair";
 			end
-			local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, ti[1], ti[2], tj[1], tj[2], dMinPair);
+			local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, ti[1], ti[2], tj[1], tj[2], dMinPair);
 			if d < req then
 				return false, string.format("pair_ij=%d,%d dist=%d minPair=%d opt6", i, j, d, req);
 			end
@@ -6622,7 +6622,7 @@ function AssignStartingPlots.LekGlobalSix_OK_Section2_MinPairSubclauseOnly(self)
 	return true, "";
 end
 
-function AssignStartingPlots.LekGlobalSix_QualifiesMinimalS2Plus1NearMiss(self, s2cap)
+function AssignStartingPlots.GlobalSix_QualifiesMinimalS2Plus1NearMiss(self, s2cap)
 	if type(s2cap) ~= "number" then
 		return false, nil;
 	end
@@ -6630,7 +6630,7 @@ function AssignStartingPlots.LekGlobalSix_QualifiesMinimalS2Plus1NearMiss(self, 
 	local nStrict = 0;
 	local d2ByR = {};
 	for i = 1, 6 do
-		local d2 = AssignStartingPlots.LekGlobalSix_SecondNearestD2ForRegion_i(self, i);
+		local d2 = AssignStartingPlots.GlobalSix_SecondNearestD2ForRegion_i(self, i);
 		if d2 == nil then
 			return false, nil;
 		end
@@ -6645,30 +6645,30 @@ function AssignStartingPlots.LekGlobalSix_QualifiesMinimalS2Plus1NearMiss(self, 
 	if maxD2 ~= s2cap + 1 or nStrict < 1 or nStrict > 2 then
 		return false, { maxD2 = maxD2, nOverCap = nStrict, s2cap = s2cap };
 	end
-	local ok1, _ = AssignStartingPlots.LekGlobalSix_OK_Section1_CentreBand(self);
+	local ok1, _ = AssignStartingPlots.GlobalSix_OK_Section1_CentreBand(self);
 	if not ok1 then
 		return false, nil;
 	end
-	local okP, _ = AssignStartingPlots.LekGlobalSix_OK_Section2_MinPairSubclauseOnly(self);
+	local okP, _ = AssignStartingPlots.GlobalSix_OK_Section2_MinPairSubclauseOnly(self);
 	if not okP then
 		return false, nil;
 	end
-	local ok3, _ = AssignStartingPlots.LekGlobalSix_OK_Section3_InlandSalt(self);
+	local ok3, _ = AssignStartingPlots.GlobalSix_OK_Section3_InlandSalt(self);
 	if not ok3 then
 		return false, nil;
 	end
-	local ok5, _ = AssignStartingPlots.LekGlobalSix_OK_Section5_BalanceAndAssignFeasible(self);
+	local ok5, _ = AssignStartingPlots.GlobalSix_OK_Section5_BalanceAndAssignFeasible(self);
 	if not ok5 then
 		return false, nil;
 	end
-	local ok6, _ = AssignStartingPlots.LekGlobalSix_OK_Section6_SiteQuality_PostPlacement(self);
+	local ok6, _ = AssignStartingPlots.GlobalSix_OK_Section6_SiteQuality_PostPlacement(self);
 	if not ok6 then
 		return false, nil;
 	end
 	return true, { maxD2 = maxD2, nOverCap = nStrict, s2cap = s2cap, d2ByR = d2ByR };
 end
 
-function AssignStartingPlots.LekGlobalSix_TupleFailComboS5Heavy(failComboHist)
+function AssignStartingPlots.GlobalSix_TupleFailComboS5Heavy(failComboHist)
 	if type(failComboHist) ~= "table" or not next(failComboHist) then
 		return false;
 	end
@@ -6685,7 +6685,7 @@ function AssignStartingPlots.LekGlobalSix_TupleFailComboS5Heavy(failComboHist)
 	return with5 > s2pure;
 end
 
-function AssignStartingPlots.LekGlobalSix_TupleFailHistPairHeavy(failHist)
+function AssignStartingPlots.GlobalSix_TupleFailHistPairHeavy(failHist)
 	if type(failHist) ~= "table" or not next(failHist) then
 		return false;
 	end
@@ -6706,11 +6706,11 @@ function AssignStartingPlots.LekGlobalSix_TupleFailHistPairHeavy(failHist)
 end
 
 -- Backward-compatible alias while old option names may still exist in user configs/log scripts.
-function AssignStartingPlots.LekGlobalSix_TupleFailHistS4Heavy(failHist)
-	return AssignStartingPlots.LekGlobalSix_TupleFailHistPairHeavy(failHist);
+function AssignStartingPlots.GlobalSix_TupleFailHistS4Heavy(failHist)
+	return AssignStartingPlots.GlobalSix_TupleFailHistPairHeavy(failHist);
 end
 
-function AssignStartingPlots.LekGlobalSix_TuplePhaseIsS2OnlyRelaxVsBase(ph, basePh)
+function AssignStartingPlots.GlobalSix_TuplePhaseIsS2OnlyRelaxVsBase(ph, basePh)
 	if type(ph) ~= "table" or type(basePh) ~= "table" then
 		return false;
 	end
@@ -6721,27 +6721,27 @@ function AssignStartingPlots.LekGlobalSix_TuplePhaseIsS2OnlyRelaxVsBase(ph, base
 	local ps1b = ph.s1_max;
 	local ps2 = ph.s2_max;
 	if type(bs1a) ~= "number" then
-		bs1a = LEK_G6_S1_D_MIN;
+		bs1a = G6_S1_D_MIN;
 	end
 	if type(bs1b) ~= "number" then
-		bs1b = LEK_G6_S1_D_MAX;
+		bs1b = G6_S1_D_MAX;
 	end
 	if type(bs2) ~= "number" then
-		bs2 = LEK_G6_S2_SECOND_NEAREST_MAX;
+		bs2 = G6_S2_SECOND_NEAREST_MAX;
 	end
 	if type(ps1a) ~= "number" then
-		ps1a = LEK_G6_S1_D_MIN;
+		ps1a = G6_S1_D_MIN;
 	end
 	if type(ps1b) ~= "number" then
-		ps1b = LEK_G6_S1_D_MAX;
+		ps1b = G6_S1_D_MAX;
 	end
 	if type(ps2) ~= "number" then
-		ps2 = LEK_G6_S2_SECOND_NEAREST_MAX;
+		ps2 = G6_S2_SECOND_NEAREST_MAX;
 	end
 	return ps1a == bs1a and ps1b == bs1b and ps2 > bs2;
 end
 
-function AssignStartingPlots.LekGlobalSix_TupleShouldExtendBudgetPureS2(failHist, failComboHist)
+function AssignStartingPlots.GlobalSix_TupleShouldExtendBudgetPureS2(failHist, failComboHist)
 	if type(failHist) ~= "table" then
 		return false;
 	end
@@ -6755,24 +6755,24 @@ function AssignStartingPlots.LekGlobalSix_TupleShouldExtendBudgetPureS2(failHist
 	if domK ~= "s2" then
 		return false;
 	end
-	return not AssignStartingPlots.LekGlobalSix_TupleFailComboS5Heavy(failComboHist or {});
+	return not AssignStartingPlots.GlobalSix_TupleFailComboS5Heavy(failComboHist or {});
 end
 
-local LEK_G6_S3_INLAND_SALT_HEX_R = 3;
-local LEK_G6_S3_INLAND_SALT_MAX_OCEAN = 4;
+local G6_S3_INLAND_SALT_HEX_R = 3;
+local G6_S3_INLAND_SALT_MAX_OCEAN = 4;
 
-function AssignStartingPlots.LekGlobalSix_OK_InlandSaltCell(self, plotIndex, rForMsg)
+function AssignStartingPlots.GlobalSix_OK_InlandSaltCell(self, plotIndex, rForMsg)
 	local iW, iH = Map.GetGridSize();
 	local x = (plotIndex - 1) % iW;
 	local y = (plotIndex - x - 1) / iW;
 	if self.plotDataIsCoastal[plotIndex] == true then
 		return true, "";
 	end
-	local maxR, maxSalt = LEK_G6_S3_INLAND_SALT_HEX_R, LEK_G6_S3_INLAND_SALT_MAX_OCEAN;
+	local maxR, maxSalt = G6_S3_INLAND_SALT_HEX_R, G6_S3_INLAND_SALT_MAX_OCEAN;
 	local nSalt = 0;
 	for ny = 0, iH - 1 do
 		for nx = 0, iW - 1 do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, nx, ny);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, nx, ny);
 			if d ~= nil and d <= maxR then
 				local p2 = Map.GetPlot(nx, ny);
 				if p2 and p2:IsWater() and not p2:IsLake() then
@@ -6790,12 +6790,12 @@ function AssignStartingPlots.LekGlobalSix_OK_InlandSaltCell(self, plotIndex, rFo
 	return true, "";
 end
 
-function AssignStartingPlots.LekGlobalSix_CoastalCandidatePassesSaltWaterDiskPct(self, plotIndex)
+function AssignStartingPlots.GlobalSix_CoastalCandidatePassesSaltWaterDiskPct(self, plotIndex)
 	-- Lekmap: coastal candidates must also stay coastal after the center clear (Fractal Pangaea).
-	if self.plotDataIsCoastal[plotIndex] == true and LekCoastalCandidateSurvivesCenterClear then
+	if self.plotDataIsCoastal[plotIndex] == true and CoastalCandidateSurvivesCenterClear then
 		local iW = select(1, Map.GetGridSize());
 		local cx = (plotIndex - 1) % iW;
-		if not LekCoastalCandidateSurvivesCenterClear(cx, (plotIndex - 1 - cx) / iW) then
+		if not CoastalCandidateSurvivesCenterClear(cx, (plotIndex - 1 - cx) / iW) then
 			return false;
 		end
 	end
@@ -6817,7 +6817,7 @@ function AssignStartingPlots.LekGlobalSix_CoastalCandidatePassesSaltWaterDiskPct
 	local tot = 0;
 	for ny = 0, iH - 1 do
 		for nx = 0, iW - 1 do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, nx, ny);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, nx, ny);
 			if d ~= nil and d <= rad then
 				tot = tot + 1;
 				local p2 = Map.GetPlot(nx, ny);
@@ -6833,12 +6833,12 @@ function AssignStartingPlots.LekGlobalSix_CoastalCandidatePassesSaltWaterDiskPct
 	return (nSalt * 100 <= pctMax * tot);
 end
 
-function AssignStartingPlots.LekGlobalSix_CoastalSaltDiskPctFilterActive(self)
+function AssignStartingPlots.GlobalSix_CoastalSaltDiskPctFilterActive(self)
 	local pctMax = self._lek_global_six_coastal_disk3_max_salt_water_pct;
 	return type(pctMax) == "number" and pctMax >= 0 and pctMax <= 100;
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_Section3_InlandSalt()
+function AssignStartingPlots:GlobalSix_OK_Section3_InlandSalt()
 	local iW = select(1, Map.GetGridSize());
 	for r = 1, self.iNumCivs do
 		local t = self.startingPlots[r];
@@ -6847,7 +6847,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section3_InlandSalt()
 		end
 		local x, y = t[1], t[2];
 		local plotIndex = y * iW + x + 1;
-		local ok3, det3 = AssignStartingPlots.LekGlobalSix_OK_InlandSaltCell(self, plotIndex, r);
+		local ok3, det3 = AssignStartingPlots.GlobalSix_OK_InlandSaltCell(self, plotIndex, r);
 		if not ok3 then
 			return false, det3;
 		end
@@ -6855,7 +6855,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section3_InlandSalt()
 	return true, "";
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_Section4_TwoCoastalGeoCycle()
+function AssignStartingPlots:GlobalSix_OK_Section4_TwoCoastalGeoCycle()
 	if self.iNumCivs ~= 6 then
 		return true, "n/a_iNumCivs_ne_6";
 	end
@@ -6863,7 +6863,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section4_TwoCoastalGeoCycle()
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
 	local function isCoastalForCycleRule(x, y)
-		local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, x, y);
+		local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, x, y);
 		return m.alongOcean == true;
 	end
 	local slots = {};
@@ -6903,7 +6903,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section4_TwoCoastalGeoCycle()
 	return true, "geoAngleOrder_twoC";
 end
 
-function AssignStartingPlots.LekGlobalSix_OK_EvaluateCandidateEarlyRejectReason(plotIndex)
+function AssignStartingPlots.GlobalSix_OK_EvaluateCandidateEarlyRejectReason(plotIndex)
 	if _polar_merge_excluded_plots and _polar_merge_excluded_plots[plotIndex] then
 		return "polar_merge_excluded";
 	end
@@ -6927,7 +6927,7 @@ function AssignStartingPlots.LekGlobalSix_OK_EvaluateCandidateEarlyRejectReason(
 	return nil;
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_Section6_SiteQuality_PostPlacement()
+function AssignStartingPlots:GlobalSix_OK_Section6_SiteQuality_PostPlacement()
 	local iW, iH = Map.GetGridSize();
 	for r = 1, self.iNumCivs do
 		local t = self.startingPlots[r];
@@ -6945,7 +6945,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section6_SiteQuality_PostPlacement(
 		local score, meetsMin = self:EvaluateCandidatePlot(plotIndex, rt);
 		self.distanceData[plotIndex] = savedDD;
 		if not meetsMin then
-			local early = AssignStartingPlots.LekGlobalSix_OK_EvaluateCandidateEarlyRejectReason(plotIndex);
+			local early = AssignStartingPlots.GlobalSix_OK_EvaluateCandidateEarlyRejectReason(plotIndex);
 			if early then
 				return false, string.format("r=%d plotIndex=%d score=%s early=%s", r, plotIndex, tostring(score), early);
 			end
@@ -6955,7 +6955,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section6_SiteQuality_PostPlacement(
 	return true, "mode=postplacement_eval_mask_own_impact_tile";
 end
 
-function AssignStartingPlots:LekGlobalSix_MeasureBiasConditionsAtXY(x, y)
+function AssignStartingPlots:GlobalSix_MeasureBiasConditionsAtXY(x, y)
 	local iW, iH = Map.GetGridSize();
 	if type(x) ~= "number" or type(y) ~= "number" or x < 0 or y < 0 or x >= iW or y >= iH then
 		return { alongOcean = false, nextToLake = false, isRiver = false, nearRiver = false };
@@ -6999,15 +6999,15 @@ function AssignStartingPlots:LekGlobalSix_MeasureBiasConditionsAtXY(x, y)
 	return { alongOcean = alongOcean, nextToLake = nextToLake, isRiver = isRiver, nearRiver = nearRiver };
 end
 
-function AssignStartingPlots:LekGlobalSix_MeasureBiasConditionsNoNormalize(region_number)
+function AssignStartingPlots:GlobalSix_MeasureBiasConditionsNoNormalize(region_number)
 	local t = self.startingPlots[region_number];
 	if not t or type(t[1]) ~= "number" or type(t[2]) ~= "number" then
 		return { alongOcean = false, nextToLake = false, isRiver = false, nearRiver = false };
 	end
-	return AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, t[1], t[2]);
+	return AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, t[1], t[2]);
 end
 
-function AssignStartingPlots.LekGlobalSix_BuildEffectiveBiasPolicy(self)
+function AssignStartingPlots.GlobalSix_BuildEffectiveBiasPolicy(self)
 	local policy = {
 		coastal_required = {},
 		target_coastal = nil,
@@ -7109,10 +7109,10 @@ function AssignStartingPlots.LekGlobalSix_BuildEffectiveBiasPolicy(self)
 	return policy;
 end
 
-function AssignStartingPlots:LekGlobalSix_Section5_BuildPlayerBiasPlist()
+function AssignStartingPlots:GlobalSix_Section5_BuildPlayerBiasPlist()
 	local policy = self._lek_g6_bias_policy;
 	if type(policy) ~= "table" then
-		policy = AssignStartingPlots.LekGlobalSix_BuildEffectiveBiasPolicy(self);
+		policy = AssignStartingPlots.GlobalSix_BuildEffectiveBiasPolicy(self);
 		self._lek_g6_bias_policy = policy;
 	end
 	local plist = {};
@@ -7168,7 +7168,7 @@ function AssignStartingPlots:LekGlobalSix_Section5_BuildPlayerBiasPlist()
 	return plist, nil;
 end
 
-function AssignStartingPlots:LekGlobalSix_TupleBiasFeasibilityFromPools(byRegion)
+function AssignStartingPlots:GlobalSix_TupleBiasFeasibilityFromPools(byRegion)
 	local stats = {
 		nCoastalPlayers = 0,
 		nRiverPlayers = 0,
@@ -7188,7 +7188,7 @@ function AssignStartingPlots:LekGlobalSix_TupleBiasFeasibilityFromPools(byRegion
 		stats.skippedOption = 1;
 		return true, "skipped_GAMEOPTION_DISABLE_START_BIAS", stats;
 	end
-	local enforceNC = AssignStartingPlots.LekGlobalSix_NoCoastInlandEnforced(self);
+	local enforceNC = AssignStartingPlots.GlobalSix_NoCoastInlandEnforced(self);
 	local poolMeta = {};
 	for r = 1, 6 do
 		local cc, rc = false, false;
@@ -7200,7 +7200,7 @@ function AssignStartingPlots:LekGlobalSix_TupleBiasFeasibilityFromPools(byRegion
 				local coastalM = (c.coastal_ok == true);
 				local riverM = (c.river_ok == true);
 				if c.coastal_ok == nil or c.river_ok == nil then
-					local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
+					local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
 					coastalM = (m.alongOcean == true);
 					riverM = (m.isRiver == true or m.nearRiver == true);
 				end
@@ -7235,7 +7235,7 @@ function AssignStartingPlots:LekGlobalSix_TupleBiasFeasibilityFromPools(byRegion
 			stats.nRegionsInlandCapable = stats.nRegionsInlandCapable + 1;
 		end
 	end
-	local plist, perr = AssignStartingPlots.LekGlobalSix_Section5_BuildPlayerBiasPlist(self);
+	local plist, perr = AssignStartingPlots.GlobalSix_Section5_BuildPlayerBiasPlist(self);
 	if not plist then
 		return true, "gate_open_plist_err=" .. tostring(perr), stats;
 	end
@@ -7365,7 +7365,7 @@ function AssignStartingPlots:LekGlobalSix_TupleBiasFeasibilityFromPools(byRegion
 	return ok, ok and "pool_meta_injective_ok" or "no_injective_civ_to_region_with_pool_capabilities", stats;
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_Section5_BalanceAndAssignFeasible()
+function AssignStartingPlots:GlobalSix_OK_Section5_BalanceAndAssignFeasible()
 	if self.iNumCivs ~= 6 then
 		return true, "n/a_iNumCivs_ne_6";
 	end
@@ -7377,9 +7377,9 @@ function AssignStartingPlots:LekGlobalSix_OK_Section5_BalanceAndAssignFeasible()
 	end
 	local meta = {};
 	for r = 1, 6 do
-		meta[r] = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsNoNormalize(self, r);
+		meta[r] = AssignStartingPlots.GlobalSix_MeasureBiasConditionsNoNormalize(self, r);
 	end
-	local plist, perr = AssignStartingPlots.LekGlobalSix_Section5_BuildPlayerBiasPlist(self);
+	local plist, perr = AssignStartingPlots.GlobalSix_Section5_BuildPlayerBiasPlist(self);
 	if not plist then
 		return false, tostring(perr or "plist_nil");
 	end
@@ -7407,7 +7407,7 @@ function AssignStartingPlots:LekGlobalSix_OK_Section5_BalanceAndAssignFeasible()
 	end
 	local avoidHard = (self._lek_global_six_s5_avoid_hard ~= false);
 	local primHard = (self._lek_global_six_s5_prim_hard ~= false);
-	local enforceNC = AssignStartingPlots.LekGlobalSix_NoCoastInlandEnforced(self);
+	local enforceNC = AssignStartingPlots.GlobalSix_NoCoastInlandEnforced(self);
 	local function okNonCoastalLand(r)
 		return not okCoastal(r);
 	end
@@ -7514,13 +7514,13 @@ function AssignStartingPlots:LekGlobalSix_OK_Section5_BalanceAndAssignFeasible()
 	return true, det;
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_RunAll()
-	local ok1, det1 = AssignStartingPlots.LekGlobalSix_OK_Section1_CentreBand(self);
-	local ok2, det2 = AssignStartingPlots.LekGlobalSix_OK_Section2_d2(self);
-	local ok3, det3 = AssignStartingPlots.LekGlobalSix_OK_Section3_InlandSalt(self);
+function AssignStartingPlots:GlobalSix_OK_RunAll()
+	local ok1, det1 = AssignStartingPlots.GlobalSix_OK_Section1_CentreBand(self);
+	local ok2, det2 = AssignStartingPlots.GlobalSix_OK_Section2_d2(self);
+	local ok3, det3 = AssignStartingPlots.GlobalSix_OK_Section3_InlandSalt(self);
 	local ok4, det4 = true, "disabled_pre_solver_coastal_quota_gate";
-	local ok5, det5 = AssignStartingPlots.LekGlobalSix_OK_Section5_BalanceAndAssignFeasible(self);
-	local ok6, det6 = AssignStartingPlots.LekGlobalSix_OK_Section6_SiteQuality_PostPlacement(self);
+	local ok5, det5 = AssignStartingPlots.GlobalSix_OK_Section5_BalanceAndAssignFeasible(self);
+	local ok6, det6 = AssignStartingPlots.GlobalSix_OK_Section6_SiteQuality_PostPlacement(self);
 	local first_fail, first_det = nil, "";
 	if not ok1 then
 		first_fail, first_det = "s1", det1;
@@ -7572,15 +7572,15 @@ function AssignStartingPlots:LekGlobalSix_OK_RunAll()
 	};
 end
 
-function AssignStartingPlots:LekGlobalSix_OK_LogDiagnostics()
+function AssignStartingPlots:GlobalSix_OK_LogDiagnostics()
 	local rid = tostring(_lek_run_id or "na");
-	local R = AssignStartingPlots.LekGlobalSix_OK_RunAll(self);
-	local dLo = self._lek_g6_runtime_s1_min or self._lek_ok_diag_last_tuple_phase_s1min or LEK_G6_S1_D_MIN;
-	local dHi = self._lek_g6_runtime_s1_max or self._lek_ok_diag_last_tuple_phase_s1max or LEK_G6_S1_D_MAX;
-	local s2cap = self._lek_g6_runtime_s2_max or self._lek_ok_diag_last_tuple_phase_s2max or LEK_G6_S2_SECOND_NEAREST_MAX;
-	local mp = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local R = AssignStartingPlots.GlobalSix_OK_RunAll(self);
+	local dLo = self._lek_g6_runtime_s1_min or self._lek_ok_diag_last_tuple_phase_s1min or G6_S1_D_MIN;
+	local dHi = self._lek_g6_runtime_s1_max or self._lek_ok_diag_last_tuple_phase_s1max or G6_S1_D_MAX;
+	local s2cap = self._lek_g6_runtime_s2_max or self._lek_ok_diag_last_tuple_phase_s2max or G6_S2_SECOND_NEAREST_MAX;
+	local mp = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	local mpStr = "_minPair_ge" .. tostring(mp);
-	LekPlacementProbeLog("### LekGlobalSix_OK diag runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix_OK diag runId=" .. rid ..
 		" spec=SCRATCHPAD-placement-spec-v0.11 first_fail=" .. tostring(R.first_fail or "none") ..
 		" all_hard_pass=" .. (R.all_hard_pass and "1" or "0") ..
 		" s1_centre_" .. tostring(dLo) .. "_" .. tostring(dHi) .. "=" .. (R.s1_ok and "pass" or "fail") .. " " .. tostring(R.s1_det) ..
@@ -7591,7 +7591,7 @@ function AssignStartingPlots:LekGlobalSix_OK_LogDiagnostics()
 		" s6_EvaluateCandidate_meets_minimums=" .. (R.s6_ok and "pass" or "fail") .. " " .. tostring(R.s6_det));
 end
 
-function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterTupleCommit()
+function AssignStartingPlots:GlobalSix_LogRuleAuditAfterTupleCommit()
 	if self.iNumCivs ~= 6 then
 		return;
 	end
@@ -7600,18 +7600,18 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterTupleCommit()
 	for i = 1, 6 do
 		local ti = self.startingPlots[i];
 		if not ti or type(ti[1]) ~= "number" or type(ti[2]) ~= "number" then
-			LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterTuple runId=" .. rid .. " status=incomplete_starts", 2);
+			PlacementProbeLog("### GlobalSix ruleAuditAfterTuple runId=" .. rid .. " status=incomplete_starts", 2);
 			return;
 		end
 		for j = i + 1, 6 do
 			local tj = self.startingPlots[j];
 			if not tj or type(tj[1]) ~= "number" or type(tj[2]) ~= "number" then
-				LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterTuple runId=" .. rid .. " status=incomplete_starts", 2);
+				PlacementProbeLog("### GlobalSix ruleAuditAfterTuple runId=" .. rid .. " status=incomplete_starts", 2);
 				return;
 			end
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
 			if d == nil then
-				LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterTuple runId=" .. rid .. " status=no_PlotDistance", 2);
+				PlacementProbeLog("### GlobalSix ruleAuditAfterTuple runId=" .. rid .. " status=no_PlotDistance", 2);
 				return;
 			end
 			if minD == nil or d < minD then
@@ -7619,7 +7619,7 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterTupleCommit()
 			end
 		end
 	end
-	local dReq = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local dReq = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	local pairwiseOk = true;
 	if type(dReq) == "number" and dReq >= 2 then
 		for i = 1, 6 do
@@ -7634,12 +7634,12 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterTupleCommit()
 					pairwiseOk = false;
 					break;
 				end
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, ti[1], ti[2], tj[1], tj[2]);
 				if d == nil then
 					pairwiseOk = false;
 					break;
 				end
-				local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, ti[1], ti[2], tj[1], tj[2], dReq);
+				local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, ti[1], ti[2], tj[1], tj[2], dReq);
 				if d < req then
 					pairwiseOk = false;
 					break;
@@ -7652,37 +7652,37 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterTupleCommit()
 	end
 	local nCoastR = 0;
 	for r = 1, 6 do
-		local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsNoNormalize(self, r);
+		local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsNoNormalize(self, r);
 		local isC = (m.alongOcean == true);
 		if isC then
 			nCoastR = nCoastR + 1;
 		end
 	end
-	LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterTuple runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix ruleAuditAfterTuple runId=" .. rid ..
 		" scope=region_slots" ..
 		" minPlotDist=" .. tostring(minD) ..
 		" minRequiredPairwisePlotDist=" .. tostring(dReq) ..
 		" pairwiseOk=" .. (pairwiseOk and "1" or "0") ..
 		" regionsCoastalLike=" .. tostring(nCoastR) ..
-		" noCoastInlandEnforced=" .. (AssignStartingPlots.LekGlobalSix_NoCoastInlandEnforced(self) and "1" or "0"), 2);
+		" noCoastInlandEnforced=" .. (AssignStartingPlots.GlobalSix_NoCoastInlandEnforced(self) and "1" or "0"), 2);
 end
 
-function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterPlayers()
+function AssignStartingPlots:GlobalSix_LogRuleAuditAfterPlayers()
 	if self.iNumCivs ~= 6 then
 		return;
 	end
 	local rid = tostring(_lek_run_id or "na");
-	local dsb = LekSafeGetDisableStartBiasOption();
+	local dsb = SafeGetDisableStartBiasOption();
 	if dsb == 1 then
-		LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterPlayers runId=" .. rid .. " status=skipped_GAMEOPTION_DISABLE_START_BIAS", 2);
+		PlacementProbeLog("### GlobalSix ruleAuditAfterPlayers runId=" .. rid .. " status=skipped_GAMEOPTION_DISABLE_START_BIAS", 2);
 		return;
 	end
-	local plist, perr = AssignStartingPlots.LekGlobalSix_Section5_BuildPlayerBiasPlist(self);
+	local plist, perr = AssignStartingPlots.GlobalSix_Section5_BuildPlayerBiasPlist(self);
 	if not plist then
-		LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterPlayers runId=" .. rid .. " status=plist_err_" .. tostring(perr), 2);
+		PlacementProbeLog("### GlobalSix ruleAuditAfterPlayers runId=" .. rid .. " status=plist_err_" .. tostring(perr), 2);
 		return;
 	end
-	local enforceNC = AssignStartingPlots.LekGlobalSix_NoCoastInlandEnforced(self);
+	local enforceNC = AssignStartingPlots.GlobalSix_NoCoastInlandEnforced(self);
 	local avoidHard = (self._lek_global_six_s5_avoid_hard ~= false);
 	local primHard = (self._lek_global_six_s5_prim_hard ~= false);
 	local function okCoastalMeta(m)
@@ -7726,7 +7726,7 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterPlayers()
 	local parts = {};
 	local minD = nil;
 	local pairwiseOk = true;
-	local dReq = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local dReq = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	for i = 1, 6 do
 		for j = i + 1, 6 do
 			local pi = Players[self.player_ID_list[i]];
@@ -7737,12 +7737,12 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterPlayers()
 				if spi and spj then
 					local x1, y1 = spi:GetX(), spi:GetY();
 					local x2, y2 = spj:GetX(), spj:GetY();
-					local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x1, y1, x2, y2);
+					local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x1, y1, x2, y2);
 					if d and (minD == nil or d < minD) then
 						minD = d;
 					end
 					if type(dReq) == "number" and dReq >= 2 and d then
-						local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, x1, y1, x2, y2, dReq);
+						local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, x1, y1, x2, y2, dReq);
 						if d < req then
 							pairwiseOk = false;
 						end
@@ -7759,7 +7759,7 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterPlayers()
 			parts[#parts + 1] = "pid" .. tostring(p.pid) .. "=no_plot";
 		else
 			local x, y = sp:GetX(), sp:GetY();
-			local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, x, y);
+			local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, x, y);
 			local reg = regionIndexForStartXY(x, y);
 			local bad = false;
 			local why = {};
@@ -7798,7 +7798,7 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterPlayers()
 			parts[#parts + 1] = string.format("pid%d=%s:%s:c%s", p.pid, p.tag, w, okCoastalMeta(m) and "1" or "0");
 		end
 	end
-	LekPlacementProbeLog("### LekGlobalSix ruleAuditAfterPlayers runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix ruleAuditAfterPlayers runId=" .. rid ..
 		" scope=final_player_plots" ..
 		" violations=" .. tostring(viol) ..
 		" minPlotDist=" .. tostring(minD) ..
@@ -7808,7 +7808,7 @@ function AssignStartingPlots:LekGlobalSix_LogRuleAuditAfterPlayers()
 		" detail=" .. table.concat(parts, ";"), 2);
 end
 
-local function LekGlobalSix_CopyBufferFields()
+local function GlobalSix_CopyBufferFields()
 	return {
 		"distanceData",
 		"playerCollisionData",
@@ -7825,11 +7825,11 @@ local function LekGlobalSix_CopyBufferFields()
 	};
 end
 
-function AssignStartingPlots:LekGlobalSix_SnapshotPlaceImpactState()
+function AssignStartingPlots:GlobalSix_SnapshotPlaceImpactState()
 	local iW, iH = Map.GetGridSize();
 	local n = iW * iH;
 	local snap = { n = n, layers = {} };
-	for _, name in ipairs(LekGlobalSix_CopyBufferFields()) do
+	for _, name in ipairs(GlobalSix_CopyBufferFields()) do
 		local src = self[name];
 		local cpy = {};
 		for i = 1, n do
@@ -7840,12 +7840,12 @@ function AssignStartingPlots:LekGlobalSix_SnapshotPlaceImpactState()
 	return snap;
 end
 
-function AssignStartingPlots:LekGlobalSix_RestorePlaceImpactState(snap)
+function AssignStartingPlots:GlobalSix_RestorePlaceImpactState(snap)
 	if not snap or not snap.layers then
 		return;
 	end
 	local n = snap.n;
-	for _, name in ipairs(LekGlobalSix_CopyBufferFields()) do
+	for _, name in ipairs(GlobalSix_CopyBufferFields()) do
 		local src = snap.layers[name];
 		local dst = self[name];
 		if src and dst then
@@ -7856,18 +7856,18 @@ function AssignStartingPlots:LekGlobalSix_RestorePlaceImpactState(snap)
 	end
 end
 
-function AssignStartingPlots:LekGlobalSix_TiebreakMaxCentrDeviation()
+function AssignStartingPlots:GlobalSix_TiebreakMaxCentrDeviation()
 	local iW, iH = Map.GetGridSize();
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
 	local worst = 0;
 	for r = 1, 6 do
 		local sp = self.startingPlots[r];
-		local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sp[1], sp[2], cx, cy);
+		local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sp[1], sp[2], cx, cy);
 		if not d then
 			return math.huge;
 		end
-		local dev = math.abs(d - LEK_G6_S1_TARGET_D);
+		local dev = math.abs(d - G6_S1_TARGET_D);
 		if dev > worst then
 			worst = dev;
 		end
@@ -7875,8 +7875,8 @@ function AssignStartingPlots:LekGlobalSix_TiebreakMaxCentrDeviation()
 	return worst;
 end
 
-function AssignStartingPlots:LekGlobalSix_CountMaskedMeetsMinOutsideInsideCentreBand(region_r)
-	local list = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, region_r, false);
+function AssignStartingPlots:GlobalSix_CountMaskedMeetsMinOutsideInsideCentreBand(region_r)
+	local list = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, region_r, false);
 	local rt = self.regionTypes[region_r];
 	if not rt then
 		return 0, 0, nil, nil;
@@ -7897,12 +7897,12 @@ function AssignStartingPlots:LekGlobalSix_CountMaskedMeetsMinOutsideInsideCentre
 		self.distanceData[plotIndex] = savedDD;
 		if meetsMin then
 			maskedAll = maskedAll + 1;
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, cx, cy);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, cx, cy);
 			if d then
 				if dLo == nil or d < dLo then dLo = d; end
 				if dHi == nil or d > dHi then dHi = d; end
-				local bandLo = self._lek_g6_runtime_s1_min or LEK_G6_S1_D_MIN;
-				local bandHi = self._lek_g6_runtime_s1_max or LEK_G6_S1_D_MAX;
+				local bandLo = self._lek_g6_runtime_s1_min or G6_S1_D_MIN;
+				local bandHi = self._lek_g6_runtime_s1_max or G6_S1_D_MAX;
 				if d >= bandLo and d <= bandHi then
 					inBand = inBand + 1;
 				end
@@ -7912,7 +7912,7 @@ function AssignStartingPlots:LekGlobalSix_CountMaskedMeetsMinOutsideInsideCentre
 	return maskedAll, inBand, dLo, dHi;
 end
 
-function AssignStartingPlots:LekGlobalSix_LogTupleProbeLayerSnapshot()
+function AssignStartingPlots:GlobalSix_LogTupleProbeLayerSnapshot()
 	local rid = tostring(_lek_run_id or "na");
 	local iW, iH = Map.GetGridSize();
 	local n = iW * iH;
@@ -7932,15 +7932,15 @@ function AssignStartingPlots:LekGlobalSix_LogTupleProbeLayerSnapshot()
 			csPos = csPos + 1;
 		end
 	end
-	LekPlacementProbeLog("### LekGlobalSix tupleProbeLayer runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix tupleProbeLayer runId=" .. rid ..
 		" grid=" .. tostring(iW) .. "x" .. tostring(iH) ..
 		" distanceData_gt0=" .. tostring(ddPos) .. " distanceData_max=" .. tostring(ddMax) ..
 		" playerCollision_true=" .. tostring(pcPos) ..
 		" cityStateData_gt0=" .. tostring(csPos));
 end
 
-function AssignStartingPlots:LekGlobalSix_TuplePoolDiagCollect(region_r)
-	local list = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, region_r, false);
+function AssignStartingPlots:GlobalSix_TuplePoolDiagCollect(region_r)
+	local list = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, region_r, false);
 	local rt = self.regionTypes[region_r];
 	local rawN = #list;
 	local iW, iH = Map.GetGridSize();
@@ -7960,9 +7960,9 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolDiagCollect(region_r)
 		end
 		local x = (plotIndex - 1) % iW;
 		local y = (plotIndex - x - 1) / iW;
-		local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, cx, cy);
-		local bandLo = self._lek_g6_runtime_s1_min or LEK_G6_S1_D_MIN;
-		local bandHi = self._lek_g6_runtime_s1_max or LEK_G6_S1_D_MAX;
+		local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, cx, cy);
+		local bandLo = self._lek_g6_runtime_s1_min or G6_S1_D_MIN;
+		local bandHi = self._lek_g6_runtime_s1_max or G6_S1_D_MAX;
 		local inBand = d and d >= bandLo and d <= bandHi;
 		if inBand then
 			rawInS1band = rawInS1band + 1;
@@ -8011,11 +8011,11 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolDiagCollect(region_r)
 	};
 end
 
-function AssignStartingPlots:LekGlobalSix_LogTuplePoolDiagLine(region_r, searchOrderedN)
+function AssignStartingPlots:GlobalSix_LogTuplePoolDiagLine(region_r, searchOrderedN)
 	local rid = tostring(_lek_run_id or "na");
-	local D = AssignStartingPlots.LekGlobalSix_TuplePoolDiagCollect(self, region_r);
+	local D = AssignStartingPlots.GlobalSix_TuplePoolDiagCollect(self, region_r);
 	local rt = self.regionTypes[region_r];
-	LekPlacementProbeAt(3, "### LekGlobalSix tuplePoolDiag runId=" .. rid ..
+	PlacementProbeAt(3, "### GlobalSix tuplePoolDiag runId=" .. rid ..
 		" region=" .. tostring(region_r) ..
 		" regionType=" .. tostring(rt) ..
 		" rawTupleStyleN=" .. tostring(D.rawN) ..
@@ -8031,7 +8031,7 @@ function AssignStartingPlots:LekGlobalSix_LogTuplePoolDiagLine(region_r, searchO
 		" note=tupleUses_NoCoastFalse_coastExcl_nextToCoast_and_threeFromCoast");
 end
 
-function AssignStartingPlots:LekGlobalSix_LogTuplePoolSpatial(region_r, pool)
+function AssignStartingPlots:GlobalSix_LogTuplePoolSpatial(region_r, pool)
 	if not pool or #pool < 1 then
 		return;
 	end
@@ -8055,7 +8055,7 @@ function AssignStartingPlots:LekGlobalSix_LogTuplePoolSpatial(region_r, pool)
 	if n >= 2 then
 		for i = 1, n - 1 do
 			for j = i + 1, n do
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, pool[i].x, pool[i].y, pool[j].x, pool[j].y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, pool[i].x, pool[i].y, pool[j].x, pool[j].y);
 				if type(d) == "number" then
 					pairCnt = pairCnt + 1;
 					pairSum = pairSum + d;
@@ -8068,7 +8068,7 @@ function AssignStartingPlots:LekGlobalSix_LogTuplePoolSpatial(region_r, pool)
 			local best = nil;
 			for j = 1, n do
 				if i ~= j then
-					local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, pool[i].x, pool[i].y, pool[j].x, pool[j].y);
+					local d = AssignStartingPlots.GlobalSix_PlotDistance(self, pool[i].x, pool[i].y, pool[j].x, pool[j].y);
 					if type(d) == "number" and (best == nil or d < best) then
 						best = d;
 					end
@@ -8086,7 +8086,7 @@ function AssignStartingPlots:LekGlobalSix_LogTuplePoolSpatial(region_r, pool)
 	local pmi = pairMin and tostring(pairMin) or "na";
 	local pma = pairMax and tostring(pairMax) or "na";
 	local nnm = nnMean and string.format("%.2f", nnMean) or "na";
-	LekPlacementProbeAt(3, "### LekGlobalSix tuplePoolSpatial runId=" .. rid ..
+	PlacementProbeAt(3, "### GlobalSix tuplePoolSpatial runId=" .. rid ..
 		" region=" .. tostring(region_r) ..
 		" n=" .. tostring(n) ..
 		" bboxMinMax=" .. tostring(xmin) .. "," .. tostring(ymin) .. ".." .. tostring(xmax) .. "," .. tostring(ymax) ..
@@ -8097,7 +8097,7 @@ function AssignStartingPlots:LekGlobalSix_LogTuplePoolSpatial(region_r, pool)
 		" xy=" .. table.concat(xyParts, ";"));
 end
 
-function AssignStartingPlots:LekGlobalSix_CoastalCountInSearchPool(byRegion, region_r)
+function AssignStartingPlots:GlobalSix_CoastalCountInSearchPool(byRegion, region_r)
 	local list = byRegion[region_r];
 	if not list then
 		return 0;
@@ -8112,7 +8112,7 @@ function AssignStartingPlots:LekGlobalSix_CoastalCountInSearchPool(byRegion, reg
 	return c;
 end
 
-function AssignStartingPlots:LekGlobalSix_RegionMinCoastalBandDeviationForTuple(byRegion, region_r)
+function AssignStartingPlots:GlobalSix_RegionMinCoastalBandDeviationForTuple(byRegion, region_r)
 	local list = byRegion[region_r];
 	if not list or #list == 0 then
 		return 999999;
@@ -8120,20 +8120,20 @@ function AssignStartingPlots:LekGlobalSix_RegionMinCoastalBandDeviationForTuple(
 	local iW, iH = Map.GetGridSize();
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
-	local dLo = self._lek_g6_runtime_s1_min or LEK_G6_S1_D_MIN;
-	local dHi = self._lek_g6_runtime_s1_max or LEK_G6_S1_D_MAX;
+	local dLo = self._lek_g6_runtime_s1_min or G6_S1_D_MIN;
+	local dHi = self._lek_g6_runtime_s1_max or G6_S1_D_MAX;
 	local best = nil;
 	for i = 1, #list do
 		local c = list[i];
 		local isCoast = (c.coastal_ok == true);
 		if c.coastal_ok == nil then
-			local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
+			local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
 			isCoast = (m.alongOcean == true);
 		end
 		if isCoast then
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, c.x, c.y, cx, cy);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, c.x, c.y, cx, cy);
 			if d and d >= dLo and d <= dHi then
-				local dev = math.abs(d - LEK_G6_S1_TARGET_D);
+				local dev = math.abs(d - G6_S1_TARGET_D);
 				if best == nil or dev < best then
 					best = dev;
 				end
@@ -8146,7 +8146,7 @@ function AssignStartingPlots:LekGlobalSix_RegionMinCoastalBandDeviationForTuple(
 	return best;
 end
 
-function AssignStartingPlots.LekGlobalSix_DfsFeasMarginTiebreak(self, a, b)
+function AssignStartingPlots.GlobalSix_DfsFeasMarginTiebreak(self, a, b)
 	local m = self._lek_g6_feas_margin_by_region;
 	if type(m) ~= "table" or self._lek_global_six_tuple_dfs_feas_margin == false then
 		return nil;
@@ -8162,7 +8162,7 @@ function AssignStartingPlots.LekGlobalSix_DfsFeasMarginTiebreak(self, a, b)
 	return nil;
 end
 
-function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
+function AssignStartingPlots:GlobalSix_BuildTupleDepthOrder(byRegion)
 	local depthOrder = { 1, 2, 3, 4, 5, 6 };
 	local thinFirst = (self._lek_global_six_dfs_thin_first ~= false);
 	local constraintWeighted = (self._lek_global_six_dfs_constraint_weighted ~= false);
@@ -8176,8 +8176,8 @@ function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
 		mode = coastalRingFirst and "coastal_ring_then_thin_then_coastal_tight" or "thin_then_coastal_tight";
 		table.sort(depthOrder, function(a, b)
 			if coastalRingFirst then
-				local qa = AssignStartingPlots.LekGlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, a);
-				local qb = AssignStartingPlots.LekGlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, b);
+				local qa = AssignStartingPlots.GlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, a);
+				local qb = AssignStartingPlots.GlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, b);
 				if qa ~= qb then
 					return qa < qb;
 				end
@@ -8186,12 +8186,12 @@ function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
 			if na ~= nb then
 				return na < nb;
 			end
-			local ca = AssignStartingPlots.LekGlobalSix_CoastalCountInSearchPool(self, byRegion, a);
-			local cb = AssignStartingPlots.LekGlobalSix_CoastalCountInSearchPool(self, byRegion, b);
+			local ca = AssignStartingPlots.GlobalSix_CoastalCountInSearchPool(self, byRegion, a);
+			local cb = AssignStartingPlots.GlobalSix_CoastalCountInSearchPool(self, byRegion, b);
 			if ca ~= cb then
 				return ca < cb;
 			end
-			local ft = AssignStartingPlots.LekGlobalSix_DfsFeasMarginTiebreak(self, a, b);
+			local ft = AssignStartingPlots.GlobalSix_DfsFeasMarginTiebreak(self, a, b);
 			if ft ~= nil then
 				return ft;
 			end
@@ -8201,8 +8201,8 @@ function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
 		mode = coastalRingFirst and "coastal_ring_then_thin_only" or "thin_first_only";
 		table.sort(depthOrder, function(a, b)
 			if coastalRingFirst then
-				local qa = AssignStartingPlots.LekGlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, a);
-				local qb = AssignStartingPlots.LekGlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, b);
+				local qa = AssignStartingPlots.GlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, a);
+				local qb = AssignStartingPlots.GlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, b);
 				if qa ~= qb then
 					return qa < qb;
 				end
@@ -8211,7 +8211,7 @@ function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
 			if na ~= nb then
 				return na < nb;
 			end
-			local ft = AssignStartingPlots.LekGlobalSix_DfsFeasMarginTiebreak(self, a, b);
+			local ft = AssignStartingPlots.GlobalSix_DfsFeasMarginTiebreak(self, a, b);
 			if ft ~= nil then
 				return ft;
 			end
@@ -8221,12 +8221,12 @@ function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
 		if coastalRingFirst then
 			mode = "coastal_ring_then_fixed_r";
 			table.sort(depthOrder, function(a, b)
-				local qa = AssignStartingPlots.LekGlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, a);
-				local qb = AssignStartingPlots.LekGlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, b);
+				local qa = AssignStartingPlots.GlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, a);
+				local qb = AssignStartingPlots.GlobalSix_RegionMinCoastalBandDeviationForTuple(self, byRegion, b);
 				if qa ~= qb then
 					return qa < qb;
 				end
-				local ft = AssignStartingPlots.LekGlobalSix_DfsFeasMarginTiebreak(self, a, b);
+				local ft = AssignStartingPlots.GlobalSix_DfsFeasMarginTiebreak(self, a, b);
 				if ft ~= nil then
 					return ft;
 				end
@@ -8244,13 +8244,13 @@ function AssignStartingPlots:LekGlobalSix_BuildTupleDepthOrder(byRegion)
 	local keyParts = {};
 	for ri = 1, 6 do
 		local rr = depthOrder[ri];
-		local nc = AssignStartingPlots.LekGlobalSix_CoastalCountInSearchPool(self, byRegion, rr);
+		local nc = AssignStartingPlots.GlobalSix_CoastalCountInSearchPool(self, byRegion, rr);
 		keyParts[#keyParts + 1] = string.format("r%d=n%d/c%d", rr, #byRegion[rr], nc);
 	end
 	return depthOrder, mode, table.concat(keyParts, ";");
 end
 
-function AssignStartingPlots:LekGlobalSix_LogTupleHeadGeometry(byRegion)
+function AssignStartingPlots:GlobalSix_LogTupleHeadGeometry(byRegion)
 	local rid = tostring(_lek_run_id or "na");
 	local heads = {};
 	local seg = {};
@@ -8258,7 +8258,7 @@ function AssignStartingPlots:LekGlobalSix_LogTupleHeadGeometry(byRegion)
 		local list = byRegion[r];
 		local c = list and list[1];
 		if not c then
-			LekPlacementProbeAt(1, "### LekGlobalSix tupleHeadGeom runId=" .. rid .. " error=missing_head r=" .. tostring(r));
+			PlacementProbeAt(1, "### GlobalSix tupleHeadGeom runId=" .. rid .. " error=missing_head r=" .. tostring(r));
 			return;
 		end
 		heads[r] = { x = c.x, y = c.y };
@@ -8266,21 +8266,21 @@ function AssignStartingPlots:LekGlobalSix_LogTupleHeadGeometry(byRegion)
 			"r%d=x%d,y%d pi=%d dMapC=%s ringDev=%s score=%s",
 			r, c.x, c.y, c.plotIndex, tostring(c.dMapCenter), tostring(c.ringDev), tostring(c.score));
 	end
-	LekPlacementProbeAt(3, "### LekGlobalSix tupleHeadCells runId=" .. rid .. " " .. table.concat(seg, "; "));
+	PlacementProbeAt(3, "### GlobalSix tupleHeadCells runId=" .. rid .. " " .. table.concat(seg, "; "));
 	local pw = {};
 	for i = 1, 6 do
 		for j = i + 1, 6 do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, heads[i].x, heads[i].y, heads[j].x, heads[j].y);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, heads[i].x, heads[i].y, heads[j].x, heads[j].y);
 			pw[#pw + 1] = string.format("d%d_%d=%s", i, j, d and tostring(d) or "na");
 		end
 	end
-	LekPlacementProbeAt(3, "### LekGlobalSix tupleHeadPairwise runId=" .. rid .. " " .. table.concat(pw, " "));
+	PlacementProbeAt(3, "### GlobalSix tupleHeadPairwise runId=" .. rid .. " " .. table.concat(pw, " "));
 	local snParts = {};
 	for ri = 1, 6 do
 		local dists = {};
 		for j = 1, 6 do
 			if j ~= ri then
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, heads[ri].x, heads[ri].y, heads[j].x, heads[j].y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, heads[ri].x, heads[ri].y, heads[j].x, heads[j].y);
 				if d then
 					dists[#dists + 1] = d;
 				end
@@ -8290,13 +8290,13 @@ function AssignStartingPlots:LekGlobalSix_LogTupleHeadGeometry(byRegion)
 		local d2 = dists[2];
 		snParts[#snParts + 1] = string.format("r%d=%s", ri, d2 ~= nil and tostring(d2) or "na");
 	end
-	local s2cap = self._lek_g6_runtime_s2_max or LEK_G6_S2_SECOND_NEAREST_MAX;
-	LekPlacementProbeAt(3, "### LekGlobalSix tupleHeadSecondNearest runId=" .. rid ..
+	local s2cap = self._lek_g6_runtime_s2_max or G6_S2_SECOND_NEAREST_MAX;
+	PlacementProbeAt(3, "### GlobalSix tupleHeadSecondNearest runId=" .. rid ..
 		" " .. table.concat(snParts, " ") ..
 		" s2_cap=" .. tostring(s2cap));
 end
 
-function AssignStartingPlots:LekGlobalSix_Rank1HeadFirstS2Violator(byRegion, s2cap)
+function AssignStartingPlots:GlobalSix_Rank1HeadFirstS2Violator(byRegion, s2cap)
 	if type(s2cap) ~= "number" then
 		return nil, nil;
 	end
@@ -8313,7 +8313,7 @@ function AssignStartingPlots:LekGlobalSix_Rank1HeadFirstS2Violator(byRegion, s2c
 		local dists = {};
 		for j = 1, 6 do
 			if j ~= ri then
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, heads[ri].x, heads[ri].y, heads[j].x, heads[j].y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, heads[ri].x, heads[ri].y, heads[j].x, heads[j].y);
 				if d then
 					dists[#dists + 1] = d;
 				end
@@ -8328,7 +8328,7 @@ function AssignStartingPlots:LekGlobalSix_Rank1HeadFirstS2Violator(byRegion, s2c
 	return nil, nil;
 end
 
-function AssignStartingPlots:LekGlobalSix_ForceGeometryPackMetrics(pack, targetD)
+function AssignStartingPlots:GlobalSix_ForceGeometryPackMetrics(pack, targetD)
 	local iW, iH = Map.GetGridSize();
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
@@ -8341,7 +8341,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackMetrics(pack, targetD
 		end
 		for j = i + 1, 6 do
 			local b = pack[j];
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
 			if d ~= nil and d < minPair then
 				minPair = d;
 			end
@@ -8353,12 +8353,12 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackMetrics(pack, targetD
 	local sumCenterDev = 0;
 	for r = 1, 6 do
 		local a = pack[r];
-		local dCenter = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a[1], a[2], cx, cy);
+		local dCenter = AssignStartingPlots.GlobalSix_PlotDistance(self, a[1], a[2], cx, cy);
 		local dists = {};
 		for j = 1, 6 do
 			if j ~= r then
 				local b = pack[j];
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
 				if d ~= nil then
 					dists[#dists + 1] = d;
 				end
@@ -8367,7 +8367,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackMetrics(pack, targetD
 		table.sort(dists);
 		local d1 = dists[1] or 999999;
 		local d2 = dists[2] or 999999;
-		local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, a[1], a[2]);
+		local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, a[1], a[2]);
 		local dev = math.abs((dCenter or targetD) - targetD);
 		per[r] = {
 			x = a[1],
@@ -8399,11 +8399,11 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackMetrics(pack, targetD
 	};
 end
 
-function AssignStartingPlots:LekGlobalSix_ForceGeometryBiasFit(pack)
+function AssignStartingPlots:GlobalSix_ForceGeometryBiasFit(pack)
 	if type(pack) ~= "table" then
 		return true, 0, 0, "na";
 	end
-	local plist, perr = AssignStartingPlots.LekGlobalSix_Section5_BuildPlayerBiasPlist(self);
+	local plist, perr = AssignStartingPlots.GlobalSix_Section5_BuildPlayerBiasPlist(self);
 	if not plist then
 		return true, 0, 0, "plist_err_" .. tostring(perr or "na");
 	end
@@ -8411,7 +8411,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryBiasFit(pack)
 	for r = 1, 6 do
 		local p = pack[r];
 		if p and type(p[1]) == "number" and type(p[2]) == "number" then
-			local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, p[1], p[2]);
+			local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, p[1], p[2]);
 			rmeta[r] = {
 				coastal = (m.alongOcean == true),
 				river = (m.isRiver == true or m.nearRiver == true),
@@ -8524,23 +8524,23 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryBiasFit(pack)
 end
 
 -- Lekmod spacing rules (user 2026-10-18), hard for accepting a set of six capitals:
--- 1. every capital's second-closest other capital is at most LEK_G6_S2_SECOND_NEAREST_MAX (15) tiles away;
+-- 1. every capital's second-closest other capital is at most G6_S2_SECOND_NEAREST_MAX (15) tiles away;
 -- 2. at most 2 pairs of capitals sit exactly at the minimum distance (Start Distance option, 11 for two ocean
 --    capitals), and no capital is in both pairs.
 -- A set that fails is kept as a fallback; RunTupleSearch only uses it on the last map layout.
-function AssignStartingPlots.LekSpacingRulesPass(self, pack, metrics, dMinPairOpt6)
+function AssignStartingPlots.SpacingRulesPass(self, pack, metrics, dMinPairOpt6)
 	if metrics == nil or metrics.maxD2 == nil then
 		return false, "no_metrics";
 	end
-	if metrics.maxD2 > LEK_G6_S2_SECOND_NEAREST_MAX then
+	if metrics.maxD2 > G6_S2_SECOND_NEAREST_MAX then
 		return false, "secondNearest=" .. tostring(metrics.maxD2);
 	end
 	local minPairs = {};
 	for i = 1, 6 do
 		for j = i + 1, 6 do
 			local a, b = pack[i], pack[j];
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
-			local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, a[1], a[2], b[1], b[2], dMinPairOpt6);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
+			local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, a[1], a[2], b[1], b[2], dMinPairOpt6);
 			if d ~= nil and req ~= nil and d <= req then
 				minPairs[#minPairs + 1] = { i, j };
 			end
@@ -8558,7 +8558,7 @@ function AssignStartingPlots.LekSpacingRulesPass(self, pack, metrics, dMinPairOp
 	return true, "ok";
 end
 
-function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, depthOrder)
+function AssignStartingPlots:GlobalSix_ForceGeometryPackFromPools(byRegion, depthOrder)
 	local function isEngineSafeStartCandidate(c)
 		if c == nil or type(c.x) ~= "number" or type(c.y) ~= "number" then
 			return false;
@@ -8590,7 +8590,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 	end
 	local targetD = tonumber(self._lek_global_six_force_geometry_target_center_d);
 	if type(targetD) ~= "number" or targetD < 1 then
-		targetD = LEK_G6_S1_TARGET_D;
+		targetD = G6_S1_TARGET_D;
 	end
 	local bandMin = tonumber(self._lek_global_six_force_geometry_center_band_min);
 	local bandMax = tonumber(self._lek_global_six_force_geometry_center_band_max);
@@ -8605,16 +8605,16 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 		bandMin = bandMax;
 		bandMax = tmp;
 	end
-	local dMinPairOpt6 = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local dMinPairOpt6 = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	if type(dMinPairOpt6) ~= "number" or dMinPairOpt6 < 2 then
-		dMinPairOpt6 = LEK_G6_MIN_PAIRWISE_PLOTDIST_FALLBACK;
+		dMinPairOpt6 = G6_MIN_PAIRWISE_PLOTDIST_FALLBACK;
 	end
 	local forceExactTwoCoastal = (self.BalancedCoastalExactTwo == true) and (self.ForceAllInlandPlayerSpawns ~= true);
 	local function countCoastalInPack(pack)
 		local n = 0;
 		for _, t in pairs(pack or {}) do
 			if t and type(t[1]) == "number" and type(t[2]) == "number" then
-				local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, t[1], t[2]);
+				local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, t[1], t[2]);
 				if m and m.alongOcean == true then
 					n = n + 1;
 				end
@@ -8632,7 +8632,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 		local out = {};
 		for i = 1, #pool do
 			local c = pool[i];
-			local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
+			local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
 			local isC = (m and m.alongOcean == true);
 			if wantCoastalOnly and isC then
 				out[#out + 1] = c;
@@ -8655,7 +8655,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 			if _lek_central_volcano and _lek_central_volcano_peak then
 				local pk = _lek_central_volcano_peak;
 				local gW = select(1, Map.GetGridSize());
-				nearPeak = Map.PlotDistance(c.x, c.y, pk % gW, math.floor(pk / gW)) < (LEK_CENTRAL_NW_START_CLEAR or 5);
+				nearPeak = Map.PlotDistance(c.x, c.y, pk % gW, math.floor(pk / gW)) < (CENTRAL_NW_START_CLEAR or 5);
 			end
 			if isEngineSafeStartCandidate(c) and not nearPeak then
 				fallback[#fallback + 1] = c;
@@ -8695,7 +8695,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 		if n < 1 then
 			return nil, nil;
 		end
-		local start = 1 + Map.Rand(n, "LekForceGeomPickStart");
+		local start = 1 + Map.Rand(n, "ForceGeomPickStart");
 		for off = 0, n - 1 do
 			local idx = ((start + off - 1) % n) + 1;
 			local c = pool[idx];
@@ -8704,8 +8704,8 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 				local ok = true;
 				for r2, t2 in pairs(pack) do
 					if t2 and type(t2[1]) == "number" and type(t2[2]) == "number" then
-						local dxy = AssignStartingPlots.LekGlobalSix_PlotDistance(self, c.x, c.y, t2[1], t2[2]);
-						local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, c.x, c.y, t2[1], t2[2], dMinPairOpt6);
+						local dxy = AssignStartingPlots.GlobalSix_PlotDistance(self, c.x, c.y, t2[1], t2[2]);
+						local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, c.x, c.y, t2[1], t2[2], dMinPairOpt6);
 						if dxy ~= nil and req ~= nil and dxy < req then
 							ok = false;
 							break;
@@ -8749,9 +8749,9 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 			okPack = false;
 		end
 		if okPack then
-			local m = AssignStartingPlots.LekGlobalSix_ForceGeometryPackMetrics(self, pack, targetD);
+			local m = AssignStartingPlots.GlobalSix_ForceGeometryPackMetrics(self, pack, targetD);
 			if m ~= nil then
-				local biasOk, bScore, bMax, bDet, bAssign, bCoastalPids = AssignStartingPlots.LekGlobalSix_ForceGeometryBiasFit(self, pack);
+				local biasOk, bScore, bMax, bDet, bAssign, bCoastalPids = AssignStartingPlots.GlobalSix_ForceGeometryBiasFit(self, pack);
 				if biasOk then
 					feasibleSamples = feasibleSamples + 1;
 					m.biasSoftScore = bScore;
@@ -8763,7 +8763,7 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 					m.samplesFeasible = feasibleSamples;
 					m.centerBandMin = bandMin;
 					m.centerBandMax = bandMax;
-				local spacingOk, spacingWhy = AssignStartingPlots.LekSpacingRulesPass(self, pack, m, dMinPairOpt6);
+				local spacingOk, spacingWhy = AssignStartingPlots.SpacingRulesPass(self, pack, m, dMinPairOpt6);
 				m.spacingWhy = spacingWhy;
 				if spacingOk then
 					if betterThan(m, bestMetrics) then
@@ -8784,11 +8784,11 @@ function AssignStartingPlots:LekGlobalSix_ForceGeometryPackFromPools(byRegion, d
 	return bestPack, bestMetrics, sampleN, candCap, bandMin, bandMax;
 end
 
-function AssignStartingPlots:LekGlobalSix_LogForceGeometryPack(rid, phaseIdx, phaseName, metrics, sampleN, candCap, bandMin, bandMax)
+function AssignStartingPlots:GlobalSix_LogForceGeometryPack(rid, phaseIdx, phaseName, metrics, sampleN, candCap, bandMin, bandMax)
 	if type(metrics) ~= "table" or type(metrics.per) ~= "table" then
 		return;
 	end
-	LekPlacementProbeAt(1, "### LekGlobalSix forceGeom runId=" .. tostring(rid) ..
+	PlacementProbeAt(1, "### GlobalSix forceGeom runId=" .. tostring(rid) ..
 		" phaseIndex=" .. tostring(phaseIdx) ..
 		" name=" .. tostring(phaseName) ..
 		" samples=" .. tostring(sampleN) ..
@@ -8812,7 +8812,7 @@ function AssignStartingPlots:LekGlobalSix_LogForceGeometryPack(rid, phaseIdx, ph
 			d1[#d1 + 1] = "r" .. tostring(r) .. ":" .. tostring(p.d1);
 			d2[#d2 + 1] = "r" .. tostring(r) .. ":" .. tostring(p.d2);
 			coast[#coast + 1] = "r" .. tostring(r) .. ":" .. tostring(p.coastal and "true" or "false");
-			LekPlacementProbeAt(1, "### LekGlobalSix forceGeomSlot runId=" .. tostring(rid) ..
+			PlacementProbeAt(1, "### GlobalSix forceGeomSlot runId=" .. tostring(rid) ..
 				" r=" .. tostring(r) ..
 				" x=" .. tostring(p.x) ..
 				" y=" .. tostring(p.y) ..
@@ -8822,7 +8822,7 @@ function AssignStartingPlots:LekGlobalSix_LogForceGeometryPack(rid, phaseIdx, ph
 				" d2=" .. tostring(p.d2));
 		end
 	end
-	LekPlacementProbeAt(1, "### LekGlobalSix forceGeomVectors runId=" .. tostring(rid) ..
+	PlacementProbeAt(1, "### GlobalSix forceGeomVectors runId=" .. tostring(rid) ..
 		" dCenter=[" .. table.concat(dC, ",") .. "]" ..
 		" d1=[" .. table.concat(d1, ",") .. "]" ..
 		" d2=[" .. table.concat(d2, ",") .. "]" ..
@@ -8831,7 +8831,7 @@ function AssignStartingPlots:LekGlobalSix_LogForceGeometryPack(rid, phaseIdx, ph
 		" overallMinCenter=" .. tostring(metrics.minCenter));
 end
 
-function AssignStartingPlots:LekGlobalSix_LogForceBiasAssignmentAudit()
+function AssignStartingPlots:GlobalSix_LogForceBiasAssignmentAudit()
 	local expected = self._lek_force_expected_pid_region;
 	if type(expected) ~= "table" then
 		return;
@@ -8859,7 +8859,7 @@ function AssignStartingPlots:LekGlobalSix_LogForceBiasAssignmentAudit()
 	end
 	table.sort(allPids);
 	for _, pid in ipairs(allPids) do
-		local player = LekSafeMajorPlayer(pid);
+		local player = SafeMajorPlayer(pid);
 		if player then
 			local sp = player:GetStartingPlot();
 			if sp then
@@ -8898,14 +8898,14 @@ function AssignStartingPlots:LekGlobalSix_LogForceBiasAssignmentAudit()
 		end
 		coastalStr = table.concat(cpy, ",");
 	end
-	LekPlacementProbeAt(1, "### LekGlobalSix forceBiasAudit runId=" .. tostring(_lek_run_id or "na") ..
+	PlacementProbeAt(1, "### GlobalSix forceBiasAudit runId=" .. tostring(_lek_run_id or "na") ..
 		" expected=[" .. table.concat(expParts, ",") .. "]" ..
 		" actual=[" .. table.concat(actParts, ",") .. "]" ..
 		" expectedCoastalPids=[" .. coastalStr .. "]" ..
 		" mismatch=" .. tostring(mismatch));
 end
 
-function AssignStartingPlots:LekGlobalSix_ForceApplyExpectedPlayerStarts()
+function AssignStartingPlots:GlobalSix_ForceApplyExpectedPlayerStarts()
 	if self._lek_global_six_force_geometry_only ~= true then
 		return;
 	end
@@ -8920,7 +8920,7 @@ function AssignStartingPlots:LekGlobalSix_ForceApplyExpectedPlayerStarts()
 		local t = (r and self.startingPlots[r]) or nil;
 		if t and type(t[1]) == "number" and type(t[2]) == "number" then
 			local p = Map.GetPlot(t[1], t[2]);
-			local pl = LekSafeMajorPlayer(pid);
+			local pl = SafeMajorPlayer(pid);
 			if p and pl then
 				pl:SetStartingPlot(p);
 				applied = applied + 1;
@@ -8931,24 +8931,24 @@ function AssignStartingPlots:LekGlobalSix_ForceApplyExpectedPlayerStarts()
 			miss = miss + 1;
 		end
 	end
-	LekPlacementProbeAt(1, "### LekGlobalSix forceBiasApply runId=" .. tostring(_lek_run_id or "na")
+	PlacementProbeAt(1, "### GlobalSix forceBiasApply runId=" .. tostring(_lek_run_id or "na")
 		.. " applied=" .. tostring(applied) .. " missing=" .. tostring(miss));
 end
 
-function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap, phaseIdx, phaseName, rid)
+function AssignStartingPlots:GlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap, phaseIdx, phaseName, rid)
 	if self._lek_global_six_tuple_pool_feas_probe == false then
 		return;
 	end
 	if type(s2cap) ~= "number" then
-		s2cap = self._lek_g6_runtime_s2_max or LEK_G6_S2_SECOND_NEAREST_MAX;
+		s2cap = self._lek_g6_runtime_s2_max or G6_S2_SECOND_NEAREST_MAX;
 	end
 	local kTop = tonumber(self._lek_global_six_feas_probe_topk);
 	if type(kTop) ~= "number" or kTop < 1 then
 		kTop = 4;
 	end
-	local dReq = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local dReq = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
 	if type(dReq) ~= "number" or dReq < 2 then
-		dReq = LEK_G6_MIN_PAIRWISE_PLOTDIST_FALLBACK;
+		dReq = G6_MIN_PAIRWISE_PLOTDIST_FALLBACK;
 	end
 
 	local crossCache = {};
@@ -8975,7 +8975,7 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap,
 			for j = 1, n2 do
 				local a = p1[i];
 				local b = p2[j];
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a.x, a.y, b.x, b.y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, a.x, a.y, b.x, b.y);
 				if type(d) == "number" and d < best then
 					best = d;
 				end
@@ -9012,7 +9012,7 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap,
 			_lek_bench_feas_h2max = "na";
 			_lek_bench_feas_margmin = "na";
 			_lek_bench_feas_k = tostring(kTop);
-			LekPlacementProbeLog("### LekGlobalSix tuplePoolFeasProbe runId=" .. rid ..
+			PlacementProbeLog("### GlobalSix tuplePoolFeasProbe runId=" .. rid ..
 				" phaseIndex=" .. tostring(phaseIdx) ..
 				" name=" .. tostring(phaseName or "?") ..
 				" status=abort_missing_head");
@@ -9024,7 +9024,7 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap,
 	local headPairMin = 999999;
 	for i = 1, 6 do
 		for j = i + 1, 6 do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, heads[i].x, heads[i].y, heads[j].x, heads[j].y);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, heads[i].x, heads[i].y, heads[j].x, heads[j].y);
 			if type(d) == "number" and d < headPairMin then
 				headPairMin = d;
 			end
@@ -9037,7 +9037,7 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap,
 		local dists = {};
 		for j = 1, 6 do
 			if j ~= ri then
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, heads[ri].x, heads[ri].y, heads[j].x, heads[j].y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, heads[ri].x, heads[ri].y, heads[j].x, heads[j].y);
 				if type(d) == "number" then
 					dists[#dists + 1] = d;
 				end
@@ -9130,7 +9130,7 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap,
 	_lek_bench_feas_margmin = (margMin < 900000) and tostring(margMin) or "na";
 	_lek_bench_feas_k = tostring(kTop);
 
-	LekPlacementProbeLog("### LekGlobalSix tuplePoolFeasProbe runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix tuplePoolFeasProbe runId=" .. rid ..
 		" phaseIndex=" .. tostring(phaseIdx) ..
 		" name=" .. tostring(phaseName or "?") ..
 		" kTop=" .. tostring(kTop) ..
@@ -9150,28 +9150,28 @@ function AssignStartingPlots:LekGlobalSix_TuplePoolFeasProbeRun(byRegion, s2cap,
 		" note=headGeometry_is_rank1_only_crossMinTopK_is_min_over_regionPairs_bestInTopK_slices_dfsTiebreak_uses_margins");
 end
 
-function AssignStartingPlots.LekGlobalSix_DefaultTupleRelaxationPhases()
+function AssignStartingPlots.GlobalSix_DefaultTupleRelaxationPhases()
 	return {
-		{ name = "base", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = LEK_G6_S1_D_MIN, s1_max = LEK_G6_S1_D_MAX, s2_max = LEK_G6_S2_SECOND_NEAREST_MAX },
-		{ name = "s2_plus_1", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = LEK_G6_S1_D_MIN, s1_max = LEK_G6_S1_D_MAX, s2_max = LEK_G6_S2_SECOND_NEAREST_MAX + 1 },
-		{ name = "s2_plus_2", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = LEK_G6_S1_D_MIN, s1_max = LEK_G6_S1_D_MAX, s2_max = LEK_G6_S2_SECOND_NEAREST_MAX + 2 },
-		{ name = "s2_plus_2_s1_relax_max", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = LEK_G6_S1_D_MIN, s1_max = LEK_G6_S1_RELAX_MAX, s2_max = LEK_G6_S2_SECOND_NEAREST_MAX + 2 },
+		{ name = "base", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = G6_S1_D_MIN, s1_max = G6_S1_D_MAX, s2_max = G6_S2_SECOND_NEAREST_MAX },
+		{ name = "s2_plus_1", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = G6_S1_D_MIN, s1_max = G6_S1_D_MAX, s2_max = G6_S2_SECOND_NEAREST_MAX + 1 },
+		{ name = "s2_plus_2", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = G6_S1_D_MIN, s1_max = G6_S1_D_MAX, s2_max = G6_S2_SECOND_NEAREST_MAX + 2 },
+		{ name = "s2_plus_2_s1_relax_max", max_fail_complete = 1000, max_leaf_evals = 8000, s1_min = G6_S1_D_MIN, s1_max = G6_S1_RELAX_MAX, s2_max = G6_S2_SECOND_NEAREST_MAX + 2 },
 	};
 end
 
 --[[
-	Geometry UI — LekMapGetCustomOption(13) in Lekmap_PangaeaPipeline.lua StartPlotSystem:
+	Geometry UI — MapGetCustomOption(13) in Lekmap_PangaeaPipeline.lua StartPlotSystem:
 
 	1 Legacy: _lek_global_six_skip_tuple_use_legacy = true; tuple skipped; HB legacy placement.
 	2 Global six: _lek_global_six_force_geometry_only = true uses sampled force-geometry packs (no tuple DFS). With force off and
-	solver on, LekGlobalSix_RunTupleSearch aborts to legacy (tuple DFS removed). _lek_global_six_tuple_regen_on_solver_fail
+	solver on, GlobalSix_RunTupleSearch aborts to legacy (tuple DFS removed). _lek_global_six_tuple_regen_on_solver_fail
 	controls layout regen on failure when applicable.
 
 	_one_map_placement_mode_: fractal/island outer redraws unchanged; on a fixed land mask, extra tuple phases hunt harder on the
-	same geometry and AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate suppresses HB layout regen from
+	same geometry and AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate suppresses HB layout regen from
 	placement/resource asserts (Pangaea max-outer failure in BalanceAndAssign still may request regen).
 ]]
-function AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(startDb)
+function AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(startDb)
 	local db = startDb;
 	if _lek_enable_hb_generatemap_regen_loop ~= true then
 		return false;
@@ -9182,7 +9182,7 @@ function AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(
 	return true;
 end
 
-function AssignStartingPlots.LekGlobalSix_SlowPaceLayoutGeometryBoost(layoutN)
+function AssignStartingPlots.GlobalSix_SlowPaceLayoutGeometryBoost(layoutN)
 	if type(layoutN) ~= "number" or layoutN < 6 then
 		return 0, 0;
 	end
@@ -9190,9 +9190,9 @@ function AssignStartingPlots.LekGlobalSix_SlowPaceLayoutGeometryBoost(layoutN)
 	return math.min(b, 10), math.min(math.floor(b / 2), 5);
 end
 
-function AssignStartingPlots:LekGlobalSix_FallbackSearchCandidateForRegion(region_r)
+function AssignStartingPlots:GlobalSix_FallbackSearchCandidateForRegion(region_r)
 	local tupleNoCoast = (self.ForceAllInlandPlayerSpawns == true);
-	local list = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, region_r, tupleNoCoast);
+	local list = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, region_r, tupleNoCoast);
 	local rt = self.regionTypes[region_r];
 	if not rt then
 		return nil;
@@ -9206,15 +9206,15 @@ function AssignStartingPlots:LekGlobalSix_FallbackSearchCandidateForRegion(regio
 		local plotIndex = list[idx];
 		local x = (plotIndex - 1) % iW;
 		local y = (plotIndex - x - 1) / iW;
-		local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, cx, cy);
+		local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, cx, cy);
 		if d then
-			local ringDev = math.abs(d - LEK_G6_S1_TARGET_D);
+			local ringDev = math.abs(d - G6_S1_TARGET_D);
 			local savedDD = self.distanceData[plotIndex];
 			self.distanceData[plotIndex] = 0;
 			local score, meetsMin = self:EvaluateCandidatePlot(plotIndex, rt);
 			self.distanceData[plotIndex] = savedDD;
-			local okSalt, _ = AssignStartingPlots.LekGlobalSix_OK_InlandSaltCell(self, plotIndex, nil);
-			local passDisk = AssignStartingPlots.LekGlobalSix_CoastalCandidatePassesSaltWaterDiskPct(self, plotIndex);
+			local okSalt, _ = AssignStartingPlots.GlobalSix_OK_InlandSaltCell(self, plotIndex, nil);
+			local passDisk = AssignStartingPlots.GlobalSix_CoastalCandidatePassesSaltWaterDiskPct(self, plotIndex);
 			local rank = ringDev * 1000000 - score;
 			if okSalt and passDisk
 				and (best == nil or rank < bestRank or (rank == bestRank and plotIndex < best.plotIndex)) then
@@ -9234,7 +9234,7 @@ function AssignStartingPlots:LekGlobalSix_FallbackSearchCandidateForRegion(regio
 	return best;
 end
 
-function AssignStartingPlots:LekGlobalSix_HexGoalGuidanceActive()
+function AssignStartingPlots:GlobalSix_HexGoalGuidanceActive()
 	local g = self._lek_global_six_hex_goal_guidance;
 	if g == false then
 		return false;
@@ -9245,7 +9245,7 @@ function AssignStartingPlots:LekGlobalSix_HexGoalGuidanceActive()
 	return self._lek_global_six_one_map_placement_mode == true;
 end
 
-function AssignStartingPlots:LekGlobalSix_WalkHexSpoke(cx, cy, dir, R, iW, iH, wrapX, wrapY)
+function AssignStartingPlots:GlobalSix_WalkHexSpoke(cx, cy, dir, R, iW, iH, wrapX, wrapY)
 	local x, y = cx, cy;
 	if type(GetHexNeighbor) ~= "function" or type(R) ~= "number" or R < 1 then
 		return x, y;
@@ -9256,7 +9256,7 @@ function AssignStartingPlots:LekGlobalSix_WalkHexSpoke(cx, cy, dir, R, iW, iH, w
 	return x, y;
 end
 
-function AssignStartingPlots:LekGlobalSix_RegionIndexAtPlotXY(x, y, iW, iH)
+function AssignStartingPlots:GlobalSix_RegionIndexAtPlotXY(x, y, iW, iH)
 	if self.regionData == nil then
 		return nil;
 	end
@@ -9267,7 +9267,7 @@ function AssignStartingPlots:LekGlobalSix_RegionIndexAtPlotXY(x, y, iW, iH)
 			and type(rd[3]) == "number" and type(rd[4]) == "number"
 			and rd[3] >= 1 and rd[4] >= 1
 		then
-			if self:LekPlotXYInRegionRectangle(x, y, rd[1], rd[2], rd[3], rd[4], iW, iH) then
+			if self:PlotXYInRegionRectangle(x, y, rd[1], rd[2], rd[3], rd[4], iW, iH) then
 				return r;
 			end
 		end
@@ -9275,14 +9275,14 @@ function AssignStartingPlots:LekGlobalSix_RegionIndexAtPlotXY(x, y, iW, iH)
 	return nil;
 end
 
-function AssignStartingPlots:LekGlobalSix_BuildHexGoalsForRotation(cx, cy, R, rot, iW, iH, wrapX, wrapY)
+function AssignStartingPlots:GlobalSix_BuildHexGoalsForRotation(cx, cy, R, rot, iW, iH, wrapX, wrapY)
 	local regByDir = {};
 	local posByDir = {};
 	for d = 1, 6 do
 		local dir = ((d - 1 + rot) % 6) + 1;
-		local vx, vy = AssignStartingPlots.LekGlobalSix_WalkHexSpoke(self, cx, cy, dir, R, iW, iH, wrapX, wrapY);
+		local vx, vy = AssignStartingPlots.GlobalSix_WalkHexSpoke(self, cx, cy, dir, R, iW, iH, wrapX, wrapY);
 		posByDir[d] = { x = vx, y = vy };
-		regByDir[d] = AssignStartingPlots.LekGlobalSix_RegionIndexAtPlotXY(self, vx, vy, iW, iH);
+		regByDir[d] = AssignStartingPlots.GlobalSix_RegionIndexAtPlotXY(self, vx, vy, iW, iH);
 		if regByDir[d] == nil then
 			return nil;
 		end
@@ -9304,7 +9304,7 @@ function AssignStartingPlots:LekGlobalSix_BuildHexGoalsForRotation(cx, cy, R, ro
 	return goals;
 end
 
-function AssignStartingPlots:LekGlobalSix_ScoreHexGoalsForPools(byRegion, goals)
+function AssignStartingPlots:GlobalSix_ScoreHexGoalsForPools(byRegion, goals)
 	local s = 0;
 	for r = 1, 6 do
 		local g = goals[r];
@@ -9320,7 +9320,7 @@ function AssignStartingPlots:LekGlobalSix_ScoreHexGoalsForPools(byRegion, goals)
 		end
 		for i = 1, #list do
 			local c = list[i];
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, c.x, c.y, g.x, g.y);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, c.x, c.y, g.x, g.y);
 			if type(d) == "number" and d < minAll then
 				minAll = d;
 			end
@@ -9332,7 +9332,7 @@ function AssignStartingPlots:LekGlobalSix_ScoreHexGoalsForPools(byRegion, goals)
 			end
 		end
 		s = s + minAll;
-		local cc = AssignStartingPlots.LekGlobalSix_CoastalCountInSearchPool(self, byRegion, r);
+		local cc = AssignStartingPlots.GlobalSix_CoastalCountInSearchPool(self, byRegion, r);
 		if cc > 0 then
 			if hasC then
 				s = s + 0.28 * minC;
@@ -9344,7 +9344,7 @@ function AssignStartingPlots:LekGlobalSix_ScoreHexGoalsForPools(byRegion, goals)
 	return s;
 end
 
-function AssignStartingPlots:LekGlobalSix_NudgeHexGoalsInlandByPool(byRegion, goals, iW, iH, wrapX, wrapY)
+function AssignStartingPlots:GlobalSix_NudgeHexGoalsInlandByPool(byRegion, goals, iW, iH, wrapX, wrapY)
 	if goals == nil or self._lek_global_six_hex_inland_goal_nudge == false then
 		return;
 	end
@@ -9353,7 +9353,7 @@ function AssignStartingPlots:LekGlobalSix_NudgeHexGoalsInlandByPool(byRegion, go
 		a = 0.32;
 	end
 	for r = 1, 6 do
-		if AssignStartingPlots.LekGlobalSix_CoastalCountInSearchPool(self, byRegion, r) == 0 then
+		if AssignStartingPlots.GlobalSix_CoastalCountInSearchPool(self, byRegion, r) == 0 then
 			local g = goals[r];
 			local rd = self.regionData and self.regionData[r];
 			if g and type(rd) == "table" and type(rd[1]) == "number" and type(rd[2]) == "number"
@@ -9376,7 +9376,7 @@ function AssignStartingPlots:LekGlobalSix_NudgeHexGoalsInlandByPool(byRegion, go
 	end
 end
 
-function AssignStartingPlots:LekGlobalSix_ApplyHexGoalSortToRegionPool(byRegion, r, gx, gy)
+function AssignStartingPlots:GlobalSix_ApplyHexGoalSortToRegionPool(byRegion, r, gx, gy)
 	local list = byRegion[r];
 	if not list or #list < 2 then
 		return;
@@ -9385,8 +9385,8 @@ function AssignStartingPlots:LekGlobalSix_ApplyHexGoalSortToRegionPool(byRegion,
 		if a.ringDev ~= b.ringDev then
 			return a.ringDev < b.ringDev;
 		end
-		local da = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a.x, a.y, gx, gy);
-		local db = AssignStartingPlots.LekGlobalSix_PlotDistance(self, b.x, b.y, gx, gy);
+		local da = AssignStartingPlots.GlobalSix_PlotDistance(self, a.x, a.y, gx, gy);
+		local db = AssignStartingPlots.GlobalSix_PlotDistance(self, b.x, b.y, gx, gy);
 		if type(da) ~= "number" then
 			da = 999999;
 		end
@@ -9403,7 +9403,7 @@ function AssignStartingPlots:LekGlobalSix_ApplyHexGoalSortToRegionPool(byRegion,
 	end);
 end
 
-function AssignStartingPlots:LekGlobalSix_ApplyHexGoalGuidanceToPools(byRegion)
+function AssignStartingPlots:GlobalSix_ApplyHexGoalGuidanceToPools(byRegion)
 	local rid = tostring(_lek_run_id or "na");
 	self._lek_g6_hex_goals = nil;
 	self._lek_g6_hex_rot = nil;
@@ -9415,12 +9415,12 @@ function AssignStartingPlots:LekGlobalSix_ApplyHexGoalGuidanceToPools(byRegion)
 	if self.iNumCivs ~= 6 then
 		return;
 	end
-	if not AssignStartingPlots.LekGlobalSix_HexGoalGuidanceActive(self) then
+	if not AssignStartingPlots.GlobalSix_HexGoalGuidanceActive(self) then
 		_lek_bench_hex_ok = "off";
 		return;
 	end
 	if type(GetHexNeighbor) ~= "function" then
-		LekPlacementProbeLog("### LekGlobalSix hexGoalGuidance runId=" .. rid .. " status=skip missing_GetHexNeighbor");
+		PlacementProbeLog("### GlobalSix hexGoalGuidance runId=" .. rid .. " status=skip missing_GetHexNeighbor");
 		_lek_bench_hex_ok = "no_api";
 		return;
 	end
@@ -9435,9 +9435,9 @@ function AssignStartingPlots:LekGlobalSix_ApplyHexGoalGuidanceToPools(byRegion)
 	end
 	local bestRot, bestGoals, bestScore = nil, nil, nil;
 	for rot = 0, 5 do
-		local goals = AssignStartingPlots.LekGlobalSix_BuildHexGoalsForRotation(self, cx, cy, R, rot, iW, iH, wrapX, wrapY);
+		local goals = AssignStartingPlots.GlobalSix_BuildHexGoalsForRotation(self, cx, cy, R, rot, iW, iH, wrapX, wrapY);
 		if goals then
-			local sc = AssignStartingPlots.LekGlobalSix_ScoreHexGoalsForPools(self, byRegion, goals);
+			local sc = AssignStartingPlots.GlobalSix_ScoreHexGoalsForPools(self, byRegion, goals);
 			if type(sc) == "number" and (bestScore == nil or sc < bestScore) then
 				bestScore = sc;
 				bestRot = rot;
@@ -9446,14 +9446,14 @@ function AssignStartingPlots:LekGlobalSix_ApplyHexGoalGuidanceToPools(byRegion)
 		end
 	end
 	if not bestGoals then
-		LekPlacementProbeLog("### LekGlobalSix hexGoalGuidance runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix hexGoalGuidance runId=" .. rid ..
 			" status=no_injective_rotation" ..
 			" cx=" .. tostring(cx) .. " cy=" .. tostring(cy) ..
 			" ringR=" .. tostring(R));
 		_lek_bench_hex_ok = "0";
 		return;
 	end
-	AssignStartingPlots.LekGlobalSix_NudgeHexGoalsInlandByPool(self, byRegion, bestGoals, iW, iH, wrapX, wrapY);
+	AssignStartingPlots.GlobalSix_NudgeHexGoalsInlandByPool(self, byRegion, bestGoals, iW, iH, wrapX, wrapY);
 	self._lek_g6_hex_goals = bestGoals;
 	self._lek_g6_hex_rot = bestRot;
 	self._lek_g6_hex_ringR = R;
@@ -9461,22 +9461,22 @@ function AssignStartingPlots:LekGlobalSix_ApplyHexGoalGuidanceToPools(byRegion)
 	for r = 1, 6 do
 		local g = bestGoals[r];
 		if g then
-			AssignStartingPlots.LekGlobalSix_ApplyHexGoalSortToRegionPool(self, byRegion, r, g.x, g.y);
+			AssignStartingPlots.GlobalSix_ApplyHexGoalSortToRegionPool(self, byRegion, r, g.x, g.y);
 		end
 	end
 	_lek_bench_hex_ok = "1";
 	_lek_bench_hex_rot = tostring(bestRot);
 	_lek_bench_hex_ringR = tostring(R);
-	LekPlacementProbeLog("### LekGlobalSix hexGoalGuidance runId=" .. rid ..
+	PlacementProbeLog("### GlobalSix hexGoalGuidance runId=" .. rid ..
 		" status=applied" ..
 		" rot=" .. tostring(bestRot) ..
 		" ringR=" .. tostring(R) ..
 		" pickScore=" .. tostring(bestScore));
 end
 
-function AssignStartingPlots:LekGlobalSix_GatherSearchCandidatesOrdered(region_r)
+function AssignStartingPlots:GlobalSix_GatherSearchCandidatesOrdered(region_r)
 	local tupleNoCoast = (self.ForceAllInlandPlayerSpawns == true);
-	local list = AssignStartingPlots.LekGlobalSix_GatherTupleStyleCandidateIndices(self, region_r, tupleNoCoast);
+	local list = AssignStartingPlots.GlobalSix_GatherTupleStyleCandidateIndices(self, region_r, tupleNoCoast);
 	local rt = self.regionTypes[region_r];
 	if not rt then
 		return {};
@@ -9485,13 +9485,13 @@ function AssignStartingPlots:LekGlobalSix_GatherSearchCandidatesOrdered(region_r
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
 	local out = {};
-	local bandLo = self._lek_g6_runtime_s1_min or LEK_G6_S1_D_MIN;
-	local bandHi = self._lek_g6_runtime_s1_max or LEK_G6_S1_D_MAX;
+	local bandLo = self._lek_g6_runtime_s1_min or G6_S1_D_MIN;
+	local bandHi = self._lek_g6_runtime_s1_max or G6_S1_D_MAX;
 	for idx = 1, #list do
 		local plotIndex = list[idx];
 		local x = (plotIndex - 1) % iW;
 		local y = (plotIndex - x - 1) / iW;
-		local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, cx, cy);
+		local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, cx, cy);
 		if not d then
 		elseif d < bandLo or d > bandHi then
 		else
@@ -9500,8 +9500,8 @@ function AssignStartingPlots:LekGlobalSix_GatherSearchCandidatesOrdered(region_r
 			local score, meetsMin = self:EvaluateCandidatePlot(plotIndex, rt);
 			self.distanceData[plotIndex] = savedDD;
 			if meetsMin then
-				local okSalt, _ = AssignStartingPlots.LekGlobalSix_OK_InlandSaltCell(self, plotIndex, nil);
-				local passDisk = AssignStartingPlots.LekGlobalSix_CoastalCandidatePassesSaltWaterDiskPct(self, plotIndex);
+				local okSalt, _ = AssignStartingPlots.GlobalSix_OK_InlandSaltCell(self, plotIndex, nil);
+				local passDisk = AssignStartingPlots.GlobalSix_CoastalCandidatePassesSaltWaterDiskPct(self, plotIndex);
 				local acc = self._lek_diag_salt_disk_accum;
 				if acc and okSalt and self.plotDataIsCoastal[plotIndex] == true then
 					acc.coastalMeetsInlandSalt = (acc.coastalMeetsInlandSalt or 0) + 1;
@@ -9511,8 +9511,8 @@ function AssignStartingPlots:LekGlobalSix_GatherSearchCandidatesOrdered(region_r
 					end
 				end
 				if okSalt and passDisk then
-					local ringDev = math.abs(d - LEK_G6_S1_TARGET_D);
-					local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, x, y);
+					local ringDev = math.abs(d - G6_S1_TARGET_D);
+					local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, x, y);
 					out[#out + 1] = {
 						plotIndex = plotIndex,
 						x = x,
@@ -9537,11 +9537,11 @@ function AssignStartingPlots:LekGlobalSix_GatherSearchCandidatesOrdered(region_r
 			return a.plotIndex < b.plotIndex;
 	end);
 	if #out == 0 and self._lek_global_six_tuple_empty_pool_fallback ~= false then
-		local fb = AssignStartingPlots.LekGlobalSix_FallbackSearchCandidateForRegion(self, region_r);
+		local fb = AssignStartingPlots.GlobalSix_FallbackSearchCandidateForRegion(self, region_r);
 		if fb then
-			local fbm = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, fb.x, fb.y);
+			local fbm = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, fb.x, fb.y);
 			local rid = tostring(_lek_run_id or "na");
-			LekPlacementProbeAt(3, "### LekGlobalSix tuplePoolFallback runId=" .. rid ..
+			PlacementProbeAt(3, "### GlobalSix tuplePoolFallback runId=" .. rid ..
 				" region=" .. tostring(region_r) ..
 				" x=" .. tostring(fb.x) .. " y=" .. tostring(fb.y) ..
 				" pi=" .. tostring(fb.plotIndex) ..
@@ -9571,7 +9571,7 @@ function AssignStartingPlots:LekGlobalSix_GatherSearchCandidatesOrdered(region_r
 	return out;
 end
 
-function AssignStartingPlots:LekGlobalSix_CopyStartsTableForBest()
+function AssignStartingPlots:GlobalSix_CopyStartsTableForBest()
 	local t = {};
 	for r = 1, 6 do
 		local sp = self.startingPlots[r];
@@ -9583,7 +9583,7 @@ function AssignStartingPlots:LekGlobalSix_CopyStartsTableForBest()
 	return t;
 end
 
-function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
+function AssignStartingPlots:GlobalSix_RunTupleSearch()
 	local rid = tostring(_lek_run_id or "na");
 	if self.iNumCivs ~= 6 then
 		return false, 0, 0, 0, nil;
@@ -9600,7 +9600,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 	self._lek_spacing_fallback_metrics = nil;
 	self._lek_spacing_rejects = 0;
 	self._lek_tuple_search_success_phase_index = nil;
-	self._lek_g6_bias_policy = AssignStartingPlots.LekGlobalSix_BuildEffectiveBiasPolicy(self);
+	self._lek_g6_bias_policy = AssignStartingPlots.GlobalSix_BuildEffectiveBiasPolicy(self);
 
 	if self._lek_global_six_force_geometry_only ~= true then
 		self._lek_tuple_cause_gate = "tuple_dfs_removed";
@@ -9611,7 +9611,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		if type(mf) ~= "number" or mf < 1 then
 			mf = 1000;
 		end
-		LekPlacementProbeLog("### LekGlobalSix tupleSearch runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix tupleSearch runId=" .. rid ..
 			" status=aborted_non_force tuple_dfs_removed=1");
 		return false, 0, 0, mf, "tuple_dfs_removed";
 	end
@@ -9647,15 +9647,15 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 				name = "single",
 				max_fail_complete = mf,
 				max_leaf_evals = ml,
-				s1_min = LEK_G6_S1_D_MIN,
-				s1_max = LEK_G6_S1_D_MAX,
-				s2_max = LEK_G6_S2_SECOND_NEAREST_MAX,
+				s1_min = G6_S1_D_MIN,
+				s1_max = G6_S1_D_MAX,
+				s2_max = G6_S2_SECOND_NEAREST_MAX,
 			},
 		};
 	elseif type(self._lek_global_six_tuple_relaxation_phases) == "table" and #self._lek_global_six_tuple_relaxation_phases > 0 then
 		phases = self._lek_global_six_tuple_relaxation_phases;
 	else
-		phases = AssignStartingPlots.LekGlobalSix_DefaultTupleRelaxationPhases();
+		phases = AssignStartingPlots.GlobalSix_DefaultTupleRelaxationPhases();
 	end
 
 	if forceHardOnly and type(phases) == "table" and #phases > 1 then
@@ -9675,33 +9675,33 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			name = "one_map_finale_s2p6",
 			max_fail_complete = math.max(mf0 * 2, 2000),
 			max_leaf_evals = math.max(ml0 * 2, 16000),
-			s1_min = LEK_G6_S1_D_MIN,
-			s1_max = LEK_G6_S1_RELAX_MAX,
-			s2_max = LEK_G6_S2_SECOND_NEAREST_MAX + 6,
+			s1_min = G6_S1_D_MIN,
+			s1_max = G6_S1_RELAX_MAX,
+			s2_max = G6_S2_SECOND_NEAREST_MAX + 6,
 		};
 		phases[#phases + 1] = {
 			name = "one_map_finale_ultra",
 			max_fail_complete = math.max(mf0 * 4, 4000),
 			max_leaf_evals = math.max(ml0 * 4, 32000),
-			s1_min = LEK_G6_S1_D_MIN,
-			s1_max = math.min(LEK_G6_S1_RELAX_MAX + 3, 22),
-			s2_max = LEK_G6_S2_SECOND_NEAREST_MAX + 10,
+			s1_min = G6_S1_D_MIN,
+			s1_max = math.min(G6_S1_RELAX_MAX + 3, 22),
+			s2_max = G6_S2_SECOND_NEAREST_MAX + 10,
 		};
 	end
 
 	if forceHardOnly then
-		LekPlacementProbeLog("### LekGlobalSix tupleRelaxGate hard_only runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix tupleRelaxGate hard_only runId=" .. rid ..
 			" map_layout_attempt=" .. tostring(layoutN) ..
 			" relax_min_layout=" .. tostring(relaxMinLayout));
 	end
 
-	if LekMapgenLogAtLeast(2) then
-		AssignStartingPlots.LekGlobalSix_LogTupleProbeLayerSnapshot(self);
+	if MapgenLogAtLeast(2) then
+		AssignStartingPlots.GlobalSix_LogTupleProbeLayerSnapshot(self);
 	end
 
 	local lastFailKind = nil;
 	local lastFC, lastLE, lastMaxF = 0, 0, 0;
-	local doTuplePoolDiag3 = (self._lek_tuple_pool_diag ~= false) and LekMapgenLogAtLeast(3);
+	local doTuplePoolDiag3 = (self._lek_tuple_pool_diag ~= false) and MapgenLogAtLeast(3);
 
 	for phaseIdx, ph in ipairs(phases) do
 		local phaseName = ph.name or ("phase" .. tostring(phaseIdx));
@@ -9709,20 +9709,20 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		local s1b = ph.s1_max;
 		local s2m = ph.s2_max;
 		if type(s1a) ~= "number" then
-			s1a = LEK_G6_S1_D_MIN;
+			s1a = G6_S1_D_MIN;
 		end
 		if type(s1b) ~= "number" then
-			s1b = LEK_G6_S1_D_MAX;
+			s1b = G6_S1_D_MAX;
 		end
 		if type(s2m) ~= "number" then
-			s2m = LEK_G6_S2_SECOND_NEAREST_MAX;
+			s2m = G6_S2_SECOND_NEAREST_MAX;
 		end
 		local geomNote = "";
 		if self._lek_global_six_pace_fast ~= true and self._lek_global_six_fatal_on_exhausted == true then
-			local g2, g1 = AssignStartingPlots.LekGlobalSix_SlowPaceLayoutGeometryBoost(layoutN);
+			local g2, g1 = AssignStartingPlots.GlobalSix_SlowPaceLayoutGeometryBoost(layoutN);
 			if g2 > 0 or g1 > 0 then
 				s2m = s2m + g2;
-				s1b = math.min(s1b + g1, LEK_G6_S1_RELAX_MAX + 6);
+				s1b = math.min(s1b + g1, G6_S1_RELAX_MAX + 6);
 				geomNote = " slowPace_geom=+" .. tostring(g1) .. "s1_+" .. tostring(g2) .. "s2";
 			end
 		end
@@ -9733,7 +9733,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			end
 			if layoutN == maxL then
 				s2m = s2m + 3;
-				s1b = math.min(s1b + 4, LEK_G6_S1_RELAX_MAX + 8);
+				s1b = math.min(s1b + 4, G6_S1_RELAX_MAX + 8);
 				geomNote = geomNote .. " fastLastLayout=+4s1_+3s2";
 			end
 		end
@@ -9759,7 +9759,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			maxLeaf = 800;
 		end
 
-		LekPlacementProbeLog("### LekGlobalSix tuplePhase begin runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix tuplePhase begin runId=" .. rid ..
 			" phaseIndex=" .. tostring(phaseIdx) .. "/" .. tostring(#phases) ..
 			" name=" .. phaseName ..
 			" s1=" .. tostring(s1a) .. "-" .. tostring(s1b) ..
@@ -9770,10 +9770,10 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			" note=force_geometry_only");
 
 	self._lek_g6_feas_margin_by_region = nil;
-	local enforceNCPhase = AssignStartingPlots.LekGlobalSix_NoCoastInlandEnforced(self);
+	local enforceNCPhase = AssignStartingPlots.GlobalSix_NoCoastInlandEnforced(self);
 	local nCoastalRequired = 0;
 	do
-		local plistPhase, _ = AssignStartingPlots.LekGlobalSix_Section5_BuildPlayerBiasPlist(self);
+		local plistPhase, _ = AssignStartingPlots.GlobalSix_Section5_BuildPlayerBiasPlist(self);
 		if plistPhase then
 			for _, p in ipairs(plistPhase) do
 				if p.tag == "coastal" then
@@ -9790,13 +9790,13 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			return c.coastal_ok == true;
 		end
 		if c and type(c.x) == "number" and type(c.y) == "number" then
-			local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
+			local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, c.x, c.y);
 			return m.alongOcean == true;
 		end
 		return false;
 	end
 
-	if LekMapgenLogAtLeast(2) and AssignStartingPlots.LekGlobalSix_CoastalSaltDiskPctFilterActive(self)
+	if MapgenLogAtLeast(2) and AssignStartingPlots.GlobalSix_CoastalSaltDiskPctFilterActive(self)
 		and self._lek_global_six_coastal_disk3_pool_diag ~= false then
 		self._lek_diag_salt_disk_accum = { rejects = 0, byR = {}, coastalMeetsInlandSalt = 0 };
 	else
@@ -9806,7 +9806,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 	local byRegion = {};
 	local abortRegion = nil;
 	for r = 1, 6 do
-		byRegion[r] = AssignStartingPlots.LekGlobalSix_GatherSearchCandidatesOrdered(self, r);
+		byRegion[r] = AssignStartingPlots.GlobalSix_GatherSearchCandidatesOrdered(self, r);
 		domainBeforeN = domainBeforeN + #byRegion[r];
 		if enforceNCPhase and nCoastalRequired == 0 and #byRegion[r] > 0 then
 			local keep = {};
@@ -9822,8 +9822,8 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		end
 		domainAfterN = domainAfterN + #byRegion[r];
 		if doTuplePoolDiag3 then
-			AssignStartingPlots.LekGlobalSix_LogTuplePoolDiagLine(self, r, #byRegion[r]);
-			AssignStartingPlots.LekGlobalSix_LogTuplePoolSpatial(self, r, byRegion[r]);
+			AssignStartingPlots.GlobalSix_LogTuplePoolDiagLine(self, r, #byRegion[r]);
+			AssignStartingPlots.GlobalSix_LogTuplePoolSpatial(self, r, byRegion[r]);
 		end
 		if #byRegion[r] == 0 then
 			abortRegion = r;
@@ -9831,7 +9831,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		end
 	end
 
-	if self._lek_diag_salt_disk_accum and LekMapgenLogAtLeast(2) then
+	if self._lek_diag_salt_disk_accum and MapgenLogAtLeast(2) then
 		local acc = self._lek_diag_salt_disk_accum;
 		local rad = self._lek_global_six_coastal_salt_water_disk_radius;
 		if type(rad) ~= "number" or rad < 1 then
@@ -9848,7 +9848,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			sumVirt = sumVirt + n + rej;
 			parts[#parts + 1] = "r" .. tostring(r) .. ":pool=" .. tostring(n) .. "+diskOff=" .. tostring(rej);
 		end
-		LekPlacementProbeLog("### LekGlobalSix coastalSaltDiskPoolDiag runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix coastalSaltDiskPoolDiag runId=" .. rid ..
 			" phase=" .. phaseName ..
 			" saltDisk_pctMax=" .. tostring(pctMax) .. " hexR=" .. tostring(rad) ..
 			" coastal_meetsInlandSalt_evaluated=" .. tostring(acc.coastalMeetsInlandSalt or 0) ..
@@ -9858,8 +9858,8 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			" " .. table.concat(parts, ";"));
 		self._lek_diag_salt_disk_accum = nil;
 	end
-	if LekMapgenLogAtLeast(2) then
-		LekPlacementProbeLog("### LekGlobalSix tupleDomain phase runId=" .. rid ..
+	if MapgenLogAtLeast(2) then
+		PlacementProbeLog("### GlobalSix tupleDomain phase runId=" .. rid ..
 			" phaseIndex=" .. tostring(phaseIdx) ..
 			" name=" .. phaseName ..
 			" nCoastalRequired=" .. tostring(nCoastalRequired) ..
@@ -9870,12 +9870,12 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 	end
 
 	if abortRegion then
-		local maskedAll, inBand, dLo, dHi = AssignStartingPlots.LekGlobalSix_CountMaskedMeetsMinOutsideInsideCentreBand(self, abortRegion);
+		local maskedAll, inBand, dLo, dHi = AssignStartingPlots.GlobalSix_CountMaskedMeetsMinOutsideInsideCentreBand(self, abortRegion);
 		local dr = "na";
 		if dLo ~= nil and dHi ~= nil then
 			dr = tostring(dLo) .. "-" .. tostring(dHi);
 		end
-		LekPlacementProbeLog("### LekGlobalSix tuplePhase no_tupleStyle_land runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix tuplePhase no_tupleStyle_land runId=" .. rid ..
 			" phaseIndex=" .. tostring(phaseIdx) ..
 			" name=" .. phaseName ..
 			" region=" .. tostring(abortRegion) ..
@@ -9887,14 +9887,14 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		lastFC, lastLE = 0, 0;
 		lastFailKind = "no_candidates_r=" .. tostring(abortRegion);
 		self._lek_tuple_cause_gate = "empty_pool_r" .. tostring(abortRegion);
-		LekPlacementProbeLog("### LekGlobalSix tuplePhase end runId=" .. rid ..
+		PlacementProbeLog("### GlobalSix tuplePhase end runId=" .. rid ..
 			" phaseIndex=" .. tostring(phaseIdx) ..
 			" name=" .. phaseName ..
 			" status=skip_empty_pool");
 	else
-		AssignStartingPlots.LekGlobalSix_ApplyHexGoalGuidanceToPools(self, byRegion);
+		AssignStartingPlots.GlobalSix_ApplyHexGoalGuidanceToPools(self, byRegion);
 		local _okFeas, _errFeas = pcall(function()
-			AssignStartingPlots.LekGlobalSix_TuplePoolFeasProbeRun(self, byRegion, s2m, phaseIdx, phaseName, rid);
+			AssignStartingPlots.GlobalSix_TuplePoolFeasProbeRun(self, byRegion, s2m, phaseIdx, phaseName, rid);
 		end);
 		if not _okFeas then
 			self._lek_g6_feas_margin_by_region = nil;
@@ -9903,24 +9903,24 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			_lek_bench_feas_h2max = "na";
 			_lek_bench_feas_margmin = "na";
 			_lek_bench_feas_k = "na";
-			LekPlacementProbeLog("### LekGlobalSix tuplePoolFeasProbe pcall_fail runId=" .. rid ..
+			PlacementProbeLog("### GlobalSix tuplePoolFeasProbe pcall_fail runId=" .. rid ..
 				" phaseIndex=" .. tostring(phaseIdx) ..
 				" name=" .. tostring(phaseName or "?") ..
 				" err=" .. tostring(_errFeas));
 		end
 		if doTuplePoolDiag3 then
-			AssignStartingPlots.LekGlobalSix_LogTupleHeadGeometry(self, byRegion);
+			AssignStartingPlots.GlobalSix_LogTupleHeadGeometry(self, byRegion);
 		end
 		local depthOrder, dfsOrderMode, dfsOrderKeys =
-			AssignStartingPlots.LekGlobalSix_BuildTupleDepthOrder(self, byRegion);
-		if LekMapgenLogAtLeast(2) then
+			AssignStartingPlots.GlobalSix_BuildTupleDepthOrder(self, byRegion);
+		if MapgenLogAtLeast(2) then
 			local parts = {};
 			for d = 1, 6 do
 				local rg = depthOrder[d];
-				local nc = AssignStartingPlots.LekGlobalSix_CoastalCountInSearchPool(self, byRegion, rg);
+				local nc = AssignStartingPlots.GlobalSix_CoastalCountInSearchPool(self, byRegion, rg);
 				parts[#parts + 1] = string.format("d%d=r%d(n=%d,c=%d)", d, rg, #byRegion[rg], nc);
 			end
-			LekPlacementProbeLog("### LekGlobalSix tupleDfsOrder runId=" .. rid ..
+			PlacementProbeLog("### GlobalSix tupleDfsOrder runId=" .. rid ..
 				" phaseIndex=" .. tostring(phaseIdx) ..
 				" name=" .. phaseName ..
 				" dfsOrderMode=" .. tostring(dfsOrderMode) ..
@@ -9931,19 +9931,19 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		end
 
 		local forcePack, forceMetrics, forceSampleN, forceCap, forceBandMin, forceBandMax =
-			AssignStartingPlots.LekGlobalSix_ForceGeometryPackFromPools(self, byRegion, depthOrder);
+			AssignStartingPlots.GlobalSix_ForceGeometryPackFromPools(self, byRegion, depthOrder);
 		if forcePack ~= nil then
 			for r = 1, 6 do
 				local p = forcePack[r];
 				self.startingPlots[r] = { p[1], p[2], p[3] };
 				self:PlaceImpactAndRipples(p[1], p[2]);
 			end
-			AssignStartingPlots.LekGlobalSix_LogForceGeometryPack(self, rid, phaseIdx, phaseName, forceMetrics, forceSampleN, forceCap, forceBandMin, forceBandMax);
+			AssignStartingPlots.GlobalSix_LogForceGeometryPack(self, rid, phaseIdx, phaseName, forceMetrics, forceSampleN, forceCap, forceBandMin, forceBandMax);
 			local _okRuleAudF, _errRuleAudF = pcall(function()
-				AssignStartingPlots.LekGlobalSix_LogRuleAuditAfterTupleCommit(self);
+				AssignStartingPlots.GlobalSix_LogRuleAuditAfterTupleCommit(self);
 			end);
 			if not _okRuleAudF then
-				LekPlacementProbeAt(1, "### LekGlobalSix ruleAuditAfterTuple pcall_err runId=" .. rid
+				PlacementProbeAt(1, "### GlobalSix ruleAuditAfterTuple pcall_err runId=" .. rid
 					.. " err=" .. tostring(_errRuleAudF));
 			end
 			self._lek_tuple_cause_gate = "force_geometry_only";
@@ -9957,7 +9957,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			self._lek_g6_runtime_s1_min = nil;
 			self._lek_g6_runtime_s1_max = nil;
 			self._lek_g6_runtime_s2_max = nil;
-			LekPlacementProbeLog("### LekGlobalSix tuplePhase success_force_geometry_only runId=" .. rid ..
+			PlacementProbeLog("### GlobalSix tuplePhase success_force_geometry_only runId=" .. rid ..
 				" phaseIndex=" .. tostring(phaseIdx) ..
 				" name=" .. phaseName ..
 				" failComplete=0 leafEvals=0");
@@ -9968,7 +9968,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			lastMaxF = maxFail;
 			lastFailKind = "force_geometry_no_pack";
 			self._lek_tuple_cause_gate = "force_geometry_no_pack";
-			LekPlacementProbeLog("### LekGlobalSix tuplePhase end runId=" .. rid ..
+			PlacementProbeLog("### GlobalSix tuplePhase end runId=" .. rid ..
 				" phaseIndex=" .. tostring(phaseIdx) ..
 				" name=" .. phaseName ..
 				" status=force_geometry_no_pack");
@@ -9989,7 +9989,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 		end
 		local fb = self._lek_spacing_fallback_pack;
 		local fbm = self._lek_spacing_fallback_metrics;
-		LekPlacementProbeAt(1, "### LekSpacingRules no_passing_set runId=" .. rid ..
+		PlacementProbeAt(1, "### SpacingRules no_passing_set runId=" .. rid ..
 			" layout=" .. tostring(att) .. "/" .. tostring(maxL) ..
 			" rejects=" .. tostring(self._lek_spacing_rejects or 0) ..
 			" bestFailed=" .. tostring(fbm and fbm.spacingWhy or "none"));
@@ -10007,7 +10007,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 			self._lek_force_expected_coastal_pids = fbm.biasCoastalPids;
 			self._lek_tuple_search_success_phase_name = "spacing_rules_failed_last_layout";
 			self._lek_tuple_search_success_phase_index = 0;
-			LekPlacementProbeAt(1, "### LekSpacingRules rules_failed accepted_best runId=" .. rid ..
+			PlacementProbeAt(1, "### SpacingRules rules_failed accepted_best runId=" .. rid ..
 				" maxSecondNearest=" .. tostring(fbm.maxD2) ..
 				" minPair=" .. tostring(fbm.minPair) ..
 				" why=" .. tostring(fbm.spacingWhy));
@@ -10020,7 +10020,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 	if self._lek_tuple_cause_combo == nil then
 		self._lek_tuple_cause_combo = "na";
 	end
-	LekPlacementProbeAt(3, "### LekGlobalSix tupleSearch runId=" .. rid ..
+	PlacementProbeAt(3, "### GlobalSix tupleSearch runId=" .. rid ..
 		" status=fail_all_phases last_phase_failComplete=" .. tostring(lastFC) ..
 		" leafEvals=" .. tostring(lastLE) ..
 		" maxFail=" .. tostring(lastMaxF) ..
@@ -10028,7 +10028,7 @@ function AssignStartingPlots:LekGlobalSix_RunTupleSearch()
 	return false, lastFC, lastLE, lastMaxF, lastFailKind;
 end
 
-function AssignStartingPlots:LekGlobalSixChooseLocations(args)
+function AssignStartingPlots:GlobalSixChooseLocations(args)
 	local rid = tostring(_lek_run_id or "na");
 	local n = self.iNumCivs or 0;
 	local elig = (n == 6) and 1 or 0;
@@ -10047,9 +10047,9 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 				parts[#parts + 1] = string.format(
 					"r%d=t%d avgF=%.2f area=%d w%dxh%d",
 					r, rt, fert, area or -1, rw, rh);
-				local rawN = AssignStartingPlots.LekGlobalSix_CountRawFindStartStyleCandidates(self, r, false);
+				local rawN = AssignStartingPlots.GlobalSix_CountRawFindStartStyleCandidates(self, r, false);
 				rawParts[#rawParts + 1] = string.format("r%d:%d", r, rawN);
-				local okN, rawCheck = AssignStartingPlots.LekGlobalSix_CountEvaluateMeetsMinInRawPool(self, r, false);
+				local okN, rawCheck = AssignStartingPlots.GlobalSix_CountEvaluateMeetsMinInRawPool(self, r, false);
 				meetParts[#meetParts + 1] = string.format("r%d:%d/%d", r, okN, rawCheck);
 			else
 				parts[#parts + 1] = "r" .. tostring(r) .. "=?";
@@ -10061,15 +10061,15 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 			" rawFindStartStyleCandidates_NoCoastFalse=" .. table.concat(rawParts, ",") ..
 			" evalMeetsMin_maskOwnDD_postReserve=" .. table.concat(meetParts, ",");
 	end
-	LekPlacementProbeAt(2, "### LekGlobalSixChooseLocations runId=" .. rid ..
+	PlacementProbeAt(2, "### GlobalSixChooseLocations runId=" .. rid ..
 		" implementation=force_geometry_pack hook=after_DetermineRegionTypes" ..
 		" eligible_iNumCivs_eq_6=" .. tostring(elig) .. snap);
 	if elig == 1 and self._lek_global_six_skip_tuple_use_legacy == true then
 		self._lek_global_six_tuple_solver_accepted = true;
 		self._lek_global_six_placement_tier = "legacy_menu_skip_tuple";
-		LekPlacementProbeAt(1, "### LekGlobalSixChooseLocations runId=" .. rid ..
+		PlacementProbeAt(1, "### GlobalSixChooseLocations runId=" .. rid ..
 			" path=skip_tuple_use_legacy tuple_not_run=1");
-		if LekMapgenTupleBenchmarkMode() then
+		if MapgenTupleBenchmarkMode() then
 			_lek_bench_tuple_ok = 0;
 			_lek_bench_tuple_why = "menu_skip_tuple";
 			_lek_bench_tuple_leaf = 0;
@@ -10082,10 +10082,10 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 	end
 	if elig == 1 and self._lek_global_six_ripple_dry_run == true then
 		local okDry, errDry = pcall(function()
-			self:LekGlobalSix_LogRippleOrderedSampleDryRun();
+			self:GlobalSix_LogRippleOrderedSampleDryRun();
 		end);
 		if not okDry then
-			LekPlacementProbeAt(2, "### LekGlobalSix rippleOrderDryRun runId=" .. rid .. " pcall_err=" .. tostring(errDry));
+			PlacementProbeAt(2, "### GlobalSix rippleOrderDryRun runId=" .. rid .. " pcall_err=" .. tostring(errDry));
 		end
 	end
 	if elig ~= 1 then
@@ -10093,7 +10093,7 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 		self._lek_global_six_placement_tier = "legacy_not_six_civs";
 		return false;
 	end
-	local okSolve, fComplete, leafE, maxF, why = self:LekGlobalSix_RunTupleSearch();
+	local okSolve, fComplete, leafE, maxF, why = self:GlobalSix_RunTupleSearch();
 	local whyExtra = "";
 	if why ~= nil then
 		whyExtra = " why=" .. tostring(why);
@@ -10108,13 +10108,13 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 	if type(maxLL) ~= "number" or maxLL < 1 then
 		maxLL = 4;
 	end
-	LekPlacementProbeAt(1, "### LekGlobalSixChooseLocations runId=" .. rid ..
+	PlacementProbeAt(1, "### GlobalSixChooseLocations runId=" .. rid ..
 		" layout=" .. tostring(attL) .. "/" .. tostring(maxLL) ..
 		" solver_return=" .. (okSolve and "true" or "false") ..
 		" failComplete=" .. tostring(fComplete) ..
 		" leafEvals=" .. tostring(leafE) ..
 		" maxFailComplete=" .. tostring(maxF) .. whyExtra .. relaxExtra);
-	LekPlacementProbeAt(1, "### g6|cause runId=" .. rid ..
+	PlacementProbeAt(1, "### g6|cause runId=" .. rid ..
 		" status=" .. (okSolve and "ok" or "fail") ..
 		" gate=" .. tostring(self._lek_tuple_cause_gate or "na") ..
 		" prune=" .. tostring(self._lek_tuple_cause_prune or "na") ..
@@ -10128,7 +10128,7 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 	else
 		self._lek_global_six_placement_tier = "legacy_after_tuple_fail";
 	end
-	if LekMapgenTupleBenchmarkMode() then
+	if MapgenTupleBenchmarkMode() then
 		_lek_bench_tuple_ok = okSolve and 1 or 0;
 		_lek_bench_tuple_why = tostring(why or "");
 		_lek_bench_tuple_leaf = leafE;
@@ -10141,7 +10141,7 @@ function AssignStartingPlots:LekGlobalSixChooseLocations(args)
 end
 
 function AssignStartingPlots:ChooseLocations(args)
-	if not LekMapgenTupleBenchmarkMode() then
+	if not MapgenTupleBenchmarkMode() then
 		print("Map Generation - Choosing Start Locations for Civilizations");
 	end
 	local args = args or {};
@@ -10156,7 +10156,7 @@ function AssignStartingPlots:ChooseLocations(args)
 	-- these assignments will keep the default values in place.
 	self.centerBias = args.centerBias or self.centerBias; -- % of radius from region center to examine first
 	self.middleBias = args.middleBias or self.middleBias; -- % of radius from region center to check second
-	if not LekMapgenTupleBenchmarkMode() then
+	if not MapgenTupleBenchmarkMode() then
 		print(string.format("DEV/SAPHT Center bias %d, %d", self.centerBias, self.middleBias));
 	end
 	self.minFoodInner = args.minFoodInner or self.minFoodInner;
@@ -10174,13 +10174,13 @@ function AssignStartingPlots:ChooseLocations(args)
 	local lekSixBiasSkipsGlobalSolver = false;
 	if lekProbe then
 		local rid = tostring(_lek_run_id or "na");
-		local dsbRaw = LekSafeGetDisableStartBiasOption();
+		local dsbRaw = SafeGetDisableStartBiasOption();
 		local dsb = (dsbRaw == nil) and "pcall_err" or tostring(dsbRaw);
-		LekPlacementProbeAt(1, "### ChooseLocations begin runId=" .. rid ..
+		PlacementProbeAt(1, "### ChooseLocations begin runId=" .. rid ..
 			" layout=" .. tostring(_lek_map_layout_attempt or 1) ..
 			" skip_tuple_legacy=" .. tostring(self._lek_global_six_skip_tuple_use_legacy == true) ..
 			" tuple_regen_on_fail=" .. tostring(self._lek_global_six_tuple_regen_on_solver_fail == true));
-		LekPlacementProbeLog("### ChooseLocations begin runId=" .. rid ..
+		PlacementProbeLog("### ChooseLocations begin runId=" .. rid ..
 			" iNumCivs=" .. tostring(self.iNumCivs) ..
 			" mapLayout=" .. tostring(_lek_map_layout_attempt or 1) ..
 			" _lek_global_six_solver=true GAMEOPTION_DISABLE_START_BIAS=" .. dsb ..
@@ -10189,10 +10189,10 @@ function AssignStartingPlots:ChooseLocations(args)
 			" tuple_regen_on_fail=" .. tostring(self._lek_global_six_tuple_regen_on_solver_fail == true) ..
 			" fatal_on_exhausted=" .. tostring(self._lek_global_six_fatal_on_exhausted == true) ..
 			" NoCoastInland=" .. tostring(self.NoCoastInland) ..
-			" noCoastInlandEnforcedSix=" .. (AssignStartingPlots.LekGlobalSix_NoCoastInlandEnforced(self) and "1" or "0") ..
-			" minPairwisePlotDist=" .. tostring(AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption()));
+			" noCoastInlandEnforcedSix=" .. (AssignStartingPlots.GlobalSix_NoCoastInlandEnforced(self) and "1" or "0") ..
+			" minPairwisePlotDist=" .. tostring(AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption()));
 		if dsbRaw == 1 then
-			LekPlacementProbeLog("### LekGlobalSix runId=" .. rid .. " path=skipped reason=GAMEOPTION_DISABLE_START_BIAS");
+			PlacementProbeLog("### GlobalSix runId=" .. rid .. " path=skipped reason=GAMEOPTION_DISABLE_START_BIAS");
 			lekSixBiasSkipsGlobalSolver = true;
 			self._lek_global_six_tuple_solver_accepted = true;
 		end
@@ -10250,16 +10250,16 @@ function AssignStartingPlots:ChooseLocations(args)
 	-- Hook A (placement spec): after terrain + region types; bias-disable logged earlier, no solver call then.
 	if self._lek_global_six_solver == true and not lekSixBiasSkipsGlobalSolver then
 		local rid = tostring(_lek_run_id or "na");
-		if self:LekGlobalSixChooseLocations(args) == true then
+		if self:GlobalSixChooseLocations(args) == true then
 			local att0 = _lek_map_layout_attempt or 1;
 			local maxL0 = _lek_global_six_regen_max_layouts;
 			if type(maxL0) ~= "number" or maxL0 < 1 then
 				maxL0 = 4;
 			end
-			LekPlacementProbeAt(1, "### LekGlobalSix runId=" .. rid .. " path=solver_finished ChooseLocations_early_return=1"
+			PlacementProbeAt(1, "### GlobalSix runId=" .. rid .. " path=solver_finished ChooseLocations_early_return=1"
 				.. " layout=" .. tostring(att0) .. "/" .. tostring(maxL0)
 				.. " placement_tier=" .. tostring(self._lek_global_six_placement_tier or "?"));
-			self:LekAssertBalancedCoastalExactTwoOrRegen();
+			self:AssertBalancedCoastalExactTwoOrRegen();
 			return;
 		else
 			local maxRegenL = _lek_global_six_regen_max_layouts;
@@ -10274,27 +10274,27 @@ function AssignStartingPlots:ChooseLocations(args)
 				and att < maxRegenL then
 				_lek_global_six_request_map_regen_reason = "tuple_solver_no_accepted_tuple_skip_legacy";
 				_lek_global_six_request_map_regen = true;
-				LekPlacementProbeAt(1, "### LekGlobalSix runId=" .. rid ..
+				PlacementProbeAt(1, "### GlobalSix runId=" .. rid ..
 					" path=tuple_fail_skip_legacy layout=" .. tostring(att) .. "/" .. tostring(maxRegenL));
-				LekPlacementProbeAt(1, "### LekGlobalSix mapRegen request runId=" .. tostring(_lek_run_id or "na") ..
+				PlacementProbeAt(1, "### GlobalSix mapRegen request runId=" .. tostring(_lek_run_id or "na") ..
 					" layout=" .. tostring(att) .. "/" .. tostring(maxRegenL) ..
 					" reason=tuple_solver_no_accepted_tuple skip_legacy=1");
 				return;
 			end
 			if self._lek_global_six_fatal_on_exhausted == true
 				and self._lek_global_six_tuple_solver_accepted == false then
-				local msg = "### LekGlobalSix FATAL runId=" .. rid ..
+				local msg = "### GlobalSix FATAL runId=" .. rid ..
 					" exhausted_layouts=" .. tostring(att) .. "/" .. tostring(maxRegenL) ..
 					" tuple_solver_no_accepted_tuple no_HB_legacy_fallback";
-				LekPlacementProbeLog(msg);
-				error("LekGlobalSix: no valid six-tuple after " .. tostring(maxRegenL) ..
+				PlacementProbeLog(msg);
+				error("GlobalSix: no valid six-tuple after " .. tostring(maxRegenL) ..
 					" map layouts (Capital Precision Medium or Very Slow). Regenerate or relax start/island rules.");
 			end
-			LekPlacementProbeAt(2, "### LekGlobalSix runId=" .. rid ..
+			PlacementProbeAt(2, "### GlobalSix runId=" .. rid ..
 				" path=fallthrough legacy_ChooseLocations_continues=1 tuple_accepted=" .. tostring(self._lek_global_six_tuple_solver_accepted == true));
 			self._lek_legacy_forbid_forced_start_placement = (self._lek_global_six_tuple_solver_accepted == false);
 			if self._lek_legacy_forbid_forced_start_placement then
-				LekPlacementProbeAt(1, "### LekGlobalSix runId=" .. rid ..
+				PlacementProbeAt(1, "### GlobalSix runId=" .. rid ..
 					" legacy_after_tuple_fail=1 HB_SW_corner_force_disabled_if_triggered");
 			end
 		end
@@ -10523,7 +10523,7 @@ function AssignStartingPlots:ChooseLocations(args)
 		local bestUndesirable = math.huge;
 		local bestUndesirableDetail = "";
 		local bestStarts = nil;
-		for attempt = 1, LEK_VIRTUAL_SIX_ATTEMPTS do
+		for attempt = 1, VIRTUAL_SIX_ATTEMPTS do
 			restoreLayers();
 			local order;
 			if attempt == 1 then
@@ -10534,12 +10534,12 @@ function AssignStartingPlots:ChooseLocations(args)
 			else
 				order = GetShuffledCopyOfTable(regionAssignList);
 			end
-			local ok = self:LekRunOneStartPlacementPass(order, iNumRegions, res_reg, coastBudgetOrig);
+			local ok = self:RunOneStartPlacementPass(order, iNumRegions, res_reg, coastBudgetOrig);
 			if ok then
-				local mnear, m2nd = self:LekMinNearestAmongSix();
+				local mnear, m2nd = self:MinNearestAmongSix();
 				if mnear > 0 then
 					local score = mnear * 1000 + m2nd;
-					local undesirable, undesirableDetail = self:LekVirtualSixInlandOceanUndesirable();
+					local undesirable, undesirableDetail = self:VirtualSixInlandOceanUndesirable();
 					if score > bestScore or (score == bestScore and undesirable < bestUndesirable) then
 						local cand = copyBestStarts();
 						if cand then
@@ -10561,24 +10561,24 @@ function AssignStartingPlots:ChooseLocations(args)
 					self:PlaceImpactAndRipples(t[1], t[2]);
 				end
 			end
-			if LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile("### LekVirtualSix: picked minNearestCombo=" .. tostring(bestScore) .. " undesirableTotal=" .. tostring(bestUndesirable));
-				LekMapgenPrintAndDiagFile("### LekVirtualSix: undesirableDetail " .. tostring(bestUndesirableDetail));
+			if MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile("### VirtualSix: picked minNearestCombo=" .. tostring(bestScore) .. " undesirableTotal=" .. tostring(bestUndesirable));
+				MapgenPrintAndDiagFile("### VirtualSix: undesirableDetail " .. tostring(bestUndesirableDetail));
 			end
 		else
 			local order = {};
 			for i = 1, #regionAssignList do
 				order[i] = regionAssignList[i];
 			end
-			self:LekRunOneStartPlacementPass(order, iNumRegions, res_reg, coastBudgetOrig);
-			if LekMapgenPrint then LekMapgenPrint("### LekVirtualSix: fallback vanilla order (no successful retry set)"); end
+			self:RunOneStartPlacementPass(order, iNumRegions, res_reg, coastBudgetOrig);
+			if MapgenPrint then MapgenPrint("### VirtualSix: fallback vanilla order (no successful retry set)"); end
 		end
 	else
 		local order = {};
 		for i = 1, #regionAssignList do
 			order[i] = regionAssignList[i];
 		end
-		self:LekRunOneStartPlacementPass(order, iNumRegions, res_reg, coastBudgetOrig);
+		self:RunOneStartPlacementPass(order, iNumRegions, res_reg, coastBudgetOrig);
 	end
 	--
 
@@ -10612,12 +10612,12 @@ function AssignStartingPlots:ChooseLocations(args)
 		and self._lek_global_six_tuple_solver_accepted == false and att < maxRegenL then
 		_lek_global_six_request_map_regen_reason = "tuple_solver_no_accepted_tuple";
 		_lek_global_six_request_map_regen = true;
-		LekPlacementProbeAt(1, "### LekGlobalSix mapRegen request runId=" .. tostring(_lek_run_id or "na") ..
+		PlacementProbeAt(1, "### GlobalSix mapRegen request runId=" .. tostring(_lek_run_id or "na") ..
 			" layout=" .. tostring(att) .. "/" .. tostring(maxRegenL) .. " reason=tuple_solver_no_accepted_tuple");
 	end
 
 	if _lek_global_six_request_map_regen ~= true then
-		self:LekAssertBalancedCoastalExactTwoOrRegen();
+		self:AssertBalancedCoastalExactTwoOrRegen();
 	end
 
 	if lekProbe then
@@ -10632,12 +10632,12 @@ function AssignStartingPlots:ChooseLocations(args)
 				parts[#parts + 1] = string.format("r%d=nil", r);
 			end
 		end
-		LekPlacementProbeAt(1, "### ChooseLocations end runId=" .. rid ..
+		PlacementProbeAt(1, "### ChooseLocations end runId=" .. rid ..
 			" legacy_path=1 starts_placed=" .. tostring(n)
 			.. " placement_tier=" .. tostring(self._lek_global_six_placement_tier or "?"));
-		LekPlacementProbeLog("### ChooseLocations end runId=" .. rid ..
+		PlacementProbeLog("### ChooseLocations end runId=" .. rid ..
 			" legacy_path_completed=1 starts=" .. table.concat(parts, ";"));
-		self:LekGlobalSix_OK_LogDiagnostics();
+		self:GlobalSix_OK_LogDiagnostics();
 	end
 end
 ------------------------------------------------------------------------------
@@ -10645,7 +10645,7 @@ end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis, Fish_Count)
 	-- Returns two booleans. First is true if something was placed. Second true if Oasis placed.
-	-- maxCapitalGoodiesLeft: per-plot branch budget for legacy bonus placements (align with iNumFoodBonusNeeded cap of 3; coastal fish re-balance uses LekPlaceFishNearStart goodies_cap=3 separately).
+	-- maxCapitalGoodiesLeft: per-plot branch budget for legacy bonus placements (align with iNumFoodBonusNeeded cap of 3; coastal fish re-balance uses PlaceFishNearStart goodies_cap=3 separately).
 	--print("-"); print("Attempting to place a Bonus at: ", x, y);
 	local plot = Map.GetPlot(x, y);
 	local maxCapitalGoodiesLeft = 3
@@ -10754,7 +10754,7 @@ function AssignStartingPlots:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis
 		elseif placethis > 50 and placethis < 90 then
 			if maxCapitalGoodiesLeft > 0 then
 				plot:SetResourceType(self.sheep_ID, 1);
-				AssignStartingPlots.LekMaybePromoteLandToHill(plot, 70, "Lek sheep capital_goodies grass hill pct");
+				AssignStartingPlots.MaybePromoteLandToHill(plot, 70, "Lek sheep capital_goodies grass hill pct");
 				print("Placed Sheep.");
 				self.amounts_of_resources_placed[self.sheep_ID + 1] = self.amounts_of_resources_placed[self.sheep_ID + 1] + 1;
 				maxCapitalGoodiesLeft = maxCapitalGoodiesLeft - 1;
@@ -10850,7 +10850,7 @@ function AssignStartingPlots:AttemptToPlaceBonusResourceAtPlot(x, y, bAllowOasis
 			return true, false, false
 		elseif placethis > 25 and placethis < 75 then
 			plot:SetResourceType(self.sheep_ID, 1);
-			AssignStartingPlots.LekMaybePromoteLandToHill(plot, 100, "Lek sheep capital_goodies flood hill pct");
+			AssignStartingPlots.MaybePromoteLandToHill(plot, 100, "Lek sheep capital_goodies flood hill pct");
 			plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1);
 			print("Placed Sheep.");
 			self.amounts_of_resources_placed[self.sheep_ID + 1] = self.amounts_of_resources_placed[self.sheep_ID + 1] + 1;
@@ -10978,12 +10978,12 @@ function AssignStartingPlots:AttemptToPlaceSmallStrategicAtPlot(x, y)
 			local _, horse_small, _, iron_small = self:GetSmallStrategicResourceQuantityValues();
 			local iAmount = (choice == self.iron_ID) and iron_small or horse_small;
 			plot:SetResourceType(choice, iAmount);
-			AssignStartingPlots.LekStratAuditRecordHorseIron(self, choice, iAmount, plot, x, y);
+			AssignStartingPlots.StratAuditRecordHorseIron(self, choice, iAmount, plot, x, y);
 			self.amounts_of_resources_placed[choice + 1] = self.amounts_of_resources_placed[choice + 1] + iAmount;
 		else -- Can't be horses.
 			local _, _, _, iron_small = self:GetSmallStrategicResourceQuantityValues();
 			plot:SetResourceType(self.iron_ID, iron_small);
-			AssignStartingPlots.LekStratAuditRecordHorseIron(self, self.iron_ID, iron_small, plot, x, y);
+			AssignStartingPlots.StratAuditRecordHorseIron(self, self.iron_ID, iron_small, plot, x, y);
 			self.amounts_of_resources_placed[self.iron_ID + 1] = self.amounts_of_resources_placed[self.iron_ID + 1] + iron_small;
 			--print("Placed Iron.");
 		end
@@ -11262,7 +11262,7 @@ function AssignStartingPlots:AddStrategicBalanceResources(region_number)
 	local shuf_list;
 	local placed_iron, placed_horse, placed_oil, placed_alum, placed_coal, placed_uran = false, false, false, false, false, false;
 	-- RS5 oil/uranium recipe is band guarantees (replaces OG 2×oil + 2×uran-qty1 below).
-	local useOuBands = (self.resource_setting or 0) == 5 and AssignStartingPlots.LekStratOuBandsEnabled();
+	local useOuBands = (self.resource_setting or 0) == 5 and AssignStartingPlots.StratOuBandsEnabled();
 
 	-- OG balance path only: uranium deposits were qty=1.
 	if not useOuBands then
@@ -11293,7 +11293,7 @@ function AssignStartingPlots:AddStrategicBalanceResources(region_number)
 	end
 
 	if useOuBands then
-		self:LekStratPlaceOuBandsForRegion(region_number);
+		self:StratPlaceOuBandsForRegion(region_number);
 		placed_oil = true;
 		placed_uran = true;
 	else
@@ -11370,7 +11370,7 @@ function AssignStartingPlots:AddStrategicBalanceResources(region_number)
 		end
 	end
 	if self.resource_setting == 5 then
-		LekMapgenPrintAndDiagFile("### LEK_STRAT_BALANCE region_done runId=" .. tostring(_lek_run_id or "na")
+		MapgenPrintAndDiagFile("### STRAT_BALANCE region_done runId=" .. tostring(_lek_run_id or "na")
 			.. " region=" .. tostring(region_number)
 			.. " iron_ok=" .. tostring(placed_iron)
 			.. " horse_ok=" .. tostring(placed_horse)
@@ -11465,7 +11465,7 @@ function AssignStartingPlots:AttemptToPlaceStoneAtGrassPlot(x, y)
 	return false
 end
 
-function AssignStartingPlots:LekTryPlaceStoneOnRingPrefHills(x, y, ringAdjustments)
+function AssignStartingPlots:TryPlaceStoneOnRingPrefHills(x, y, ringAdjustments)
 	local iW, iH = Map.GetGridSize();
 	local hillArid, flatArid = {}, {};
 	local flatTemperate = {};
@@ -11491,15 +11491,15 @@ function AssignStartingPlots:LekTryPlaceStoneOnRingPrefHills(x, y, ringAdjustmen
 		end
 	end
 	for i = #flatTemperate, 2, -1 do
-		local j = 1 + Map.Rand(i, "LekStoneGrassFlatOrd");
+		local j = 1 + Map.Rand(i, "StoneGrassFlatOrd");
 		flatTemperate[i], flatTemperate[j] = flatTemperate[j], flatTemperate[i];
 	end
 	for i = #flatArid, 2, -1 do
-		local j = 1 + Map.Rand(i, "LekStoneAridFlatOrd");
+		local j = 1 + Map.Rand(i, "StoneAridFlatOrd");
 		flatArid[i], flatArid[j] = flatArid[j], flatArid[i];
 	end
 	for i = #hillArid, 2, -1 do
-		local j = 1 + Map.Rand(i, "LekStoneAridHillOrd");
+		local j = 1 + Map.Rand(i, "StoneAridHillOrd");
 		hillArid[i], hillArid[j] = hillArid[j], hillArid[i];
 	end
 	for _, c in ipairs(flatTemperate) do
@@ -11518,7 +11518,7 @@ function AssignStartingPlots:LekTryPlaceStoneOnRingPrefHills(x, y, ringAdjustmen
 		if hp and hp:GetTerrainType() == TerrainTypes.TERRAIN_SNOW then
 			thresh = math.floor(22 * 0.8);
 		end
-		if Map.Rand(100, "LekStoneAridHillTry") < thresh then
+		if Map.Rand(100, "StoneAridHillTry") < thresh then
 			if self:AttemptToPlaceStoneAtGrassPlot(c[1], c[2]) then
 				return true;
 			end
@@ -11527,7 +11527,7 @@ function AssignStartingPlots:LekTryPlaceStoneOnRingPrefHills(x, y, ringAdjustmen
 	return false;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekApplyStartRingsHillMountainPolicy(x, y)
+function AssignStartingPlots:ApplyStartRingsHillMountainPolicy(x, y)
 	local iW, iH = Map.GetGridSize();
 	local TARGET_MIN_HILLS = 4;
 	local TARGET_MAX_MOUNTAINS = 2;
@@ -11571,7 +11571,7 @@ function AssignStartingPlots:LekApplyStartRingsHillMountainPolicy(x, y)
 	end
 	local nHill, nMtn, mtns, flats = classify();
 	for i = #mtns, 2, -1 do
-		local j = 1 + Map.Rand(i, "LekStartRingMtn");
+		local j = 1 + Map.Rand(i, "StartRingMtn");
 		mtns[i], mtns[j] = mtns[j], mtns[i];
 	end
 	local mi = 1;
@@ -11604,11 +11604,11 @@ function AssignStartingPlots:LekApplyStartRingsHillMountainPolicy(x, y)
 		end
 	end
 	if nCoastMtn > 0 then
-		LekPlacementProbeLog("### LekStartRingCoastMountain xy=" .. x .. "," .. y .. " toHills=" .. nCoastMtn);
+		PlacementProbeLog("### StartRingCoastMountain xy=" .. x .. "," .. y .. " toHills=" .. nCoastMtn);
 	end
 	nHill, nMtn, mtns, flats = classify();
 	for i = #flats, 2, -1 do
-		local j = 1 + Map.Rand(i, "LekStartRingHill");
+		local j = 1 + Map.Rand(i, "StartRingHill");
 		flats[i], flats[j] = flats[j], flats[i];
 	end
 	local fi = 1;
@@ -11657,7 +11657,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 	
 	-- Remove any feature Ice from the first ring.
 	self:GenerateLuxuryPlotListsAtCitySite(x, y, 1, true)
-	self:LekApplyStartRingsHillMountainPolicy(x, y)
+	self:ApplyStartRingsHillMountainPolicy(x, y)
 
 	print("%%%%%%%%%%%%%%%% PLOT EVALUATION %%%%%%%%%%%%%%%%");
 	print("Evaluation for region: ", region_number, "At Location: ", x, y);
@@ -12016,16 +12016,16 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 		self:AddStrategicBalanceResources(region_number)
 		-- Horse/iron extras are additive on top of OG majors. Oil/uranium RS5 bands are
 		-- the balance recipe itself (placed inside AddStrategicBalanceResources).
-		if (self.resource_setting or 0) == 5 and AssignStartingPlots.LekStratExtraBalanceSmallsEnabled() then
+		if (self.resource_setting or 0) == 5 and AssignStartingPlots.StratExtraBalanceSmallsEnabled() then
 			if region_number == 1 then
-				LekMapgenPrintAndDiagFile("### LEK_STRAT_EXTRA_SMALLS begin runId=" .. tostring(_lek_run_id or "na")
+				MapgenPrintAndDiagFile("### STRAT_EXTRA_SMALLS begin runId=" .. tostring(_lek_run_id or "na")
 					.. " phase=after_AddStrategicBalanceResources iNumCivs=" .. tostring(self.iNumCivs));
 			end
 			local okExtra, errExtra = pcall(function()
-				self:LekStratPlaceExtraBalanceSmallsForRegion(region_number);
+				self:StratPlaceExtraBalanceSmallsForRegion(region_number);
 			end);
 			if not okExtra then
-				LekMapgenPrintAndDiagFile("### LEK_STRAT_EXTRA_SMALLS error region=" .. tostring(region_number)
+				MapgenPrintAndDiagFile("### STRAT_EXTRA_SMALLS error region=" .. tostring(region_number)
 					.. " err=" .. tostring(errExtra));
 			end
 		end
@@ -12352,7 +12352,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 		local tried_all_second_ring = false;
 		while iNumStoneNeeded > 0 do
 			if innerPlaced < 1 and tried_all_first_ring == false then
-				if self:LekTryPlaceStoneOnRingPrefHills(x, y, randomized_first_ring_adjustments) then
+				if self:TryPlaceStoneOnRingPrefHills(x, y, randomized_first_ring_adjustments) then
 					innerPlaced = innerPlaced + 1;
 					iNumStoneNeeded = iNumStoneNeeded - 1;
 				else
@@ -12360,7 +12360,7 @@ function AssignStartingPlots:NormalizeStartLocation(region_number)
 				end
 
 			elseif tried_all_second_ring == false then
-				if self:LekTryPlaceStoneOnRingPrefHills(x, y, randomized_second_ring_adjustments) then
+				if self:TryPlaceStoneOnRingPrefHills(x, y, randomized_second_ring_adjustments) then
 					iNumStoneNeeded = iNumStoneNeeded - 1;
 				else
 					tried_all_second_ring = true;
@@ -12509,7 +12509,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 		end
 		_lek_global_six_request_map_regen_reason = "pangaea_max_inner_redraws_failure";
 		_lek_global_six_request_map_regen = true;
-		if LekMapgenPrint then LekMapgenPrint("### LEKMAP: Pangaea max-inner-redraws failure — request regen, skip nil SetStartingPlot."); end
+		if MapgenPrint then MapgenPrint("### LEKMAP: Pangaea max-inner-redraws failure — request regen, skip nil SetStartingPlot."); end
 		_lek_pangaea_max_outer_failed = false;
 		return;
 	end
@@ -12521,7 +12521,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 		self:NormalizeStartLocation(region_number)
 	end
 
-	local function LekBA_RegionHasValidStart(rn)
+	local function BA_RegionHasValidStart(rn)
 		local sp = self.startingPlots[rn];
 		return sp ~= nil and type(sp[1]) == "number" and type(sp[2]) == "number";
 	end
@@ -12542,7 +12542,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 			if sp and type(sp[1]) == "number" and type(sp[2]) == "number" then
 				local x, y = sp[1], sp[2];
 				local start_plot = Map.GetPlot(x, y);
-				local player = LekSafeMajorPlayer(player_ID);
+				local player = SafeMajorPlayer(player_ID);
 				if player and start_plot then
 					player:SetStartingPlot(start_plot);
 				end
@@ -12554,7 +12554,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 		if self.bTeamGame == true then
 			self:NormalizeTeamLocations()
 		end
-		self:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAssign(args);
+		self:EnforceBalancedCoastalExactTwoAfterBalanceAndAssign(args);
 		-- Done with un-biased Civ placement.
 		return
 	end
@@ -12589,9 +12589,9 @@ function AssignStartingPlots:BalanceAndAssign(args)
 	-- that come before. In other words, each Civ can have only one need type.
 	for loop = 1, self.iNumCivs do
 		local playerNum = self.player_ID_list[loop]; -- MP games can have gaps between player numbers, so we cannot assume a sequential set of IDs.
-		local player = LekSafeMajorPlayer(playerNum);
+		local player = SafeMajorPlayer(playerNum);
 		if not player then
-			print("BalanceAndAssign: LekSafeMajorPlayer nil for slot", playerNum);
+			print("BalanceAndAssign: SafeMajorPlayer nil for slot", playerNum);
 		else
 		local civType = GameInfo.Civilizations[player:GetCivilizationType()].Type;
 		print("Player", playerNum, "of Civ Type", civType);
@@ -12806,7 +12806,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(playerNum);
+					local player = SafeMajorPlayer(playerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -12828,7 +12828,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(playerNum);
+					local player = SafeMajorPlayer(playerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -12901,7 +12901,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(playerNum);
+					local player = SafeMajorPlayer(playerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -12918,7 +12918,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(playerNum);
+					local player = SafeMajorPlayer(playerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -12976,7 +12976,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 						local x = self.startingPlots[choose_this_region][1];
 						local y = self.startingPlots[choose_this_region][2];
 						local plot = Map.GetPlot(x, y);
-						local player = LekSafeMajorPlayer(playerNum);
+						local player = SafeMajorPlayer(playerNum);
 						if player and plot then
 							player:SetStartingPlot(plot);
 						end
@@ -12993,7 +12993,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 						local x = self.startingPlots[choose_this_region][1];
 						local y = self.startingPlots[choose_this_region][2];
 						local plot = Map.GetPlot(x, y);
-						local player = LekSafeMajorPlayer(playerNum);
+						local player = SafeMajorPlayer(playerNum);
 						if player and plot then
 							player:SetStartingPlot(plot);
 						end
@@ -13049,7 +13049,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 				print("* Attempting to assign Player#", iPlayerNum, "to a region of Type#", iPriorityType);
 				local bFoundCandidate, candidate_regions = false, {};
 				for test_loop, region_number in ipairs(regions_still_available) do
-					if self.regionTypes[region_number] == iPriorityType and LekBA_RegionHasValidStart(region_number) then
+					if self.regionTypes[region_number] == iPriorityType and BA_RegionHasValidStart(region_number) then
 						table.insert(candidate_regions, region_number);
 						bFoundCandidate = true;
 						--print("- - Found candidate: Region#", region_number);
@@ -13061,7 +13061,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(iPlayerNum);
+					local player = SafeMajorPlayer(iPlayerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -13096,7 +13096,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 				--print("* Attempting to assign Player#", iPlayerNum, "to one of its Priority Region Types.");
 				local bFoundCandidate, candidate_regions = false, {};
 				for test_loop, region_number in ipairs(regions_still_available) do
-					if LekBA_RegionHasValidStart(region_number) then
+					if BA_RegionHasValidStart(region_number) then
 						for inner_loop = 1, iNumPriorityTypes do
 							local region_type_to_test = priority_lists[iPlayerNum][inner_loop];
 							if self.regionTypes[region_number] == region_type_to_test then
@@ -13113,7 +13113,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(iPlayerNum);
+					local player = SafeMajorPlayer(iPlayerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -13138,13 +13138,13 @@ function AssignStartingPlots:BalanceAndAssign(args)
 				local choose_this_region = self:FindFallbackForUnmatchedRegionPriority(iPriorityType, regions_still_available)
 				if choose_this_region == -1 then
 					--print("FAILED to find fallback region bias for player#", iPlayerNum);
-				elseif not LekBA_RegionHasValidStart(choose_this_region) then
+				elseif not BA_RegionHasValidStart(choose_this_region) then
 					print("BalanceAndAssign: FindFallback region#", choose_this_region, "has no startingPlots slot; skip player#", iPlayerNum);
 				else
 					local x = self.startingPlots[choose_this_region][1];
 					local y = self.startingPlots[choose_this_region][2];
 					local plot = Map.GetPlot(x, y);
-					local player = LekSafeMajorPlayer(iPlayerNum);
+					local player = SafeMajorPlayer(iPlayerNum);
 					if player and plot then
 						player:SetStartingPlot(plot);
 					end
@@ -13192,7 +13192,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 						bFoundCandidate = false;
 					end
 				end
-				if bFoundCandidate == true and LekBA_RegionHasValidStart(region_number) then
+				if bFoundCandidate == true and BA_RegionHasValidStart(region_number) then
 					table.insert(candidate_regions, region_number);
 					--print("- - Found candidate: Region#", region_number)
 				end
@@ -13203,7 +13203,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 				local x = self.startingPlots[choose_this_region][1];
 				local y = self.startingPlots[choose_this_region][2];
 				local plot = Map.GetPlot(x, y);
-				local player = LekSafeMajorPlayer(iPlayerNum);
+				local player = SafeMajorPlayer(iPlayerNum);
 				if player and plot then
 					player:SetStartingPlot(plot);
 				end
@@ -13248,7 +13248,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 				local x = self.startingPlots[region_number][1];
 				local y = self.startingPlots[region_number][2];
 				local start_plot = Map.GetPlot(x, y)
-				local player = LekSafeMajorPlayer(player_ID)
+				local player = SafeMajorPlayer(player_ID)
 				if player and start_plot then
 					player:SetStartingPlot(start_plot)
 				end
@@ -13268,7 +13268,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 	end
 	for loop = 1, self.iNumCivs do
 		local player_ID = self.player_ID_list[loop];
-		local player = LekSafeMajorPlayer(player_ID);
+		local player = SafeMajorPlayer(player_ID);
 		local sp = player and player:GetStartingPlot();
 		if sp == nil then
 			local rescue_region = nil;
@@ -13303,7 +13303,7 @@ function AssignStartingPlots:BalanceAndAssign(args)
 	if #rescue_log > 0 then
 		local msg = "### BalanceAndAssign RESCUE runId=" .. tostring(_lek_run_id or "na") .. " " .. table.concat(rescue_log, " | ");
 		print(msg);
-		LekMapgenDiagLogAppend(msg);
+		MapgenDiagLogAppend(msg);
 	end
 
 	-- If this is a team game (any team has more than one Civ in it) then make 
@@ -13312,17 +13312,17 @@ function AssignStartingPlots:BalanceAndAssign(args)
 	if self.bTeamGame == true then
 		self:NormalizeTeamLocations()
 	end
-	self:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAssign(args);
+	self:EnforceBalancedCoastalExactTwoAfterBalanceAndAssign(args);
 	if self._lek_global_six_solver == true and self.iNumCivs == 6 then
 		local _okPAud, _errPAud = pcall(function()
-			AssignStartingPlots.LekGlobalSix_LogRuleAuditAfterPlayers(self);
+			AssignStartingPlots.GlobalSix_LogRuleAuditAfterPlayers(self);
 		end);
 		if not _okPAud then
-			LekPlacementProbeAt(1, "### LekGlobalSix ruleAuditAfterPlayers pcall_err runId="
+			PlacementProbeAt(1, "### GlobalSix ruleAuditAfterPlayers pcall_err runId="
 				.. tostring(_lek_run_id or "na") .. " err=" .. tostring(_errPAud));
 		end
 		if _lek_global_six_request_map_regen ~= true then
-			self:LekAssertGlobalSixPlayerMinPairwiseOrRegen();
+			self:AssertGlobalSixPlayerMinPairwiseOrRegen();
 		end
 	end
 	--	
@@ -14469,8 +14469,8 @@ function AssignStartingPlots:PlaceNaturalWonders(wonderargs)
 	else
 		print("-- Not all NW targets placed --"); print("-"); print("-");
 	end
-	if LekMapgenPrint then
-		LekMapgenPrint("### LekNaturalWonders effective_placed=" .. tostring(iNumPlaced)
+	if MapgenPrint then
+		MapgenPrint("### LekNaturalWonders effective_placed=" .. tostring(iNumPlaced)
 			.. " target_attempts=" .. tostring(iNumNWtoPlace)
 			.. " candidates=" .. tostring(iNumNWCandidates)
 			.. " wonderamt_arg=" .. tostring(wonderargs and wonderargs.wonderamt or "nil"));
@@ -14748,7 +14748,7 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 	end
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
-	local dCtr = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, cx, cy);
+	local dCtr = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, cx, cy);
 	if dCtr == nil or dCtr > 21 then
 		return false;
 	end
@@ -14786,20 +14786,20 @@ function AssignStartingPlots:CanPlaceCityStateAt(x, y, area_ID, force_it, ignore
 		return false
 	end
 	-- Mainland: >=3 non-water in r1. Island: >=4 non-water in r1-2 (cuts coastal protrusions / thin isles).
-	if not AssignStartingPlots.LekCityStatePassesLandPackingRule(self, x, y) then
+	if not AssignStartingPlots.CityStatePassesLandPackingRule(self, x, y) then
 		return false
 	end
 	return true
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCountNonWaterTilesInRingsFromXY(x, y, dmin, dmax)
+function AssignStartingPlots:CountNonWaterTilesInRingsFromXY(x, y, dmin, dmax)
 	local n = 0;
 	if type(dmin) ~= "number" or type(dmax) ~= "number" or dmax < dmin or dmin < 1 then
 		return 0;
 	end
 	local iW = select(1, Map.GetGridSize());
 	for ring = dmin, dmax do
-		for _, plotIndex in ipairs(self:LekEnumeratePlotIndicesOnHexRing(x, y, ring)) do
+		for _, plotIndex in ipairs(self:EnumeratePlotIndicesOnHexRing(x, y, ring)) do
 			local px = (plotIndex - 1) % iW;
 			local py = (plotIndex - px - 1) / iW;
 			local p = Map.GetPlot(px, py);
@@ -14811,7 +14811,7 @@ function AssignStartingPlots:LekCountNonWaterTilesInRingsFromXY(x, y, dmin, dmax
 	return n;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCityStatePassesLandPackingRule(x, y)
+function AssignStartingPlots:CityStatePassesLandPackingRule(x, y)
 	local plot = Map.GetPlot(x, y);
 	if not plot then
 		return false;
@@ -14819,9 +14819,9 @@ function AssignStartingPlots:LekCityStatePassesLandPackingRule(x, y)
 	local biggest = Map.FindBiggestArea(false);
 	local onMainland = biggest and (plot:GetArea() == biggest:GetID());
 	if onMainland then
-		return self:LekCountNonWaterTilesInRingsFromXY(x, y, 1, 1) >= 3;
+		return self:CountNonWaterTilesInRingsFromXY(x, y, 1, 1) >= 3;
 	end
-	return self:LekCountNonWaterTilesInRingsFromXY(x, y, 1, 2) >= 4;
+	return self:CountNonWaterTilesInRingsFromXY(x, y, 1, 2) >= 4;
 end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:ObtainNextSectionInRegion(incoming_west_x, incoming_south_y,
@@ -15369,7 +15369,7 @@ end
 --   centre = the land plot whose farthest start is nearest, radius = that distance;
 --   a site must lie within 80% of the radius from the centre and at least 5 tiles from every start;
 --   among those, the sites most equally far from their two nearest starts win (one picked at random).
-function AssignStartingPlots:LekIsSpecialCityState(city_state_ID)
+function AssignStartingPlots:IsSpecialCityState(city_state_ID)
 	local player = Players[city_state_ID];
 	-- (nobody is alive yet during map generation: players come alive with their starting units)
 	if player == nil or player.GetMinorCivType == nil or player:GetMinorCivType() < 0 then
@@ -15379,15 +15379,15 @@ function AssignStartingPlots:LekIsSpecialCityState(city_state_ID)
 	return info ~= nil and (info.LekmodSpecial == true or info.LekmodSpecial == 1);
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekPlaceSpecialCityStates()
+function AssignStartingPlots:PlaceSpecialCityStates()
 	local iW, iH = Map.GetGridSize();
 	local specials = {};
 	for cs_number = 1, self.iNumCityStates do
-		if self:LekIsSpecialCityState(cs_number + GameDefines.MAX_MAJOR_CIVS - 1) then
+		if self:IsSpecialCityState(cs_number + GameDefines.MAX_MAJOR_CIVS - 1) then
 			table.insert(specials, cs_number);
 		end
 	end
-	print("### LekSpecialCS: " .. #specials .. " special of " .. tostring(self.iNumCityStates) .. " City-States");
+	print("### SpecialCS: " .. #specials .. " special of " .. tostring(self.iNumCityStates) .. " City-States");
 	if #specials == 0 then
 		return;
 	end
@@ -15402,11 +15402,11 @@ function AssignStartingPlots:LekPlaceSpecialCityStates()
 		end
 	end
 	if #starts < 2 then
-		print("### LekSpecialCS: fewer than 2 starts, specials placed like regular City-States");
+		print("### SpecialCS: fewer than 2 starts, specials placed like regular City-States");
 		return;
 	end
 	local function Dist(x1, y1, x2, y2)
-		return self:LekGlobalSix_PlotDistance(x1, y1, x2, y2) or 999;
+		return self:GlobalSix_PlotDistance(x1, y1, x2, y2) or 999;
 	end
 	-- centre and radius of the players' circle
 	local cX, cY, radius = -1, -1, 9999;
@@ -15478,23 +15478,23 @@ function AssignStartingPlots:LekPlaceSpecialCityStates()
 			self:PlaceResourceImpact(cs_x, cs_y, 7, 3) -- Marble layer
 			self.playerCollisionData[cs_y * iW + cs_x + 1] = true;
 			table.insert(placedSpecials, {cs_x, cs_y});
-			print("### LekSpecialCS: " .. tostring(GameInfo.MinorCivilizations[Players[city_state_ID]:GetMinorCivType()].Type) ..
+			print("### SpecialCS: " .. tostring(GameInfo.MinorCivilizations[Players[city_state_ID]:GetMinorCivType()].Type) ..
 				" at " .. cs_x .. "," .. cs_y .. " (centre " .. cX .. "," .. cY .. ", radius " .. radius .. ", unevenness " .. bestScore .. ", " .. #best .. " equal sites)");
 		else
-			print("### LekSpecialCS: no site inside the players' circle for City-State #" .. cs_number .. ", placed like a regular one");
+			print("### SpecialCS: no site inside the players' circle for City-State #" .. cs_number .. ", placed like a regular one");
 		end
 	end
 end
 function AssignStartingPlots:PlaceCityStates()
-	if not LekMapgenTupleBenchmarkMode() then
+	if not MapgenTupleBenchmarkMode() then
 		print("Map Generation - Choosing sites for City States");
 	end
 	-- This function is dependent on AssignLuxuryRoles() having been executed first.
 	-- This is because some city state placements are made in compensation for drawing
 	-- the short straw in regard to multiple regions being assigned the same luxury type.
 
-	if not LekMapgenTupleBenchmarkMode() then
-		LekMapgenDiagLogAppend("### CS begin: runId=" .. tostring(_lek_run_id or "na") .. " iNumCityStates=" .. tostring(self.iNumCityStates or "nil"));
+	if not MapgenTupleBenchmarkMode() then
+		MapgenDiagLogAppend("### CS begin: runId=" .. tostring(_lek_run_id or "na") .. " iNumCityStates=" .. tostring(self.iNumCityStates or "nil"));
 	end
 
 	self._lek_cs_place_calls = 0;
@@ -15503,7 +15503,7 @@ function AssignStartingPlots:PlaceCityStates()
 	self._lek_cs_selected_nil = 0;
 
 	self:AssignCityStatesToRegionsOrToUninhabited()
-	self:LekPlaceSpecialCityStates() -- Lekmod Scion: special City-States among the players first
+	self:PlaceSpecialCityStates() -- Lekmod Scion: special City-States among the players first
 	
 	--print("-"); print("--- City State Placement Results ---");
 
@@ -15569,8 +15569,8 @@ function AssignStartingPlots:PlaceCityStates()
 				placed = placed + 1;
 			end
 		end
-		if not LekMapgenTupleBenchmarkMode() then
-			LekMapgenDiagLogAppend("### CS placement status: runId=" .. tostring(_lek_run_id or "na") ..
+		if not MapgenTupleBenchmarkMode() then
+			MapgenDiagLogAppend("### CS placement status: runId=" .. tostring(_lek_run_id or "na") ..
 				" assigned=" .. tostring(self.iNumCityStates) ..
 				" placed=" .. tostring(placed) ..
 				" discarded=" .. tostring(self.iNumCityStatesDiscarded));
@@ -15596,15 +15596,15 @@ function AssignStartingPlots:PlaceCityStates()
 			end
 		end
 		local iNumLastChanceCandidates = table.maxn(cs_last_chance_plot_list);
-		if not LekMapgenTupleBenchmarkMode() then
-			LekMapgenDiagLogAppend("### CS last-chance candidates: runId=" .. tostring(_lek_run_id or "na") ..
+		if not MapgenTupleBenchmarkMode() then
+			MapgenDiagLogAppend("### CS last-chance candidates: runId=" .. tostring(_lek_run_id or "na") ..
 				" strict=" .. tostring(strictLastChanceCount) ..
 				" proximityRelaxed=" .. tostring(relaxedProximityCount) ..
 				" discardedIncoming=" .. tostring(self.iNumCityStatesDiscarded));
 		end
 		-- If any eligible sites were found anywhere on the map, place as many of the remaining CS as possible.
 		if iNumLastChanceCandidates > 0 then
-			if not LekMapgenTupleBenchmarkMode() then
+			if not MapgenTupleBenchmarkMode() then
 				print("-"); print("-"); print("ALERT: Some City States failed to be placed due to overcrowding. Attempting 'last chance' placement method.");
 				print("Total number of remaining eligible candidate plots:", iNumLastChanceCandidates);
 			end
@@ -15643,10 +15643,10 @@ function AssignStartingPlots:PlaceCityStates()
 					break
 				end
 			end
-			if self.iNumCityStatesDiscarded > 0 and not LekMapgenTupleBenchmarkMode() then
+			if self.iNumCityStatesDiscarded > 0 and not MapgenTupleBenchmarkMode() then
 				print("-"); print("ALERT: No eligible city state sites remain. DISCARDING", self.iNumCityStatesDiscarded, "city states. BYE BYE!"); print("-");
 			end
-		elseif not LekMapgenTupleBenchmarkMode() then
+		elseif not MapgenTupleBenchmarkMode() then
 			print("-"); print("-"); print("ALERT: No eligible city state sites remain. DISCARDING", self.iNumCityStatesDiscarded, "city states. BYE BYE!"); print("-");
 		end
 	end
@@ -15684,9 +15684,9 @@ function AssignStartingPlots:PlaceCityStates()
 			" refineReached=" .. tostring(self._lek_cs_refine_reached or 0) ..
 			" placeSuccess=" .. tostring(self._lek_cs_place_success or 0) ..
 			" selectedNil=" .. tostring(self._lek_cs_selected_nil or 0);
-		local line3 = "### LekBuildPing after_CS_refine_debug repo=v6.0.4";
-		if not LekMapgenTupleBenchmarkMode() then
-			LekMapgenDiagLogAppend({ line, line2, line3 });
+		local line3 = "### BuildPing after_CS_refine_debug repo=v6.0.4";
+		if not MapgenTupleBenchmarkMode() then
+			MapgenDiagLogAppend({ line, line2, line3 });
 		end
 	end
 end
@@ -16727,7 +16727,7 @@ function AssignStartingPlots:PlaceResourceImpact(x, y, impact_table_number, radi
 end
 ------------------------------------------------------------------------------
 -- Lekmap: resources never go on a natural wonder tile.
-function LekPlotIsNaturalWonder(plot)
+function PlotIsNaturalWonder(plot)
 	local ft = plot:GetFeatureType();
 	return ft ~= FeatureTypes.NO_FEATURE and GameInfo.Features[ft] ~= nil and GameInfo.Features[ft].NaturalWonder == true;
 end
@@ -16754,7 +16754,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 		return
 	end
 	local iW, iH = Map.GetGridSize();
-	local iNumTotalPlots = LekHBPlotListLen(plot_list);
+	local iNumTotalPlots = HBPlotListLen(plot_list);
 	local iNumResourcesToPlace = math.ceil(iNumTotalPlots / frequency);
 	local res_ID, res_quantity, res_weight, res_min, res_max, res_range, res_threshold = {}, {}, {}, {}, {}, {}, {};
 	local totalWeight, accumulatedWeight = 0, 0;
@@ -16816,14 +16816,14 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then -- Placing this strategic resource in this plot.
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then -- Placing this strategic resource in this plot.
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
 								res_addition = Map.Rand(res_range[use_this_res_index], "Resource Radius - Place Resource LUA");
 							end
 							--print("ProcessResourceList table 1, Resource: " .. res_ID[use_this_res_index] .. ", Quantity: " .. res_quantity[use_this_res_index]);
 							res_plot:SetResourceType(res_ID[use_this_res_index], res_quantity[use_this_res_index]);
-							AssignStartingPlots.LekStratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
+							AssignStartingPlots.StratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
 							if (Game.GetResourceUsageType(res_ID[use_this_res_index]) == ResourceUsageTypes.RESOURCEUSAGE_LUXURY) then
 								self.totalLuxPlacedSoFar = self.totalLuxPlacedSoFar + 1;
 							end
@@ -16837,13 +16837,13 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
 								res_addition = Map.Rand(res_range[use_this_res_index], "Resource Radius - Place Resource LUA");
 							end
 							res_plot:SetResourceType(res_ID[use_this_res_index], res_quantity[use_this_res_index]);
-							AssignStartingPlots.LekStratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
+							AssignStartingPlots.StratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
 							self:PlaceResourceImpact(x, y, impact_table_number, res_min[use_this_res_index] + res_addition);
 							placed_this_res = true;
 							self.amounts_of_resources_placed[res_ID[use_this_res_index] + 1] = self.amounts_of_resources_placed[res_ID[use_this_res_index] + 1] + res_quantity[use_this_res_index];
@@ -16854,7 +16854,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) and not AssignStartingPlots.LekTropicalLuxBlockedAtY(self, res_ID[use_this_res_index], y) then -- Placing this luxury resource in this plot.
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) and not AssignStartingPlots.TropicalLuxBlockedAtY(self, res_ID[use_this_res_index], y) then -- Placing this luxury resource in this plot.
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
 								res_addition = Map.Rand(res_range[use_this_res_index], "Resource Radius - Place Resource LUA");
@@ -16871,7 +16871,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then -- Placing this bonus resource in this plot.
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then -- Placing this bonus resource in this plot.
 							local res_addition = 0;
 							if res_range[use_this_res_index] ~= -1 then
 								res_addition = Map.Rand(res_range[use_this_res_index], "Resource Radius - Place Resource LUA");
@@ -16895,7 +16895,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then
 							lowest_impact = self.strategicData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -16905,7 +16905,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then
 							lowest_impact = self.uraniumData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -16915,7 +16915,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then
 							lowest_impact = self.luxuryData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -16925,7 +16925,7 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local res_plot = Map.GetPlot(x, y)
-						if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then
+						if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then
 							lowest_impact = self.bonusData[plotIndex];
 							best_plot = plotIndex;
 						end
@@ -16943,9 +16943,9 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 				--print("ProcessResourceList backup, Resource: " .. res_ID[use_this_res_index] .. ", Quantity: " .. res_quantity[use_this_res_index]);
 				res_plot:SetResourceType(res_ID[use_this_res_index], res_quantity[use_this_res_index]);
 				if impact_table_number == 1 then
-					AssignStartingPlots.LekStratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
+					AssignStartingPlots.StratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
 				elseif impact_table_number == 9 then
-					AssignStartingPlots.LekStratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
+					AssignStartingPlots.StratAuditRecordHorseIron(self, res_ID[use_this_res_index], res_quantity[use_this_res_index], res_plot, x, y);
 				end
 				self:PlaceResourceImpact(x, y, impact_table_number, res_min[use_this_res_index] + res_addition);
 				self.amounts_of_resources_placed[res_ID[use_this_res_index] + 1] = self.amounts_of_resources_placed[res_ID[use_this_res_index] + 1] + res_quantity[use_this_res_index];
@@ -16954,10 +16954,10 @@ function AssignStartingPlots:ProcessResourceList(frequency, impact_table_number,
 	end
 end
 ------------------------------------------------------------------------------
--- Lekmap: tropical luxuries are banned in the LEK_TROPICAL_LUX_POLAR_ROWS rows at each map edge (snowy
+-- Lekmap: tropical luxuries are banned in the TROPICAL_LUX_POLAR_ROWS rows at each map edge (snowy
 -- latitudes + ~2), even where the terrain allows them (e.g. citrus on plains next to tundra).
-LEK_TROPICAL_LUX_POLAR_ROWS = 8;
-function AssignStartingPlots:LekTropicalLuxBlockedAtY(resID, y)
+TROPICAL_LUX_POLAR_ROWS = 8;
+function AssignStartingPlots:TropicalLuxBlockedAtY(resID, y)
 	if self._lek_tropical_lux_set == nil then
 		local set = {};
 		for _, id in ipairs({ self.citrus_ID, self.cocoa_ID, self.coconut_ID, self.spices_ID, self.sugar_ID, self.rubber_ID }) do
@@ -16967,7 +16967,7 @@ function AssignStartingPlots:LekTropicalLuxBlockedAtY(resID, y)
 	end
 	if not self._lek_tropical_lux_set[resID] then return false; end
 	local _, iH = Map.GetGridSize();
-	return y < LEK_TROPICAL_LUX_POLAR_ROWS or y >= iH - LEK_TROPICAL_LUX_POLAR_ROWS;
+	return y < TROPICAL_LUX_POLAR_ROWS or y >= iH - TROPICAL_LUX_POLAR_ROWS;
 end
 
 function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantity, amount,
@@ -17026,7 +17026,7 @@ function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantit
 	end
 	local iW, iH = Map.GetGridSize();
 	local iNumLeftToPlace = amount;
-	local iNumPlots = LekHBPlotListLen(plot_list);
+	local iNumPlots = HBPlotListLen(plot_list);
 	local iNumResources = math.min(amount, math.ceil(ratio * iNumPlots));
 	-- Main loop
 	for place_resource = 1, iNumResources do
@@ -17035,9 +17035,9 @@ function AssignStartingPlots:PlaceSpecificNumberOfResources(resource_ID, quantit
 				local x = (plotIndex - 1) % iW;
 				local y = (plotIndex - x - 1) / iW;
 				local res_plot = Map.GetPlot(x, y)
-				if res_plot and res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) and not AssignStartingPlots.LekTropicalLuxBlockedAtY(self, resource_ID, y) then
+				if res_plot and res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) and not AssignStartingPlots.TropicalLuxBlockedAtY(self, resource_ID, y) then
 					res_plot:SetResourceType(resource_ID, quantity);
-					AssignStartingPlots.LekStratAuditRecordHorseIron(self, resource_ID, quantity, res_plot, x, y);
+					AssignStartingPlots.StratAuditRecordHorseIron(self, resource_ID, quantity, res_plot, x, y);
 					self.amounts_of_resources_placed[resource_ID + 1] = self.amounts_of_resources_placed[resource_ID + 1] + quantity;
 					--print("-"); print("Placed Resource#", resource_ID, "at Plot", x, y);
 					self.totalLuxPlacedSoFar = self.totalLuxPlacedSoFar + 1;
@@ -17083,7 +17083,7 @@ function AssignStartingPlots:SortRegionsByType()
 	self:IdentifyRegionsOfThisType(0) -- If any Undefined Regions, put them at the bottom of the list.
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekIsSeaLuxuryResourceId(res_ID)
+function AssignStartingPlots:IsSeaLuxuryResourceId(res_ID)
 	if res_ID == self.whale_ID or res_ID == self.pearls_ID or res_ID == self.crab_ID then
 		return true
 	end
@@ -17093,7 +17093,7 @@ function AssignStartingPlots:LekIsSeaLuxuryResourceId(res_ID)
 	return false
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCollectFishPlotIndicesNearStart(x, y, max_ring)
+function AssignStartingPlots:CollectFishPlotIndicesNearStart(x, y, max_ring)
 	local iW, iH = Map.GetGridSize();
 	local wrapX = Map:IsWrapX();
 	local wrapY = Map:IsWrapY();
@@ -17155,16 +17155,16 @@ function AssignStartingPlots:LekCollectFishPlotIndicesNearStart(x, y, max_ring)
 	return fish_list;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekTryStripOneBonusFromRingsNearStart(x, y, max_ring)
+function AssignStartingPlots:TryStripOneBonusFromRingsNearStart(x, y, max_ring)
 	if self.fish_ID == nil or type(max_ring) ~= "number" or max_ring < 1 then
 		return false;
 	end
 	for ring = max_ring, 1, -1 do
-		for _, plotIndex in ipairs(self:LekEnumeratePlotIndicesOnHexRing(x, y, ring)) do
+		for _, plotIndex in ipairs(self:EnumeratePlotIndicesOnHexRing(x, y, ring)) do
 			local plot = Map.GetPlotByIndex(plotIndex - 1);
 			if plot then
 				local rt = plot:GetResourceType(-1);
-				if rt >= 0 and rt ~= self.fish_ID and self:LekResourceIsBonus(rt) then
+				if rt >= 0 and rt ~= self.fish_ID and self:ResourceIsBonus(rt) then
 					if self.amounts_of_resources_placed and self.amounts_of_resources_placed[rt + 1] then
 						self.amounts_of_resources_placed[rt + 1] = math.max(0, self.amounts_of_resources_placed[rt + 1] - 1);
 					end
@@ -17177,8 +17177,8 @@ function AssignStartingPlots:LekTryStripOneBonusFromRingsNearStart(x, y, max_rin
 	return false;
 end
 ------------------------------------------------------------------------------
--- goodies_cap: max combined count of fish + capital-goodies bonuses (LekCountCapitalGoodiesBudgetNearStart) in rings.
-function AssignStartingPlots:LekPlaceFishNearStart(x, y, max_ring, count, goodies_cap)
+-- goodies_cap: max combined count of fish + capital-goodies bonuses (CountCapitalGoodiesBudgetNearStart) in rings.
+function AssignStartingPlots:PlaceFishNearStart(x, y, max_ring, count, goodies_cap)
 	if count == nil or count < 1 or self.fish_ID == nil then
 		return
 	end
@@ -17190,21 +17190,21 @@ function AssignStartingPlots:LekPlaceFishNearStart(x, y, max_ring, count, goodie
 		local maxBonus = goodies_cap - count;
 		if maxBonus >= 0 then
 			for _ = 1, 10 do
-				local n0 = self:LekCountCapitalGoodiesBudgetNearStart(x, y, max_ring);
+				local n0 = self:CountCapitalGoodiesBudgetNearStart(x, y, max_ring);
 				if n0 <= maxBonus then
 					break;
 				end
-				if not self:LekTryStripOneBonusFromRingsNearStart(x, y, max_ring) then
+				if not self:TryStripOneBonusFromRingsNearStart(x, y, max_ring) then
 					break;
 				end
 			end
 		end
-		local n = self:LekCountCapitalGoodiesBudgetNearStart(x, y, max_ring);
+		local n = self:CountCapitalGoodiesBudgetNearStart(x, y, max_ring);
 		local room = math.max(0, goodies_cap - n);
 		want = math.min(count, room);
 		if want < count then
-			if self:LekTryStripOneStoneFromRing2NearStart(x, y) then
-				n = self:LekCountCapitalGoodiesBudgetNearStart(x, y, max_ring);
+			if self:TryStripOneStoneFromRing2NearStart(x, y) then
+				n = self:CountCapitalGoodiesBudgetNearStart(x, y, max_ring);
 				room = math.max(0, goodies_cap - n);
 				want = math.min(count, room);
 			end
@@ -17213,8 +17213,8 @@ function AssignStartingPlots:LekPlaceFishNearStart(x, y, max_ring, count, goodie
 	if want < 1 then
 		return
 	end
-	local fish_list = self:LekFilterLakeFishIndicesAwayFromMajorStarts(
-		self:LekCollectFishPlotIndicesNearStart(x, y, max_ring), 4);
+	local fish_list = self:FilterLakeFishIndicesAwayFromMajorStarts(
+		self:CollectFishPlotIndicesNearStart(x, y, max_ring), 4);
 	if #fish_list == 0 then
 		return
 	end
@@ -17222,20 +17222,20 @@ function AssignStartingPlots:LekPlaceFishNearStart(x, y, max_ring, count, goodie
 end
 ------------------------------------------------------------------------------
 -- Coastal cap fish (when not refish): land lux rings 1–3 → 1 fish if nLand<4 else 2 fish; always goodies_cap=3.
--- Gate matches second-lux / sea-regional eligibility (`LekLocIsCoastalForLuxAllowAtXY`), not `IsCoastalLand()`
+-- Gate matches second-lux / sea-regional eligibility (`LocIsCoastalForLuxAllowAtXY`), not `IsCoastalLand()`
 -- (lake-adjacent or other coastal-land tiles can differ and must not pull ocean fish when lux path is inland).
-function AssignStartingPlots:LekPlaceFishForCoastalLuxPackage(x, y, region_number, secondLuxId)
+function AssignStartingPlots:PlaceFishForCoastalLuxPackage(x, y, region_number, secondLuxId)
 	if self._lek_coastal_refish then
 		return;
 	end
-	if not self:LekLocIsCoastalForLuxAllowAtXY(x, y) then
+	if not self:LocIsCoastalForLuxAllowAtXY(x, y) then
 		return;
 	end
 	local cplot = Map.GetPlot(x, y);
 	if not cplot then
 		return;
 	end
-	local nLand = self:LekCountLandLuxuriesNearCapital(x, y, 3);
+	local nLand = self:CountLandLuxuriesNearCapital(x, y, 3);
 	local nFish = 1;
 	if nLand >= 4 then
 		nFish = 2;
@@ -17245,10 +17245,10 @@ function AssignStartingPlots:LekPlaceFishForCoastalLuxPackage(x, y, region_numbe
 		fishRing = 4;
 	end
 	local goodiesCap = 3;
-	self:LekPlaceFishNearStart(x, y, fishRing, nFish, goodiesCap);
+	self:PlaceFishNearStart(x, y, fishRing, nFish, goodiesCap);
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekSanitizeFishNearMajorLakeCells(plotDistanceLimit)
+function AssignStartingPlots:SanitizeFishNearMajorLakeCells(plotDistanceLimit)
 	if self.fish_ID == nil then
 		return;
 	end
@@ -17301,7 +17301,7 @@ function AssignStartingPlots:LekSanitizeFishNearMajorLakeCells(plotDistanceLimit
 						d = PlotDistance(x, y, sp[1], sp[2]);
 					end
 					if d == nil then
-						d = self:LekGlobalSix_PlotDistance(x, y, sp[1], sp[2]);
+						d = self:GlobalSix_PlotDistance(x, y, sp[1], sp[2]);
 					end
 					if type(d) ~= "number" or d <= dlim then
 						kill = true;
@@ -17319,11 +17319,11 @@ function AssignStartingPlots:LekSanitizeFishNearMajorLakeCells(plotDistanceLimit
 		end
 	end
 	if stripped > 0 then
-		LekMapgenFileTrace("### LekSanitizeFishNearMajorLakeCells stripped=", stripped, " dlim=", dlim);
+		MapgenFileTrace("### SanitizeFishNearMajorLakeCells stripped=", stripped, " dlim=", dlim);
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekSanitizeSeaLuxuriesOnLakeTiles()
+function AssignStartingPlots:SanitizeSeaLuxuriesOnLakeTiles()
 	local iW, iH = Map.GetGridSize();
 	local function collectTargets()
 		local t = {};
@@ -17353,7 +17353,7 @@ function AssignStartingPlots:LekSanitizeSeaLuxuriesOnLakeTiles()
 			local p = Map.GetPlot(x, y);
 			if p and p:IsLake() then
 				local rid = p:GetResourceType(-1);
-				if rid ~= -1 and self:LekIsSeaLuxuryResourceId(rid) then
+				if rid ~= -1 and self:IsSeaLuxuryResourceId(rid) then
 					local bestI, bestD = nil, nil;
 					for i = 1, #targets do
 						local tg = targets[i];
@@ -17389,7 +17389,7 @@ function AssignStartingPlots:LekSanitizeSeaLuxuriesOnLakeTiles()
 		end
 	end
 	if moved > 0 or stripped > 0 then
-		LekMapgenFileTrace("### LekSanitizeSeaLuxuriesOnLakeTiles moved=", moved, " stripped=", stripped);
+		MapgenFileTrace("### SanitizeSeaLuxuriesOnLakeTiles moved=", moved, " stripped=", stripped);
 	end
 end
 ------------------------------------------------------------------------------
@@ -17422,7 +17422,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 				-- Water-based resources need to run a series of permission checks: coastal start in region, not a disallowed regions type, enough water, etc.
 				if res_ID == self.whale_ID or res_ID == self.pearls_ID or res_ID == self.crab_ID or self.bModLuxes and res_ID == self.coral_ID then
 					if not self._lek_coastal_refish then
-						if self:LekRegionHasCoastalMajorStartForLux(region_number) then -- Coastal major (synced plot or Normalize along-ocean).
+						if self:RegionHasCoastalMajorStartForLux(region_number) then -- Coastal major (synced plot or Normalize along-ocean).
 							-- MOD.Barathor: Start
 							-- MOD.Barathor: Base required coastal water total off of the target number of regional luxuries to place.
 							local target_list = self:GetRegionLuxuryTargetNumbers()
@@ -17436,7 +17436,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 							end
 						end
 					end
-				elseif self:LekShouldExcludeLuxuryFromRegionalAssignment(res_ID) then
+				elseif self:ShouldExcludeLuxuryFromRegionalAssignment(res_ID) then
 				else
 					table.insert(resource_IDs, res_ID);
 					local adjusted_weight = resource_options[2] / (1 + (self.luxury_assignment_count[res_ID] or 0))
@@ -17456,7 +17456,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 				if self.iNumTypesAssignedToRegions < self.iNumMaxAllowedForRegions or test == true then -- Won't exceed allowed types.
 					if res_ID == self.whale_ID or res_ID == self.pearls_ID or res_ID == self.crab_ID or self.bModLuxes and res_ID == self.coral_ID then
 						if not self._lek_coastal_refish then
-							if self:LekRegionHasCoastalMajorStartForLux(region_number) then
+							if self:RegionHasCoastalMajorStartForLux(region_number) then
 								local target_list = self:GetRegionLuxuryTargetNumbers()
 								local target = target_list[self.iNumCivs]
 								local water_needed = 8
@@ -17468,7 +17468,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 								end
 							end
 						end
-					elseif self:LekShouldExcludeLuxuryFromRegionalAssignment(res_ID) then
+					elseif self:ShouldExcludeLuxuryFromRegionalAssignment(res_ID) then
 					else
 						table.insert(resource_IDs, res_ID);
 						local adjusted_weight = resource_options[2] / (1 + (self.luxury_assignment_count[res_ID] or 0))
@@ -17491,7 +17491,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 			if res_ID ~= nil and (self.luxury_assignment_count[res_ID] or 0) < 3 then -- This type still eligible.
 				local test = TestMembership(self.resourceIDs_assigned_to_regions, res_ID)
 				if self.iNumTypesAssignedToRegions < self.iNumMaxAllowedForRegions or test == true then
-					if not self:LekShouldExcludeLuxuryFromRegionalAssignment(res_ID) then
+					if not self:ShouldExcludeLuxuryFromRegionalAssignment(res_ID) then
 						table.insert(resource_IDs, res_ID);
 						local adjusted_weight = resource_options[2] / (1 + (self.luxury_assignment_count[res_ID] or 0))
 						table.insert(resource_weights, adjusted_weight);
@@ -17540,7 +17540,7 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 		accumulatedWeight = accumulatedWeight + resource_weights[index];
 		
 		local rid = resource_IDs[index];
-		if self:LekIsSeaLuxuryResourceId(rid) then
+		if self:IsSeaLuxuryResourceId(rid) then
 			num_coast_lux = num_coast_lux + 1;
 			table.insert(coastal_luxes, rid);
 		end
@@ -17553,13 +17553,13 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 
 	print("");
 	print("");
-	local is_coastal_start = self:LekRegionHasCoastalMajorStartForLux(region_number);
+	local is_coastal_start = self:RegionHasCoastalMajorStartForLux(region_number);
 	print("Coast Start: " .. tostring(is_coastal_start));
 	print("Coast Lux option (true=Guaranteed sea when eligible): " .. tostring(CoastLux));
 
 	local land_indices, sea_indices = {}, {};
 	for index = 1, iNumAvailableTypes do
-		if self:LekIsSeaLuxuryResourceId(resource_IDs[index]) then
+		if self:IsSeaLuxuryResourceId(resource_IDs[index]) then
 			table.insert(sea_indices, index);
 		else
 			table.insert(land_indices, index);
@@ -17621,14 +17621,14 @@ function AssignStartingPlots:AssignLuxuryToRegion(region_number)
 	return use_this_ID;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekShouldExcludeLuxuryFromRegionalAssignment(res_ID)
+function AssignStartingPlots:ShouldExcludeLuxuryFromRegionalAssignment(res_ID)
 	if res_ID == nil then
 		return true;
 	end
 	if res_ID == self.amber_ID then
-		return true;	-- Lekmap: amber is cluster-only (LekPlaceAmberClusters)
+		return true;	-- Lekmap: amber is cluster-only (PlaceAmberClusters)
 	end
-	if LekMapGetCustomOption(15) ~= 1 then
+	if MapGetCustomOption(15) ~= 1 then
 		return false;
 	end
 	return res_ID == self.salt_ID or res_ID == self.spices_ID or res_ID == self.gems_ID
@@ -17730,7 +17730,7 @@ function AssignStartingPlots:AssignLuxuryRoles()
 		if resource_ID == nil then
 			for _, ro in ipairs(self.luxury_fallback_weights) do
 				local rid = ro[1];
-				if rid ~= nil and not self:LekShouldExcludeLuxuryFromRegionalAssignment(rid) then
+				if rid ~= nil and not self:ShouldExcludeLuxuryFromRegionalAssignment(rid) then
 					resource_ID = rid;
 					break;
 				end
@@ -17934,7 +17934,7 @@ function AssignStartingPlots:AssignLuxuryRoles()
 	--	
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekLocIsCoastalForLuxAllowAtXY(x, y)
+function AssignStartingPlots:LocIsCoastalForLuxAllowAtXY(x, y)
 	if type(x) ~= "number" or type(y) ~= "number" or not self.plotDataIsCoastal then
 		return false;
 	end
@@ -17963,10 +17963,10 @@ function AssignStartingPlots:LekLocIsCoastalForLuxAllowAtXY(x, y)
 	return false;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekRegionHasCoastalMajorStartForLux(region_number)
+function AssignStartingPlots:RegionHasCoastalMajorStartForLux(region_number)
 	local sp = self.startingPlots and self.startingPlots[region_number];
 	if sp and type(sp[1]) == "number" and type(sp[2]) == "number" then
-		return self:LekLocIsCoastalForLuxAllowAtXY(sp[1], sp[2]) == true;
+		return self:LocIsCoastalForLuxAllowAtXY(sp[1], sp[2]) == true;
 	end
 	return false;
 end
@@ -18029,11 +18029,11 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesAtCitySite(x, y, radius, 
 							if terrainType == TerrainTypes.TERRAIN_COAST then
 								if plot:IsLake() == false then
 									if featureType ~= self.feature_atoll and featureType ~= FeatureTypes.FEATURE_ICE and loc_is_coastal == true then
-										LekAllowLuxuryIndex(allowed_luxuries, self.whale_ID)
-										LekAllowLuxuryIndex(allowed_luxuries, self.pearls_ID)
-										LekAllowLuxuryIndex(allowed_luxuries, self.crab_ID)
+										AllowLuxuryIndex(allowed_luxuries, self.whale_ID)
+										AllowLuxuryIndex(allowed_luxuries, self.pearls_ID)
+										AllowLuxuryIndex(allowed_luxuries, self.crab_ID)
 										if self.bModLuxes == true then
-											LekAllowLuxuryIndex(allowed_luxuries, self.coral_ID)
+											AllowLuxuryIndex(allowed_luxuries, self.coral_ID)
 										end
 									end
 								end
@@ -18043,119 +18043,119 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesAtCitySite(x, y, radius, 
 							 placing luxuries at city-states and can easily support more diversity in assignments. ]]
 						elseif plotType == PlotTypes.PLOT_HILLS or plotType == PlotTypes.PLOT_LAND then
 							if terrainType == TerrainTypes.TERRAIN_TUNDRA then
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gold_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gems_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gold_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gems_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
 								
 								if self.bModLuxes == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.jade_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.amber_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.jade_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.amber_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
 								end
 								--
-								LekAllowLuxuryIndex(allowed_luxuries, self.fur_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.dye_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.fur_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.dye_ID)
 							elseif terrainType == TerrainTypes.TERRAIN_DESERT then
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gold_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gems_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gold_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gems_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
 								
 								if self.bModLuxes == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.jade_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.amber_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.jade_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.amber_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
 								end
 								--
-								LekAllowLuxuryIndex(allowed_luxuries, self.incense_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.incense_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
 							elseif terrainType == TerrainTypes.TERRAIN_PLAINS then
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gold_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gems_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gold_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gems_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
 								
 								if self.bModLuxes == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.jade_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.amber_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.jade_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.amber_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
 								end
 
 								--
-								LekAllowLuxuryIndex(allowed_luxuries, self.spices_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silk_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.cocoa_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.fur_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.dye_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.spices_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silk_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.cocoa_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.fur_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.dye_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
 								--
-								LekAllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.wine_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.wine_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
 								
 								if self.bModLuxes == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.coffee_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.tea_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.tobacco_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.perfume_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.olives_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.coffee_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.tea_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.tobacco_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.perfume_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.olives_ID)
 									
 								end
 
-								LekAllowLuxuryIndex(allowed_luxuries, self.incense_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.incense_ID)
 							elseif terrainType == TerrainTypes.TERRAIN_GRASS then
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gold_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.gems_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gold_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gems_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
 								
 								if self.bModLuxes == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.jade_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.amber_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.jade_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.amber_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.lapis_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.obsidian_ID)
 								end
 
 								--
-								LekAllowLuxuryIndex(allowed_luxuries, self.spices_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silk_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.cocoa_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.fur_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.dye_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.spices_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silk_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.cocoa_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.fur_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.dye_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
 								--
-								LekAllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.wine_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.wine_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
 								
 								if self.bModLuxes == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.coffee_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.tea_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.tobacco_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.olives_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.coffee_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.tea_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.tobacco_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.olives_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
 								end
 
-								LekAllowLuxuryIndex(allowed_luxuries, self.incense_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.incense_ID)
 							end
 						end
 					end
@@ -18687,7 +18687,7 @@ function AssignStartingPlots:FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart
 			for _, plotIndex in ipairs(lst) do
 				local x = math.floor((plotIndex - 1) % iW);
 				local y = math.floor((plotIndex - x - 1) / iW);
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sx, sy, x, y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sx, sy, x, y);
 				if type(d) == "number" and d <= max_plot_distance then
 					if wantArea ~= nil then
 						local ap = Map.GetPlot(x, y);
@@ -18717,7 +18717,7 @@ function AssignStartingPlots:FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart
 	return filtered;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekEnumeratePlotIndicesOnHexRing(cx, cy, ring)
+function AssignStartingPlots:EnumeratePlotIndicesOnHexRing(cx, cy, ring)
 	local out = {};
 	if type(ring) ~= "number" or ring < 1 then
 		return out;
@@ -18758,7 +18758,7 @@ function AssignStartingPlots:LekEnumeratePlotIndicesOnHexRing(cx, cy, ring)
 	return out;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekMarblePerfumeCoerceHillAtPlot(x, y)
+function AssignStartingPlots:MarblePerfumeCoerceHillAtPlot(x, y)
 	local plot = Map.GetPlot(x, y);
 	if plot == nil then
 		return false;
@@ -18781,7 +18781,7 @@ function AssignStartingPlots:LekMarblePerfumeCoerceHillAtPlot(x, y)
 	return true;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekEnsureHillForMarblePerfumePlot(x, y)
+function AssignStartingPlots:EnsureHillForMarblePerfumePlot(x, y)
 	local plot = Map.GetPlot(x, y);
 	if plot == nil then
 		return false;
@@ -18802,10 +18802,10 @@ function AssignStartingPlots:LekEnsureHillForMarblePerfumePlot(x, y)
 	if self:AttemptToPlaceHillsAtPlot(x, y) then
 		return true;
 	end
-	return self:LekMarblePerfumeCoerceHillAtPlot(x, y);
+	return self:MarblePerfumeCoerceHillAtPlot(x, y);
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekBuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, sx, sy, pi, ps, pt, pq, pqi, pse)
+function AssignStartingPlots:BuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, sx, sy, pi, ps, pt, pq, pqi, pse)
 	local iW = select(1, Map.GetGridSize());
 	local unionKeys = {};
 	local function addList(li)
@@ -18863,7 +18863,7 @@ function AssignStartingPlots:LekBuildMarblePerfumeStartPlotListRing3Hill(luxury_
 			return;
 		end
 		if pt == PlotTypes.PLOT_LAND then
-			if self:LekEnsureHillForMarblePerfumePlot(px, py) then
+			if self:EnsureHillForMarblePerfumePlot(px, py) then
 				local p2 = Map.GetPlot(px, py);
 				if p2 and p2:GetPlotType() == PlotTypes.PLOT_HILLS and p2:GetResourceType(-1) == -1 then
 					table.insert(coerced, plotIndex);
@@ -18875,7 +18875,7 @@ function AssignStartingPlots:LekBuildMarblePerfumeStartPlotListRing3Hill(luxury_
 	for plotIndex, _ in pairs(unionKeys) do
 		consider(plotIndex);
 	end
-	for _, plotIndex in ipairs(self:LekEnumeratePlotIndicesOnHexRing(sx, sy, 3)) do
+	for _, plotIndex in ipairs(self:EnumeratePlotIndicesOnHexRing(sx, sy, 3)) do
 		if not seen[plotIndex] then
 			consider(plotIndex);
 		end
@@ -19070,7 +19070,7 @@ function AssignStartingPlots:GetWorldLuxuryTargetNumbers()
 end
 
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCollectCoastSeaPlotIndicesInBandFromXY(sx, sy, dmin, dmax)
+function AssignStartingPlots:CollectCoastSeaPlotIndicesInBandFromXY(sx, sy, dmin, dmax)
 	if type(sx) ~= "number" or type(sy) ~= "number" or type(dmin) ~= "number" or type(dmax) ~= "number" or dmax < dmin then
 		return {};
 	end
@@ -19079,7 +19079,7 @@ function AssignStartingPlots:LekCollectCoastSeaPlotIndicesInBandFromXY(sx, sy, d
 	local seen = {};
 	for y = 0, iH - 1 do
 		for x = 0, iW - 1 do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sx, sy, x, y);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sx, sy, x, y);
 			if type(d) == "number" and d >= dmin and d <= dmax then
 				local plot = Map.GetPlot(x, y);
 				if plot
@@ -19103,7 +19103,7 @@ function AssignStartingPlots:LekCollectCoastSeaPlotIndicesInBandFromXY(sx, sy, d
 	return pool;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekBuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, dmin, dmax)
+function AssignStartingPlots:BuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, dmin, dmax)
 	local sp = self.startingPlots[region_number];
 	if sp == nil or type(sp[1]) ~= "number" or type(sp[2]) ~= "number" or type(dmin) ~= "number" or type(dmax) ~= "number" then
 		return {};
@@ -19112,21 +19112,21 @@ function AssignStartingPlots:LekBuildRegionalLuxuryRepairPoolInBand(region_numbe
 		return {};
 	end
 	local sx, sy = sp[1], sp[2];
-	if self:LekIsSeaLuxuryResourceId(res_ID) then
-		local raw = self:LekCollectCoastSeaPlotIndicesInBandFromXY(sx, sy, dmin, dmax);
+	if self:IsSeaLuxuryResourceId(res_ID) then
+		local raw = self:CollectCoastSeaPlotIndicesInBandFromXY(sx, sy, dmin, dmax);
 		local out = {};
 		local dropLand, dropCS = 0, 0;
 		for _, plotIndex in ipairs(raw) do
-			if not AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule(self, plotIndex) then
+			if not AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule(self, plotIndex) then
 				dropLand = dropLand + 1;
-			elseif AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState(self, plotIndex, 2) then
+			elseif AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState(self, plotIndex, 2) then
 				dropCS = dropCS + 1;
 			else
 				out[#out + 1] = plotIndex;
 			end
 		end
 		if dropLand > 0 or dropCS > 0 then
-			LekMapgenFileTrace("### LEK SEA REGIONAL REPAIR FILTER runId=", tostring(_lek_run_id or "na"),
+			MapgenFileTrace("### LEK SEA REGIONAL REPAIR FILTER runId=", tostring(_lek_run_id or "na"),
 				" Region#", region_number, " raw=", #raw, " keep=", #out,
 				" dropLandR2=", dropLand, " dropNearCS=", dropCS, " band=", tostring(dmin) .. "-" .. tostring(dmax));
 		end
@@ -19145,7 +19145,7 @@ function AssignStartingPlots:LekBuildRegionalLuxuryRepairPoolInBand(region_numbe
 			if not seen[plotIndex] then
 				local x = math.floor((plotIndex - 1) % iW);
 				local y = math.floor((plotIndex - x - 1) / iW);
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sx, sy, x, y);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sx, sy, x, y);
 				if type(d) == "number" and d >= dmin and d <= dmax then
 					seen[plotIndex] = true;
 					pool[#pool + 1] = plotIndex;
@@ -19162,7 +19162,7 @@ function AssignStartingPlots:LekBuildRegionalLuxuryRepairPoolInBand(region_numbe
 	return pool;
 end
 
-function AssignStartingPlots:LekOrderSeaRegionalRepairPool(region_number, res_ID, pool)
+function AssignStartingPlots:OrderSeaRegionalRepairPool(region_number, res_ID, pool)
 	if type(pool) ~= "table" or #pool <= 1 then
 		return pool or {};
 	end
@@ -19177,9 +19177,9 @@ function AssignStartingPlots:LekOrderSeaRegionalRepairPool(region_number, res_ID
 		if r ~= region_number then
 			local t = self.startingPlots[r];
 			if t and type(t[1]) == "number" and type(t[2]) == "number" then
-				local m = AssignStartingPlots.LekGlobalSix_MeasureBiasConditionsAtXY(self, t[1], t[2]);
+				local m = AssignStartingPlots.GlobalSix_MeasureBiasConditionsAtXY(self, t[1], t[2]);
 				if m and m.alongOcean == true then
-					local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, sx, sy, t[1], t[2]);
+					local d = AssignStartingPlots.GlobalSix_PlotDistance(self, sx, sy, t[1], t[2]);
 					if type(d) == "number" and (nearestOtherCoastal == nil or d < nearestOtherCoastal.d) then
 						nearestOtherCoastal = { x = t[1], y = t[2], d = d };
 					end
@@ -19202,7 +19202,7 @@ function AssignStartingPlots:LekOrderSeaRegionalRepairPool(region_number, res_ID
 		local y = math.floor((pi - x - 1) / iW);
 		local nearestSame = 99;
 		for _, s in ipairs(sameRes) do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, s.x, s.y);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, s.x, s.y);
 			if type(d) == "number" and d < nearestSame then
 				nearestSame = d;
 			end
@@ -19212,9 +19212,9 @@ function AssignStartingPlots:LekOrderSeaRegionalRepairPool(region_number, res_ID
 		end
 		local coastAway = 0;
 		if nearestOtherCoastal ~= nil and type(nearestOtherCoastal.d) == "number" and nearestOtherCoastal.d <= 15 then
-			coastAway = AssignStartingPlots.LekGlobalSix_PlotDistance(self, x, y, nearestOtherCoastal.x, nearestOtherCoastal.y) or 0;
+			coastAway = AssignStartingPlots.GlobalSix_PlotDistance(self, x, y, nearestOtherCoastal.x, nearestOtherCoastal.y) or 0;
 		end
-		local score = coastAway * 9 + nearestSame * 3 + Map.Rand(3, "LekSeaRegionalRepairSortNoise");
+		local score = coastAway * 9 + nearestSame * 3 + Map.Rand(3, "SeaRegionalRepairSortNoise");
 		scored[#scored + 1] = { pi = pi, score = score };
 	end
 	table.sort(scored, function(a, b)
@@ -19230,7 +19230,7 @@ function AssignStartingPlots:LekOrderSeaRegionalRepairPool(region_number, res_ID
 	return out;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekPlaceRegionalLuxuryShortfallFallback()
+function AssignStartingPlots:PlaceRegionalLuxuryShortfallFallback()
 	self._lek_regional_lux_shortfall_after_fallback = {};
 	local q = self._lek_regional_lux_fallback_queue;
 	if q == nil or #q == 0 then
@@ -19239,15 +19239,15 @@ function AssignStartingPlots:LekPlaceRegionalLuxuryShortfallFallback()
 	-- Hard max plot-distance from capital is always 7 (never place beyond).
 	-- Sea: shuffle (no scored pocket order). Try soft lux spacing first, then impact=-1 fill so count wins over spacing.
 	-- Land: unchanged shuffle + impact=-1.
-	LekMapgenFileTrace("Map Generation - Regional luxury shortfall repair (after all resources; hard max dist 7; bands 4-7 then 1-7; sea = shuffle, soft lux impact then impact=-1 fill; land = shuffle impact=-1)");
+	MapgenFileTrace("Map Generation - Regional luxury shortfall repair (after all resources; hard max dist 7; bands 4-7 then 1-7; sea = shuffle, soft lux impact then impact=-1 fill; land = shuffle impact=-1)");
 	for _, ent in ipairs(q) do
 		local region_number = ent.region_number;
 		local res_ID = ent.res_id;
 		local amount = ent.amount;
 		if type(region_number) == "number" and region_number >= 1 and type(res_ID) == "number" and type(amount) == "number" and amount > 0 then
 			local left = amount;
-			local isSea = self:LekIsSeaLuxuryResourceId(res_ID);
-			local pool48 = self:LekBuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, 4, LEK_REGIONAL_LUX_MAX_DIST or 7);
+			local isSea = self:IsSeaLuxuryResourceId(res_ID);
+			local pool48 = self:BuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, 4, REGIONAL_LUX_MAX_DIST or 7);
 			local pool18 = {};
 			local function placeFromPool(pool)
 				if pool == nil or #pool == 0 then
@@ -19267,7 +19267,7 @@ function AssignStartingPlots:LekPlaceRegionalLuxuryShortfallFallback()
 			if isSea then
 				-- Mainland shore first (4..max: rings 1-3 belong to the start copies), then the normal bands;
 				-- the 1..max band stays the last resort so the region never ends up short.
-				local poolMain = LekFilterMainlandShorePlots(self:LekBuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, 4, LEK_REGIONAL_LUX_MAX_DIST or 7));
+				local poolMain = FilterMainlandShorePlots(self:BuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, 4, REGIONAL_LUX_MAX_DIST or 7));
 				if #poolMain > 0 then
 					left = placeFromPool(poolMain);
 				end
@@ -19276,13 +19276,13 @@ function AssignStartingPlots:LekPlaceRegionalLuxuryShortfallFallback()
 				left = placeFromPool(pool48);
 			end
 			if left > 0 then
-				pool18 = self:LekBuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, 1, LEK_REGIONAL_LUX_MAX_DIST or 7);
+				pool18 = self:BuildRegionalLuxuryRepairPoolInBand(region_number, res_ID, 1, REGIONAL_LUX_MAX_DIST or 7);
 				if #pool18 > 0 then
 					left = placeFromPool(pool18);
 				end
 			end
 			if left > 0 then
-				LekMapgenFileTrace("-", "LEK regional repair still short Region#", region_number, "res", res_ID, "left", left, "pool48", #pool48, "pool18", #pool18, "sea", isSea);
+				MapgenFileTrace("-", "LEK regional repair still short Region#", region_number, "res", res_ID, "left", left, "pool48", #pool48, "pool18", #pool18, "sea", isSea);
 				table.insert(self._lek_regional_lux_shortfall_after_fallback, {
 					region_number = region_number,
 					res_id = res_ID,
@@ -19290,17 +19290,17 @@ function AssignStartingPlots:LekPlaceRegionalLuxuryShortfallFallback()
 					pool_size = #pool18,
 				});
 			else
-				if LekMapgenTupleBenchmarkMode() then
+				if MapgenTupleBenchmarkMode() then
 					_lek_bench_regional_lux_repair_cleared = (_lek_bench_regional_lux_repair_cleared or 0) + 1;
 				end
-				LekMapgenFileTrace("-", "LEK regional repair cleared", amount, "x res", res_ID, "Region#", region_number, "sea", isSea);
+				MapgenFileTrace("-", "LEK regional repair cleared", amount, "x res", res_ID, "Region#", region_number, "sea", isSea);
 			end
 		end
 	end
 	self._lek_regional_lux_fallback_queue = {};
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCascadePlaceSecondLuxAtStart(x, y, res_ID, maxRing)
+function AssignStartingPlots:CascadePlaceSecondLuxAtStart(x, y, res_ID, maxRing)
 	if res_ID == nil then
 		return 1;
 	end
@@ -19309,7 +19309,7 @@ function AssignStartingPlots:LekCascadePlaceSecondLuxAtStart(x, y, res_ID, maxRi
 	local iNumLeftToPlace;
 	if res_ID == self.marble_ID or res_ID == self.perfume_ID then
 		luxury_plot_lists = self:GenerateLuxuryPlotListsAtCitySite(x, y, 3, false);
-		local pool = self:LekBuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, x, y, primary, secondary, tertiary, quaternary, quinary, senary);
+		local pool = self:BuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, x, y, primary, secondary, tertiary, quaternary, quinary, senary);
 		shuf_list = GetShuffledCopyOfTable(pool);
 		iNumLeftToPlace = self:PlaceSpecificNumberOfResources(res_ID, 1, 1, 1, -1, 0, 0, shuf_list);
 	else
@@ -19337,7 +19337,7 @@ function AssignStartingPlots:LekCascadePlaceSecondLuxAtStart(x, y, res_ID, maxRi
 				end
 				if type(li) == "number" and li > 0 then
 					local lst = luxury_plot_lists[li];
-					if lst ~= nil and LekHBPlotListLen(lst) > 0 then
+					if lst ~= nil and HBPlotListLen(lst) > 0 then
 						shuf_list = GetShuffledCopyOfTable(lst);
 						iNumLeftToPlace = self:PlaceSpecificNumberOfResources(res_ID, 1, 1, 1, -1, 0, 0, shuf_list);
 					end
@@ -19348,13 +19348,13 @@ function AssignStartingPlots:LekCascadePlaceSecondLuxAtStart(x, y, res_ID, maxRi
 	return iNumLeftToPlace;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekSecondLuxUnfilteredPool(region_number, allowRing, used_randoms_as_secondaries)
+function AssignStartingPlots:SecondLuxUnfilteredPool(region_number, allowRing, used_randoms_as_secondaries)
 	local sp = self.startingPlots[region_number];
 	if not sp or type(sp[1]) ~= "number" or type(sp[2]) ~= "number" then
 		return {};
 	end
 	local x, y = sp[1], sp[2];
-	local allow = self:GetListOfAllowableLuxuriesAtCitySite(x, y, allowRing, self:LekLocIsCoastalForLuxAllowAtXY(x, y));
+	local allow = self:GetListOfAllowableLuxuriesAtCitySite(x, y, allowRing, self:LocIsCoastalForLuxAllowAtXY(x, y));
 	local pool = {};
 	local function tryAdd(res_ID)
 		if res_ID ~= nil and allow[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
@@ -19381,7 +19381,7 @@ function AssignStartingPlots:LekSecondLuxUnfilteredPool(region_number, allowRing
 	return pool;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekResourceIsLuxury(resId)
+function AssignStartingPlots:ResourceIsLuxury(resId)
 	if resId == nil or resId < 0 then
 		return false;
 	end
@@ -19394,7 +19394,7 @@ function AssignStartingPlots:LekResourceIsLuxury(resId)
 	return rc == "RESOURCECLASS_LUXURY";
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekResourceIsBonus(resId)
+function AssignStartingPlots:ResourceIsBonus(resId)
 	if resId == nil or resId < 0 then
 		return false;
 	end
@@ -19406,7 +19406,7 @@ function AssignStartingPlots:LekResourceIsBonus(resId)
 	return rc == "RESOURCECLASS_BONUS";
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, fn)
+function AssignStartingPlots:VisitPlotsHexRingsFromCenter(x, y, max_ring, fn)
 	if max_ring == nil or max_ring < 1 or fn == nil then
 		return;
 	end
@@ -19443,11 +19443,11 @@ function AssignStartingPlots:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, fn)
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekStripLuxuryResourcesNearStart(x, y, max_ring, used_randoms_as_secondaries)
+function AssignStartingPlots:StripLuxuryResourcesNearStart(x, y, max_ring, used_randoms_as_secondaries)
 	local center = Map.GetPlot(x, y);
 	if center then
 		local rc = center:GetResourceType(-1);
-		if rc >= 0 and rc ~= self.amber_ID and self:LekResourceIsLuxury(rc) then
+		if rc >= 0 and rc ~= self.amber_ID and self:ResourceIsLuxury(rc) then
 			if used_randoms_as_secondaries then
 				used_randoms_as_secondaries[rc] = false;
 			end
@@ -19460,9 +19460,9 @@ function AssignStartingPlots:LekStripLuxuryResourcesNearStart(x, y, max_ring, us
 			center:SetResourceType(-1);
 		end
 	end
-	self:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
+	self:VisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
 		local rt = plot:GetResourceType(-1);
-		if rt >= 0 and rt ~= self.amber_ID and self:LekResourceIsLuxury(rt) then	-- amber clusters stay
+		if rt >= 0 and rt ~= self.amber_ID and self:ResourceIsLuxury(rt) then	-- amber clusters stay
 			if used_randoms_as_secondaries then
 				used_randoms_as_secondaries[rt] = false;
 			end
@@ -19477,17 +19477,17 @@ function AssignStartingPlots:LekStripLuxuryResourcesNearStart(x, y, max_ring, us
 	end);
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, randTag)
+function AssignStartingPlots:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, randTag)
 	if candidate_types == nil or #candidate_types == 0 then
 		return nil;
 	end
-	local coastal = self:LekLocIsCoastalForLuxAllowAtXY(x, y);
+	local coastal = self:LocIsCoastalForLuxAllowAtXY(x, y);
 	if not coastal then
 		return candidate_types[1 + Map.Rand(#candidate_types, randTag or "Lek2ndLuxPick")];
 	end
 	local sea, land = {}, {};
 	for _, rid in ipairs(candidate_types) do
-		if self:LekIsSeaLuxuryResourceId(rid) then
+		if self:IsSeaLuxuryResourceId(rid) then
 			sea[#sea + 1] = rid;
 		else
 			land[#land + 1] = rid;
@@ -19505,7 +19505,7 @@ function AssignStartingPlots:LekPickSecondLuxCandidateWithCoastalBias(candidate_
 	return land[1 + Map.Rand(#land, (randTag or "Lek2ndLuxPick") .. "_landOnly")];
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekPlotXYInRegionRectangle(x, y, iWestX, iSouthY, iWidth, iHeight, iW, iH)
+function AssignStartingPlots:PlotXYInRegionRectangle(x, y, iWestX, iSouthY, iWidth, iHeight, iW, iH)
 	if type(x) ~= "number" or type(y) ~= "number"
 		or type(iWestX) ~= "number" or type(iSouthY) ~= "number"
 		or type(iWidth) ~= "number" or type(iHeight) ~= "number"
@@ -19526,7 +19526,7 @@ function AssignStartingPlots:LekPlotXYInRegionRectangle(x, y, iWestX, iSouthY, i
 	return false;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekSyncStartingPlotsFromMajorPlayersByRegionRect()
+function AssignStartingPlots:SyncStartingPlotsFromMajorPlayersByRegionRect()
 	local n = self.iNumCivs or 0;
 	if n < 1 or self.regionData == nil or self.player_ID_list == nil then
 		return;
@@ -19534,7 +19534,7 @@ function AssignStartingPlots:LekSyncStartingPlotsFromMajorPlayersByRegionRect()
 	local iW, iH = Map.GetGridSize();
 	local majors = {};
 	for _, pid in ipairs(self.player_ID_list) do
-		local pl = LekSafeMajorPlayer(pid);
+		local pl = SafeMajorPlayer(pid);
 		local sp = pl and pl:GetStartingPlot();
 		if sp then
 			majors[#majors + 1] = { x = sp:GetX(), y = sp:GetY() };
@@ -19550,7 +19550,7 @@ function AssignStartingPlots:LekSyncStartingPlotsFromMajorPlayersByRegionRect()
 			local cx = (iWestX + math.floor(math.max(0, iWidth - 1) / 2)) % iW;
 			local cy = (iSouthY + math.floor(math.max(0, iHeight - 1) / 2)) % iH;
 			for _, e in ipairs(majors) do
-				if self:LekPlotXYInRegionRectangle(e.x, e.y, iWestX, iSouthY, iWidth, iHeight, iW, iH) then
+				if self:PlotXYInRegionRectangle(e.x, e.y, iWestX, iSouthY, iWidth, iHeight, iW, iH) then
 					local d = 9999;
 					if Map.PlotDistance then
 						d = Map.PlotDistance(e.x, e.y, cx, cy);
@@ -19573,31 +19573,31 @@ function AssignStartingPlots:LekSyncStartingPlotsFromMajorPlayersByRegionRect()
 					sc = old[3];
 				end
 				self.startingPlots[r] = { bestx, besty, sc };
-				self:LekStripLuxuryResourcesNearStart(bestx, besty, 0, nil);
+				self:StripLuxuryResourcesNearStart(bestx, besty, 0, nil);
 			end
 		end
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCountLuxuriesNearCapital(x, y, max_ring)
+function AssignStartingPlots:CountLuxuriesNearCapital(x, y, max_ring)
 	local n = 0;
 	local pc = Map.GetPlot(x, y);
 	if pc then
 		local r = pc:GetResourceType(-1);
-		if r >= 0 and self:LekResourceIsLuxury(r) then
+		if r >= 0 and self:ResourceIsLuxury(r) then
 			n = n + 1;
 		end
 	end
-	self:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
+	self:VisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
 		local rt = plot:GetResourceType(-1);
-		if rt >= 0 and self:LekResourceIsLuxury(rt) then
+		if rt >= 0 and self:ResourceIsLuxury(rt) then
 			n = n + 1;
 		end
 	end);
 	return n;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekAssertRegionalLuxuryNoShortfallAfterFallbackOrRegen()
+function AssignStartingPlots:AssertRegionalLuxuryNoShortfallAfterFallbackOrRegen()
 	if _lek_global_six_request_map_regen == true then
 		return;
 	end
@@ -19624,27 +19624,27 @@ function AssignStartingPlots:LekAssertRegionalLuxuryNoShortfallAfterFallbackOrRe
 		maxRegenL = 4;
 	end
 	local att = _lek_map_layout_attempt or 1;
-	local canRegen = AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(self) and (att < maxRegenL);
+	local canRegen = AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(self) and (att < maxRegenL);
 	local fs = "### LEK REGIONAL LUX POST-FALLBACK SHORTFALL GATE runId=" .. tostring(_lek_run_id or "na")
 		.. " nShort=" .. tostring(#t)
 		.. " detail=[" .. brief .. "]"
 		.. " layout=" .. tostring(att) .. "/" .. tostring(maxRegenL)
 		.. " canRegen=" .. (canRegen and "1" or "0") .. " ###";
 	print(fs);
-	LekMapgenFileTrace(fs);
+	MapgenFileTrace(fs);
 	if canRegen then
 		_lek_global_six_request_map_regen_reason = "regional_lux_shortfall_post_fallback";
 		_lek_global_six_request_map_regen = true;
 		return;
 	end
 	if self._lek_global_six_one_map_placement_mode == true then
-		LekMapgenFileTrace("### LEK REGIONAL LUX shortfall one_map_mode proceed Detail:", brief);
+		MapgenFileTrace("### LEK REGIONAL LUX shortfall one_map_mode proceed Detail:", brief);
 		return;
 	end
 	error("Lekmap: regional luxury shortage remains after fallback repair (n=" .. tostring(#t) .. "). Detail: " .. brief);
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekAssertCapitalLuxuryTilesMinimumOrRegen(minLux, countRing)
+function AssignStartingPlots:AssertCapitalLuxuryTilesMinimumOrRegen(minLux, countRing)
 	if minLux == nil then
 		minLux = 4;
 	end
@@ -19657,28 +19657,28 @@ function AssignStartingPlots:LekAssertCapitalLuxuryTilesMinimumOrRegen(minLux, c
 	for rn = 1, self.iNumCivs do
 		local sp = self.startingPlots[rn];
 		if sp and type(sp[1]) == "number" and type(sp[2]) == "number" then
-			local nLux = self:LekCountLuxuriesNearCapital(sp[1], sp[2], countRing);
+			local nLux = self:CountLuxuriesNearCapital(sp[1], sp[2], countRing);
 			if nLux < minLux then
 				local maxRegenL = _lek_global_six_regen_max_layouts;
 				if type(maxRegenL) ~= "number" or maxRegenL < 1 then
 					maxRegenL = 4;
 				end
 				local att = _lek_map_layout_attempt or 1;
-				local canRegen = AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(self) and (att < maxRegenL);
+				local canRegen = AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(self) and (att < maxRegenL);
 				local fs = "### LEK CAPITAL LUX TILE GATE runId=" .. tostring(_lek_run_id or "na")
 					.. " Region#=" .. tostring(rn) .. " luxuryTilesNearCapital=" .. tostring(nLux)
 					.. " need>=" .. tostring(minLux) .. " ring<=" .. tostring(countRing)
 					.. " layout=" .. tostring(att) .. "/" .. tostring(maxRegenL)
 					.. " canRegen=" .. (canRegen and "1" or "0") .. " ###";
 				print(fs);
-				LekMapgenFileTrace(fs);
+				MapgenFileTrace(fs);
 				if canRegen then
 					_lek_global_six_request_map_regen_reason = "capital_lux_tile_min_gate";
 					_lek_global_six_request_map_regen = true;
 					return;
 				end
 				if self._lek_global_six_one_map_placement_mode == true then
-					LekMapgenFileTrace("### LEK CAPITAL LUX GATE one_map_mode proceed Region#", rn,
+					MapgenFileTrace("### LEK CAPITAL LUX GATE one_map_mode proceed Region#", rn,
 						" nLux=", nLux, " need=", minLux);
 					return;
 				end
@@ -19691,7 +19691,7 @@ function AssignStartingPlots:LekAssertCapitalLuxuryTilesMinimumOrRegen(minLux, c
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCountMajorStartsAdjacentToSaltWater()
+function AssignStartingPlots:CountMajorStartsAdjacentToSaltWater()
 	local n = 0;
 	local iW, iH = Map.GetGridSize();
 	for r = 1, self.iNumCivs or 0 do
@@ -19709,7 +19709,7 @@ function AssignStartingPlots:LekCountMajorStartsAdjacentToSaltWater()
 	return n;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCountMajorPlayerStartsAdjacentToSaltWater()
+function AssignStartingPlots:CountMajorPlayerStartsAdjacentToSaltWater()
 	local n = 0;
 	local iW, iH = Map.GetGridSize();
 	if not self.plotDataIsCoastal then
@@ -19717,7 +19717,7 @@ function AssignStartingPlots:LekCountMajorPlayerStartsAdjacentToSaltWater()
 	end
 	for loop = 1, self.iNumCivs or 0 do
 		local pid = self.player_ID_list[loop];
-		local pl = LekSafeMajorPlayer(pid);
+		local pl = SafeMajorPlayer(pid);
 		if pl and pl:IsAlive() then
 			local sp = pl:GetStartingPlot();
 			if sp then
@@ -19737,7 +19737,7 @@ end
 -- After BalanceAndAssign: exactly min(2,iNumCivs) majors on plotDataIsCoastal tiles (same as Force2 assert).
 -- If too many: swap salt-adjacent majors off coast, prioritizing demoting coastal-bias civs.
 -- If too few: FindCoastalStart on non-salt regions (prefer regions held by non-coastal-bias civs).
-function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAssign(args)
+function AssignStartingPlots:EnforceBalancedCoastalExactTwoAfterBalanceAndAssign(args)
 	if self.BalancedCoastalExactTwo ~= true or self.ForceAllInlandPlayerSpawns == true then
 		return;
 	end
@@ -19756,7 +19756,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 	end
 
 	local function civNeedsCoastalPlayer(pid)
-		local pl = LekSafeMajorPlayer(pid);
+		local pl = SafeMajorPlayer(pid);
 		if not pl then
 			return false;
 		end
@@ -19785,7 +19785,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 	local function pidAtPlot(x, y)
 		for loop = 1, self.iNumCivs or 0 do
 			local pid = self.player_ID_list[loop];
-			local pl = LekSafeMajorPlayer(pid);
+			local pl = SafeMajorPlayer(pid);
 			if pl and pl:IsAlive() then
 				local sp = pl:GetStartingPlot();
 				if sp and sp:GetX() == x and sp:GetY() == y then
@@ -19797,8 +19797,8 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 	end
 
 	local function swapPair(pidA, pidB)
-		local plA = LekSafeMajorPlayer(pidA);
-		local plB = LekSafeMajorPlayer(pidB);
+		local plA = SafeMajorPlayer(pidA);
+		local plB = SafeMajorPlayer(pidB);
 		if not plA or not plB or not plA:IsAlive() or not plB:IsAlive() then
 			return false;
 		end
@@ -19824,7 +19824,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 	end
 
 	local function countSaltPlayers()
-		return self:LekCountMajorPlayerStartsAdjacentToSaltWater();
+		return self:CountMajorPlayerStartsAdjacentToSaltWater();
 	end
 
 	for _pass = 1, 8 do
@@ -19838,7 +19838,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 			local inland = {};
 			for loop = 1, self.iNumCivs or 0 do
 				local pid = self.player_ID_list[loop];
-				local pl = LekSafeMajorPlayer(pid);
+				local pl = SafeMajorPlayer(pid);
 				if pl and pl:IsAlive() then
 					local sp = pl:GetStartingPlot();
 					if sp then
@@ -19910,7 +19910,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 					local nt = self.startingPlots[r];
 					if nt and type(nt[1]) == "number" and type(nt[2]) == "number" then
 						local np = Map.GetPlot(nt[1], nt[2]);
-						local pl = LekSafeMajorPlayer(pid);
+						local pl = SafeMajorPlayer(pid);
 						if pl and np then
 							pl:SetStartingPlot(np);
 							-- Normalize already placed strategics at the old inland plot.
@@ -19919,7 +19919,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 							if moved and (self.start_locations == 3 or self.start_locations == 4
 								or self.start_locations == 5 or self.start_locations == 6
 								or self.start_locations == 1 or self.start_locations == 2) then
-								LekMapgenPrintAndDiagFile("### LEK FORCE2 postBA_reseeds_strat runId="
+								MapgenPrintAndDiagFile("### LEK FORCE2 postBA_reseeds_strat runId="
 									.. tostring(_lek_run_id or "na")
 									.. " region=" .. tostring(r)
 									.. " pid=" .. tostring(pid)
@@ -19927,8 +19927,8 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 									.. " to=" .. tostring(nt[1]) .. "," .. tostring(nt[2]));
 								self:AddStrategicBalanceResources(r);
 								if (self.resource_setting or 0) == 5
-									and AssignStartingPlots.LekStratExtraBalanceSmallsEnabled() then
-									self:LekStratPlaceExtraBalanceSmallsForRegion(r);
+									and AssignStartingPlots.StratExtraBalanceSmallsEnabled() then
+									self:StratPlaceExtraBalanceSmallsForRegion(r);
 								end
 							end
 							fixed = fixed + 1;
@@ -19947,13 +19947,13 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 		local msg = "### LEK FORCE2 postBA runId=" .. tostring(_lek_run_id or "na")
 			.. " saltPlayers=" .. tostring(nFinal) .. " need_exact=" .. tostring(needExact) .. " ###";
 		print(msg);
-		LekMapgenFileTrace(msg);
+		MapgenFileTrace(msg);
 		local maxRegenL = _lek_global_six_regen_max_layouts;
 		if type(maxRegenL) ~= "number" or maxRegenL < 1 then
 			maxRegenL = 4;
 		end
 		local att = _lek_map_layout_attempt or 1;
-		local canRegen = AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(self) and att < maxRegenL;
+		local canRegen = AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(self) and att < maxRegenL;
 		if canRegen then
 			_lek_global_six_request_map_regen_reason = "force2_coastal_post_ba";
 			_lek_global_six_request_map_regen = true;
@@ -19961,7 +19961,7 @@ function AssignStartingPlots:LekEnforceBalancedCoastalExactTwoAfterBalanceAndAss
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekAssertBalancedCoastalExactTwoOrRegen()
+function AssignStartingPlots:AssertBalancedCoastalExactTwoOrRegen()
 	if self.BalancedCoastalExactTwo ~= true then
 		return;
 	end
@@ -19975,7 +19975,7 @@ function AssignStartingPlots:LekAssertBalancedCoastalExactTwoOrRegen()
 		return;
 	end
 	local needExact = math.min(2, self.iNumCivs);
-	local nSalt = self:LekCountMajorStartsAdjacentToSaltWater();
+	local nSalt = self:CountMajorStartsAdjacentToSaltWater();
 	if nSalt == needExact then
 		return;
 	end
@@ -19989,10 +19989,10 @@ function AssignStartingPlots:LekAssertBalancedCoastalExactTwoOrRegen()
 		.. " layout=" .. tostring(att) .. "/" .. tostring(maxRegenL)
 		.. " note=postBalance_enforces_player_salt_count ###";
 	print(fs);
-	LekMapgenFileTrace(fs);
+	MapgenFileTrace(fs);
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekGlobalSix_MinPairwiseAmongMajorPlayers()
+function AssignStartingPlots:GlobalSix_MinPairwiseAmongMajorPlayers()
 	local n = self.iNumCivs or 0;
 	if n < 2 then
 		return nil, 0, n;
@@ -20000,7 +20000,7 @@ function AssignStartingPlots:LekGlobalSix_MinPairwiseAmongMajorPlayers()
 	local coords = {};
 	for loop = 1, n do
 		local player_ID = self.player_ID_list[loop];
-		local player = LekSafeMajorPlayer(player_ID);
+		local player = SafeMajorPlayer(player_ID);
 		if player then
 			local sp = player:GetStartingPlot();
 			if sp then
@@ -20014,7 +20014,7 @@ function AssignStartingPlots:LekGlobalSix_MinPairwiseAmongMajorPlayers()
 	local minD = nil;
 	for i = 1, #coords do
 		for j = i + 1, #coords do
-			local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, coords[i][1], coords[i][2], coords[j][1], coords[j][2]);
+			local d = AssignStartingPlots.GlobalSix_PlotDistance(self, coords[i][1], coords[i][2], coords[j][1], coords[j][2]);
 			if d == nil then
 				return nil, -1, n;
 			end
@@ -20026,7 +20026,7 @@ function AssignStartingPlots:LekGlobalSix_MinPairwiseAmongMajorPlayers()
 	return minD, n, n;
 end
 
-function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
+function AssignStartingPlots:AssertGlobalSixPlayerMinPairwiseOrRegen()
 	if (self.iNumCivs or 0) ~= 6 then
 		return;
 	end
@@ -20036,8 +20036,8 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 	if _lek_global_six_request_map_regen == true then
 		return;
 	end
-	local dReq = AssignStartingPlots.LekGlobalSix_MinPairwiseDistanceFromStartDistanceOption();
-	local minD, have, need = AssignStartingPlots.LekGlobalSix_MinPairwiseAmongMajorPlayers(self);
+	local dReq = AssignStartingPlots.GlobalSix_MinPairwiseDistanceFromStartDistanceOption();
+	local minD, have, need = AssignStartingPlots.GlobalSix_MinPairwiseAmongMajorPlayers(self);
 	local bad = false;
 	local reason = "";
 	if minD == nil then
@@ -20052,7 +20052,7 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 		local coords = {};
 		for loop = 1, n do
 			local player_ID = self.player_ID_list[loop];
-			local player = LekSafeMajorPlayer(player_ID);
+			local player = SafeMajorPlayer(player_ID);
 			if player then
 				local sp = player:GetStartingPlot();
 				if sp then
@@ -20064,13 +20064,13 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 			for i = 1, n do
 				for j = i + 1, n do
 					local a, b = coords[i], coords[j];
-					local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
+					local d = AssignStartingPlots.GlobalSix_PlotDistance(self, a[1], a[2], b[1], b[2]);
 					if d == nil then
 						bad = true;
 						reason = "PlotDistance unavailable among majors";
 						break;
 					end
-					local req = AssignStartingPlots.LekGlobalSix_MinPairRequiredPlotDistForTuple(self, a[1], a[2], b[1], b[2], dReq);
+					local req = AssignStartingPlots.GlobalSix_MinPairRequiredPlotDistForTuple(self, a[1], a[2], b[1], b[2], dReq);
 					if d < req then
 						bad = true;
 						reason = "pair_ij=" .. tostring(i) .. "," .. tostring(j)
@@ -20089,7 +20089,7 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 	end
 	local ptier = tostring(self._lek_global_six_placement_tier or "?");
 	if ptier == "tuple_ok" then
-		LekPlacementProbeAt(1, "### E2 tuple_OK_vs_player_minPairwise_MISMATCH runId=" .. tostring(_lek_run_id or "na")
+		PlacementProbeAt(1, "### E2 tuple_OK_vs_player_minPairwise_MISMATCH runId=" .. tostring(_lek_run_id or "na")
 			.. " " .. reason .. " placement_tier=" .. ptier
 			.. " hint=B&A_rescue_or_order_bug");
 	end
@@ -20098,19 +20098,19 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 		maxRegenL = 4;
 	end
 	local att = _lek_map_layout_attempt or 1;
-	local canRegen = AssignStartingPlots.LekGlobalSix_CanRequestLayoutRegenForPlacementGate(self) and (att < maxRegenL);
+	local canRegen = AssignStartingPlots.GlobalSix_CanRequestLayoutRegenForPlacementGate(self) and (att < maxRegenL);
 	local fs = "### LEK MAJOR MIN PAIRWISE runId=" .. tostring(_lek_run_id or "na")
 		.. " " .. reason
 		.. " placement_tier=" .. ptier
 		.. " layout=" .. tostring(att) .. "/" .. tostring(maxRegenL)
 		.. " canRegen=" .. (canRegen and "1" or "0") .. " ###";
 	print(fs);
-	if LekMapgenFileTrace then
-		LekMapgenFileTrace(fs);
+	if MapgenFileTrace then
+		MapgenFileTrace(fs);
 	end
 	pcall(function()
-		if type(LekMapgenDiagLogAppend) == "function" then
-			LekMapgenDiagLogAppend({ fs });
+		if type(MapgenDiagLogAppend) == "function" then
+			MapgenDiagLogAppend({ fs });
 		end
 	end);
 	if canRegen then
@@ -20119,20 +20119,20 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 		return;
 	end
 	if self._lek_global_six_one_map_placement_mode == true then
-		LekPlacementProbeAt(1, "### LEK MAJOR MIN PAIRWISE one_map_mode proceed runId=" .. tostring(_lek_run_id or "na")
+		PlacementProbeAt(1, "### LEK MAJOR MIN PAIRWISE one_map_mode proceed runId=" .. tostring(_lek_run_id or "na")
 			.. " " .. reason .. " placement_tier=" .. ptier);
 		return;
 	end
 	-- Equator ring: Legacy on a narrow wrap; G6 pairwise floor often impossible. Soft-fail for now
 	-- (harsh min-distance is a deliberate follow-up — see SCRATCHPAD-equator-ring-followups).
 	if self._lek_major_min_pairwise_soft == true
-		or (LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()) then
+		or (Landmass_IsEquatorRing and Landmass_IsEquatorRing()) then
 		local soft = "### LEK MAJOR MIN PAIRWISE soft_proceed runId=" .. tostring(_lek_run_id or "na")
 			.. " " .. reason .. " placement_tier=" .. ptier .. " ring=1";
 		print(soft);
-		if LekPipelineFlow then LekPipelineFlow("min_pairwise_soft_proceed", reason); end
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, soft);
+		if PipelineFlow then PipelineFlow("min_pairwise_soft_proceed", reason); end
+		if PlacementProbeAt then
+			PlacementProbeAt(1, soft);
 		end
 		return;
 	end
@@ -20140,25 +20140,25 @@ function AssignStartingPlots:LekAssertGlobalSixPlayerMinPairwiseOrRegen()
 		.. ". Map regen exhausted or disabled.");
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCountLandLuxuriesNearCapital(x, y, max_ring)
+function AssignStartingPlots:CountLandLuxuriesNearCapital(x, y, max_ring)
 	local n = 0;
 	local function bump(plot)
 		if not plot then
 			return;
 		end
 		local rt = plot:GetResourceType(-1);
-		if rt >= 0 and self:LekResourceIsLuxury(rt) and not self:LekIsSeaLuxuryResourceId(rt) then
+		if rt >= 0 and self:ResourceIsLuxury(rt) and not self:IsSeaLuxuryResourceId(rt) then
 			n = n + 1;
 		end
 	end
 	bump(Map.GetPlot(x, y));
-	self:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
+	self:VisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
 		bump(plot);
 	end);
 	return n;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekSortPlotIndicesMainlandFirst(plotIndices, capX, capY)
+function AssignStartingPlots:SortPlotIndicesMainlandFirst(plotIndices, capX, capY)
 	if plotIndices == nil or #plotIndices == 0 then
 		return plotIndices;
 	end
@@ -20190,7 +20190,7 @@ function AssignStartingPlots:LekSortPlotIndicesMainlandFirst(plotIndices, capX, 
 	return out;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCountWorkableLandTilesInRadiusFromXY(x, y, max_ring)
+function AssignStartingPlots:CountWorkableLandTilesInRadiusFromXY(x, y, max_ring)
 	local n = 0;
 	local function bump(plot)
 		if not plot then
@@ -20202,23 +20202,23 @@ function AssignStartingPlots:LekCountWorkableLandTilesInRadiusFromXY(x, y, max_r
 		end
 	end
 	bump(Map.GetPlot(x, y));
-	self:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
+	self:VisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
 		bump(plot);
 	end);
 	return n;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekCoastalRegionalTilePassesWorkableLandRule(plotIndex)
+function AssignStartingPlots:CoastalRegionalTilePassesWorkableLandRule(plotIndex)
 	if type(plotIndex) ~= "number" or plotIndex < 1 then
 		return false;
 	end
 	local iW = select(1, Map.GetGridSize());
 	local x = (plotIndex - 1) % iW;
 	local y = (plotIndex - x - 1) / iW;
-	return self:LekCountWorkableLandTilesInRadiusFromXY(x, y, 2) >= 4;
+	return self:CountWorkableLandTilesInRadiusFromXY(x, y, 2) >= 4;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekIsPlotWithinDistanceOfAnyCityState(plotIndex, max_plot_distance)
+function AssignStartingPlots:IsPlotWithinDistanceOfAnyCityState(plotIndex, max_plot_distance)
 	if type(plotIndex) ~= "number" or plotIndex < 1 then
 		return false;
 	end
@@ -20248,8 +20248,8 @@ function AssignStartingPlots:LekIsPlotWithinDistanceOfAnyCityState(plotIndex, ma
 	return false;
 end
 ------------------------------------------------------------------------------
--- Counts fish + bonus resources (LekResourceIsBonus) on capital and in hex rings — "capital goodies" for coastal fish cap.
-function AssignStartingPlots:LekCountCapitalGoodiesBudgetNearStart(x, y, max_ring)
+-- Counts fish + bonus resources (ResourceIsBonus) on capital and in hex rings — "capital goodies" for coastal fish cap.
+function AssignStartingPlots:CountCapitalGoodiesBudgetNearStart(x, y, max_ring)
 	local n = 0;
 	local pc = Map.GetPlot(x, y);
 	if pc then
@@ -20257,17 +20257,17 @@ function AssignStartingPlots:LekCountCapitalGoodiesBudgetNearStart(x, y, max_rin
 		if rt >= 0 then
 			if self.fish_ID ~= nil and rt == self.fish_ID then
 				n = n + 1;
-			elseif self:LekResourceIsBonus(rt) then
+			elseif self:ResourceIsBonus(rt) then
 				n = n + 1;
 			end
 		end
 	end
-	self:LekVisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
+	self:VisitPlotsHexRingsFromCenter(x, y, max_ring, function(plot, _, _)
 		local rt = plot:GetResourceType(-1);
 		if rt >= 0 then
 			if self.fish_ID ~= nil and rt == self.fish_ID then
 				n = n + 1;
-			elseif self:LekResourceIsBonus(rt) then
+			elseif self:ResourceIsBonus(rt) then
 				n = n + 1;
 			end
 		end
@@ -20275,8 +20275,8 @@ function AssignStartingPlots:LekCountCapitalGoodiesBudgetNearStart(x, y, max_rin
 	return n;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekTryStripOneStoneFromRing2NearStart(x, y)
-	for _, plotIndex in ipairs(self:LekEnumeratePlotIndicesOnHexRing(x, y, 2)) do
+function AssignStartingPlots:TryStripOneStoneFromRing2NearStart(x, y)
+	for _, plotIndex in ipairs(self:EnumeratePlotIndicesOnHexRing(x, y, 2)) do
 		local plot = Map.GetPlotByIndex(plotIndex - 1);
 		if plot and plot:GetResourceType(-1) == self.stone_ID then
 			if self.amounts_of_resources_placed and self.amounts_of_resources_placed[self.stone_ID + 1] then
@@ -20289,15 +20289,15 @@ function AssignStartingPlots:LekTryStripOneStoneFromRing2NearStart(x, y)
 	return false;
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekPlaceStartingRegionalLuxBundleForRegion(region_number)
+function AssignStartingPlots:PlaceStartingRegionalLuxBundleForRegion(region_number)
 	local this_region_luxury = self.region_luxury_assignment[region_number];
 	if this_region_luxury == nil then
 		return;
 	end
 	local x = self.startingPlots[region_number][1];
 	local y = self.startingPlots[region_number][2];
-	LekMapgenFileTrace("-", "LEK redo: regional Luxury#", this_region_luxury, "at start", x, y, "Region#", region_number);
-	local capCoast = self:LekLocIsCoastalForLuxAllowAtXY(x, y);
+	MapgenFileTrace("-", "LEK redo: regional Luxury#", this_region_luxury, "at start", x, y, "Region#", region_number);
+	local capCoast = self:LocIsCoastalForLuxAllowAtXY(x, y);
 	local coastalRuleChecked = 0;
 	local coastalRuleDropped = 0;
 	local coastalRuleDroppedCS = 0;
@@ -20308,8 +20308,8 @@ function AssignStartingPlots:LekPlaceStartingRegionalLuxBundleForRegion(region_n
 		local out = {};
 		for _, idx in ipairs(lst) do
 			coastalRuleChecked = coastalRuleChecked + 1;
-			if AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule(self, idx) then
-				if AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
+			if AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule(self, idx) then
+				if AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
 					coastalRuleDroppedCS = coastalRuleDroppedCS + 1;
 				else
 					out[#out + 1] = idx;
@@ -20330,10 +20330,10 @@ function AssignStartingPlots:LekPlaceStartingRegionalLuxBundleForRegion(region_n
 				return lst;
 			end
 		end
-		if capCoast and resId ~= nil and self:LekIsSeaLuxuryResourceId(resId) then
+		if capCoast and resId ~= nil and self:IsSeaLuxuryResourceId(resId) then
 			return GetShuffledCopyOfTable(lst);
 		end
-		return self:LekSortPlotIndicesMainlandFirst(lst, x, y);
+		return self:SortPlotIndicesMainlandFirst(lst, x, y);
 	end
 	local iNumToPlace = 2;
 	if self.start_locations == 1 or self.start_locations == 2 then
@@ -20344,7 +20344,7 @@ function AssignStartingPlots:LekPlaceStartingRegionalLuxBundleForRegion(region_n
 	local iNumLeftToPlace;
 	if this_region_luxury == self.marble_ID or this_region_luxury == self.perfume_ID then
 		luxury_plot_lists = self:GenerateLuxuryPlotListsAtCitySite(x, y, 3, false);
-		local ring3hills = self:LekBuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, x, y, primary, secondary, tertiary, quaternary, quinary, senary);
+		local ring3hills = self:BuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, x, y, primary, secondary, tertiary, quaternary, quinary, senary);
 		shuf_list = orderPlotsForStartLux(ring3hills, this_region_luxury);
 		iNumLeftToPlace = self:PlaceSpecificNumberOfResources(this_region_luxury, 1, iNumToPlace, 1, -1, 0, 0, shuf_list);
 	else
@@ -20405,7 +20405,7 @@ function AssignStartingPlots:LekPlaceStartingRegionalLuxBundleForRegion(region_n
 	if iNumLeftToPlace > 0 and self.iNumTypesRandom > 0 then
 		luxury_plot_lists = self:GenerateLuxuryPlotListsAtCitySite(x, y, 3, false);
 		local randoms_to_place = 1;
-		for loop, random_res in ipairs(AssignStartingPlots.LekRandomLuxNoAmber(self)) do
+		for loop, random_res in ipairs(AssignStartingPlots.RandomLuxNoAmber(self)) do
 			primary, secondary, tertiary, quaternary, quinary, senary = self:GetIndicesForLuxuryType(random_res);
 			if randoms_to_place > 0 then
 				shuf_list = orderPlotsForStartLux(luxury_plot_lists[primary], random_res);
@@ -20434,20 +20434,20 @@ function AssignStartingPlots:LekPlaceStartingRegionalLuxBundleForRegion(region_n
 		end
 	end
 	if capCoast and coastalRuleChecked > 0 then
-		LekMapgenFileTrace("### LEK COASTAL REGIONAL R2_LAND_RULE runId=", tostring(_lek_run_id or "na"),
+		MapgenFileTrace("### LEK COASTAL REGIONAL R2_LAND_RULE runId=", tostring(_lek_run_id or "na"),
 			" Region#", region_number, " checked=", coastalRuleChecked,
 			" dropped=", coastalRuleDropped, " dropNearCS=", coastalRuleDroppedCS,
 			" kept=", (coastalRuleChecked - coastalRuleDropped - coastalRuleDroppedCS));
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekRunSecondaryLuxuryForSingleRegion(region_number, used_randoms_as_secondaries, allow_lux_list_ring, placed2ndLux_ref)
+function AssignStartingPlots:RunSecondaryLuxuryForSingleRegion(region_number, used_randoms_as_secondaries, allow_lux_list_ring, placed2ndLux_ref)
 	local x = self.startingPlots[region_number][1];
 	local y = self.startingPlots[region_number][2];
 	local use_this_ID;
 	local candidate_types, iNumTypesAllowed = {}, 0;
-	local allowed_luxuries = self:GetListOfAllowableLuxuriesAtCitySite(x, y, allow_lux_list_ring, self:LekLocIsCoastalForLuxAllowAtXY(x, y));
-	LekMapgenFileTrace("-", "--- LEK redo: Second Luxury Region#", region_number, "allowRing=", allow_lux_list_ring, "---");
+	local allowed_luxuries = self:GetListOfAllowableLuxuriesAtCitySite(x, y, allow_lux_list_ring, self:LocIsCoastalForLuxAllowAtXY(x, y));
+	MapgenFileTrace("-", "--- LEK redo: Second Luxury Region#", region_number, "allowRing=", allow_lux_list_ring, "---");
 	for loop, res_ID in ipairs(self.resourceIDs_assigned_to_random) do
 		if allowed_luxuries[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
 			iNumTypesAllowed = iNumTypesAllowed + 1;
@@ -20463,7 +20463,7 @@ function AssignStartingPlots:LekRunSecondaryLuxuryForSingleRegion(region_number,
 		end
 	end
 	if iNumTypesAllowed > 0 then
-		use_this_ID = self:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "LekRedo2ndLux");
+		use_this_ID = self:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Redo2ndLux");
 	else
 		for loop, res_ID in ipairs(self.resourceIDs_assigned_to_cs) do
 			if allowed_luxuries[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
@@ -20472,7 +20472,7 @@ function AssignStartingPlots:LekRunSecondaryLuxuryForSingleRegion(region_number,
 			end
 		end
 		if iNumTypesAllowed > 0 then
-			use_this_ID = self:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "LekRedo2ndLuxCS");
+			use_this_ID = self:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Redo2ndLuxCS");
 		else
 			local region_lux_ID = self.region_luxury_assignment[region_number];
 			for loop, res_ID in ipairs(self.resourceIDs_assigned_to_regions) do
@@ -20484,7 +20484,7 @@ function AssignStartingPlots:LekRunSecondaryLuxuryForSingleRegion(region_number,
 				end
 			end
 			if iNumTypesAllowed > 0 then
-				use_this_ID = self:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "LekRedo2ndLuxOtherReg");
+				use_this_ID = self:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Redo2ndLuxOtherReg");
 			else
 				if placed2ndLux_ref then placed2ndLux_ref[1] = false; end
 			end
@@ -20496,12 +20496,12 @@ function AssignStartingPlots:LekRunSecondaryLuxuryForSingleRegion(region_number,
 	end
 	if use_this_ID ~= nil then
 		local function cascadeSecondLuxId(resId)
-			return self:LekCascadePlaceSecondLuxAtStart(x, y, resId, 3);
+			return self:CascadePlaceSecondLuxAtStart(x, y, resId, 3);
 		end
 		local iNumLeftToPlace = cascadeSecondLuxId(use_this_ID);
 		if iNumLeftToPlace > 0 and #luxCandSnap > 0 then
 			for i = #luxCandSnap, 2, -1 do
-				local j = 1 + Map.Rand(i, "LekRedo2ndLuxAlt");
+				local j = 1 + Map.Rand(i, "Redo2ndLuxAlt");
 				luxCandSnap[i], luxCandSnap[j] = luxCandSnap[j], luxCandSnap[i];
 			end
 			for _, altId in ipairs(luxCandSnap) do
@@ -20519,12 +20519,12 @@ function AssignStartingPlots:LekRunSecondaryLuxuryForSingleRegion(region_number,
 		else
 			used_randoms_as_secondaries[use_this_ID] = true;
 			self._lek_second_lux_start_ok[region_number] = true;
-			self:LekPlaceFishForCoastalLuxPackage(x, y, region_number, use_this_ID);
+			self:PlaceFishForCoastalLuxPackage(x, y, region_number, use_this_ID);
 		end
 	end
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekEnsureCapitalLuxuryMinimumNearStart(used_randoms_as_secondaries, minLux, countRing)
+function AssignStartingPlots:EnsureCapitalLuxuryMinimumNearStart(used_randoms_as_secondaries, minLux, countRing)
 	if minLux == nil then
 		minLux = 4;
 	end
@@ -20543,7 +20543,7 @@ function AssignStartingPlots:LekEnsureCapitalLuxuryMinimumNearStart(used_randoms
 		for rn = 1, self.iNumCivs do
 			local sp = self.startingPlots[rn];
 			if sp and type(sp[1]) == "number" and type(sp[2]) == "number" then
-				local nx = self:LekCountLuxuriesNearCapital(sp[1], sp[2], countRing);
+				local nx = self:CountLuxuriesNearCapital(sp[1], sp[2], countRing);
 				if nx < minLux then
 					short[#short + 1] = rn;
 				end
@@ -20555,31 +20555,31 @@ function AssignStartingPlots:LekEnsureCapitalLuxuryMinimumNearStart(used_randoms
 		for _, rn in ipairs(short) do
 			local sp = self.startingPlots[rn];
 			local x, y = sp[1], sp[2];
-			local nx = self:LekCountLuxuriesNearCapital(x, y, countRing);
+			local nx = self:CountLuxuriesNearCapital(x, y, countRing);
 			local slog = "### LEK CAPITAL LUX SHORTFALL runId=" .. tostring(_lek_run_id or "na") .. " Region#"
 				.. tostring(rn) .. " attempt=" .. tostring(attempt) .. " luxNearCapital=" .. tostring(nx)
 				.. " need>=" .. tostring(minLux) .. " at " .. tostring(x) .. "," .. tostring(y);
 			print(slog);
-			LekMapgenFileTrace(slog);
-			self:LekStripLuxuryResourcesNearStart(x, y, 5, used_randoms_as_secondaries);
+			MapgenFileTrace(slog);
+			self:StripLuxuryResourcesNearStart(x, y, 5, used_randoms_as_secondaries);
 			self._lek_second_lux_start_ok[rn] = nil;
-			self:LekPlaceStartingRegionalLuxBundleForRegion(rn);
+			self:PlaceStartingRegionalLuxBundleForRegion(rn);
 			placed2ndLux_ref[1] = true;
-			self:LekRunSecondaryLuxuryForSingleRegion(rn, used_randoms_as_secondaries, (attempt == 1) and 2 or 3, placed2ndLux_ref);
+			self:RunSecondaryLuxuryForSingleRegion(rn, used_randoms_as_secondaries, (attempt == 1) and 2 or 3, placed2ndLux_ref);
 			if not self._lek_second_lux_start_ok[rn] then
-				if self:LekLocIsCoastalForLuxAllowAtXY(x, y) and not self._lek_coastal_refish then
-					LekMapgenFileTrace("-", "LEK redo fallback fish pkg Region#", rn);
-					self:LekPlaceFishForCoastalLuxPackage(x, y, rn, nil);
+				if self:LocIsCoastalForLuxAllowAtXY(x, y) and not self._lek_coastal_refish then
+					MapgenFileTrace("-", "LEK redo fallback fish pkg Region#", rn);
+					self:PlaceFishForCoastalLuxPackage(x, y, rn, nil);
 				end
 			end
 		end
 	end
-	self:LekAssertCapitalLuxuryTilesMinimumOrRegen(minLux, countRing);
+	self:AssertCapitalLuxuryTilesMinimumOrRegen(minLux, countRing);
 end
 ------------------------------------------------------------------------------
 -- Lekmap: keep only water plots (1-based indices) that touch the mainland (biggest landmass). Plain global,
 -- not a method, so it needs no AssignStartingPlots registration.
-function LekFilterMainlandShorePlots(list)
+function FilterMainlandShorePlots(list)
 	local out = {};
 	if type(list) ~= "table" then return out; end
 	local big = Map.FindBiggestArea(false);
@@ -20606,7 +20606,7 @@ end
 -- Lekmap: split water plots (1-based) at hex distance dmin..dmax from a coastal capital into the two coast
 -- directions. Seaward = summed offset to the water within 2 of the capital; each plot goes to the side of
 -- that axis it lies on (plots straight out to sea count for side A). Plain global, no registration needed.
-function LekSplitShoreByCoastSide(list, sx, sy, dmin, dmax)
+function SplitShoreByCoastSide(list, sx, sy, dmin, dmax)
 	local sideA, sideB = {}, {};
 	if type(list) ~= "table" then return sideA, sideB; end
 	local iW = select(1, Map.GetGridSize());
@@ -20653,8 +20653,8 @@ end
 -- Lekmap (2026-10-17): rare spots the placers never pick. A few sugar move one tile onto a free marsh, spices onto
 -- a forest/jungle hill, deer onto flat tundra without a feature. Counts stay the same (moves only); nothing within
 -- 3 tiles of a major start moves (start luxuries and start balance stay as placed).
-LEK_RARE_SPOT_PCT = 15;
-function AssignStartingPlots:LekRareResourceSpots()
+RARE_SPOT_PCT = 15;
+function AssignStartingPlots:RareResourceSpots()
 	local FOREST, JUNGLE, MARSH = FeatureTypes.FEATURE_FOREST, FeatureTypes.FEATURE_JUNGLE, FeatureTypes.FEATURE_MARSH;
 	local rules = {
 		{ id = self.sugar_ID, name = "sugar", fits = function(p) return p:GetFeatureType() == MARSH; end },
@@ -20675,19 +20675,19 @@ function AssignStartingPlots:LekRareResourceSpots()
 				end
 			end
 			for _, src in ipairs(sources) do
-				if Map.Rand(100, "LekRareResourceSpots - Lua") < LEK_RARE_SPOT_PCT
-					and self:LekStratMinDistanceToAnyMajorStart(src:GetX(), src:GetY()) > 3 then
+				if Map.Rand(100, "RareResourceSpots - Lua") < RARE_SPOT_PCT
+					and self:StratMinDistanceToAnyMajorStart(src:GetX(), src:GetY()) > 3 then
 					local cands = {};
 					for d = 0, 5 do
 						local q = Map.PlotDirection(src:GetX(), src:GetY(), d);
 						if q and not q:IsWater() and not q:IsCity() and q:GetResourceType(-1) == -1
-							and not LekPlotIsNaturalWonder(q) and rule.fits(q) and q:CanHaveResource(rule.id, false)
-							and self:LekStratMinDistanceToAnyMajorStart(q:GetX(), q:GetY()) > 3 then
+							and not PlotIsNaturalWonder(q) and rule.fits(q) and q:CanHaveResource(rule.id, false)
+							and self:StratMinDistanceToAnyMajorStart(q:GetX(), q:GetY()) > 3 then
 							cands[#cands + 1] = q;
 						end
 					end
 					if #cands > 0 then
-						local dst = cands[1 + Map.Rand(#cands, "LekRareResourceSpots pick - Lua")];
+						local dst = cands[1 + Map.Rand(#cands, "RareResourceSpots pick - Lua")];
 						local n = src:GetNumResource();
 						src:SetResourceType(-1);
 						dst:SetResourceType(rule.id, math.max(1, n));
@@ -20698,10 +20698,10 @@ function AssignStartingPlots:LekRareResourceSpots()
 		end
 		summary[#summary + 1] = rule.name .. "=" .. moved;
 	end
-	if LekLandStatsLog then LekLandStatsLog("### LekRareResourceSpots " .. table.concat(summary, " ")); end
+	if LandStatsLog then LandStatsLog("### RareResourceSpots " .. table.concat(summary, " ")); end
 end
 ------------------------------------------------------------------------------
-function LekClearFeaturesOnSheep()
+function ClearFeaturesOnSheep()
 	local sheep = GameInfo.Resources["RESOURCE_SHEEP"];
 	if not sheep then return; end
 	local n = 0;
@@ -20715,25 +20715,25 @@ function LekClearFeaturesOnSheep()
 			end
 		end
 	end
-	if LekPipelineFlow then LekPipelineFlow("sheep_feature_cleared", "n=" .. tostring(n)); end
+	if PipelineFlow then PipelineFlow("sheep_feature_cleared", "n=" .. tostring(n)); end
 end
 ------------------------------------------------------------------------------
 -- Lekmap (user, 2026-10-27): Salt in a band inland from the main ocean, in small clusters.
--- Salt is no longer a random filler luxury; this pass tops the map's Salt up to LEK_SALT_TARGET (single copies
+-- Salt is no longer a random filler luxury; this pass tops the map's Salt up to SALT_TARGET (single copies
 -- placed earlier as a City-State or capital luxury count). Distance = hex distance to the largest water body
--- (inland seas and lakes don't count). Clusters of 2-4 within LEK_SALT_CLUSTER_RADIUS of their first tile.
-LEK_SALT_BAND = { 4, 6 };						-- tiles from the main ocean
-LEK_SALT_BAND_FALLBACK = { 3, 7 };				-- used when the band has no room left
-LEK_SALT_TARGET = { 4, 6 };						-- Salt on the whole map (before: 2-7, about 4); at least one cluster is always placed
-LEK_SALT_CLUSTER_SIZE = { 2, 4 };
-LEK_SALT_CLUSTER_RADIUS = 5;					-- members within 5 of the first tile
-LEK_SALT_MEMBER_GAP = { 2, 4 };					-- each new member 2-4 tiles from the closest Salt of its cluster (1-3 tiles in between)
-LEK_SALT_ADJACENT_PCT = 15;						-- chance that a member may touch another Salt of its cluster
-LEK_SALT_MIN_CLUSTER_DIST = 10;
-LEK_SALT_MIN_CAPITAL_DIST = 4;
-LEK_SALT_MIN_CITY_STATE_DIST = 2;
+-- (inland seas and lakes don't count). Clusters of 2-4 within SALT_CLUSTER_RADIUS of their first tile.
+SALT_BAND = { 4, 6 };						-- tiles from the main ocean
+SALT_BAND_FALLBACK = { 3, 7 };				-- used when the band has no room left
+SALT_TARGET = { 4, 6 };						-- Salt on the whole map (before: 2-7, about 4); at least one cluster is always placed
+SALT_CLUSTER_SIZE = { 2, 4 };
+SALT_CLUSTER_RADIUS = 5;					-- members within 5 of the first tile
+SALT_MEMBER_GAP = { 2, 4 };					-- each new member 2-4 tiles from the closest Salt of its cluster (1-3 tiles in between)
+SALT_ADJACENT_PCT = 15;						-- chance that a member may touch another Salt of its cluster
+SALT_MIN_CLUSTER_DIST = 10;
+SALT_MIN_CAPITAL_DIST = 4;
+SALT_MIN_CITY_STATE_DIST = 2;
 
-function AssignStartingPlots.LekPlaceSaltBand(self)
+function AssignStartingPlots.PlaceSaltBand(self)
 	local res = self.salt_ID;
 	if res == nil or res < 0 then return {}; end
 	local iW, iH = Map.GetGridSize();
@@ -20756,7 +20756,7 @@ function AssignStartingPlots.LekPlaceSaltBand(self)
 			q[#q + 1] = k;
 		end
 	end
-	local maxD = LEK_SALT_BAND_FALLBACK[2];
+	local maxD = SALT_BAND_FALLBACK[2];
 	local h = 1;
 	while h <= #q do
 		local k = q[h];
@@ -20776,7 +20776,7 @@ function AssignStartingPlots.LekPlaceSaltBand(self)
 	end
 	local function farFromCityStates(x, y)
 		for _, cs in ipairs(self.cityStatePlots or {}) do
-			if type(cs[1]) == "number" and Map.PlotDistance(x, y, cs[1], cs[2]) < LEK_SALT_MIN_CITY_STATE_DIST then return false; end
+			if type(cs[1]) == "number" and Map.PlotDistance(x, y, cs[1], cs[2]) < SALT_MIN_CITY_STATE_DIST then return false; end
 		end
 		return true;
 	end
@@ -20796,21 +20796,21 @@ function AssignStartingPlots.LekPlaceSaltBand(self)
 		if p:GetPlotType() ~= PlotTypes.PLOT_LAND or p:GetFeatureType() ~= FeatureTypes.NO_FEATURE then return false; end
 		local tt = p:GetTerrainType();
 		if tt ~= TerrainTypes.TERRAIN_PLAINS and tt ~= TerrainTypes.TERRAIN_TUNDRA then return false; end	-- no luxuries on flat desert
-		if p:GetResourceType(-1) ~= -1 or p:IsCity() or LekPlotIsNaturalWonder(p) or not p:CanHaveResource(res, false) then return false; end
+		if p:GetResourceType(-1) ~= -1 or p:IsCity() or PlotIsNaturalWonder(p) or not p:CanHaveResource(res, false) then return false; end
 		if needFreeLayer and self.luxuryData[k + 1] ~= 0 then return false; end
 		if not clearOfOtherLuxuries(x, y) then return false; end
-		if self:LekStratMinDistanceToAnyMajorStart(x, y) < LEK_SALT_MIN_CAPITAL_DIST then return false; end
+		if self:StratMinDistanceToAnyMajorStart(x, y) < SALT_MIN_CAPITAL_DIST then return false; end
 		return farFromCityStates(x, y);
 	end
 	local existing = 0;
 	for k = 0, Map.GetNumPlots() - 1 do
 		if Map.GetPlotByIndex(k):GetResourceType(-1) == res then existing = existing + 1; end
 	end
-	local target = LEK_SALT_TARGET[1] + Map.Rand(LEK_SALT_TARGET[2] - LEK_SALT_TARGET[1] + 1, "Lek salt target");
-	local need = math.max(target - existing, LEK_SALT_CLUSTER_SIZE[1]);
+	local target = SALT_TARGET[1] + Map.Rand(SALT_TARGET[2] - SALT_TARGET[1] + 1, "Lek salt target");
+	local need = math.max(target - existing, SALT_CLUSTER_SIZE[1]);
 	local anchors, placed, parts = {}, {}, {};
-	for _, band in ipairs({ LEK_SALT_BAND, LEK_SALT_BAND_FALLBACK }) do
-		if need < LEK_SALT_CLUSTER_SIZE[1] then break; end
+	for _, band in ipairs({ SALT_BAND, SALT_BAND_FALLBACK }) do
+		if need < SALT_CLUSTER_SIZE[1] then break; end
 		local cand = {};
 		for k in pairs(dist) do
 			if okTile(k % iW, math.floor(k / iW), band, true) then cand[#cand + 1] = k; end
@@ -20818,18 +20818,18 @@ function AssignStartingPlots.LekPlaceSaltBand(self)
 		table.sort(cand);
 		cand = GetShuffledCopyOfTable(cand);
 		for _, k in ipairs(cand) do
-			if need < LEK_SALT_CLUSTER_SIZE[1] then break; end
+			if need < SALT_CLUSTER_SIZE[1] then break; end
 			local x, y = k % iW, math.floor(k / iW);
 			local far = true;
 			for _, a in ipairs(anchors) do
-				if Map.PlotDistance(x, y, a[1], a[2]) < LEK_SALT_MIN_CLUSTER_DIST then far = false; break; end
+				if Map.PlotDistance(x, y, a[1], a[2]) < SALT_MIN_CLUSTER_DIST then far = false; break; end
 			end
 			if far and okTile(x, y, band, true) then
-				local size = LEK_SALT_CLUSTER_SIZE[1] + Map.Rand(LEK_SALT_CLUSTER_SIZE[2] - LEK_SALT_CLUSTER_SIZE[1] + 1, "Lek salt cluster size");
+				local size = SALT_CLUSTER_SIZE[1] + Map.Rand(SALT_CLUSTER_SIZE[2] - SALT_CLUSTER_SIZE[1] + 1, "Lek salt cluster size");
 				size = math.min(size, need);
 				local members = { { x, y } };
 				local near = {};
-				for r = 1, LEK_SALT_CLUSTER_RADIUS do
+				for r = 1, SALT_CLUSTER_RADIUS do
 					for _, t in ipairs(GetHexRingAtRadius(x, y, r, iW, iH, wrapX, false)) do
 						if okTile(t[1], t[2], band, false) then near[#near + 1] = t; end
 					end
@@ -20845,17 +20845,17 @@ function AssignStartingPlots.LekPlaceSaltBand(self)
 					return best;
 				end
 				while #members < size do
-					local allowAdj = Map.Rand(100, "Lek salt adjacency") < LEK_SALT_ADJACENT_PCT;
+					local allowAdj = Map.Rand(100, "Lek salt adjacency") < SALT_ADJACENT_PCT;
 					local pick = nil;
 					for _, t in ipairs(near) do
 						local g = gapToMembers(t);
-						if g >= LEK_SALT_MEMBER_GAP[1] and g <= LEK_SALT_MEMBER_GAP[2] then pick = t; break; end
+						if g >= SALT_MEMBER_GAP[1] and g <= SALT_MEMBER_GAP[2] then pick = t; break; end
 						if allowAdj and g == 1 and pick == nil then pick = t; end
 					end
 					if pick == nil then break; end
 					members[#members + 1] = pick;
 				end
-				if #members >= LEK_SALT_CLUSTER_SIZE[1] then
+				if #members >= SALT_CLUSTER_SIZE[1] then
 					for _, m in ipairs(members) do
 						Map.GetPlot(m[1], m[2]):SetResourceType(res, 1);
 						self.amounts_of_resources_placed[res + 1] = self.amounts_of_resources_placed[res + 1] + 1;
@@ -20873,13 +20873,13 @@ function AssignStartingPlots.LekPlaceSaltBand(self)
 		end
 	end
 	local saltLine = "### LekSalt existing=" .. existing .. " target=" .. target .. " clusters=" .. #anchors .. " tiles=" .. #placed .. " " .. table.concat(parts, " ");
-	LekLandStatsLog(saltLine);
+	LandStatsLog(saltLine);
 	print(saltLine);
 	return placed;
 end
 ------------------------------------------------------------------------------
--- Lekmap: random luxury types without amber (amber only comes from LekPlaceAmberClusters).
-function AssignStartingPlots.LekRandomLuxNoAmber(self)
+-- Lekmap: random luxury types without amber (amber only comes from PlaceAmberClusters).
+function AssignStartingPlots.RandomLuxNoAmber(self)
 	local out = {};
 	for _, rid in ipairs(self.resourceIDs_assigned_to_random) do
 		if rid ~= self.amber_ID then out[#out + 1] = rid; end
@@ -20887,24 +20887,24 @@ function AssignStartingPlots.LekRandomLuxNoAmber(self)
 	return out;
 end
 
-LEK_AMBER_CLUSTER_SIZE_PCT = { 50, 35, 15 };	-- odds of 1 / 2 / 3 ambers per location
-LEK_AMBER_MAX_LOCATIONS = 3;					-- 1..3 locations, equally likely
-LEK_AMBER_MIN_LOCATION_DIST = 8;
-LEK_AMBER_MAX_SALT_DIST = 3;					-- land within 3 tiles of salt water (ocean or inland sea, not lakes)
-LEK_AMBER_TREE_PCT = 75;						-- featureless tile gets jungle (next to existing jungle) or forest
-LEK_AMBER_JUNGLE_RANGE = 2;						-- jungle only with a jungle tile within this many tiles (2026-10-22: a latitude rule put jungle far outside the jungle band)
+AMBER_CLUSTER_SIZE_PCT = { 50, 35, 15 };	-- odds of 1 / 2 / 3 ambers per location
+AMBER_MAX_LOCATIONS = 3;					-- 1..3 locations, equally likely
+AMBER_MIN_LOCATION_DIST = 8;
+AMBER_MAX_SALT_DIST = 3;					-- land within 3 tiles of salt water (ocean or inland sea, not lakes)
+AMBER_TREE_PCT = 75;						-- featureless tile gets jungle (next to existing jungle) or forest
+AMBER_JUNGLE_RANGE = 2;						-- jungle only with a jungle tile within this many tiles (2026-10-22: a latitude rule put jungle far outside the jungle band)
 
 -- Amber: 1-3 locations near salt water, each 1-3 ambers within 2 tiles of each other, often under trees.
 -- Returns the placed tiles { {x, y}, ... }.
-function AssignStartingPlots.LekPlaceAmberClusters(self)
+function AssignStartingPlots.PlaceAmberClusters(self)
 	local iW, iH = Map.GetGridSize();
 	local wrapX = Map:IsWrapX();
 	local res = self.amber_ID;
-	-- Distance to salt water (BFS from salt water, up to LEK_AMBER_MAX_SALT_DIST).
+	-- Distance to salt water (BFS from salt water, up to AMBER_MAX_SALT_DIST).
 	local dist, q = {}, {};
 	for k = 0, Map.GetNumPlots() - 1 do
 		local p = Map.GetPlotByIndex(k);
-		if p:IsWater() and (not p:IsLake() or (LekIsInlandSeaPlot and LekIsInlandSeaPlot(p))) then
+		if p:IsWater() and (not p:IsLake() or (IsInlandSeaPlot and IsInlandSeaPlot(p))) then
 			dist[k] = 0;
 			q[#q + 1] = k;
 		end
@@ -20913,7 +20913,7 @@ function AssignStartingPlots.LekPlaceAmberClusters(self)
 	while h <= #q do
 		local k = q[h];
 		h = h + 1;
-		if dist[k] < LEK_AMBER_MAX_SALT_DIST then
+		if dist[k] < AMBER_MAX_SALT_DIST then
 			for d = 1, 6 do
 				local nx, ny = GetHexNeighbor(k % iW, math.floor(k / iW), d, iW, iH, wrapX, false);
 				if nx >= 0 and nx < iW and ny >= 0 and ny < iH then
@@ -20945,15 +20945,15 @@ function AssignStartingPlots.LekPlaceAmberClusters(self)
 	end
 	local function addTrees(p)
 		if p:GetFeatureType() ~= FeatureTypes.NO_FEATURE then return; end
-		if Map.Rand(100, "Lek amber trees") >= LEK_AMBER_TREE_PCT then return; end
+		if Map.Rand(100, "Lek amber trees") >= AMBER_TREE_PCT then return; end
 		local tt = p:GetTerrainType();
 		local nearJungle = false;
 		local px, py = p:GetX(), p:GetY();
-		for dy = -LEK_AMBER_JUNGLE_RANGE, LEK_AMBER_JUNGLE_RANGE do
-			for dx = -LEK_AMBER_JUNGLE_RANGE - 1, LEK_AMBER_JUNGLE_RANGE + 1 do
+		for dy = -AMBER_JUNGLE_RANGE, AMBER_JUNGLE_RANGE do
+			for dx = -AMBER_JUNGLE_RANGE - 1, AMBER_JUNGLE_RANGE + 1 do
 				local q = Map.GetPlot(px + dx, py + dy);
 				if q ~= nil and q:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE
-					and Map.PlotDistance(px, py, q:GetX(), q:GetY()) <= LEK_AMBER_JUNGLE_RANGE then
+					and Map.PlotDistance(px, py, q:GetX(), q:GetY()) <= AMBER_JUNGLE_RANGE then
 					nearJungle = true;
 				end
 			end
@@ -20975,20 +20975,20 @@ function AssignStartingPlots.LekPlaceAmberClusters(self)
 	end
 	table.sort(cand);
 	cand = GetShuffledCopyOfTable(cand);
-	local wantLoc = 1 + Map.Rand(LEK_AMBER_MAX_LOCATIONS, "Lek amber locations");
+	local wantLoc = 1 + Map.Rand(AMBER_MAX_LOCATIONS, "Lek amber locations");
 	local anchors, placed, parts = {}, {}, {};
 	for _, k in ipairs(cand) do
 		if #anchors >= wantLoc then break; end
 		local x, y = k % iW, math.floor(k / iW);
 		local far = true;
 		for _, a in ipairs(anchors) do
-			if Map.PlotDistance(x, y, a[1], a[2]) < LEK_AMBER_MIN_LOCATION_DIST then far = false; break; end
+			if Map.PlotDistance(x, y, a[1], a[2]) < AMBER_MIN_LOCATION_DIST then far = false; break; end
 		end
 		if far and okTile(x, y, true) then
 			local roll = Map.Rand(100, "Lek amber cluster size");
 			local size = 1;
-			if roll >= LEK_AMBER_CLUSTER_SIZE_PCT[1] then size = 2; end
-			if roll >= LEK_AMBER_CLUSTER_SIZE_PCT[1] + LEK_AMBER_CLUSTER_SIZE_PCT[2] then size = 3; end
+			if roll >= AMBER_CLUSTER_SIZE_PCT[1] then size = 2; end
+			if roll >= AMBER_CLUSTER_SIZE_PCT[1] + AMBER_CLUSTER_SIZE_PCT[2] then size = 3; end
 			local members = { { x, y } };
 			local near = {};
 			for _, r in ipairs({ 1, 2 }) do
@@ -21030,7 +21030,7 @@ function AssignStartingPlots.LekPlaceAmberClusters(self)
 			parts[#parts + 1] = x .. "," .. y .. "x" .. #members .. "(want" .. size .. ")";
 		end
 	end
-	LekLandStatsLog("### LekAmber locations=" .. #anchors .. "/" .. wantLoc .. " tiles=" .. #placed .. " " .. table.concat(parts, " "));
+	LandStatsLog("### LekAmber locations=" .. #anchors .. "/" .. wantLoc .. " tiles=" .. #placed .. " " .. table.concat(parts, " "));
 	return placed;
 end
 ------------------------------------------------------------------------------
@@ -21049,7 +21049,7 @@ function AssignStartingPlots:PlaceLuxuries()
 		if spLux and type(spLux[1]) == "number" and type(spLux[2]) == "number" then
 		local x = spLux[1];
 		local y = spLux[2];
-		local capCoast = self:LekLocIsCoastalForLuxAllowAtXY(x, y);
+		local capCoast = self:LocIsCoastalForLuxAllowAtXY(x, y);
 		local coastalRuleChecked = 0;
 		local coastalRuleDropped = 0;
 		local coastalRuleDroppedCS = 0;
@@ -21061,8 +21061,8 @@ function AssignStartingPlots:PlaceLuxuries()
 				local out = {};
 				for _, idx in ipairs(lst) do
 					coastalRuleChecked = coastalRuleChecked + 1;
-					if AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule(self, idx) then
-						if AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
+					if AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule(self, idx) then
+						if AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
 							coastalRuleDroppedCS = coastalRuleDroppedCS + 1;
 						else
 							out[#out + 1] = idx;
@@ -21078,7 +21078,7 @@ function AssignStartingPlots:PlaceLuxuries()
 			end
 			return GetShuffledCopyOfTable(lst);
 		end
-		LekMapgenFileTrace("-", "Attempting to place Luxury#", this_region_luxury, "at start plot", x, y, "in Region#", region_number);
+		MapgenFileTrace("-", "Attempting to place Luxury#", this_region_luxury, "at start plot", x, y, "in Region#", region_number);
 		-- Determine number to place at the start location
 		local iNumToPlace = 2;	-- MOD.Barathor: Updated -- original = 1 -- Most times, 2 of the initial type are placed at the start anyway, because of the old fertility checks below.  This will make it consistent.
 		if self.start_locations == 1 or self.start_locations == 2 then -- Legendary Start
@@ -21106,7 +21106,7 @@ function AssignStartingPlots:PlaceLuxuries()
 		local iNumLeftToPlace;
 		if this_region_luxury == self.marble_ID or this_region_luxury == self.perfume_ID then
 			luxury_plot_lists = self:GenerateLuxuryPlotListsAtCitySite(x, y, 3, false);
-			local ring3hills = self:LekBuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, x, y, primary, secondary, tertiary, quaternary, quinary, senary);
+			local ring3hills = self:BuildMarblePerfumeStartPlotListRing3Hill(luxury_plot_lists, x, y, primary, secondary, tertiary, quaternary, quinary, senary);
 			local shuf_list = orderStartRegionalPlots(ring3hills, this_region_luxury);
 			iNumLeftToPlace = self:PlaceSpecificNumberOfResources(this_region_luxury, 1, iNumToPlace, 1, -1, 0, 0, shuf_list);
 		else
@@ -21163,7 +21163,7 @@ function AssignStartingPlots:PlaceLuxuries()
 			end
 		end
 		if capCoast and coastalRuleChecked > 0 then
-			LekMapgenFileTrace("### LEK COASTAL REGIONAL R2_LAND_RULE runId=", tostring(_lek_run_id or "na"),
+			MapgenFileTrace("### LEK COASTAL REGIONAL R2_LAND_RULE runId=", tostring(_lek_run_id or "na"),
 				" Region#", region_number, " checked=", coastalRuleChecked,
 				" dropped=", coastalRuleDropped, " dropNearCS=", coastalRuleDroppedCS,
 				" kept=", (coastalRuleChecked - coastalRuleDropped - coastalRuleDroppedCS));
@@ -21181,7 +21181,7 @@ function AssignStartingPlots:PlaceLuxuries()
 		if iNumLeftToPlace > 0 and self.iNumTypesRandom > 0 then
 			-- We'll attempt to place one source of a Luxury type assigned to random distribution.
 			local randoms_to_place = 1;
-			for loop, random_res in ipairs(AssignStartingPlots.LekRandomLuxNoAmber(self)) do
+			for loop, random_res in ipairs(AssignStartingPlots.RandomLuxNoAmber(self)) do
 
 				primary, secondary, tertiary, quaternary, quinary, senary = self:GetIndicesForLuxuryType(random_res);	-- MOD.Barathor: New -- added a quinary and senary list
 				if randoms_to_place > 0 then
@@ -21263,7 +21263,7 @@ function AssignStartingPlots:PlaceLuxuries()
 			local region_number = self.city_state_region_assignments[city_state];
 			local x = self.cityStatePlots[city_state][1];
 			local y = self.cityStatePlots[city_state][2];
-			local allowed_luxuries = self:GetListOfAllowableLuxuriesAtCitySite(x, y, 2, self:LekLocIsCoastalForLuxAllowAtXY(x, y))
+			local allowed_luxuries = self:GetListOfAllowableLuxuriesAtCitySite(x, y, 2, self:LocIsCoastalForLuxAllowAtXY(x, y))
 			local lux_possible_for_cs = {}; -- Recorded with ID as key, weighting as data entry
 			-- Identify Allowable Luxuries assigned to City States.
 			-- If any CS-Only types are eligible, then all combined will have a weighting of 80%
@@ -21362,28 +21362,28 @@ function AssignStartingPlots:PlaceLuxuries()
 				end
 				if use_this_ID ~= nil then
 					csLuxType[city_state] = use_this_ID;
-					LekMapgenFileTrace("-", "Placed Luxury ID#", use_this_ID, "at City State#", city_state, "in Region#", region_number, "located at Plot", x, y);
+					MapgenFileTrace("-", "Placed Luxury ID#", use_this_ID, "at City State#", city_state, "in Region#", region_number, "located at Plot", x, y);
 				end
 			end
 		end
 	end
-	LekLandStatsLog("### LekCSLuxDiversity rejects=" .. lekCsLuxRejects .. " fallback=" .. lekCsLuxFallback);
+	LandStatsLog("### CSLuxDiversity rejects=" .. lekCsLuxRejects .. " fallback=" .. lekCsLuxFallback);
 		
 	-- Place Regional Luxuries
 	for region_number = 1, self.iNumCivs do
 		local res_ID = self.region_luxury_assignment[region_number];
 		if res_ID ~= nil then
-		LekMapgenFileTrace("-", "- - -", "Attempting to place regional luxury #", res_ID, "in Region#", region_number);
+		MapgenFileTrace("-", "- - -", "Attempting to place regional luxury #", res_ID, "in Region#", region_number);
 		local iNumAlreadyPlaced = self.amounts_of_resources_placed[res_ID + 1];
 		-- Lekmap: sea regionals keep a spacing radius of 1 (not 1..3) so their coastal copies block few tiles
 		-- for later random luxuries.
-		local luxRadMax = self:LekIsSeaLuxuryResourceId(res_ID) and 1 or 3;
+		local luxRadMax = self:IsSeaLuxuryResourceId(res_ID) and 1 or 3;
 		local assignment_split = self.luxury_assignment_count[res_ID];
 		local primary, secondary, tertiary, quaternary, quinary, senary, luxury_plot_lists, shuf_list, iNumLeftToPlace;		-- MOD.Barathor: New -- added a quinary and senary list
 		primary, secondary, tertiary, quaternary, quinary, senary = self:GetIndicesForLuxuryType(res_ID);					-- MOD.Barathor: New -- added a quinary and senary list
 		luxury_plot_lists = self:GenerateLuxuryPlotListsInRegion(region_number)
-		luxury_plot_lists = self:FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart(luxury_plot_lists, region_number, LEK_REGIONAL_LUX_MAX_DIST or 7)
-		if self:LekIsSeaLuxuryResourceId(res_ID) then
+		luxury_plot_lists = self:FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart(luxury_plot_lists, region_number, REGIONAL_LUX_MAX_DIST or 7)
+		if self:IsSeaLuxuryResourceId(res_ID) then
 			local seaRaw, seaDropLand, seaDropCS, seaDropInner = 0, 0, 0, 0;
 			local function filterSeaList(li)
 				if type(li) ~= "number" or li <= 0 or luxury_plot_lists[li] == nil then
@@ -21400,9 +21400,9 @@ function AssignStartingPlots:PlaceLuxuries()
 					local iy = (idx - 1 - ix) / iW;
 					if capR and type(capR[1]) == "number" and Map.PlotDistance(capR[1], capR[2], ix, iy) <= 3 then
 						seaDropInner = seaDropInner + 1;
-					elseif not AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule(self, idx) then
+					elseif not AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule(self, idx) then
 						seaDropLand = seaDropLand + 1;
-					elseif AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
+					elseif AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
 						seaDropCS = seaDropCS + 1;
 					else
 						out[#out + 1] = idx;
@@ -21413,10 +21413,10 @@ function AssignStartingPlots:PlaceLuxuries()
 			filterSeaList(primary); filterSeaList(secondary); filterSeaList(tertiary);
 			filterSeaList(quaternary); filterSeaList(quinary); filterSeaList(senary);
 			if seaDropLand > 0 or seaDropCS > 0 or seaDropInner > 0 then
-				LekMapgenFileTrace("### LEK SEA REGIONAL FILTER runId=", tostring(_lek_run_id or "na"),
+				MapgenFileTrace("### LEK SEA REGIONAL FILTER runId=", tostring(_lek_run_id or "na"),
 					" Region#", region_number, " raw=", seaRaw,
 					" dropLandR2=", seaDropLand, " dropNearCS=", seaDropCS, " dropInnerR3=", seaDropInner,
-					" keep=", (seaRaw - seaDropLand - seaDropCS - seaDropInner), " maxDist=", (LEK_REGIONAL_LUX_MAX_DIST or 7));
+					" keep=", (seaRaw - seaDropLand - seaDropCS - seaDropInner), " maxDist=", (REGIONAL_LUX_MAX_DIST or 7));
 			end
 		end
 
@@ -21442,13 +21442,13 @@ function AssignStartingPlots:PlaceLuxuries()
 		end
 		local iNumThisLuxToPlace = math.max(1, targetNum); -- Always place at least one.
 
-		LekMapgenFileTrace("-", "Target number for Luxury#", res_ID, "with assignment split of", assignment_split, "is", targetNum);
+		MapgenFileTrace("-", "Target number for Luxury#", res_ID, "with assignment split of", assignment_split, "is", targetNum);
 		
 		-- Place luxuries.
 		-- Lekmap: sea regionals go on the mainland shore first (water next to the biggest landmass); island
 		-- shores only get what the mainland pass could not place (the normal passes below).
 		iNumLeftToPlace = iNumThisLuxToPlace;
-		if self:LekIsSeaLuxuryResourceId(res_ID) then
+		if self:IsSeaLuxuryResourceId(res_ID) then
 			-- The start already holds its copies within 3 of the capital; the regional copies go 4..max out along
 			-- the mainland coast in both directions, split as evenly as possible (3 -> 2 + 1, random side).
 			local spR = self.startingPlots[region_number];
@@ -21461,7 +21461,7 @@ function AssignStartingPlots:PlaceLuxuries()
 						end
 					end
 				end
-				local sideA, sideB = LekSplitShoreByCoastSide(LekFilterMainlandShorePlots(allSea), spR[1], spR[2], 4, LEK_REGIONAL_LUX_MAX_DIST or 7);
+				local sideA, sideB = SplitShoreByCoastSide(FilterMainlandShorePlots(allSea), spR[1], spR[2], 4, REGIONAL_LUX_MAX_DIST or 7);
 				if Map.Rand(2, "Lek sea regional side swap") == 0 then sideA, sideB = sideB, sideA; end
 				local wantA = math.ceil(iNumLeftToPlace / 2);
 				local wantB = iNumLeftToPlace - wantA;
@@ -21470,20 +21470,20 @@ function AssignStartingPlots:PlaceLuxuries()
 				-- A side that ran short hands its rest to the other side.
 				if leftA > 0 and #sideB > 0 then leftA = self:PlaceSpecificNumberOfResources(res_ID, 1, leftA, 1, 2, 1, luxRadMax, GetShuffledCopyOfTable(sideB)); end
 				if leftB > 0 and #sideA > 0 then leftB = self:PlaceSpecificNumberOfResources(res_ID, 1, leftB, 1, 2, 1, luxRadMax, GetShuffledCopyOfTable(sideA)); end
-				LekMapgenFileTrace("-", "LEK sea regional coast split Region#", region_number, "res", res_ID, "want", wantA, "+", wantB,
+				MapgenFileTrace("-", "LEK sea regional coast split Region#", region_number, "res", res_ID, "want", wantA, "+", wantB,
 					"left", leftA, "+", leftB, "pool", #sideA, "/", #sideB);
 				iNumLeftToPlace = leftA + leftB;
 			end
 			-- Rest: any mainland-shore tile, then the normal passes (island shores).
 			for _, li in ipairs({ primary, secondary, tertiary, quaternary, quinary, senary }) do
 				if iNumLeftToPlace > 0 and li > 0 and luxury_plot_lists[li] then
-					shuf_list = GetShuffledCopyOfTable(LekFilterMainlandShorePlots(luxury_plot_lists[li]));
+					shuf_list = GetShuffledCopyOfTable(FilterMainlandShorePlots(luxury_plot_lists[li]));
 					if #shuf_list > 0 then
 						iNumLeftToPlace = self:PlaceSpecificNumberOfResources(res_ID, 1, iNumLeftToPlace, 1, 2, 1, luxRadMax, shuf_list);
 					end
 				end
 			end
-			LekMapgenFileTrace("-", "LEK sea regional mainland-shore pass Region#", region_number, "res", res_ID, "left", iNumLeftToPlace, "of", iNumThisLuxToPlace);
+			MapgenFileTrace("-", "LEK sea regional mainland-shore pass Region#", region_number, "res", res_ID, "left", iNumLeftToPlace, "of", iNumThisLuxToPlace);
 		end
 		shuf_list = GetShuffledCopyOfTable(luxury_plot_lists[primary])
 		if iNumLeftToPlace > 0 then
@@ -21509,7 +21509,7 @@ function AssignStartingPlots:PlaceLuxuries()
 			shuf_list = GetShuffledCopyOfTable(luxury_plot_lists[senary])
 			iNumLeftToPlace = self:PlaceSpecificNumberOfResources(res_ID, 1, iNumLeftToPlace, 0.25, 2, 1, luxRadMax, shuf_list);	-- MOD.Barathor: Updated -- Existing ratio = 0.5, min radius = 0, max radius = 2 
 		end
-		LekMapgenFileTrace("-", "-", "Number of LuxuryID", res_ID, "left to place in Region#", region_number, "is", iNumLeftToPlace);
+		MapgenFileTrace("-", "-", "Number of LuxuryID", res_ID, "left to place in Region#", region_number, "is", iNumLeftToPlace);
 		
 		-- MOD.Barathor: New -- New Fallback loop since some luxuries frequently miss the target total during regionl placement (like silk, dyes, spices, etc.)
 					-- This is because some luxuries have only a few indices and don't utilize all four, plus they have strict requirements, like foliage only and on flat land only
@@ -21538,12 +21538,12 @@ function AssignStartingPlots:PlaceLuxuries()
 				shuf_list = GetShuffledCopyOfTable(luxury_plot_lists[senary])
 				iNumLeftToPlace = self:PlaceSpecificNumberOfResources(res_ID, 1, iNumLeftToPlace, 1, 2, 1, luxRadMax, shuf_list);
 			end
-			LekMapgenFileTrace("-", "Number of LuxuryID", res_ID, "not placed in Region#", region_number, "is", iNumLeftToPlace);
-			if iNumLeftToPlace > 0 and self:LekIsSeaLuxuryResourceId(res_ID) then
-				if LekMapgenTupleBenchmarkMode() then
+			MapgenFileTrace("-", "Number of LuxuryID", res_ID, "not placed in Region#", region_number, "is", iNumLeftToPlace);
+			if iNumLeftToPlace > 0 and self:IsSeaLuxuryResourceId(res_ID) then
+				if MapgenTupleBenchmarkMode() then
 					_lek_bench_lux_regional_shortfall_queued = (_lek_bench_lux_regional_shortfall_queued or 0) + 1;
 				end
-				LekMapgenFileTrace("-", "LEK_DIAG sea lux regional shortfall Region#", region_number, "res", res_ID, "left", iNumLeftToPlace, "queued for hard-max-7 repair (4-7 then 1-7, shuffle+soft then fill) after resource pass");
+				MapgenFileTrace("-", "LEK_DIAG sea lux regional shortfall Region#", region_number, "res", res_ID, "left", iNumLeftToPlace, "queued for hard-max-7 repair (4-7 then 1-7, shuffle+soft then fill) after resource pass");
 			end
 		end
 		if iNumLeftToPlace > 0 then
@@ -21554,7 +21554,7 @@ function AssignStartingPlots:PlaceLuxuries()
 
 	-- Place Random Luxuries
 	if self.iNumTypesRandom > 0 then
-		LekMapgenFileTrace("* *", "* iNumTypesRandom = ", self.iNumTypesRandom, "* *");
+		MapgenFileTrace("* *", "* iNumTypesRandom = ", self.iNumTypesRandom, "* *");
 		-- This table governs targets for total number of luxuries placed in the world, not
 		-- including the "extra types" of Luxuries placed at start locations. These targets
 		-- are approximate. An additional random factor is added in based on number of civs.
@@ -21565,10 +21565,10 @@ function AssignStartingPlots:PlaceLuxuries()
 		local loopTarget = world_size_data[2];
 		local extraLux = Map.Rand(self.iNumCivs, "Luxury Resource Variance - Place Resources LUA");
 		local iNumRandomLuxTarget = targetLuxForThisWorldSize + extraLux - self.totalLuxPlacedSoFar;
-		LekMapgenFileTrace("* *", "* targetLuxForThisWorldSize = ", targetLuxForThisWorldSize, "* *");
-		LekMapgenFileTrace("* *", "* random to add to target = ", extraLux, "* *");
-		LekMapgenFileTrace("* *", "* totalLuxPlacedSoFar = ", self.totalLuxPlacedSoFar, "* *");
-		LekMapgenFileTrace("* *", "* iNumRandomLuxTarget = ", iNumRandomLuxTarget, "* *");
+		MapgenFileTrace("* *", "* targetLuxForThisWorldSize = ", targetLuxForThisWorldSize, "* *");
+		MapgenFileTrace("* *", "* random to add to target = ", extraLux, "* *");
+		MapgenFileTrace("* *", "* totalLuxPlacedSoFar = ", self.totalLuxPlacedSoFar, "* *");
+		MapgenFileTrace("* *", "* iNumRandomLuxTarget = ", iNumRandomLuxTarget, "* *");
 		local iNumRandomLuxPlaced, iNumThisLuxToPlace = 0, 0;
 		-- This table weights the amount of random luxuries to place, with first-selected getting heavier weighting.
 		local random_lux_ratios_table = {
@@ -21590,7 +21590,7 @@ function AssignStartingPlots:PlaceLuxuries()
 		for k = 0, Map.GetNumPlots() - 1 do
 			local p = Map.GetPlotByIndex(k);
 			local rt = p:GetResourceType(-1);
-			if rt ~= -1 and rt ~= self.salt_ID and self:LekResourceIsLuxury(rt) then	-- the diversity check ignores Salt (user, 2026-10-27)
+			if rt ~= -1 and rt ~= self.salt_ID and self:ResourceIsLuxury(rt) then	-- the diversity check ignores Salt (user, 2026-10-27)
 				luxPos[#luxPos + 1] = { p:GetX(), p:GetY(), rt };
 			end
 		end
@@ -21621,7 +21621,7 @@ function AssignStartingPlots:PlaceLuxuries()
 		local function fitsTile(res, plotIndex, y)
 			for _, li in ipairs(typeLists[res]) do
 				if li > 0 and listSet[li] and listSet[li][plotIndex] then
-					return not AssignStartingPlots.LekTropicalLuxBlockedAtY(self, res, y);
+					return not AssignStartingPlots.TropicalLuxBlockedAtY(self, res, y);
 				end
 			end
 			return false;
@@ -21639,15 +21639,15 @@ function AssignStartingPlots:PlaceLuxuries()
 		local function placeRandomLuxDiverse(res, amount, ratio, plot_list, rad)
 			if plot_list == nil then return amount; end
 			local left = amount;
-			local nTry = math.min(amount, math.ceil(ratio * LekHBPlotListLen(plot_list)));
+			local nTry = math.min(amount, math.ceil(ratio * HBPlotListLen(plot_list)));
 			for _ = 1, nTry do
 				for _, plotIndex in ipairs(plot_list) do
 					if self.luxuryData[plotIndex] == 0 then
 						local x = (plotIndex - 1) % iW;
 						local y = (plotIndex - x - 1) / iW;
 						local p = Map.GetPlot(x, y);
-						if p and p:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(p)
-							and not AssignStartingPlots.LekTropicalLuxBlockedAtY(self, res, y) then
+						if p and p:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(p)
+							and not AssignStartingPlots.TropicalLuxBlockedAtY(self, res, y) then
 							if sameTypeNear(x, y, res) <= 1 then
 								putLux(res, x, y, rad);
 								left = left - 1;
@@ -21687,14 +21687,14 @@ function AssignStartingPlots:PlaceLuxuries()
 		-- Amber (when rolled as a random type) is placed as 1-3 small coastal clusters instead.
 		if self.amber_ID and want[self.amber_ID] then
 			want[self.amber_ID] = 0;
-			local nAmber = AssignStartingPlots.LekPlaceAmberClusters(self);
+			local nAmber = AssignStartingPlots.PlaceAmberClusters(self);
 			for _, pa in ipairs(nAmber) do luxPos[#luxPos + 1] = { pa[1], pa[2], self.amber_ID }; end
 		end
 		-- Salt is no random filler; the band pass places it in clusters (not added to luxPos: the diversity check ignores it)
 		if self.salt_ID then
 			if want[self.salt_ID] then want[self.salt_ID] = 0; end
-			local okSalt, errSalt = pcall(AssignStartingPlots.LekPlaceSaltBand, self);
-			if not okSalt then print("### PlaceResources_err stage=LekPlaceSaltBand err=" .. tostring(errSalt)); end
+			local okSalt, errSalt = pcall(AssignStartingPlots.PlaceSaltBand, self);
+			if not okSalt then print("### PlaceResources_err stage=PlaceSaltBand err=" .. tostring(errSalt)); end
 		end
 		for loop, res_ID in ipairs(self.resourceIDs_assigned_to_random) do
 			local primary, secondary, tertiary, quaternary, quinary, senary, luxury_plot_lists, current_list, iNumLeftToPlace;	-- MOD.Barathor: New -- added a quinary and senary list
@@ -21735,27 +21735,27 @@ function AssignStartingPlots:PlaceLuxuries()
 			iNumRandomLuxPlaced = iNumRandomLuxPlaced + iNumThisLuxToPlace - iNumLeftToPlace;
 			lekRandomLuxWanted = lekRandomLuxWanted + iNumThisLuxToPlace;
 			if iNumLeftToPlace > 0 then lekRandomLuxShortTypes = lekRandomLuxShortTypes + 1; end
-			LekMapgenFileTrace("-");
-			LekMapgenFileTrace("Random Luxury ID#:", res_ID);
-			LekMapgenFileTrace("-", "Random Luxury Target Number:", iNumThisLuxToPlace);
-			LekMapgenFileTrace("Random Luxury Target Placed:", iNumThisLuxToPlace - iNumLeftToPlace, "-");
+			MapgenFileTrace("-");
+			MapgenFileTrace("Random Luxury ID#:", res_ID);
+			MapgenFileTrace("-", "Random Luxury Target Number:", iNumThisLuxToPlace);
+			MapgenFileTrace("Random Luxury Target Placed:", iNumThisLuxToPlace - iNumLeftToPlace, "-");
 		end
 		-- Count actual placements (swapped-in copies included).
 		iNumRandomLuxPlaced = 0;
 		for _, n in pairs(placedByType) do iNumRandomLuxPlaced = iNumRandomLuxPlaced + n; end
-		LekLandStatsLog("### LekLuxDiversity randomRejects=" .. lekLuxDivRejects .. " swaps=" .. lekLuxDivSwaps);
-		LekMapgenFileTrace("-", "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
-		LekMapgenFileTrace("+ Random Luxuries Target Number:", iNumRandomLuxTarget);
-		LekMapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
-		LekMapgenFileTrace("+ Random Luxuries Number Placed:", iNumRandomLuxPlaced);
+		LandStatsLog("### LuxDiversity randomRejects=" .. lekLuxDivRejects .. " swaps=" .. lekLuxDivSwaps);
+		MapgenFileTrace("-", "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
+		MapgenFileTrace("+ Random Luxuries Target Number:", iNumRandomLuxTarget);
+		MapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
+		MapgenFileTrace("+ Random Luxuries Number Placed:", iNumRandomLuxPlaced);
 		-- One line per map in LekmapLandStats.log: are random luxuries crowded out (e.g. by regional spacing)?
-		if LekLandStatsLog then
-			LekLandStatsLog("### LekLuxSummary randomTarget=" .. tostring(iNumRandomLuxTarget)
+		if LandStatsLog then
+			LandStatsLog("### LuxSummary randomTarget=" .. tostring(iNumRandomLuxTarget)
 				.. " randomWanted=" .. tostring(lekRandomLuxWanted) .. " randomPlaced=" .. tostring(iNumRandomLuxPlaced)
 				.. " typesShort=" .. tostring(lekRandomLuxShortTypes) .. "/" .. tostring(#self.resourceIDs_assigned_to_random)
 				.. " totalLuxPlaced=" .. tostring(self.totalLuxPlacedSoFar));
 		end
-		LekMapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+", "-");
+		MapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+", "-");
 	end
 
 	-- For Resource settings other than Sparse, add a second luxury type at start locations.
@@ -21765,7 +21765,7 @@ function AssignStartingPlots:PlaceLuxuries()
 
 	if self.resource_setting ~= 1 then
 
-		LekMapgenFileTrace("|||||||||||||||||||||||||||||||||||| Secondary Lux Check ||||||||||||||||||||||||||||||||||||");
+		MapgenFileTrace("|||||||||||||||||||||||||||||||||||| Secondary Lux Check ||||||||||||||||||||||||||||||||||||");
 
 		self._lek_second_lux_start_ok = {};
 		for region_number = 1, self.iNumCivs do
@@ -21777,18 +21777,18 @@ function AssignStartingPlots:PlaceLuxuries()
 
 			local cplot = Map.GetPlot(x, y)
 			if not cplot then
-				LekMapgenFileTrace("-", "Second Luxury skip Region#", region_number, "nil plot", x, y);
+				MapgenFileTrace("-", "Second Luxury skip Region#", region_number, "nil plot", x, y);
 				placed2ndLux = false;
 			else
 			local use_this_ID;
 			local candidate_types, iNumTypesAllowed = {}, 0;
-			local coastal2 = self:LekLocIsCoastalForLuxAllowAtXY(x, y);
+			local coastal2 = self:LocIsCoastalForLuxAllowAtXY(x, y);
 			local allowed_luxuries = self:GetListOfAllowableLuxuriesAtCitySite(x, y, 3, coastal2)
-			LekMapgenFileTrace("-", "--- Eligible Types List for Second Luxury in Region#", region_number, "---");
+			MapgenFileTrace("-", "--- Eligible Types List for Second Luxury in Region#", region_number, "---");
 			-- See if any Random types are eligible.
 			for loop, res_ID in ipairs(self.resourceIDs_assigned_to_random) do
 				if allowed_luxuries[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
-					LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+					MapgenFileTrace("- Found eligible luxury type:", res_ID);
 					iNumTypesAllowed = iNumTypesAllowed + 1;
 					table.insert(candidate_types, res_ID);
 				end
@@ -21797,7 +21797,7 @@ function AssignStartingPlots:PlaceLuxuries()
 			if (self.start_locations ~= 1) and (self.start_locations ~= 2) and (self.start_locations ~= 3) then
 				for loop, res_ID in ipairs(self.resourceIDs_assigned_to_special_case) do
 					if allowed_luxuries[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
-						LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+						MapgenFileTrace("- Found eligible luxury type:", res_ID);
 						iNumTypesAllowed = iNumTypesAllowed + 1;
 						table.insert(candidate_types, res_ID);
 					end
@@ -21805,35 +21805,35 @@ function AssignStartingPlots:PlaceLuxuries()
 			end
 
 			if iNumTypesAllowed > 0 then
-				LekMapgenFileTrace("sapht: rolling lux dice")
-				use_this_ID = self:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Lek2ndLuxMainRand");
+				MapgenFileTrace("sapht: rolling lux dice")
+				use_this_ID = self:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Lek2ndLuxMainRand");
 			else
 				-- See if any City State types are eligible.
 				for loop, res_ID in ipairs(self.resourceIDs_assigned_to_cs) do
 					if allowed_luxuries[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
-						LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+						MapgenFileTrace("- Found eligible luxury type:", res_ID);
 						iNumTypesAllowed = iNumTypesAllowed + 1;
 						table.insert(candidate_types, res_ID);
 					end
 				end
 				if iNumTypesAllowed > 0 then
-					use_this_ID = self:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Lek2ndLuxMainCS");
+					use_this_ID = self:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Lek2ndLuxMainCS");
 				else
 					local rla = self.region_luxury_assignment;
 					local region_lux_ID = rla and rla[region_number];
 					for loop, res_ID in ipairs(self.resourceIDs_assigned_to_regions) do
 						if res_ID ~= region_lux_ID then
 							if allowed_luxuries[res_ID] == true and used_randoms_as_secondaries[res_ID] ~= true then
-								LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+								MapgenFileTrace("- Found eligible luxury type:", res_ID);
 								iNumTypesAllowed = iNumTypesAllowed + 1;
 								table.insert(candidate_types, res_ID);
 							end
 						end
 					end
 					if iNumTypesAllowed > 0 then
-						use_this_ID = self:LekPickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Lek2ndLuxMainOtherReg");
+						use_this_ID = self:PickSecondLuxCandidateWithCoastalBias(candidate_types, x, y, "Lek2ndLuxMainOtherReg");
 					else
-						LekMapgenFileTrace("-", "Failed to place second Luxury type in 2nd ring at start in Region#", region_number, "-- no eligible types!", "-");
+						MapgenFileTrace("-", "Failed to place second Luxury type in 2nd ring at start in Region#", region_number, "-- no eligible types!", "-");
 						placed2ndLux = false;
 					end
 				end
@@ -21842,20 +21842,20 @@ function AssignStartingPlots:PlaceLuxuries()
 			for _, rid in ipairs(candidate_types) do
 				luxCandSnap[#luxCandSnap + 1] = rid;
 			end
-			LekMapgenFileTrace("--- End of Eligible Types list for Second Luxury in Region#", region_number, "---");
-			LekMapgenFileTrace("Random Res rings 1-3: " .. tostring(use_this_ID));
+			MapgenFileTrace("--- End of Eligible Types list for Second Luxury in Region#", region_number, "---");
+			MapgenFileTrace("Random Res rings 1-3: " .. tostring(use_this_ID));
 
 			if use_this_ID ~= nil then
-				local iNumLeftToPlace = self:LekCascadePlaceSecondLuxAtStart(x, y, use_this_ID, 3);
+				local iNumLeftToPlace = self:CascadePlaceSecondLuxAtStart(x, y, use_this_ID, 3);
 				if iNumLeftToPlace > 0 and #luxCandSnap > 0 then
-					LekMapgenFileTrace("-", "Second Luxury retry alt types Region#", region_number, "firstPick=" .. tostring(use_this_ID));
+					MapgenFileTrace("-", "Second Luxury retry alt types Region#", region_number, "firstPick=" .. tostring(use_this_ID));
 					for i = #luxCandSnap, 2, -1 do
 						local j = 1 + Map.Rand(i, "Lek2ndLuxAlt");
 						luxCandSnap[i], luxCandSnap[j] = luxCandSnap[j], luxCandSnap[i];
 					end
 					for _, altId in ipairs(luxCandSnap) do
 						if altId ~= use_this_ID and iNumLeftToPlace > 0 then
-							iNumLeftToPlace = self:LekCascadePlaceSecondLuxAtStart(x, y, altId, 3);
+							iNumLeftToPlace = self:CascadePlaceSecondLuxAtStart(x, y, altId, 3);
 							if iNumLeftToPlace == 0 then
 								use_this_ID = altId;
 								break;
@@ -21864,14 +21864,14 @@ function AssignStartingPlots:PlaceLuxuries()
 					end
 				end
 				if iNumLeftToPlace > 0 then
-					local poolUF = self:LekSecondLuxUnfilteredPool(region_number, 3, used_randoms_as_secondaries);
+					local poolUF = self:SecondLuxUnfilteredPool(region_number, 3, used_randoms_as_secondaries);
 					for i = #poolUF, 2, -1 do
 						local j = 1 + Map.Rand(i, "Lek2ndLuxUF");
 						poolUF[i], poolUF[j] = poolUF[j], poolUF[i];
 					end
 					for _, altId in ipairs(poolUF) do
 						if iNumLeftToPlace > 0 then
-							iNumLeftToPlace = self:LekCascadePlaceSecondLuxAtStart(x, y, altId, 3);
+							iNumLeftToPlace = self:CascadePlaceSecondLuxAtStart(x, y, altId, 3);
 							if iNumLeftToPlace == 0 then
 								use_this_ID = altId;
 								break;
@@ -21880,15 +21880,15 @@ function AssignStartingPlots:PlaceLuxuries()
 					end
 				end
 				if iNumLeftToPlace > 0 then
-					LekMapgenFileTrace("-", "Second Luxury failed rings 1-3 Region#", region_number, "res", use_this_ID, "left", iNumLeftToPlace);
+					MapgenFileTrace("-", "Second Luxury failed rings 1-3 Region#", region_number, "res", use_this_ID, "left", iNumLeftToPlace);
 					placed2ndLux = false;
 				end
 				if iNumLeftToPlace == 0 then
-					LekMapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
+					MapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
 					used_randoms_as_secondaries[use_this_ID] = true;
-					LekMapgenFileTrace("Random Res State: " .. tostring(used_randoms_as_secondaries[use_this_ID]));
+					MapgenFileTrace("Random Res State: " .. tostring(used_randoms_as_secondaries[use_this_ID]));
 					self._lek_second_lux_start_ok[region_number] = true;
-					self:LekPlaceFishForCoastalLuxPackage(x, y, region_number, use_this_ID);
+					self:PlaceFishForCoastalLuxPackage(x, y, region_number, use_this_ID);
 				end
 			end
 			end
@@ -21903,16 +21903,16 @@ function AssignStartingPlots:PlaceLuxuries()
 				if spFish and type(spFish[1]) == "number" and type(spFish[2]) == "number" then
 					local x = spFish[1];
 					local y = spFish[2];
-					if self:LekLocIsCoastalForLuxAllowAtXY(x, y) and not self._lek_coastal_refish then
-						LekMapgenFileTrace("-", "Lek coastal package fallback fish (no second lux) Region#", region_number);
-						self:LekPlaceFishForCoastalLuxPackage(x, y, region_number, nil);
+					if self:LocIsCoastalForLuxAllowAtXY(x, y) and not self._lek_coastal_refish then
+						MapgenFileTrace("-", "Lek coastal package fallback fish (no second lux) Region#", region_number);
+						self:PlaceFishForCoastalLuxPackage(x, y, region_number, nil);
 					end
 				end
 			end
 		end
 	end
 
-	self:LekEnsureCapitalLuxuryMinimumNearStart(used_randoms_as_secondaries, 4, 3);
+	self:EnsureCapitalLuxuryMinimumNearStart(used_randoms_as_secondaries, 4, 3);
 
 --	self:PlaceMarble()
 	self.realtotalLuxPlacedSoFar = self.totalLuxPlacedSoFar		-- MOD.Barathor: New -- save the real total of luxuries before it gets corrupted with non-luxury additions which use the luxury placement method
@@ -22043,7 +22043,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 			if (self.start_locations ~= 1) and (self.start_locations ~= 2) and (self.start_locations ~= 3) then
 				for loop, res_ID in ipairs(self.resourceIDs_assigned_to_special_case) do
 					if allowed_luxuries[res_ID] == true then
-						LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+						MapgenFileTrace("- Found eligible luxury type:", res_ID);
 						iNumTypesAllowed = iNumTypesAllowed + 1;
 						table.insert(candidate_types, res_ID);
 					end
@@ -22095,7 +22095,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 					NumSecToAdd = iNumLeftToPlace + SecondaryCarry;
 
 					if NumSecToAdd == 0 then
-						LekMapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
+						MapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
 						secondaryPlaced = true;
 						break;
 					else
@@ -22111,7 +22111,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 				-- See if any City State types are eligible.
 				for loop, res_ID in ipairs(self.resourceIDs_assigned_to_cs) do
 					if allowed_luxuries[res_ID] == true then
-						LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+						MapgenFileTrace("- Found eligible luxury type:", res_ID);
 						iNumTypesAllowed = iNumTypesAllowed + 1;
 						table.insert(candidate_types, res_ID);
 					end
@@ -22145,7 +22145,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 						NumSecToAdd = iNumLeftToPlace;
 
 						if iNumLeftToPlace == 0 then
-							LekMapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
+							MapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
 							secondaryPlaced = true;
 							break;
 						end
@@ -22162,7 +22162,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 				for loop, res_ID in ipairs(self.resourceIDs_assigned_to_regions) do
 					if res_ID ~= region_lux_ID then
 						if allowed_luxuries[res_ID] == true then
-							LekMapgenFileTrace("- Found eligible luxury type:", res_ID);
+							MapgenFileTrace("- Found eligible luxury type:", res_ID);
 							iNumTypesAllowed = iNumTypesAllowed + 1;
 							table.insert(candidate_types, res_ID);
 						end
@@ -22198,7 +22198,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 						NumSecToAdd = iNumLeftToPlace;
 
 						if iNumLeftToPlace == 0 then
-							LekMapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
+							MapgenFileTrace("-", "Placed Second Luxury type of ID#", use_this_ID, "for start located at Plot", x, y, " in Region#", region_number);
 							break;
 						end
 					end
@@ -22207,7 +22207,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 
 			if (not secondaryPlaced) then
 				--holy crap something went REAL bad and out of 21 luxes a secondary could not be placed!
-				LekMapgenFileTrace("Failed to place second Luxury type at start in Region#", region_number, "-- no eligible positions!");
+				MapgenFileTrace("Failed to place second Luxury type at start in Region#", region_number, "-- no eligible positions!");
 			end
 		end
 	end
@@ -22329,14 +22329,14 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 	for region_number = 1, self.iNumCivs do
 		local res_ID = self.region_luxury_assignment[region_number];
 		if res_ID ~= nil then
-		LekMapgenFileTrace("-", "- - -", "Attempting to place regional luxury #", res_ID, "in Region#", region_number);
+		MapgenFileTrace("-", "- - -", "Attempting to place regional luxury #", res_ID, "in Region#", region_number);
 		local iNumAlreadyPlaced = self.amounts_of_resources_placed[res_ID + 1];
 		local assignment_split = self.luxury_assignment_count[res_ID];
 		local primary, secondary, tertiary, quaternary, luxury_plot_lists, shuf_list, iNumLeftToPlace;
 		primary, secondary, tertiary, quaternary = self:GetIndicesForLuxuryType(res_ID);
 		luxury_plot_lists = self:GenerateLuxuryPlotListsInRegion(region_number)
-		luxury_plot_lists = self:FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart(luxury_plot_lists, region_number, LEK_REGIONAL_LUX_MAX_DIST or 7)
-		if self:LekIsSeaLuxuryResourceId(res_ID) then
+		luxury_plot_lists = self:FilterLuxuryPlotListsWithinPlotDistanceOfMajorStart(luxury_plot_lists, region_number, REGIONAL_LUX_MAX_DIST or 7)
+		if self:IsSeaLuxuryResourceId(res_ID) then
 			local seaRaw, seaDropLand, seaDropCS = 0, 0, 0;
 			local function filterSeaList(li)
 				if type(li) ~= "number" or li <= 0 or luxury_plot_lists[li] == nil then
@@ -22346,9 +22346,9 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 				local out = {};
 				for _, idx in ipairs(src) do
 					seaRaw = seaRaw + 1;
-					if not AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule(self, idx) then
+					if not AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule(self, idx) then
 						seaDropLand = seaDropLand + 1;
-					elseif AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
+					elseif AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
 						seaDropCS = seaDropCS + 1;
 					else
 						out[#out + 1] = idx;
@@ -22358,13 +22358,13 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 			end
 			filterSeaList(primary); filterSeaList(secondary); filterSeaList(tertiary); filterSeaList(quaternary);
 			if seaDropLand > 0 or seaDropCS > 0 then
-				LekMapgenFileTrace("### LEK SEA REGIONAL FILTER runId=", tostring(_lek_run_id or "na"),
+				MapgenFileTrace("### LEK SEA REGIONAL FILTER runId=", tostring(_lek_run_id or "na"),
 					" Region#", region_number, " raw=", seaRaw,
 					" dropLandR2=", seaDropLand, " dropNearCS=", seaDropCS,
 					" keep=", (seaRaw - seaDropLand - seaDropCS), " maxDist=7");
 			end
 		end
-		if self:LekIsSeaLuxuryResourceId(res_ID) then
+		if self:IsSeaLuxuryResourceId(res_ID) then
 			local seaRaw, seaDropLand, seaDropCS = 0, 0, 0;
 			local function filterSeaList(li)
 				if type(li) ~= "number" or li <= 0 or luxury_plot_lists[li] == nil then
@@ -22374,9 +22374,9 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 				local out = {};
 				for _, idx in ipairs(src) do
 					seaRaw = seaRaw + 1;
-					if not AssignStartingPlots.LekCoastalRegionalTilePassesWorkableLandRule(self, idx) then
+					if not AssignStartingPlots.CoastalRegionalTilePassesWorkableLandRule(self, idx) then
 						seaDropLand = seaDropLand + 1;
-					elseif AssignStartingPlots.LekIsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
+					elseif AssignStartingPlots.IsPlotWithinDistanceOfAnyCityState(self, idx, 2) then
 						seaDropCS = seaDropCS + 1;
 					else
 						out[#out + 1] = idx;
@@ -22386,7 +22386,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 			end
 			filterSeaList(primary); filterSeaList(secondary); filterSeaList(tertiary); filterSeaList(quaternary);
 			if seaDropLand > 0 or seaDropCS > 0 then
-				LekMapgenFileTrace("### LEK SEA REGIONAL FILTER runId=", tostring(_lek_run_id or "na"),
+				MapgenFileTrace("### LEK SEA REGIONAL FILTER runId=", tostring(_lek_run_id or "na"),
 					" Region#", region_number, " raw=", seaRaw,
 					" dropLandR2=", seaDropLand, " dropNearCS=", seaDropCS,
 					" keep=", (seaRaw - seaDropLand - seaDropCS), " maxDist=7");
@@ -22568,7 +22568,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 						print("-"); print("Placed Bonus Luxury type of ID#", use_this_ID, "near start located at Plot", x, y, " in Region#", region_number);
 						lplaced = true;
 					else
-						LekMapgenFileTrace("-", "Failed to place second Luxury type at start in Region#", region_number, "-- no eligible positions!", "-");
+						MapgenFileTrace("-", "Failed to place second Luxury type at start in Region#", region_number, "-- no eligible positions!", "-");
 						lplaced = true;
 					end
 				end
@@ -22584,7 +22584,7 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 	
 	--Place Random Luxuries
 	if self.iNumTypesRandom > 0 then
-		LekMapgenFileTrace("* *", "* iNumTypesRandom = ", self.iNumTypesRandom, "* *");
+		MapgenFileTrace("* *", "* iNumTypesRandom = ", self.iNumTypesRandom, "* *");
 		-- This table governs targets for total number of luxuries placed in the world, not
 		-- including the "extra types" of Luxuries placed at start locations. These targets
 		-- are approximate. An additional random factor is added in based on number of civs.
@@ -22657,11 +22657,11 @@ function AssignStartingPlots:PlaceLuxuries_OLD()
 		end
 
 		
-		LekMapgenFileTrace("-", "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
-		LekMapgenFileTrace("+ Random Luxuries Target Number:", iNumRandomLuxTarget);
-		LekMapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
-		LekMapgenFileTrace("+ Random Luxuries Number Placed:", iNumRandomLuxPlaced);
-		LekMapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+", "-");
+		MapgenFileTrace("-", "+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
+		MapgenFileTrace("+ Random Luxuries Target Number:", iNumRandomLuxTarget);
+		MapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+");
+		MapgenFileTrace("+ Random Luxuries Number Placed:", iNumRandomLuxPlaced);
+		MapgenFileTrace("+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+", "-");
 		
 
 	end
@@ -22723,9 +22723,9 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesNearCitySite(x, y, radius
 						if terrainType == TerrainTypes.TERRAIN_COAST then
 							if plot:IsLake() == false then
 								if featureType ~= self.feature_atoll and featureType ~= FeatureTypes.FEATURE_ICE and loc_is_coastal == true then
-									LekAllowLuxuryIndex(allowed_luxuries, self.whale_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.pearls_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.crab_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.whale_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.pearls_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.crab_ID)
 									--print("-"); print("Coast Allowed");
 								end
 							end
@@ -22733,93 +22733,93 @@ function AssignStartingPlots:GetListOfAllowableLuxuriesNearCitySite(x, y, radius
 					-- Checking for land-based eligibility.
 					elseif plotType == PlotTypes.PLOT_HILLS and terrainType ~= TerrainTypes.TERRAIN_SNOW then
 						if featureType == FeatureTypes.FEATURE_JUNGLE then
-							LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
 						end
-						LekAllowLuxuryIndex(allowed_luxuries, self.gold_ID)
-						LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
-						LekAllowLuxuryIndex(allowed_luxuries, self.gems_ID)
+						AllowLuxuryIndex(allowed_luxuries, self.gold_ID)
+						AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+						AllowLuxuryIndex(allowed_luxuries, self.gems_ID)
 						if featureType == FeatureTypes.NO_FEATURE then
-							LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
 						end
 					elseif plotType == PlotTypes.PLOT_LAND then
 						if featureType == FeatureTypes.NO_FEATURE then
 							if terrainType == TerrainTypes.TERRAIN_TUNDRA then
-								LekAllowLuxuryIndex(allowed_luxuries, self.fur_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.fur_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
 								--print("-"); print("Flat No Feature Tundra Allowed");
 							elseif terrainType == TerrainTypes.TERRAIN_DESERT then
-								LekAllowLuxuryIndex(allowed_luxuries, self.gold_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.incense_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.copper_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.gold_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.incense_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.copper_ID)
 								--print("-"); print("Flat No Feature Desert Allowed");
 							elseif terrainType == TerrainTypes.TERRAIN_PLAINS then
-								LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.wine_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.incense_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.salt_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.wine_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.incense_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.salt_ID)
 								--print("-"); print("Flat No Feature Plains Allowed");
 							elseif terrainType == TerrainTypes.TERRAIN_GRASS then
 								if plot:IsFreshWater() then
-									LekAllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.wine_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.wine_ID)
 									--print("-"); print("Flat No Feature Fresh Grass Allowed");
 								else
-									LekAllowLuxuryIndex(allowed_luxuries, self.marble_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
-									LekAllowLuxuryIndex(allowed_luxuries, self.wine_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.marble_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
+									AllowLuxuryIndex(allowed_luxuries, self.wine_ID)
 									--print("-"); print("Flat No Feature Grass Allowed");
 								end
 							end
 						elseif featureType == FeatureTypes.FEATURE_MARSH then		
-							LekAllowLuxuryIndex(allowed_luxuries, self.dye_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.dye_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
 							--print("-"); print("Flat Marsh Allowed");
 						elseif featureType == FeatureTypes.FEATURE_FLOOD_PLAINS then		
-							LekAllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.incense_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.cotton_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.incense_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
 							--print("-"); print("Flat Flood Plains Allowed");
 						elseif featureType == FeatureTypes.FEATURE_JUNGLE then		
-							LekAllowLuxuryIndex(allowed_luxuries, self.gems_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.dye_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.spices_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.silk_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.cocoa_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.gems_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.dye_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.spices_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.silk_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.sugar_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.cocoa_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.ivory_ID)
 							--print("-"); print("Flat Jungle Allowed");
 						elseif featureType == FeatureTypes.FEATURE_FOREST then		
-							LekAllowLuxuryIndex(allowed_luxuries, self.fur_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.dye_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
-							LekAllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.fur_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.dye_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
+							AllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
 							--print("-"); print("Flat Forest Allowed");
 							if terrainType == TerrainTypes.TERRAIN_TUNDRA then
-								LekAllowLuxuryIndex(allowed_luxuries, self.silver_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silver_ID)
 								--print("-"); print("Flat Tundra Forest Allowed");
 							else
-								LekAllowLuxuryIndex(allowed_luxuries, self.spices_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.silk_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
-								LekAllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.spices_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.silk_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.citrus_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.truffles_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.rubber_ID)
+								AllowLuxuryIndex(allowed_luxuries, self.coconut_ID)
 								--print("-"); print("Flat Forest No Tundra Allowed");
 							end
 						end
@@ -23044,7 +23044,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 					local x = (plotIndex - 1) % iW;
 					local y = (plotIndex - x - 1) / iW;
 					local res_plot = Map.GetPlot(x, y)
-					if res_plot:GetResourceType(-1) == -1 and not LekPlotIsNaturalWonder(res_plot) then
+					if res_plot:GetResourceType(-1) == -1 and not PlotIsNaturalWonder(res_plot) then
 						-- Placing a small strategic resource here. Need to determine what type to place.
 						local selected_ID = -1;
 						local selected_quantity = 2;
@@ -23172,7 +23172,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 						-- OU bands already cover land oil near starts; skip random small oil.
 						if selected_ID == self.oil_ID
 							and (self.resource_setting or 0) == 5
-							and AssignStartingPlots.LekStratOuBandsEnabled() then
+							and AssignStartingPlots.StratOuBandsEnabled() then
 							selected_ID = -1;
 						end
 						-- Now place the resource, then impact the strategic data layer
@@ -23188,7 +23188,7 @@ function AssignStartingPlots:PlaceSmallQuantitiesOfStrategics(frequency, plot_li
 								strat_radius = 1;
 							end
 							res_plot:SetResourceType(selected_ID, selected_quantity);
-							AssignStartingPlots.LekStratAuditRecordHorseIron(self, selected_ID, selected_quantity, res_plot, x, y);
+							AssignStartingPlots.StratAuditRecordHorseIron(self, selected_ID, selected_quantity, res_plot, x, y);
 							local impactLayer = (selected_ID == self.uranium_ID) and 9 or 1;
 							self:PlaceResourceImpact(x, y, impactLayer, strat_radius);
 							placed_this_res = true;
@@ -23442,7 +23442,7 @@ function AssignStartingPlots:PlaceSexyBonusAtCivStarts()
 		else
 			local iFishCandidates = table.maxn(fish_list);
 			if iFishCandidates > 0 then
-				local shuf_list = GetShuffledCopyOfTable(self:LekFilterLakeFishIndicesAwayFromMajorStarts(fish_list, 4))
+				local shuf_list = GetShuffledCopyOfTable(self:FilterLakeFishIndicesAwayFromMajorStarts(fish_list, 4))
 				local iNumLeftToPlace = self:PlaceSpecificNumberOfResources(self.fish_ID, 1, 1, 1, -1, 0, 0, shuf_list);
 			end
 		end
@@ -23983,7 +23983,7 @@ function AssignStartingPlots:PlaceCoastalBonusIslands()
 					sessionRestore[#sessionRestore + 1] = row;
 				end
 			end
-			LekMapgenFileTrace("-", "LEK bonusIsland Region#", region_number, "kind=deepWater2to5", "tiles=", b1 and #b1 or 0, "plot", sx, sy);
+			MapgenFileTrace("-", "LEK bonusIsland Region#", region_number, "kind=deepWater2to5", "tiles=", b1 and #b1 or 0, "plot", sx, sy);
 			local b2 = nil;
 			if b1 then
 				b2 = placeShoreProximalBonusIsland(sx, sy, 2, 5);
@@ -23993,7 +23993,7 @@ function AssignStartingPlots:PlaceCoastalBonusIslands()
 					end
 				end
 			end
-			LekMapgenFileTrace("-", "LEK bonusIsland Region#", region_number, "kind=shoreProximal_primary", "tiles=", b2 and #b2 or 0);
+			MapgenFileTrace("-", "LEK bonusIsland Region#", region_number, "kind=shoreProximal_primary", "tiles=", b2 and #b2 or 0);
 			local b3 = nil;
 			if Map.Rand(100, "") < 20 then
 				b3 = placeShoreProximalBonusIsland(sx, sy, 2, 5);
@@ -24003,11 +24003,11 @@ function AssignStartingPlots:PlaceCoastalBonusIslands()
 					end
 				end
 			end
-			LekMapgenFileTrace("-", "LEK bonusIsland Region#", region_number, "kind=shoreProximal_roll20pct", "tiles=", b3 and #b3 or 0);
+			MapgenFileTrace("-", "LEK bonusIsland Region#", region_number, "kind=shoreProximal_roll20pct", "tiles=", b3 and #b3 or 0);
 			local verify = Map.GetPlot(sx, sy);
 			if verify and verify:IsCoastalLand() and #sessionRestore > 0 then
 				if not (verify:IsCoastalLand(300) and capitalReachesSaltWater(sx, sy, nil)) then
-					LekMapgenFileTrace("-", "LEK PlaceCoastalBonusIslands: revert; capital lost main ocean link Region#", region_number);
+					MapgenFileTrace("-", "LEK PlaceCoastalBonusIslands: revert; capital lost main ocean link Region#", region_number);
 					for _, b in ipairs(sessionRestore) do
 						local p = Map.GetPlot(b.x, b.y);
 						if p then
@@ -24266,7 +24266,7 @@ end
 ------------------------------------------------------------------------------
 -- After all other strategic placement: for the 3 CS closest to map center, independently
 -- roll 20% each for oil / aluminum / uranium; on hit place one 50/50 major/minor deposit near the CS.
-function AssignStartingPlots:LekAddCenterCityStateStrategics()
+function AssignStartingPlots:AddCenterCityStateStrategics()
 	local iW, iH = Map.GetGridSize();
 	local cx = math.floor(iW / 2);
 	local cy = math.floor(iH / 2);
@@ -24275,7 +24275,7 @@ function AssignStartingPlots:LekAddCenterCityStateStrategics()
 		if self.city_state_validity_table and self.city_state_validity_table[city_state] == true then
 			local st = self.cityStatePlots and self.cityStatePlots[city_state];
 			if st and type(st[1]) == "number" and type(st[2]) == "number" then
-				local d = AssignStartingPlots.LekGlobalSix_PlotDistance(self, st[1], st[2], cx, cy);
+				local d = AssignStartingPlots.GlobalSix_PlotDistance(self, st[1], st[2], cx, cy);
 				if type(d) ~= "number" then
 					d = 999;
 				end
@@ -24301,14 +24301,14 @@ function AssignStartingPlots:LekAddCenterCityStateStrategics()
 	local placed = 0;
 	local failed = 0;
 	local prevStratAuditCtx = self._lek_strat_audit_context;
-	LekMapgenPrintAndDiagFile("### LEK_CS_CENTER_STRAT begin runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### CS_CENTER_STRAT begin runId=" .. tostring(_lek_run_id or "na")
 		.. " mapCenter=" .. tostring(cx) .. "," .. tostring(cy)
 		.. " mapSize=" .. tostring(iW) .. "x" .. tostring(iH)
 		.. " validCS=" .. tostring(#scored)
 		.. " pickN=" .. tostring(nPick));
 	for i = 1, nPick do
 		local ent = scored[i];
-		LekMapgenPrintAndDiagFile("### LEK_CS_CENTER_STRAT pick runId=" .. tostring(_lek_run_id or "na")
+		MapgenPrintAndDiagFile("### CS_CENTER_STRAT pick runId=" .. tostring(_lek_run_id or "na")
 			.. " rank=" .. tostring(i)
 			.. " cs=" .. tostring(ent.cs)
 			.. " at=" .. tostring(ent.x) .. "," .. tostring(ent.y)
@@ -24317,7 +24317,7 @@ function AssignStartingPlots:LekAddCenterCityStateStrategics()
 		for _, k in ipairs(kinds) do
 			if Map.Rand(100, "Lek CS center strat coin " .. k.name) < 20 then
 				rolls = rolls + 1;
-				local qty, szTag = self:LekStratPickMajorOrMinorQty(k.maj, k.sm);
+				local qty, szTag = self:StratPickMajorOrMinorQty(k.maj, k.sm);
 				self._lek_strat_audit_context = "cs_center:" .. k.name .. "_" .. tostring(szTag)
 					.. ":cs=" .. tostring(ent.cs);
 				local left = 1;
@@ -24332,7 +24332,7 @@ function AssignStartingPlots:LekAddCenterCityStateStrategics()
 				end
 				if left == 0 then
 					placed = placed + 1;
-					LekMapgenPrintAndDiagFile("### LEK_CS_CENTER_STRAT hit runId=" .. tostring(_lek_run_id or "na")
+					MapgenPrintAndDiagFile("### CS_CENTER_STRAT hit runId=" .. tostring(_lek_run_id or "na")
 						.. " cs=" .. tostring(ent.cs)
 						.. " res=" .. k.name
 						.. " size=" .. tostring(szTag)
@@ -24340,7 +24340,7 @@ function AssignStartingPlots:LekAddCenterCityStateStrategics()
 						.. " ok=true");
 				else
 					failed = failed + 1;
-					LekMapgenPrintAndDiagFile("### LEK_CS_CENTER_STRAT hit runId=" .. tostring(_lek_run_id or "na")
+					MapgenPrintAndDiagFile("### CS_CENTER_STRAT hit runId=" .. tostring(_lek_run_id or "na")
 						.. " cs=" .. tostring(ent.cs)
 						.. " res=" .. k.name
 						.. " size=" .. tostring(szTag)
@@ -24351,7 +24351,7 @@ function AssignStartingPlots:LekAddCenterCityStateStrategics()
 		end
 	end
 	self._lek_strat_audit_context = prevStratAuditCtx;
-	LekMapgenPrintAndDiagFile("### LEK_CS_CENTER_STRAT done runId=" .. tostring(_lek_run_id or "na")
+	MapgenPrintAndDiagFile("### CS_CENTER_STRAT done runId=" .. tostring(_lek_run_id or "na")
 		.. " rolls=" .. tostring(rolls)
 		.. " placed=" .. tostring(placed)
 		.. " failed=" .. tostring(failed)
@@ -24377,7 +24377,7 @@ function AssignStartingPlots:PlaceOilInTheSea()
 	local iNumLandOilUnits = self.amounts_of_resources_placed[self.oil_ID + 1];
 	local iNumToPlace = math.floor((iNumLandOilUnits / 2) / (sea_oil_amt / 2));
 	-- OU bands raise land oil units; scale sea nodes back toward baseline (~11–12 on 6-civ).
-	if (self.resource_setting or 0) == 5 and AssignStartingPlots.LekStratOuBandsEnabled() then
+	if (self.resource_setting or 0) == 5 and AssignStartingPlots.StratOuBandsEnabled() then
 		iNumToPlace = math.max(0, math.floor(iNumToPlace * 0.40 + 0.5));
 	end
 
@@ -24388,7 +24388,7 @@ function AssignStartingPlots:PlaceOilInTheSea()
 	print("Number not Placed: " .. tostring(iNumLeftToPlace));
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots.LekFlattenHillForOpenResource(plot, hill_flatten_percent, map_rand_key)
+function AssignStartingPlots.FlattenHillForOpenResource(plot, hill_flatten_percent, map_rand_key)
 	if plot == nil then
 		return;
 	end
@@ -24411,7 +24411,7 @@ function AssignStartingPlots.LekFlattenHillForOpenResource(plot, hill_flatten_pe
 	end
 end
 
-function AssignStartingPlots.LekMaybePromoteLandToHill(plot, promote_percent, map_rand_key)
+function AssignStartingPlots.MaybePromoteLandToHill(plot, promote_percent, map_rand_key)
 	if plot == nil then
 		return;
 	end
@@ -24432,7 +24432,7 @@ function AssignStartingPlots.LekMaybePromoteLandToHill(plot, promote_percent, ma
 	end
 end
 
-function AssignStartingPlots.LekMergePlotIndexLists(...)
+function AssignStartingPlots.MergePlotIndexLists(...)
 	local out = {};
 	for li = 1, select("#", ...) do
 		local list = select(li, ...);
@@ -24445,7 +24445,7 @@ function AssignStartingPlots.LekMergePlotIndexLists(...)
 	return out;
 end
 
-function AssignStartingPlots:LekFilterLakeFishIndicesAwayFromMajorStarts(plot_indices, min_plot_distance)
+function AssignStartingPlots:FilterLakeFishIndicesAwayFromMajorStarts(plot_indices, min_plot_distance)
 	if plot_indices == nil or #plot_indices == 0 or self.startingPlots == nil then
 		return plot_indices or {};
 	end
@@ -24471,8 +24471,8 @@ function AssignStartingPlots:LekFilterLakeFishIndicesAwayFromMajorStarts(plot_in
 					elseif PlotDistance then
 						d = PlotDistance(x, y, sp[1], sp[2]);
 					end
-					if d == nil and AssignStartingPlots.LekGlobalSix_PlotDistance then
-						d = self:LekGlobalSix_PlotDistance(x, y, sp[1], sp[2]);
+					if d == nil and AssignStartingPlots.GlobalSix_PlotDistance then
+						d = self:GlobalSix_PlotDistance(x, y, sp[1], sp[2]);
 					end
 					if type(d) ~= "number" or d <= dlim then
 						drop = true;
@@ -24488,7 +24488,7 @@ function AssignStartingPlots:LekFilterLakeFishIndicesAwayFromMajorStarts(plot_in
 	return out;
 end
 
-function AssignStartingPlots:LekFilterFishIndicesExcludingLakeAdjacent(plot_indices)
+function AssignStartingPlots:FilterFishIndicesExcludingLakeAdjacent(plot_indices)
 	if plot_indices == nil or #plot_indices == 0 then
 		return plot_indices or {};
 	end
@@ -24531,7 +24531,7 @@ function AssignStartingPlots:LekFilterFishIndicesExcludingLakeAdjacent(plot_indi
 	return out;
 end
 
-function AssignStartingPlots.LekPlotEligibleForNeighborForest(p)
+function AssignStartingPlots.PlotEligibleForNeighborForest(p)
 	if p == nil or p:IsWater() then
 		return false;
 	end
@@ -24549,7 +24549,7 @@ function AssignStartingPlots.LekPlotEligibleForNeighborForest(p)
 	return true;
 end
 
-function AssignStartingPlots.LekFurDeerEnsureForestAdjacency(plot, x, y)
+function AssignStartingPlots.FurDeerEnsureForestAdjacency(plot, x, y)
 	if plot == nil then
 		return;
 	end
@@ -24577,19 +24577,19 @@ function AssignStartingPlots.LekFurDeerEnsureForestAdjacency(plot, x, y)
 	local candidates = {};
 	for i = 1, #dirs do
 		local np = Map.PlotDirection(x, y, dirs[i]);
-		if np ~= nil and AssignStartingPlots.LekPlotEligibleForNeighborForest(np) then
+		if np ~= nil and AssignStartingPlots.PlotEligibleForNeighborForest(np) then
 			candidates[#candidates + 1] = np;
 		end
 	end
 	if #candidates > 0 then
 		candidates[Map.Rand(#candidates, "Lek fur deer forest neighbor") + 1]:SetFeatureType(FeatureTypes.FEATURE_FOREST, -1);
-	elseif AssignStartingPlots.LekPlotEligibleForNeighborForest(plot) then
+	elseif AssignStartingPlots.PlotEligibleForNeighborForest(plot) then
 		plot:SetFeatureType(FeatureTypes.FEATURE_FOREST, -1);
 	end
 end
 ------------------------------------------------------------------------------
-LEK_DEER_OPEN_TUNDRA_PCT = 25;			-- mainland tundra Deer and Fur without forest (user, 2026-10-27: 20-30%)
-LEK_DEER_OPEN_TUNDRA_ISLAND_PCT = 10;	-- islands: lower, they get extra forest anyway
+DEER_OPEN_TUNDRA_PCT = 25;			-- mainland tundra Deer and Fur without forest (user, 2026-10-27: 20-30%)
+DEER_OPEN_TUNDRA_ISLAND_PCT = 10;	-- islands: lower, they get extra forest anyway
 function AssignStartingPlots:FixResourceGraphics()
 	-- Lekmap (user, 2026-10-27): some tundra Deer stay without forest (fewer on islands, which get extra forest)
 	local lekBiggestArea = Map.FindBiggestArea(false);
@@ -24650,7 +24650,7 @@ function AssignStartingPlots:FixResourceGraphics()
 			local lekOpenDeer = false;
 			if (res_ID == self.deer_ID or res_ID == self.fur_ID) and terrainType == TerrainTypes.TERRAIN_TUNDRA then
 				local onIsland = plot:GetArea() ~= lekBiggestAreaID;
-				lekOpenDeer = Map.Rand(100, "Lek open tundra deer") < (onIsland and LEK_DEER_OPEN_TUNDRA_ISLAND_PCT or LEK_DEER_OPEN_TUNDRA_PCT);
+				lekOpenDeer = Map.Rand(100, "Lek open tundra deer") < (onIsland and DEER_OPEN_TUNDRA_ISLAND_PCT or DEER_OPEN_TUNDRA_PCT);
 				if res_ID == self.fur_ID then
 					lekFurTundra = lekFurTundra + 1;
 					if lekOpenDeer then lekFurOpen = lekFurOpen + 1; end
@@ -24675,7 +24675,7 @@ function AssignStartingPlots:FixResourceGraphics()
 			end
 				
 				if res_ID == self.fur_ID then
-					AssignStartingPlots.LekFlattenHillForOpenResource(plot, 70, "Lek fur hill flat");
+					AssignStartingPlots.FlattenHillForOpenResource(plot, 70, "Lek fur hill flat");
 				end
 				
 				-- MOD.Barathor: Gets the latitude of the tile to determine jungle eligibility.  Note: I like to use symmetrical latitudes, with an equator the width of two rows, which my map script utilizes.
@@ -24690,7 +24690,7 @@ function AssignStartingPlots:FixResourceGraphics()
 					 Get Rainfall setting to determine appropriate jungle range.
 					 Assumed Formula: (jungle percent) / ((jungle percent) * (jungle factor)) = X; Jungle will form from 0.0 to X, decreasing as it gets further.
 					 Example: Normal Rainfall: 65 / (65 * 5) = 0.2; Divide by 2 to get the mid range, which we'll use to blend it in.  ]]
-				local rain = LekMapGetCustomOption(2)	
+				local rain = MapGetCustomOption(2)	
 				if rain == 1 then		
 					-- Arid
 					AvgJungleRange = 0.08
@@ -24735,15 +24735,15 @@ function AssignStartingPlots:FixResourceGraphics()
 			end -- not an open tundra Deer
 			-- open tundra Deer skip the forest-neighbour rule, so wide open tundra with Deer can exist (user, 2026-10-27)
 			if (res_ID == self.deer_ID and not lekOpenDeer) or res_ID == self.fur_ID then
-				AssignStartingPlots.LekFurDeerEnsureForestAdjacency(plot, x, y);
+				AssignStartingPlots.FurDeerEnsureForestAdjacency(plot, x, y);
 			end
 
 			elseif res_ID == self.stone_ID then
 				local ttStone = plot:GetTerrainType();
 				if ttStone == TerrainTypes.TERRAIN_GRASS or ttStone == TerrainTypes.TERRAIN_PLAINS then
-					AssignStartingPlots.LekFlattenHillForOpenResource(plot, 12, "Lek res stone hill flat grassplains");
+					AssignStartingPlots.FlattenHillForOpenResource(plot, 12, "Lek res stone hill flat grassplains");
 				else
-					AssignStartingPlots.LekFlattenHillForOpenResource(plot, 12, "Lek res stone hill flat arid");
+					AssignStartingPlots.FlattenHillForOpenResource(plot, 12, "Lek res stone hill flat arid");
 				end
 				if featureType ~= FeatureTypes.FEATURE_FLOOD_PLAINS then
 					plot:SetFeatureType(FeatureTypes.NO_FEATURE, -1)
@@ -24760,9 +24760,9 @@ function AssignStartingPlots:FixResourceGraphics()
 				   res_ID == self.cotton_ID then 
 
 				if res_ID == self.incense_ID or res_ID == self.perfume_ID or res_ID == self.wine_ID then
-					AssignStartingPlots.LekFlattenHillForOpenResource(plot, 70, "Lek res open lux hill pct");
+					AssignStartingPlots.FlattenHillForOpenResource(plot, 70, "Lek res open lux hill pct");
 				else
-					AssignStartingPlots.LekFlattenHillForOpenResource(plot, 100, "Lek res open lux hill flat");
+					AssignStartingPlots.FlattenHillForOpenResource(plot, 100, "Lek res open lux hill flat");
 				end
 				
 				if (featureType ~= FeatureTypes.FEATURE_FLOOD_PLAINS) and not (res_ID == self.ivory_ID and featureType == FeatureTypes.FEATURE_JUNGLE) then
@@ -24777,7 +24777,7 @@ function AssignStartingPlots:FixResourceGraphics()
 			end
 
 			-- Any luxury left on featureless flat desert → hills (covers mined + open, e.g. silver/gold/incense).
-			if res_ID ~= nil and res_ID >= 0 and self:LekResourceIsLuxury(res_ID) then
+			if res_ID ~= nil and res_ID >= 0 and self:ResourceIsLuxury(res_ID) then
 				local ttD = plot:GetTerrainType();
 				local ftD = plot:GetFeatureType();
 				local ptD = plot:GetPlotType();
@@ -24927,7 +24927,7 @@ end
 -- Lekmod: strategic deposit sizes come from the game database (Resources.AmountMajor / AmountMinor), so the mod
 -- sets them in one place. Without those columns (other mods) the old hardcoded standard values are used.
 -- The resource settings keep their old offsets from the standard value (never below 1).
-function AssignStartingPlots.LekStrategicAmounts(sColumn, tFallback, tOffset)
+function AssignStartingPlots.StrategicAmounts(sColumn, tFallback, tOffset)
 	local tTypes = {"RESOURCE_URANIUM", "RESOURCE_HORSE", "RESOURCE_OIL", "RESOURCE_IRON", "RESOURCE_COAL", "RESOURCE_ALUMINUM"};
 	local tAmounts = {};
 	for i, sType in ipairs(tTypes) do
@@ -24938,7 +24938,7 @@ function AssignStartingPlots.LekStrategicAmounts(sColumn, tFallback, tOffset)
 		end
 		tAmounts[i] = math.max(1, iAmount + tOffset[i]);
 	end
-	print("LekStrategicAmounts", sColumn, table.concat(tAmounts, ","));
+	print("StrategicAmounts", sColumn, table.concat(tAmounts, ","));
 	return tAmounts[1], tAmounts[2], tAmounts[3], tAmounts[4], tAmounts[5], tAmounts[6];
 end
 ------------------------------------------------------------------------------
@@ -24957,7 +24957,7 @@ function AssignStartingPlots:GetMajorStrategicResourceQuantityValues()
 	elseif self.resource_setting == 8 or self.resource_setting == 9 or self.resource_setting == 10 then -- Abundant
 		tOffset = {0, 2, 2, 2, 2, 2};
 	end
-	return AssignStartingPlots.LekStrategicAmounts("AmountMajor", {2, 4, 7, 6, 7, 8}, tOffset);
+	return AssignStartingPlots.StrategicAmounts("AmountMajor", {2, 4, 7, 6, 7, 8}, tOffset);
 end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:GetSmallStrategicResourceQuantityValues()
@@ -24970,7 +24970,7 @@ function AssignStartingPlots:GetSmallStrategicResourceQuantityValues()
 	elseif self.resource_setting == 7 or self.resource_setting == 8 or self.resource_setting == 9 or self.resource_setting == 10 then -- Plenty / Abundant
 		tOffset = {0, 1, -1, 1, 0, 0};
 	end
-	return AssignStartingPlots.LekStrategicAmounts("AmountMinor", {2, 2, 4, 2, 3, 3}, tOffset);
+	return AssignStartingPlots.StrategicAmounts("AmountMinor", {2, 2, 4, 2, 3, 3}, tOffset);
 end
 ------------------------------------------------------------------------------
 function AssignStartingPlots:PlaceStrategicAndBonusResources()
@@ -25019,8 +25019,8 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	local rs5_oil_w_marsh, rs5_oil_w_tundra, rs5_oil_w_snow, rs5_oil_w_desert, rs5_oil_w_forest = 65, 55, 65, 70, 25;
 	local rs5_uran_w_marsh, rs5_uran_w_jungle, rs5_uran_w_forest = 35, 70, 50;
 	local rs5_uran_impact_min, rs5_uran_impact_max = 1, 4;
-	local skipGlobalHorseIron = (self.resource_setting or 0) == 5 and AssignStartingPlots.LekStratSkipGlobalHorseIronEnabled();
-	local ouBands = (self.resource_setting or 0) == 5 and AssignStartingPlots.LekStratOuBandsEnabled();
+	local skipGlobalHorseIron = (self.resource_setting or 0) == 5 and AssignStartingPlots.StratSkipGlobalHorseIronEnabled();
+	local ouBands = (self.resource_setting or 0) == 5 and AssignStartingPlots.StratOuBandsEnabled();
 	if self.resource_setting == 5 then
 		-- v5: n=5 batch mean total ~52 (global ~15.6); target ~49 → thin ~20% more.
 		-- Higher freq = fewer sites. Horse plains was the main global overshoot.
@@ -25046,11 +25046,11 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	-- Place Strategic resources.
 	print("Map Generation - Placing Strategics");
 	if self.resource_setting == 5 then
-		LekMapgenPrintAndDiagFile("### LEK_STRAT_AUDIT strat_pass_begin runId=" .. tostring(_lek_run_id or "na")
+		MapgenPrintAndDiagFile("### STRAT_AUDIT strat_pass_begin runId=" .. tostring(_lek_run_id or "na")
 			.. " resource_setting=5 start_locations=" .. tostring(self.start_locations)
 			.. " iNumCivs=" .. tostring(self.iNumCivs)
 			.. " bonus_mult=" .. tostring(bonus_multiplier)
-			.. " extra_balance_smalls=" .. tostring(AssignStartingPlots.LekStratExtraBalanceSmallsEnabled())
+			.. " extra_balance_smalls=" .. tostring(AssignStartingPlots.StratExtraBalanceSmallsEnabled())
 			.. " skip_global_horse_iron=" .. tostring(skipGlobalHorseIron)
 			.. " ou_bands=" .. tostring(ouBands));
 	end
@@ -25261,9 +25261,9 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	self._lek_strat_audit_context = nil;
 	if self.resource_setting == 5 then
 		-- Labeled land passes (horse/iron/oil/uran) before rescan collapses labels.
-		AssignStartingPlots.LekStratAuditPrintSummary(self, "after_strategics_pre_rs5_post");
-		self:LekStratPostProcessForResourceSettingFive();
-		AssignStartingPlots.LekStratAuditPrintSummary(self, "after_rs5_rescan_pre_sea");
+		AssignStartingPlots.StratAuditPrintSummary(self, "after_strategics_pre_rs5_post");
+		self:StratPostProcessForResourceSettingFive();
+		AssignStartingPlots.StratAuditPrintSummary(self, "after_rs5_rescan_pre_sea");
 	end
 	if self.resource_setting == 5 then
 		self._lek_strat_audit_context = "sea_oil:coast_list";
@@ -25272,16 +25272,16 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	self._lek_strat_audit_context = nil;
 	if self.resource_setting == 5 then
 		-- Final oil includes sea; uranium unchanged. Prefer this stage for OU baseline totals.
-		AssignStartingPlots.LekStratAuditPrintSummary(self, "after_PlaceOilInTheSea");
+		AssignStartingPlots.StratAuditPrintSummary(self, "after_PlaceOilInTheSea");
 	end
 	-- Extra center-CS strategics after all other strategic placement (does not interfere with prior passes).
-	self:LekAddCenterCityStateStrategics();
+	self:AddCenterCityStateStrategics();
 	if self.resource_setting == 5 then
-		AssignStartingPlots.LekStratAuditPrintSummary(self, "after_cs_center_strat");
+		AssignStartingPlots.StratAuditPrintSummary(self, "after_cs_center_strat");
 	end
 	print("Map Generation - Placing Bonuses");
 	local lake_fish_full = GetShuffledCopyOfTable(
-		self:LekFilterLakeFishIndicesAwayFromMajorStarts(self.lake_coast_fish_list or {}, 4));
+		self:FilterLakeFishIndicesAwayFromMajorStarts(self.lake_coast_fish_list or {}, 4));
 	local nLakeFull = #lake_fish_full;
 	local lekLakeFishFrac = self._lek_fish_lake_coast_pool_fraction;
 	if type(lekLakeFishFrac) ~= "number" or lekLakeFishFrac > 1 then
@@ -25301,7 +25301,7 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	end
 	local function lek_fish_freq_keep_total(baseFreq, nCoast, nLakeK, nLakeF)
 		-- Global fish rate x0.85 (user, 2026-11-30: slightly too many fish). Fish placed next to
-		-- capitals (LekPlaceFishNearStart) are not affected.
+		-- capitals (PlaceFishNearStart) are not affected.
 		if type(baseFreq) == "number" then
 			baseFreq = baseFreq / 0.85;
 		end
@@ -25331,13 +25331,13 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 		return math.max(1, math.floor(baseFreq * poolNew / poolOld + 0.5));
 	end
 	local function Lek_FishPoolAwayFromStarts(pool)
-		return self:LekFilterLakeFishIndicesAwayFromMajorStarts(pool or {}, 4);
+		return self:FilterLakeFishIndicesAwayFromMajorStarts(pool or {}, 4);
 	end
 	
 	-- Lekmap: fish ring bias (fish only; _lek_coastal_refish also changes lux rules). Mainland fish are placed
 	-- per ring with their own rates (shore ring densest) instead of one even draw over the 3-ring band.
-	local fishRingBias = (self._lek_coastal_refish == true) or (LEK_FISH_RING_BIAS == true);
-	local ringFreq = self._lek_coastal_refish and { 3, 8, 15 } or (LEK_FISH_RING_FREQ or { 5, 9, 18 });
+	local fishRingBias = (self._lek_coastal_refish == true) or (FISH_RING_BIAS == true);
+	local ringFreq = self._lek_coastal_refish and { 3, 8, 15 } or (FISH_RING_FREQ or { 5, 9, 18 });
 	if fishRingBias then
 		local iW, iH = Map.GetGridSize()
 		local plotDataImmediateCoast = {};
@@ -25388,11 +25388,11 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 		local fish_coast_outer = GetShuffledCopyOfTable(temp_list_pangaea_outer)
 
 		self:PlaceFishMainland(lek_fish_freq_keep_total(ringFreq[1] * bonus_multiplier, #fish_coast_inner, nLakeKept, nLakeFull),
-			Lek_FishPoolAwayFromStarts(AssignStartingPlots.LekMergePlotIndexLists(fish_coast_inner, lake_fish)));
+			Lek_FishPoolAwayFromStarts(AssignStartingPlots.MergePlotIndexLists(fish_coast_inner, lake_fish)));
 		self:PlaceFishMainland(lek_fish_freq_keep_total(ringFreq[2] * bonus_multiplier, #fish_coast_second, nLakeKept, nLakeFull),
-			Lek_FishPoolAwayFromStarts(AssignStartingPlots.LekMergePlotIndexLists(fish_coast_second, lake_fish)));
+			Lek_FishPoolAwayFromStarts(AssignStartingPlots.MergePlotIndexLists(fish_coast_second, lake_fish)));
 		self:PlaceFishMainland(lek_fish_freq_keep_total(ringFreq[3] * bonus_multiplier, #fish_coast_outer, nLakeKept, nLakeFull),
-			Lek_FishPoolAwayFromStarts(AssignStartingPlots.LekMergePlotIndexLists(fish_coast_outer, lake_fish)));
+			Lek_FishPoolAwayFromStarts(AssignStartingPlots.MergePlotIndexLists(fish_coast_outer, lake_fish)));
 
 	elseif self.method == 1 then
 		local iW, iH = Map.GetGridSize()
@@ -25430,10 +25430,10 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 		self.coast_list_panagaea = GetShuffledCopyOfTable(temp_list_panagaea)
 
 		self:PlaceFishMainland(lek_fish_freq_keep_total(10 * bonus_multiplier, #self.coast_list_panagaea, nLakeKept, nLakeFull),
-			Lek_FishPoolAwayFromStarts(AssignStartingPlots.LekMergePlotIndexLists(self.coast_list_panagaea, lake_fish)));
+			Lek_FishPoolAwayFromStarts(AssignStartingPlots.MergePlotIndexLists(self.coast_list_panagaea, lake_fish)));
 	end
 
-	local coast_and_lake_fish = Lek_FishPoolAwayFromStarts(AssignStartingPlots.LekMergePlotIndexLists(self.coast_list, lake_fish));
+	local coast_and_lake_fish = Lek_FishPoolAwayFromStarts(AssignStartingPlots.MergePlotIndexLists(self.coast_list, lake_fish));
 	if self._lek_coastal_refish then  -- (fish ring bias alone keeps the normal island/other-coast rate)
 		self:PlaceFish(lek_fish_freq_keep_total(16 * bonus_multiplier, #(self.coast_list or {}), nLakeKept, nLakeFull), coast_and_lake_fish);
 	else
@@ -25442,7 +25442,7 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 
 
 	-- Fish count by distance to the mainland (land-stats log).
-	if LekLandStatsLog then
+	if LandStatsLog then
 		pcall(function()
 			local iW, iH = Map.GetGridSize();
 			local main = Map.FindBiggestArea(false);
@@ -25476,7 +25476,7 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 					c[b] = c[b] + 1;
 				end
 			end
-			LekLandStatsLog("### LekFish mainlandRing1=" .. c[1] .. " ring2=" .. c[2] .. " ring3=" .. c[3]
+			LandStatsLog("### LekFish mainlandRing1=" .. c[1] .. " ring2=" .. c[2] .. " ring3=" .. c[3]
 				.. " farther=" .. c[4] .. " ringBias=" .. tostring(fishRingBias));
 		end);
 	end
@@ -25573,8 +25573,8 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	{self.maize_ID, 1, 100, 1, 2} };
 	-- One maize budget (user, 2026-11-30): as many as Lekmap 5.2 placed on flat plains alone
 	-- (one per 35 flat plains), spread over flat and hill plains. Hill maize used to come on top.
-	local maize_plots = GetShuffledCopyOfTable(AssignStartingPlots.LekMergePlotIndexLists(self.plains_flat_no_feature, self.plains_hills_open_list));
-	local iMaizeFlat = LekHBPlotListLen(self.plains_flat_no_feature or {});
+	local maize_plots = GetShuffledCopyOfTable(AssignStartingPlots.MergePlotIndexLists(self.plains_flat_no_feature, self.plains_hills_open_list));
+	local iMaizeFlat = HBPlotListLen(self.plains_flat_no_feature or {});
 	local iMaizeFreq = 35 * bonus_multiplier;
 	if iMaizeFlat > 0 and #maize_plots > iMaizeFlat then
 		iMaizeFreq = iMaizeFreq * #maize_plots / iMaizeFlat;
@@ -25585,14 +25585,14 @@ function AssignStartingPlots:PlaceStrategicAndBonusResources()
 	
 end
 ------------------------------------------------------------------------------
-function AssignStartingPlots:LekTestCopperOnAllWater()
+function AssignStartingPlots:TestCopperOnAllWater()
 	if _lek_test_copper_on_all_water ~= true then
 		return;
 	end
 	local iW, iH = Map.GetGridSize();
 	local rid = self.copper_ID;
 	if rid == nil then
-		LekMapgenDiagLogAppend("### _lek_test_copper_on_all_water skip copper_ID=nil");
+		MapgenDiagLogAppend("### _lek_test_copper_on_all_water skip copper_ID=nil");
 		return;
 	end
 	local attempts, matched = 0, 0;
@@ -25611,7 +25611,7 @@ function AssignStartingPlots:LekTestCopperOnAllWater()
 			end
 		end
 	end
-	LekMapgenDiagLogAppend("### _lek_test_copper_on_all_water attempts=" .. tostring(attempts) .. " matched=" .. tostring(matched) .. " copper_ID=" .. tostring(rid));
+	MapgenDiagLogAppend("### _lek_test_copper_on_all_water attempts=" .. tostring(attempts) .. " matched=" .. tostring(matched) .. " copper_ID=" .. tostring(rid));
 end
 
 function AssignStartingPlots:PlaceResourcesAndCityStates()
@@ -25634,11 +25634,11 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 	-- replace them with custom methods. I have labored to make this new 
 	-- system as accessible and powerful as any ever before offered.
 
-	LekMapgenFileTrace("Map Generation - Assigning Luxury Resource Distribution");
-	self:LekSyncStartingPlotsFromMajorPlayersByRegionRect();
+	MapgenFileTrace("Map Generation - Assigning Luxury Resource Distribution");
+	self:SyncStartingPlotsFromMajorPlayersByRegionRect();
 	do
 		-- Island map log: attribute land added by coastal bonus islands.
-		local trackBonus = LekIslandMapEnabled and LekIslandMapEnabled() and LekRegisterExtraIsland;
+		local trackBonus = IslandMapEnabled and IslandMapEnabled() and RegisterExtraIsland;
 		local landBefore = nil;
 		if trackBonus then
 			landBefore = {};
@@ -25654,13 +25654,13 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 					added[#added + 1] = k;
 				end
 			end
-			if #added > 0 then LekRegisterExtraIsland("coastalBonus", added); end
+			if #added > 0 then RegisterExtraIsland("coastalBonus", added); end
 		end
-		if LekForcePolarSnowRows then pcall(LekForcePolarSnowRows); end
+		if ForcePolarSnowRows then pcall(ForcePolarSnowRows); end
 		if not ok then
 			local msg = "### PRE-CS CRASH: runId=" .. tostring(_lek_run_id or "na") .. " stage=PlaceCoastalBonusIslands err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 		end
 	end
 	do
@@ -25668,12 +25668,12 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 		if not ok then
 			local msg = "### PRE-CS CRASH: runId=" .. tostring(_lek_run_id or "na") .. " stage=AssignLuxuryRoles err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 		end
 	end
 	-- Lekmod Scion: tell the mod which luxuries belong to the players' regions (Lübeck's cartel acts on them)
 	-- (each with the player whose start region got it: Lubeck's holder's own regional luxuries give +1, all others -1)
-	if Game ~= nil and Game.LekmodSetRegionalLuxury ~= nil then
+	if Game ~= nil and Game.SetRegionalLuxury ~= nil then
 		local names = {};
 		local reported = {};
 		for region_number, res_ID in pairs(self.region_luxury_assignment or {}) do
@@ -25693,81 +25693,81 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 					end
 				end
 			end
-			Game.LekmodSetRegionalLuxury(res_ID, owner);
+			Game.SetRegionalLuxury(res_ID, owner);
 			reported[res_ID] = true;
 			table.insert(names, tostring(GameInfo.Resources[res_ID] and GameInfo.Resources[res_ID].Type or res_ID) .. "=" .. owner);
 		end
 		-- regional luxuries without a region entry (should not happen): reported without a player
 		for _, res_ID in ipairs(self.resourceIDs_assigned_to_regions or {}) do
 			if not reported[res_ID] then
-				Game.LekmodSetRegionalLuxury(res_ID, -1);
+				Game.SetRegionalLuxury(res_ID, -1);
 				table.insert(names, tostring(GameInfo.Resources[res_ID] and GameInfo.Resources[res_ID].Type or res_ID) .. "=?");
 			end
 		end
-		print("### LekRegionalLux: " .. table.concat(names, " "));
+		print("### RegionalLux: " .. table.concat(names, " "));
 	end
 	do
 		local ok, err = pcall(function() self:PlaceCityStates() end);
 		if not ok then
 			local msg = "### CS CRASH: runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 		end
 	end
 	local ridRes = tostring(_lek_run_id or "na");
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_post_PlaceCityStates runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_post_PlaceCityStates runId=" .. ridRes);
 	-- Generate global plot lists for resource distribution.
 	self:GenerateGlobalResourcePlotLists()
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_after_GlobalLists runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_after_GlobalLists runId=" .. ridRes);
 
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_before_PlaceLuxuries runId=" .. ridRes);
-	LekMapgenFileTrace("Map Generation - Placing Luxuries");
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_before_PlaceLuxuries runId=" .. ridRes);
+	MapgenFileTrace("Map Generation - Placing Luxuries");
 	do
 		local ok, err = pcall(function() self:PlaceLuxuries() end);
 		if not ok then
 			local msg = "### PlaceResources_err runId=" .. ridRes .. " stage=PlaceLuxuries err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 			error(err);
 		end
 	end
 	self:GenerateGlobalResourcePlotLists()
 
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_after_PlaceLuxuries runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_after_PlaceLuxuries runId=" .. ridRes);
 
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_before_StrategicBonus runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_before_StrategicBonus runId=" .. ridRes);
 	do
 		local ok, err = pcall(function() self:PlaceStrategicAndBonusResources() end);
 		if not ok then
 			local msg = "### PlaceResources_err runId=" .. ridRes .. " stage=PlaceStrategicAndBonus err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 			error(err);
 		end
 	end
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_after_StrategicBonus runId=" .. ridRes);
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_before_NormalizeCS runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_after_StrategicBonus runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_before_NormalizeCS runId=" .. ridRes);
 	do
 		local ok, err = pcall(function() self:NormalizeCityStateLocations() end);
 		if not ok then
 			local msg = "### PlaceResources_err runId=" .. ridRes .. " stage=NormalizeCityStateLocations err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 			error(err);
 		end
 	end
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_after_NormalizeCS runId=" .. ridRes);
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_before_FixGraphics runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_after_NormalizeCS runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_before_FixGraphics runId=" .. ridRes);
 	do
 		local ok, err = pcall(function() self:FixResourceGraphics() end);
 		if not ok then
 			local msg = "### PlaceResources_err runId=" .. ridRes .. " stage=FixResourceGraphics err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 			error(err);
 		end
 	end
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_after_FixGraphics runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_after_FixGraphics runId=" .. ridRes);
 
 	do
 		local iW, iH = Map.GetGridSize();
@@ -25788,7 +25788,7 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 		end
 	end
 
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_before_snowDeer runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_before_snowDeer runId=" .. ridRes);
 	-- Sparse deer or fur on snow (bonus/lux both use same tile rules): only if forest on tile or adjacent;
 	-- empty snow: random tie-break — add forest here, or require neighbor forest and stay clear.
 	do
@@ -25857,45 +25857,45 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 			end
 		end
 	end
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_after_snowDeer runId=" .. ridRes);
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_after_snowDeer runId=" .. ridRes);
 
 	do
-		local ok, err = pcall(function() self:LekTestCopperOnAllWater(); end);
+		local ok, err = pcall(function() self:TestCopperOnAllWater(); end);
 		if not ok then
-			LekMapgenDiagLogAppend("### LekTestCopperOnAllWater err=" .. tostring(err));
+			MapgenDiagLogAppend("### TestCopperOnAllWater err=" .. tostring(err));
 		end
 	end
 
-	self:LekSanitizeFishNearMajorLakeCells(4);
+	self:SanitizeFishNearMajorLakeCells(4);
 
 	if _lek_global_six_request_map_regen ~= true then
-		self:LekAssertCapitalLuxuryTilesMinimumOrRegen(4, 3);
+		self:AssertCapitalLuxuryTilesMinimumOrRegen(4, 3);
 	end
 
 	-- Necessary to implement placement of Natural Wonders, and possibly other plot-type changes.
 	-- This operation must be saved for last, as it invalidates all regional data by resetting Area IDs.
 	Map.RecalculateAreas();
-	-- LekMapgenDiagLogAppend("### LekBuildPing PlaceResources_end runId=" .. tostring(_lek_run_id or "na"));
+	-- MapgenDiagLogAppend("### BuildPing PlaceResources_end runId=" .. tostring(_lek_run_id or "na"));
 
 	do
-		local ok, err = pcall(function() self:LekPlaceRegionalLuxuryShortfallFallback() end);
+		local ok, err = pcall(function() self:PlaceRegionalLuxuryShortfallFallback() end);
 		if not ok then
-			local msg = "### PlaceResources_err runId=" .. tostring(_lek_run_id or "na") .. " stage=LekPlaceRegionalLuxuryShortfallFallback err=" .. tostring(err);
+			local msg = "### PlaceResources_err runId=" .. tostring(_lek_run_id or "na") .. " stage=PlaceRegionalLuxuryShortfallFallback err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 		end
 	end
-	self:LekSanitizeFishNearMajorLakeCells(4);
-	self:LekSanitizeSeaLuxuriesOnLakeTiles();
+	self:SanitizeFishNearMajorLakeCells(4);
+	self:SanitizeSeaLuxuriesOnLakeTiles();
 	if _lek_global_six_request_map_regen ~= true then
-		self:LekAssertRegionalLuxuryNoShortfallAfterFallbackOrRegen();
+		self:AssertRegionalLuxuryNoShortfallAfterFallbackOrRegen();
 	end
 
-	pcall(LekClearFeaturesOnSheep);
+	pcall(ClearFeaturesOnSheep);
 	do
-		local ok, err = pcall(function() self:LekRareResourceSpots(); end);
+		local ok, err = pcall(function() self:RareResourceSpots(); end);
 		if not ok then
-			LekMapgenDiagLogAppend("### PlaceResources_err stage=LekRareResourceSpots err=" .. tostring(err));
+			MapgenDiagLogAppend("### PlaceResources_err stage=RareResourceSpots err=" .. tostring(err));
 		end
 	end
 
@@ -25904,13 +25904,13 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 		local cleared = {};
 		for k = 0, Map.GetNumPlots() - 1 do
 			local p = Map.GetPlotByIndex(k);
-			if p and p:GetResourceType(-1) ~= -1 and LekPlotIsNaturalWonder(p) then
+			if p and p:GetResourceType(-1) ~= -1 and PlotIsNaturalWonder(p) then
 				local rt = p:GetResourceType(-1);
 				cleared[#cleared + 1] = p:GetX() .. "," .. p:GetY() .. ":" .. tostring(GameInfo.Resources[rt] and GameInfo.Resources[rt].Type or rt);
 				p:SetResourceType(-1);
 			end
 		end
-		LekLandStatsLog("### LekNWResourceSweep cleared=" .. #cleared .. " " .. table.concat(cleared, " "));
+		LandStatsLog("### NWResourceSweep cleared=" .. #cleared .. " " .. table.concat(cleared, " "));
 	end
 
 	do
@@ -25918,7 +25918,7 @@ function AssignStartingPlots:PlaceResourcesAndCityStates()
 		if not ok then
 			local msg = "### PrintFinalResourceTotalsToLog_err runId=" .. tostring(_lek_run_id or "na") .. " err=" .. tostring(err);
 			print(msg);
-			LekMapgenDiagLogAppend(msg);
+			MapgenDiagLogAppend(msg);
 		end
 	end
 end

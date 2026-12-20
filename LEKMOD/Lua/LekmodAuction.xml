@@ -17,7 +17,7 @@
 					</Box>
 				</Box>
 				<GridButton Style="BaseButton" Size="180,34" Anchor="L,C" ID="BidButton">
-					<Label Anchor="C,C" String="TXT_KEY_LEKMOD_AUCTION_BID_BUTTON" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow"/>
+					<Label Anchor="C,C" String="TXT_KEY_AUCTION_BID_BUTTON" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow"/>
 				</GridButton>
 			</Stack>
 			<Label Anchor="L,T" WrapWidth="500" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="Status"/>
@@ -29,7 +29,7 @@
 			<Box Style="MenuRightSideTreatment"/>
 			<Image Anchor="C,T" AnchorSide="I.O" Offset="0,-14" Size="256,64" Texture="Top512IconTrim.dds"/>
 			<Stack Anchor="C,T" Offset="0,44" Padding="16" StackGrowth="Bottom" ID="Content">
-				<Label Anchor="C,T" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_AUCTION_TITLE" ID="Title"/>
+				<Label Anchor="C,T" Font="TwCenMT24" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_AUCTION_TITLE" ID="Title"/>
 				<!-- scrolls when the auctions don't fit on the screen (LekmodAuction.lua sizes it) -->
 				<ScrollPanel Anchor="L,T" Size="540,400" Vertical="1" ID="AuctionScroll">
 					<Stack Anchor="L,T" Padding="20" StackGrowth="Bottom" ID="AuctionStack"/>

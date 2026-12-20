@@ -113,35 +113,35 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_pbGreatPeoples(NULL),
 	m_pbBuildings(NULL),
 	m_pbBuildingClassRequireds(NULL),
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 	m_iFoundCityPopulation(0),
 	m_iFoundCityExtraPlots(0),
 	m_pbFoundCityBuildingClasses(NULL),
 	m_pbFoundCityUnitClasses(NULL),
 #endif
-#ifdef LEKMOD_POLICY_ALTERNATE_TECH
+#ifdef POLICY_ALTERNATE_TECH
 	m_iPolicyAlternateTech(NO_TECH),
 #endif
-#ifdef LEKMOD_UPGRADE_ONLY_UNITS
-	m_bLekmodUpgradeOnly(false),
+#ifdef UPGRADE_ONLY_UNITS
+	m_bUpgradeOnly(false),
 #endif
-#ifdef LEKMOD_SPECS_2026_11_18
-	m_bLekmodAlsoBaseUnit(false),
+#ifdef SPECS_2026_11_18
+	m_bAlsoBaseUnit(false),
 #endif
-#ifdef LEKMOD_UNIT_FREE_EXPERIENCE
+#ifdef UNIT_FREE_EXPERIENCE
 	m_iLekmodFreeExperience(0),
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	m_iLekmodMinorConvertInfluence(0),
-	m_iLekmodBlessPromotion(NO_PROMOTION),
-	m_iLekmodBlessSpreadCost(0),
-	m_iLekmodGoldenAgeSpreadCost(0),
+#ifdef SPREAD_ABILITIES
+	m_iMinorConvertInfluence(0),
+	m_iBlessPromotion(NO_PROMOTION),
+	m_iBlessSpreadCost(0),
+	m_iGoldenAgeSpreadCost(0),
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_bLekmodNoExperience(false),
-	m_iLekmodDeathUnhappiness(0),
-	m_bLekmodRetireInCapital(false),
-	m_bLekmodCapitalOnly(false),
+#ifdef SPECS_2026_10_24
+	m_bNoExperience(false),
+	m_iDeathUnhappiness(0),
+	m_bRetireInCapital(false),
+	m_bCapitalOnly(false),
 #endif
 	m_piPrereqAndTechs(NULL),
 	m_piResourceQuantityRequirements(NULL),
@@ -149,8 +149,8 @@ CvUnitEntry::CvUnitEntry(void) :
 	m_piFlavorValue(NULL),
 	m_piUnitGroupRequired(NULL),
 	m_pbFreePromotions(NULL),
-#ifdef LEKMOD_SPECS_2026_10_23
-	m_pbLekmodBlockedPromotions(NULL),
+#ifdef SPECS_2026_10_23
+	m_pbBlockedPromotions(NULL),
 #endif
 	m_paszEarlyArtDefineTags(NULL),
 	m_paszLateArtDefineTags(NULL),
@@ -189,7 +189,7 @@ CvUnitEntry::~CvUnitEntry(void)
 	SAFE_DELETE_ARRAY(m_pbGreatPeoples);
 	SAFE_DELETE_ARRAY(m_pbBuildings);
 	SAFE_DELETE_ARRAY(m_pbBuildingClassRequireds);
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 	SAFE_DELETE_ARRAY(m_pbFoundCityBuildingClasses);
 	SAFE_DELETE_ARRAY(m_pbFoundCityUnitClasses);
 #endif
@@ -199,8 +199,8 @@ CvUnitEntry::~CvUnitEntry(void)
 	SAFE_DELETE_ARRAY(m_piFlavorValue);
 	SAFE_DELETE_ARRAY(m_piUnitGroupRequired);
 	SAFE_DELETE_ARRAY(m_pbFreePromotions);
-#ifdef LEKMOD_SPECS_2026_10_23
-	SAFE_DELETE_ARRAY(m_pbLekmodBlockedPromotions);
+#ifdef SPECS_2026_10_23
+	SAFE_DELETE_ARRAY(m_pbBlockedPromotions);
 #endif
 	SAFE_DELETE_ARRAY(m_paszEarlyArtDefineTags);
 	SAFE_DELETE_ARRAY(m_paszLateArtDefineTags);
@@ -285,7 +285,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_iSettlerCostModifier = kResults.GetInt("SettlerCostModifier");
 	m_iLocalPopChange = kResults.GetInt("LocalPopChange");
 #endif
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 	m_iFoundCityPopulation = kResults.GetInt("FoundCityPopulation");
 	m_iFoundCityExtraPlots = kResults.GetInt("FoundCityExtraPlots");
 #endif
@@ -347,30 +347,30 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 
 	szTextVal = kResults.GetText("PolicyType");
 	m_iPolicyType = GC.getInfoTypeForString(szTextVal, true);
-#ifdef LEKMOD_POLICY_ALTERNATE_TECH
+#ifdef POLICY_ALTERNATE_TECH
 	szTextVal = kResults.GetText("PolicyAlternateTech");
 	m_iPolicyAlternateTech = GC.getInfoTypeForString(szTextVal, true);
 #endif
-#ifdef LEKMOD_UPGRADE_ONLY_UNITS
-	m_bLekmodUpgradeOnly = kResults.GetBool("UpgradeOnly");
+#ifdef UPGRADE_ONLY_UNITS
+	m_bUpgradeOnly = kResults.GetBool("UpgradeOnly");
 #endif
-#ifdef LEKMOD_SPECS_2026_11_18
-	m_bLekmodAlsoBaseUnit = kResults.GetBool("LekmodAlsoBaseUnit");
+#ifdef SPECS_2026_11_18
+	m_bAlsoBaseUnit = kResults.GetBool("AlsoBaseUnit");
 #endif
-#ifdef LEKMOD_UNIT_FREE_EXPERIENCE
+#ifdef UNIT_FREE_EXPERIENCE
 	m_iLekmodFreeExperience = kResults.GetInt("FreeExperience");
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	m_iLekmodMinorConvertInfluence = kResults.GetInt("LekmodMinorConvertInfluence");
-	m_iLekmodBlessPromotion = GC.getInfoTypeForString(kResults.GetText("LekmodBlessPromotion"), true);
-	m_iLekmodBlessSpreadCost = kResults.GetInt("LekmodBlessSpreadCost");
-	m_iLekmodGoldenAgeSpreadCost = kResults.GetInt("LekmodGoldenAgeSpreadCost");
+#ifdef SPREAD_ABILITIES
+	m_iMinorConvertInfluence = kResults.GetInt("MinorConvertInfluence");
+	m_iBlessPromotion = GC.getInfoTypeForString(kResults.GetText("BlessPromotion"), true);
+	m_iBlessSpreadCost = kResults.GetInt("BlessSpreadCost");
+	m_iGoldenAgeSpreadCost = kResults.GetInt("GoldenAgeSpreadCost");
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_bLekmodNoExperience = kResults.GetBool("LekmodNoExperience");
-	m_iLekmodDeathUnhappiness = kResults.GetInt("LekmodDeathUnhappiness");
-	m_bLekmodRetireInCapital = kResults.GetBool("LekmodRetireInCapital");
-	m_bLekmodCapitalOnly = kResults.GetBool("LekmodCapitalOnly");
+#ifdef SPECS_2026_10_24
+	m_bNoExperience = kResults.GetBool("NoExperience");
+	m_iDeathUnhappiness = kResults.GetInt("DeathUnhappiness");
+	m_bRetireInCapital = kResults.GetBool("RetireInCapital");
+	m_bCapitalOnly = kResults.GetBool("CapitalOnly");
 #endif
 #if defined(MISC_CHANGES) // CvUnitClasses
 	szTextVal = kResults.GetText("PolicyBranchType");
@@ -429,23 +429,23 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 		pResults->Reset();
 	}
 	kUtility.PopulateArrayByExistence(m_pbFreePromotions, "UnitPromotions", "Unit_FreePromotions", "PromotionType", "UnitType", szUnitType);
-#ifdef LEKMOD_SPECS_2026_10_23
-	kUtility.PopulateArrayByExistence(m_pbLekmodBlockedPromotions, "UnitPromotions", "Unit_LekmodBlockedPromotions", "PromotionType", "UnitType", szUnitType);
+#ifdef SPECS_2026_10_23
+	kUtility.PopulateArrayByExistence(m_pbBlockedPromotions, "UnitPromotions", "Unit_BlockedPromotions", "PromotionType", "UnitType", szUnitType);
 #endif
-#ifdef LEKMOD_UNIT_IDEOLOGY_PROMOTIONS
+#ifdef UNIT_IDEOLOGY_PROMOTIONS
 	{
-		m_aLekmodIdeologyPromotions.clear();
-		std::string strKey("Unit_LekmodIdeologyPromotions");
+		m_aIdeologyPromotions.clear();
+		std::string strKey("Unit_IdeologyPromotions");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "SELECT PolicyBranchTypes.ID, UnitPromotions.ID FROM Unit_LekmodIdeologyPromotions "
+			pResults = kUtility.PrepareResults(strKey, "SELECT PolicyBranchTypes.ID, UnitPromotions.ID FROM Unit_IdeologyPromotions "
 				"INNER JOIN PolicyBranchTypes ON PolicyBranchTypes.Type = PolicyBranchType "
 				"INNER JOIN UnitPromotions ON UnitPromotions.Type = PromotionType WHERE UnitType = ?");
 		}
 		pResults->Bind(1, szUnitType);
 		while (pResults->Step())
-			m_aLekmodIdeologyPromotions.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
+			m_aIdeologyPromotions.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
 		pResults->Reset();
 	}
 #endif
@@ -459,7 +459,7 @@ bool CvUnitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	kUtility.PopulateArrayByExistence(m_pbGreatPeoples, "Specialists", "Unit_GreatPersons", "GreatPersonType", "UnitType", szUnitType);
 	kUtility.PopulateArrayByExistence(m_pbBuildings, "Buildings", "Unit_Buildings", "BuildingType", "UnitType", szUnitType);
 	kUtility.PopulateArrayByExistence(m_pbBuildingClassRequireds, "BuildingClasses", "Unit_BuildingClassRequireds", "BuildingClassType", "UnitType", szUnitType);
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 	kUtility.PopulateArrayByExistence(m_pbFoundCityBuildingClasses, "BuildingClasses", "Unit_FoundCityBuildingClasses", "BuildingClassType", "UnitType", szUnitType);
 	kUtility.PopulateArrayByExistence(m_pbFoundCityUnitClasses, "UnitClasses", "Unit_FoundCityUnitClasses", "UnitClassType", "UnitType", szUnitType);
 #endif
@@ -1120,7 +1120,7 @@ int CvUnitEntry::GetLocalPopChange() const
 }
 #endif
 
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 /// Extra population for a city founded by this unit
 int CvUnitEntry::GetFoundCityPopulation() const
 {
@@ -1146,75 +1146,75 @@ bool CvUnitEntry::IsFoundCityUnitClass(int i) const
 }
 #endif
 
-#ifdef LEKMOD_UPGRADE_ONLY_UNITS
+#ifdef UPGRADE_ONLY_UNITS
 /// Only reachable by upgrading: can't be trained or bought
-bool CvUnitEntry::IsLekmodUpgradeOnly() const
+bool CvUnitEntry::IsUpgradeOnly() const
 {
-	return m_bLekmodUpgradeOnly;
+	return m_bUpgradeOnly;
 }
 #endif
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 /// Its civ can also train the unit this unique unit replaces (Nabataea: Zabonah and Scout)
-bool CvUnitEntry::IsLekmodAlsoBaseUnit() const
+bool CvUnitEntry::IsAlsoBaseUnit() const
 {
-	return m_bLekmodAlsoBaseUnit;
+	return m_bAlsoBaseUnit;
 }
 #endif
-#ifdef LEKMOD_UNIT_IDEOLOGY_PROMOTIONS
+#ifdef UNIT_IDEOLOGY_PROMOTIONS
 /// Promotions by the owner's ideology, given when the unit is trained or bought (policy branch, promotion)
-const std::vector<std::pair<int, int> >& CvUnitEntry::GetLekmodIdeologyPromotions() const
+const std::vector<std::pair<int, int> >& CvUnitEntry::GetIdeologyPromotions() const
 {
-	return m_aLekmodIdeologyPromotions;
+	return m_aIdeologyPromotions;
 }
 #endif
-#ifdef LEKMOD_UNIT_FREE_EXPERIENCE
+#ifdef UNIT_FREE_EXPERIENCE
 /// XP when trained or bought in a city
 int CvUnitEntry::GetLekmodFreeExperience() const
 {
 	return m_iLekmodFreeExperience;
 }
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-int CvUnitEntry::GetLekmodMinorConvertInfluence() const
+#ifdef SPREAD_ABILITIES
+int CvUnitEntry::GetMinorConvertInfluence() const
 {
-	return m_iLekmodMinorConvertInfluence;
+	return m_iMinorConvertInfluence;
 }
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 /// Never gains experience (Carroccio)
-bool CvUnitEntry::IsLekmodNoExperience() const
+bool CvUnitEntry::IsNoExperience() const
 {
-	return m_bLekmodNoExperience;
+	return m_bNoExperience;
 }
 /// Permanent unhappiness for the owner when the unit dies, is deleted or gifted (not when retired)
-int CvUnitEntry::GetLekmodDeathUnhappiness() const
+int CvUnitEntry::GetDeathUnhappiness() const
 {
-	return m_iLekmodDeathUnhappiness;
+	return m_iDeathUnhappiness;
 }
 /// Can be retired (removed without the death unhappiness) in the capital
-bool CvUnitEntry::IsLekmodRetireInCapital() const
+bool CvUnitEntry::IsRetireInCapital() const
 {
-	return m_bLekmodRetireInCapital;
+	return m_bRetireInCapital;
 }
 /// Only the capital can train it
 bool CvUnitEntry::IsLekmodCapitalOnly() const
 {
-	return m_bLekmodCapitalOnly;
+	return m_bCapitalOnly;
 }
 #endif
-int CvUnitEntry::GetLekmodBlessPromotion() const
+int CvUnitEntry::GetBlessPromotion() const
 {
-	return m_iLekmodBlessPromotion;
+	return m_iBlessPromotion;
 }
-int CvUnitEntry::GetLekmodBlessSpreadCost() const
+int CvUnitEntry::GetBlessSpreadCost() const
 {
-	return m_iLekmodBlessSpreadCost;
+	return m_iBlessSpreadCost;
 }
-int CvUnitEntry::GetLekmodGoldenAgeSpreadCost() const
+int CvUnitEntry::GetGoldenAgeSpreadCost() const
 {
-	return m_iLekmodGoldenAgeSpreadCost;
+	return m_iGoldenAgeSpreadCost;
 }
 #endif
-#ifdef LEKMOD_POLICY_ALTERNATE_TECH
+#ifdef POLICY_ALTERNATE_TECH
 /// A tech that unlocks the unit without its PolicyType
 int CvUnitEntry::GetPolicyAlternateTech() const
 {
@@ -1446,13 +1446,13 @@ bool CvUnitEntry::GetFreePromotions(int i) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_pbFreePromotions ? m_pbFreePromotions[i] : false;
 }
-#ifdef LEKMOD_SPECS_2026_10_23
-/// Promotions this unit can never pick, although its unit combat could (Unit_LekmodBlockedPromotions)
-bool CvUnitEntry::IsLekmodBlockedPromotion(int i) const
+#ifdef SPECS_2026_10_23
+/// Promotions this unit can never pick, although its unit combat could (Unit_BlockedPromotions)
+bool CvUnitEntry::IsBlockedPromotion(int i) const
 {
 	CvAssertMsg(i < GC.getNumPromotionInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-	return m_pbLekmodBlockedPromotions ? m_pbLekmodBlockedPromotions[i] : false;
+	return m_pbBlockedPromotions ? m_pbBlockedPromotions[i] : false;
 }
 #endif
 

@@ -1,7 +1,7 @@
 ------------------------------------------------------------------------------
 -- Lekmap_PipelineFlowLog.lua
 -- Pipeline breadcrumb log (file only, no Lua.log). Gated by _lek_pipeline_flow_log = leaf master switch.
--- File: <Civ5 Logs dir>/LekmapPipelineFlow.log (see LekCiv5LogPath).
+-- File: <Civ5 Logs dir>/LekmapPipelineFlow.log (see Civ5LogPath).
 ------------------------------------------------------------------------------
 
 _lek_pipeline_flow_seq = 0;
@@ -13,7 +13,7 @@ end
 --   Windows: %USERPROFILE%/Documents/My Games/Sid Meier's Civilization 5/Logs/
 --   macOS:   ~/Library/Application Support/Sid Meier's Civilization 5/Logs/
 -- Documents redirected elsewhere (e.g. OneDrive) is not detected; the file is then simply not written.
-function LekCiv5LogPath(fileName)
+function Civ5LogPath(fileName)
 	if not (os and os.getenv) then
 		return nil;
 	end
@@ -34,8 +34,8 @@ end
 
 -- Append lines (string or list) to a Civ5 Logs file. Silently no-op when io is unavailable.
 -- overwrite = true truncates the file first (one-map-only logs).
-function LekAppendCiv5Log(fileName, lineOrLines, overwrite)
-	local path = LekCiv5LogPath(fileName);
+function AppendCiv5Log(fileName, lineOrLines, overwrite)
+	local path = Civ5LogPath(fileName);
 	if not path or not (io and io.open) then
 		return;
 	end
@@ -55,20 +55,20 @@ function LekAppendCiv5Log(fileName, lineOrLines, overwrite)
 	end);
 end
 
-function LekPipelineFlowLogPath()
-	return LekCiv5LogPath("LekmapPipelineFlow.log");
+function PipelineFlowLogPath()
+	return Civ5LogPath("LekmapPipelineFlow.log");
 end
 
 -- Truncate file so each map-script load / gen attempt starts clean.
-function LekPipelineFlowReset(tag)
+function PipelineFlowReset(tag)
 	if not _lek_pipeline_flow_log then
 		_lek_pipeline_flow_seq = 0;
 		return;
 	end
 	_lek_pipeline_flow_seq = 0;
-	local path = LekPipelineFlowLogPath();
+	local path = PipelineFlowLogPath();
 	local t = (os and os.clock) and os.clock() or 0;
-	local line = "### LekPipelineFlow RESET tag=" .. tostring(tag)
+	local line = "### PipelineFlow RESET tag=" .. tostring(tag)
 		.. " shape=" .. tostring(_lek_pangaea_land_shape or "na")
 		.. " t=" .. string.format("%.3f", t);
 	if not path or not io then
@@ -83,11 +83,11 @@ function LekPipelineFlowReset(tag)
 		end
 	end);
 	if not ok then
-		print("### LekPipelineFlow RESET write_fail " .. tostring(err));
+		print("### PipelineFlow RESET write_fail " .. tostring(err));
 	end
 end
 
-function LekPipelineFlow(stage, detail)
+function PipelineFlow(stage, detail)
 	if not _lek_pipeline_flow_log then
 		return;
 	end
@@ -102,7 +102,7 @@ function LekPipelineFlow(stage, detail)
 		.. " shape=" .. tostring(_lek_pangaea_land_shape or "na")
 		.. " stage=" .. tostring(stage)
 		.. det;
-	local path = LekPipelineFlowLogPath();
+	local path = PipelineFlowLogPath();
 	if not path or not io then
 		return;
 	end

@@ -157,7 +157,7 @@ public:
 #ifdef LEKMOD_NUKE_RESISTANCE
 	int GetNukeDamageFixed() const;
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 	int GetAttackVsEmbarkedMod() const;
 #endif
 	int GetMovesNearGeneralChange() const;
@@ -244,55 +244,55 @@ public:
 	const char* GetSound() const;
 	void SetSound(const char* szVal);
 
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	bool IsLekmodFightWellDamaged() const;
-	bool IsLekmodNoFortify() const;
-	int GetLekmodStrongerEnemyMod() const;
-	int GetLekmodAdjacentEnemiesMod() const;
-	int GetLekmodAdjacentEnemiesNeeded() const;
-	int GetLekmodMovesAfterKill() const;
-	int GetLekmodFarFromCityMod() const;
-	int GetLekmodFarFromCityDistance() const;
-	int GetLekmodAuraVsWoundedMod() const;
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-#ifdef LEKMOD_SPREAD_ABILITIES
-	int GetLekmodHealRateMod() const;
+	bool IsNoFortify() const;
+	int GetStrongerEnemyMod() const;
+	int GetAdjacentEnemiesMod() const;
+	int GetAdjacentEnemiesNeeded() const;
+	int GetMovesAfterKill() const;
+	int GetFarFromCityMod() const;
+	int GetFarFromCityDistance() const;
+	int GetAuraVsWoundedMod() const;
+#ifdef CIV_PROMOTION_EFFECTS_J
+#ifdef SPREAD_ABILITIES
+	int GetHealRateMod() const;
 #endif
-	int GetLekmodFlatMoveCostMod() const;
-	int GetLekmodCoastMoveCostMod() const;
-	int GetLekmodCoastAttackMod() const;
-	bool IsLekmodAlwaysHealFriendly() const;
+	int GetFlatMoveCostMod() const;
+	int GetCoastMoveCostMod() const;
+	int GetCoastAttackMod() const;
+	bool IsAlwaysHealFriendly() const;
 #ifdef LEKMOD_PORTUGAL
-	bool IsLekmodAdjacentAlwaysHeal() const;
-	int GetLekmodSameTileEmbarkedHeal() const;
+	bool IsAdjacentAlwaysHeal() const;
+	int GetSameTileEmbarkedHeal() const;
 #ifdef IDEOLOGY_REWORK_2026_12
 	int GetAdjacentLandUnitHeal() const;
 #endif
-	bool IsLekmodSameTileDisembark() const;
+	bool IsSameTileDisembark() const;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	bool IsLekmodExpandedZOC() const;
-	bool IsLekmodCiviliansToo() const;
+#ifdef POST_CHANGES
+	bool IsExpandedZOC() const;
+	bool IsCiviliansToo() const;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	int GetLekmodFarRangedDamageMod() const;
-	int GetLekmodFarRangedDistance() const;
-	int GetLekmodFriendlyAuraMod() const { return m_iLekmodFriendlyAuraMod; }
-	int GetLekmodFriendlyAuraRange() const { return m_iLekmodFriendlyAuraRange; }
-	int GetLekmodDeathHealHP() const { return m_iLekmodDeathHealHP; }
-	int GetLekmodDeathHealRange() const { return m_iLekmodDeathHealRange; }
+#ifdef SPECS_2026_10_24
+	int GetFarRangedDamageMod() const;
+	int GetFarRangedDistance() const;
+	int GetFriendlyAuraMod() const { return m_iFriendlyAuraMod; }
+	int GetFriendlyAuraRange() const { return m_iFriendlyAuraRange; }
+	int GetDeathHealHP() const { return m_iDeathHealHP; }
+	int GetDeathHealRange() const { return m_iDeathHealRange; }
 #endif
-	int GetLekmodAttackFullHPMod() const;
-	bool IsLekmodPostCombatOnSpawn() const;
+	int GetAttackFullHPMod() const;
+	bool IsPostCombatOnSpawn() const;
 #endif
-	bool HasLekmodCivEffect() const;
+	bool HasCivEffect() const;
 #endif
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 	int GetAdjacentRangedAttackMod() const;
 	bool IsNoAdjacentRangedAttack() const;
 	bool IsNoAttackFromCity() const;
 #endif
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	int GetUnitCombatAttackModifierPercent(int i) const;
 	int GetUnitCombatDefenseModifierPercent(int i) const;
 #endif
@@ -476,7 +476,7 @@ protected:
 #ifdef LEKMOD_NUKE_RESISTANCE
 	int m_iNukeDamageFixed;
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 	int m_iAttackVsEmbarkedMod;
 #endif
 	int m_iMovesNearGeneralChange;
@@ -578,54 +578,54 @@ protected:
 	int* m_piFeatureAttackPercent;
 	int* m_piFeatureDefensePercent;
 	int* m_piUnitCombatModifierPercent;
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	bool m_bLekmodFightWellDamaged;
-	bool m_bLekmodNoFortify;
-	int m_iLekmodStrongerEnemyMod;
-	int m_iLekmodAdjacentEnemiesMod;
-	int m_iLekmodAdjacentEnemiesNeeded;
-	int m_iLekmodMovesAfterKill;
-	int m_iLekmodFarFromCityMod;
-	int m_iLekmodFarFromCityDistance;
-	int m_iLekmodAuraVsWoundedMod;
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-#ifdef LEKMOD_SPREAD_ABILITIES
-	int m_iLekmodHealRateMod;
+	bool m_bNoFortify;
+	int m_iStrongerEnemyMod;
+	int m_iAdjacentEnemiesMod;
+	int m_iAdjacentEnemiesNeeded;
+	int m_iMovesAfterKill;
+	int m_iFarFromCityMod;
+	int m_iFarFromCityDistance;
+	int m_iAuraVsWoundedMod;
+#ifdef CIV_PROMOTION_EFFECTS_J
+#ifdef SPREAD_ABILITIES
+	int m_iHealRateMod;
 #endif
-	int m_iLekmodFlatMoveCostMod;
-	int m_iLekmodCoastMoveCostMod;
-	int m_iLekmodCoastAttackMod;
-	bool m_bLekmodAlwaysHealFriendly;
+	int m_iFlatMoveCostMod;
+	int m_iCoastMoveCostMod;
+	int m_iCoastAttackMod;
+	bool m_bAlwaysHealFriendly;
 #ifdef LEKMOD_PORTUGAL
-	bool m_bLekmodAdjacentAlwaysHeal;
-	int m_iLekmodSameTileEmbarkedHeal;
+	bool m_bAdjacentAlwaysHeal;
+	int m_iSameTileEmbarkedHeal;
 #ifdef IDEOLOGY_REWORK_2026_12
 	int m_iAdjacentLandUnitHeal;
 #endif
-	bool m_bLekmodSameTileDisembark;
+	bool m_bSameTileDisembark;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	bool m_bLekmodExpandedZOC;
-	bool m_bLekmodCiviliansToo;
+#ifdef POST_CHANGES
+	bool m_bExpandedZOC;
+	bool m_bCiviliansToo;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	int m_iLekmodFarRangedDamageMod;
-	int m_iLekmodFarRangedDistance;
-	int m_iLekmodFriendlyAuraMod;
-	int m_iLekmodFriendlyAuraRange;
-	int m_iLekmodDeathHealHP;
-	int m_iLekmodDeathHealRange;
+#ifdef SPECS_2026_10_24
+	int m_iFarRangedDamageMod;
+	int m_iFarRangedDistance;
+	int m_iFriendlyAuraMod;
+	int m_iFriendlyAuraRange;
+	int m_iDeathHealHP;
+	int m_iDeathHealRange;
 #endif
-	int m_iLekmodAttackFullHPMod;
-	bool m_bLekmodPostCombatOnSpawn;
+	int m_iAttackFullHPMod;
+	bool m_bPostCombatOnSpawn;
 #endif
 #endif
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 	int m_iAdjacentRangedAttackMod;
 	bool m_bNoAdjacentRangedAttack;
 	bool m_bNoAttackFromCity;
 #endif
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	int* m_piUnitCombatAttackModifierPercent;
 	int* m_piUnitCombatDefenseModifierPercent;
 #endif

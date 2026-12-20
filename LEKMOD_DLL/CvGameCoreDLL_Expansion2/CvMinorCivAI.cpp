@@ -235,9 +235,9 @@ int CvMinorCivQuest::GetInfluenceReward() const
 		iReward = 0;
 		break;
 	}
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
+#ifdef CS_QUESTS_OVER_TIME
 	if (m_eType == MINOR_CIV_QUEST_TRADE_ROUTE || m_eType == MINOR_CIV_QUEST_CONNECT_RESOURCE)
-		iReward = std::max(0, iReward - LEKMOD_CS_QUEST_OVER_TIME_TURNS * LEKMOD_CS_QUEST_OVER_TIME_PER_TURN);
+		iReward = std::max(0, iReward - CS_QUEST_OVER_TIME_TURNS * CS_QUEST_OVER_TIME_PER_TURN);
 #endif
 
 	return iReward;
@@ -1250,11 +1250,11 @@ bool CvMinorCivQuest::DoFinishQuest()
 
 
 	pMinor->GetMinorCivAI()->ChangeFriendshipWithMajor(m_eAssignedPlayer, GetInfluenceReward(), /*bFromQuest*/ true);
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
+#ifdef CS_QUESTS_OVER_TIME
 	if (m_eType == MINOR_CIV_QUEST_TRADE_ROUTE)
-		pMinor->GetMinorCivAI()->LekmodStartQuestOverTime(m_eAssignedPlayer, 0, -1);
+		pMinor->GetMinorCivAI()->StartQuestOverTime(m_eAssignedPlayer, 0, -1);
 	else if (m_eType == MINOR_CIV_QUEST_CONNECT_RESOURCE)
-		pMinor->GetMinorCivAI()->LekmodStartQuestOverTime(m_eAssignedPlayer, 1, GetPrimaryData());
+		pMinor->GetMinorCivAI()->StartQuestOverTime(m_eAssignedPlayer, 1, GetPrimaryData());
 #endif
 	
 	bool bNowFriends = pMinor->GetMinorCivAI()->IsFriends(m_eAssignedPlayer);
@@ -1676,19 +1676,19 @@ void CvMinorCivAI::Reset()
 	m_eUniqueUnit = NO_UNIT;
 
 	m_iTurnsSinceThreatenedByBarbarians = -1;
-#ifdef LEKMOD_POST_CHANGES
-	m_iLekmodImprovementRow = -2;
-	m_iLekmodImprovementNextTurn = 0;
-	m_iLekmodGreatWorkSold = 0;
+#ifdef POST_CHANGES
+	m_iImprovementRow = -2;
+	m_iImprovementNextTurn = 0;
+	m_iGreatWorkSold = 0;
 #endif
 	m_iGlobalQuestCountdown = -1;
 
 	m_eAlly = NO_PLAYER;
 	m_iTurnAllied = -1;
-#ifdef LEKMOD_POLICY_REWORK
-	m_iLekmodVisionTeam = -1;
-	m_iLekmodVisionPlot = -1;
-	m_iLekmodVisionRange = 0;
+#ifdef POLICY_REWORK
+	m_iVisionTeam = -1;
+	m_iVisionPlot = -1;
+	m_iVisionRange = 0;
 #endif
 	m_eMajorBoughtOutBy = NO_PLAYER;
 	m_bDisableNotifications = false;
@@ -1738,15 +1738,15 @@ void CvMinorCivAI::Reset()
 #ifdef CS_ALLYING_WAR_RESCTRICTION
 		m_aiMajorPriority[iI] = MAX_MAJOR_CIVS;
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 		m_aiTurnTributedWhilePledged[iI] = -1;
 #endif
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-		m_aiLekmodRouteQuestTurns[iI] = 0;
-		m_aiLekmodResourceQuestTurns[iI] = 0;
-		m_aiLekmodResourceQuestType[iI] = -1;
+#ifdef CS_QUESTS_OVER_TIME
+		m_aiRouteQuestTurns[iI] = 0;
+		m_aiResourceQuestTurns[iI] = 0;
+		m_aiResourceQuestType[iI] = -1;
 #endif
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 		m_aiWaryLevel[iI] = 0;
 		m_aiAlienatedLevel[iI] = 0;
 		m_aiWarDeclarationsByMajor[iI] = 0;
@@ -1812,10 +1812,10 @@ void CvMinorCivAI::Read(FDataStream& kStream)
 	kStream >> m_eAlly;
 
 	kStream >> m_iTurnAllied;
-#ifdef LEKMOD_POLICY_REWORK
-	kStream >> m_iLekmodVisionTeam;
-	kStream >> m_iLekmodVisionPlot;
-	kStream >> m_iLekmodVisionRange;
+#ifdef POLICY_REWORK
+	kStream >> m_iVisionTeam;
+	kStream >> m_iVisionPlot;
+	kStream >> m_iVisionRange;
 #endif
 
 	kStream >> m_eMajorBoughtOutBy;
@@ -1893,23 +1893,23 @@ void CvMinorCivAI::Read(FDataStream& kStream)
 #ifdef CS_ALLYING_WAR_RESCTRICTION
 	kStream >> m_aiMajorPriority;
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 	kStream >> m_aiTurnTributedWhilePledged;
 #endif
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	kStream >> m_aiWaryLevel;
 	kStream >> m_aiAlienatedLevel;
 	kStream >> m_aiWarDeclarationsByMajor;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	kStream >> m_iLekmodImprovementRow;
-	kStream >> m_iLekmodImprovementNextTurn;
-	kStream >> m_iLekmodGreatWorkSold;
+#ifdef POST_CHANGES
+	kStream >> m_iImprovementRow;
+	kStream >> m_iImprovementNextTurn;
+	kStream >> m_iGreatWorkSold;
 #endif
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-	kStream >> m_aiLekmodRouteQuestTurns;
-	kStream >> m_aiLekmodResourceQuestTurns;
-	kStream >> m_aiLekmodResourceQuestType;
+#ifdef CS_QUESTS_OVER_TIME
+	kStream >> m_aiRouteQuestTurns;
+	kStream >> m_aiResourceQuestTurns;
+	kStream >> m_aiResourceQuestType;
 #endif
 }
 
@@ -1930,10 +1930,10 @@ void CvMinorCivAI::Write(FDataStream& kStream) const
 
 	kStream << m_eAlly;
 	kStream << m_iTurnAllied;
-#ifdef LEKMOD_POLICY_REWORK
-	kStream << m_iLekmodVisionTeam;
-	kStream << m_iLekmodVisionPlot;
-	kStream << m_iLekmodVisionRange;
+#ifdef POLICY_REWORK
+	kStream << m_iVisionTeam;
+	kStream << m_iVisionPlot;
+	kStream << m_iVisionRange;
 #endif
 
 	kStream << m_eMajorBoughtOutBy; // Version 16
@@ -1992,23 +1992,23 @@ void CvMinorCivAI::Write(FDataStream& kStream) const
 #ifdef CS_ALLYING_WAR_RESCTRICTION
 	kStream << m_aiMajorPriority;
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 	kStream << m_aiTurnTributedWhilePledged;
 #endif
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	kStream << m_aiWaryLevel;
 	kStream << m_aiAlienatedLevel;
 	kStream << m_aiWarDeclarationsByMajor;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	kStream << m_iLekmodImprovementRow;
-	kStream << m_iLekmodImprovementNextTurn;
-	kStream << m_iLekmodGreatWorkSold;
+#ifdef POST_CHANGES
+	kStream << m_iImprovementRow;
+	kStream << m_iImprovementNextTurn;
+	kStream << m_iGreatWorkSold;
 #endif
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-	kStream << m_aiLekmodRouteQuestTurns;
-	kStream << m_aiLekmodResourceQuestTurns;
-	kStream << m_aiLekmodResourceQuestType;
+#ifdef CS_QUESTS_OVER_TIME
+	kStream << m_aiRouteQuestTurns;
+	kStream << m_aiResourceQuestTurns;
+	kStream << m_aiResourceQuestType;
 #endif
 }
 
@@ -2135,7 +2135,7 @@ void CvMinorCivAI::DoPickPersonality()
 	CvFlavorManager* pFlavorManager = m_pPlayer->GetFlavorManager();
 	int* pFlavors = pFlavorManager->GetAllPersonalityFlavors();
 
-#ifdef LEKMOD_NO_IRRATIONAL_CITY_STATES
+#ifdef NO_IRRATIONAL_CITY_STATES
 	// Irrational is not drawn any more: its only effect (more tribute quests) belongs to a quest that is switched off (user, 2026-10-28)
 	MinorCivPersonalityTypes eRandPersonality = (MinorCivPersonalityTypes) GC.getGame().getJonRandNum(MINOR_CIV_PERSONALITY_IRRATIONAL, "Minor Civ AI: Picking Personality for this Game (should happen only once per player)");
 #else
@@ -2515,15 +2515,15 @@ void CvMinorCivAI::DoTurn()
 	AI_PERF_FORMAT("AI-perf.csv", ("CvMinorCivAI::DoTurn, Turn %03d, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription()) );
 	if(GetPlayer()->isMinorCiv())
 	{
-#ifdef LEKMOD_POLICY_REWORK
-		LekmodUpdateAllyVision();
+#ifdef POLICY_REWORK
+		UpdateAllyVision();
 #endif
 		DoTurnStatus();
 
 		DoElection();
 		DoFriendship();
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-		LekmodDoQuestsOverTime();
+#ifdef CS_QUESTS_OVER_TIME
+		DoQuestsOverTime();
 #endif
 #if defined(LEKMOD_MERCHANT_BUYOUT_NOT_NOANNEXING)
 		PlayerTypes eAlly = GetAlly();
@@ -2542,24 +2542,24 @@ void CvMinorCivAI::DoTurn()
 #endif
 
 		DoIntrusion();
-#ifdef LEKMOD_POST_CHANGES
-		LekmodDoBuildImprovements();
+#ifdef POST_CHANGES
+		DoBuildImprovements();
 #endif
 	}
 }
 
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 namespace
 {
-struct LekmodCSImprovementRow
+struct CSImprovementRow
 {
 	int iTrait, iImprovement, iEra, iMax, iMinMountains;
 	bool bNextToCity;
 };
-/// Lekmod_MinorCivImprovements: improvements a City-State of a type may build (POST list, user 2026-10-11)
-const std::vector<LekmodCSImprovementRow>& LekmodCSImprovementRows()
+/// _MinorCivImprovements: improvements a City-State of a type may build (POST list, user 2026-10-11)
+const std::vector<CSImprovementRow>& CSImprovementRows()
 {
-	static std::vector<LekmodCSImprovementRow> s_aRows;
+	static std::vector<CSImprovementRow> s_aRows;
 	static bool s_bInit = false;
 	if (!s_bInit)
 	{
@@ -2567,11 +2567,11 @@ const std::vector<LekmodCSImprovementRow>& LekmodCSImprovementRows()
 		static const char* aszTraits[NUM_MINOR_CIV_TRAIT_TYPES] = { "MINOR_CIV_TRAIT_CULTURED", "MINOR_CIV_TRAIT_MILITARISTIC", "MINOR_CIV_TRAIT_MARITIME", "MINOR_CIV_TRAIT_MERCANTILE", "MINOR_CIV_TRAIT_RELIGIOUS", "MINOR_CIV_TRAIT_SCIENTIFIC" };
 		Database::Connection* db = GC.GetGameDatabase();
 		Database::Results kResults;
-		if (db != NULL && db->Execute(kResults, "SELECT Lekmod_MinorCivImprovements.MinorCivTrait, Lekmod_MinorCivImprovements.ImprovementType, Lekmod_MinorCivImprovements.EraType, Lekmod_MinorCivImprovements.MaxCount, Lekmod_MinorCivImprovements.MinMountainsWithin2, Lekmod_MinorCivImprovements.NextToCity FROM Lekmod_MinorCivImprovements ORDER BY Lekmod_MinorCivImprovements.rowid"))
+		if (db != NULL && db->Execute(kResults, "SELECT _MinorCivImprovements.MinorCivTrait, _MinorCivImprovements.ImprovementType, _MinorCivImprovements.EraType, _MinorCivImprovements.MaxCount, _MinorCivImprovements.MinMountainsWithin2, _MinorCivImprovements.NextToCity FROM _MinorCivImprovements ORDER BY _MinorCivImprovements.rowid"))
 		{
 			while (kResults.Step())
 			{
-				LekmodCSImprovementRow kRow;
+				CSImprovementRow kRow;
 				kRow.iTrait = -1;
 				const char* szTrait = kResults.GetText(0);
 				for (int iTrait = 0; iTrait < NUM_MINOR_CIV_TRAIT_TYPES; iTrait++)
@@ -2590,7 +2590,7 @@ const std::vector<LekmodCSImprovementRow>& LekmodCSImprovementRows()
 	}
 	return s_aRows;
 }
-int LekmodCSMountainsWithin2(const CvPlot* pPlot)
+int CSMountainsWithin2(const CvPlot* pPlot)
 {
 	int iMountains = 0;
 	for (int iDX = -2; iDX <= 2; iDX++)
@@ -2605,19 +2605,19 @@ int LekmodCSMountainsWithin2(const CvPlot* pPlot)
 }
 
 /// Cultured City-State great work for sale (POST 2026-10-11): 150 Gold per era of the buyer (Ancient = 1, so Medieval = 450; 200 until 2026-12-18)
-int CvMinorCivAI::LekmodGetGreatWorkPrice(PlayerTypes eMajor) const
+int CvMinorCivAI::GetGreatWorkPrice(PlayerTypes eMajor) const
 {
 	if (eMajor == NO_PLAYER)
 		return 0;
-	return LEKMOD_CS_GREAT_WORK_GOLD_PER_ERA * ((int)GET_PLAYER(eMajor).GetCurrentEra() + 1);
+	return CS_GREAT_WORK_GOLD_PER_ERA * ((int)GET_PLAYER(eMajor).GetCurrentEra() + 1);
 }
 /// -1 not offered (not Cultured), 0 can buy, 1 before the Medieval Era, 2 no free Great Work slot, 3 not enough Gold, 4 already sold, 5 at war,
 /// 6 the City-State's city is damaged (user, 2026-12-18: no buying it out from under an attack)
-int CvMinorCivAI::LekmodGetGreatWorkBuyState(PlayerTypes eMajor) const
+int CvMinorCivAI::GetGreatWorkBuyState(PlayerTypes eMajor) const
 {
 	if (GetTrait() != MINOR_CIV_TRAIT_CULTURED || eMajor == NO_PLAYER || eMajor >= MAX_MAJOR_CIVS)
 		return -1;
-	if (m_iLekmodGreatWorkSold != 0)
+	if (m_iGreatWorkSold != 0)
 		return 4;
 	CvPlayer& kMajor = GET_PLAYER(eMajor);
 	if (GET_TEAM(kMajor.getTeam()).isAtWar(m_pPlayer->getTeam()))
@@ -2633,85 +2633,85 @@ int CvMinorCivAI::LekmodGetGreatWorkBuyState(PlayerTypes eMajor) const
 		&& kMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_LITERATURE()) <= 0
 		&& kMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_MUSIC()) <= 0)
 		return 2;
-	if (kMajor.GetTreasury()->GetGold() < LekmodGetGreatWorkPrice(eMajor))
+	if (kMajor.GetTreasury()->GetGold() < GetGreatWorkPrice(eMajor))
 		return 3;
 	return 0;
 }
 /// Buy the City-State's great work: it goes into the buyer's slot closest to the City-State (like the one from capturing it)
-void CvMinorCivAI::LekmodDoBuyGreatWork(PlayerTypes eMajor)
+void CvMinorCivAI::DoBuyGreatWork(PlayerTypes eMajor)
 {
-	if (LekmodGetGreatWorkBuyState(eMajor) != 0)
+	if (GetGreatWorkBuyState(eMajor) != 0)
 		return;
 	CvCity* pCapital = GetPlayer()->getCapitalCity();
 	if (pCapital == NULL)
 		return;
 	CvPlayer& kMajor = GET_PLAYER(eMajor);
-	kMajor.GetTreasury()->ChangeGold(-LekmodGetGreatWorkPrice(eMajor));
+	kMajor.GetTreasury()->ChangeGold(-GetGreatWorkPrice(eMajor));
 	kMajor.DoGreatWorkFromCityConquer(pCapital);
-	m_iLekmodGreatWorkSold = 1;
+	m_iGreatWorkSold = 1;
 }
-bool CvMinorCivAI::LekmodIsGreatWorkSold() const
+bool CvMinorCivAI::IsGreatWorkSold() const
 {
-	return m_iLekmodGreatWorkSold != 0;
+	return m_iGreatWorkSold != 0;
 }
-void CvMinorCivAI::LekmodSetGreatWorkSold()
+void CvMinorCivAI::SetGreatWorkSold()
 {
-	m_iLekmodGreatWorkSold = 1;
+	m_iGreatWorkSold = 1;
 }
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-/// A completed trade route (slot 0) or resource (slot 1) quest pays LEKMOD_CS_QUEST_OVER_TIME_PER_TURN Influence per turn for
-/// LEKMOD_CS_QUEST_OVER_TIME_TURNS turns; a new completion of the same quest starts the count again
-void CvMinorCivAI::LekmodStartQuestOverTime(PlayerTypes eMajor, int iSlot, int iResource)
+#ifdef CS_QUESTS_OVER_TIME
+/// A completed trade route (slot 0) or resource (slot 1) quest pays CS_QUEST_OVER_TIME_PER_TURN Influence per turn for
+/// CS_QUEST_OVER_TIME_TURNS turns; a new completion of the same quest starts the count again
+void CvMinorCivAI::StartQuestOverTime(PlayerTypes eMajor, int iSlot, int iResource)
 {
 	if (eMajor < 0 || eMajor >= MAX_MAJOR_CIVS)
 		return;
 	if (iSlot == 0)
-		m_aiLekmodRouteQuestTurns[eMajor] = LEKMOD_CS_QUEST_OVER_TIME_TURNS;
+		m_aiRouteQuestTurns[eMajor] = CS_QUEST_OVER_TIME_TURNS;
 	else
 	{
-		m_aiLekmodResourceQuestTurns[eMajor] = LEKMOD_CS_QUEST_OVER_TIME_TURNS;
-		m_aiLekmodResourceQuestType[eMajor] = iResource;
+		m_aiResourceQuestTurns[eMajor] = CS_QUEST_OVER_TIME_TURNS;
+		m_aiResourceQuestType[eMajor] = iResource;
 	}
 }
-int CvMinorCivAI::LekmodGetQuestOverTimeTurns(PlayerTypes eMajor, int iSlot) const
+int CvMinorCivAI::GetQuestOverTimeTurns(PlayerTypes eMajor, int iSlot) const
 {
 	if (eMajor < 0 || eMajor >= MAX_MAJOR_CIVS)
 		return 0;
-	return iSlot == 0 ? m_aiLekmodRouteQuestTurns[eMajor] : m_aiLekmodResourceQuestTurns[eMajor];
+	return iSlot == 0 ? m_aiRouteQuestTurns[eMajor] : m_aiResourceQuestTurns[eMajor];
 }
 /// Pays this turn: turns left, no war, and the trade route to us exists / the resource is still connected
-bool CvMinorCivAI::LekmodIsQuestOverTimePaying(PlayerTypes eMajor, int iSlot)
+bool CvMinorCivAI::IsQuestOverTimePaying(PlayerTypes eMajor, int iSlot)
 {
-	if (LekmodGetQuestOverTimeTurns(eMajor, iSlot) <= 0 || IsAtWarWithPlayersTeam(eMajor))
+	if (GetQuestOverTimeTurns(eMajor, iSlot) <= 0 || IsAtWarWithPlayersTeam(eMajor))
 		return false;
 	if (iSlot == 0)
 		return GC.getGame().GetGameTrade()->IsPlayerConnectedToPlayer(GetPlayer()->GetID(), eMajor);
-	const ResourceTypes eResource = (ResourceTypes)m_aiLekmodResourceQuestType[eMajor];
+	const ResourceTypes eResource = (ResourceTypes)m_aiResourceQuestType[eMajor];
 	return eResource != NO_RESOURCE && GET_PLAYER(eMajor).getNumResourceTotal(eResource, /*bIncludeImport*/ true) > 0;
 }
 /// Influence x100 this turn from both, with the quest Influence modifiers (policies)
-int CvMinorCivAI::LekmodGetQuestOverTimeTimes100(PlayerTypes eMajor)
+int CvMinorCivAI::GetQuestOverTimeTimes100(PlayerTypes eMajor)
 {
 	int iTotal = 0;
 	for (int iSlot = 0; iSlot < 2; iSlot++)
-		if (LekmodIsQuestOverTimePaying(eMajor, iSlot))
-			iTotal += 100 * LEKMOD_CS_QUEST_OVER_TIME_PER_TURN;
+		if (IsQuestOverTimePaying(eMajor, iSlot))
+			iTotal += 100 * CS_QUEST_OVER_TIME_PER_TURN;
 	if (iTotal > 0 && GET_PLAYER(eMajor).getMinorQuestFriendshipMod() != 0)
 		iTotal = iTotal * (100 + GET_PLAYER(eMajor).getMinorQuestFriendshipMod()) / 100;
 	return iTotal;
 }
 /// After DoFriendship paid this turn: count down; the bonus ends as soon as the route or resource is gone
-void CvMinorCivAI::LekmodDoQuestsOverTime()
+void CvMinorCivAI::DoQuestsOverTime()
 {
 	for (int iMajor = 0; iMajor < MAX_MAJOR_CIVS; iMajor++)
 	{
 		const PlayerTypes eMajor = (PlayerTypes)iMajor;
 		for (int iSlot = 0; iSlot < 2; iSlot++)
 		{
-			int& iTurns = iSlot == 0 ? m_aiLekmodRouteQuestTurns[iMajor] : m_aiLekmodResourceQuestTurns[iMajor];
+			int& iTurns = iSlot == 0 ? m_aiRouteQuestTurns[iMajor] : m_aiResourceQuestTurns[iMajor];
 			if (iTurns <= 0)
 				continue;
-			if (GET_PLAYER(eMajor).isAlive() && LekmodIsQuestOverTimePaying(eMajor, iSlot))
+			if (GET_PLAYER(eMajor).isAlive() && IsQuestOverTimePaying(eMajor, iSlot))
 				iTurns--;
 			else
 				iTurns = 0;
@@ -2719,29 +2719,29 @@ void CvMinorCivAI::LekmodDoQuestsOverTime()
 	}
 }
 #endif
-/// A City-State may build one improvement type of its kind: rolled once (LEKMOD_CS_IMPROVEMENT_CHANCE %), then from the row's era
-/// it places one on a fitting tile inside its borders with LEKMOD_CS_IMPROVEMENT_TURN_CHANCE % each turn, up to the row's maximum
-void CvMinorCivAI::LekmodDoBuildImprovements()
+/// A City-State may build one improvement type of its kind: rolled once (CS_IMPROVEMENT_CHANCE %), then from the row's era
+/// it places one on a fitting tile inside its borders with CS_IMPROVEMENT_TURN_CHANCE % each turn, up to the row's maximum
+void CvMinorCivAI::DoBuildImprovements()
 {
-	const std::vector<LekmodCSImprovementRow>& aRows = LekmodCSImprovementRows();
+	const std::vector<CSImprovementRow>& aRows = CSImprovementRows();
 	CvCity* pCapital = GetPlayer()->getCapitalCity();
 	if (pCapital == NULL)
 		return;
-	if (m_iLekmodImprovementRow == -2)
+	if (m_iImprovementRow == -2)
 	{
-		m_iLekmodImprovementRow = -1;
+		m_iImprovementRow = -1;
 		std::vector<int> aiCandidates;
 		// a type that needs mountains is only assigned with a mountain within 2 tiles of the city
-		const int iCityMountains = LekmodCSMountainsWithin2(pCapital->plot());
+		const int iCityMountains = CSMountainsWithin2(pCapital->plot());
 		for (uint i = 0; i < aRows.size(); i++)
 			if (aRows[i].iTrait == (int)GetTrait() && (aRows[i].iMinMountains <= 0 || iCityMountains > 0))
 				aiCandidates.push_back((int)i);
-		if (!aiCandidates.empty() && GC.getGame().getJonRandNum(100, "Lekmod: City-State improvement chance") < LEKMOD_CS_IMPROVEMENT_CHANCE)
-			m_iLekmodImprovementRow = aiCandidates[GC.getGame().getJonRandNum((int)aiCandidates.size(), "Lekmod: City-State improvement pick")];
+		if (!aiCandidates.empty() && GC.getGame().getJonRandNum(100, "Lekmod: City-State improvement chance") < CS_IMPROVEMENT_CHANCE)
+			m_iImprovementRow = aiCandidates[GC.getGame().getJonRandNum((int)aiCandidates.size(), "Lekmod: City-State improvement pick")];
 	}
-	if (m_iLekmodImprovementRow < 0 || m_iLekmodImprovementRow >= (int)aRows.size())
+	if (m_iImprovementRow < 0 || m_iImprovementRow >= (int)aRows.size())
 		return;
-	const LekmodCSImprovementRow& kRow = aRows[m_iLekmodImprovementRow];
+	const CSImprovementRow& kRow = aRows[m_iImprovementRow];
 	if (kRow.iEra != -1 && GetPlayer()->GetCurrentEra() < kRow.iEra)
 		return;
 	const ImprovementTypes eImprovement = (ImprovementTypes)kRow.iImprovement;
@@ -2766,7 +2766,7 @@ void CvMinorCivAI::LekmodDoBuildImprovements()
 			continue;
 		if (!pPlot->canHaveImprovement(eImprovement, GetPlayer()->getTeam()))
 			continue;
-		if (kRow.iMinMountains > 0 && LekmodCSMountainsWithin2(pPlot) < kRow.iMinMountains)
+		if (kRow.iMinMountains > 0 && CSMountainsWithin2(pPlot) < kRow.iMinMountains)
 			continue;
 		// prefer tiles without a resource, close to the city
 		const int iScore = (pPlot->getResourceType() == NO_RESOURCE ? 100 : 0) - iDistance * 10;
@@ -2778,7 +2778,7 @@ void CvMinorCivAI::LekmodDoBuildImprovements()
 	}
 	if (iCount >= kRow.iMax || pBest == NULL)
 		return;
-	if (GC.getGame().getJonRandNum(100, "Lekmod: City-State improvement this turn") >= LEKMOD_CS_IMPROVEMENT_TURN_CHANCE)
+	if (GC.getGame().getJonRandNum(100, "Lekmod: City-State improvement this turn") >= CS_IMPROVEMENT_TURN_CHANCE)
 		return;
 	pBest->setImprovementType(eImprovement, GetPlayer()->GetID());
 }
@@ -2948,14 +2948,14 @@ void CvMinorCivAI::DoFirstContactWithMajor(TeamTypes eTeam, bool bSuppressMessag
 			if(GET_PLAYER(ePlayer).getTeam() == eTeam)
 			{
 				// Gold gift
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 				// trait: extra Gold for meeting a City-State (Mexico), only when there is a gift at all
-				const int iPlayerGoldGift = iGoldGift > 0 ? iGoldGift + GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitInt(LTI_MEET_MINOR_GOLD) : iGoldGift;
+				const int iPlayerGoldGift = iGoldGift > 0 ? iGoldGift + GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitInt(LTI_MEET_MINOR_GOLD) : iGoldGift;
 #else
 				const int iPlayerGoldGift = iGoldGift;
 #endif
 				GET_PLAYER(ePlayer).GetTreasury()->ChangeGold(iPlayerGoldGift);
-#ifdef LEKMOD_SPECS_2026_10_27
+#ifdef SPECS_2026_10_27
 				// floating "+N Gold" over the City-State for the player who met it
 				if (iPlayerGoldGift > 0 && ePlayer == GC.getGame().getActivePlayer())
 				{
@@ -2964,7 +2964,7 @@ void CvMinorCivAI::DoFirstContactWithMajor(TeamTypes eTeam, bool bSuppressMessag
 					{
 						char text[256] = {0};
 						sprintf_s(text, "[COLOR_YELLOW]+%d[ENDCOLOR][ICON_GOLD]", iPlayerGoldGift);
-						GC.GetEngineUserInterface()->AddPopupText(pLekmodMinorCapital->getX(), pLekmodMinorCapital->getY(), text, GC.getPOST_COMBAT_TEXT_DELAY() * LEKMOD_KILL_YIELD_TEXT_DELAY_PCT / 100.0f);
+						GC.GetEngineUserInterface()->AddPopupText(pLekmodMinorCapital->getX(), pLekmodMinorCapital->getY(), text, GC.getPOST_COMBAT_TEXT_DELAY() * KILL_YIELD_TEXT_DELAY_PCT / 100.0f);
 					}
 				}
 #endif
@@ -3703,7 +3703,7 @@ void CvMinorCivAI::DoTurnQuests()
 			{
 				if(!IsAtWarWithPlayersTeam(ePlayer))
 				{
-#ifdef LEKMOD_PERSONAL_QUEST_RECYCLE
+#ifdef PERSONAL_QUEST_RECYCLE
 					DoRecyclePersonalQuestsForPlayer(ePlayer);
 #endif
 					DoTestStartPersonalQuest(ePlayer);
@@ -3869,7 +3869,7 @@ bool CvMinorCivAI::DoStartRandomPersonalQuest(PlayerTypes ePlayer)
 	return true;
 }
 
-#ifdef LEKMOD_PERSONAL_QUEST_RECYCLE
+#ifdef PERSONAL_QUEST_RECYCLE
 /// Personal quests that stay open for MINOR_CIV_PERSONAL_QUEST_RECYCLE_TURNS are withdrawn and immediately replaced by a new one
 void CvMinorCivAI::DoRecyclePersonalQuestsForPlayer(PlayerTypes ePlayer)
 {
@@ -5682,7 +5682,7 @@ ResourceTypes CvMinorCivAI::GetNearbyResourceForQuest(PlayerTypes ePlayer)
 			{
 				continue;
 			}
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 			// No strategic resource quests: City-States only ask for luxuries (user, POST list)
 			if(pkResourceInfo->getResourceUsage() == RESOURCEUSAGE_STRATEGIC)
 			{
@@ -6355,7 +6355,7 @@ void CvMinorCivAI::DoFriendship()
 				// Friendship amount doesn't change, but ally state could have (ex. current ally decays below our level)
 				DoFriendshipChangeEffects(ePlayer, iOldFriendship, iNewFriendship);
 			}
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 			DoPledgerInfluenceTicks(ePlayer);
 #endif
 
@@ -6405,12 +6405,12 @@ void CvMinorCivAI::DoFriendship()
 /// How much does friendship drop per turn with ePlayer?
 /// Note that this does not pay attention to whether ePlayer is at war
 /// with this minor, in which case there is no friendship change per turn.
-#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+#ifdef CS_INFLUENCE_BREAKDOWN
 #define LEKMOD_LIP(kind, value, extra) if (pParts && (value) != 0) { pParts->push_back(kind); pParts->push_back(value); pParts->push_back(extra); }
 #else
 #define LEKMOD_LIP(kind, value, extra)
 #endif
-#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+#ifdef CS_INFLUENCE_BREAKDOWN
 int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer, std::vector<int>* pParts)
 #else
 int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
@@ -6486,7 +6486,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 #ifdef LEKMOD_MINOR_CIV_PERSONALITIES
 		if(pkPersonalityInfo && pkPersonalityInfo->GetFriendshipDropPerTurn() != 0)
 			iChangeThisTurn += pkPersonalityInfo->GetFriendshipDropPerTurn();
-#ifndef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifndef CS_WAR_DECLARATION_PENALTIES
 		else if(GET_TEAM(kPlayer.getTeam()).IsMinorCivAggressor())
 			iChangeThisTurn += /*-200*/ GC.getMINOR_FRIENDSHIP_DROP_PER_TURN_AGGRESSOR();
 #endif
@@ -6496,7 +6496,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		// Hostile Minors have Friendship decay quicker
 		if(GetPersonality() == MINOR_CIV_PERSONALITY_HOSTILE)
 			iChangeThisTurn += /*-150*/ GC.getMINOR_FRIENDSHIP_DROP_PER_TURN_HOSTILE();
-#ifndef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifndef CS_WAR_DECLARATION_PENALTIES
 		// Aggressor!
 		else if(GET_TEAM(kPlayer.getTeam()).IsMinorCivAggressor())
 			iChangeThisTurn += /*-200*/ GC.getMINOR_FRIENDSHIP_DROP_PER_TURN_AGGRESSOR();
@@ -6529,7 +6529,7 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 			iDecayMod /= 100;
 		}
 #endif
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 		// Alienated: faster decay after war declarations
 		iDecayMod *= 100 + GetAlienatedLevel(ePlayer) * /*50*/ GC.getMINOR_ALIENATED_DECAY_PER_LEVEL();
 		iDecayMod /= 100;
@@ -6554,16 +6554,16 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 		iRecoveryMod += iBeliefRecoveryMod;
 		LEKMOD_LIP(LIP_MOD_BELIEF, iBeliefRecoveryMod, 0);
 #endif
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		// our diplomat here: recovery below the resting point +50% per level
 		if (GetPlayer()->getCapitalCity() != NULL)
 		{
-			const int iLekDiplomatLevel = kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(GetPlayer()->getCapitalCity());
+			const int iLekDiplomatLevel = kPlayer.GetEspionage()->GetDiplomatLevelIn(GetPlayer()->getCapitalCity());
 			iRecoveryMod += 50 * iLekDiplomatLevel;
 			LEKMOD_LIP(LIP_MOD_DIPLOMAT, 50 * iLekDiplomatLevel, iLekDiplomatLevel);
 		}
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 		// An active pledge speeds up recovery towards the anchor
 		if (IsProtectedByMajor(ePlayer))
 		{
@@ -6591,18 +6591,18 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 	if (GET_TEAM(kPlayer.getTeam()).isHasMet(GetPlayer()->getTeam()))
 	{
 		int iShift = 0;
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		CvCity* pLekmodCapital = GetPlayer()->getCapitalCity();
 		if (pLekmodCapital != NULL)
 		{
 			// our diplomat: +0.33 per level; every other civ's spy here: -0.2 per level (unnamed)
-			iShift += 33 * kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(pLekmodCapital);
-			LEKMOD_LIP(LIP_SHIFT_DIPLOMAT, 33 * kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(pLekmodCapital), kPlayer.GetEspionage()->LekmodGetDiplomatLevelIn(pLekmodCapital));
+			iShift += 33 * kPlayer.GetEspionage()->GetDiplomatLevelIn(pLekmodCapital);
+			LEKMOD_LIP(LIP_SHIFT_DIPLOMAT, 33 * kPlayer.GetEspionage()->GetDiplomatLevelIn(pLekmodCapital), kPlayer.GetEspionage()->GetDiplomatLevelIn(pLekmodCapital));
 			int iLekSpies = 0;
 			for (int iOther = 0; iOther < MAX_MAJOR_CIVS; iOther++)
 			{
 				if ((PlayerTypes)iOther != ePlayer && GET_PLAYER((PlayerTypes)iOther).isAlive())
-					iLekSpies -= 20 * GET_PLAYER((PlayerTypes)iOther).GetEspionage()->LekmodGetSpyLevelIn(pLekmodCapital);
+					iLekSpies -= 20 * GET_PLAYER((PlayerTypes)iOther).GetEspionage()->GetSpyLevelIn(pLekmodCapital);
 			}
 			iShift += iLekSpies;
 			LEKMOD_LIP(LIP_SHIFT_SPIES, iLekSpies, 0);
@@ -6635,9 +6635,9 @@ int CvMinorCivAI::GetFriendshipChangePerTurnTimes100(PlayerTypes ePlayer)
 	iChangeThisTurn *= GC.getGame().getGameSpeedInfo().getGoldGiftMod();
 	iChangeThisTurn /= 100;
 	LEKMOD_LIP(LIP_GAME_SPEED, GC.getGame().getGameSpeedInfo().getGoldGiftMod(), 0);
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-	iChangeThisTurn += LekmodGetQuestOverTimeTimes100(ePlayer);
-	LEKMOD_LIP(LIP_QUESTS, LekmodGetQuestOverTimeTimes100(ePlayer), 0);
+#ifdef CS_QUESTS_OVER_TIME
+	iChangeThisTurn += GetQuestOverTimeTimes100(ePlayer);
+	LEKMOD_LIP(LIP_QUESTS, GetQuestOverTimeTimes100(ePlayer), 0);
 #endif
 
 	return iChangeThisTurn;
@@ -6652,9 +6652,9 @@ int CvMinorCivAI::GetEffectiveFriendshipWithMajorTimes100(PlayerTypes ePlayer)
 	CvAssertMsg(ePlayer < MAX_MAJOR_CIVS, "ePlayer is expected to be within maximum bounds (invalid Index)");
 	if(ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS) return 0; // as defined during Reset()
 
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	// Cambridge's investment: the winner counts as having more Influence than anyone else (at least the ally threshold) until the payout
-	if (GC.getGame().LekmodCambridgeAlly(GetPlayer()->GetID()) == ePlayer && !IsAtWarWithPlayersTeam(ePlayer))
+	if (GC.getGame().CambridgeAlly(GetPlayer()->GetID()) == ePlayer && !IsAtWarWithPlayersTeam(ePlayer))
 	{
 		int iHighest = GetAlliesThreshold() * 100;
 		for (int iMajor = 0; iMajor < MAX_MAJOR_CIVS; iMajor++)
@@ -6795,7 +6795,7 @@ int CvMinorCivAI::GetFriendshipAnchorWithMajor(PlayerTypes eMajor)
 		iAnchor += GC.getMINOR_FRIENDSHIP_ANCHOR_MOD_PROTECTED();
 	}
 
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	// Wary: lower resting point after war declarations
 	iAnchor -= GetWaryLevel(eMajor) * /*10*/ GC.getMINOR_WARY_ANCHOR_PER_LEVEL();
 #else
@@ -6809,9 +6809,9 @@ int CvMinorCivAI::GetFriendshipAnchorWithMajor(PlayerTypes eMajor)
 	// Social Policies
 	iAnchor += pMajor->GetMinorFriendshipAnchorMod();
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// trait: extra resting point with the closest City-State the major is at peace with (Siam)
-	if (pMajor->GetPlayerTraits()->GetLekmodClosestMinorAnchor() != 0 && pMajor->getCapitalCity() != NULL && GetPlayer()->getCapitalCity() != NULL
+	if (pMajor->GetPlayerTraits()->GetClosestMinorAnchor() != 0 && pMajor->getCapitalCity() != NULL && GetPlayer()->getCapitalCity() != NULL
 		&& !GET_TEAM(pMajor->getTeam()).isAtWar(GetPlayer()->getTeam()))
 	{
 		CvCity* pMajorCapital = pMajor->getCapitalCity();
@@ -6829,16 +6829,16 @@ int CvMinorCivAI::GetFriendshipAnchorWithMajor(PlayerTypes eMajor)
 				bClosest = false;
 		}
 		if (bClosest)
-			iAnchor += pMajor->GetPlayerTraits()->GetLekmodClosestMinorAnchor();
+			iAnchor += pMajor->GetPlayerTraits()->GetClosestMinorAnchor();
 	}
 #endif
 
-#if defined(LEKMOD_CIV_TRAIT_FLAGS) && defined(LEKMOD_POLICY_REWORK)
+#if defined(CIV_TRAIT_FLAGS) && defined(POLICY_REWORK)
 	// Tonga: resting point with the first City-State pledged to (lost for good after a war with it)
-	if (pMajor->GetLekmodFirstPledgeMinor() == GetPlayer()->GetID())
-		iAnchor += pMajor->GetPlayerTraits()->GetLekmodTraitInt(LTI_FIRST_PLEDGE_ANCHOR);
+	if (pMajor->GetFirstPledgeMinor() == GetPlayer()->GetID())
+		iAnchor += pMajor->GetPlayerTraits()->GetTraitInt(LTI_FIRST_PLEDGE_ANCHOR);
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	// Statue of Zeus: higher resting point with city-states near the wonder
 	iAnchor += CvCity::LekmodNearbyMinorRestingInfluence(eMajor, GetPlayer()->getCapitalCity());
 #endif
@@ -7185,14 +7185,14 @@ void CvMinorCivAI::SetAlly(PlayerTypes eNewAlly)
 		bool bResult;
 		LuaSupport::CallHook(pkScriptSystem, "SetAlly", args.get(), bResult);
 	}
-#ifdef LEKMOD_POLICY_REWORK
-	LekmodUpdateAllyVision();
+#ifdef POLICY_REWORK
+	UpdateAllyVision();
 #endif
 }
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 //	--------------------------------------------------------------------------------
 /// The ally sees a radius around our capital if one of its policies says so (Embassy Exchange); keeps the added sight in step
-void CvMinorCivAI::LekmodUpdateAllyVision()
+void CvMinorCivAI::UpdateAllyVision()
 {
 	int iTeam = -1;
 	int iPlot = -1;
@@ -7200,7 +7200,7 @@ void CvMinorCivAI::LekmodUpdateAllyVision()
 	CvCity* pCapital = m_pPlayer->getCapitalCity();
 	if (m_pPlayer->isAlive() && m_eAlly != NO_PLAYER && pCapital != NULL)
 	{
-		iRange = GET_PLAYER(m_eAlly).GetLekmodAllyCSVisionRange();
+		iRange = GET_PLAYER(m_eAlly).GetAllyCSVisionRange();
 		if (iRange > 0)
 		{
 			iTeam = GET_PLAYER(m_eAlly).getTeam();
@@ -7211,15 +7211,15 @@ void CvMinorCivAI::LekmodUpdateAllyVision()
 			iRange = 0;
 		}
 	}
-	if (iTeam == m_iLekmodVisionTeam && iPlot == m_iLekmodVisionPlot && iRange == m_iLekmodVisionRange)
+	if (iTeam == m_iVisionTeam && iPlot == m_iVisionPlot && iRange == m_iVisionRange)
 		return;
 	bool bActiveTeam = false;
-	if (m_iLekmodVisionTeam >= 0 && m_iLekmodVisionPlot >= 0)
+	if (m_iVisionTeam >= 0 && m_iVisionPlot >= 0)
 	{
-		CvPlot* pOldPlot = GC.getMap().plotByIndex(m_iLekmodVisionPlot);
+		CvPlot* pOldPlot = GC.getMap().plotByIndex(m_iVisionPlot);
 		if (pOldPlot)
-			pOldPlot->changeAdjacentSight((TeamTypes)m_iLekmodVisionTeam, m_iLekmodVisionRange, false, NO_INVISIBLE, NO_DIRECTION, false);
-		bActiveTeam = bActiveTeam || (m_iLekmodVisionTeam == GC.getGame().getActiveTeam());
+			pOldPlot->changeAdjacentSight((TeamTypes)m_iVisionTeam, m_iVisionRange, false, NO_INVISIBLE, NO_DIRECTION, false);
+		bActiveTeam = bActiveTeam || (m_iVisionTeam == GC.getGame().getActiveTeam());
 	}
 	if (iTeam >= 0 && iPlot >= 0)
 	{
@@ -7228,9 +7228,9 @@ void CvMinorCivAI::LekmodUpdateAllyVision()
 			pNewPlot->changeAdjacentSight((TeamTypes)iTeam, iRange, true, NO_INVISIBLE, NO_DIRECTION, false);
 		bActiveTeam = bActiveTeam || (iTeam == GC.getGame().getActiveTeam());
 	}
-	m_iLekmodVisionTeam = iTeam;
-	m_iLekmodVisionPlot = iPlot;
-	m_iLekmodVisionRange = iRange;
+	m_iVisionTeam = iTeam;
+	m_iVisionPlot = iPlot;
+	m_iVisionRange = iRange;
 	if (bActiveTeam)
 		GC.getMap().updateDeferredFog();
 }
@@ -7601,7 +7601,7 @@ void CvMinorCivAI::DoSetBonus(PlayerTypes ePlayer, bool bAdd, bool bFriends, boo
 			iOtherCitiesFoodTimes100 = -iOtherCitiesFoodTimes100;
 		}
 
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 		// Maritime food is read live by CvCity::GetYieldFromMinorCivsTimes100 (keeps decimals and % modifiers)
 		GET_PLAYER(ePlayer).updateYield();
 #else
@@ -7933,7 +7933,7 @@ bool CvMinorCivAI::IsPlayerHasOpenBordersAutomatically(PlayerTypes ePlayer)
 
 
 /// Major liberates a Minor by recapturing its City!
-void CvMinorCivAI::DoLiberationByMajor(PlayerTypes eLiberator, TeamTypes eConquerorTeam, bool bLekmodNoInfluence)
+void CvMinorCivAI::DoLiberationByMajor(PlayerTypes eLiberator, TeamTypes eConquerorTeam, bool bNoInfluence)
 {
 	Localization::String strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_MINOR_LIBERATION");
 	strMessage << GetPlayer()->getNameKey() << GET_PLAYER(eLiberator).getNameKey();
@@ -7975,14 +7975,14 @@ void CvMinorCivAI::DoLiberationByMajor(PlayerTypes eLiberator, TeamTypes eConque
 	}
 
 	// Influence for liberator - raise to ally status
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	if(!bLekmodNoInfluence) // self-liberation: no Influence
+#ifdef SPECIAL_CITY_STATES
+	if(!bNoInfluence) // self-liberation: no Influence
 	{
 #endif
 	int iNewInfluence = max(iHighestOtherMajorInfluence + GC.getMINOR_LIBERATION_FRIENDSHIP(), GetBaseFriendshipWithMajor(eLiberator) + GC.getMINOR_LIBERATION_FRIENDSHIP());
 	iNewInfluence = max(GetAlliesThreshold(), iNewInfluence); // Must be at least enough to make us allies
 	SetFriendshipWithMajor(eLiberator, iNewInfluence);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	}
 #endif
 
@@ -8009,18 +8009,18 @@ void CvMinorCivAI::DoChangeProtectionFromMajor(PlayerTypes eMajor, bool bProtect
 			return;
 		}
 		SetTurnLastPledgedProtectionByMajor(eMajor, GC.getGame().getGameTurn());
-#if defined(LEKMOD_CIV_TRAIT_FLAGS) && defined(LEKMOD_POLICY_REWORK)
+#if defined(CIV_TRAIT_FLAGS) && defined(POLICY_REWORK)
 		// Tonga: remember the first City-State pledged to
-		if (GET_PLAYER(eMajor).GetPlayerTraits()->GetLekmodTraitInt(LTI_FIRST_PLEDGE_ANCHOR) != 0 && GET_PLAYER(eMajor).GetLekmodFirstPledgeMinor() == -1)
-			GET_PLAYER(eMajor).SetLekmodFirstPledgeMinor(GetPlayer()->GetID());
+		if (GET_PLAYER(eMajor).GetPlayerTraits()->GetTraitInt(LTI_FIRST_PLEDGE_ANCHOR) != 0 && GET_PLAYER(eMajor).GetFirstPledgeMinor() == -1)
+			GET_PLAYER(eMajor).SetFirstPledgeMinor(GetPlayer()->GetID());
 #endif
 	}
 	else
 	{
-#if defined(LEKMOD_CIV_TRAIT_FLAGS) && defined(LEKMOD_POLICY_REWORK)
+#if defined(CIV_TRAIT_FLAGS) && defined(POLICY_REWORK)
 		// Tonga: the bonus with the first City-State is lost for good when that pledge ends for any reason
-		if (GET_PLAYER(eMajor).GetLekmodFirstPledgeMinor() == GetPlayer()->GetID())
-			GET_PLAYER(eMajor).SetLekmodFirstPledgeMinor(-2);
+		if (GET_PLAYER(eMajor).GetFirstPledgeMinor() == GetPlayer()->GetID())
+			GET_PLAYER(eMajor).SetFirstPledgeMinor(-2);
 #endif
 		if(bPledgeNowBroken)
 		{
@@ -8038,7 +8038,7 @@ void CvMinorCivAI::DoChangeProtectionFromMajor(PlayerTypes eMajor, bool bProtect
 	GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 }
 
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 /// A major successfully demanded tribute from us: its own pledge breaks (no re-pledge for 20 turns),
 /// pledges by others start a penalty window, and every major who knows us is told
 void CvMinorCivAI::DoPledgeTributeConsequences(PlayerTypes eBully)
@@ -8046,10 +8046,10 @@ void CvMinorCivAI::DoPledgeTributeConsequences(PlayerTypes eBully)
 	if(eBully < 0 || eBully >= MAX_MAJOR_CIVS) return;
 	const int iTurn = GC.getGame().getGameTurn();
 
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Gunboat Diplomacy: tribute does not break your own pledge
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	if(IsProtectedByMajor(eBully) && !GET_PLAYER(eBully).GetPlayerPolicies()->IsMinorBullyNoPenalty() && !GET_PLAYER(eBully).GetPlayerTraits()->IsLekmodTributeKeepsPledge())
+#ifdef CIV_TRAIT_FLAGS
+	if(IsProtectedByMajor(eBully) && !GET_PLAYER(eBully).GetPlayerPolicies()->IsMinorBullyNoPenalty() && !GET_PLAYER(eBully).GetPlayerTraits()->IsTributeKeepsPledge())
 #else
 	if(IsProtectedByMajor(eBully) && !GET_PLAYER(eBully).GetPlayerPolicies()->IsMinorBullyNoPenalty())
 #endif
@@ -8081,9 +8081,9 @@ void CvMinorCivAI::DoPledgeTributeConsequences(PlayerTypes eBully)
 		if(eNotify == eBully || !GET_PLAYER(eNotify).isAlive() || !IsHasMetPlayer(eNotify))
 			continue;
 
-		Localization::String strMessage = Localization::Lookup(bPledgedByOthers ? "TXT_KEY_LEKMOD_NTFN_CS_TRIBUTED_PLEDGED" : "TXT_KEY_LEKMOD_NTFN_CS_TRIBUTED");
+		Localization::String strMessage = Localization::Lookup(bPledgedByOthers ? "TXT_KEY_NTFN_CS_TRIBUTED_PLEDGED" : "TXT_KEY_NTFN_CS_TRIBUTED");
 		strMessage << strBullyKey << strMinorKey;
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_NTFN_CS_TRIBUTED_SUMMARY");
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_NTFN_CS_TRIBUTED_SUMMARY");
 		strSummary << strBullyKey << strMinorKey;
 		AddNotification(strMessage.toUTF8(), strSummary.toUTF8(), eNotify);
 	}
@@ -8120,8 +8120,8 @@ void CvMinorCivAI::DoPledgerInfluenceTicks(PlayerTypes ePledger)
 
 bool CvMinorCivAI::CanMajorProtect(PlayerTypes eMajor)
 {
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	if(eMajor >= 0 && eMajor < MAX_MAJOR_CIVS && GET_PLAYER(eMajor).GetPlayerTraits()->IsLekmodNoPledgeProtection())
+#ifdef CIV_TRAIT_FLAGS
+	if(eMajor >= 0 && eMajor < MAX_MAJOR_CIVS && GET_PLAYER(eMajor).GetPlayerTraits()->IsNoPledgeProtection())
 		return false;
 #endif
 	CvAssertMsg(eMajor >= 0, "eMajor is expected to be non-negative (invalid Index)");
@@ -8265,7 +8265,7 @@ bool CvMinorCivAI::DoMajorCivEraChange(PlayerTypes ePlayer, EraTypes eNewEra)
 			if(iOldFood != iNewFood)
 			{
 				bSomethingChanged = true;
-#ifndef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifndef MARITIME_FOOD_CITY_YIELD
 				GET_PLAYER(ePlayer).ChangeCapitalYieldChange(YIELD_FOOD, iNewFood - iOldFood);
 #endif
 			}
@@ -8277,7 +8277,7 @@ bool CvMinorCivAI::DoMajorCivEraChange(PlayerTypes ePlayer, EraTypes eNewEra)
 			if(iOldFood != iNewFood)
 			{
 				bSomethingChanged = true;
-#ifndef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifndef MARITIME_FOOD_CITY_YIELD
 				GET_PLAYER(ePlayer).ChangeCityYieldChange(YIELD_FOOD, iNewFood - iOldFood);
 #endif
 			}
@@ -8295,7 +8295,7 @@ bool CvMinorCivAI::DoMajorCivEraChange(PlayerTypes ePlayer, EraTypes eNewEra)
 			if(iOldFood != iNewFood)
 			{
 				bSomethingChanged = true;
-#ifndef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifndef MARITIME_FOOD_CITY_YIELD
 				GET_PLAYER(ePlayer).ChangeCapitalYieldChange(YIELD_FOOD, iNewFood - iOldFood);
 #endif
 			}
@@ -8307,7 +8307,7 @@ bool CvMinorCivAI::DoMajorCivEraChange(PlayerTypes ePlayer, EraTypes eNewEra)
 			if(iOldFood != iNewFood)
 			{
 				bSomethingChanged = true;
-#ifndef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifndef MARITIME_FOOD_CITY_YIELD
 				GET_PLAYER(ePlayer).ChangeCityYieldChange(YIELD_FOOD, iNewFood - iOldFood);
 #endif
 			}
@@ -8461,7 +8461,7 @@ int CvMinorCivAI::GetScienceFriendshipBonusTimes100(PlayerTypes eMajor, EraTypes
 		iResult += pPolicies->GetMinorAllyYieldBonus(eCurrentEra, YIELD_SCIENCE);
 	else if (IsFriends(eMajor))
 		iResult += pPolicies->GetMinorFriendYieldBonus(eCurrentEra, YIELD_SCIENCE);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	// Science City-States: the same amounts as Cultured/Religious City-States give (Eras.CityStateFriendCulture / CityStateAllyCulture)
 	if (GetTrait() == MINOR_CIV_TRAIT_SCIENTIFIC && eCurrentEra != NO_ERA)
 	{
@@ -8489,7 +8489,7 @@ int CvMinorCivAI::GetCurrentScienceFriendshipBonusTimes100(PlayerTypes ePlayer)
 #endif // LEKMOD_FIX_SCHOLASTICISM
 
 // Flat culture bonus when Friends with a minor
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 // Era info holding the city-state bonus totals for this player's era (Eras.CityState* columns).
 // The columns are totals per status; ally functions return the extra on top of the friend amount,
 // and capital food functions return the capital-only part (the capital also gets the other-cities amount).
@@ -8504,7 +8504,7 @@ static const CvEraInfo* GetCityStateBonusEraInfo(PlayerTypes ePlayer, EraTypes e
 
 int CvMinorCivAI::GetCultureFlatFriendshipBonus(PlayerTypes ePlayer, EraTypes eAssumeEra)
 {
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GetCityStateBonusEraInfo(ePlayer, eAssumeEra);
 	return pkEra ? pkEra->getCityStateFriendCulture() : 0;
 #endif
@@ -8542,7 +8542,7 @@ int CvMinorCivAI::GetCultureFlatFriendshipBonus(PlayerTypes ePlayer, EraTypes eA
 // Flat culture bonus when Allies with a minor
 int CvMinorCivAI::GetCultureFlatAlliesBonus(PlayerTypes ePlayer, EraTypes eAssumeEra)
 {
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GetCityStateBonusEraInfo(ePlayer, eAssumeEra);
 	return pkEra ? pkEra->getCityStateAllyCulture() - pkEra->getCityStateFriendCulture() : 0;
 #endif
@@ -8694,7 +8694,7 @@ int CvMinorCivAI::GetCurrentHappinessFlatBonus(PlayerTypes ePlayer)
 	if(IsFriends(ePlayer))
 		iAmount += GetHappinessFlatFriendshipBonus(ePlayer);
 #ifdef LEKMOD_SIAM_TRAIT_HAPPINESS
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	int iModifier = GET_PLAYER(ePlayer).GetCityStateBonusModifier(); // trait + policies (Open Markets)
 #else
 	int iModifier = GET_PLAYER(ePlayer).GetPlayerTraits()->GetCityStateBonusModifier();
@@ -8818,7 +8818,7 @@ int CvMinorCivAI::GetCurrentHappinessPerLuxuryBonus(PlayerTypes ePlayer)
 		iAmount += GetHappinessPerLuxuryFriendshipBonus(ePlayer);
 
 #ifdef LEKMOD_SIAM_TRAIT_HAPPINESS
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	int iModifier = GET_PLAYER(ePlayer).GetCityStateBonusModifier(); // trait + policies (Open Markets)
 #else
 	int iModifier = GET_PLAYER(ePlayer).GetPlayerTraits()->GetCityStateBonusModifier();
@@ -8845,7 +8845,7 @@ int CvMinorCivAI::GetCurrentHappinessBonus(PlayerTypes ePlayer)
 
 int CvMinorCivAI::GetFaithFlatFriendshipBonus(PlayerTypes ePlayer, EraTypes eAssumeEra) const
 {
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GetCityStateBonusEraInfo(ePlayer, eAssumeEra);
 	return pkEra ? pkEra->getCityStateFriendFaith() : 0;
 #endif
@@ -8895,7 +8895,7 @@ int CvMinorCivAI::GetFaithFlatFriendshipBonus(PlayerTypes ePlayer, EraTypes eAss
 
 int CvMinorCivAI::GetFaithFlatAlliesBonus(PlayerTypes ePlayer, EraTypes eAssumeEra) const
 {
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GetCityStateBonusEraInfo(ePlayer, eAssumeEra);
 	return pkEra ? pkEra->getCityStateAllyFaith() - pkEra->getCityStateFriendFaith() : 0;
 #endif
@@ -9001,7 +9001,7 @@ int CvMinorCivAI::GetFriendsCapitalFoodBonus(PlayerTypes ePlayer, EraTypes eAssu
 	if(eCurrentEra == NO_ERA)
 		eCurrentEra = GET_TEAM(GET_PLAYER(ePlayer).getTeam()).GetCurrentEra();
 
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GC.getEraInfo(eCurrentEra);
 	iBonus = pkEra ? pkEra->getCityStateFriendCapitalFoodTimes100() - pkEra->getCityStateFriendCityFoodTimes100() : 0;
 #else
@@ -9044,7 +9044,7 @@ int CvMinorCivAI::GetFriendsOtherCityFoodBonus(PlayerTypes ePlayer, EraTypes eAs
 	if(eCurrentEra == NO_ERA)
 		eCurrentEra = GET_TEAM(GET_PLAYER(ePlayer).getTeam()).GetCurrentEra();
 
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GC.getEraInfo(eCurrentEra);
 	iBonus = pkEra ? pkEra->getCityStateFriendCityFoodTimes100() : 0;
 #else
@@ -9081,7 +9081,7 @@ int CvMinorCivAI::GetFriendsOtherCityFoodBonus(PlayerTypes ePlayer, EraTypes eAs
 // Food bonus when Allies with a minor - additive with general city bonus
 int CvMinorCivAI::GetAlliesCapitalFoodBonus(PlayerTypes ePlayer, EraTypes eAssumeEra)
 {
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GetCityStateBonusEraInfo(ePlayer, eAssumeEra);
 	int iBonus = pkEra ? (pkEra->getCityStateAllyCapitalFoodTimes100() - pkEra->getCityStateAllyCityFoodTimes100())
 		- (pkEra->getCityStateFriendCapitalFoodTimes100() - pkEra->getCityStateFriendCityFoodTimes100()) : 0;
@@ -9111,7 +9111,7 @@ int CvMinorCivAI::GetAlliesCapitalFoodBonus(PlayerTypes ePlayer, EraTypes eAssum
 // Food bonus when Allies with a minor
 int CvMinorCivAI::GetAlliesOtherCityFoodBonus(PlayerTypes ePlayer, EraTypes eAssumeEra)
 {
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	const CvEraInfo* pkEra = GetCityStateBonusEraInfo(ePlayer, eAssumeEra);
 	int iBonus = pkEra ? pkEra->getCityStateAllyCityFoodTimes100() - pkEra->getCityStateFriendCityFoodTimes100() : 0;
 #else
@@ -9430,8 +9430,8 @@ void CvMinorCivAI::DoSpawnUnit(PlayerTypes eMajor)
 						GetPlayer()->getCapitalCity()->addProductionExperience(pNewUnit);
 #endif
 
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-					GET_PLAYER(eMajor).LekmodApplyAutoPromotionTemplate(pNewUnit);
+#ifdef PROMOTION_TEMPLATES
+					GET_PLAYER(eMajor).ApplyAutoPromotionTemplate(pNewUnit);
 #endif
 					Localization::String strMessage = Localization::Lookup("TXT_KEY_NOTIFICATION_CITY_STATE_UNIT_SPAWN");
 					strMessage << GetPlayer()->getNameKey();
@@ -9722,13 +9722,13 @@ void CvMinorCivAI::DoAcquire(PlayerTypes eMajor, int &iNumUnits, int& iCapitalX,
 	SetDisableNotifications(true);
 	iCapitalX = -1;
 	iCapitalY = -1;
-#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
+#ifdef CS_BUYOUT_GREAT_WORK
 	// A Cultured City-State's Great Work also comes with a buyout (Austria's marriage, Venice's Great Merchant), on the same
 	// terms as a capture: the buyer is in the Medieval Era or later, never owned the capital, and the work is not yet sold
-	bool bLekmodGreatWork = false;
+	bool bGreatWork = false;
 	{
 		CvCity* pLekmodCapital = GetPlayer()->getCapitalCity();
-		bLekmodGreatWork = pLekmodCapital != NULL && GetTrait() == MINOR_CIV_TRAIT_CULTURED && !LekmodIsGreatWorkSold() &&
+		bGreatWork = pLekmodCapital != NULL && GetTrait() == MINOR_CIV_TRAIT_CULTURED && !IsGreatWorkSold() &&
 			!pLekmodCapital->isEverOwned(eMajor) && GET_PLAYER(eMajor).GetCurrentEra() >= (EraTypes)GC.getInfoTypeForString("ERA_MEDIEVAL", true);
 	}
 #endif
@@ -9757,8 +9757,8 @@ void CvMinorCivAI::DoAcquire(PlayerTypes eMajor, int &iNumUnits, int& iCapitalX,
 		}
 	}
 	SetDisableNotifications(false);
-#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
-	if (bLekmodGreatWork && iCapitalX >= 0)
+#ifdef CS_BUYOUT_GREAT_WORK
+	if (bGreatWork && iCapitalX >= 0)
 	{
 		CvPlot* pLekmodPlot = GC.getMap().plot(iCapitalX, iCapitalY);
 		CvCity* pLekmodCity = pLekmodPlot ? pLekmodPlot->getPlotCity() : NULL;
@@ -9769,10 +9769,10 @@ void CvMinorCivAI::DoAcquire(PlayerTypes eMajor, int &iNumUnits, int& iCapitalX,
 			if (kLekmodMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_ART_ARTIFACT()) > 0
 				|| kLekmodMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_LITERATURE()) > 0
 				|| kLekmodMajor.GetCulture()->GetNumAvailableGreatWorkSlots(CvTypes::getGREAT_WORK_SLOT_MUSIC()) > 0)
-				LekmodSetGreatWorkSold();
-			kLekmodMajor.m_bLekmodGreatWorkFromAcquire = true;
+				SetGreatWorkSold();
+			kLekmodMajor.m_bGreatWorkFromAcquire = true;
 			kLekmodMajor.DoGreatWorkFromCityConquer(pLekmodCity);
-			kLekmodMajor.m_bLekmodGreatWorkFromAcquire = false;
+			kLekmodMajor.m_bGreatWorkFromAcquire = false;
 		}
 	}
 #endif
@@ -9925,7 +9925,7 @@ int CvMinorCivAI::CalculateBullyMetric(PlayerTypes eBullyPlayer, bool bForUnit, 
 	//
 	// +0 ~ +125
 	// **************************
-#if defined(LEKMOD_TRIBUTE_RANGE_FIXED)
+#if defined(TRIBUTE_RANGE_FIXED)
 	// Same tribute range on every map size
 	int iComparisonRadius = GC.getMINOR_CIV_TRIBUTE_RANGE();
 #elif defined(AUI_WARNING_FIXES)
@@ -10518,7 +10518,7 @@ void CvMinorCivAI::DoMajorBullyGold(PlayerTypes eBully, int iGold)
 #ifdef ENHANCED_GRAPHS
 		ChangeBullyGoldAmountTotalByPlayer(eBully, iGold);
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 		DoPledgeTributeConsequences(eBully);
 #endif
 	}
@@ -10529,20 +10529,20 @@ void CvMinorCivAI::DoMajorBullyGold(PlayerTypes eBully, int iGold)
 	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 }
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 /// Mexico: demand tribute and take Influence instead of Gold (same rules as the Gold tribute: needs to be allowed, counts as a recent tribute)
-void CvMinorCivAI::LekmodDoMajorTributeInfluence(PlayerTypes eBully)
+void CvMinorCivAI::DoMajorTributeInfluence(PlayerTypes eBully)
 {
 	if (eBully < 0 || eBully >= MAX_MAJOR_CIVS)
 		return;
-	const int iInfluence = GET_PLAYER(eBully).GetPlayerTraits()->GetLekmodTraitInt(LTI_TRIBUTE_INFLUENCE);
+	const int iInfluence = GET_PLAYER(eBully).GetPlayerTraits()->GetTraitInt(LTI_TRIBUTE_INFLUENCE);
 	if (iInfluence <= 0)
 		return;
 	const int iBullyMetric = CalculateBullyMetric(eBully, /*bForUnit*/false);
 	if (!CanMajorBullyGold(eBully, iBullyMetric))
 		return;
 	DoBulliedByMajorReaction(eBully, iInfluence * 100, false);
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 	DoPledgeTributeConsequences(eBully);
 #endif
 	GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
@@ -10610,7 +10610,7 @@ void CvMinorCivAI::DoMajorBullyUnit(PlayerTypes eBully, UnitTypes eUnitType)
 #ifdef ENHANCED_GRAPHS
 		ChangeBullyWorkersAmountTotalByPlayer(eBully, 1);
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 		DoPledgeTributeConsequences(eBully);
 #endif
 	}
@@ -10746,7 +10746,7 @@ void CvMinorCivAI::SetTurnLastBulliedByMajor(PlayerTypes ePlayer, int iTurn)
 // ****************
 void CvMinorCivAI::DoElection()
 {
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// Rig Election is removed: spies in City-States meddle with Influence instead
 	return;
 #endif
@@ -11386,9 +11386,9 @@ void CvMinorCivAI::DoNowAtWarWithTeam(TeamTypes eTeam)
 			// Friendship change
 			iOldFriendship = GetBaseFriendshipWithMajor(ePlayer);
 			DoFriendshipChangeEffects(ePlayer, iOldFriendship, iWarFriendship);
-#if defined(LEKMOD_CIV_TRAIT_FLAGS) && defined(LEKMOD_POLICY_REWORK)
-			if (GET_PLAYER(ePlayer).GetLekmodFirstPledgeMinor() == GetPlayer()->GetID())
-				GET_PLAYER(ePlayer).SetLekmodFirstPledgeMinor(-2);
+#if defined(CIV_TRAIT_FLAGS) && defined(POLICY_REWORK)
+			if (GET_PLAYER(ePlayer).GetFirstPledgeMinor() == GetPlayer()->GetID())
+				GET_PLAYER(ePlayer).SetFirstPledgeMinor(-2);
 #endif
 
 			// Revoke PtP is there was one
@@ -11457,7 +11457,7 @@ bool CvMinorCivAI::IsPeaceBlocked(TeamTypes eTeam) const
 	if(IsPermanentWar(eTeam))
 		return true;
 
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	// Nemesis never makes peace
 	if(IsNemesisOfTeam(eTeam))
 		return true;
@@ -11529,7 +11529,7 @@ void CvMinorCivAI::DoTeamDeclaredWarOnMe(TeamTypes eEnemyTeam)
 	}
 #endif
 
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	const PlayerTypes eMe = GetPlayer()->GetID();
 
 	// Aggression level of the attacking team: 1 Antagonist, 2 Provocateur, 3 Aggressor, 4+ Warmonger.
@@ -11635,18 +11635,18 @@ void CvMinorCivAI::DoTeamDeclaredWarOnMe(TeamTypes eEnemyTeam)
 
 		// Tell the attacker where it stands now
 		CvString strLevelKey;
-		strLevelKey.Format("TXT_KEY_LEKMOD_CS_AGGRESSION_LEVEL_%d", iAggressionLevel);
+		strLevelKey.Format("TXT_KEY_CS_AGGRESSION_LEVEL_%d", iAggressionLevel);
 		CvString strEffectsKey;
-		strEffectsKey.Format("TXT_KEY_LEKMOD_CS_AGGRESSION_EFFECTS_%d", iAggressionLevel);
+		strEffectsKey.Format("TXT_KEY_CS_AGGRESSION_EFFECTS_%d", iAggressionLevel);
 
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_NTFN_CS_AGGRESSION_SUMMARY");
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_NTFN_CS_AGGRESSION_SUMMARY");
 		strSummary << strLevelKey.c_str();
-		Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_NTFN_CS_AGGRESSION");
+		Localization::String strMessage = Localization::Lookup("TXT_KEY_NTFN_CS_AGGRESSION");
 		strMessage << strLevelKey.c_str() << pEnemyTeam->GetNumMinorCivsAttacked() << strEffectsKey.c_str();
 		CvString strMessageText = strMessage.toUTF8();
 		if(bNewNemesis)
 		{
-			Localization::String strNemesis = Localization::Lookup("TXT_KEY_LEKMOD_NTFN_CS_NEMESIS");
+			Localization::String strNemesis = Localization::Lookup("TXT_KEY_NTFN_CS_NEMESIS");
 			strNemesis << GetPlayer()->getCivilizationShortDescriptionKey();
 			strMessageText += "[NEWLINE][NEWLINE]";
 			strMessageText += strNemesis.toUTF8();
@@ -11858,7 +11858,7 @@ void CvMinorCivAI::SetWaryOfTeam(TeamTypes eTeam, bool bValue)
 	m_abWaryOfTeam[eTeam] = bValue;
 }
 
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 /// Wary level of this city-state towards eMajor (0-3); each level lowers the resting influence
 int CvMinorCivAI::GetWaryLevel(PlayerTypes eMajor) const
 {
@@ -12937,8 +12937,8 @@ CvMinorCivInfo::CvMinorCivInfo() :
 	m_iDefaultPlayerColor(NO_PLAYERCOLOR),
 	m_iArtStyleType(NO_ARTSTYLE),
 	m_iMinorCivTrait(NO_MINOR_CIV_TRAIT_TYPE),
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	m_bLekmodSpecial(false),
+#ifdef SPECIAL_CITY_STATES
+	m_bSpecial(false),
 #endif
 #ifdef AUI_WARNING_FIXES
 	m_iNumLeaders(0),
@@ -13097,8 +13097,8 @@ bool CvMinorCivInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility
 
 	szTextVal = kResults.GetText("MinorCivTrait");
 	m_iMinorCivTrait = GC.getInfoTypeForString(szTextVal, true);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	m_bLekmodSpecial = kResults.GetBool("LekmodSpecial");
+#ifdef SPECIAL_CITY_STATES
+	m_bSpecial = kResults.GetBool("LekmodSpecial");
 #endif
 
 	//Arrays

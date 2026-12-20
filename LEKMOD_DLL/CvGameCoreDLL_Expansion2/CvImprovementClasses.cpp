@@ -65,9 +65,9 @@ int CvImprovementResourceInfo::getYieldChange(int i) const
 //======================================================================================================
 CvImprovementEntry::CvImprovementEntry(void):
 	m_iGoldMaintenance(0),
-#ifdef LEKMOD_SPECS_2026_11_18
-	m_iLekmodGoldMaintenanceEra(-1),
-	m_iLekmodGoldMaintenanceEraChange(0),
+#ifdef SPECS_2026_11_18
+	m_iGoldMaintenanceEra(-1),
+	m_iGoldMaintenanceEraChange(0),
 #endif
 	m_iCultureBombRadius(0),
 	m_iCultureBombRadiusNeutral(0),
@@ -86,14 +86,14 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_iNearbyEnemyDamage(0),
 	m_iPillageGold(0),
 	m_iResourceExtractionMod(0),
-#ifdef LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
-	m_bLekmodRequiresAdjacentMountain(false),
+#ifdef IMPROVEMENT_ADJACENT_MOUNTAIN
+	m_bRequiresAdjacentMountain(false),
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	m_bLekmodNoFeature(false),
+#ifdef IMPROVEMENT_NO_FEATURE
+	m_bNoFeature(false),
 #endif
-#ifdef LEKMOD_IMPROVEMENT_FORT_GROUP
-	m_bLekmodCountsAsFort(false),
+#ifdef IMPROVEMENT_FORT_GROUP
+	m_bCountsAsFort(false),
 #endif
 	m_iLuxuryCopiesSiphonedFromMinor(0),
 	m_iImprovementPillage(NO_IMPROVEMENT),
@@ -129,7 +129,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_bAdjacentLuxury(false),
 	m_bAllowsWalkWater(false),
 	m_bAllowsSailLand(false),
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	m_bOverridesTileYields(false),
 	m_bRequiresTwoWaterBodies(false),
 #endif
@@ -148,7 +148,7 @@ CvImprovementEntry::CvImprovementEntry(void):
 	m_piPrereqNatureYield(NULL),
 	m_piYieldChange(NULL),
 	m_piYieldPerEra(NULL),
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 	m_piYieldPerOwnerEra(NULL),
 #endif
 	m_piRiverSideYieldChange(NULL),
@@ -195,7 +195,7 @@ CvImprovementEntry::~CvImprovementEntry(void)
 	SAFE_DELETE_ARRAY(m_piPrereqNatureYield);
 	SAFE_DELETE_ARRAY(m_piYieldChange);
 	SAFE_DELETE_ARRAY(m_piYieldPerEra);
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 	SAFE_DELETE_ARRAY(m_piYieldPerOwnerEra);
 #endif
 	SAFE_DELETE_ARRAY(m_piRiverSideYieldChange);
@@ -285,11 +285,11 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	SetArtDefineTag(szArtDefineTag);
 
 	m_iGoldMaintenance = kResults.GetInt("GoldMaintenance");
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 	{
-		const char* szEra = kResults.GetText("LekmodGoldMaintenanceEra");
-		m_iLekmodGoldMaintenanceEra = (szEra != NULL && szEra[0] != '\0') ? GC.getInfoTypeForString(szEra, true) : -1;
-		m_iLekmodGoldMaintenanceEraChange = kResults.GetInt("LekmodGoldMaintenanceEraChange");
+		const char* szEra = kResults.GetText("GoldMaintenanceEra");
+		m_iGoldMaintenanceEra = (szEra != NULL && szEra[0] != '\0') ? GC.getInfoTypeForString(szEra, true) : -1;
+		m_iGoldMaintenanceEraChange = kResults.GetInt("GoldMaintenanceEraChange");
 	}
 #endif
 	m_iCultureBombRadius = kResults.GetInt("CultureBombRadius");
@@ -340,7 +340,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	m_bAdjacentLuxury = kResults.GetBool("AdjacentLuxury");
 	m_bAllowsWalkWater = kResults.GetBool("AllowsWalkWater");
 	m_bAllowsSailLand = kResults.GetBool("AllowsSailLand"); // from Izy
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	m_bOverridesTileYields = kResults.GetBool("OverridesTileYields");
 	m_bRequiresTwoWaterBodies = kResults.GetBool("RequiresTwoWaterBodies");
 #endif
@@ -357,34 +357,34 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 	}
 #endif
 	m_iResourceExtractionMod = kResults.GetInt("ResourceExtractionMod");
-#ifdef LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
-	m_bLekmodRequiresAdjacentMountain = kResults.GetBool("RequiresAdjacentMountain");
+#ifdef IMPROVEMENT_ADJACENT_MOUNTAIN
+	m_bRequiresAdjacentMountain = kResults.GetBool("RequiresAdjacentMountain");
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	m_bLekmodNoFeature = kResults.GetBool("LekmodNoFeature");
+#ifdef IMPROVEMENT_NO_FEATURE
+	m_bNoFeature = kResults.GetBool("NoFeature");
 #endif
-#ifdef LEKMOD_IMPROVEMENT_FORT_GROUP
-	m_bLekmodCountsAsFort = kResults.GetBool("LekmodCountsAsFort");
+#ifdef IMPROVEMENT_FORT_GROUP
+	m_bCountsAsFort = kResults.GetBool("CountsAsFort");
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	m_strLekmodReplacesImprovement = kResults.GetText("LekmodReplacesImprovement");
+#ifdef IMPROVEMENT_NO_FEATURE
+	m_strReplacesImprovement = kResults.GetText("ReplacesImprovement");
 #endif
-#ifdef LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
+#ifdef IMPROVEMENT_ISOLATED_YIELDS
 	{
-		m_aLekmodIsolatedYields.clear();
-		std::string strKey("Improvement_LekmodIsolatedYields");
+		m_aIsolatedYields.clear();
+		std::string strKey("Improvement_IsolatedYields");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
 		{
 			pResults = kUtility.PrepareResults(strKey,
-				"select coalesce(Technologies.ID, -1), Yields.ID, Yield from Improvement_LekmodIsolatedYields "
+				"select coalesce(Technologies.ID, -1), Yields.ID, Yield from Improvement_IsolatedYields "
 				"left join Technologies on Technologies.Type = TechType "
 				"inner join Yields on Yields.Type = YieldType "
 				"where ImprovementType = ?");
 		}
 		pResults->Bind(1, GetType());
 		while(pResults->Step())
-			m_aLekmodIsolatedYields.push_back(std::make_pair(pResults->GetInt(0), std::make_pair(pResults->GetInt(1), pResults->GetInt(2))));
+			m_aIsolatedYields.push_back(std::make_pair(pResults->GetInt(0), std::make_pair(pResults->GetInt(1), pResults->GetInt(2))));
 		pResults->Reset();
 	}
 #endif
@@ -443,7 +443,7 @@ bool CvImprovementEntry::CacheResults(Database::Results& kResults, CvDatabaseUti
 
 	kUtility.SetYields(m_piYieldChange, "Improvement_Yields", "ImprovementType", szImprovementType);
 	kUtility.SetYields(m_piYieldPerEra, "Improvement_YieldPerEra", "ImprovementType", szImprovementType);
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 	kUtility.SetYields(m_piYieldPerOwnerEra, "Improvement_YieldPerOwnerEra", "ImprovementType", szImprovementType);
 #endif
 	kUtility.SetYields(m_piAdjacentCityYieldChange, "Improvement_AdjacentCityYields", "ImprovementType", szImprovementType);
@@ -807,15 +807,15 @@ int CvImprovementEntry::GetGoldMaintenance() const
 {
 	return m_iGoldMaintenance;
 }
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 /// Extra Gold maintenance once the paying player is in this era or later (Forts: +1 from the Modern Era)
-int CvImprovementEntry::GetLekmodGoldMaintenanceEra() const
+int CvImprovementEntry::GetGoldMaintenanceEra() const
 {
-	return m_iLekmodGoldMaintenanceEra;
+	return m_iGoldMaintenanceEra;
 }
-int CvImprovementEntry::GetLekmodGoldMaintenanceEraChange() const
+int CvImprovementEntry::GetGoldMaintenanceEraChange() const
 {
-	return m_iLekmodGoldMaintenanceEraChange;
+	return m_iGoldMaintenanceEraChange;
 }
 #endif
 
@@ -919,32 +919,32 @@ int CvImprovementEntry::GetResourceExtractionMod() const
 {
 	return m_iResourceExtractionMod;
 }
-#ifdef LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
-/// Yields when no adjacent plot has the same improvement (Improvement_LekmodIsolatedYields)
-const std::vector<std::pair<int, std::pair<int, int> > >& CvImprovementEntry::GetLekmodIsolatedYields() const
+#ifdef IMPROVEMENT_ISOLATED_YIELDS
+/// Yields when no adjacent plot has the same improvement (Improvement_IsolatedYields)
+const std::vector<std::pair<int, std::pair<int, int> > >& CvImprovementEntry::GetIsolatedYields() const
 {
-	return m_aLekmodIsolatedYields;
+	return m_aIsolatedYields;
 }
 #endif
-#ifdef LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
+#ifdef IMPROVEMENT_ADJACENT_MOUNTAIN
 /// Can only be built next to a mountain
-bool CvImprovementEntry::IsLekmodRequiresAdjacentMountain() const
+bool CvImprovementEntry::IsRequiresAdjacentMountain() const
 {
-	return m_bLekmodRequiresAdjacentMountain;
+	return m_bRequiresAdjacentMountain;
 }
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
+#ifdef IMPROVEMENT_NO_FEATURE
 /// Can't be built on a feature unless Improvement_ValidFeatures lists it
-bool CvImprovementEntry::IsLekmodNoFeature() const
+bool CvImprovementEntry::IsNoFeature() const
 {
-	return m_bLekmodNoFeature;
+	return m_bNoFeature;
 }
 #endif
-#ifdef LEKMOD_IMPROVEMENT_FORT_GROUP
+#ifdef IMPROVEMENT_FORT_GROUP
 /// Counts as a Fort for the no-two-adjacent rule
-bool CvImprovementEntry::IsLekmodCountsAsFort() const
+bool CvImprovementEntry::IsCountsAsFort() const
 {
-	return m_bLekmodCountsAsFort;
+	return m_bCountsAsFort;
 }
 #endif
 
@@ -1143,7 +1143,7 @@ bool CvImprovementEntry::IsAllowsSailLand() const // from Izy
 {
     return m_bAllowsSailLand;
 }
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 /// The tile yields exactly this improvement's Improvement_Yields (terrain, features, resources and all bonuses are ignored)
 bool CvImprovementEntry::IsOverridesTileYields() const
 {
@@ -1263,7 +1263,7 @@ int CvImprovementEntry::GetYieldChangePerEra(int i) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piYieldPerEra ? m_piYieldPerEra[i] : 0;
 }
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 /// Yield per era of the owner (Ancient Era = 1x)
 int CvImprovementEntry::GetYieldPerOwnerEra(int i) const
 {
@@ -1457,8 +1457,8 @@ int CvImprovementEntry::GetImprovementAdjacentAmount(int i, int j) const
 // New method to trigger the visual changes when nessesary
 bool CvImprovementEntry::HasAnyAdjacencyYieldBonus() const
 {
-#ifdef LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
-	if (!m_aLekmodIsolatedYields.empty())
+#ifdef IMPROVEMENT_ISOLATED_YIELDS
+	if (!m_aIsolatedYields.empty())
 		return true;
 #endif
 	for (int i = 0; i < GC.getNumImprovementInfos(); ++i)

@@ -341,16 +341,16 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 	CvTeam* pFromTeam = &GET_TEAM(eFromTeam);
 	CvTeam* pToTeam = &GET_TEAM(eToTeam);
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Pariah: nobody trades with the chosen civ (peace is still possible)
-	if (eItem != TRADE_ITEM_PEACE_TREATY && (GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_TARGET_NO_TRADE, ePlayer) != 0 || GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_TARGET_NO_TRADE, eToPlayer) != 0))
+	if (eItem != TRADE_ITEM_PEACE_TREATY && (GC.getGame().GetGameLeagues()->SumActive(LRC_TARGET_NO_TRADE, ePlayer) != 0 || GC.getGame().GetGameLeagues()->SumActive(LRC_TARGET_NO_TRADE, eToPlayer) != 0))
 		return false;
 #endif
-#ifdef LEKMOD_WAR_DEALS_NEED_PEACE
+#ifdef WAR_DEALS_NEED_PEACE
 	// At war between major civs, only a deal that makes peace is possible
 	if (eItem != TRADE_ITEM_PEACE_TREATY && !pFromTeam->isMinorCiv() && !pToTeam->isMinorCiv() && !pFromPlayer->isBarbarian() && !pToPlayer->isBarbarian()
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-		&& LekmodPatchLevel() >= 3 // a patch 3 rule (with Start at War)
+#ifdef PATCH_LEVEL_SWITCH
+		&& PatchLevel() >= 3 // a patch 3 rule (with Start at War)
 #endif
 		&& pFromTeam->isAtWar(eToTeam) && !IsPeaceTreatyTrade(ePlayer) && !IsPeaceTreatyTrade(eToPlayer))
 		return false;
@@ -383,14 +383,14 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		if (!(GET_PLAYER(ePlayer).isHuman() && GET_PLAYER(eToPlayer).isHuman()) && GC.getGame().isOption("GAMEOPTION_AI_GIMP_NO_DEALS"))
 			return false;
 #endif
-#ifdef LEKMOD_NO_GOLD_TRADE
-#ifdef LEKMOD_SPECS_2026_10_27
+#ifdef NO_GOLD_TRADE
+#ifdef SPECS_2026_10_27
 		// Lump-sum gold can be traded once either player knows Banking (no Declaration of Friendship needed)
 		{
-			const TechTypes eLekmodBanking = (TechTypes)GC.getInfoTypeForString("TECH_BANKING", true);
-			if (eLekmodBanking == NO_TECH)
+			const TechTypes eBanking = (TechTypes)GC.getInfoTypeForString("TECH_BANKING", true);
+			if (eBanking == NO_TECH)
 				return false;
-			if (!GET_TEAM(pFromPlayer->getTeam()).GetTeamTechs()->HasTech(eLekmodBanking) && !GET_TEAM(pToPlayer->getTeam()).GetTeamTechs()->HasTech(eLekmodBanking))
+			if (!GET_TEAM(pFromPlayer->getTeam()).GetTeamTechs()->HasTech(eBanking) && !GET_TEAM(pToPlayer->getTeam()).GetTeamTechs()->HasTech(eBanking))
 				return false;
 		}
 #else
@@ -398,7 +398,7 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		return false;
 #endif
 #endif
-#if !(defined(LEKMOD_NO_GOLD_TRADE) && defined(LEKMOD_SPECS_2026_10_27))
+#if !(defined(NO_GOLD_TRADE) && defined(SPECS_2026_10_27))
 		// DoF has not been made with this player
 		if (!this->IsPeaceTreatyTrade(eToPlayer) && !this->IsPeaceTreatyTrade(ePlayer))
 		{
@@ -409,9 +409,9 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 
 		// Can't trade more Gold than you have
 		int iGold = iData1;
-#ifdef LEKMOD_HIDDEN_GOLD_ASK_ANY
+#ifdef HIDDEN_GOLD_ASK_ANY
 		// a hidden treasury (Switzerland): any amount may be asked for; checked only when the deal is completed
-		if (!bFinalizing && pFromPlayer->GetPlayerTraits()->GetLekmodTraitInt(LTI_HIDDEN_GOLD) > 0)
+		if (!bFinalizing && pFromPlayer->GetPlayerTraits()->GetTraitInt(LTI_HIDDEN_GOLD) > 0)
 			iGold = -1;
 #endif
 		if(iGold != -1 && iGoldAvailable < iGold)
@@ -568,11 +568,11 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 				}
 			}
 
-#ifdef LEKMOD_DISABLE_STRATEGIC_TRADING_OPTION
+#ifdef DISABLE_STRATEGIC_TRADING_OPTION
 			// Lobby setting: strategic resources can't be traded at all
 			if (eUsage == RESOURCEUSAGE_STRATEGIC && GC.getGame().isOption("GAMEOPTION_DISABLE_STRATEGIC_TRADING")
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-				&& pFromPlayer->GetPlayerTraits()->GetLekmodTraitInt(LTI_STRATEGIC_TRADE) == 0 && pToPlayer->GetPlayerTraits()->GetLekmodTraitInt(LTI_STRATEGIC_TRADE) == 0 // UAE
+#ifdef CIV_TRAIT_FLAGS
+				&& pFromPlayer->GetPlayerTraits()->GetTraitInt(LTI_STRATEGIC_TRADE) == 0 && pToPlayer->GetPlayerTraits()->GetTraitInt(LTI_STRATEGIC_TRADE) == 0 // UAE
 #endif
 				)
 				return false;
@@ -671,7 +671,7 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		// Neither of us yet has the Tech for OP
 		if(!pFromTeam->isOpenBordersTradingAllowed() && !pToTeam->isOpenBordersTradingAllowed())
 			return false;
-#ifndef LEKMOD_SPECS_2026_11_18
+#ifndef SPECS_2026_11_18
 		// Embassy has not been established
 		if(!pFromTeam->HasEmbassyAtTeam(eToTeam))
 			return false;
@@ -767,9 +767,9 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 			}
 		}
 #endif
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 		// a Non-Aggression Pact needs a diplomat of one of us established in the other's capital
-		if (!GET_PLAYER(ePlayer).GetEspionage()->LekmodHasDiplomatWith(eToPlayer) && !GET_PLAYER(eToPlayer).GetEspionage()->LekmodHasDiplomatWith(ePlayer))
+		if (!GET_PLAYER(ePlayer).GetEspionage()->HasDiplomatWith(eToPlayer) && !GET_PLAYER(eToPlayer).GetEspionage()->HasDiplomatWith(ePlayer))
 			return false;
 #endif
 		// Already has DP
@@ -904,14 +904,14 @@ bool CvDeal::IsPossibleToTradeItem(PlayerTypes ePlayer, PlayerTypes eToPlayer, T
 		if(!pToTeam->isAtWar(eFromTeam))
 			return false;
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// Breakdown of International Relations: no peace between major civs
-		if (!pFromTeam->isMinorCiv() && !pToTeam->isMinorCiv() && GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BREAKDOWN) != 0)
+		if (!pFromTeam->isMinorCiv() && !pToTeam->isMinorCiv() && GC.getGame().GetGameLeagues()->SumActive(LRC_BREAKDOWN) != 0)
 			return false;
 #endif
-#ifdef LEKMOD_WAR_START
+#ifdef WAR_START
 		// Start at war: no peace between major civs before the set turn
-		if(GC.getGame().isOption("GAMEOPTION_LEKMOD_WAR_START") && GC.getGame().getGameTurn() < LEKMOD_WAR_START_PEACE_TURN
+		if(GC.getGame().isOption("GAMEOPTION_WAR_START") && GC.getGame().getGameTurn() < WAR_START_PEACE_TURN
 			&& !pFromTeam->isMinorCiv() && !pToTeam->isMinorCiv())
 			return false;
 #endif
@@ -1362,7 +1362,7 @@ void CvDeal::AddGoldTrade(PlayerTypes eFrom, int iAmount)
 /// Insert a gold per turn trade
 void CvDeal::AddGoldPerTurnTrade(PlayerTypes eFrom, int iAmount, int iDuration)
 {
-#ifdef LEKMOD_GPT_DEAL_FIXED_DURATION
+#ifdef GPT_DEAL_FIXED_DURATION
 	// fixed turns, not the speed's deal length; the long length only when asked for exactly
 	iDuration = (iDuration == GC.getGOLD_PER_TURN_DEAL_DURATION_LONG()) ? GC.getGOLD_PER_TURN_DEAL_DURATION_LONG() : GC.getGOLD_PER_TURN_DEAL_DURATION();
 #endif
@@ -1532,9 +1532,9 @@ void CvDeal::AddOpenBorders(PlayerTypes eFrom, int iDuration)
 	{
 		CvTradedItem item;
 		item.m_eItemType = TRADE_ITEM_OPEN_BORDERS;
-#ifdef LEKMOD_OPEN_BORDERS_FIXED_DURATION
+#ifdef OPEN_BORDERS_FIXED_DURATION
 		item.m_iDuration = GC.getOPEN_BORDERS_DURATION(); // like the defensive pact: fixed turns, not the speed's deal length
-#ifdef LEKMOD_OPEN_BORDERS_INDEFINITE
+#ifdef OPEN_BORDERS_INDEFINITE
 		// Until war: deals between players are cancelled when they go to war
 		if(iDuration >= GC.getOPEN_BORDERS_INDEFINITE_DURATION())
 			item.m_iDuration = GC.getOPEN_BORDERS_INDEFINITE_DURATION();
@@ -1911,7 +1911,7 @@ int CvDeal::GetGoldPerTurnTrade(PlayerTypes eFrom)
 
 bool CvDeal::ChangeGoldPerTurnTrade(PlayerTypes eFrom, int iNewAmount, int iDuration)
 {
-#ifdef LEKMOD_GPT_DEAL_FIXED_DURATION
+#ifdef GPT_DEAL_FIXED_DURATION
 	// fixed turns, not the speed's deal length; the long length only when asked for exactly
 	iDuration = (iDuration == GC.getGOLD_PER_TURN_DEAL_DURATION_LONG()) ? GC.getGOLD_PER_TURN_DEAL_DURATION_LONG() : GC.getGOLD_PER_TURN_DEAL_DURATION();
 #endif
@@ -2582,7 +2582,7 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 			}
 		}
 
-#ifdef LEKMOD_MULTIPLE_DEAL_PROPOSALS
+#ifdef MULTIPLE_DEAL_PROPOSALS
 		// Several proposals can be open at once: tell both players when an accepted one can no longer be completed
 		if(bAccepted && !bValid)
 		{
@@ -2593,9 +2593,9 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 				CvPlayer& kNotify = GET_PLAYER(eNotify);
 				if(kNotify.isHuman() && kNotify.GetNotifications())
 				{
-					Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_NTFN_DEAL_FAILED");
+					Localization::String strMessage = Localization::Lookup("TXT_KEY_NTFN_DEAL_FAILED");
 					strMessage << GET_PLAYER(eOther).getName();
-					Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_NTFN_DEAL_FAILED_SUMMARY");
+					Localization::String strSummary = Localization::Lookup("TXT_KEY_NTFN_DEAL_FAILED_SUMMARY");
 					kNotify.GetNotifications()->Add(NOTIFICATION_GENERIC, strMessage.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
 				}
 			}
@@ -2769,7 +2769,7 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 				}
 				else if(it->m_eItemType == TRADE_ITEM_DECLARATION_OF_FRIENDSHIP)
 				{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 					// New Zealand: a new Declaration of Friendship gives Faith, Culture and Gold to both sides
 					if (!GET_PLAYER(eAcceptedFromPlayer).GetDiplomacyAI()->IsDoFAccepted(eAcceptedToPlayer) || !GET_PLAYER(eAcceptedToPlayer).GetDiplomacyAI()->IsDoFAccepted(eAcceptedFromPlayer))
 					{
@@ -2778,8 +2778,8 @@ bool CvGameDeals::FinalizeDeal(PlayerTypes eFromPlayer, PlayerTypes eToPlayer, b
 						{
 							CvPlayer& kOwner = GET_PLAYER(aeSides[iSide]);
 							CvPlayer& kPartner = GET_PLAYER(aeSides[1 - iSide]);
-							const int iOwn = kOwner.GetPlayerTraits()->GetLekmodTraitInt(LTI_DOF_OWN_BONUS);
-							const int iPartner = kOwner.GetPlayerTraits()->GetLekmodTraitInt(LTI_DOF_PARTNER_BONUS);
+							const int iOwn = kOwner.GetPlayerTraits()->GetTraitInt(LTI_DOF_OWN_BONUS);
+							const int iPartner = kOwner.GetPlayerTraits()->GetTraitInt(LTI_DOF_PARTNER_BONUS);
 							if (iOwn > 0)
 							{
 								kOwner.ChangeFaith(iOwn);

@@ -213,8 +213,8 @@ IF EXIST "%patchfolder%\LegalScreen.xml.bak" (
 )
 echo LekmodUiConfigured = true> "%patchfolder%\Lua\UI\LekmodUiConfigured.lua"
 echo LekmodUiConfigured = true> "%patchfolder%\Lua\Utilities\LekmodUiConfigured.lua"
-IF DEFINED LEKEUI echo LekmodEuiInstalled = true>> "%patchfolder%\Lua\UI\LekmodUiConfigured.lua"
-IF DEFINED LEKEUI echo LekmodEuiInstalled = true>> "%patchfolder%\Lua\Utilities\LekmodUiConfigured.lua"
+IF DEFINED LEKEUI echo EuiInstalled = true>> "%patchfolder%\Lua\UI\LekmodUiConfigured.lua"
+IF DEFINED LEKEUI echo EuiInstalled = true>> "%patchfolder%\Lua\Utilities\LekmodUiConfigured.lua"
 set "LEKMOD_FRONTEND=%patchfolder%\Lua\UI\FrontEnd.lua"
 powershell -NoProfile -Command "$p=$env:LEKMOD_FRONTEND; if([IO.File]::Exists($p)){ $c=[IO.File]::ReadAllText($p); $n=$c.Replace('local LEKMOD_UI_CHECK_DONE = false','local LEKMOD_UI_CHECK_DONE = true'); if($n -ne $c){ [IO.File]::WriteAllText($p,$n) } }"
 REM --------------------------------------------------------------------------------------------------

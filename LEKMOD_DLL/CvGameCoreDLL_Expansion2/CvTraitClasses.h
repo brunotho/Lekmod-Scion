@@ -25,7 +25,7 @@ struct FreeResourceCities
 		, m_bUniqueArea(false)
 		, m_bCycleGroup(false)
 		, m_bClaimPlot(false)
-		, m_iLekmodCoastalQuantity(0)
+		, m_iCoastalQuantity(0)
 	{
 	};
 
@@ -46,7 +46,7 @@ struct FreeResourceCities
 	bool m_bTech;
 	bool m_bUniqueArea;
 	bool m_bClaimPlot;
-	int m_iLekmodCoastalQuantity; // Indonesia: coastal cities on an already used landmass get this many copies (0 = none)
+	int m_iCoastalQuantity; // Indonesia: coastal cities on an already used landmass get this many copies (0 = none)
 };
 
 struct MayaBonusChoice
@@ -75,9 +75,9 @@ struct MayaBonusChoice
 //!  - Populated from XML\Civilizations\CIV5Traits.xml
 //!  - Array of these contained in CvTraitXMLEntries class
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-// Traits.Lekmod* integer / type columns read by name (types: -1 = none). Add one = enum entry + name + bType in s_aLekmodTraitInts.
-enum LekmodTraitInt
+#ifdef CIV_TRAIT_FLAGS
+// Traits.Lekmod* integer / type columns read by name (types: -1 = none). Add one = enum entry + name + bType in s_aTraitInts.
+enum TraitInt
 {
 	LTI_CHOP_FAITH_COST,				// chopping costs Faith equal to the Production (Celts)
 	LTI_NO_ROUTE_FEATURE,				// type: no routes on this feature (Celts: Forest)
@@ -159,7 +159,7 @@ enum LekmodTraitInt
 	LTI_ALL_PANTHEONS,					// cities use the pantheon beliefs of every religion with followers in them (Ottomans)
 	LTI_KEEP_FEATURE_ON_BUILD,			// type: improvements are built on this feature without removing it, no clearing time or tech (Vietnam: Marsh)
 	LTI_HIDDEN_GOLD,					// others don't see this player's Gold total; offers may ask for any amount (Switzerland)
-	NUM_LEKMOD_TRAIT_INTS
+	NUM_TRAIT_INTS
 };
 #endif
 class CvTraitEntry: public CvBaseInfo
@@ -302,48 +302,48 @@ public:
 #ifdef LEKMOD_TRAIT_CIVILIAN_EMBARK_ONE_MOVE
     bool IsCiviliansEmbarkOneMove() const;
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	TechTypes GetLekmodFreeUnitPrereqTech2() const;
-	bool IsLekmodNoPledgeProtection() const;
-	bool IsLekmodTributeKeepsPledge() const;
-	int GetLekmodUnhappinessCap() const;
-	int GetLekmodGoldModifierAtPeace() const;
-	const std::vector<std::pair<int, int> >& GetLekmodTrainedPromotions() const;
-	const std::vector<std::pair<int, int> >& GetLekmodBuildingClassFreeExperience() const;
-	bool IsLekmodGoldenAgeHappinessYields() const;
-	bool IsLekmodGoldenAgeGreatPeople() const;
-	bool IsLekmodGoldenAgeWLTKD() const;
-	int GetLekmodExcessHappinessGAModifier() const;
-	struct LekmodBuildingClassOverride
+#ifdef CIV_TRAIT_FLAGS
+	TechTypes GetFreeUnitPrereqTech2() const;
+	bool IsNoPledgeProtection() const;
+	bool IsTributeKeepsPledge() const;
+	int GetUnhappinessCap() const;
+	int GetGoldModifierAtPeace() const;
+	const std::vector<std::pair<int, int> >& GetTrainedPromotions() const;
+	const std::vector<std::pair<int, int> >& GetBuildingClassFreeExperience() const;
+	bool IsGoldenAgeHappinessYields() const;
+	bool IsGoldenAgeGreatPeople() const;
+	bool IsGoldenAgeWLTKD() const;
+	int GetExcessHappinessGAModifier() const;
+	struct BuildingClassOverride
 	{
 		int m_eClass, m_eTech;
 		bool m_bNoClassesNeeded;
 		bool m_bNoPolicyNeeded;
 	};
-	const std::vector<LekmodBuildingClassOverride>& GetLekmodBuildingClassOverrides() const;
-	const std::vector<std::pair<int, int> >& GetLekmodFreeUnits() const; // unit class, tech
+	const std::vector<BuildingClassOverride>& GetBuildingClassOverrides() const;
+	const std::vector<std::pair<int, int> >& GetFreeUnits() const; // unit class, tech
 #ifdef LEKMOD_PORTUGAL
-	struct LekmodFirstTradeRouteBonus
+	struct FirstTradeRouteBonus
 	{
 		int m_eEra, m_eYield, m_iYield, m_iGreatWorks;
 	};
-	const std::vector<LekmodFirstTradeRouteBonus>& GetLekmodFirstTradeRouteBonuses() const;
+	const std::vector<FirstTradeRouteBonus>& GetLekmodFirstTradeRouteBonuses() const;
 #endif
-	int GetLekmodTraitInt(LekmodTraitInt eCol) const;
-	bool IsLekmodFasterInHillsCiviliansOnly() const;
-	int GetLekmodEarlyBuildingImprovement() const;
-	int GetLekmodEarlyBuildingProductionMod() const;
+	int GetTraitInt(TraitInt eCol) const;
+	bool IsFasterInHillsCiviliansOnly() const;
+	int GetEarlyBuildingImprovement() const;
+	int GetEarlyBuildingProductionMod() const;
 	int GetLekmodEarlyBuildingEra() const;
-	int GetLekmodClosestMinorAnchor() const;
-	const std::vector<std::pair<int, int> >& GetLekmodBuildingClassDefense() const;
+	int GetClosestMinorAnchor() const;
+	const std::vector<std::pair<int, int> >& GetBuildingClassDefense() const;
 #endif
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
-	struct LekmodPlotYield
+#ifdef TRAIT_PLOT_YIELDS
+	struct PlotYield
 	{
 		int m_eYield, m_iYield, m_eTerrain, m_eFeature, m_eResourceClass, m_eImprovement, m_eTech, m_eBuildingClass;
 		bool m_bNoImprovement, m_bAdjacentNaturalWonder, m_bAdjacentOwnCity, m_bPantheon, m_bReligion, m_bNaturalWonder, m_bRiver;
 	};
-	const std::vector<LekmodPlotYield>& GetLekmodPlotYields() const;
+	const std::vector<PlotYield>& GetPlotYields() const;
 #endif
 	bool IsNoHillsImprovementMaintenance() const;
 	bool IsTechBoostFromCapitalScienceBuildings() const;
@@ -630,33 +630,33 @@ protected:
 #ifdef LEKMOD_TRAIT_CIVILIAN_EMBARK_ONE_MOVE
     bool m_bCiviliansEmbarkOneMove;
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	TechTypes m_eLekmodFreeUnitPrereqTech2;
-	bool m_bLekmodNoPledgeProtection;
-	bool m_bLekmodTributeKeepsPledge;
-	int m_iLekmodUnhappinessCap;
-	int m_iLekmodGoldModifierAtPeace;
-	std::vector<std::pair<int, int> > m_aLekmodTrainedPromotions; // promotion, adjacent terrain (-1 = any city)
-	std::vector<std::pair<int, int> > m_aLekmodBuildingClassFreeExperience; // building class, XP
-	bool m_bLekmodGoldenAgeHappinessYields;
-	bool m_bLekmodGoldenAgeGreatPeople;
-	bool m_bLekmodGoldenAgeWLTKD;
-	int m_iLekmodExcessHappinessGAModifier;
-	int m_aiLekmodTraitInts[NUM_LEKMOD_TRAIT_INTS];
-	std::vector<LekmodBuildingClassOverride> m_aLekmodBuildingClassOverrides;
-	std::vector<std::pair<int, int> > m_aLekmodFreeUnits;
+#ifdef CIV_TRAIT_FLAGS
+	TechTypes m_eFreeUnitPrereqTech2;
+	bool m_bNoPledgeProtection;
+	bool m_bTributeKeepsPledge;
+	int m_iUnhappinessCap;
+	int m_iGoldModifierAtPeace;
+	std::vector<std::pair<int, int> > m_aTrainedPromotions; // promotion, adjacent terrain (-1 = any city)
+	std::vector<std::pair<int, int> > m_aBuildingClassFreeExperience; // building class, XP
+	bool m_bGoldenAgeHappinessYields;
+	bool m_bGoldenAgeGreatPeople;
+	bool m_bGoldenAgeWLTKD;
+	int m_iExcessHappinessGAModifier;
+	int m_aiTraitInts[NUM_TRAIT_INTS];
+	std::vector<BuildingClassOverride> m_aBuildingClassOverrides;
+	std::vector<std::pair<int, int> > m_aFreeUnits;
 #ifdef LEKMOD_PORTUGAL
-	std::vector<LekmodFirstTradeRouteBonus> m_aLekmodFirstTradeRouteBonuses;
+	std::vector<FirstTradeRouteBonus> m_aFirstTradeRouteBonuses;
 #endif
-	bool m_bLekmodFasterInHillsCiviliansOnly;
-	int m_iLekmodEarlyBuildingImprovement;
-	int m_iLekmodEarlyBuildingProductionMod;
+	bool m_bFasterInHillsCiviliansOnly;
+	int m_iEarlyBuildingImprovement;
+	int m_iEarlyBuildingProductionMod;
 	int m_iLekmodEarlyBuildingEra;
-	int m_iLekmodClosestMinorAnchor;
-	std::vector<std::pair<int, int> > m_aLekmodBuildingClassDefense; // building class, city strength (hundredths)
+	int m_iClosestMinorAnchor;
+	std::vector<std::pair<int, int> > m_aBuildingClassDefense; // building class, city strength (hundredths)
 #endif
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
-	std::vector<LekmodPlotYield> m_aLekmodPlotYields;
+#ifdef TRAIT_PLOT_YIELDS
+	std::vector<PlotYield> m_aPlotYields;
 #endif
 	bool m_bNoHillsImprovementMaintenance;
 	bool m_bTechBoostFromCapitalScienceBuildings;
@@ -860,33 +860,33 @@ public:
 
 	// Accessor functions
 	bool HasTrait(TraitTypes eTrait) const;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	bool IsLekmodNoPledgeProtection() const;
-	bool IsLekmodTributeKeepsPledge() const;
-	bool LekmodFreeUnitMatches(uint uiIndex, TechTypes eTech) const;
-	int GetLekmodUnhappinessCap() const;
-	int GetLekmodGoldModifierAtPeace() const;
-	void LekmodApplyTrainedUnitEffects(const CvCity* pCity, CvUnit* pUnit) const;
-	int GetLekmodTrainedUnitExperience(const CvCity* pCity) const;
-	bool IsLekmodTraitFlag(int iFlag) const; // 0 GA happiness yields, 1 GA great people, 2 GA WLTKD
-	int GetLekmodExcessHappinessGAModifier() const;
-	int GetLekmodBuildingClassTech(BuildingClassTypes eClass) const; // -1: no override
-	bool IsLekmodBuildingNoClassesNeeded(BuildingClassTypes eClass) const;
-	bool IsLekmodBuildingNoPolicyNeeded(BuildingClassTypes eClass) const;
-	void LekmodGetFreeUnitsForTech(TechTypes eTech, std::vector<int>& aiUnitClasses) const;
+#ifdef CIV_TRAIT_FLAGS
+	bool IsNoPledgeProtection() const;
+	bool IsTributeKeepsPledge() const;
+	bool FreeUnitMatches(uint uiIndex, TechTypes eTech) const;
+	int GetUnhappinessCap() const;
+	int GetGoldModifierAtPeace() const;
+	void ApplyTrainedUnitEffects(const CvCity* pCity, CvUnit* pUnit) const;
+	int GetTrainedUnitExperience(const CvCity* pCity) const;
+	bool IsTraitFlag(int iFlag) const; // 0 GA happiness yields, 1 GA great people, 2 GA WLTKD
+	int GetExcessHappinessGAModifier() const;
+	int GetBuildingClassTech(BuildingClassTypes eClass) const; // -1: no override
+	bool IsBuildingNoClassesNeeded(BuildingClassTypes eClass) const;
+	bool IsBuildingNoPolicyNeeded(BuildingClassTypes eClass) const;
+	void GetFreeUnitsForTech(TechTypes eTech, std::vector<int>& aiUnitClasses) const;
 #ifdef LEKMOD_PORTUGAL
-	bool LekmodHasFirstTradeRouteBonuses() const;
-	void LekmodGetFirstTradeRouteBonuses(EraTypes eEra, std::vector<CvTraitEntry::LekmodFirstTradeRouteBonus>& aBonuses) const;
+	bool HasFirstTradeRouteBonuses() const;
+	void LekmodGetFirstTradeRouteBonuses(EraTypes eEra, std::vector<CvTraitEntry::FirstTradeRouteBonus>& aBonuses) const;
 #endif
-	int GetLekmodTraitInt(LekmodTraitInt eCol) const; // sum over active traits
-	int GetLekmodTraitType(LekmodTraitInt eCol) const; // first active trait's type, -1 = none
-	bool IsLekmodFasterInHillsCiviliansOnly() const;
-	int GetLekmodEarlyBuildingProductionMod(const CvCity* pCity, BuildingTypes eBuilding) const;
-	int GetLekmodClosestMinorAnchor() const;
-	int GetLekmodBuildingClassDefense(BuildingClassTypes eClass) const;
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
-	bool HasLekmodPlotYields() const;
-	int GetLekmodTraitPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const;
+	int GetTraitInt(TraitInt eCol) const; // sum over active traits
+	int GetTraitType(TraitInt eCol) const; // first active trait's type, -1 = none
+	bool IsFasterInHillsCiviliansOnly() const;
+	int GetEarlyBuildingProductionMod(const CvCity* pCity, BuildingTypes eBuilding) const;
+	int GetClosestMinorAnchor() const;
+	int GetBuildingClassDefense(BuildingClassTypes eClass) const;
+#ifdef TRAIT_PLOT_YIELDS
+	bool HasPlotYields() const;
+	int GetTraitPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const;
 #endif
 #endif
 	int GetGreatPeopleRateModifier() const

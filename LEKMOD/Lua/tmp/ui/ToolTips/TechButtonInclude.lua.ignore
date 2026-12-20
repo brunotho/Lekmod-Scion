@@ -131,14 +131,14 @@ function GatherInfoAboutUniqueStuff( civType )
 end
 
 
--- LEKMOD: the buildings a tech unlocks (PrereqTech or the alternative Buildings.LekmodPrereqTechOr),
+-- LEKMOD: the buildings a tech unlocks (PrereqTech or the alternative Buildings.PrereqTechOr),
 -- buildings before wonders and each group in database order, like the base screen shows them
-function LekmodGetTechBuildings( techType )
+function GetTechBuildings( techType )
 	local list = {};
 	for row in GameInfo.Buildings{ PrereqTech = techType } do
 		table.insert( list, row );
 	end
-	for row in GameInfo.Buildings{ LekmodPrereqTechOr = techType } do
+	for row in GameInfo.Buildings{ PrereqTechOr = techType } do
 		table.insert( list, row );
 	end
 	local function isWonder( row )
@@ -156,10 +156,10 @@ end
 -- LEKMOD (2026-11-27): embarked movement once this tech is known: the base value plus the EmbarkedMoveChange of every
 -- tech that gives it up to this one's tree column. Techs among those this one doesn't need (Steam Power doesn't need
 -- Navigation) are named in the text. Policies and civ abilities can add more.
-local g_LekmodEmbarkCache = {};
-function LekmodEmbarkedMovesText( tech )
-	if g_LekmodEmbarkCache[tech.Type] ~= nil then
-		return g_LekmodEmbarkCache[tech.Type];
+local g_EmbarkCache = {};
+function EmbarkedMovesText( tech )
+	if g_EmbarkCache[tech.Type] ~= nil then
+		return g_EmbarkCache[tech.Type];
 	end
 	local needed = {};
 	local function walk( techType )
@@ -184,11 +184,11 @@ function LekmodEmbarkedMovesText( tech )
 	end
 	local text;
 	if #others == 0 then
-		text = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_EMBARKED_MOVES_TOTAL", total );
+		text = Locale.ConvertTextKey( "TXT_KEY_EMBARKED_MOVES_TOTAL", total );
 	else
-		text = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_EMBARKED_MOVES_TOTAL_WITH", total, table.concat( others, ", " ) );
+		text = Locale.ConvertTextKey( "TXT_KEY_EMBARKED_MOVES_TOTAL_WITH", total, table.concat( others, ", " ) );
 	end
-	g_LekmodEmbarkCache[tech.Type] = text;
+	g_EmbarkCache[tech.Type] = text;
 	return text;
 end
 
@@ -231,7 +231,7 @@ function AddSmallButtonsToTechButton( thisTechButtonInstance, tech, maxSmallButt
 		end
  	end
  	
- 	for _, thisBuildingInfo in ipairs( LekmodGetTechBuildings( techType ) ) do
+ 	for _, thisBuildingInfo in ipairs( GetTechBuildings( techType ) ) do
  		-- if this tech grants this player the ability to construct this building
 		if validBuildingBuilds[thisBuildingInfo.BuildingClass] == thisBuildingInfo.Type then
 			local buttonName = "B"..tostring(buttonNum);
@@ -399,7 +399,7 @@ function AddSmallButtonsToTechButton( thisTechButtonInstance, tech, maxSmallButt
 	end	
 
 	-- LEKMOD: on the tech that allows embarking, the extra embarked movement is just the starting value (no own icon)
-	-- LEKMOD (2026-11-27): the icons name the total embarked movement with this tech (LekmodEmbarkedMovesText)
+	-- LEKMOD (2026-11-27): the icons name the total embarked movement with this tech (EmbarkedMovesText)
 	if tech.EmbarkedMoveChange > 0 and not tech.AllowsEmbarking then
 		local buttonName = "B"..tostring(buttonNum);
 		local thisButton = thisTechButtonInstance[buttonName];
@@ -407,7 +407,7 @@ function AddSmallButtonsToTechButton( thisTechButtonInstance, tech, maxSmallButt
 			IconHookup( 14, textureSize, "UNIT_ACTION_ATLAS", thisButton ); -- LEKMOD: the Embark action icon
 			thisButton:SetHide( false );
 			setCircularHover( buttonNum, true );
-			thisButton:SetToolTipString( LekmodEmbarkedMovesText( tech ) );
+			thisButton:SetToolTipString( EmbarkedMovesText( tech ) );
 			buttonNum = buttonNum + 1;
 		end
 	end
@@ -419,7 +419,7 @@ function AddSmallButtonsToTechButton( thisTechButtonInstance, tech, maxSmallButt
 			IconHookup( 14, textureSize, "UNIT_ACTION_ATLAS", thisButton ); -- LEKMOD: the Embark action icon
 			thisButton:SetHide( false );
 			setCircularHover( buttonNum, true );
-			thisButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_ALLOWS_EMBARKING" ) .. "[NEWLINE]" .. LekmodEmbarkedMovesText( tech ) );
+			thisButton:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_ALLOWS_EMBARKING" ) .. "[NEWLINE]" .. EmbarkedMovesText( tech ) );
 			buttonNum = buttonNum + 1;
 		end
 	end

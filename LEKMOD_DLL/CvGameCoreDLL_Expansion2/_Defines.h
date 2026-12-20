@@ -864,120 +864,120 @@
 // We Love The King Day resource requested changes if it takes too long to fulfill
 #define NQ_WLTKD_RESOURCE_DEMAND_EXPIRES
 // An unfulfilled luxury demand expires after one WLTKD length instead of two (10 turns on quick)
-#define LEKMOD_WLTKD_DEMAND_EXPIRES_AFTER_ONE_LENGTH
+#define WLTKD_DEMAND_EXPIRES_AFTER_ONE_LENGTH
 // The first team to circumnavigate the globe gets CIRCUMNAVIGATE_GOLD; all major civs get a notification
-#define LEKMOD_CIRCUMNAVIGATION_GOLD
+#define CIRCUMNAVIGATION_GOLD
 // Great Generals earned from combat experience always appear in the capital
-#define LEKMOD_GREAT_GENERAL_SPAWN_CAPITAL
+#define GREAT_GENERAL_SPAWN_CAPITAL
 // Stacked tile purchase discounts (player + city) are capped at PLOT_BUY_MAX_DISCOUNT percent
-#define LEKMOD_PLOT_BUY_DISCOUNT_CAP
+#define PLOT_BUY_DISCOUNT_CAP
 // Captured city resistance lasts at least 1 turn, however much it is reduced
-#define LEKMOD_RESISTANCE_TURNS_MIN_ONE
+#define RESISTANCE_TURNS_MIN_ONE
 // Ships exert no zone of control on land units moving on land (embarked units on water are still affected)
-#define LEKMOD_NO_NAVAL_ZOC_VS_LAND
+#define NO_NAVAL_ZOC_VS_LAND
 // City-state tribute range (local military power comparison) is MINOR_CIV_TRIBUTE_RANGE on every map size
-#define LEKMOD_TRIBUTE_RANGE_FIXED
+#define TRIBUTE_RANGE_FIXED
 // Open borders last OPEN_BORDERS_DURATION turns (not scaled by game speed), like the defensive pact
-#define LEKMOD_OPEN_BORDERS_FIXED_DURATION
+#define OPEN_BORDERS_FIXED_DURATION
 // Trade routes last TRADE_ROUTE_DURATION turns (not scaled by game speed), regardless of distance
-#define LEKMOD_TRADE_ROUTE_FIXED_DURATION
+#define TRADE_ROUTE_FIXED_DURATION
 // Clausewitz's Legacy (temporary policy attack bonus) applies to melee attacks only (also not to air sweeps)
-#define LEKMOD_CLAUSEWITZ_MELEE_ONLY
+#define CLAUSEWITZ_MELEE_ONLY
 // Puppet cities work their tiles with production focus (was gold)
-#define LEKMOD_PUPPET_PRODUCTION_FOCUS
+#define PUPPET_PRODUCTION_FOCUS
 // Lump-sum gold can't be traded in deals (declarations of friendship no longer unlock it); gold per turn can
-#define LEKMOD_NO_GOLD_TRADE
+#define NO_GOLD_TRADE
 // Gold per turn trades last GOLD_PER_TURN_DEAL_DURATION turns (not scaled by game speed), or GOLD_PER_TURN_DEAL_DURATION_LONG
 // when the trade screen asks for exactly that length (the second Gold per Turn button)
-#define LEKMOD_GPT_DEAL_FIXED_DURATION
+#define GPT_DEAL_FIXED_DURATION
 // Spoils of war also trigger for former city-state cities captured from a major civ (non-puppet)
-#define LEKMOD_SPOILS_OF_WAR_FROM_CAPTURED_CITY_STATES
+#define SPOILS_OF_WAR_FROM_CAPTURED_CITY_STATES
 // Each Future Tech gives FUTURE_TECH_BONUS_PERCENT to combat strength and to food, production, gold, culture, tourism
-#define LEKMOD_FUTURE_TECH_BONUS
+#define FUTURE_TECH_BONUS
 // Lobby option GAMEOPTION_DISABLE_STRATEGIC_TRADING forbids trading strategic resources
-#define LEKMOD_DISABLE_STRATEGIC_TRADING_OPTION
+#define DISABLE_STRATEGIC_TRADING_OPTION
 // Maritime city-state food is a city yield in hundredths (decimals, % modifiers like Siam apply) instead of a city tile yield
-#define LEKMOD_MARITIME_FOOD_CITY_YIELD
+#define MARITIME_FOOD_CITY_YIELD
 // City-state food/culture/faith per era come from Eras.CityState* columns (totals per friend/ally status)
-#define LEKMOD_CITY_STATE_ERA_BONUSES
+#define CITY_STATE_ERA_BONUSES
 // Personal city-state quests open for MINOR_CIV_PERSONAL_QUEST_RECYCLE_TURNS turns are replaced by a new quest
-#define LEKMOD_PERSONAL_QUEST_RECYCLE
+#define PERSONAL_QUEST_RECYCLE
 // City-state workers road the land tiles around their cities (lowest priority)
-#define LEKMOD_MINOR_CIV_RING_ROADS
+#define MINOR_CIV_RING_ROADS
 // Pledge to protect rework: tribute breaks the tributing major's pledge, recovery bonus, global tribute notification, influence ticks for pledgers
-#define LEKMOD_PLEDGE_REWORK
+#define PLEDGE_REWORK
 // City-state war declaration penalties: wary (lower resting influence), alienated (faster decay), nemesis (no peace), escalating with the number of declarations
-#define LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#define CS_WAR_DECLARATION_PENALTIES
 // Open borders can also be traded until war (duration OPEN_BORDERS_INDEFINITE_DURATION) besides the fixed 10 turns
-#define LEKMOD_OPEN_BORDERS_INDEFINITE
+#define OPEN_BORDERS_INDEFINITE
 // Policy and pantheon notifications appear as soon as culture/faith gains make them affordable during the turn
-#define LEKMOD_MIDTURN_PICK_NOTIFICATIONS
+#define MIDTURN_PICK_NOTIFICATIONS
 // The ideology prompt appears during the turn as soon as the choice opens (ideology building bought or built mid-turn, new era),
-// CvPlayer::LekmodTestMidTurnIdeologyNotification; before, it came only at the next turn while the freeze already applied.
-#define LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION
+// CvPlayer::TestMidTurnIdeologyNotification; before, it came only at the next turn while the freeze already applied.
+#define MIDTURN_IDEOLOGY_NOTIFICATION
 // City names after the capital (2nd city too for America, Russia, Aksum, Timurids) come in a shuffled order per player and game
-#define LEKMOD_RANDOMIZE_CITY_NAMES
+#define RANDOMIZE_CITY_NAMES
 // Floating damage numbers for air strikes and sweeps without combat animation, and 'No resistance' for empty sweeps
-#define LEKMOD_AIR_COMBAT_FEEDBACK
+#define AIR_COMBAT_FEEDBACK
 // Lua: Unit:GetNumAttacksMadeThisTurn (unit flags mark own units that attacked and can still move)
-#define LEKMOD_UNIT_ATTACKED_FLAG_ICON
+#define UNIT_ATTACKED_FLAG_ICON
 // Lobby option GAMEOPTION_HIGH_CONTRAST_CIV_COLORS: six high-contrast color schemes assigned to the players at random
-#define LEKMOD_HIGH_CONTRAST_CIV_COLORS
+#define HIGH_CONTRAST_CIV_COLORS
 // Several deal proposals from one player can be open at once (UI); accepted deals that became invalid notify both players
-#define LEKMOD_MULTIPLE_DEAL_PROPOSALS
+#define MULTIPLE_DEAL_PROPOSALS
 // Lobby setting for world wonders finished by several players in the same turn: Random (default), Neither (all get gold), Both (all get it)
-#define LEKMOD_WONDER_TIE_RULES
-// Lobby option GAMEOPTION_LEKMOD_WAR_START: major civs are at war when they meet; no peace before turn LEKMOD_WAR_START_PEACE_TURN
-#define LEKMOD_WAR_START
-#define LEKMOD_WAR_START_PEACE_TURN 20
+#define WONDER_TIE_RULES
+// Lobby option GAMEOPTION_WAR_START: major civs are at war when they meet; no peace before turn WAR_START_PEACE_TURN
+#define WAR_START
+#define WAR_START_PEACE_TURN 20
 // At war, a deal between two major civs must make peace: every item other than the peace treaty needs a peace treaty in the
 // same deal (the base game builds war-time AI deals this way; human deals could trade anything). Before
-// LEKMOD_WAR_START_PEACE_TURN in a start-at-war game nothing can be traded. (user, 2026-11-26)
-#define LEKMOD_WAR_DEALS_NEED_PEACE
+// WAR_START_PEACE_TURN in a start-at-war game nothing can be traded. (user, 2026-11-26)
+#define WAR_DEALS_NEED_PEACE
 // The pantheon notification is sent again every turn while a pantheon can be founded, so a lost prompt comes back (user, 2026-11-26)
-#define LEKMOD_PANTHEON_NOTIFICATION_EACH_TURN
+#define PANTHEON_NOTIFICATION_EACH_TURN
 // Beliefs.NewUnitPromotion also goes to the units the player already has when the pantheon is founded (user, 2026-11-26:
 // the starting Scout never got Kin Forged in Blood's Zealot)
-#define LEKMOD_PANTHEON_PROMOTION_EXISTING_UNITS
-// Traits.LekmodHiddenGold (Switzerland): others may ask for any Gold amount, the treasury is only checked when the
-// deal is completed (a deal it can't pay fails for both, LEKMOD_MULTIPLE_DEAL_PROPOSALS notification). Before, the
+#define PANTHEON_PROMOTION_EXISTING_UNITS
+// Traits.HiddenGold (Switzerland): others may ask for any Gold amount, the treasury is only checked when the
+// deal is completed (a deal it can't pay fails for both, MULTIPLE_DEAL_PROPOSALS notification). Before, the
 // amount check while building the offer showed the hidden treasury. (user, 2026-11-26)
-#define LEKMOD_HIDDEN_GOLD_ASK_ANY
+#define HIDDEN_GOLD_ASK_ANY
 // Lekmap Scion ships inside the mod (LEKMOD\Maps\*.lua). The game lists map scripts only from Assets\Maps (and
 // Documents' Maps) and Firaxis' own DLC, so DllMain copies every Maps\*.lua that is missing or differs into
 // Assets\Maps\Lekmap Scion\ and deletes .lua files there the mod no longer has (after snowve's SnowveSyncMapScripts,
 // megawac). The game scanned the map scripts before the DLL loaded, so when this changed anything the define
-// LEKMOD_MAPS_CHANGED > 0 tells the main menu to ask for one restart. xml.log: "Lekmap Scion maps: ...". (user, 2026-11-27)
+// MAPS_CHANGED > 0 tells the main menu to ask for one restart. xml.log: "Lekmap Scion maps: ...". (user, 2026-11-27)
 // Since 2026-11-29 (user) it also deletes .lua files with the same names in other folders under Assets\Maps (old standalone
-// downloads), so our copy always wins and the player never has to clean up (LekmodRemoveOtherCopies).
-// Since 2026-11-29 (user) LEKMOD_MAPS_CHANGED only counts changes the map list shows: a new file, a changed
-// GetMapScriptInfo block (LekmodMapMenuBlock), a removed listed map, old copies. The game reads map code fresh at map
+// downloads), so our copy always wins and the player never has to clean up (RemoveOtherCopies).
+// Since 2026-11-29 (user) MAPS_CHANGED only counts changes the map list shows: a new file, a changed
+// GetMapScriptInfo block (MapMenuBlock), a removed listed map, old copies. The game reads map code fresh at map
 // generation, so the lobby name carries no version and most updates need no restart. Corrected the same day: the game
 // builds its map list after this copy, so the main menu only asks for a restart when the map isn't listed at all.
-#define LEKMOD_BUNDLED_MAPS
+#define BUNDLED_MAPS
 // Resource columns: ImprovementBuildTimeChange (extra build time for the improvement that connects the resource),
 // FoundCity* (one-time effects for a city founded on the resource, with FoundCityTech known) and
 // CityCenter* (production bonuses while a city stands on the resource)
-#define LEKMOD_RESOURCE_CITY_EFFECTS
-// Table Building_LekmodGlobalUnitCombatFreeExperiences: XP for a unit combat class trained in any city of the owner (Hubble: Spaceship Parts)
-#define LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
+#define RESOURCE_CITY_EFFECTS
+// Table Building_GlobalUnitCombatFreeExperiences: XP for a unit combat class trained in any city of the owner (Hubble: Spaceship Parts)
+#define GLOBAL_UNITCOMBAT_XP_BUILDINGS
 // CvPlot::getYieldWithBuild counts the resource for the asking player's team, not the plot owner's
 // (on unowned plots the resource's own yields were missing, e.g. in the resource tile tooltip)
-#define LEKMOD_YIELD_WITH_BUILD_VIEWER_TEAM
+#define YIELD_WITH_BUILD_VIEWER_TEAM
 // Interception damage reduction (UnitPromotions.InterceptionDefenseDamageModifier) is capped at this many percent,
 // so Stealth Bombers (-80) don't stack with the Evasion promotion (-50)
-#define LEKMOD_MAX_INTERCEPTION_DAMAGE_REDUCTION 80
+#define MAX_INTERCEPTION_DAMAGE_REDUCTION 80
 // Natural wonder effects: Feature_BuildingClassYieldChanges / Feature_HolyCityYieldChanges (extra yield when the working city has
 // the building / is a holy city), Feature_AdjacentPlotYieldChanges (yield for adjacent plots, optionally only with an improvement
 // or feature), Feature_AdjacentCityYieldModifiers (yield % for cities next to the feature), Features.FirstFinderGoldPerEra
-#define LEKMOD_NATURAL_WONDER_EFFECTS
+#define NATURAL_WONDER_EFFECTS
 // UnitPromotions_UnitCombatMods.Attack / .Defense: bonus vs a unit combat type only when attacking / only when defending
-#define LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#define UNIT_COMBAT_ATTACK_DEFENSE_MODS
 // Improvement_YieldPerOwnerEra: improvement yield x (owner's current era + 1), e.g. the Great Musician's Festival
-#define LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#define IMPROVEMENT_YIELD_PER_OWNER_ERA
 // Naval penalty promotions: UnitPromotions.AdjacentRangedAttackMod (Blind Spot), NoAdjacentRangedAttack (Minimum Range),
 // NoAttackFromCity (Docked); looked up from the unit's promotions, no saved unit fields
-#define LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#define NAVAL_PENALTY_PROMOTIONS
 // We Love The King Day initial seed now scales with game speed
 #define NQ_WLTKD_SEED_SCALES_WITH_GAME_SPEED
 // Trade Route duration now scales with game speed
@@ -1261,13 +1261,13 @@ TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TRAIT_VOTES
 // Consolidate Garrison Yield effects
 #define LEKMOD_GARRISON_YIELD_EFFECTS
 // From the owner's Renaissance Era on (was turn 80 until 2026-10-24), policy garrison effects (culture, production, happiness) work in every city, garrisoned or not. Building garrison effects still need a unit.
-#define LEKMOD_POLICY_GARRISON_ATTACH_TURN
-#define LEKMOD_POLICY_GARRISON_ATTACH_ERA "ERA_RENAISSANCE"
+#define POLICY_GARRISON_ATTACH_TURN
+#define POLICY_GARRISON_ATTACH_ERA "ERA_RENAISSANCE"
 // Ruins offer a choice of 2 rewards (3 with the goody hut picker promotion), with trade-off rewards and a free ancient tech
-#define LEKMOD_RUIN_CHOICE
+#define RUIN_CHOICE
 // From the player's Renaissance Era on (was turn 80), killing barbarians gives no kill yields (ends "barbarian farming"; same trigger as the garrison rule)
-#define LEKMOD_BARBARIAN_KILL_YIELDS_END_TURN
-#define LEKMOD_BARBARIAN_KILL_YIELDS_END_ERA "ERA_RENAISSANCE"
+#define BARBARIAN_KILL_YIELDS_END_TURN
+#define BARBARIAN_KILL_YIELDS_END_ERA "ERA_RENAISSANCE"
 // Great Work Yield stuff
 #define LEKMOD_GREAT_WORK_YIELD_EFFECTS
 // Convert invaild Promotions for a Unit combat to valid ones.
@@ -1292,7 +1292,7 @@ TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_TRAIT_VOTES
 // New Unit Mission "Retrain"
 #define LEKMOD_RETRAIN_MISSION
 // Lekmod Scion (user, 2026-12-18): Retrain switched off (canRetrain always false; the mission and its code stay)
-#define LEKMOD_NO_RETRAIN
+#define NO_RETRAIN
 // Scion (user, 2026-12-20): ideologies rework: Conscript on new units, Beachhead upgrades anywhere, Brain Drain,
 // Soft Power delegates, War Trophies Golden Age points, Medevac, United Front without the common foe
 #define IDEOLOGY_REWORK_2026_12
@@ -1458,224 +1458,224 @@ Diversify Spain and Australia's NW Discovery bonus
 #define CAN_PARADROP_HALF_TIMER
 #define CAN_SET_INTERCEPT_HALF_TIMER
 // Lekmod: fast hand also stops nuclear units (Nuclear Missile, Atomic Bomb) from rebasing in the second half of the turn timer
-#define LEKMOD_FAST_HAND_NUKE_REBASE
+#define FAST_HAND_NUKE_REBASE
 // Enemy Citadels exert zone of control on naval units, like cities (CvUnitMovement::IsSlowedByZOC)
-#define LEKMOD_CITADEL_NAVAL_ZOC
+#define CITADEL_NAVAL_ZOC
 // Great Admiral's Repair Fleet heals this many HP instead of fully (CvUnit::repairFleet)
-#define LEKMOD_REPAIR_FLEET_HP 25
+#define REPAIR_FLEET_HP 25
 // Improvements.ResourceExtractionMod (unused base column): % more of a strategic resource the improvement connects (Customs House 50)
-#define LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION
+#define IMPROVEMENT_STRATEGIC_EXTRACTION
 // Routes that start in a coastal city: +50% by Cargo Ship, +40% by Caravan (user, 2026-11-28; was +50% for both, and in
 // v35.4 +100% for sea routes only); plunder 100 Gold for both
-#define LEKMOD_TRADE_COASTAL_ORIGIN_BONUS 50
-#define LEKMOD_TRADE_COASTAL_ORIGIN_BONUS_LAND 40
+#define TRADE_COASTAL_ORIGIN_BONUS 50
+#define TRADE_COASTAL_ORIGIN_BONUS_LAND 40
 // UnitPromotions.NukeDamageFixed: nukes deal exactly this damage to the unit, wherever it stands (GDR Nuke Resistance 20)
 #define LEKMOD_NUKE_RESISTANCE
 // UnitPromotions.AttackVsEmbarkedMod: % strength when attacking embarked units (Sitting Ducks), ranged strength paths
-#define LEKMOD_ATTACK_VS_EMBARKED
+#define ATTACK_VS_EMBARKED
 // Skiff: cannot be gifted to City-States, like the Scout (CvUnit::canGift / CvUnit::CanDistanceGift)
-#define LEKMOD_SKIFF
+#define SKIFF
 // Units.FoundCityPopulation/FoundCityExtraPlots, Unit_FoundCityBuildingClasses/UnitClasses: effects for a city founded by the unit (CvPlayer::found; Vanguard Corps, Conquistador)
-#define LEKMOD_FOUNDING_UNIT_EFFECTS
+#define FOUNDING_UNIT_EFFECTS
 // Units.PolicyAlternateTech: the tech unlocks the unit without its PolicyType (shared unique Conquistador)
-#define LEKMOD_POLICY_ALTERNATE_TECH
-#define LEKMOD_CIV_FLAG_FIRST_WRITER_USED 1
-#define LEKMOD_CIV_FLAG_FIRST_COASTAL_CITY 2 // Aksum: the Port of Adulis was given
-#define LEKMOD_CIV_FLAG_FIRST_UNIT_DOUBLED 4 // Brunei: the first Nelayan was doubled
-#define LEKMOD_CIV_FLAG_IDEOLOGY_COST_PENALTY 8 // the first tenet beyond the free ones: all later policies cost 10% more (LEKMOD_SPECS_2026_10_24)
-// Batch I (LEKMOD_CIV_TRAIT_FLAGS): trait ints for England's first Great Writer treatise (doubled), Venice's Writer/Artist/
+#define POLICY_ALTERNATE_TECH
+#define CIV_FLAG_FIRST_WRITER_USED 1
+#define CIV_FLAG_FIRST_COASTAL_CITY 2 // Aksum: the Port of Adulis was given
+#define CIV_FLAG_FIRST_UNIT_DOUBLED 4 // Brunei: the first Nelayan was doubled
+#define CIV_FLAG_IDEOLOGY_COST_PENALTY 8 // the first tenet beyond the free ones: all later policies cost 10% more (SPECS_2026_10_24)
+// Batch I (CIV_TRAIT_FLAGS): trait ints for England's first Great Writer treatise (doubled), Venice's Writer/Artist/
 // Musician rate, Mexico's Gold for meeting City-States, Tonga's resting Influence with the first City-State pledged to;
-// saved player fields m_iLekmodCivFlags / m_iLekmodFirstPledgeMinor; Trait_LekmodBuildingClassOverrides.NoPolicyNeeded (China);
-// Buildings.LekmodTradeRecipientGoldPerEra / LekmodInternalTradePerPartnerMod (Hanse; part of LEKMOD_CANAL_PROJECT)
-// Buildings.LekmodPrereqTechOr: the building is also available with this tech instead of its PrereqTech (Tonga's Fale Koloa:
-// Sailing or Bronze Working). Part of LEKMOD_CIV_ONLY_BUILDINGS.
+// saved player fields m_iCivFlags / m_iFirstPledgeMinor; Trait_BuildingClassOverrides.NoPolicyNeeded (China);
+// Buildings.TradeRecipientGoldPerEra / InternalTradePerPartnerMod (Hanse; part of CANAL_PROJECT)
+// Buildings.PrereqTechOr: the building is also available with this tech instead of its PrereqTech (Tonga's Fale Koloa:
+// Sailing or Bronze Working). Part of CIV_ONLY_BUILDINGS.
 // Non-Proliferation (LRC_NUKE_COST active): launching a nuke declares war on every met civilization and City-State, except
-// your City-State allies (CvUnitCombat::AttackNuclear). Part of LEKMOD_CONGRESS_CYCLE.
+// your City-State allies (CvUnitCombat::AttackNuclear). Part of CONGRESS_CYCLE.
 // Phase 6 civs (2026-10-13)
 // Units.UpgradeOnly: the unit can't be trained or bought, only reached by upgrading (Barcid Elephant, Gajasena)
-#define LEKMOD_UPGRADE_ONLY_UNITS
+#define UPGRADE_ONLY_UNITS
 // Units.FreeExperience: XP for the unit when it is trained or bought in a city (Cardoen)
-#define LEKMOD_UNIT_FREE_EXPERIENCE
+#define UNIT_FREE_EXPERIENCE
 // UnitPromotions: FightWellDamaged, NoFortify, StrongerEnemyMod, AdjacentEnemiesMod/AdjacentEnemiesNeeded, MovesAfterKill,
 // FarFromCityMod/FarFromCityDistance; looked up from the unit's promotions, no saved unit fields
-#define LEKMOD_CIV_PROMOTION_EFFECTS
+#define CIV_PROMOTION_EFFECTS
 // UnitPromotions (batch J): FlatMoveCostMod / CoastMoveCostMod (% on the move cost into flat land / Coast tiles; Comanche, Privateer),
 // CoastAttackMod (% attacking a target on a Coast tile; Privateer), AlwaysHealFriendly (heals every turn in friendly territory; Comanche)
-#define LEKMOD_CIV_PROMOTION_EFFECTS_J
+#define CIV_PROMOTION_EFFECTS_J
 // Buildings.CityVisionChange: the city sees this many tiles further, ignoring terrain (Tunisia's Castle)
-#define LEKMOD_CITY_VISION_BUILDINGS
-// Builds.LekmodAlwaysVisible: the build button shows on every tile for units that have the build (greyed out where it can't be built,
+#define CITY_VISION_BUILDINGS
+// Builds.AlwaysVisible: the build button shows on every tile for units that have the build (greyed out where it can't be built,
 // the unit panel lists why); unique and Great Person improvements (2026-10-15)
-#define LEKMOD_BUILD_ALWAYS_VISIBLE
-// Cities can use the pantheon beliefs of several religions: CvCityReligions::LekmodGetNumExtraPantheons / LekmodGetExtraPantheon
-// (the secondary religion's pantheon of the Religious Tolerance policy, and for Traits.LekmodAllPantheons (Ottomans) the pantheon
+#define BUILD_ALWAYS_VISIBLE
+// Cities can use the pantheon beliefs of several religions: CvCityReligions::GetNumExtraPantheons / GetExtraPantheon
+// (the secondary religion's pantheon of the Religious Tolerance policy, and for Traits.AllPantheons (Ottomans) the pantheon
 // of every religion with followers in the city); every former GetSecondaryReligionPantheonBelief() user loops over the list (2026-10-15)
-#define LEKMOD_EXTRA_PANTHEONS
+#define EXTRA_PANTHEONS
 // Abilities of religion-spreading units that cost spreads instead of the unit (Tibet's Dalai Lama, 2026-10-15):
-// Builds.LekmodSpreadCost (instant, the unit stays; Builds.LekmodClaimAdjacent claims the 6 tiles around), Units.LekmodGoldenAgeSpreadCost,
-// Units.LekmodBlessPromotion/LekmodBlessSpreadCost (MISSION_LEKMOD_BLESS: a unit on the same tile gets the promotion),
-// Units.LekmodMinorConvertInfluence (Influence when a spread converts a City-State), UnitPromotions.LekmodHealRateMod (% healing)
-#define LEKMOD_SPREAD_ABILITIES
-// Portugal (2026-10-15): Trait_LekmodFirstTradeRouteBonuses (one-time yields / Great Works, by era, for the first trade route to each
-// civilization and City-State; saved bits m_iLekmodTradePartnerUsed0/1), Buildings.LekmodEffectsNeedClass1/2 (the building's
-// Lekmod plot yields and Feitoria trade effects need one of these classes in the city), LekmodCapitalYieldType/LekmodCapitalYield
-// (yield in the capital per such building), LekmodTradeToCapitalGoldPerEra (internal route to the capital: Gold per era for the
-// origin), LekmodTradeFromCapitalFood (route from the capital: Food for this city); UnitPromotions.LekmodAdjacentAlwaysHeal,
-// LekmodSameTileEmbarkedHeal, LekmodSameTileDisembark (Nau aura)
+// Builds.SpreadCost (instant, the unit stays; Builds.ClaimAdjacent claims the 6 tiles around), Units.GoldenAgeSpreadCost,
+// Units.BlessPromotion/BlessSpreadCost (MISSION_BLESS: a unit on the same tile gets the promotion),
+// Units.MinorConvertInfluence (Influence when a spread converts a City-State), UnitPromotions.HealRateMod (% healing)
+#define SPREAD_ABILITIES
+// Portugal (2026-10-15): Trait_FirstTradeRouteBonuses (one-time yields / Great Works, by era, for the first trade route to each
+// civilization and City-State; saved bits m_iTradePartnerUsed0/1), Buildings.EffectsNeedClass1/2 (the building's
+// Lekmod plot yields and Feitoria trade effects need one of these classes in the city), CapitalYieldType/CapitalYield
+// (yield in the capital per such building), TradeToCapitalGoldPerEra (internal route to the capital: Gold per era for the
+// origin), TradeFromCapitalFood (route from the capital: Food for this city); UnitPromotions.AdjacentAlwaysHeal,
+// SameTileEmbarkedHeal, SameTileDisembark (Nau aura)
 #define LEKMOD_PORTUGAL
 // POST list items done in cloud session 6 (2026-10-15): no strategic resource City-State quests, 3-ruin reward cooldown,
 // Expanded ZOC promotion, overflow-to-Gold floating text, altitude promotions for civilians, militaristic City-State capture
-#define LEKMOD_POST_CHANGES
-// City-States: chance to build one improvement type of their kind (Lekmod_MinorCivImprovements), turns between two of them
-#define LEKMOD_CS_IMPROVEMENT_CHANCE 20
-#define LEKMOD_CS_IMPROVEMENT_TURN_CHANCE 5 // % per turn that a City-State with a special improvement places one
+#define POST_CHANGES
+// City-States: chance to build one improvement type of their kind (_MinorCivImprovements), turns between two of them
+#define CS_IMPROVEMENT_CHANCE 20
+#define CS_IMPROVEMENT_TURN_CHANCE 5 // % per turn that a City-State with a special improvement places one
 // LEKMOD (user, 2026-12-18): no liberating a City-State's city you hold while a visible military unit of a major civ
 // you are at war with is within this many tiles (so the holder can't drop it on an attacker)
-#define LEKMOD_LIBERATE_THREAT_RANGE 4
-#define LEKMOD_CS_GREAT_WORK_GOLD_PER_ERA 150 // (was 200 until 2026-12-18) Cultured City-States sell their great work: Gold per era of the buyer (Ancient = 1)
+#define LIBERATE_THREAT_RANGE 4
+#define CS_GREAT_WORK_GOLD_PER_ERA 150 // (was 200 until 2026-12-18) Cultured City-States sell their great work: Gold per era of the buyer (Ancient = 1)
 // City-State trade route and resource quests pay part of their Influence over time (POST, Nova style, 2026-10-17): on completion
 // the reward minus TURNS x PER_TURN at once, then PER_TURN each turn for up to TURNS turns while the route / the resource stays
 // (saved per major in CvMinorCivAI; the per-turn amount is part of GetFriendshipChangePerTurnTimes100, so the UI rate shows it)
-#define LEKMOD_CS_QUESTS_OVER_TIME
-#define LEKMOD_CS_QUEST_OVER_TIME_TURNS 10
-#define LEKMOD_CS_QUEST_OVER_TIME_PER_TURN 2
+#define CS_QUESTS_OVER_TIME
+#define CS_QUEST_OVER_TIME_TURNS 10
+#define CS_QUEST_OVER_TIME_PER_TURN 2
 // City-State Influence tooltip (New Specs, user 2026-12-07): GetFriendshipChangePerTurnTimes100 also fills a list of the parts
-// of the per-turn rate (Lua Player:LekmodGetInfluenceRateParts(iMajor): {Kind, Value, Extra} rows, kinds = LekmodInfluencePart)
-#define LEKMOD_CS_INFLUENCE_BREAKDOWN
-// Improvements.LekmodNoFeature: can't be built on a feature unless Improvement_ValidFeatures lists it (Kasbah: Flood Plains only)
-#define LEKMOD_IMPROVEMENT_NO_FEATURE
-// Improvements.LekmodCountsAsFort: Forts and the defensive unique improvements count as one group for NoTwoAdjacent
+// of the per-turn rate (Lua Player:GetInfluenceRateParts(iMajor): {Kind, Value, Extra} rows, kinds = InfluencePart)
+#define CS_INFLUENCE_BREAKDOWN
+// Improvements.NoFeature: can't be built on a feature unless Improvement_ValidFeatures lists it (Kasbah: Flood Plains only)
+#define IMPROVEMENT_NO_FEATURE
+// Improvements.CountsAsFort: Forts and the defensive unique improvements count as one group for NoTwoAdjacent
 // (none of them next to another one of the group, built or under construction)
-#define LEKMOD_IMPROVEMENT_FORT_GROUP
+#define IMPROVEMENT_FORT_GROUP
 // No Explore automation for human players, in every game (user, 2026-10-19); the AI keeps it
-#define LEKMOD_NO_HUMAN_AUTO_EXPLORE
+#define NO_HUMAN_AUTO_EXPLORE
 // Swift Transport (user, 2026-10-21): a ship with EmbarkedUnitReceivesMovement takes the owner's embarked land units on its tile
 // along when it moves onto a water tile (not a city) they could enter themselves; they don't spend their own moves.
 // Moving the embarked unit itself works as before.
-#define LEKMOD_SWIFT_TRANSPORT_CARRY
-// Buildings.LekmodMinorCivTrait + LekmodEraLevel1/2/3 (user, 2026-10-21): City-States of that trait get the building in their
+#define SWIFT_TRANSPORT_CARRY
+// Buildings.LekmodMinorCivTrait + EraLevel1/2/3 (user, 2026-10-21): City-States of that trait get the building in their
 // capital at the first era; the city holds one copy per era threshold its owner has reached (effects scale with the count,
 // at least 1 once there), checked every turn; the building survives capture (ConquestProb 100). Appletree, War College.
-#define LEKMOD_MINOR_TRAIT_BUILDINGS
+#define MINOR_TRAIT_BUILDINGS
 // Building_AdjacentCityPlotYieldChanges: yields on plots next to a city with the building (optional Improvement, Resource,
 // Terrain and Feature conditions; Fulling Mill, Isibaya, Australia)
-#define LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-// Building_LekmodConditionalYields: city yields from a building with optional AND-ed conditions (building class, coastal,
+#define BUILDING_ADJACENT_CITY_YIELDS
+// Building_ConditionalYields: city yields from a building with optional AND-ed conditions (building class, coastal,
 // fresh water, adjacent terrain/feature, connected to the capital, own/foreign cities or the same building in range, per
 // population, incoming trade route domain, capital, era); summed on the fly into GetBaseYieldRateFromBuildings
-#define LEKMOD_CONDITIONAL_BUILDING_YIELDS
+#define CONDITIONAL_BUILDING_YIELDS
 // Improvements.RequiresAdjacentMountain (Terrace Farm, Tibetan Monastery)
-#define LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
+#define IMPROVEMENT_ADJACENT_MOUNTAIN
 // Traits: FreeUnitPrereqTech2 (the free unit needs both techs: Babylon), NoPledgeProtection (Mongolia),
 // TributeKeepsPledge (Golden Horde, Mexico); read from the trait entries, no saved fields
-#define LEKMOD_CIV_TRAIT_FLAGS
-// Phase 6 C++ batch C: Traits.LekmodUnhappinessCap (Cuba) and LekmodGoldModifierAtPeace (Zulu), tables
-// Trait_LekmodTrainedPromotions (Chile, Tibet) and Trait_LekmodBuildingClassFreeExperience (Macedonia) are part of LEKMOD_CIV_TRAIT_FLAGS
+#define CIV_TRAIT_FLAGS
+// Phase 6 C++ batch C: Traits.UnhappinessCap (Cuba) and GoldModifierAtPeace (Zulu), tables
+// Trait_TrainedPromotions (Chile, Tibet) and Trait_BuildingClassFreeExperience (Macedonia) are part of CIV_TRAIT_FLAGS
 // Support fire (first strike) uses this % of the unit's melee strength (Impi, Bulgarian knight, Vietnam; base game 50)
-#define LEKMOD_SUPPORT_FIRE_PERCENT 40
+#define SUPPORT_FIRE_PERCENT 40
 // Buildings.StartTurnMovesMountedCivilian: mounted units and civilians starting the turn in the city get extra moves (Yam Route)
-#define LEKMOD_BUILDING_START_TURN_MOVES
-// Improvement_LekmodIsolatedYields: yield when no adjacent plot has the same improvement, optionally needs a tech (Polder)
-#define LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
-// Phase 6 C++ batch D: Trait_LekmodPlotYields (tile yields from traits with conditions: Australia, Sweden, Celts)
-#define LEKMOD_TRAIT_PLOT_YIELDS
+#define BUILDING_START_TURN_MOVES
+// Improvement_IsolatedYields: yield when no adjacent plot has the same improvement, optionally needs a tech (Polder)
+#define IMPROVEMENT_ISOLATED_YIELDS
+// Phase 6 C++ batch D: Trait_PlotYields (tile yields from traits with conditions: Australia, Sweden, Celts)
+#define TRAIT_PLOT_YIELDS
 // Buildings.RequiredCivilization: only that civilization can build it (civ-only building classes: Australia, Japan)
-#define LEKMOD_CIV_ONLY_BUILDINGS
+#define CIV_ONLY_BUILDINGS
 // Phase 6 C++ batch E: Buildings.GreatWorkFilledTourismModifier (% Tourism in the city while all the building's slots are filled: Cuba)
-#define LEKMOD_BUILDING_FILLED_SLOT_TOURISM
-// Unit_LekmodIdeologyPromotions: promotions for the unit when trained, by the owner's ideology (Yugoslavia)
-#define LEKMOD_UNIT_IDEOLOGY_PROMOTIONS
-// Phase 6 C++ batch F: Building_LekmodPlotYields (yields on the city's tiles with plot and city conditions: Finland Sauna, Tonga)
-#define LEKMOD_BUILDING_PLOT_YIELDS
-// Phase 6 C++ batch G: Buildings.LekmodTimedBuilding/Turns (a dummy building for N turns after construction: Korea Jaegye; saved
-// per city, city save version 7), LekmodWLTKDTurnsOnBuild (Maurya), LekmodTrainedUnitStackBuilding/Max (one more dummy per
+#define BUILDING_FILLED_SLOT_TOURISM
+// Unit_IdeologyPromotions: promotions for the unit when trained, by the owner's ideology (Yugoslavia)
+#define UNIT_IDEOLOGY_PROMOTIONS
+// Phase 6 C++ batch F: Building_PlotYields (yields on the city's tiles with plot and city conditions: Finland Sauna, Tonga)
+#define BUILDING_PLOT_YIELDS
+// Phase 6 C++ batch G: Buildings.TimedBuilding/Turns (a dummy building for N turns after construction: Korea Jaegye; saved
+// per city, city save version 7), WLTKDTurnsOnBuild (Maurya), TrainedUnitStackBuilding/Max (one more dummy per
 // military unit trained, up to Max: Japan Dojo)
-#define LEKMOD_CITY_TIMED_BUILDINGS
-// Batch H: Buildings.LekmodIsolatedPlotCultureCostMod/Range (Serai), LekmodSpreadCapitalReligionOnBuild and LekmodStartTurnMovesAround
+#define CITY_TIMED_BUILDINGS
+// Batch H: Buildings.IsolatedPlotCultureCostMod/Range (Serai), SpreadCapitalReligionOnBuild and StartTurnMovesAround
 // (Outremer), trait ints for the second city's building (Timurids), ocean before Astronomy and fish claims (Denmark), trade route
-// religion spread (Arabia), combat in enemy territory of your religion (Jerusalem); all part of LEKMOD_CITY_TIMED_BUILDINGS /
-// LEKMOD_CIV_TRAIT_FLAGS
-// Batch G trait additions (LEKMOD_CIV_TRAIT_FLAGS): Trait_LekmodBuildingClassOverrides (tech and needed buildings per class: Oman),
-// Trait_LekmodFreeUnits (free units at a tech: Oman), LTI_NO_TECH_BUILD (Maurya roads), LTI_START_MOVES_ROUTE_WORKER (Maurya),
+// religion spread (Arabia), combat in enemy territory of your religion (Jerusalem); all part of CITY_TIMED_BUILDINGS /
+// CIV_TRAIT_FLAGS
+// Batch G trait additions (CIV_TRAIT_FLAGS): Trait_BuildingClassOverrides (tech and needed buildings per class: Oman),
+// Trait_FreeUnits (free units at a tech: Oman), LTI_NO_TECH_BUILD (Maurya roads), LTI_START_MOVES_ROUTE_WORKER (Maurya),
 // LTI_START_TURN_FOUNDER_MOVES and LTI_START_MELEE_PROMOTION (Sioux)
-// Batch F trait ints (Traits.Lekmod*, generic list LekmodTraitInt in CvTraitClasses.h; part of LEKMOD_CIV_TRAIT_FLAGS):
+// Batch F trait ints (Traits.Lekmod*, generic list TraitInt in CvTraitClasses.h; part of CIV_TRAIT_FLAGS):
 // Celts forest rules, Spain founding/production/natural wonder gold, Goths start-turn moves on an improvement;
 // Buildings.FreePlotPurchase (Goths: the city's first tile purchase is free; the marker building is removed after it),
-// UnitPromotions.AuraVsWoundedMod (Gadrauht), Trait_LekmodPlotYields.NaturalWonder (Spain)
-// Batch E trait columns (part of LEKMOD_CIV_TRAIT_FLAGS): LekmodFasterInHillsCiviliansOnly, LekmodEarlyBuilding* (Inca),
-// LekmodClosestMinorAnchor (Siam), table Trait_LekmodBuildingClassDefense (Normandy)
+// UnitPromotions.AuraVsWoundedMod (Gadrauht), Trait_PlotYields.NaturalWonder (Spain)
+// Batch E trait columns (part of CIV_TRAIT_FLAGS): FasterInHillsCiviliansOnly, EarlyBuilding* (Inca),
+// ClosestMinorAnchor (Siam), table Trait_BuildingClassDefense (Normandy)
 // Buildings.TerritoryHealChange: extra healing for the owner's non-air units on all tiles of the city (Field Hospital)
-#define LEKMOD_TERRITORY_HEAL
+#define TERRITORY_HEAL
 // Buildings.CityHealRate/AdjacentEnemyDamage/HillCityStrength/MountainCityStrength/CityAttackRangeChange (Walls, Castle, Arsenal, Command Bunker), Buildings.NukeUnitDamageFixed (Bomb Shelter);
 // city regen = max(CITY_HIT_POINTS_HEALED_PER_TURN, best CityHealRate), without the capital and building-defense bonuses
-#define LEKMOD_DEFENSE_BUILDINGS
-// Patch split (user, 2026-11-30): the four topic patches run on one DLL. LekmodPatchLevel() (CvGlobals.h) reads
-// Defines.LEKMOD_PATCH_LEVEL (1-4, written by tools/dev/patch_layers.py build; missing = 4, the full game);
+#define DEFENSE_BUILDINGS
+// Patch split (user, 2026-11-30): the four topic patches run on one DLL. PatchLevel() (CvGlobals.h) reads
+// Defines.PATCH_LEVEL (1-4, written by tools/dev/patch_layers.py build; missing = 4, the full game);
 // rules that exist only in code check it, e.g. the city healing of patch 4. Data-driven effects need no check.
-#define LEKMOD_PATCH_LEVEL_SWITCH
+#define PATCH_LEVEL_SWITCH
 // Building_TechTerrainYieldChanges: terrain yields for worked tiles that need a tech (Lighthouse: Coast +1 Production with Construction); lakes excluded
-#define LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-// Buildings.AirportRebase: a plane rebasing between two cities with an Airport keeps its moves and may act; no second rebase that turn (needs LEKMOD_DEFENSE_BUILDINGS for the building lookup; new saved unit field)
-#define LEKMOD_AIRPORT_REBASE
+#define BUILDING_TECH_TERRAIN_YIELDS
+// Buildings.AirportRebase: a plane rebasing between two cities with an Airport keeps its moves and may act; no second rebase that turn (needs DEFENSE_BUILDINGS for the building lookup; new saved unit field)
+#define AIRPORT_REBASE
 // Projects.FreeBuildingClass: the city that completes the project gets this building for free (Apollo Program)
-#define LEKMOD_PROJECT_FREE_BUILDING
+#define PROJECT_FREE_BUILDING
 // Belief_HolyCityYieldChanges also for Food/Production/Gold/Science, added in the holy city when it follows the religion (Salat)
-#define LEKMOD_HOLY_CITY_YIELDS
+#define HOLY_CITY_YIELDS
 // Beliefs.ImprovementYieldNeedsResource: the belief's improvement yields count only on tiles with a resource (Earth Mother: mines)
-#define LEKMOD_BELIEF_IMPROVEMENT_NEEDS_RESOURCE
+#define BELIEF_IMPROVEMENT_NEEDS_RESOURCE
 // Beliefs.MissionaryProphetSpread / MissionaryExtraMoves: missionaries spread like prophets, extra moves (Just War)
-#define LEKMOD_JUST_WAR_MISSIONARIES
+#define JUST_WAR_MISSIONARIES
 // Belief_BuildingClassFreeUnits (Grand Temple: Choral Music, Religious Center), Belief_FlatOpenTerrainYieldChanges (Dance of the Aurora), Belief_ImprovementBuildingYieldChanges (Ocean's Bounty)
-#define LEKMOD_BELIEF_EXTRA_TABLES
+#define BELIEF_EXTRA_TABLES
 // Beliefs.NewUnitPromotion/NewUnitPromotionAllLand and CampClearCapitalPopulation/CampClearFaith, active while the capital has the belief (Kin Forged in Blood, Salt and Stars)
-#define LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#define CAPITAL_PANTHEON_EFFECTS
 // Generic great work slots (one slot type for all works, data); no AI theming swaps; Royal Library free work uses its own slot type
-#define LEKMOD_GENERIC_GREAT_WORKS
+#define GENERIC_GREAT_WORKS
 // User, 2026-11-30: a Great Work's era has no effect any more (no theming bonuses), so it is not shown: the tooltip
 // gives only name, artist and yields (no civ, era or date, 2026-12-02), Game.GetGreatWorkEra only the year,
 // GetGreatWorkEraShort/Abbreviation an empty text (Culture Overview).
 // The era is still stored (saves) and dig sites still use theirs (Ancient sites can offer a Landmark).
-#define LEKMOD_NO_GREAT_WORK_ERA_LABEL
+#define NO_GREAT_WORK_ERA_LABEL
 // No public opinion (no dissidents, no ideology switch from influence); open borders and trade routes add no Tourism
 #define LEKMOD_NO_PUBLIC_OPINION
 // +5% combat strength per influence level over the other major player (both combat paths, shown in the preview)
-#define LEKMOD_INFLUENCE_COMBAT_BONUS
+#define INFLUENCE_COMBAT_BONUS
 // Tourism toward other players keeps hundredths until after the player modifier (one truncation at the end)
-#define LEKMOD_TOURISM_DECIMALS
+#define TOURISM_DECIMALS
 // Buildings.GreatWorkYieldModifier: % more yield from great works held in the building (Museum); great work yields are kept in hundredths
 // (CvGreatWork::m_viYield is Times100) and truncated once per city. Also fixes Building_GreatWorkYieldChanges rows without a class being dropped.
-#define LEKMOD_GREAT_WORK_YIELD_MODIFIER
+#define GREAT_WORK_YIELD_MODIFIER
 // Great Work yields keep their hundredths in the city's yield rate (user 2026-12-04; needs LEKMOD_GREAT_WORK_YIELD_EFFECTS)
-#define LEKMOD_GREAT_WORK_FRACTIONS
+#define GREAT_WORK_FRACTIONS
 // Wonder effects for the great work rework: Building_GreatWorkFilledYields (yields when all slots are filled or per filled slot, optionally per era),
 // Buildings.GreatWorkFilledGPRateModifier (National Epic), GreatWorkFilledNearbyTourismMod/Range (CN Tower), NearbyMinorRestingInfluence/Range and
 // NearbyEnemyCombatMod/Range (Statue of Zeus), ClosestCoastalMinorInfluence (Colossus, once), Building_EraHappiness (Eiffel Tower, cumulative),
 // ClosestCoastalMinorTradeQuest (Great Lighthouse), GoldenAgePopulationChange (Chichen Itza), Building_FreshWaterImprovementYieldChanges (Angkor Wat)
-#define LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#define GREAT_WORK_WONDER_EFFECTS
 // Capital control and influence stand in for each other: holding a civ's original capital replaces being influential over it (culture victory),
 // being influential over a living civ replaces holding its capital (domination). If both victories hold, the larger count decides (tie: domination).
-#define LEKMOD_CAPITAL_INFLUENCE_VICTORY
+#define CAPITAL_INFLUENCE_VICTORY
 // Canal Project (national wonder, was the Panama Canal): Buildings.TradeRouteOriginYieldModifier (% more of every yield the owner gets from routes
-// starting in the city; needs LEKMOD_DEFENSE_BUILDINGS for the building lookup), Builds.PrereqBuildingClass (the Great Engineer canal needs the
-// Canal Project). Canal tiles (Improvements.AllowsSailLand): naval units pay LEKMOD_CANAL_NAVAL_MOVE_COST moves, no unit can attack from the tile.
-#define LEKMOD_CANAL_PROJECT
-#define LEKMOD_CANAL_NAVAL_MOVE_COST 4
+// starting in the city; needs DEFENSE_BUILDINGS for the building lookup), Builds.PrereqBuildingClass (the Great Engineer canal needs the
+// Canal Project). Canal tiles (Improvements.AllowsSailLand): naval units pay CANAL_NAVAL_MOVE_COST moves, no unit can attack from the tile.
+#define CANAL_PROJECT
+#define CANAL_NAVAL_MOVE_COST 4
 // Improvements.OverridesTileYields (the tile yields exactly its Improvement_Yields), Improvements.RequiresTwoWaterBodies (touches water and two
-// different water areas, counting the water around adjacent cities); Builds with PrereqBuildingClass show on every tile (greyed where invalid); Lua Player:LekmodGetTradeRangePreview(unit)
+// different water areas, counting the water around adjacent cities); Builds with PrereqBuildingClass show on every tile (greyed where invalid); Lua Player:GetTradeRangePreview(unit)
 // (destinations a not-yet-built range building would add)
-#define LEKMOD_CANAL_RULES
+#define CANAL_RULES
 // Capturing a cultural city-state's city (capturer in the Medieval Era or later, first time owning it) gives one great work (DoGreatWorkFromCityConquer)
-#define LEKMOD_CULTURED_CS_CAPTURE_GREAT_WORK
+#define CULTURED_CS_CAPTURE_GREAT_WORK
 // The same great work also comes with a buyout of the City-State (Austria's marriage, Venice's Great Merchant; user, 2026-12-17)
-#define LEKMOD_CS_BUYOUT_GREAT_WORK
+#define CS_BUYOUT_GREAT_WORK
 // Barbarian camps spawn only on landmasses of at least this many tiles (was: more than 1)
-#define LEKMOD_BARBARIAN_CAMP_MIN_LAND 5
+#define BARBARIAN_CAMP_MIN_LAND 5
 // Founding a religion with a Reformation policy already adopted offers the Reformation belief in the same turn
-#define LEKMOD_REFORMATION_ON_FOUNDING
+#define REFORMATION_ON_FOUNDING
 // Ruin trades: paying Food leaves the capital at least its first growth's Food (stored + what its Population took); paying
-// Culture only from turn LEKMOD_RUIN_TRADE_CULTURE_TURN
-#define LEKMOD_RUIN_TRADE_PAY_LIMITS
-#define LEKMOD_RUIN_TRADE_CULTURE_TURN 10
+// Culture only from turn RUIN_TRADE_CULTURE_TURN
+#define RUIN_TRADE_PAY_LIMITS
+#define RUIN_TRADE_CULTURE_TURN 10
 // Policy rework (Phase 5): Policy_GarrisonYieldChanges (yields per city with a non-recon garrison; from the garrison attach turn in every city),
 // Policies.NonCapitalSettlerProductionModifier, free walls (NumCitiesFreeWalls) only count cities without walls and are maintenance-free,
 // Policies.CampClearGold (extra Gold for clearing a barbarian camp, speed-scaled), Policies.FreeTilesExistingCities (on adoption every owned city claims N tiles),
@@ -1696,11 +1696,11 @@ Diversify Spain and Australia's NW Discovery bonus
 // they are added in CvTeam::processTech when the tech arrives later.
 // Order: Policies.TourismModPerAlliedCS, NoExternalTradeRoutes; tables Policy_UnitClassResourceRequirementChanges and
 // Policy_BuildingClassResourceRequirementChanges (refund subtracted in getNumResourceUsed), Policy_UnitCombatPromotionsIfBuilding,
-// Policy_ImprovementYieldModifiers. CvPlayer caches the adopted rows (LekmodRebuildPolicyCache, dirty after processPolicies and load).
+// Policy_ImprovementYieldModifiers. CvPlayer caches the adopted rows (RebuildPolicyCache, dirty after processPolicies and load).
 // Command Economy: Policies.GreatScientistDecayModifier (% on how fast a held Great Scientist loses bulb turns; -66 = a third).
 // Iron Curtain: Policies.TradeYieldPerEraTimes100 / TradeYieldEraType add to its flat Policy_TradeRouteYieldChanges per era after that era.
 // Freedom: Policies.GreatWorkHappiness, CultureFromUnitDeathPercent, GreatMusicianBlastModifier, VotesPerTwoAlliedCS; tables
-// Policy_BuildingClassFreeBuildings (Buildings.LekmodPolicyGranted buildings, kept in sync by CvCity::LekmodUpdatePolicyFreeBuildings),
+// Policy_BuildingClassFreeBuildings (Buildings.PolicyGranted buildings, kept in sync by CvCity::UpdatePolicyFreeBuildings),
 // Policy_GPImprovementAdjacentYields, Policy_ImprovementYieldPerEra; Policy_BuildingClassGreatWorks (Liberated Arts: each Courthouse creates
 // 2 Great Works in empty slots, via DoGreatWorkFromCityConquer; only buildings completed after adopting; no empty slot = lost).
 // Autocracy: Policies.TourismPerCapturedWonder, CaptureGoldModifier (added to the trait's PlunderModifier), SpoilsOfWarModifier
@@ -1708,83 +1708,83 @@ Diversify Spain and Australia's NW Discovery bonus
 // MinorBullyNoPenalty (Gunboat Diplomacy): tribute costs no Influence and keeps the pledge; the tribute score is the normal one (2026-11-28).
 // Policies.ExternalTradeRouteRangeModifier (% range of routes to other civs/City-States, CvGameTrade::IsValidTradeRoutePath; Silk Road);
 // Policy_BuildingClassNoMaintenance (CvTreasury::GetBuildingGoldMaintenance; Sacred Duty: Temples).
-#define LEKMOD_GOLD_GREAT_PERSON_BASE_COST 1000
+#define GOLD_GREAT_PERSON_BASE_COST 1000
 // Adopting a policy that reveals Antiquity Sites (Aesthetics finisher) creates the sites when nobody has Archaeology yet
 // (CvPlayer::processPolicies -> CvGame::TriggerArchaeologySiteCreation; before, they only existed from the first Archaeology).
-#define LEKMOD_POLICY_CREATES_ANTIQUITY_SITES
+#define POLICY_CREATES_ANTIQUITY_SITES
 // A human player with a pending policy pick (enough Culture, a free policy or tenet, or an ideology to choose) is never forced
 // to pick, but while the pick is pending at turn processing the empire's yields freeze: no positive Food (starvation still
 // happens), no Production, no Culture, no Faith, no Gold income (upkeep is still paid); Science keeps running. Replaces the forced pick
-// and the random pick of PENALTY_FOR_DELAYING_POLICIES. CvPlayer::m_bLekmodYieldsFrozen is set only during doTurnPostDiplomacy.
-#define LEKMOD_POLICY_PICK_FREEZE
+// and the random pick of PENALTY_FOR_DELAYING_POLICIES. CvPlayer::m_bYieldsFrozen is set only during doTurnPostDiplomacy.
+#define POLICY_PICK_FREEZE
 // Policy_BuildingClassSpecialistCountChanges (PolicyType, BuildingClassType, SpecialistCountChange): a policy adds specialist
 // slots to a building class itself (Fine Arts: guilds), instead of a separate dummy building; CvPlayerPolicies::
-// LekmodGetBuildingClassSpecialistChange, used by CvCityCitizens::GetNumSpecialistsAllowedByBuilding (2026-12-02).
-#define LEKMOD_POLICY_SPECIALIST_SLOTS
+// GetBuildingClassSpecialistChange, used by CvCityCitizens::GetNumSpecialistsAllowedByBuilding (2026-12-02).
+#define POLICY_SPECIALIST_SLOTS
 // Policy_CapitalBuildingClassYieldModifiers (PolicyType, BuildingClassType, YieldType, Yield): a capital yield modifier that
 // only counts while the capital has a building of the class (Broadcast Hegemony: Broadcast Tower; 2026-12-02).
-#define LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+#define POLICY_CAPITAL_BUILDING_MODIFIERS
 // A policy that became affordable from a Culture gain in the last 30 seconds of a timed turn doesn't freeze that turn's yields;
 // the same for a belief pick that opened then (a pantheon affordable from a Faith gain, a religion founded or enhanced by a
-// Great Prophet). The owner's machine measures the time (CvPlayer::LekmodTestLatePickGrace from setJONSCultureTimes100,
+// Great Prophet). The owner's machine measures the time (CvPlayer::TestLatePickGrace from setJONSCultureTimes100,
 // SetFaith and CvUnit's found/enhance religion) and sends network code -33 (policy) or -34 (belief), so every machine sets
-// m_bLekmodLatePolicyGrace / m_bLekmodLateBeliefGrace; used and cleared at the next freeze check. Not saved.
-#define LEKMOD_POLICY_FREEZE_LATE_GRACE
-// City screen: what one building adds to the city's yields (CvCity::LekmodGetBuildingYieldTimes100, Lua
-// city:LekmodGetBuildingYieldTimes100): the same flat sources processBuilding adds (live branches), the building's
+// m_bLatePolicyGrace / m_bLateBeliefGrace; used and cleared at the next freeze check. Not saved.
+#define POLICY_FREEZE_LATE_GRACE
+// City screen: what one building adds to the city's yields (CvCity::GetBuildingYieldTimes100, Lua
+// city:GetBuildingYieldTimes100): the same flat sources processBuilding adds (live branches), the building's
 // conditional yields and yields per population, times the city's yield modifier, plus the building's own % on the rest
 // of the city (EUI's formula, with Lekmod's sources). UI only; nothing saved or synced.
-#define LEKMOD_BUILDING_YIELD_DISPLAY
-#define LEKMOD_POLICY_FREEZE_LATE_GRACE_SECONDS 30.0f
+#define BUILDING_YIELD_DISPLAY
+#define POLICY_FREEZE_LATE_GRACE_SECONDS 30.0f
 // Free choices work like a pending policy pick (user, 2026-11-29): a human player's free technology (Great Library, Oxford, ...),
 // free Great Person (Liberty finisher, ...) or Maya Long Count Great Person no longer blocks the end of the turn and is never
 // spent automatically (the lobby's "Disable Tech Saving" auto-spend is skipped for humans); while one is waiting at turn
-// processing, the empire's yields freeze (CvPlayer::IsLekmodFreeChoicePending). CvPlayer::LekmodWillFreezeYields = what the
+// processing, the empire's yields freeze (CvPlayer::IsLekmodFreeChoicePending). CvPlayer::WillFreezeYields = what the
 // next turn processing will decide (late grace included), for the UI warning.
-#define LEKMOD_FREE_CHOICE_FREEZE
+#define FREE_CHOICE_FREEZE
 // Ruins in two era buckets (user, 2026-11-29): every era-scaled ruin number uses x1 in the Ancient Era and x1.5 from the
-// Classical Era on (CvPlayer.cpp LekmodRuinEra10; before: x era number). Turn and capital-size parts stay, caps stay (Science
+// Classical Era on (CvPlayer.cpp RuinEra10; before: x era number). Turn and capital-size parts stay, caps stay (Science
 // 90, its Gold 60), Gold totals round to 5; the big Gold ruin's barbarian: Warrior/Archer, later Spearman/Hand-Axe.
-#define LEKMOD_RUIN_ERA_BUCKETS
+#define RUIN_ERA_BUCKETS
 // Lobby (user, 2026-11-29): changing the map size no longer resets human players' difficulty (CvPreGame::resetSlots set every
 // human slot to MULTIPLAYER_HANDICAP, Prince); new slots still get that define, which is Immortal since the same day.
-#define LEKMOD_KEEP_HUMAN_HANDICAP
-// New Specs 28 (user, 2026-12-12): Buildings.LekmodFreeFoundedReligionMissionaries: when the building is built or bought
+#define KEEP_HUMAN_HANDICAP
+// New Specs 28 (user, 2026-12-12): Buildings.FreeFoundedReligionMissionaries: when the building is built or bought
 // (not captured), that many Missionaries of the religion the owner founded appear in the capital (Great Mosque of Djenne).
 // Beliefs.WLTKDAtPopulation: a city with the belief that grows to that size starts We Love the King Day (Goddess of Love)
 // Traits.FasterAlongRiver from patch 3 (Songhai): only the river crossing stops ending movement; river tiles cost their terrain
-#define LEKMOD_SPECS_2026_12_12
+#define SPECS_2026_12_12
 // Patch 4 (user, 2026-12-12): a captured city keeps its religious mix, but every religion's pressure shrinks with the
-// population the capture cost (CvCityReligions::LekmodScalePressure), so a Missionary converts as many citizens there as in
+// population the capture cost (CvCityReligions::ScalePressure), so a Missionary converts as many citizens there as in
 // any other city of its size (before, the old pressure stayed and a halved city needed about twice as many spreads).
-#define LEKMOD_CAPTURE_SCALES_PRESSURE
+#define CAPTURE_SCALES_PRESSURE
 // Beliefs (New Specs 13): a belief another player first took this game turn is still open to everyone else until the turn
-// ends (CvGameReligions::m_aiLekmodBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
+// ends (CvGameReligions::m_aiBeliefFirstTurn, saved, game religions version 5); beliefs of the player's own pantheon or
 // religion are never offered again. Pending pantheon, founding, enhancing and reformation picks no longer block the end of the
 // turn; like a pending policy pick, they freeze the empire's yields at turn processing (CvPlayer::IsLekmodBeliefPickPending).
-#define LEKMOD_SAME_TURN_BELIEFS
-#define LEKMOD_GOLD_GREAT_PERSON_COST_STEP 500
-#define LEKMOD_POLICY_REWORK
+#define SAME_TURN_BELIEFS
+#define GOLD_GREAT_PERSON_COST_STEP 500
+#define POLICY_REWORK
 // World Congress cycle (spec "Diplo Wincon and Congress"). Congress era = era of the most advanced player (GetGameEraForTrigger).
-// Fixed schedule around the voting turn V (CvLeague::m_iLekmodVoteTurn, absolute turn): V-4 host election (a session with only the
+// Fixed schedule around the voting turn V (CvLeague::m_iVoteTurn, absolute turn): V-4 host election (a session with only the
 // host proposal), V-3 proposal privileges (host + most votes, ties random; MP: second after the host proposed), a member who has not
 // proposed by the end of a turn gets a random proposal (AIs their own pick), V voting. Sessions resolve in CvGameLeagues::DoTurnLate
 // (after the new turn's player processing, not in the turn transition). Next V = V + 15/13/11/9/7 by congress era (Renaissance or
 // earlier / Industrial / Modern / Atomic / Information), not speed scaled. First cycle: the founder hosts (ties: most votes, then
-// random), proposals at once, V = founding turn + 3. World leader votes (m_iLekmodLeaderVoteTurn): 7 turns after the first player
-// reaches Atomic, then every 7 turns; every member votes for itself; a civ with at least LEKMOD_WORLD_LEADER_VOTES_BASE minus 1 per
+// random), proposals at once, V = founding turn + 3. World leader votes (m_iLeaderVoteTurn): 7 turns after the first player
+// reaches Atomic, then every 7 turns; every member votes for itself; a civ with at least WORLD_LEADER_VOTES_BASE minus 1 per
 // destroyed City-State wins, otherwise first and second place gain 1 permanent vote (Member::iExtraVotes; ties: all tied).
 // Era special sessions only mark the era (splash, United Nations, delegate data); no session, no recurring victory proposal.
-// Resolutions.LekmodMinCongressEra / LekmodDisabled / LekmodNukeProductionModifier; World Religion no votes from Atomic; World Ideology
+// Resolutions.MinCongressEra / LekmodDisabled / NukeProductionModifier; World Religion no votes from Atomic; World Ideology
 // can be flipped (a new one replaces the active one); an embargoed civ -1 vote; project tiers rounded to whole Production.
 // AIs never propose and never host (host vote choices are humans only while a human is alive); a slot an AI took over gets no proposal.
-#define LEKMOD_CONGRESS_CYCLE
+#define CONGRESS_CYCLE
 // Buildings can't be built once their ObsoleteTech is known (CvPlayer::canConstruct)
-#define LEKMOD_BUILDING_OBSOLETE_NO_CONSTRUCT
-#define LEKMOD_WORLD_LEADER_VOTES_BASE 45
+#define BUILDING_OBSOLETE_NO_CONSTRUCT
+#define WORLD_LEADER_VOTES_BASE 45
 // Vote sources (CvLeague::CalculateStartingVotesForMember), by congress era Ren/Ind/Mod/Atomic/Info: membership 1/2/3/4/5, each held
 // original capital of another civ 0/1/1/2/3, host 1/1/2/2/2, allied City-State 0/1/1/1/2; +1 per own passed proposal
-// (Member::iLekmodPassedProposals, saved); +1 per civ we are Influential over, -1 per civ Influential over us; no Diplomat votes;
+// (Member::iPassedProposals, saved); +1 per civ we are Influential over, -1 per civ Influential over us; no Diplomat votes;
 // Buildings.ExtraLeagueVotesAtomic, Policies.LeagueVotesPerEraFromIndustrial. League save version 16.
 /// New DP: Acts as a peace treaty for 10 turns, can be sent in deals like normal, allowing for a non-agression pact to be enforced by the game.
 #define NEW_DEFENSIVE_PACT
@@ -1903,14 +1903,14 @@ Diversify Spain and Australia's NW Discovery bonus
 // levels + Industrial Espionage; defense = defending spy level + Constabulary + Police Station + Intelligence Agency + their influence
 // levels. Steal every 15/13/11/9/7 turns at strength - defense 1..5+ (+5 turns per point below 1); success (S+1)/(S+1+D), caught
 // 100% minus that; a steal gives 8 turns of the city's Science toward a picked tech.
-#define LEKMOD_SPY_REWORK
+#define SPY_REWORK
 // A full-tech steal stores this much stolen Science: the technology the player picks is completed
-#define LEKMOD_SPY_FULL_TECH_SCIENCE 1000000
-#define LEKMOD_DIPLOMAT_TRADE_GOLD_PER_LEVEL 15 // % Gold on your trade routes to a capital with your diplomat, per level
+#define SPY_FULL_TECH_SCIENCE 1000000
+#define DIPLOMAT_TRADE_GOLD_PER_LEVEL 15 // % Gold on your trade routes to a capital with your diplomat, per level
 // LEKMOD (2026-10-13): spy wonders and leftovers of the spy rework. Steals in a city take longer by the sum of: the owner's
 // Policies.StealTechSlowerModifier (Iron Curtain 50), the owner's Buildings.EnemySpyStealTurns (turns per steal: Kremlin 5, Great Firewall 4;
 // until 2026-10-29 EnemySpyStealSlower % 30/25)
-// and Resolutions.LekmodStealSlower while active (Diplomatic Transparency 50). Buildings.GuardLevelChange (Kremlin +1) raises the
+// and Resolutions.StealSlower while active (Diplomatic Transparency 50). Buildings.GuardLevelChange (Kremlin +1) raises the
 // owner's guards, Buildings.ExecuteCaughtSpies (Kremlin) executes caught spies without the Execute/Evict choice,
 // Buildings.BlockForeignSpies (Great Firewall) evicts other civs' spies and diplomats from the city and keeps them out,
 // Buildings.FastSpyEstablish (Ministry of Truth) establishes the owner's spies and diplomats on arrival,
@@ -1918,13 +1918,13 @@ Diversify Spain and Australia's NW Discovery bonus
 // Buildings.ExtraWorldLeaderVote (Extraordinary Session) holds an extra World Leader vote 2 turns later (3 if a regular one falls
 // on that turn), Policies.StealTechOnSpyCatch (Advanced Interrogation) steals a random technology from the owner of a caught spy,
 // and while Resolutions.LekmodBlackout is active, diplomats are sent home from other civs' capitals and can't go there.
-#define LEKMOD_SPY_WONDERS
+#define SPY_WONDERS
 // Diplomat rules (2026-10-29): placing a diplomat with a civ needs its open borders; the host gets +1 Delegate per foreign
 // diplomat in its capital and may expel them (the diplomat goes home, loses its progress and 1 level, and its owner can't send
-// one there for LEKMOD_DIPLOMAT_EXPEL_BAN_TURNS turns; network code -29); a Non-Aggression Pact needs a diplomat between the two;
+// one there for DIPLOMAT_EXPEL_BAN_TURNS turns; network code -29); a Non-Aggression Pact needs a diplomat between the two;
 // Breakdown of International Relations sends every diplomat home and keeps them out.
-#define LEKMOD_DIPLOMAT_RULES
-#define LEKMOD_DIPLOMAT_EXPEL_BAN_TURNS 5
+#define DIPLOMAT_RULES
+#define DIPLOMAT_EXPEL_BAN_TURNS 5
 /*ESPIONAGE CHANGES END*/
 
 // The number of free policies for accepting an ideology is set at the start of the turn.
@@ -1942,59 +1942,59 @@ Diversify Spain and Australia's NW Discovery bonus
 // Fixed a bug due to which in some cases the cost of technologies could decrease when annexing a city
 #define FIX_MAX_EFFECTIVE_CITIES
 // LEKMOD (user, 2026-10-22): tech and policy costs count only the current non-puppet cities (no lasting peak)
-#define LEKMOD_CITY_COUNT_COSTS_CURRENT
+#define CITY_COUNT_COSTS_CURRENT
 // LEKMOD (user, 2026-10-22): puppets add no Science or Culture to the empire (their own border growth keeps their Culture)
-#define LEKMOD_PUPPET_NO_EMPIRE_SCIENCE_CULTURE
+#define PUPPET_NO_EMPIRE_SCIENCE_CULTURE
 // LEKMOD (user, 2026-10-23, NEW SPECS AGAIN list): Coastal Raider vs the city attack move cost (never below 0),
 // Just War missionaries spread from 2 tiles, Outremer moves in the turn it is finished, Shield Wall only against
-// units next to the Gadraught, UAE era bonus grows per era, Celt chop Faith shown, Unit_LekmodBlockedPromotions
-#define LEKMOD_SPECS_2026_10_23
-// LEKMOD (user, 2026-10-24, NEW SPECS AGAIN list 4): Cannon long-range damage (UnitPromotions.LekmodFarRangedDamageMod/Distance),
+// units next to the Gadraught, UAE era bonus grows per era, Celt chop Faith shown, Unit_BlockedPromotions
+#define SPECS_2026_10_23
+// LEKMOD (user, 2026-10-24, NEW SPECS AGAIN list 4): Cannon long-range damage (UnitPromotions.FarRangedDamageMod/Distance),
 // Battering Ram, Carroccio, Mercantile trade Gold, Rationalism rework, Angkor Wat / Alhambra / Forbidden Palace, locked Great Work slots
-#define LEKMOD_SPECS_2026_10_24
+#define SPECS_2026_10_24
 // LEKMOD (user, 2026-10-27, NEW SPECS AGAIN list 5): lump-sum Gold trades once either player knows Banking (no DoF needed),
 // a conquered city that can't be liberated is puppeted without the capture popup, floating Gold when meeting a City-State,
 // no river trade bonus for coastal cities; Swift Transport: carried units spend the ship's Movement per step
-#define LEKMOD_SPECS_2026_10_27
+#define SPECS_2026_10_27
 // Shift + click no longer queues an order behind the unit's current one (human players): the new order replaces it (user, 2026-10-27; NQ forbids shift-moves)
-#define LEKMOD_NO_QUEUED_ORDERS
+#define NO_QUEUED_ORDERS
 // % of the usual delay before kill yields (Zealot Faith, Honor Culture, ...), XP and Great General points float up (user, 2026-10-27: faster)
-#define LEKMOD_KILL_YIELD_TEXT_DELAY_PCT 50
+#define KILL_YIELD_TEXT_DELAY_PCT 50
 // Special City-States (user, 2026-10-27, New Specs): a 6th City-State type (Science), 0/1/2 special City-States per game
 // that replace regular ones, map placement among the players, self-liberation (see the tracker row "New Specs (2): Special City-States")
 // New Great Works go into locked slots (Hagia Sophia etc.) only when no other slot of the type is free (user, 2026-10-28)
-#define LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST
+#define LOCKED_GREAT_WORK_SLOTS_LAST
 // City-States are Friendly, Neutral or Hostile; Irrational is no longer drawn (user, 2026-10-28; the enum and its texts stay for later effects)
-#define LEKMOD_NO_IRRATIONAL_CITY_STATES
-// LEKMOD (user, 2026-10-29, New Specs list 8): Policy_LekmodFreeBuildings (a specific building in captured and/or newly founded
+#define NO_IRRATIONAL_CITY_STATES
+// LEKMOD (user, 2026-10-29, New Specs list 8): Policy_FreeBuildings (a specific building in captured and/or newly founded
 // cities, replacing the city's building of its class; water buildings only in coastal cities: Colonial Administration's Slave Market,
-// Colonial Infrastructure's Feitoria), Policies.LekmodExplorationReveal (Expansionism: reveals the lines to every other capital and the home landmass's shoreline)
-#define LEKMOD_SPECS_2026_10_29
-// LEKMOD (user, 2026-11-18, New Specs 12): Units.LekmodAlsoBaseUnit (the civ also trains the unit its UU replaces: Nabataea's
-// Scout), Improvements.LekmodGoldMaintenanceEra/EraChange (Forts 2 Gold from the Modern Era), open borders without an embassy,
-// hosted-diplomat Delegates don't count in World Leader votes, AI players can't win multiplayer games, GameEvents.LekmodMeleeAttackerDied
-// (Lua plays a sound for the owner), Belief_CityConditionYieldChanges condition CAPITAL, Trait_LekmodPlotYields.River,
+// Colonial Infrastructure's Feitoria), Policies.ExplorationReveal (Expansionism: reveals the lines to every other capital and the home landmass's shoreline)
+#define SPECS_2026_10_29
+// LEKMOD (user, 2026-11-18, New Specs 12): Units.AlsoBaseUnit (the civ also trains the unit its UU replaces: Nabataea's
+// Scout), Improvements.GoldMaintenanceEra/EraChange (Forts 2 Gold from the Modern Era), open borders without an embassy,
+// hosted-diplomat Delegates don't count in World Leader votes, AI players can't win multiplayer games, GameEvents.MeleeAttackerDied
+// (Lua plays a sound for the owner), Belief_CityConditionYieldChanges condition CAPITAL, Trait_PlotYields.River,
 // 1-3 special City-States
-#define LEKMOD_SPECS_2026_11_18
+#define SPECS_2026_11_18
 // user 2026-12-17: Lua score functions return 0 in multiplayer until the game is over (CvLuaPlayer / CvLuaTeam)
-#define LEKMOD_NO_SCORE_IN_MP
-#define LEKMOD_SPECIAL_CITY_STATES
+#define NO_SCORE_IN_MP
+#define SPECIAL_CITY_STATES
 // iExtraGameData of the special City-State notifications: Lua/LekmodAnnouncementBanner.lua also shows them as a banner
-#define LEKMOD_ANNOUNCEMENT_BANNER_MARKER 4242
+#define ANNOUNCEMENT_BANNER_MARKER 4242
 // Special City-State auctions (St. Petersburg, Shanghai, Sparta): % chance per turn inside the era window, once per game
-#define LEKMOD_AUCTION_CHANCE_PERCENT 3
+#define AUCTION_CHANCE_PERCENT 3
 // Shanghai's exhibition: +% Culture in every city of the winner for this many turns
-#define LEKMOD_EXHIBITION_CULTURE_PERCENT 30
-#define LEKMOD_EXHIBITION_TURNS 10
+#define EXHIBITION_CULTURE_PERCENT 30
+#define EXHIBITION_TURNS 10
 // Berlin: the heir event (deadline after N turns, retry no sooner than N turns after a deadline nobody met), the ability (turns, cooldown)
-#define LEKMOD_BERLIN_DEADLINE_TURNS 7
-#define LEKMOD_BERLIN_RETRY_TURNS 3
-#define LEKMOD_BERLIN_LEGACY_TURNS 3
-#define LEKMOD_BERLIN_COOLDOWN_TURNS 20
+#define BERLIN_DEADLINE_TURNS 7
+#define BERLIN_RETRY_TURNS 3
+#define BERLIN_LEGACY_TURNS 3
+#define BERLIN_COOLDOWN_TURNS 20
 // Cambridge's research investment: a Great Work offered counts as this much Gold; payout after N turns: M turns of the winner's Science
-#define LEKMOD_CAMBRIDGE_GREAT_WORK_VALUE 400
-#define LEKMOD_CAMBRIDGE_PAYOUT_TURNS 10
-#define LEKMOD_CAMBRIDGE_SCIENCE_TURNS 5
+#define CAMBRIDGE_GREAT_WORK_VALUE 400
+#define CAMBRIDGE_PAYOUT_TURNS 10
+#define CAMBRIDGE_SCIENCE_TURNS 5
 // "Instant heals" cannot be taken on built or purchased units that have available promotions or after durationing promotion
 #define PROMOTION_INSTA_HEAL_LOCKED
 /// Gifted units can't attack if they have already attacked this turn
@@ -2053,9 +2053,9 @@ Diversify Spain and Australia's NW Discovery bonus
 // LEKMOD (user, 2026-11-05, New Specs 10): promotion templates. Per unit combat type 2 slots of up to 4 promotions plus an Auto flag.
 // The UI keeps them on the player's PC and sends them once (network -30); the DLL saves them and applies the Auto slot when a unit is
 // trained, bought or gifted by a City-State (no network traffic per unit). A click on a template = one message (-31 slot 1, -32 slot 2).
-#define LEKMOD_PROMOTION_TEMPLATES
-#define LEKMOD_PROMOTION_TEMPLATE_SLOTS 2
-#define LEKMOD_PROMOTION_TEMPLATE_FIELDS 5
+#define PROMOTION_TEMPLATES
+#define PROMOTION_TEMPLATE_SLOTS 2
+#define PROMOTION_TEMPLATE_FIELDS 5
 // Game.GetTurnTimeElapsed() returns elapsed time in milliseconds
 #define LUAAPI_GET_TURN_TIME_ELAPSED
 /*REPLAY EVENTS CHANGES END*/

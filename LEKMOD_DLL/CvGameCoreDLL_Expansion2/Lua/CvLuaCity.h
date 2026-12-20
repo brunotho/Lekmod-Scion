@@ -374,7 +374,7 @@ protected:
 	static int lGetBaseYieldRate(lua_State* L);
 
 	static int lGetBaseYieldRateFromGreatWorks(lua_State* L); // NQMP GJS - Artistic Genius add support for Science from Great Works
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 	static int lGetBaseYieldRateFromGreatWorksTimes100(lua_State* L);
 #endif
 
@@ -397,14 +397,14 @@ protected:
 	static int lGetBaseYieldRateFromLeagues(lua_State* L);
 
 	static int lGetBaseYieldRateFromPolicies(lua_State* L);
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 	static int lGetYieldFromMinorCivsTimes100(lua_State* L);
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 	static int lLekmodGetTimedBuildingTurns(lua_State* L);
 #endif
-#ifdef LEKMOD_LIBERATE_THREAT_RANGE
-	static int lLekmodIsUnderThreat(lua_State* L);
+#ifdef LIBERATE_THREAT_RANGE
+	static int lIsUnderThreat(lua_State* L);
 #endif
 	static int lChangeBaseYieldRateFromPolicies(lua_State* L);
 	static int lGetBaseYieldRateFromThemedBuildings(lua_State* L);
@@ -417,8 +417,8 @@ protected:
 	static int lGetYieldPerPopTimes100(lua_State* L);
 
 	static int lGetBaseYieldRateModifier(lua_State* L);
-#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
-	static int lLekmodGetBuildingYieldTimes100(lua_State* L);
+#ifdef BUILDING_YIELD_DISPLAY
+	static int lGetBuildingYieldTimes100(lua_State* L);
 #endif
 	static int lGetYieldRate(lua_State* L);
 	static int lGetYieldRateTimes100(lua_State* L);

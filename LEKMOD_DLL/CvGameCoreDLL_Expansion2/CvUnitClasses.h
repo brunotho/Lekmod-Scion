@@ -116,38 +116,38 @@ public:
 	int GetSettlerCostModifier() const;
 	int GetLocalPopChange() const;
 #endif
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 	int GetFoundCityPopulation() const;
 	int GetFoundCityExtraPlots() const;
 	bool IsFoundCityBuildingClass(int i) const;
 	bool IsFoundCityUnitClass(int i) const;
 #endif
-#ifdef LEKMOD_POLICY_ALTERNATE_TECH
+#ifdef POLICY_ALTERNATE_TECH
 	int GetPolicyAlternateTech() const;
 #endif
-#ifdef LEKMOD_UPGRADE_ONLY_UNITS
-	bool IsLekmodUpgradeOnly() const;
+#ifdef UPGRADE_ONLY_UNITS
+	bool IsUpgradeOnly() const;
 #endif
-#ifdef LEKMOD_SPECS_2026_11_18
-	bool IsLekmodAlsoBaseUnit() const;
+#ifdef SPECS_2026_11_18
+	bool IsAlsoBaseUnit() const;
 #endif
-#ifdef LEKMOD_UNIT_FREE_EXPERIENCE
+#ifdef UNIT_FREE_EXPERIENCE
 	int GetLekmodFreeExperience() const;
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	int GetLekmodMinorConvertInfluence() const;
-	int GetLekmodBlessPromotion() const;
-	int GetLekmodBlessSpreadCost() const;
-	int GetLekmodGoldenAgeSpreadCost() const;
+#ifdef SPREAD_ABILITIES
+	int GetMinorConvertInfluence() const;
+	int GetBlessPromotion() const;
+	int GetBlessSpreadCost() const;
+	int GetGoldenAgeSpreadCost() const;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	bool IsLekmodNoExperience() const;
-	int GetLekmodDeathUnhappiness() const;
-	bool IsLekmodRetireInCapital() const;
+#ifdef SPECS_2026_10_24
+	bool IsNoExperience() const;
+	int GetDeathUnhappiness() const;
+	bool IsRetireInCapital() const;
 	bool IsLekmodCapitalOnly() const;
 #endif
-#ifdef LEKMOD_UNIT_IDEOLOGY_PROMOTIONS
-	const std::vector<std::pair<int, int> >& GetLekmodIdeologyPromotions() const;
+#ifdef UNIT_IDEOLOGY_PROMOTIONS
+	const std::vector<std::pair<int, int> >& GetIdeologyPromotions() const;
 #endif
 	int GetCultureBombRadius() const;
 	int GetCultureBombRadiusNeutral() const;
@@ -201,8 +201,8 @@ public:
 	bool GetBuildings(int i) const;
 	bool GetBuildingClassRequireds(int i) const;
 	bool GetFreePromotions(int i) const;
-#ifdef LEKMOD_SPECS_2026_10_23
-	bool IsLekmodBlockedPromotion(int i) const;
+#ifdef SPECS_2026_10_23
+	bool IsBlockedPromotion(int i) const;
 #endif
 
 #if defined(LEKMOD_UNIT_STRENGTH_PROMOTION_ERA)
@@ -307,38 +307,38 @@ private:
 	int m_iSettlerCostModifier;
 	int m_iLocalPopChange;
 #endif
-#ifdef LEKMOD_FOUNDING_UNIT_EFFECTS
+#ifdef FOUNDING_UNIT_EFFECTS
 	int m_iFoundCityPopulation;
 	int m_iFoundCityExtraPlots;
 	bool* m_pbFoundCityBuildingClasses;
 	bool* m_pbFoundCityUnitClasses;
 #endif
-#ifdef LEKMOD_POLICY_ALTERNATE_TECH
+#ifdef POLICY_ALTERNATE_TECH
 	int m_iPolicyAlternateTech;
 #endif
-#ifdef LEKMOD_UPGRADE_ONLY_UNITS
-	bool m_bLekmodUpgradeOnly;
+#ifdef UPGRADE_ONLY_UNITS
+	bool m_bUpgradeOnly;
 #endif
-#ifdef LEKMOD_SPECS_2026_11_18
-	bool m_bLekmodAlsoBaseUnit;
+#ifdef SPECS_2026_11_18
+	bool m_bAlsoBaseUnit;
 #endif
-#ifdef LEKMOD_UNIT_FREE_EXPERIENCE
+#ifdef UNIT_FREE_EXPERIENCE
 	int m_iLekmodFreeExperience;
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	int m_iLekmodMinorConvertInfluence;
-	int m_iLekmodBlessPromotion;
-	int m_iLekmodBlessSpreadCost;
-	int m_iLekmodGoldenAgeSpreadCost;
+#ifdef SPREAD_ABILITIES
+	int m_iMinorConvertInfluence;
+	int m_iBlessPromotion;
+	int m_iBlessSpreadCost;
+	int m_iGoldenAgeSpreadCost;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	bool m_bLekmodNoExperience;
-	int m_iLekmodDeathUnhappiness;
-	bool m_bLekmodRetireInCapital;
-	bool m_bLekmodCapitalOnly;
+#ifdef SPECS_2026_10_24
+	bool m_bNoExperience;
+	int m_iDeathUnhappiness;
+	bool m_bRetireInCapital;
+	bool m_bCapitalOnly;
 #endif
-#ifdef LEKMOD_UNIT_IDEOLOGY_PROMOTIONS
-	std::vector<std::pair<int, int> > m_aLekmodIdeologyPromotions; // policy branch, promotion
+#ifdef UNIT_IDEOLOGY_PROMOTIONS
+	std::vector<std::pair<int, int> > m_aIdeologyPromotions; // policy branch, promotion
 #endif
 	int m_iCultureBombRadius;
 	int m_iCultureBombRadiusNeutral;
@@ -390,8 +390,8 @@ private:
 	bool* m_pbBuildings;
 	bool* m_pbBuildingClassRequireds;
 	bool* m_pbFreePromotions;
-#ifdef LEKMOD_SPECS_2026_10_23
-	bool* m_pbLekmodBlockedPromotions;
+#ifdef SPECS_2026_10_23
+	bool* m_pbBlockedPromotions;
 #endif
 #if defined(LEKMOD_UNIT_STRENGTH_PROMOTION_ERA)
 	int* m_piEraStrengthChanges;

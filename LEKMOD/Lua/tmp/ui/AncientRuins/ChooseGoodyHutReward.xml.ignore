@@ -43,15 +43,15 @@
 			</GridButton>
 		</Box>
 		<!-- LEKMOD (user, 2026-12-18): X = leave the ruin without a reward, after a confirmation that takes the offers' place -->
-		<Button Anchor="R,T" Size="32,32" Offset="24,42" TextureOffset="28,-3" Texture="CloseMinButtons.dds" ToolTip="TXT_KEY_LEKMOD_RUIN_DECLINE_TT" ID="DeclineButton"/>
+		<Button Anchor="R,T" Size="32,32" Offset="24,42" TextureOffset="28,-3" Texture="CloseMinButtons.dds" ToolTip="TXT_KEY_RUIN_DECLINE_TT" ID="DeclineButton"/>
 		<Stack Anchor="C,C" Offset="0,0" Padding="16" StackGrowth="Bottom" Hidden="1" ID="DeclineStack">
-			<Label Anchor="C,T" WrapWidth="560" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_RUIN_DECLINE_CONFIRM" ID="DeclineLabel"/>
+			<Label Anchor="C,T" WrapWidth="560" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_RUIN_DECLINE_CONFIRM" ID="DeclineLabel"/>
 			<Stack Anchor="C,T" Padding="20" StackGrowth="Right" ID="DeclineButtons">
 				<GridButton Style="SmallButton" Size="200,32" StateOffsetIncrement="0,0" ID="DeclineYes">
-					<Label Anchor="C,C" String="TXT_KEY_LEKMOD_RUIN_DECLINE_YES" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+					<Label Anchor="C,C" String="TXT_KEY_RUIN_DECLINE_YES" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 				</GridButton>
 				<GridButton Style="SmallButton" Size="200,32" StateOffsetIncrement="0,0" ID="DeclineNo">
-					<Label Anchor="C,C" String="TXT_KEY_LEKMOD_RUIN_DECLINE_NO" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+					<Label Anchor="C,C" String="TXT_KEY_RUIN_DECLINE_NO" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
 				</GridButton>
 			</Stack>
 		</Stack>

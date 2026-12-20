@@ -792,7 +792,7 @@
     <Label Style="MenuTitleCaption" String="TXT_KEY_CULTURE_OVERVIEW"/>
     <!-- Top Panel  -->
     <Box Anchor="C,T" Size="955,32" Offset="0,44" Color="0.0.0.128">
-      <Stack Anchor="C,T" Size="971,32" Offset="0,0" Padding="0" StackGrowth="Right" ID="LekmodTabStack">
+      <Stack Anchor="C,T" Size="971,32" Offset="0,0" Padding="0" StackGrowth="Right" ID="TabStack">
         <Button Anchor="L,T" Size="238,24" Offset="0,0" String="TXT_KEY_CO_TAB_YOUR_CULTURE" ID="TabButtonYourCulture">
           <ShowOnMouseOver>
             <AlphaAnim Anchor="L,C" Size="238,27" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">

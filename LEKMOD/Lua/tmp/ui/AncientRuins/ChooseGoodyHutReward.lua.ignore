@@ -18,12 +18,12 @@ SelectedItems = {};
 PopulateItems["GoodyHutBonuses"] = function(stackControl, playerID)
 
 	local count = 0;
-	Controls.TitleLabel:LocalizeAndSetText("TXT_KEY_LEKMOD_RUIN_CHOOSE_TITLE");
-	Controls.DescriptionLabel:LocalizeAndSetText("TXT_KEY_LEKMOD_RUIN_CHOOSE_DESCRIPTION");
+	Controls.TitleLabel:LocalizeAndSetText("TXT_KEY_RUIN_CHOOSE_TITLE");
+	Controls.DescriptionLabel:LocalizeAndSetText("TXT_KEY_RUIN_CHOOSE_DESCRIPTION");
 	SelectedItems = {};
 	stackControl:DestroyAllChildren();
 
-	for _, offer in ipairs(pPlayer:GetLekmodRuinOffers(pPlot:GetPlotIndex())) do
+	for _, offer in ipairs(pPlayer:GetRuinOffers(pPlot:GetPlotIndex())) do
 		local iGoodyType = offer.Goody;
 		local controlTable = {};
 		ContextPtr:BuildInstanceForControl( "ItemInstance", controlTable, stackControl );
@@ -66,7 +66,7 @@ function DisplayPopup(playerID, classType, numberOfFreeItems)
 	-- Title and text on top (82), the offers, the OK button below (77)
 	Controls.MainGrid:SetSizeY(82 + Controls.ItemStack:GetSizeY() + 77);
 
-	LekmodShowDecline( false );
+	ShowDecline( false );
 	if(count > 0) then
 		g_NumberOfFreeItems = 1;
 		Controls.ConfirmButton:SetDisabled(true);
@@ -83,7 +83,7 @@ end
 
 
 -- LEKMOD (user, 2026-12-18): the X leaves the ruin without a reward, after a confirmation in place of the offers
-function LekmodShowDecline( bShow )
+function ShowDecline( bShow )
 	Controls.OfferStack:SetHide( bShow );
 	Controls.OkBox:SetHide( bShow );
 	Controls.DeclineButton:SetHide( bShow );
@@ -94,14 +94,14 @@ function LekmodShowDecline( bShow )
 		Controls.DeclineStack:ReprocessAnchoring();
 	end
 end
-Controls.DeclineButton:RegisterCallback( Mouse.eLClick, function() LekmodShowDecline( true ); end );
-Controls.DeclineNo:RegisterCallback( Mouse.eLClick, function() LekmodShowDecline( false ); end );
+Controls.DeclineButton:RegisterCallback( Mouse.eLClick, function() ShowDecline( true ); end );
+Controls.DeclineNo:RegisterCallback( Mouse.eLClick, function() ShowDecline( false ); end );
 Controls.DeclineYes:RegisterCallback( Mouse.eLClick, function()
 	if pPlayer ~= nil and pPlot ~= nil then
 		local iUnitID = (pUnit ~= nil) and pUnit:GetID() or -1;
 		Network.SendGoodyChoice( pPlayer:GetID(), pPlot:GetX(), pPlot:GetY(), -1, iUnitID );   -- -1 = no reward
 	end
-	LekmodShowDecline( false );
+	ShowDecline( false );
 	ContextPtr:SetHide( true );
 end );
 

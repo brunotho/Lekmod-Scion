@@ -509,7 +509,7 @@ end
 g_Tabs["WorldReligion"].RefreshContent = RefreshWorldReligions;
 
 -- LEKMOD: a text's lines joined into one: "; " between lines, a space after a line that ends a sentence
-function LekmodOneLine( s )
+function OneLine( s )
 	local out = "";
 	for line in string.gmatch( string.gsub( s, "%s*%[NEWLINE%]%s*", "\n" ), "[^\n]+" ) do
 		if out == "" then
@@ -588,7 +588,7 @@ function RefreshBeliefs()
 			beliefEntry.BeliefType:SetText(v.Type);
 			-- LEKMOD (user, 2026-12-17): belief texts have one line per effect; a two-line text ran into the row above. The row
 			-- shows it on one line (cut with "..." like the others), the tooltip the whole text.
-			beliefEntry.BeliefDescription:SetText(LekmodOneLine(v.Description));
+			beliefEntry.BeliefDescription:SetText(OneLine(v.Description));
 			beliefEntry.BeliefDescription:SetToolTipString(v.Description);
 			beliefEntry.BeliefReligion:SetText(v.Religion);
 			IconHookup(v.ReligionIconIndex, 48, v.ReligionIconAtlas, beliefEntry.BeliefReligionIcon);

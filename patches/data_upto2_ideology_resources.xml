@@ -28,7 +28,7 @@
 			<Set Quantity="8"/>
 		</Update>
 		<Update>
-			<Where PolicyType="POLICY_LEKMOD_ATOMIC_PROGRAM" ResourceType="RESOURCE_URANIUM"/>
+			<Where PolicyType="POLICY_ATOMIC_PROGRAM" ResourceType="RESOURCE_URANIUM"/>
 			<Set Quantity="2"/>
 		</Update>
 	</Policy_ResourceQuantity>

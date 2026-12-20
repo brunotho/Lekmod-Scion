@@ -48,7 +48,7 @@
                 </Box>
 
                 <Box ID="StatusBox" Anchor="L,C"  Color="255.255.255.0" Offset="0,0" Size="160,24">
-                    <!-- LEKMOD: the promotions the player chose (placed by LekmodShowPromotions); the Status label stays hidden -->
+                    <!-- LEKMOD: the promotions the player chose (placed by ShowPromotions); the Status label stays hidden -->
                     <Box ID="PromoBox" Anchor="L,C" Color="255.255.255.0" Offset="4,0" Size="152,32" >
                         <Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo1" />
                         <Image Anchor="L,C" Size="32,32" Hidden="1" ID="Promo2" />
@@ -104,7 +104,7 @@
 
                 <Button Offset="0,0" Anchor="C,C" Size="150,24"    ID="SortStatus"   >
 
-                    <Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_LEKMOD_UNIT_LIST_PROMOTIONS"  ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow" />
+                    <Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_UNIT_LIST_PROMOTIONS"  ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow" />
                     <ShowOnMouseOver>
                         <AlphaAnim Anchor="L,C" Size="150,32" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1" ID="SortStatusAnim">
                             <Grid   Size="150,32" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL" ID="SortStatusHL" />
@@ -114,8 +114,8 @@
                 </Button>
 
                 <!-- LEKMOD: distance to the target tile (shown while a tile is tagged) -->
-                <Button Anchor="L,C" Size="36,24" Hidden="1" ToolTip="TXT_KEY_LEKMOD_UNIT_LIST_DISTANCE_TT" ID="SortDistance" >
-                    <Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_LEKMOD_UNIT_LIST_DISTANCE"  ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow" />
+                <Button Anchor="L,C" Size="36,24" Hidden="1" ToolTip="TXT_KEY_UNIT_LIST_DISTANCE_TT" ID="SortDistance" >
+                    <Label Anchor="C,C" Offset="0,-1" String="TXT_KEY_UNIT_LIST_DISTANCE"  ColorSet="Beige_Black_Alpha" Font="TwCenMT20" FontStyle="Shadow" />
                     <ShowOnMouseOver>
                         <AlphaAnim Anchor="L,C" Size="36,32" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
                             <Grid   Size="36,32" Offset="0,0" Padding="0,0" Style="Grid9FrameTurnsHL" />
@@ -171,9 +171,9 @@
                     </AlphaAnim>
                 </ShowOnMouseOver>
             </Button>
-            <Box Anchor="L,C" Color="255.255.255.0" Offset="250,0" Size="105,24" ToolTip="TXT_KEY_LEKMOD_UNIT_LIST_AIR_ONLY_TT">
-            	<CheckBox Style="SquareCheck" Anchor="L,C" Offset="0,0" IsChecked="0" ID="LekmodAirOnly" />
-            	<Label Anchor="L,C" Offset="26,0" String="TXT_KEY_LEKMOD_UNIT_LIST_AIR_ONLY" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+            <Box Anchor="L,C" Color="255.255.255.0" Offset="250,0" Size="105,24" ToolTip="TXT_KEY_UNIT_LIST_AIR_ONLY_TT">
+            	<CheckBox Style="SquareCheck" Anchor="L,C" Offset="0,0" IsChecked="0" ID="AirOnly" />
+            	<Label Anchor="L,C" Offset="26,0" String="TXT_KEY_UNIT_LIST_AIR_ONLY" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
             </Box>
 
 

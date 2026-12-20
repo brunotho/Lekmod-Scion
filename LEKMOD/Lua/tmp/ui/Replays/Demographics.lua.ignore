@@ -11,8 +11,8 @@ local m_bIsEndGame = (ContextPtr:GetID() == "EndGameDemographics");
 local m_Tables = {};
 
 -- Total spy levels a player needs in a rival's cities to reveal a row
-local LEKMOD_SPY_LEVELS_SCIENCE = 5;
-local LEKMOD_SPY_LEVELS_SOLDIERS = 8;
+local SPY_LEVELS_SCIENCE = 5;
+local SPY_LEVELS_SOLDIERS = 8;
 
 
 ----------------------------------------------------------------
@@ -78,9 +78,9 @@ local m_Rows = {
     { Key = "TXT_KEY_DEMOGRAPHICS_FOOD",       Icon = "[ICON_FOOD]",        Value = GetFoodValue,       Format = FormatNumber,   Reveal = { OpenBorders = true, Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_PRODUCTION", Icon = "[ICON_PRODUCTION]",  Value = GetProductionValue, Format = FormatNumber,   Reveal = { Diplomat = true } },
     { Key = "TXT_KEY_DEMOGRAPHICS_GOLD",       Icon = "[ICON_GOLD]",        Value = GetGoldValue,       Format = FormatNumber,   Reveal = { Always = true }, ShowValues = true },
-    { Key = "TXT_KEY_DEMOGRAPHICS_ARMY",       Icon = "[ICON_STRENGTH]",    Value = GetArmyValue,       Format = FormatNumber,   Reveal = { SpyLevels = LEKMOD_SPY_LEVELS_SOLDIERS } },
+    { Key = "TXT_KEY_DEMOGRAPHICS_ARMY",       Icon = "[ICON_STRENGTH]",    Value = GetArmyValue,       Format = FormatNumber,   Reveal = { SpyLevels = SPY_LEVELS_SOLDIERS } },
     { Key = "TXT_KEY_DEMOGRAPHICS_APPROVAL",   Icon = "[ICON_HAPPINESS_1]", Value = GetApprovalValue,   Format = FormatNumber,   Reveal = { Diplomat = true } },
-    { Key = "TXT_KEY_DEMOGRAPHICS_LITERACY",   Icon = "[ICON_RESEARCH]",    Value = GetLiteracyValue,   Format = FormatLiteracy, Reveal = { SpyLevels = LEKMOD_SPY_LEVELS_SCIENCE } },
+    { Key = "TXT_KEY_DEMOGRAPHICS_LITERACY",   Icon = "[ICON_RESEARCH]",    Value = GetLiteracyValue,   Format = FormatLiteracy, Reveal = { SpyLevels = SPY_LEVELS_SCIENCE } },
 };
 
 
@@ -225,13 +225,13 @@ end
 
 function GetRevealHint( row )
     if( row.Reveal.OpenBorders and row.Reveal.Diplomat ) then
-        return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_OB_DIPLOMAT" );
+        return Locale.ConvertTextKey( "TXT_KEY_DEMOGRAPHICS_REVEAL_OB_DIPLOMAT" );
     elseif( row.Reveal.Diplomat ) then
-        return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_DIPLOMAT" );
+        return Locale.ConvertTextKey( "TXT_KEY_DEMOGRAPHICS_REVEAL_DIPLOMAT" );
     elseif( row.Reveal.SpyLevels ~= nil ) then
-        return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_SPIES", row.Reveal.SpyLevels );
+        return Locale.ConvertTextKey( "TXT_KEY_DEMOGRAPHICS_REVEAL_SPIES", row.Reveal.SpyLevels );
     end
-    return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_REVEAL_MEET" );
+    return Locale.ConvertTextKey( "TXT_KEY_DEMOGRAPHICS_REVEAL_MEET" );
 end
 
 
@@ -298,7 +298,7 @@ function BuildStandings( instance, row, values, knowledge, width )
             if( strHint == nil ) then
                 strHint = GetRevealHint( row );
             end
-            pearl.Root:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DEMOGRAPHICS_UNKNOWN" ) .. strValue .. "[NEWLINE][NEWLINE]" .. strHint );
+            pearl.Root:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DEMOGRAPHICS_UNKNOWN" ) .. strValue .. "[NEWLINE][NEWLINE]" .. strHint );
         end
     end
 end
@@ -388,24 +388,24 @@ end
 ----------------------------------------------------------------
 -- LEKMOD: Blackout (World Congress): the screen opens with its usual background, but without the table
 -- A rival's Ministry of Truth has its own screen; when the Blackout proposal is active too, Blackout shows.
-function LekmodApplyBlackout()
+function ApplyBlackout()
 	local iActive = Game.GetActivePlayer();
-	local bAvailable = (not m_bIsEndGame) and (Game.LekmodIsBlackout ~= nil);
-	local bProposal = bAvailable and Game.LekmodIsBlackout();
-	local bAny = bAvailable and Game.LekmodIsBlackout( iActive );
+	local bAvailable = (not m_bIsEndGame) and (Game.IsBlackout ~= nil);
+	local bProposal = bAvailable and Game.IsBlackout();
+	local bAny = bAvailable and Game.IsBlackout( iActive );
 	local bTruth = bAny and not bProposal;
 	if( Controls.BigStack ~= nil ) then
 		Controls.BigStack:SetHide( bAny );
 	end
-	if( Controls.LekmodBlackoutLabel ~= nil ) then
-		Controls.LekmodBlackoutLabel:SetHide( not bProposal );
+	if( Controls.BlackoutLabel ~= nil ) then
+		Controls.BlackoutLabel:SetHide( not bProposal );
 	end
-	if( Controls.LekmodTruthStack ~= nil ) then
-		Controls.LekmodTruthStack:SetHide( not bTruth );
+	if( Controls.TruthStack ~= nil ) then
+		Controls.TruthStack:SetHide( not bTruth );
 		if( bTruth ) then
 			-- name the owners the player has met
 			local names = {};
-			local eBuilding = GameInfoTypes["BUILDING_LEKMOD_MINISTRY_OF_TRUTH"];
+			local eBuilding = GameInfoTypes["BUILDING_MINISTRY_OF_TRUTH"];
 			local pActiveTeam = Teams[ Players[iActive]:GetTeam() ];
 			for iPlayer = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
 				local pPlayer = Players[iPlayer];
@@ -416,12 +416,12 @@ function LekmodApplyBlackout()
 				end
 			end
 			if( #names > 0 ) then
-				Controls.LekmodTruthLabel:LocalizeAndSetText( "TXT_KEY_LEKMOD_DEMOGRAPHICS_TRUTH_KNOWN", table.concat( names, ", " ) );
+				Controls.TruthLabel:LocalizeAndSetText( "TXT_KEY_DEMOGRAPHICS_TRUTH_KNOWN", table.concat( names, ", " ) );
 			else
-				Controls.LekmodTruthLabel:LocalizeAndSetText( "TXT_KEY_LEKMOD_DEMOGRAPHICS_TRUTH_UNKNOWN" );
+				Controls.TruthLabel:LocalizeAndSetText( "TXT_KEY_DEMOGRAPHICS_TRUTH_UNKNOWN" );
 			end
-			Controls.LekmodTruthStack:CalculateSize();
-			Controls.LekmodTruthStack:ReprocessAnchoring();
+			Controls.TruthStack:CalculateSize();
+			Controls.TruthStack:ReprocessAnchoring();
 		end
 	end
 end
@@ -432,7 +432,7 @@ function ShowHideHandler( bIsHide, bIsInit )
         if( not bIsHide ) then
             BuildTables();
             BuildList( Game.GetActivePlayer() );
-            LekmodApplyBlackout();
+            ApplyBlackout();
             
             if( not m_bIsEndGame ) then
 	            UI.incTurnTimerSemaphore();
@@ -463,7 +463,7 @@ end
 -------------------------------------------------
 -- Replay stat: count how often this screen is opened. Sending it is a network message, which un-ends a
 -- finished multiplayer turn, so skip it once the turn is ended (LEKMOD)
-function LekmodCountDemographicsOpened()
+function CountDemographicsOpened()
 	if( PreGame.IsMultiplayerGame() and Network.HasSentNetTurnComplete() ) then
 		return;
 	end
@@ -483,11 +483,11 @@ function OnPopup( popupInfo )
         	if( ContextPtr:IsHidden() == false ) then
         	    OnBack();
             else
-                LekmodCountDemographicsOpened();
+                CountDemographicsOpened();
             	UIManager:QueuePopup( ContextPtr, PopupPriority.InGameUtmost );
         	end
     	else
-            LekmodCountDemographicsOpened();
+            CountDemographicsOpened();
         	UIManager:QueuePopup( ContextPtr, PopupPriority.Demographics );
     	end
 	end

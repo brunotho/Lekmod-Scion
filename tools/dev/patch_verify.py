@@ -29,10 +29,10 @@ old = xmldb.load(with_extra(xmldb.read_rev(xmldb.V354, pl.UNITS)))
 cur = xmldb.load(with_extra(xmldb.read_file(pl.UNITS)))
 pl.expand_types(types, (old, cur))
 built = xmldb.load(open(os.path.join(outdir, "CIV5Units.xml"), "rb").read())
-lvl = [r for r in built.get("Defines", []) if r.get("Name") == "LEKMOD_PATCH_LEVEL"]
+lvl = [r for r in built.get("Defines", []) if r.get("Name") == "PATCH_LEVEL"]
 if [r.get("Value") for r in lvl] != [str(patch)]:
-    print("LEKMOD_PATCH_LEVEL missing or wrong:", lvl)
-built["Defines"] = [r for r in built.get("Defines", []) if r.get("Name") != "LEKMOD_PATCH_LEVEL"]
+    print("PATCH_LEVEL missing or wrong:", lvl)
+built["Defines"] = [r for r in built.get("Defines", []) if r.get("Name") != "PATCH_LEVEL"]
 whole, tbl, cols = pl.split_entries(types)
 colset = {}
 for ty, c in cols:

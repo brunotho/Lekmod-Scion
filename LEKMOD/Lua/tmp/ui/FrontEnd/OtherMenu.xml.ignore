@@ -73,7 +73,7 @@
 				</GridButton>
 
         <!-- LEKMOD: the base multiplayer modes (the Multiplayer menu itself only has New Game / Load Game) -->
-        <GridButton Anchor="C,T" ID="LekmodMultiplayerModesButton"  Size="320,42"    Style="ZoomButton" String="TXT_KEY_LEKMOD_MP_OTHER_MODES" ToolTip="TXT_KEY_LEKMOD_MP_OTHER_MODES_TT"  >
+        <GridButton Anchor="C,T" ID="MultiplayerModesButton"  Size="320,42"    Style="ZoomButton" String="TXT_KEY_MP_OTHER_MODES" ToolTip="TXT_KEY_MP_OTHER_MODES_TT"  >
           <ShowOnMouseOver>
             <AlphaAnim Anchor="L,T" Size="320,45" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1.5" AlphaEnd="1">
               <Grid   Size="320,45" Offset="0,-2" Padding="0,0" Style="Grid9FrameTurnsHL" />

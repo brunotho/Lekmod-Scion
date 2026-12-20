@@ -39,7 +39,7 @@ public:
 	int GetTechShare() const;
 	int GetEveryoneSpecialUnit() const;
 	int GetVictoryDelayPercent() const;
-#ifdef LEKMOD_PROJECT_FREE_BUILDING
+#ifdef PROJECT_FREE_BUILDING
 	int GetLekmodFreeBuildingClass() const { return m_iLekmodFreeBuildingClass; }
 #endif
 	int GetFlavorValue(int i) const;
@@ -75,7 +75,7 @@ protected:
 	int m_iTechShare;
 	int m_iEveryoneSpecialUnit;
 	int m_iVictoryDelayPercent;
-#ifdef LEKMOD_PROJECT_FREE_BUILDING
+#ifdef PROJECT_FREE_BUILDING
 	int m_iLekmodFreeBuildingClass;
 #endif
 

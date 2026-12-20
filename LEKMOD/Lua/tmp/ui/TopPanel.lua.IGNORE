@@ -4,41 +4,41 @@
 
 -- LEKMOD (user, 2026-12-13): EUI-style pieces, one Lek Options setting each (on unless switched off; Lek Options
 -- "Base UI" turns them all off). Each GetValue is a database read and the top bar refreshes on every city change of
--- any player, so the answers are kept until the options are saved (LekmodEuiStyleChanged).
-local g_LekmodUiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-local g_LekmodUiOptionCache = {};
-function LekmodUiOption( key )
-	local cached = g_LekmodUiOptionCache[key];
+-- any player, so the answers are kept until the options are saved (EuiStyleChanged).
+local g_UiOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_UiOptionCache = {};
+function UiOption( key )
+	local cached = g_UiOptionCache[key];
 	if cached ~= nil then
 		return cached;
 	end
 	local bOn = true;
-	if g_LekmodUiOptions ~= nil then
-		if g_LekmodUiOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
+	if g_UiOptions ~= nil then
+		if g_UiOptions.GetValue( "UiBaseUI" ) ~= 0 then
 			bOn = false;
 		else
-			local v = g_LekmodUiOptions.GetValue( key );
+			local v = g_UiOptions.GetValue( key );
 			if v == nil then
-				v = g_LekmodUiOptions.GetValue( "LEK_EuiStyleUI" );
+				v = g_UiOptions.GetValue( "EuiStyleUI" );
 			end
 			bOn = v ~= 0;
 		end
 	end
-	g_LekmodUiOptionCache[key] = bOn;
+	g_UiOptionCache[key] = bOn;
 	return bOn;
 end
-LuaEvents.LekmodEuiStyleChanged.Add( function()
-	g_LekmodUiOptionCache = {};
+LuaEvents.EuiStyleChanged.Add( function()
+	g_UiOptionCache = {};
 	UpdateData();
 end );
 
 -- turns until what is missing is reached at this rate ("2 turns"), or nil when it never is (no gain)
-function LekmodTopTurnsText( iMissing, iRate )
+function TopTurnsText( iMissing, iRate )
 	if iRate == nil or iRate <= 0 or iMissing == nil then
 		return nil;
 	end
 	local iTurns = math.max( 0, math.ceil( iMissing / iRate ) );
-	return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_TOPPANEL_TURNS", iTurns );
+	return Locale.ConvertTextKey( "TXT_KEY_TOPPANEL_TURNS", iTurns );
 end
 
 -- LEKMOD (user, 2026-12-17; EUI shows the same here): the current research at the top of the Science tooltip:
@@ -47,24 +47,24 @@ end
 local function LekmodFmt( i100 )
 	return string.format( "%g", math.floor( i100 + 0.5 ) / 100 );
 end
-function LekmodResearchProgressText( pPlayer )
+function ResearchProgressText( pPlayer )
 	local eTech = pPlayer:GetCurrentResearch();
 	local pTech = (eTech ~= -1) and GameInfo.Technologies[eTech] or nil;
-	if pTech == nil or not LekmodUiOption( "LEK_UiResearchTurns" ) then
+	if pTech == nil or not UiOption( "UiResearchTurns" ) then
 		return "";
 	end
-	local s = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_TP_RESEARCHING", pTech.Description );
+	local s = Locale.ConvertTextKey( "TXT_KEY_TP_RESEARCHING", pTech.Description );
 	local rate100 = pPlayer:GetScienceTimes100();
 	local need100 = pPlayer:GetResearchCost( eTech ) * 100;
 	local stored100 = (pPlayer:GetResearchProgress( eTech ) + pPlayer:GetOverflowResearch()) * 100;
 	local icon = "[ICON_RESEARCH]";
-	s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_STOCK", LekmodFmt( stored100 ), LekmodFmt( need100 ), icon, LekmodFmt( rate100 ) );
+	s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_BANNER_STOCK", LekmodFmt( stored100 ), LekmodFmt( need100 ), icon, LekmodFmt( rate100 ) );
 	if rate100 > 0 and need100 > 0 then
 		local turns = pPlayer:GetResearchTurnsLeft( eTech, true );
 		if turns ~= nil and turns >= 1 then
-			s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_STEP_NOW", turns, LekmodFmt( math.max( 0, stored100 + rate100 * turns - need100 ) ), icon );
+			s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_BANNER_STEP_NOW", turns, LekmodFmt( math.max( 0, stored100 + rate100 * turns - need100 ) ), icon );
 			if turns > 1 then
-				s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_STEP_FASTER", turns - 1, LekmodFmt( math.max( 0, need100 - stored100 - rate100 * (turns - 1) ) ), icon );
+				s = s .. "[NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_BANNER_STEP_FASTER", turns - 1, LekmodFmt( math.max( 0, need100 - stored100 - rate100 * (turns - 1) ) ), icon );
 			end
 		end
 	end
@@ -202,7 +202,7 @@ function UpdateData()
 					-- Transformed into a TXT_KEY with 3 parameters 1_GoldenAgeProgress 2_GoldenAgeThreshold and 3_GoldenAgePointsPerTurn GoldenAgePointsPerTurn changes color if it is negative
 					strGoldenAgeStr = Locale.ConvertTextKey("TXT_KEY_TOP_PANEL_GOLDEN_AGE", iGoldenAgeProgress, iGoldenAgeThreshold, iTotalGoldenAgePointsPerTurn);
 					-- LEKMOD (user, 2026-12-13): the turns until the next Golden Age (Lek Options, EUI-style)
-					local strTurns = LekmodUiOption( "LEK_UiTopBarTurns" ) and LekmodTopTurnsText( iGoldenAgeThreshold - iGoldenAgeProgress, iTotalGoldenAgePointsPerTurn );
+					local strTurns = UiOption( "UiTopBarTurns" ) and TopTurnsText( iGoldenAgeThreshold - iGoldenAgeProgress, iTotalGoldenAgePointsPerTurn );
 					if strTurns then
 						strGoldenAgeStr = string.format("%i/%i (+%i | %s)", iGoldenAgeProgress, iGoldenAgeThreshold, iTotalGoldenAgePointsPerTurn, strTurns);
 					end
@@ -232,7 +232,7 @@ function UpdateData()
 				if (pPlayer:GetNextPolicyCost() > 0) then
 					strCultureStr = string.format("%i/%i (+%s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)));
 					-- LEKMOD (user, 2026-12-13): the turns until the next policy (Lek Options, EUI-style)
-					local strTurns = LekmodUiOption( "LEK_UiTopBarTurns" ) and LekmodTopTurnsText( (pPlayer:GetNextPolicyCost() * 100 - pPlayer:GetJONSCultureTimes100()), pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE) );
+					local strTurns = UiOption( "UiTopBarTurns" ) and TopTurnsText( (pPlayer:GetNextPolicyCost() * 100 - pPlayer:GetJONSCultureTimes100()), pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE) );
 					if strTurns and pPlayer:GetJONSCulture() < pPlayer:GetNextPolicyCost() then
 						strCultureStr = string.format("%i/%i (+%s | %s)", pPlayer:GetJONSCulture(), pPlayer:GetNextPolicyCost(), LekmodNum(pPlayer:GetYieldTimes100(YieldTypes.YIELD_CULTURE)), strTurns);
 					end
@@ -243,7 +243,7 @@ function UpdateData()
 				strCultureStr = "[ICON_CULTURE][COLOR:255:0:255:255]" .. strCultureStr .. "[/COLOR]";
 				-- LEKMOD: a pending policy pick freezes the empire's yields at turn end
 				if pPlayer.LekmodIsPolicyPickPending and pPlayer:LekmodIsPolicyPickPending() then
-					strCultureStr = strCultureStr .. " " .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_TOPPANEL_POLICY_PENDING");
+					strCultureStr = strCultureStr .. " " .. Locale.ConvertTextKey("TXT_KEY_TOPPANEL_POLICY_PENDING");
 				end
 			end
 			
@@ -266,11 +266,11 @@ function UpdateData()
 				strFaithStr = string.format("%i (+%i)", pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH));
 				-- LEKMOD (user, 2026-12-13): the turns until the Faith for the next Great Prophet (Lek Options, EUI-style;
 				-- only while one can still come from Faith, as the Faith tooltip says)
-				if LekmodUiOption( "LEK_UiTopBarTurns" ) and pPlayer:HasCreatedPantheon()
+				if UiOption( "UiTopBarTurns" ) and pPlayer:HasCreatedPantheon()
 					and (Game.GetNumReligionsStillToFound() > 0 or pPlayer:HasCreatedReligion())
 					and pPlayer:GetCurrentEra() < GameInfo.Eras["ERA_INDUSTRIAL"].ID then
 					local iNeed = pPlayer:GetMinimumFaithNextGreatProphet();
-					local strTurns = LekmodTopTurnsText( iNeed - pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH) );
+					local strTurns = TopTurnsText( iNeed - pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH) );
 					if strTurns and pPlayer:GetFaith() < iNeed then
 						strFaithStr = string.format("%i (+%i | %s)", pPlayer:GetFaith(), pPlayer:GetYield(YieldTypes.YIELD_FAITH), strTurns);
 					end
@@ -278,7 +278,7 @@ function UpdateData()
 				strFaithStr = "[ICON_PEACE]" .. strFaithStr;
 				-- LEKMOD: a pending belief pick (pantheon, religion, enhancement, Reformation) freezes the empire's yields at turn end
 				if pPlayer.LekmodIsBeliefPickPending and pPlayer:LekmodIsBeliefPickPending() then
-					strFaithStr = strFaithStr .. " " .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_TOPPANEL_BELIEF_PENDING");
+					strFaithStr = strFaithStr .. " " .. Locale.ConvertTextKey("TXT_KEY_TOPPANEL_BELIEF_PENDING");
 				end
 			end
 			Controls.FaithString:SetText(strFaithStr);
@@ -408,10 +408,10 @@ end
 Controls.MenuButton:RegisterCallback( Mouse.eLClick, OnMenu );
 
 -- LEKMOD (2026-11-28): OPTIONS in the top bar opens the in-game Options window directly (OptionsMenu.lua queues
--- itself on LuaEvents.LekmodOpenOptionsDirect, as on the game's own EventOpenOptionsScreen)
+-- itself on LuaEvents.OpenOptionsDirect, as on the game's own EventOpenOptionsScreen)
 if Controls.LekmodOptionsButton ~= nil then
 	Controls.LekmodOptionsButton:RegisterCallback( Mouse.eLClick, function()
-		LuaEvents.LekmodOpenOptionsDirect();
+		LuaEvents.OpenOptionsDirect();
 	end );
 end
 
@@ -515,7 +515,7 @@ function ScienceTipHandler( control )
 	
 		local iSciencePerTurn = pPlayer:GetScience();
 
-		strText = strText .. LekmodResearchProgressText( pPlayer );
+		strText = strText .. ResearchProgressText( pPlayer );
 
 		if (pPlayer:IsAnarchy()) then
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_ANARCHY", pPlayer:GetAnarchyNumTurns());
@@ -566,7 +566,7 @@ function ScienceTipHandler( control )
 		addLine("TXT_KEY_TP_YIELD_FROM_MINORS", iSciMinors);
 		-- LEKMOD: spy rework: diplomat Science is part of the yield from other players
 		local iSciDiplomats = 0;
-		if (pPlayer.LekmodGetDiplomatScience ~= nil) then iSciDiplomats = pPlayer:LekmodGetDiplomatScience(); end
+		if (pPlayer.GetDiplomatScience ~= nil) then iSciDiplomats = pPlayer:GetDiplomatScience(); end
 		-- Brain Drain (Freedom tenet): Science from the civilization we have the most Tourism against, also part of it
 		local iSciBrainDrain = 0;
 		local strBrainDrainCiv = "";
@@ -576,7 +576,7 @@ function ScienceTipHandler( control )
 			if (iTarget >= 0) then strBrainDrainCiv = Players[iTarget]:GetCivilizationShortDescription(); end
 		end
 		addLine("TXT_KEY_TP_YIELD_FROM_RESEARCH_AGREEMENTS", iSciRA - iSciDiplomats - iSciBrainDrain);
-		addLine("TXT_KEY_LEKMOD_TP_SCIENCE_FROM_DIPLOMATS", iSciDiplomats);
+		addLine("TXT_KEY_TP_SCIENCE_FROM_DIPLOMATS", iSciDiplomats);
 		addLine("TXT_KEY_TP_SCIENCE_FROM_BRAIN_DRAIN", iSciBrainDrain, strBrainDrainCiv);
 
 		-- Let people know that building more cities makes techs harder to get
@@ -652,7 +652,7 @@ function GoldTipHandler( control )
 	local iBuildingMaintenance = pPlayer:GetBuildingGoldMaintenance();
 	local iImprovementMaintenance = pPlayer:GetImprovementGoldMaintenance();
 	local iSpyMaintenance = 0; -- LEKMOD: spy upkeep
-	if (pPlayer.LekmodGetSpyMaintenance ~= nil) then iSpyMaintenance = pPlayer:LekmodGetSpyMaintenance(); end
+	if (pPlayer.GetSpyMaintenance ~= nil) then iSpyMaintenance = pPlayer:GetSpyMaintenance(); end
 	local iTotalExpenses = iUnitCost + iUnitSupply + iBuildingMaintenance + iImprovementMaintenance + iSpyMaintenance + iGoldPerTurnToOtherPlayers;
 	
 	strText = strText .. "[NEWLINE]";
@@ -671,7 +671,7 @@ function GoldTipHandler( control )
 		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_TILE_MAINT", iImprovementMaintenance);
 	end
 	if (iSpyMaintenance ~= 0) then
-		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_TP_GOLD_SPY_MAINT", iSpyMaintenance);
+		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_SPY_MAINT", iSpyMaintenance);
 	end
 	if (iGoldPerTurnToOtherPlayers > 0) then
 		strText = strText .. "[NEWLINE]  [ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_TP_GOLD_TO_OTHERS", iGoldPerTurnToOtherPlayers);
@@ -986,7 +986,7 @@ function CultureTipHandler( control )
 			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_ANARCHY", pPlayer:GetAnarchyNumTurns());
 		end
 		if pPlayer.LekmodIsPolicyPickPending and pPlayer:LekmodIsPolicyPickPending() then
-			strText = strText .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_TOPPANEL_POLICY_PENDING_TT") .. "[NEWLINE][NEWLINE]";
+			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TOPPANEL_POLICY_PENDING_TT") .. "[NEWLINE][NEWLINE]";
 		end
 	    
 		strText = strText .. Locale.ConvertTextKey("TXT_KEY_NEXT_POLICY_TURN_LABEL", iTurns);
@@ -1115,7 +1115,7 @@ function FaithTipHandler( control )
 			strText = strText .. "[NEWLINE]";
 		end
 		if pPlayer.LekmodIsBeliefPickPending and pPlayer:LekmodIsBeliefPickPending() then
-			strText = strText .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_TOPPANEL_BELIEF_PENDING_TT") .. "[NEWLINE][NEWLINE]";
+			strText = strText .. Locale.ConvertTextKey("TXT_KEY_TOPPANEL_BELIEF_PENDING_TT") .. "[NEWLINE][NEWLINE]";
 		end
 	    
 		strText = strText .. Locale.ConvertTextKey("TXT_KEY_TP_FAITH_ACCUMULATED", pPlayer:GetFaith());
@@ -1362,9 +1362,9 @@ Events.SerialEventCityInfoDirty.Add(OnTopPanelDirty);
 -- LEKMOD (2026-11-27): top bar buttons for Research Info, the Unit List and the Great Person List (the top-left
 -- panels, InfoCorner). A click opens the panel, a second click closes it, like Shift+F4/F2/F5 (InGame.lua).
 -------------------------------------------------
-local g_LekmodTopCorner = nil;
-Events.OpenInfoCorner.Add( function( iInfoType ) g_LekmodTopCorner = iInfoType; end );
-local function LekmodTopCornerToggle( which )
+local g_TopCorner = nil;
+Events.OpenInfoCorner.Add( function( iInfoType ) g_TopCorner = iInfoType; end );
+local function TopCornerToggle( which )
 	-- InfoCorner.lua adds Resources and GP to InfoCornerID; do the same if this context sees the table first
 	if InfoCornerID.Resources == nil then
 		local n = 0;
@@ -1378,22 +1378,22 @@ local function LekmodTopCornerToggle( which )
 	if iInfoType == nil then
 		return;
 	end
-	if g_LekmodTopCorner == iInfoType then
+	if g_TopCorner == iInfoType then
 		Events.OpenInfoCorner( InfoCornerID.None );
 	else
 		Events.OpenInfoCorner( iInfoType );
 	end
 end
-for id, which in pairs( { LekmodTopTechButton = "Tech", LekmodTopUnitsButton = "Units", LekmodTopGPButton = "GP" } ) do
+for id, which in pairs( { TopTechButton = "Tech", TopUnitsButton = "Units", TopGPButton = "GP" } ) do
 	if Controls[id] ~= nil then
-		Controls[id]:RegisterCallback( Mouse.eLClick, function() LekmodTopCornerToggle( which ); end );
+		Controls[id]:RegisterCallback( Mouse.eLClick, function() TopCornerToggle( which ); end );
 	end
 end
 -- Lek Options "Panel buttons in the top bar" (on unless switched off)
-local g_LekmodTopBarOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-function LekmodApplyTopBarButtons()
-	local bShow = g_LekmodTopBarOptions == nil or ( g_LekmodTopBarOptions.GetValue( "LEK_TopBarPanelButtons" ) ~= 0 and g_LekmodTopBarOptions.GetValue( "LEK_UiBaseUI" ) == 0 );
-	for _, id in ipairs( { "LekmodTopTechButton", "LekmodTopUnitsButton", "LekmodTopGPButton" } ) do
+local g_TopBarOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+function ApplyTopBarButtons()
+	local bShow = g_TopBarOptions == nil or ( g_TopBarOptions.GetValue( "TopBarPanelButtons" ) ~= 0 and g_TopBarOptions.GetValue( "UiBaseUI" ) == 0 );
+	for _, id in ipairs( { "TopTechButton", "TopUnitsButton", "TopGPButton" } ) do
 		if Controls[id] ~= nil then
 			Controls[id]:SetHide( not bShow );
 		end
@@ -1401,8 +1401,8 @@ function LekmodApplyTopBarButtons()
 	Controls.TopPanelInfoStack:CalculateSize();
 	Controls.TopPanelInfoStack:ReprocessAnchoring();
 end
-LekmodApplyTopBarButtons();
-LuaEvents.LekmodTopBarButtonsChanged.Add( LekmodApplyTopBarButtons );
+ApplyTopBarButtons();
+LuaEvents.TopBarButtonsChanged.Add( ApplyTopBarButtons );
 
 -- Update data at initialization
 UpdateData();

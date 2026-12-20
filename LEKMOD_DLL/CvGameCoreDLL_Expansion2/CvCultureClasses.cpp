@@ -194,7 +194,7 @@ CvString CvGameCulture::GetGreatWorkTooltip(int iIndex, PlayerTypes eOwner) cons
 		szTooltip += "[NEWLINE]";
 	}
 	// LEKMOD (user, 2026-12-02): only name and artist as flavour; the creating civ, era and date have no effect any more
-#if !defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
+#if !defined(NO_GREAT_WORK_ERA_LABEL)
 	szTooltip += GET_PLAYER(pWork->m_ePlayer).getCivilizationShortDescription();
 	szTooltip += "[NEWLINE]";
 	szTooltip += GC.getEraInfo(pWork->m_eEra)->GetDescription();
@@ -233,7 +233,7 @@ CvString CvGameCulture::GetGreatWorkTooltip(int iIndex, PlayerTypes eOwner) cons
 		if (iYield == 0)
 			continue;
 		CvString strYieldIcon = GC.getYieldInfo(eYield)->getIconString();
-#ifdef LEKMOD_GREAT_WORK_YIELD_MODIFIER
+#ifdef GREAT_WORK_YIELD_MODIFIER
 		if (iYield % 100 == 0)
 			cultureString += CvString::format("+%d %s ", iYield / 100, strYieldIcon.c_str());
 		else if (iYield % 10 == 0)
@@ -244,12 +244,12 @@ CvString CvGameCulture::GetGreatWorkTooltip(int iIndex, PlayerTypes eOwner) cons
 		cultureString += CvString::format("+%d %s ", iYield, strYieldIcon.c_str());
 #endif
 	}
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Happiness of the holding building, per work and with the policy % (Fine Arts), shown like the yields
-	const int iWorkHappiness = ((eBuilding != NO_BUILDING && GC.getBuildingInfo(eBuilding)) ? GC.getBuildingInfo(eBuilding)->GetGreatWorkHappiness() : 0) + GET_PLAYER(eOwner).GetLekmodPolicyGreatWorkHappiness();
+	const int iWorkHappiness = ((eBuilding != NO_BUILDING && GC.getBuildingInfo(eBuilding)) ? GC.getBuildingInfo(eBuilding)->GetGreatWorkHappiness() : 0) + GET_PLAYER(eOwner).GetPolicyGreatWorkHappiness();
 	if (iWorkHappiness != 0)
 	{
-		const int iHappy = iWorkHappiness * (100 + GET_PLAYER(eOwner).GetLekmodPolicyGreatWorkYieldModifier());
+		const int iHappy = iWorkHappiness * (100 + GET_PLAYER(eOwner).GetPolicyGreatWorkYieldModifier());
 		if (iHappy % 100 == 0)
 			cultureString += CvString::format("+%d [ICON_HAPPINESS_1] ", iHappy / 100);
 		else if (iHappy % 10 == 0)
@@ -353,7 +353,7 @@ CvString CvGameCulture::GetGreatWorkEra(int iIndex) const
 		GC.getGame().getStartYear(),
 		GC.getGame().getGameSpeedType());
 
-#if defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
+#if defined(NO_GREAT_WORK_ERA_LABEL)
 	szEra += strYearString;
 #else
 	szEra += GC.getEraInfo(pWork->m_eEra)->GetDescription();
@@ -371,7 +371,7 @@ CvString CvGameCulture::GetGreatWorkEraAbbreviation(int iIndex) const
 	CvString szEra = "";
 
 	const CvGreatWork *pWork = &m_CurrentGreatWorks[iIndex];
-#if !defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
+#if !defined(NO_GREAT_WORK_ERA_LABEL)
 	szEra = GC.getEraInfo(pWork->m_eEra)->getAbbreviation();
 #endif
 
@@ -384,7 +384,7 @@ CvString CvGameCulture::GetGreatWorkEraShort(int iIndex) const
 	CvString szEra = "";
 
 	const CvGreatWork *pWork = &m_CurrentGreatWorks[iIndex];
-#if !defined(LEKMOD_NO_GREAT_WORK_ERA_LABEL)
+#if !defined(NO_GREAT_WORK_ERA_LABEL)
 	szEra = GC.getEraInfo(pWork->m_eEra)->getShortDesc();
 #endif
 
@@ -722,9 +722,9 @@ void CvGameCulture::MoveGreatWorks(PlayerTypes ePlayer, int iCity1, int iBuildin
 
 	int workType1 = pCity1->GetCityBuildings()->GetBuildingGreatWork((BuildingClassTypes)iBuildingClass1, iWorkIndex1);
 	int workType2 = pCity2->GetCityBuildings()->GetBuildingGreatWork((BuildingClassTypes)iBuildingClass2, iWorkIndex2);
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// a Great Work in a locked wonder slot never leaves it (Hagia Sophia, Alhambra, Sistine Chapel, Forbidden Palace)
-	if (pCity1->IsLekmodGreatWorkSlotLocked((BuildingClassTypes)iBuildingClass1, iWorkIndex1) || pCity2->IsLekmodGreatWorkSlotLocked((BuildingClassTypes)iBuildingClass2, iWorkIndex2))
+	if (pCity1->IsGreatWorkSlotLocked((BuildingClassTypes)iBuildingClass1, iWorkIndex1) || pCity2->IsGreatWorkSlotLocked((BuildingClassTypes)iBuildingClass2, iWorkIndex2))
 		return;
 #endif
 	pCity1->GetCityBuildings()->SetBuildingGreatWork((BuildingClassTypes)iBuildingClass1, iWorkIndex1, workType2);
@@ -871,8 +871,8 @@ void CvPlayerCulture::Init(CvPlayer* pPlayer)
 
 	m_iLastTurnLifetimeCulture = 0;
 	m_iOpinionUnhappiness = 0;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_iLekmodDissatisfaction = 0;
+#ifdef CONGRESS_CYCLE
+	m_iDissatisfaction = 0;
 #endif
 
 	for (int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
@@ -930,7 +930,7 @@ CvCity *CvPlayerCulture::GetClosestAvailableGreatWorkSlot(int iX, int iY, GreatW
 	BuildingClassTypes eBuildingClassReturned = NO_BUILDINGCLASS; // Passed by reference below
 	int iSlotReturned = -1; // Passed by reference below
 
-#ifdef LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST
+#ifdef LOCKED_GREAT_WORK_SLOTS_LAST
 	// pass 0: only cities with a free slot that isn't locked (a city returns its unlocked slots first); pass 1: any free slot
 	for (int iLekmodPass = 0; iLekmodPass < 2 && pBestCity == NULL; iLekmodPass++)
 #endif
@@ -942,12 +942,12 @@ CvCity *CvPlayerCulture::GetClosestAvailableGreatWorkSlot(int iX, int iY, GreatW
 		{
 			if (pCity->GetCityBuildings()->GetNextAvailableGreatWorkSlot(eGreatWorkSlot, &eBuildingClassReturned, &iSlotReturned))
 			{
-#ifdef LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST
+#ifdef LOCKED_GREAT_WORK_SLOTS_LAST
 				if (iLekmodPass == 0)
 				{
 					const BuildingTypes eLekmodBuilding = (BuildingTypes)GC.getCivilizationInfo(pCity->getCivilizationType())->getCivilizationBuildings(eBuildingClassReturned);
 					CvBuildingEntry* pkLekmodInfo = (eLekmodBuilding != NO_BUILDING) ? GC.getBuildingInfo(eLekmodBuilding) : NULL;
-					if (pkLekmodInfo != NULL && pkLekmodInfo->IsLekmodLockedGreatWorkSlots())
+					if (pkLekmodInfo != NULL && pkLekmodInfo->IsLockedGreatWorkSlots())
 						continue;
 				}
 #endif
@@ -1086,7 +1086,7 @@ bool CvPlayerCulture::GetGreatWorkLocation(int iSearchIndex, int &iReturnCityID,
 /// AI routine to decide what Great Work swapping should take place (including placing Great Works up for swap from another player)
 void CvPlayerCulture::DoSwapGreatWorks()
 {
-#ifdef LEKMOD_GENERIC_GREAT_WORKS
+#ifdef GENERIC_GREAT_WORKS
 	// all slots are generic and there are no theming bonuses: the AI has nothing to gain from rearranging,
 	// and this routine only tracks works by their old slot type (it could displace writing/music works)
 	return;
@@ -2186,7 +2186,7 @@ void CvPlayerCulture::DoArchaeologyChoice (ArchaeologyChoiceType eChoice)
 	{
 		GreatWorkSlotType eArtArtifactSlot = CvTypes::getGREAT_WORK_SLOT_ART_ARTIFACT();
 		GreatWorkSlotType eWritingSlot = CvTypes::getGREAT_WORK_SLOT_LITERATURE();
-#ifdef LEKMOD_GENERIC_GREAT_WORKS
+#ifdef GENERIC_GREAT_WORKS
 		// every slot takes any work, but only the Royal Library has the Literature type: dug-up writing goes into any free slot
 		if (GetNumAvailableGreatWorkSlots(eArtArtifactSlot) > 0)
 			eWritingSlot = eArtArtifactSlot;
@@ -2697,7 +2697,7 @@ int CvPlayerCulture::GetInfluencePerTurn(PlayerTypes ePlayer) const
 		}
 #else
 		iModifier = m_pPlayer->getCapitalCity()->GetCityCulture()->GetTourismMultiplier(kOtherPlayer.GetID(), false, false, false, false, false);
-#ifdef LEKMOD_TOURISM_DECIMALS
+#ifdef TOURISM_DECIMALS
 		// keep the hundredths until the modifier is applied: truncate once, at the very end
 		int iTimes100;
 		if (bPlayerHasInternet && bTargetHasGreatFirewall)
@@ -2716,7 +2716,7 @@ int CvPlayerCulture::GetInfluencePerTurn(PlayerTypes ePlayer) const
 		}
 #endif
 #endif
-#if !(defined(LEKMOD_TOURISM_DECIMALS) && (defined(LEK_YIELD_TOURISM) || defined(STANDARDIZE_YIELDS)))
+#if !(defined(TOURISM_DECIMALS) && (defined(LEK_YIELD_TOURISM) || defined(STANDARDIZE_YIELDS)))
 		iRtnValue = iRtnValue * (100 + iModifier) / 100;
 #endif
 	}
@@ -3098,7 +3098,7 @@ CvString CvPlayerCulture::GetInfluenceSpyRankTooltip(CvString szName, CvString s
 		}
 		else
 		{
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 			iRankBonus = 0; // shown in the steal breakdown
 #else
 			iRankBonus = GetInfluenceMajorCivSpyRankBonus(ePlayer);
@@ -3245,9 +3245,9 @@ int CvPlayerCulture::GetTourismModifierWith(PlayerTypes ePlayer) const
 		iMultiplier += GetTourismModifierSharedReligion();
 	}
 
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	// CN Tower: toward civs with territory near the wonder
-	iMultiplier += CvCity::LekmodNearbyBordersTourismModifier(m_pPlayer->GetID(), ePlayer);
+	iMultiplier += CvCity::NearbyBordersTourismModifier(m_pPlayer->GetID(), ePlayer);
 #endif
 
 	return iMultiplier;
@@ -3363,11 +3363,11 @@ CvString CvPlayerCulture::GetTourismModifierWithTooltip(PlayerTypes ePlayer) con
 		szRtnValue += "[COLOR_POSITIVE_TEXT]" + GetLocalizedText("TXT_KEY_CO_PLAYER_TOURISM_CARNIVAL", m_pPlayer->GetPlayerTraits()->GetGoldenAgeTourismModifier()) + "[ENDCOLOR]";
 	}
 
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	int iNearbyMod = CvCity::LekmodNearbyBordersTourismModifier(m_pPlayer->GetID(), ePlayer);
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	int iNearbyMod = CvCity::NearbyBordersTourismModifier(m_pPlayer->GetID(), ePlayer);
 	if (iNearbyMod != 0)
 	{
-		szRtnValue += "[COLOR_POSITIVE_TEXT]" + GetLocalizedText("TXT_KEY_LEKMOD_CO_PLAYER_TOURISM_NEARBY_WONDER", iNearbyMod) + "[ENDCOLOR]";
+		szRtnValue += "[COLOR_POSITIVE_TEXT]" + GetLocalizedText("TXT_KEY_CO_PLAYER_TOURISM_NEARBY_WONDER", iNearbyMod) + "[ENDCOLOR]";
 	}
 #endif
 
@@ -3507,8 +3507,8 @@ void CvPlayerCulture::AddTourismAllKnownCivs(int iTourism)
 void CvPlayerCulture::DoPublicOpinion()
 {
 	m_eOpinion = NO_PUBLIC_OPINION;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_iLekmodDissatisfaction = 0;
+#ifdef CONGRESS_CYCLE
+	m_iDissatisfaction = 0;
 #endif
 	m_ePreferredIdeology = NO_POLICY_BRANCH_TYPE;
 	m_iOpinionUnhappiness = 0;
@@ -3519,9 +3519,9 @@ void CvPlayerCulture::DoPublicOpinion()
 	// no dissidents, and influence never pushes an ideology switch (only the World Ideology proposal changes it)
 	if (m_pPlayer->GetPlayerPolicies()->GetLateGamePolicyTree() != NO_POLICY_BRANCH_TYPE)
 		m_eOpinion = PUBLIC_OPINION_CONTENT;
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Charter of Civil Liberties: public opinion works again while the resolution is active
-	if (GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_CHARTER) == 0)
+	if (GC.getGame().GetGameLeagues()->SumActive(LRC_CHARTER) == 0)
 #endif
 	return;
 #endif
@@ -3722,10 +3722,10 @@ void CvPlayerCulture::DoPublicOpinion()
 			{
 				m_eOpinion = PUBLIC_OPINION_REVOLUTIONARY_WAVE;
 			}
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			// Charter of Civil Liberties: 5 levels (dissidents, unrest, civil resistance, revolutionary wave, system collapse)
-			if (GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_CHARTER) != 0)
-				m_iLekmodDissatisfaction = std::max(1, std::min(5, iDissatisfaction));
+			if (GC.getGame().GetGameLeagues()->SumActive(LRC_CHARTER) != 0)
+				m_iDissatisfaction = std::max(1, std::min(5, iDissatisfaction));
 #endif
 #ifdef NQ_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER_FROM_POLICIES
 			int iUnhappinessModifier = m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_IDEOLOGY_PRESSURE_UNHAPPINESS_MODIFIER);
@@ -4063,10 +4063,10 @@ int CvPlayerCulture::ComputePublicOpinionUnhappiness(int iDissatisfaction, int &
 int CvPlayerCulture::ComputePublicOpinionUnhappiness(int iDissatisfaction, int &iPerCityUnhappy, int &iUnhappyPerXPop)
 #endif
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Charter of Civil Liberties: dissatisfaction 1-5 (dissidents, unrest, civil resistance, revolutionary wave, system collapse);
 	// Unhappiness = dissatisfaction/2 x cities + population / (20 - 2 x dissatisfaction)
-	if (GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_CHARTER) != 0)
+	if (GC.getGame().GetGameLeagues()->SumActive(LRC_CHARTER) != 0)
 	{
 		const int iLevel = std::max(1, std::min(5, iDissatisfaction));
 		iPerCityUnhappy = iLevel / 2;
@@ -4429,11 +4429,11 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerCulture& writeTo)
 		writeTo.m_iSwappableArtifactIndex = -1;
 		writeTo.m_iSwappableMusicIndex = -1;
 	}
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	if (uiVersion >= 7)
-		loadFrom >> writeTo.m_iLekmodDissatisfaction;
+		loadFrom >> writeTo.m_iDissatisfaction;
 	else
-		writeTo.m_iLekmodDissatisfaction = 0;
+		writeTo.m_iDissatisfaction = 0;
 #endif
 
 	return loadFrom;
@@ -4442,7 +4442,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerCulture& writeTo)
 /// Serialization write
 FDataStream& operator<<(FDataStream& saveTo, const CvPlayerCulture& readFrom)
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	uint uiVersion = 7;
 #else
 	uint uiVersion = 6;
@@ -4485,8 +4485,8 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerCulture& readFrom)
 	saveTo << readFrom.m_iSwappableArtIndex;
 	saveTo << readFrom.m_iSwappableArtifactIndex;
 	saveTo << readFrom.m_iSwappableMusicIndex;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	saveTo << readFrom.m_iLekmodDissatisfaction;
+#ifdef CONGRESS_CYCLE
+	saveTo << readFrom.m_iDissatisfaction;
 #endif
 
 	return saveTo;
@@ -6024,11 +6024,11 @@ int CvCityCulture::GetCultureFromWonders() const
 									iReligionCulture += pReligion->m_Beliefs.GetYieldChangeWorldWonder(YIELD_CULTURE);
 #if defined(LEKMOD_RELIGIOUS_TOLERANCE_EXTENDED)
 									{
-										std::vector<BeliefTypes> aeLekmodExtra;
-										m_pCity->GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-										for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+										std::vector<BeliefTypes> aeExtra;
+										m_pCity->GetCityReligions()->GetExtraPantheons(aeExtra);
+										for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 										{
-											CvBeliefEntry* pkSecondaryBelief = GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX]);
+											CvBeliefEntry* pkSecondaryBelief = GC.GetGameBeliefs()->GetEntry(aeExtra[iLX]);
 											if (pkSecondaryBelief != NULL)
 											{
 												iReligionCulture += pkSecondaryBelief->GetBuildingClassYieldChange(eBuildingClass, YIELD_CULTURE);

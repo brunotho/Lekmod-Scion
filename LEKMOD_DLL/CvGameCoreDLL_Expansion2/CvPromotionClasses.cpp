@@ -124,7 +124,7 @@ CvPromotionEntry::CvPromotionEntry():
 #ifdef LEKMOD_NUKE_RESISTANCE
 	m_iNukeDamageFixed(0),
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 	m_iAttackVsEmbarkedMod(0),
 #endif
 	m_iMovesNearGeneralChange(0),
@@ -224,56 +224,56 @@ CvPromotionEntry::CvPromotionEntry():
 	m_piFeatureAttackPercent(NULL),
 	m_piFeatureDefensePercent(NULL),
 	m_piUnitCombatModifierPercent(NULL),
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	m_bLekmodFightWellDamaged(false),
-	m_bLekmodNoFortify(false),
-	m_iLekmodStrongerEnemyMod(0),
-	m_iLekmodAdjacentEnemiesMod(0),
-	m_iLekmodAdjacentEnemiesNeeded(0),
-	m_iLekmodMovesAfterKill(0),
-	m_iLekmodFarFromCityMod(0),
-	m_iLekmodFarFromCityDistance(0),
-	m_iLekmodAuraVsWoundedMod(0),
+	m_bNoFortify(false),
+	m_iStrongerEnemyMod(0),
+	m_iAdjacentEnemiesMod(0),
+	m_iAdjacentEnemiesNeeded(0),
+	m_iMovesAfterKill(0),
+	m_iFarFromCityMod(0),
+	m_iFarFromCityDistance(0),
+	m_iAuraVsWoundedMod(0),
 #endif
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-#ifdef LEKMOD_SPREAD_ABILITIES
-	m_iLekmodHealRateMod(0),
+#ifdef CIV_PROMOTION_EFFECTS_J
+#ifdef SPREAD_ABILITIES
+	m_iHealRateMod(0),
 #endif
-	m_iLekmodFlatMoveCostMod(0),
-	m_iLekmodCoastMoveCostMod(0),
-	m_iLekmodCoastAttackMod(0),
-	m_bLekmodAlwaysHealFriendly(false),
+	m_iFlatMoveCostMod(0),
+	m_iCoastMoveCostMod(0),
+	m_iCoastAttackMod(0),
+	m_bAlwaysHealFriendly(false),
 #ifdef LEKMOD_PORTUGAL
-	m_bLekmodAdjacentAlwaysHeal(false),
-	m_iLekmodSameTileEmbarkedHeal(0),
+	m_bAdjacentAlwaysHeal(false),
+	m_iSameTileEmbarkedHeal(0),
 #ifdef IDEOLOGY_REWORK_2026_12
 	m_iAdjacentLandUnitHeal(0),
 #endif
-	m_bLekmodSameTileDisembark(false),
+	m_bSameTileDisembark(false),
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	m_bLekmodExpandedZOC(false),
-	m_bLekmodCiviliansToo(false),
+#ifdef POST_CHANGES
+	m_bExpandedZOC(false),
+	m_bCiviliansToo(false),
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_iLekmodFarRangedDamageMod(0),
-	m_iLekmodFarRangedDistance(0),
-	m_iLekmodFriendlyAuraMod(0),
-	m_iLekmodFriendlyAuraRange(0),
-	m_iLekmodDeathHealHP(0),
-	m_iLekmodDeathHealRange(0),
+#ifdef SPECS_2026_10_24
+	m_iFarRangedDamageMod(0),
+	m_iFarRangedDistance(0),
+	m_iFriendlyAuraMod(0),
+	m_iFriendlyAuraRange(0),
+	m_iDeathHealHP(0),
+	m_iDeathHealRange(0),
 #endif
 #endif
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-	m_iLekmodAttackFullHPMod(0),
-	m_bLekmodPostCombatOnSpawn(false),
+#ifdef CIV_PROMOTION_EFFECTS_J
+	m_iAttackFullHPMod(0),
+	m_bPostCombatOnSpawn(false),
 #endif
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 	m_iAdjacentRangedAttackMod(0),
 	m_bNoAdjacentRangedAttack(false),
 	m_bNoAttackFromCity(false),
 #endif
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	m_piUnitCombatAttackModifierPercent(NULL),
 	m_piUnitCombatDefenseModifierPercent(NULL),
 #endif
@@ -323,7 +323,7 @@ CvPromotionEntry::~CvPromotionEntry(void)
 	SAFE_DELETE_ARRAY(m_piFeatureAttackPercent);
 	SAFE_DELETE_ARRAY(m_piFeatureDefensePercent);
 	SAFE_DELETE_ARRAY(m_piUnitCombatModifierPercent);
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	SAFE_DELETE_ARRAY(m_piUnitCombatAttackModifierPercent);
 	SAFE_DELETE_ARRAY(m_piUnitCombatDefenseModifierPercent);
 #endif
@@ -513,7 +513,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 #ifdef LEKMOD_NUKE_RESISTANCE
 	m_iNukeDamageFixed = kResults.GetInt("NukeDamageFixed");
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 	m_iAttackVsEmbarkedMod = kResults.GetInt("AttackVsEmbarkedMod");
 #endif
 	m_iMovesNearGeneralChange = kResults.GetInt("MovesNearGeneralChange");
@@ -934,51 +934,51 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 #endif
 	}
 
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	m_bLekmodFightWellDamaged = kResults.GetBool("FightWellDamaged");
-	m_bLekmodNoFortify = kResults.GetBool("NoFortify");
-	m_iLekmodStrongerEnemyMod = kResults.GetInt("StrongerEnemyMod");
-	m_iLekmodAdjacentEnemiesMod = kResults.GetInt("AdjacentEnemiesMod");
-	m_iLekmodAdjacentEnemiesNeeded = kResults.GetInt("AdjacentEnemiesNeeded");
-	m_iLekmodMovesAfterKill = kResults.GetInt("MovesAfterKill");
-	m_iLekmodFarFromCityMod = kResults.GetInt("FarFromCityMod");
-	m_iLekmodFarFromCityDistance = kResults.GetInt("FarFromCityDistance");
-	m_iLekmodAuraVsWoundedMod = kResults.GetInt("AuraVsWoundedMod");
+	m_bNoFortify = kResults.GetBool("NoFortify");
+	m_iStrongerEnemyMod = kResults.GetInt("StrongerEnemyMod");
+	m_iAdjacentEnemiesMod = kResults.GetInt("AdjacentEnemiesMod");
+	m_iAdjacentEnemiesNeeded = kResults.GetInt("AdjacentEnemiesNeeded");
+	m_iMovesAfterKill = kResults.GetInt("MovesAfterKill");
+	m_iFarFromCityMod = kResults.GetInt("FarFromCityMod");
+	m_iFarFromCityDistance = kResults.GetInt("FarFromCityDistance");
+	m_iAuraVsWoundedMod = kResults.GetInt("AuraVsWoundedMod");
 #endif
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-#ifdef LEKMOD_SPREAD_ABILITIES
-	m_iLekmodHealRateMod = kResults.GetInt("LekmodHealRateMod");
+#ifdef CIV_PROMOTION_EFFECTS_J
+#ifdef SPREAD_ABILITIES
+	m_iHealRateMod = kResults.GetInt("HealRateMod");
 #endif
-	m_iLekmodFlatMoveCostMod = kResults.GetInt("FlatMoveCostMod");
-	m_iLekmodCoastMoveCostMod = kResults.GetInt("CoastMoveCostMod");
-	m_iLekmodCoastAttackMod = kResults.GetInt("CoastAttackMod");
-	m_bLekmodAlwaysHealFriendly = kResults.GetBool("AlwaysHealFriendly");
+	m_iFlatMoveCostMod = kResults.GetInt("FlatMoveCostMod");
+	m_iCoastMoveCostMod = kResults.GetInt("CoastMoveCostMod");
+	m_iCoastAttackMod = kResults.GetInt("CoastAttackMod");
+	m_bAlwaysHealFriendly = kResults.GetBool("AlwaysHealFriendly");
 #ifdef LEKMOD_PORTUGAL
-	m_bLekmodAdjacentAlwaysHeal = kResults.GetBool("LekmodAdjacentAlwaysHeal");
-	m_iLekmodSameTileEmbarkedHeal = kResults.GetInt("LekmodSameTileEmbarkedHeal");
+	m_bAdjacentAlwaysHeal = kResults.GetBool("AdjacentAlwaysHeal");
+	m_iSameTileEmbarkedHeal = kResults.GetInt("SameTileEmbarkedHeal");
 #ifdef IDEOLOGY_REWORK_2026_12
 	m_iAdjacentLandUnitHeal = kResults.GetInt("AdjacentLandUnitHeal");
 #endif
-	m_bLekmodSameTileDisembark = kResults.GetBool("LekmodSameTileDisembark");
+	m_bSameTileDisembark = kResults.GetBool("SameTileDisembark");
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	m_bLekmodExpandedZOC = kResults.GetBool("LekmodExpandedZOC");
-	m_bLekmodCiviliansToo = kResults.GetBool("LekmodCiviliansToo");
+#ifdef POST_CHANGES
+	m_bExpandedZOC = kResults.GetBool("ExpandedZOC");
+	m_bCiviliansToo = kResults.GetBool("CiviliansToo");
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_iLekmodFarRangedDamageMod = kResults.GetInt("LekmodFarRangedDamageMod");
-	m_iLekmodFarRangedDistance = kResults.GetInt("LekmodFarRangedDistance");
-	m_iLekmodFriendlyAuraMod = kResults.GetInt("LekmodFriendlyAuraMod");
-	m_iLekmodFriendlyAuraRange = kResults.GetInt("LekmodFriendlyAuraRange");
-	m_iLekmodDeathHealHP = kResults.GetInt("LekmodDeathHealHP");
-	m_iLekmodDeathHealRange = kResults.GetInt("LekmodDeathHealRange");
+#ifdef SPECS_2026_10_24
+	m_iFarRangedDamageMod = kResults.GetInt("FarRangedDamageMod");
+	m_iFarRangedDistance = kResults.GetInt("FarRangedDistance");
+	m_iFriendlyAuraMod = kResults.GetInt("FriendlyAuraMod");
+	m_iFriendlyAuraRange = kResults.GetInt("FriendlyAuraRange");
+	m_iDeathHealHP = kResults.GetInt("DeathHealHP");
+	m_iDeathHealRange = kResults.GetInt("DeathHealRange");
 #endif
 #endif
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-	m_iLekmodAttackFullHPMod = kResults.GetInt("AttackFullHPMod");
-	m_bLekmodPostCombatOnSpawn = kResults.GetBool("PostCombatPromotionOnSpawn");
+#ifdef CIV_PROMOTION_EFFECTS_J
+	m_iAttackFullHPMod = kResults.GetInt("AttackFullHPMod");
+	m_bPostCombatOnSpawn = kResults.GetBool("PostCombatPromotionOnSpawn");
 #endif
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 	m_iAdjacentRangedAttackMod = kResults.GetInt("AdjacentRangedAttackMod");
 	m_bNoAdjacentRangedAttack = kResults.GetBool("NoAdjacentRangedAttack");
 	m_bNoAttackFromCity = kResults.GetBool("NoAttackFromCity");
@@ -1012,7 +1012,7 @@ bool CvPromotionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtili
 
 		pResults->Reset();
 	}
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	//UnitPromotions_UnitCombatMods: Attack / Defense (only when attacking / defending)
 	{
 		kUtility.InitializeArray(m_piUnitCombatAttackModifierPercent, iNumUnitCombatClasses, 0);
@@ -1728,7 +1728,7 @@ int CvPromotionEntry::GetNukeDamageFixed() const
 }
 #endif
 
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 /// Sitting Ducks: % combat strength when attacking an embarked unit
 int CvPromotionEntry::GetAttackVsEmbarkedMod() const
 {
@@ -2295,87 +2295,87 @@ int CvPromotionEntry::GetFeatureDefensePercent(int i) const
 	return -1;
 }
 
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 /// Fights at full strength even when damaged (Zuverlaessigkeit)
 bool CvPromotionEntry::IsLekmodFightWellDamaged() const
 {
 	return m_bLekmodFightWellDamaged;
 }
 /// May not fortify (Berserker)
-bool CvPromotionEntry::IsLekmodNoFortify() const
+bool CvPromotionEntry::IsNoFortify() const
 {
-	return m_bLekmodNoFortify;
+	return m_bNoFortify;
 }
 /// Combat modifier against units with a higher base strength (Israel)
-int CvPromotionEntry::GetLekmodStrongerEnemyMod() const
+int CvPromotionEntry::GetStrongerEnemyMod() const
 {
-	return m_iLekmodStrongerEnemyMod;
+	return m_iStrongerEnemyMod;
 }
-/// Combat modifier when at least GetLekmodAdjacentEnemiesNeeded() enemy units are adjacent (Gibborim)
-int CvPromotionEntry::GetLekmodAdjacentEnemiesMod() const
+/// Combat modifier when at least GetAdjacentEnemiesNeeded() enemy units are adjacent (Gibborim)
+int CvPromotionEntry::GetAdjacentEnemiesMod() const
 {
-	return m_iLekmodAdjacentEnemiesMod;
+	return m_iAdjacentEnemiesMod;
 }
-int CvPromotionEntry::GetLekmodAdjacentEnemiesNeeded() const
+int CvPromotionEntry::GetAdjacentEnemiesNeeded() const
 {
-	return m_iLekmodAdjacentEnemiesNeeded;
+	return m_iAdjacentEnemiesNeeded;
 }
 /// Extra movement after killing a unit (Mandekalu Cavalry)
-int CvPromotionEntry::GetLekmodMovesAfterKill() const
+int CvPromotionEntry::GetMovesAfterKill() const
 {
-	return m_iLekmodMovesAfterKill;
+	return m_iMovesAfterKill;
 }
-/// Combat modifier when more than GetLekmodFarFromCityDistance() tiles away from the nearest own city (Mandekalu Cavalry)
-int CvPromotionEntry::GetLekmodFarFromCityMod() const
+/// Combat modifier when more than GetFarFromCityDistance() tiles away from the nearest own city (Mandekalu Cavalry)
+int CvPromotionEntry::GetFarFromCityMod() const
 {
-	return m_iLekmodFarFromCityMod;
+	return m_iFarFromCityMod;
 }
-int CvPromotionEntry::GetLekmodFarFromCityDistance() const
+int CvPromotionEntry::GetFarFromCityDistance() const
 {
-	return m_iLekmodFarFromCityDistance;
+	return m_iFarFromCityDistance;
 }
 /// Adjacent friendly melee/gunpowder units get this % when attacking a wounded unit (Gadrauht; the strongest source counts)
-int CvPromotionEntry::GetLekmodAuraVsWoundedMod() const
+int CvPromotionEntry::GetAuraVsWoundedMod() const
 {
-	return m_iLekmodAuraVsWoundedMod;
+	return m_iAuraVsWoundedMod;
 }
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
+#ifdef CIV_PROMOTION_EFFECTS_J
 /// % change of the move cost into flat land without a rough feature (Comanche Riders)
-#ifdef LEKMOD_SPREAD_ABILITIES
-int CvPromotionEntry::GetLekmodHealRateMod() const
+#ifdef SPREAD_ABILITIES
+int CvPromotionEntry::GetHealRateMod() const
 {
-	return m_iLekmodHealRateMod;
+	return m_iHealRateMod;
 }
 #endif
-int CvPromotionEntry::GetLekmodFlatMoveCostMod() const
+int CvPromotionEntry::GetFlatMoveCostMod() const
 {
-	return m_iLekmodFlatMoveCostMod;
+	return m_iFlatMoveCostMod;
 }
 /// % change of the move cost into Coast tiles (Tunisian Privateer)
-int CvPromotionEntry::GetLekmodCoastMoveCostMod() const
+int CvPromotionEntry::GetCoastMoveCostMod() const
 {
-	return m_iLekmodCoastMoveCostMod;
+	return m_iCoastMoveCostMod;
 }
 /// Combat modifier attacking a target on a Coast tile (Tunisian Privateer)
-int CvPromotionEntry::GetLekmodCoastAttackMod() const
+int CvPromotionEntry::GetCoastAttackMod() const
 {
-	return m_iLekmodCoastAttackMod;
+	return m_iCoastAttackMod;
 }
 /// Heals every turn in friendly territory, even after acting (Comanche Riders)
-bool CvPromotionEntry::IsLekmodAlwaysHealFriendly() const
+bool CvPromotionEntry::IsAlwaysHealFriendly() const
 {
-	return m_bLekmodAlwaysHealFriendly;
+	return m_bAlwaysHealFriendly;
 }
 #ifdef LEKMOD_PORTUGAL
 /// Friendly non-air units on this tile and next to it heal every turn, even after acting (Nau)
-bool CvPromotionEntry::IsLekmodAdjacentAlwaysHeal() const
+bool CvPromotionEntry::IsAdjacentAlwaysHeal() const
 {
-	return m_bLekmodAdjacentAlwaysHeal;
+	return m_bAdjacentAlwaysHeal;
 }
 /// Friendly embarked units on this tile heal this much every turn, even after acting (Nau)
-int CvPromotionEntry::GetLekmodSameTileEmbarkedHeal() const
+int CvPromotionEntry::GetSameTileEmbarkedHeal() const
 {
-	return m_iLekmodSameTileEmbarkedHeal;
+	return m_iSameTileEmbarkedHeal;
 }
 #ifdef IDEOLOGY_REWORK_2026_12
 /// Adjacent friendly land units heal this much every turn, even after moving, on top of other healing (Medevac)
@@ -2385,73 +2385,73 @@ int CvPromotionEntry::GetAdjacentLandUnitHeal() const
 }
 #endif
 /// Friendly embarked units on this tile disembark like Amphibious I: 1 Movement, at most 1 left afterwards (Nau)
-bool CvPromotionEntry::IsLekmodSameTileDisembark() const
+bool CvPromotionEntry::IsSameTileDisembark() const
 {
-	return m_bLekmodSameTileDisembark;
+	return m_bSameTileDisembark;
 }
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-/// Ranged attacks on targets at least GetLekmodFarRangedDistance() tiles away deal this % more (negative: less) damage (Cannon)
-int CvPromotionEntry::GetLekmodFarRangedDamageMod() const
+#ifdef SPECS_2026_10_24
+/// Ranged attacks on targets at least GetFarRangedDistance() tiles away deal this % more (negative: less) damage (Cannon)
+int CvPromotionEntry::GetFarRangedDamageMod() const
 {
-	return m_iLekmodFarRangedDamageMod;
+	return m_iFarRangedDamageMod;
 }
-int CvPromotionEntry::GetLekmodFarRangedDistance() const
+int CvPromotionEntry::GetFarRangedDistance() const
 {
-	return m_iLekmodFarRangedDistance;
+	return m_iFarRangedDistance;
 }
 #endif
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 /// Enemy units next to this unit lose all their moves when they move (Expanded ZOC)
-bool CvPromotionEntry::IsLekmodExpandedZOC() const
+bool CvPromotionEntry::IsExpandedZOC() const
 {
-	return m_bLekmodExpandedZOC;
+	return m_bExpandedZOC;
 }
 /// Sources that give this promotion to land military units give it to land civilians too (Altitude Training)
-bool CvPromotionEntry::IsLekmodCiviliansToo() const
+bool CvPromotionEntry::IsCiviliansToo() const
 {
-	return m_bLekmodCiviliansToo;
+	return m_bCiviliansToo;
 }
 #endif
 /// Combat modifier attacking a unit at full health (Kris Swordsman: Ambition)
-int CvPromotionEntry::GetLekmodAttackFullHPMod() const
+int CvPromotionEntry::GetAttackFullHPMod() const
 {
-	return m_iLekmodAttackFullHPMod;
+	return m_iAttackFullHPMod;
 }
 /// The post-combat random promotion is picked when the unit is created (Kris Swordsman)
-bool CvPromotionEntry::IsLekmodPostCombatOnSpawn() const
+bool CvPromotionEntry::IsPostCombatOnSpawn() const
 {
-	return m_bLekmodPostCombatOnSpawn;
+	return m_bPostCombatOnSpawn;
 }
 #endif
 /// Any of the Phase 6 promotion effects (for the CvUnit lookup list)
-bool CvPromotionEntry::HasLekmodCivEffect() const
+bool CvPromotionEntry::HasCivEffect() const
 {
-	return m_bLekmodFightWellDamaged || m_bLekmodNoFortify || m_iLekmodStrongerEnemyMod != 0 || m_iLekmodAdjacentEnemiesMod != 0
-		|| m_iLekmodMovesAfterKill != 0 || m_iLekmodFarFromCityMod != 0 || m_iLekmodAuraVsWoundedMod != 0
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-		|| m_iLekmodFlatMoveCostMod != 0 || m_iLekmodCoastMoveCostMod != 0 || m_iLekmodCoastAttackMod != 0 || m_bLekmodAlwaysHealFriendly || m_iLekmodAttackFullHPMod != 0
+	return m_bLekmodFightWellDamaged || m_bNoFortify || m_iStrongerEnemyMod != 0 || m_iAdjacentEnemiesMod != 0
+		|| m_iMovesAfterKill != 0 || m_iFarFromCityMod != 0 || m_iAuraVsWoundedMod != 0
+#ifdef CIV_PROMOTION_EFFECTS_J
+		|| m_iFlatMoveCostMod != 0 || m_iCoastMoveCostMod != 0 || m_iCoastAttackMod != 0 || m_bAlwaysHealFriendly || m_iAttackFullHPMod != 0
 #endif
 #ifdef LEKMOD_PORTUGAL
-		|| m_bLekmodAdjacentAlwaysHeal || m_iLekmodSameTileEmbarkedHeal != 0 || m_bLekmodSameTileDisembark
+		|| m_bAdjacentAlwaysHeal || m_iSameTileEmbarkedHeal != 0 || m_bSameTileDisembark
 #ifdef IDEOLOGY_REWORK_2026_12
 		|| m_iAdjacentLandUnitHeal != 0
 #endif
 #endif
-#ifdef LEKMOD_POST_CHANGES
-		|| m_bLekmodExpandedZOC
+#ifdef POST_CHANGES
+		|| m_bExpandedZOC
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-		|| m_iLekmodFarRangedDamageMod != 0
-		|| m_iLekmodFriendlyAuraMod != 0 || m_iLekmodDeathHealHP != 0
+#ifdef SPECS_2026_10_24
+		|| m_iFarRangedDamageMod != 0
+		|| m_iFriendlyAuraMod != 0 || m_iDeathHealHP != 0
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-		|| m_iLekmodHealRateMod != 0
+#ifdef SPREAD_ABILITIES
+		|| m_iHealRateMod != 0
 #endif
 		;
 }
 #endif
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 /// Combat modifier for ranged attacks on an adjacent target (Blind Spot)
 int CvPromotionEntry::GetAdjacentRangedAttackMod() const
 {
@@ -2468,7 +2468,7 @@ bool CvPromotionEntry::IsNoAttackFromCity() const
 	return m_bNoAttackFromCity;
 }
 #endif
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 /// Bonus vs a unit combat type when attacking only
 int CvPromotionEntry::GetUnitCombatAttackModifierPercent(int i) const
 {

@@ -17,7 +17,7 @@
 #include "CvNotifications.h"
 #include "cvStopWatch.h"
 #include "CvCityManager.h"
-#if defined(LEKMOD_MINOR_CIV_PERSONALITIES) || defined(LEKMOD_SPECS_2026_10_24)
+#if defined(LEKMOD_MINOR_CIV_PERSONALITIES) || defined(SPECS_2026_10_24)
 #include "CvMinorCivAI.h"
 #endif
 
@@ -413,7 +413,7 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	}
 
 	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsCompleted = 0;
-#ifdef LEKMOD_TRADE_ROUTE_FIXED_DURATION
+#ifdef TRADE_ROUTE_FIXED_DURATION
 	// Every route runs for TRADE_ROUTE_DURATION turns, whatever its length; the unit keeps cycling until then
 	m_aTradeConnections[iNewTradeRouteIndex].m_iCircuitsToComplete = MAX_INT;
 	m_aTradeConnections[iNewTradeRouteIndex].m_iTurnRouteComplete = GC.getTRADE_ROUTE_DURATION() + GC.getGame().getGameTurn();
@@ -432,7 +432,7 @@ bool CvGameTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Domai
 	pDestCity->GetCityReligions()->UpdateNumTradeRouteConnections(pOriginCity);
 #ifdef LEKMOD_PORTUGAL
 	// Portugal: bonus for the first trade route to this civilization or City-State
-	GET_PLAYER(eOriginPlayer).LekmodDoFirstTradeRouteBonus(eDestPlayer, pOriginCity);
+	GET_PLAYER(eOriginPlayer).DoFirstTradeRouteBonus(eDestPlayer, pOriginCity);
 #endif
 
 	CreateVis(iNewTradeRouteIndex);
@@ -532,9 +532,9 @@ bool CvGameTrade::IsValidTradeRoutePath (CvCity* pOriginCity, CvCity* pDestCity,
 	// beyond the origin player's trade range
 	int iPathDistance = pPathfinderNode->m_iTotalCost;
 	int iRange = GET_PLAYER(eOriginPlayer).GetTrade()->GetTradeRouteRange(eDomain, pOriginCity) * 100 + 99; // adding 99 so that any movement penalties are ignored
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Silk Road: longer routes to other civilizations and City-States
-	const int iExternalRangeMod = GET_PLAYER(eOriginPlayer).GetLekmodExternalTradeRangeModifier();
+	const int iExternalRangeMod = GET_PLAYER(eOriginPlayer).GetExternalTradeRangeModifier();
 	if (iExternalRangeMod != 0 && pDestCity->getOwner() != eOriginPlayer)
 	{
 		iRange = GET_PLAYER(eOriginPlayer).GetTrade()->GetTradeRouteRange(eDomain, pOriginCity) * (100 + iExternalRangeMod) / 100 * 100 + 99;
@@ -745,10 +745,10 @@ int CvGameTrade::GetDomainModifierTimes100(DomainTypes eDomain) const
 int CvGameTrade::GetDomainModifierTimes100(DomainTypes eDomain)
 #endif
 {
-#ifdef LEKMOD_TRADE_COASTAL_ORIGIN_BONUS
+#ifdef TRADE_COASTAL_ORIGIN_BONUS
 	// Sea routes no longer get a flat bonus; coastal origin cities do (CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100)
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-	if (LekmodPatchLevel() < 2) // coastal trade is a patch 2 rule: before it, the v35.4 sea route bonus
+#ifdef PATCH_LEVEL_SWITCH
+	if (PatchLevel() < 2) // coastal trade is a patch 2 rule: before it, the v35.4 sea route bonus
 		return (eDomain == DOMAIN_SEA) ? 100 : 0;
 #endif
 	eDomain;
@@ -1199,7 +1199,7 @@ void CvGameTrade::ClearAllCityTradeRoutes (CvPlot* pPlot)
 //	--------------------------------------------------------------------------------
 //  Reset all Civ to Civ trade routes involving ePlayer.  Trade routes involving city-states are not reset.
 /// LEKMOD (Iron Curtain): end every route from or to this player, internal ones too; the trade units return to their origin city
-void CvGameTrade::LekmodCancelAllRoutesOfPlayer(PlayerTypes ePlayer)
+void CvGameTrade::CancelAllRoutesOfPlayer(PlayerTypes ePlayer)
 {
 	for (uint ui = 0; ui < m_aTradeConnections.size(); ui++)
 	{
@@ -2328,8 +2328,8 @@ void CvPlayerTrade::Uninit(void)
 void CvPlayerTrade::Reset(void)
 {
 	m_pPlayer = NULL;
-#ifdef LEKMOD_CANAL_RULES
-	m_iLekmodRangePreviewModifier = 0;
+#ifdef CANAL_RULES
+	m_iRangePreviewModifier = 0;
 #endif
 	m_aRecentlyExpiredConnections.clear();
 	m_aTradeConnectionWasPlundered.clear();
@@ -2358,7 +2358,7 @@ void CvPlayerTrade::MoveUnits (void)
 			pTrade->MoveUnit(ui);
 
 			// check to see if the trade route is still active but the circuit is completed
-#ifdef LEKMOD_TRADE_ROUTE_FIXED_DURATION
+#ifdef TRADE_ROUTE_FIXED_DURATION
 			if (!pTrade->IsTradeRouteIndexEmpty(ui) && GC.getGame().getGameTurn() >= pTradeConnection->m_iTurnRouteComplete)
 #else
 			if (!pTrade->IsTradeRouteIndexEmpty(ui) && pTradeConnection->m_iCircuitsCompleted >= pTradeConnection->m_iCircuitsToComplete)
@@ -2603,12 +2603,12 @@ int CvPlayerTrade::GetTradeConnectionYourBuildingValueTimes100(const TradeConnec
 		// Feitoria: a route to the capital gives its origin Gold per era; a route from the capital gives its destination Food
 		if (bAsOriginPlayer && eYield == YIELD_GOLD && pDestCity->isCapital())
 		{
-			const int iPerEra = pOriginCity->GetLekmodBuildingStat(10, false);
+			const int iPerEra = pOriginCity->GetBuildingStat(10, false);
 			if (iPerEra != 0)
 				iBonus += iPerEra * (GET_PLAYER(kTradeConnection.m_eOriginOwner).GetCurrentEra() + 1) * 100;
 		}
 		if (!bAsOriginPlayer && eYield == YIELD_FOOD && pOriginCity->isCapital())
-			iBonus += pDestCity->GetLekmodBuildingStat(11, false) * 100;
+			iBonus += pDestCity->GetBuildingStat(11, false) * 100;
 #endif
 	}
 
@@ -2956,7 +2956,7 @@ int CvPlayerTrade::GetTradeConnectionTraitValueModifierTimes100(const TradeConne
 int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield)
 {
 	CvAssertMsg(kTradeConnection.m_eDomain != NO_DOMAIN, "CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100 - Invalid Domain Type");
-#ifdef LEKMOD_TRADE_COASTAL_ORIGIN_BONUS
+#ifdef TRADE_COASTAL_ORIGIN_BONUS
 	// Caravans and Cargo Ships are equal: Gold, Food and Production +X% when the route starts in a coastal city
 	// (the sea-only +100% in TradeConnections_DomainYieldModifiers was removed from the data)
 	int iCoastalBonus = 0;
@@ -2965,12 +2965,12 @@ int CvPlayerTrade::GetTradeConnectionDomainValueModifierTimes100(const TradeConn
 		CvPlot* pCoastalOriginPlot = GC.getMap().plot(kTradeConnection.m_iOriginX, kTradeConnection.m_iOriginY);
 		CvCity* pCoastalOriginCity = pCoastalOriginPlot ? pCoastalOriginPlot->getPlotCity() : NULL;
 		if (pCoastalOriginCity != NULL && pCoastalOriginCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-			&& LekmodPatchLevel() >= 2 // coastal trade is a patch 2 rule
+#ifdef PATCH_LEVEL_SWITCH
+			&& PatchLevel() >= 2 // coastal trade is a patch 2 rule
 #endif
 			)
 		{
-			iCoastalBonus = (kTradeConnection.m_eDomain == DOMAIN_LAND) ? LEKMOD_TRADE_COASTAL_ORIGIN_BONUS_LAND : LEKMOD_TRADE_COASTAL_ORIGIN_BONUS;
+			iCoastalBonus = (kTradeConnection.m_eDomain == DOMAIN_LAND) ? TRADE_COASTAL_ORIGIN_BONUS_LAND : TRADE_COASTAL_ORIGIN_BONUS;
 		}
 	}
 	return iCoastalBonus + GC.getTradeConnectionInfo(kTradeConnection.m_eConnectionType)->getDomainYieldModifier(kTradeConnection.m_eDomain, eYield);
@@ -2991,11 +2991,11 @@ int CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100(const TradeConne
 		{
 			if (pTradeCity)
 				iModifier = pTradeCityPlot->isRiver() ? 25 : 0;
-#ifdef LEKMOD_SPECS_2026_10_27
+#ifdef SPECS_2026_10_27
 			// coastal cities don't get the river bonus (they have the coastal one instead)
 			if (pTradeCity && pTradeCity->isCoastal(GC.getMIN_WATER_SIZE_FOR_OCEAN())
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-				&& LekmodPatchLevel() >= 2 // coastal trade is a patch 2 rule
+#ifdef PATCH_LEVEL_SWITCH
+				&& PatchLevel() >= 2 // coastal trade is a patch 2 rule
 #endif
 				)
 				iModifier = 0;
@@ -3009,7 +3009,7 @@ int CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100(const TradeConne
 
 	return iModifier;
 }
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 /// Buildings in the origin city that raise every yield of routes starting there (Canal Project); only the origin city owner's share
 int CvPlayerTrade::GetTradeConnectionOriginBuildingValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes, bool bAsOriginPlayer)
 {
@@ -3018,12 +3018,12 @@ int CvPlayerTrade::GetTradeConnectionOriginBuildingValueModifierTimes100(const T
 		return 0;
 	}
 	CvCity* pOriginCity = CvGameTrade::GetOriginCity(kTradeConnection);
-	return pOriginCity ? pOriginCity->GetLekmodBuildingStat(7, false) : 0;
+	return pOriginCity ? pOriginCity->GetBuildingStat(7, false) : 0;
 }
 #endif
-#ifdef LEKMOD_CANAL_PROJECT
-/// Hanse: unique foreign partners (civilizations and City-States) of ePlayer's trade routes that start in a city with LekmodInternalTradePerPartnerMod
-int CvPlayerTrade::LekmodGetHansePartnerCount(PlayerTypes ePlayer)
+#ifdef CANAL_PROJECT
+/// Hanse: unique foreign partners (civilizations and City-States) of ePlayer's trade routes that start in a city with InternalTradePerPartnerMod
+int CvPlayerTrade::GetHansePartnerCount(PlayerTypes ePlayer)
 {
 	CvGameTrade* pTrade = GC.getGame().GetGameTrade();
 	bool abPartner[MAX_CIV_PLAYERS] = {};
@@ -3036,7 +3036,7 @@ int CvPlayerTrade::LekmodGetHansePartnerCount(PlayerTypes ePlayer)
 		if (kConnection.m_eOriginOwner != ePlayer || kConnection.m_eDestOwner == ePlayer || kConnection.m_eDestOwner < 0 || kConnection.m_eDestOwner >= MAX_CIV_PLAYERS)
 			continue;
 		CvCity* pOrigin = CvGameTrade::GetOriginCity(kConnection);
-		if (pOrigin == NULL || pOrigin->GetLekmodBuildingStat(9, false) == 0 || abPartner[kConnection.m_eDestOwner])
+		if (pOrigin == NULL || pOrigin->GetBuildingStat(9, false) == 0 || abPartner[kConnection.m_eDestOwner])
 			continue;
 		abPartner[kConnection.m_eDestOwner] = true;
 		iCount++;
@@ -3070,12 +3070,12 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100(const TradeConnection& kTrade
 	iTotalValue += iPolicyValue;
 	iTotalValue += iTraitValue;
 	iTotalValue += iReligionValue;
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	// Hanse: the receiver of a foreign trade route from this city gets Gold per era of the route's owner
 	if (eYield == YIELD_GOLD && !bAsOriginPlayer && GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection))
 	{
 		CvCity* pHanseCity = CvGameTrade::GetOriginCity(kTradeConnection);
-		const int iPerEra = pHanseCity ? pHanseCity->GetLekmodBuildingStat(8, false) : 0;
+		const int iPerEra = pHanseCity ? pHanseCity->GetBuildingStat(8, false) : 0;
 		if (iPerEra != 0)
 			iTotalValue += iPerEra * (GET_PLAYER(kTradeConnection.m_eOriginOwner).GetCurrentEra() + 1) * 100;
 	}
@@ -3093,33 +3093,33 @@ int CvPlayerTrade::GetTradeConnectionValueTimes100(const TradeConnection& kTrade
 		iModifier += iTraitModifier;
 		iModifier += iDomainModifier;
 		iModifier += iRiverMod;
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		// our diplomat in the destination capital: +15% Gold per level (origin's share only)
 		if (eYield == YIELD_GOLD && bAsOriginPlayer && kTradeConnection.m_eOriginOwner != NO_PLAYER)
 		{
 			CvPlot* pDestPlot = GC.getMap().plot(kTradeConnection.m_iDestX, kTradeConnection.m_iDestY);
 			CvCity* pDestCity = pDestPlot ? pDestPlot->getPlotCity() : NULL;
 			if (pDestCity != NULL && pDestCity->getOwner() != kTradeConnection.m_eOriginOwner)
-				iModifier += LEKMOD_DIPLOMAT_TRADE_GOLD_PER_LEVEL * GET_PLAYER(kTradeConnection.m_eOriginOwner).GetEspionage()->LekmodGetDiplomatLevelIn(pDestCity);
+				iModifier += DIPLOMAT_TRADE_GOLD_PER_LEVEL * GET_PLAYER(kTradeConnection.m_eOriginOwner).GetEspionage()->GetDiplomatLevelIn(pDestCity);
 		}
 #endif
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 		iModifier += GetTradeConnectionOriginBuildingValueModifierTimes100(kTradeConnection, eYield, bAsOriginPlayer);
 #endif
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 		// Hanse: internal routes +X% per unique foreign partner of the owner's trade routes from cities with that building
 		if (!GC.getGame().GetGameTrade()->IsConnectionInternational(kTradeConnection))
 		{
 			CvCity* pHanseCity = CvGameTrade::GetOriginCity(kTradeConnection);
-			const int iPerPartner = pHanseCity ? pHanseCity->GetLekmodBuildingStat(9, false) : 0;
+			const int iPerPartner = pHanseCity ? pHanseCity->GetBuildingStat(9, false) : 0;
 			if (iPerPartner != 0)
-				iModifier += iPerPartner * LekmodGetHansePartnerCount(kTradeConnection.m_eOriginOwner);
+				iModifier += iPerPartner * GetHansePartnerCount(kTradeConnection.m_eOriginOwner);
 		}
 #endif
 
 		iTotalValue *= iModifier;
 		iTotalValue /= 100;
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 		// Mercantile City-States: a friend's or ally's trade route to them yields double Gold
 		if (eYield == YIELD_GOLD && bAsOriginPlayer && kTradeConnection.m_eDestOwner != NO_PLAYER && kTradeConnection.m_eOriginOwner != NO_PLAYER)
 		{
@@ -4076,9 +4076,9 @@ bool CvPlayerTrade::CanCreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, 
 	{
 		return false;
 	}
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Iron Curtain: no routes to or from other civilizations and City-States
-	if (pDestCity->getOwner() != pOriginCity->getOwner() && (GET_PLAYER(pOriginCity->getOwner()).IsLekmodNoExternalTrade() || GET_PLAYER(pDestCity->getOwner()).IsLekmodNoExternalTrade()))
+	if (pDestCity->getOwner() != pOriginCity->getOwner() && (GET_PLAYER(pOriginCity->getOwner()).IsNoExternalTrade() || GET_PLAYER(pDestCity->getOwner()).IsNoExternalTrade()))
 	{
 		return false;
 	}
@@ -4264,14 +4264,14 @@ bool CvPlayerTrade::CreateTradeRoute(CvCity* pOriginCity, CvCity* pDestCity, Dom
 		}
 	}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Arabia: a route to an own city or a City-State spreads the origin city's religion there like a Great Prophet
-	if (pOriginCity && pDestCity && m_pPlayer->GetPlayerTraits()->GetLekmodTraitInt(LTI_TRADE_ROUTE_RELIGION_SPREAD) > 0
+	if (pOriginCity && pDestCity && m_pPlayer->GetPlayerTraits()->GetTraitInt(LTI_TRADE_ROUTE_RELIGION_SPREAD) > 0
 		&& (pDestCity->getOwner() == pOriginCity->getOwner() || GET_PLAYER(pDestCity->getOwner()).isMinorCiv()))
 	{
 		const ReligionTypes eOriginReligion = pOriginCity->GetCityReligions()->GetReligiousMajority();
 		if (eOriginReligion > RELIGION_PANTHEON)
-			pDestCity->LekmodProphetSpread(eOriginReligion, m_pPlayer->GetID());
+			pDestCity->ProphetSpread(eOriginReligion, m_pPlayer->GetID());
 	}
 #endif
 
@@ -4725,10 +4725,10 @@ bool CvPlayerTrade::PlunderTradeRoute(int iTradeConnectionID)
 	}
 
 	int iPlunderGoldValue = 100;
-#ifdef LEKMOD_TRADE_COASTAL_ORIGIN_BONUS
+#ifdef TRADE_COASTAL_ORIGIN_BONUS
 	// Plundering a Caravan or a Cargo Ship gives the same 100 Gold
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-	if (LekmodPatchLevel() >= 2)
+#ifdef PATCH_LEVEL_SWITCH
+	if (PatchLevel() >= 2)
 #endif
 	iDomainModifier = 0;
 #endif
@@ -4952,8 +4952,8 @@ int CvPlayerTrade::GetTradeRouteRange (DomainTypes eDomain, CvCity* pOriginCity)
 	}
 	
 	int iRangeModifier = 0;
-#ifdef LEKMOD_CANAL_RULES
-	iRangeModifier += m_iLekmodRangePreviewModifier;
+#ifdef CANAL_RULES
+	iRangeModifier += m_iRangePreviewModifier;
 #endif
 #ifdef AUI_WARNING_FIXES
 	for (uint iI = 0; iI < GC.getNumBuildingClassInfos(); iI++)

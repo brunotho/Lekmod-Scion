@@ -208,9 +208,9 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_HAVENT_MET");
 		else
 			-- LEKMOD (2026-11-29): the city and civilization summary is built only while the banner is hovered
-			-- (LekmodBannerTipHandler); the refresh only keeps the rest of the text
+			-- (BannerTipHandler); the refresh only keeps the rest of the text
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_TALK_TO_PLAYER");
-			cityBanner.LekmodHoverTip = true;
+			cityBanner.HoverTip = true;
 		end
 		
 		if (Teams[Game.GetActiveTeam()]:IsAtWar(player:GetTeam())) then
@@ -237,18 +237,18 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		if (religionToolTip ~= "") then
 			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. religionToolTip;
 		end
-		-- LEKMOD_SPECIAL_CITY_STATES: a special City-State's ability (also after it was captured)
-		local strSpecialKey = LekmodSpecialCityStateKey(city);
+		-- SPECIAL_CITY_STATES: a special City-State's ability (also after it was captured)
+		local strSpecialKey = SpecialCityStateKey(city);
 		if (strSpecialKey ~= nil) then
-			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_SPECIAL_CS_BANNER_" .. strSpecialKey);
+			strToolTip = strToolTip .. "[NEWLINE]----------------[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_SPECIAL_CS_BANNER_" .. strSpecialKey);
 		end
-		if (cityBanner.LekmodHoverTip) then
-			cityBanner.LekmodTipRest = strToolTip;
+		if (cityBanner.HoverTip) then
+			cityBanner.TipRest = strToolTip;
 			-- once per button (a banner gets new controls when it is rebuilt)
-			if (cityBanner.LekmodHoverTipButton ~= controls.BannerButton) then
-				cityBanner.LekmodHoverTipButton = controls.BannerButton;
-				controls.BannerButton:SetToolTipType("LekmodCityBannerTooltip");
-				controls.BannerButton:SetToolTipCallback(function() LekmodBannerTipHandler(cityBanner); end);
+			if (cityBanner.HoverTipButton ~= controls.BannerButton) then
+				cityBanner.HoverTipButton = controls.BannerButton;
+				controls.BannerButton:SetToolTipType("CityBannerTooltip");
+				controls.BannerButton:SetToolTipCallback(function() BannerTipHandler(cityBanner); end);
 			end
 		else
 			controls.BannerButton:SetToolTipString(strToolTip);
@@ -378,29 +378,29 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			if (city:IsFoodProduction() or city:FoodDifferenceTimes100() == 0) then
 				cityGrowth = "-";
 				controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CITY_STOPPED_GROWING_TT", localizedCityName, cityPopulation));
-			elseif city:FoodDifferenceTimes100() < 0 and not LekmodEuiStyle() then
+			elseif city:FoodDifferenceTimes100() < 0 and not EuiStyle() then
 				cityGrowth = "[COLOR_WARNING_TEXT]-[ENDCOLOR]";
 				controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CITY_STARVING_TT", localizedCityName));
-			elseif not LekmodEuiStyle() then
+			elseif not EuiStyle() then
 				controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CITY_WILL_GROW_TT", localizedCityName, cityPopulation, cityPopulation+1, cityGrowth));
 			elseif city:FoodDifferenceTimes100() < 0 then
 				-- LEKMOD: turns until the city loses a citizen. The game takes one once the stored Food, counted in whole
 				-- Food cut towards zero, is below 0 (so at -1.00 or less); a size 1 city never starves.
-				local iStarveTurns = LekmodStarveTurns(city:GetFoodTimes100(), city:FoodDifferenceTimes100());
+				local iStarveTurns = StarveTurns(city:GetFoodTimes100(), city:FoodDifferenceTimes100());
 				if cityPopulation <= 1 then
 					cityGrowth = "[COLOR_WARNING_TEXT]-[ENDCOLOR]";
-					controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STARVING_SIZE1", localizedCityName)
-						.. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STOCK_ONLY", LekmodFmt(city:GetFoodTimes100()), "[ICON_FOOD]", LekmodFmt(city:FoodDifferenceTimes100())));
+					controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_BANNER_STARVING_SIZE1", localizedCityName)
+						.. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BANNER_STOCK_ONLY", LekmodFmt(city:GetFoodTimes100()), "[ICON_FOOD]", LekmodFmt(city:FoodDifferenceTimes100())));
 				else
 					cityGrowth = "[COLOR_WARNING_TEXT]" .. iStarveTurns .. "[ENDCOLOR]";
-					controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STARVING", localizedCityName, iStarveTurns)
-						.. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STOCK_ONLY", LekmodFmt(city:GetFoodTimes100()), "[ICON_FOOD]", LekmodFmt(city:FoodDifferenceTimes100())));
+					controls.CityBannerRightBackground:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_BANNER_STARVING", localizedCityName, iStarveTurns)
+						.. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BANNER_STOCK_ONLY", LekmodFmt(city:GetFoodTimes100()), "[ICON_FOOD]", LekmodFmt(city:FoodDifferenceTimes100())));
 				end
 			else
 				-- (user, 2026-12-18) the numbers alone: "X will grow to N Population in T turns" repeated them
-				controls.CityBannerRightBackground:SetToolTipString(LekmodStepsOr(
-					LekmodTurnStepText(city:GetFoodTimes100(), city:FoodDifferenceTimes100(), city:GrowthThreshold() * 100, cityGrowth, "[ICON_FOOD]", "GROW"),
-					Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_WILL_GROW", localizedCityName, cityPopulation+1, cityGrowth)));
+				controls.CityBannerRightBackground:SetToolTipString(StepsOr(
+					TurnStepText(city:GetFoodTimes100(), city:FoodDifferenceTimes100(), city:GrowthThreshold() * 100, cityGrowth, "[ICON_FOOD]", "GROW"),
+					Locale.ConvertTextKey("TXT_KEY_BANNER_WILL_GROW", localizedCityName, cityPopulation+1, cityGrowth)));
 			end
 			
 			controls.CityGrowth:SetText(cityGrowth);
@@ -488,7 +488,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 						-- (stored as in EUI's banner: the overflow part counts as stored)
 						local iProdRate100 = city:GetCurrentProductionDifferenceTimes100(false, false);
 						local iProdStored100 = city:GetProductionTimes100() + city:GetCurrentProductionDifferenceTimes100(false, true) - iProdRate100;
-						if LekmodEuiStyle() then
+						if EuiStyle() then
 							-- overflow above max(cost, Production per turn) turns into Gold (CvCity::doProduction): 100% units/buildings, 300% projects
 							local iGoldPercent = GameDefines.MAXED_BUILDING_GOLD_PERCENT;
 							if city:GetProductionUnit() ~= -1 then
@@ -497,7 +497,7 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 								iGoldPercent = GameDefines.MAXED_PROJECT_GOLD_PERCENT;
 							end
 							-- (user, 2026-12-18) the numbers alone: "X will produce Y in T turns" repeated them
-							tooltipString = LekmodStepsOr(LekmodTurnStepText(iProdStored100, iProdRate100, city:GetProductionNeeded() * 100, productionTurnsLeft, "[ICON_PRODUCTION]", "BUILD", iGoldPercent), tooltipString);
+							tooltipString = StepsOr(TurnStepText(iProdStored100, iProdRate100, city:GetProductionNeeded() * 100, productionTurnsLeft, "[ICON_PRODUCTION]", "BUILD", iGoldPercent), tooltipString);
 						end
 						controls.CityBannerLeftBackground:SetToolTipString(tooltipString);
 					end
@@ -563,8 +563,8 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			if( player:IsMinorCiv() ) then
 
 				SetUpMinorMeter(iActivePlayer, cityBanner.playerID, controls, textColor );
-				LekmodUpdatePledgeIcons(controls, player, iActivePlayer);
-				LekmodUpdateQuestIcons(controls, player, iActivePlayer);
+				UpdatePledgeIcons(controls, player, iActivePlayer);
+				UpdateQuestIcons(controls, player, iActivePlayer);
 				
 				-- minor trait icon
 				controls.StatusIcon:SetTexture( GameInfo.MinorCivTraits[ GameInfo.MinorCivilizations[ player:GetMinorCivType() ].MinorCivTrait ].TraitIcon );
@@ -576,8 +576,8 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					controls.PledgeMineBox:SetHide( true );
 					controls.PledgeOthersBox:SetHide( true );
 				end
-				if (controls.LekmodQuestButton ~= nil) then
-					controls.LekmodQuestButton:SetHide( true );
+				if (controls.QuestButton ~= nil) then
+					controls.QuestButton:SetHide( true );
 				end
 				controls.StatusIcon:SetOffsetX( 0 );
 				controls.StatusIconBG:SetHide( true );
@@ -599,8 +599,8 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 				
 				controls.MinorIndicator:SetColor( originalColor );
 				controls.MinorIndicator:SetHide( false );
-				if (controls.LekmodSpecialStar ~= nil) then
-					controls.LekmodSpecialStar:SetHide( LekmodSpecialCityStateKey(city) == nil );
+				if (controls.SpecialStar ~= nil) then
+					controls.SpecialStar:SetHide( SpecialCityStateKey(city) == nil );
 				end
 			--    controls.MinorOccupiedSpacer:SetHide( false );
 			--    controls.NameStack:SetOffsetX( -7 );
@@ -624,8 +624,8 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		controls.NameStack:ReprocessAnchoring();
 	end
 
-	LekmodUpdateDemandIcon(controls, city, isActivePlayerCity);
-	LekmodUpdateFocusIcon(controls, city, isActivePlayerCity);
+	UpdateDemandIcon(controls, city, isActivePlayerCity);
+	UpdateFocusIcon(controls, city, isActivePlayerCity);
 
 	controls.IconsStack:CalculateSize();
 	controls.IconsStack:ReprocessAnchoring();
@@ -638,37 +638,37 @@ function LekmodFmt(i100)
 	return string.format("%g", math.floor(i100 + 0.5) / 100);
 end
 -- LEKMOD (2026-11-27): Lek Options "EUI-style interface" (on unless switched off): off = the base game's banner texts
-local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_EuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
 -- LEKMOD (2026-11-29, multiplayer stutter): each GetValue is a database read and every banner refresh asked
--- several times; the answers are kept until the options are saved (LekmodEuiStyleChanged)
-local g_LekmodUiOptionCache = {};
-function LekmodUiOption( key )
-	local cached = g_LekmodUiOptionCache[key];
+-- several times; the answers are kept until the options are saved (EuiStyleChanged)
+local g_UiOptionCache = {};
+function UiOption( key )
+	local cached = g_UiOptionCache[key];
 	if cached ~= nil then
 		return cached;
 	end
 	local bOn;
 	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
-	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
+	if g_EuiStyleOptions.GetValue( "UiBaseUI" ) ~= 0 then
 		bOn = false;
 	else
-		local v = g_LekmodEuiStyleOptions.GetValue( key );
+		local v = g_EuiStyleOptions.GetValue( key );
 		if v == nil then
-			v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
+			v = g_EuiStyleOptions.GetValue( "EuiStyleUI" );
 		end
 		bOn = v ~= 0;
 	end
-	g_LekmodUiOptionCache[key] = bOn;
+	g_UiOptionCache[key] = bOn;
 	return bOn;
 end
-function LekmodEuiStyle()
-	return LekmodUiOption( "LEK_UiBannerNumbers" );
+function EuiStyle()
+	return UiOption( "UiBannerNumbers" );
 end
 -- LEKMOD (2026-11-28, short version of EUI's hover): resources in the city's tiles and a summary of the civilization
-function LekmodForeignCityInfo( city, player )
-	if not LekmodUiOption( "LEK_UiForeignCityInfo" ) then
+function ForeignCityInfo( city, player )
+	if not UiOption( "UiForeignCityInfo" ) then
 		return "";
 	end
 	local iActiveTeam = Game.GetActiveTeam();
@@ -705,90 +705,90 @@ function LekmodForeignCityInfo( city, player )
 			if have[eResource] > 0 then s = s .. " [COLOR_POSITIVE_TEXT]" .. have[eResource] .. "[ENDCOLOR]" .. icon; end
 			if notHave[eResource] > 0 then s = s .. " [COLOR_WARNING_TEXT]" .. notHave[eResource] .. "[ENDCOLOR]" .. icon; end
 		end
-		table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_BANNER_CIV_RESOURCES" ) .. s );
+		table.insert( lines, Locale.ConvertTextKey( "TXT_KEY_BANNER_CIV_RESOURCES" ) .. s );
 	end
-	table.insert( lines, LekmodForeignCivSummary( player ) );
+	table.insert( lines, ForeignCivSummary( player ) );
 	return table.concat( lines, "[NEWLINE]" ) .. "[NEWLINE][NEWLINE]";
 end
 -- the civilization summary (era, technologies, policies, ...) lives in Lua/LekmodCivSummary.lua, shared with the
 -- multiplayer player list (MPList.lua)
 include( "LekmodCivSummary" );
 -- hover tooltip of another civilization's city banner: summary (built now) + the text the last refresh kept
-local g_LekmodBannerTip = {};
-TTManager:GetTypeControlTable( "LekmodCityBannerTooltip", g_LekmodBannerTip );
-function LekmodBannerTipHandler( cityBanner )
+local g_BannerTip = {};
+TTManager:GetTypeControlTable( "CityBannerTooltip", g_BannerTip );
+function BannerTipHandler( cityBanner )
 	local player = Players[cityBanner.playerID];
 	local city = player and player:GetCityByID( cityBanner.cityID );
-	local s = cityBanner.LekmodTipRest or "";
+	local s = cityBanner.TipRest or "";
 	if city ~= nil then
-		s = LekmodForeignCityInfo( city, player ) .. s;
+		s = ForeignCityInfo( city, player ) .. s;
 	end
-	g_LekmodBannerTip.LekmodBannerTipLabel:SetText( s );
-	g_LekmodBannerTip.LekmodBannerTipBox:SetHide( s == "" );
-	g_LekmodBannerTip.LekmodBannerTipBox:DoAutoSize();
+	g_BannerTip.BannerTipLabel:SetText( s );
+	g_BannerTip.BannerTipBox:SetHide( s == "" );
+	g_BannerTip.BannerTipBox:DoAutoSize();
 end
 -- options saved: forget the cached answers and redraw the banners
-LuaEvents.LekmodEuiStyleChanged.Add( function()
-	g_LekmodUiOptionCache = {};
-	LekmodResetCivSummaryCache();
+LuaEvents.EuiStyleChanged.Add( function()
+	g_UiOptionCache = {};
+	ResetCivSummaryCache();
 	OnCityUpdate();
 end );
 -- turns until a starving city loses a citizen: the first turn the stock is at -1.00 or less
-function LekmodStarveTurns(stored100, rate100)
+function StarveTurns(stored100, rate100)
 	if rate100 >= 0 then
 		return 0;
 	end
 	return math.max(1, math.ceil((stored100 + 100) / -rate100));
 end
 -- the step lines without their leading line break, or the fallback text when there are none (no growth or production)
-function LekmodStepsOr(steps, fallback)
+function StepsOr(steps, fallback)
 	if steps == nil or steps == "" then
 		return fallback;
 	end
 	return (string.gsub(steps, "^%[NEWLINE%]", ""));
 end
-function LekmodTurnStepText(stored100, rate100, need100, turns, icon, kind, goldPercent)
+function TurnStepText(stored100, rate100, need100, turns, icon, kind, goldPercent)
 	if rate100 == nil or rate100 <= 0 or need100 == nil or need100 <= 0 or turns == nil or type(turns) ~= "number" or turns < 1 then
 		return "";
 	end
 	-- (user 2026-12-17, as EUI): stored/needed and the rate; what is left over when it is done; for one turn less,
 	-- the total that is short (one tile swap or chop for a single turn covers it). Both step lines start with the
 	-- turns, "+N over" / "-N short" (user, 2026-12-18)
-	local s = "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STOCK", LekmodFmt(stored100), LekmodFmt(need100), icon, LekmodFmt(rate100));
+	local s = "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BANNER_STOCK", LekmodFmt(stored100), LekmodFmt(need100), icon, LekmodFmt(rate100));
 	local excess100 = math.max(0, stored100 + rate100 * turns - need100);
 	-- Production only (goldPercent given): the game keeps at most max(cost, per turn) and pays Gold for the rest
 	local lost100 = 0;
 	if goldPercent ~= nil then
 		lost100 = math.max(0, excess100 - math.max(need100, rate100));
 	end
-	s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STEP_NOW", turns, LekmodFmt(excess100 - lost100), icon);
+	s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BANNER_STEP_NOW", turns, LekmodFmt(excess100 - lost100), icon);
 	if lost100 > 0 then
-		s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STEP_LOST", LekmodFmt(lost100), icon, LekmodFmt(math.floor(lost100 * goldPercent / 100)));
+		s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BANNER_STEP_LOST", LekmodFmt(lost100), icon, LekmodFmt(math.floor(lost100 * goldPercent / 100)));
 	end
 	if turns > 1 then
 		local short100 = math.max(0, need100 - stored100 - rate100 * (turns - 1));
-		s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_STEP_FASTER", turns - 1, LekmodFmt(short100), icon);
+		s = s .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BANNER_STEP_FASTER", turns - 1, LekmodFmt(short100), icon);
 	end
 	return s;
 end
 
 -- LEKMOD (user, 2026-12-13): your city's citizen focus as an icon below its banner, next to the We Love the King Day
 -- icon (EUI-style; Lek Options "City focus under your city banners"); none for the default focus
-local g_LekmodFocusIcons = nil;
-function LekmodUpdateFocusIcon( controls, city, isActivePlayerCity )
-	if (controls.LekmodFocusIcon == nil) then
+local g_FocusIcons = nil;
+function UpdateFocusIcon( controls, city, isActivePlayerCity )
+	if (controls.FocusIcon == nil) then
 		return;
 	end
-	if (not isActivePlayerCity or city == nil or not LekmodUiOption( "LEK_UiBannerFocus" )) then
-		controls.LekmodFocusIcon:SetHide(true);
+	if (not isActivePlayerCity or city == nil or not UiOption( "UiBannerFocus" )) then
+		controls.FocusIcon:SetHide(true);
 		return;
 	end
-	if (g_LekmodFocusIcons == nil) then
-		g_LekmodFocusIcons = {};
+	if (g_FocusIcons == nil) then
+		g_FocusIcons = {};
 		local function add( name, icon, key )
 			local eFocus = CityAIFocusTypes[name];
 			if (eFocus ~= nil) then
-				g_LekmodFocusIcons[eFocus] = { icon, key };
+				g_FocusIcons[eFocus] = { icon, key };
 			end
 		end
 		add( "CITY_AI_FOCUS_TYPE_FOOD", "[ICON_FOOD]", "TXT_KEY_CITYVIEW_FOCUS_FOOD_TEXT" );
@@ -800,47 +800,47 @@ function LekmodUpdateFocusIcon( controls, city, isActivePlayerCity )
 		add( "CITY_AI_FOCUS_TYPE_FAITH", "[ICON_PEACE]", "TXT_KEY_CITYVIEW_FOCUS_FAITH_TEXT" );
 		add( "CITY_AI_FOCUS_TYPE_GOLDEN_AGE_POINTS", "[ICON_GOLDEN_AGE]", "TXT_KEY_CITYVIEW_FOCUS_GOLDEN_AGE_TEXT" );
 	end
-	local entry = g_LekmodFocusIcons[city:GetFocusType()];
-	controls.LekmodFocusIcon:SetHide(entry == nil);
+	local entry = g_FocusIcons[city:GetFocusType()];
+	controls.FocusIcon:SetHide(entry == nil);
 	if (entry ~= nil) then
-		controls.LekmodFocusIcon:SetText(entry[1]);
-		controls.LekmodFocusIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_FOCUS", city:GetName(), Locale.ConvertTextKey(entry[2])));
+		controls.FocusIcon:SetText(entry[1]);
+		controls.FocusIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_BANNER_FOCUS", city:GetName(), Locale.ConvertTextKey(entry[2])));
 	end
 end
 
 -- LEKMOD: the luxury your own city demands (We Love the King Day) as an icon below its name, like City-State quests;
 -- while the city celebrates, a Happiness smiley with the turns left takes its place
-function LekmodUpdateDemandIcon( controls, city, isActivePlayerCity )
-	if (controls.LekmodWLTKDIcon == nil) then
+function UpdateDemandIcon( controls, city, isActivePlayerCity )
+	if (controls.WLTKDIcon == nil) then
 		return;
 	end
 	if (not isActivePlayerCity or city == nil) then
-		controls.LekmodWLTKDIcon:SetHide(true);
+		controls.WLTKDIcon:SetHide(true);
 		return;
 	end
 	local iTurns = city:GetWeLoveTheKingDayCounter();
 	if (iTurns > 0) then
-		controls.LekmodWLTKDIcon:SetText("[ICON_HAPPINESS_1]");
-		controls.LekmodWLTKDIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_WLTKD", city:GetName(), iTurns));
-		controls.LekmodWLTKDIcon:SetHide(false);
+		controls.WLTKDIcon:SetText("[ICON_HAPPINESS_1]");
+		controls.WLTKDIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_BANNER_WLTKD", city:GetName(), iTurns));
+		controls.WLTKDIcon:SetHide(false);
 		return;
 	end
 	local pResourceInfo = nil;
 	if (city:GetResourceDemanded(true) ~= -1) then
 		pResourceInfo = GameInfo.Resources[city:GetResourceDemanded()];
 	end
-	controls.LekmodWLTKDIcon:SetHide(pResourceInfo == nil);
+	controls.WLTKDIcon:SetHide(pResourceInfo == nil);
 	if (pResourceInfo ~= nil) then
-		controls.LekmodWLTKDIcon:SetText(pResourceInfo.IconString);
-		controls.LekmodWLTKDIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_BANNER_DEMANDED_LUXURY", city:GetName(), pResourceInfo.IconString, Locale.ConvertTextKey(pResourceInfo.Description)));
+		controls.WLTKDIcon:SetText(pResourceInfo.IconString);
+		controls.WLTKDIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_BANNER_DEMANDED_LUXURY", city:GetName(), pResourceInfo.IconString, Locale.ConvertTextKey(pResourceInfo.Description)));
 	end
 end
 
 
 ----------------------------------------------------------------
--- LEKMOD_SPECIAL_CITY_STATES: "STPETERSBURG" etc. when the city was founded by a special City-State, else nil
+-- SPECIAL_CITY_STATES: "STPETERSBURG" etc. when the city was founded by a special City-State, else nil
 ----------------------------------------------------------------
-function LekmodSpecialCityStateKey( city )
+function SpecialCityStateKey( city )
 	local pOriginal = Players[ city:GetOriginalOwner() ];
 	if (pOriginal == nil or not pOriginal:IsMinorCiv()) then
 		return nil;
@@ -855,7 +855,7 @@ end
 ----------------------------------------------------------------
 -- LEKMOD: shields for pledges to protect a city-state (your own one blue, other players' red)
 ----------------------------------------------------------------
-function LekmodUpdatePledgeIcons( controls, pMinor, iActivePlayer )
+function UpdatePledgeIcons( controls, pMinor, iActivePlayer )
 	if (controls.PledgeMineBox == nil) then
 		return;
 	end
@@ -875,14 +875,14 @@ function LekmodUpdatePledgeIcons( controls, pMinor, iActivePlayer )
 		end
 	end
 	controls.PledgeMineBox:SetHide(not bMine);
-	controls.PledgeMineIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_BANNER_PLEDGE_MINE"));
+	controls.PledgeMineIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CS_BANNER_PLEDGE_MINE"));
 	controls.PledgeOthersBox:SetHide(#others == 0);
-	controls.PledgeOthersIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_BANNER_PLEDGE_OTHERS") .. "[NEWLINE]" .. table.concat(others, "[NEWLINE]"));
+	controls.PledgeOthersIcon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CS_BANNER_PLEDGE_OTHERS") .. "[NEWLINE]" .. table.concat(others, "[NEWLINE]"));
 end
 
 -- LEKMOD: the city-state's quests for the active player as icons below the name (tooltip: the quest list)
-function LekmodUpdateQuestIcons( controls, pMinor, iActivePlayer )
-	if (controls.LekmodQuestIcons == nil) then
+function UpdateQuestIcons( controls, pMinor, iActivePlayer )
+	if (controls.QuestIcons == nil) then
 		return;
 	end
 	local pActive = Players[iActivePlayer];
@@ -893,18 +893,18 @@ function LekmodUpdateQuestIcons( controls, pMinor, iActivePlayer )
 			sIcons = "";
 		end
 	end
-	controls.LekmodQuestIcons:SetText(sIcons);
-	controls.LekmodQuestButton:SetHide(sIcons == "");
+	controls.QuestIcons:SetText(sIcons);
+	controls.QuestButton:SetHide(sIcons == "");
 	if (sIcons ~= "") then
-		controls.LekmodQuestButton:SetSizeVal(controls.LekmodQuestIcons:GetSizeX() + 4, 24);
-		controls.LekmodQuestButton:SetToolTipString(GetActiveQuestToolTip(iActivePlayer, pMinor:GetID()));
-		controls.LekmodQuestButton:SetVoid1(pMinor:GetID());
-		controls.LekmodQuestButton:RegisterCallback(Mouse.eLClick, LekmodOnQuestIconsClicked);
+		controls.QuestButton:SetSizeVal(controls.QuestIcons:GetSizeX() + 4, 24);
+		controls.QuestButton:SetToolTipString(GetActiveQuestToolTip(iActivePlayer, pMinor:GetID()));
+		controls.QuestButton:SetVoid1(pMinor:GetID());
+		controls.QuestButton:RegisterCallback(Mouse.eLClick, OnQuestIconsClicked);
 	end
 end
 
 -- A click on the quest icons: with a camp quest, look at the camp (as in the City-State screen); otherwise open the City-State screen
-function LekmodOnQuestIconsClicked( iMinor )
+function OnQuestIconsClicked( iMinor )
 	local pMinor = Players[iMinor];
 	local iActivePlayer = Game.GetActivePlayer();
 	if (pMinor == nil) then
@@ -927,7 +927,7 @@ function LekmodOnQuestIconsClicked( iMinor )
 end
 
 -- Other players' pledges don't refresh the banners on their own
-function LekmodRefreshMinorBanners()
+function RefreshMinorBanners()
 	local iActivePlayer = Game.GetActivePlayer();
 	for iPlayer, playerBanners in pairs(Instances) do
 		local pPlayer = Players[iPlayer];
@@ -935,8 +935,8 @@ function LekmodRefreshMinorBanners()
 			for _, cityBanner in pairs(playerBanners) do
 				local controls = cityBanner.SubControls;
 				if (controls ~= nil) then
-					LekmodUpdatePledgeIcons(controls, pPlayer, iActivePlayer);
-					LekmodUpdateQuestIcons(controls, pPlayer, iActivePlayer);
+					UpdatePledgeIcons(controls, pPlayer, iActivePlayer);
+					UpdateQuestIcons(controls, pPlayer, iActivePlayer);
 					controls.IconsStack:CalculateSize();
 					controls.IconsStack:ReprocessAnchoring();
 				end
@@ -944,7 +944,7 @@ function LekmodRefreshMinorBanners()
 		end
 	end
 end
-Events.SerialEventGameDataDirty.Add(LekmodRefreshMinorBanners);
+Events.SerialEventGameDataDirty.Add(RefreshMinorBanners);
 
 ----------------------------------------------------------------
 ----------------------------------------------------------------

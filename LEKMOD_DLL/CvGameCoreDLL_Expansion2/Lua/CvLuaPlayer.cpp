@@ -97,8 +97,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(ReceiveGoody);
 	Method(DoGoody);
 	Method(CanGetGoody);
-#if defined(LEKMOD_RUIN_CHOICE)
-	Method(GetLekmodRuinOffers);
+#if defined(RUIN_CHOICE)
+	Method(GetRuinOffers);
 #endif
 
 	Method(CanFound);
@@ -278,7 +278,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetTourismModifierWith);
 	Method(GetTourismModifierWithTooltip);
 	Method(GetPublicOpinionType);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	Method(LekmodGetDissatisfactionLevel);
 #endif
 	Method(GetPublicOpinionPreferredIdeology);
@@ -591,8 +591,8 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(IsPlayerHasOpenBorders);
 	Method(IsPlayerHasOpenBordersAutomatically);
 	Method(GetFriendshipChangePerTurnTimes100);
-#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
-	Method(LekmodGetInfluenceRateParts);
+#ifdef CS_INFLUENCE_BREAKDOWN
+	Method(GetInfluenceRateParts);
 #endif
 	Method(GetMinorCivFriendshipWithMajor);
 #ifdef NQ_SHOW_BASE_INFLUENCE_WHILE_AT_WAR_IN_CS_TOOLTIP
@@ -646,7 +646,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetCurrentSpawnEstimate);
 	Method(GetCurrentScienceFriendshipBonusTimes100);
 	Method(IsPeaceBlocked);
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	Method(GetMinorCivWaryLevel);
 	Method(GetMinorCivAlienatedLevel);
 	Method(GetMinorCivWarDeclarations);
@@ -1002,30 +1002,30 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(IsAllowPuppetPurchasing);
 #endif
 
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-	Method(LekmodGetPromotionTemplate);
-	Method(LekmodGetCityPromotionTemplate);
+#ifdef PROMOTION_TEMPLATES
+	Method(GetPromotionTemplate);
+	Method(GetCityPromotionTemplate);
 #endif
 	Method(GetEspionageCityStatus);
 	Method(GetNumSpies);
 	Method(GetNumUnassignedSpies);
 	Method(GetEspionageSpies);
-#ifdef LEKMOD_SPY_REWORK
-	Method(LekmodGetCaughtSpies);
-#ifdef LEKMOD_DIPLOMAT_RULES
-	Method(LekmodGetHostedDiplomats);
-	Method(LekmodGetDiplomatBanTurns);
+#ifdef SPY_REWORK
+	Method(GetCaughtSpies);
+#ifdef DIPLOMAT_RULES
+	Method(GetHostedDiplomats);
+	Method(GetDiplomatBanTurns);
 #endif
-	Method(LekmodGetSpyStealInfo);
-#ifdef LEKMOD_SPECS_2026_10_24
-	Method(LekmodHasIdeologyCostPenalty);
+	Method(GetSpyStealInfo);
+#ifdef SPECS_2026_10_24
+	Method(HasIdeologyCostPenalty);
 #endif
-	Method(LekmodGetCoupInfo);
-	Method(LekmodGetDiplomatLevelIn);
-	Method(LekmodGetSweepCost);
-	Method(LekmodCanSweep);
-	Method(LekmodGetSpyMaintenance);
-	Method(LekmodGetDiplomatScience);
+	Method(GetCoupInfo);
+	Method(GetDiplomatLevelIn);
+	Method(GetSweepCost);
+	Method(CanSweep);
+	Method(GetSpyMaintenance);
+	Method(GetDiplomatScience);
 #endif
 #if defined(IDEOLOGY_REWORK_2026_12)
 	Method(GetBrainDrainScience);
@@ -1056,22 +1056,22 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetNumInternationalTradeRoutesUsed);
 	Method(GetNumInternationalTradeRoutesAvailable);
 	Method(GetPotentialInternationalTradeRouteDestinations);
-#ifdef LEKMOD_CANAL_RULES
-	Method(LekmodGetTradeRangePreview);
+#ifdef CANAL_RULES
+	Method(GetTradeRangePreview);
 	Method(LekmodIsPolicyPickPending);
 	Method(LekmodIsBeliefPickPending);
 	Method(LekmodIsFreeChoicePending);
-	Method(LekmodWillFreezeYields);
+	Method(WillFreezeYields);
 #endif
-	Method(LekmodGetTributeInfluence);
+	Method(GetTributeInfluence);
 #ifdef LEKMOD_PORTUGAL
 	Method(LekmodIsTradePartnerUsed);
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-	Method(LekmodGetQuestOverTime);
+#ifdef CS_QUESTS_OVER_TIME
+	Method(GetQuestOverTime);
 #endif
-	Method(LekmodGetGreatWorkBuyState);
-	Method(LekmodGetGreatWorkPrice);
-	Method(LekmodHasFirstTradeRouteBonus);
+	Method(GetGreatWorkBuyState);
+	Method(GetGreatWorkPrice);
+	Method(HasFirstTradeRouteBonus);
 #endif
 #if !defined(TRADE_REFACTOR)
 	Method(GetInternationalTradeRouteBaseBonus);
@@ -1103,7 +1103,7 @@ void CvLuaPlayer::PushMethods(lua_State* L, int t)
 	Method(GetTradeConnectionTraitValueModifier);
 	Method(GetTradeConnectionDomainValueModifier);
 	Method(GetTradeConnectionRiverValueModifier);
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	Method(GetTradeConnectionOriginBuildingValueModifier);
 #endif
 	// Sum of All
@@ -1612,19 +1612,19 @@ int CvLuaPlayer::lDoGoody(lua_State* L)
 }
 //------------------------------------------------------------------------------
 // This function checks the handicap as well as CanReceiveGoody to test validity
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 //------------------------------------------------------------------------------
-// table GetLekmodRuinOffers(int iPlotIndex): the rewards offered by a popped ruin, as { Goody, Text }
-int CvLuaPlayer::lGetLekmodRuinOffers(lua_State* L)
+// table GetRuinOffers(int iPlotIndex): the rewards offered by a popped ruin, as { Goody, Text }
+int CvLuaPlayer::lGetRuinOffers(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	const int iPlotIndex = lua_tointeger(L, 2);
 	lua_createtable(L, 0, 0);
-	const int iNumOffers = pkPlayer->LekmodGetNumPendingRuinOffers(iPlotIndex);
+	const int iNumOffers = pkPlayer->GetNumPendingRuinOffers(iPlotIndex);
 	for(int iOffer = 0; iOffer < iNumOffers; iOffer++)
 	{
 		CvString strText;
-		GoodyTypes eGoody = pkPlayer->LekmodGetPendingRuinOffer(iPlotIndex, iOffer, strText);
+		GoodyTypes eGoody = pkPlayer->GetPendingRuinOffer(iPlotIndex, iOffer, strText);
 		lua_createtable(L, 0, 0);
 		lua_pushinteger(L, eGoody);
 		lua_setfield(L, -2, "Goody");
@@ -2787,7 +2787,7 @@ int CvLuaPlayer::lGetPublicOpinionType(lua_State* L)
 	lua_pushinteger(L, pkPlayer->GetCulture()->GetPublicOpinionType());
 	return 1;
 }
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 //------------------------------------------------------------------------------
 //int LekmodGetDissatisfactionLevel(); 1-5 under the Charter of Civil Liberties, else 0
 int CvLuaPlayer::lLekmodGetDissatisfactionLevel(lua_State* L)
@@ -3521,25 +3521,25 @@ int CvLuaPlayer::lGetNumInternationalTradeRoutesAvailable(lua_State* L)
 }
 
 //------------------------------------------------------------------------------
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 //------------------------------------------------------------------------------
 // Destinations the unit's origin city could reach only with a range building it doesn't have yet.
 // Returns { {X, Y, BuildingType}, ... } (one entry per city and building).
 /// LEKMOD: Influence of the extra tribute option (Mexico), 0 = none
-int CvLuaPlayer::lLekmodGetTributeInfluence(lua_State* L)
+int CvLuaPlayer::lGetTributeInfluence(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	lua_pushinteger(L, pkPlayer->GetPlayerTraits()->GetLekmodTraitInt(LTI_TRIBUTE_INFLUENCE));
+#ifdef CIV_TRAIT_FLAGS
+	lua_pushinteger(L, pkPlayer->GetPlayerTraits()->GetTraitInt(LTI_TRIBUTE_INFLUENCE));
 #else
 	lua_pushinteger(L, 0);
 #endif
 	return 1;
 }
 #ifdef LEKMOD_PORTUGAL
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
+#ifdef CS_QUESTS_OVER_TIME
 /// LEKMOD: a City-State's per-turn Influence from a completed quest (slot 0 trade route, 1 resource): turns left, pays this turn
-int CvLuaPlayer::lLekmodGetQuestOverTime(lua_State* L)
+int CvLuaPlayer::lGetQuestOverTime(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	const PlayerTypes eMajor = (PlayerTypes)lua_tointeger(L, 2);
@@ -3550,25 +3550,25 @@ int CvLuaPlayer::lLekmodGetQuestOverTime(lua_State* L)
 		lua_pushboolean(L, false);
 		return 2;
 	}
-	lua_pushinteger(L, pkPlayer->GetMinorCivAI()->LekmodGetQuestOverTimeTurns(eMajor, iSlot));
-	lua_pushboolean(L, pkPlayer->GetMinorCivAI()->LekmodIsQuestOverTimePaying(eMajor, iSlot));
+	lua_pushinteger(L, pkPlayer->GetMinorCivAI()->GetQuestOverTimeTurns(eMajor, iSlot));
+	lua_pushboolean(L, pkPlayer->GetMinorCivAI()->IsQuestOverTimePaying(eMajor, iSlot));
 	return 2;
 }
 #endif
 /// LEKMOD: Cultured City-State great work for sale: -1 not offered, 0 can buy, 1 before Medieval, 2 no slot, 3 not enough Gold, 4 sold, 5 war
-int CvLuaPlayer::lLekmodGetGreatWorkBuyState(lua_State* L)
+int CvLuaPlayer::lGetGreatWorkBuyState(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	const PlayerTypes eMajor = (PlayerTypes)lua_tointeger(L, 2);
-	lua_pushinteger(L, pkPlayer->isMinorCiv() ? pkPlayer->GetMinorCivAI()->LekmodGetGreatWorkBuyState(eMajor) : -1);
+	lua_pushinteger(L, pkPlayer->isMinorCiv() ? pkPlayer->GetMinorCivAI()->GetGreatWorkBuyState(eMajor) : -1);
 	return 1;
 }
 /// LEKMOD: its price for iMajor (200 Gold per era of the buyer)
-int CvLuaPlayer::lLekmodGetGreatWorkPrice(lua_State* L)
+int CvLuaPlayer::lGetGreatWorkPrice(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	const PlayerTypes eMajor = (PlayerTypes)lua_tointeger(L, 2);
-	lua_pushinteger(L, pkPlayer->isMinorCiv() ? pkPlayer->GetMinorCivAI()->LekmodGetGreatWorkPrice(eMajor) : 0);
+	lua_pushinteger(L, pkPlayer->isMinorCiv() ? pkPlayer->GetMinorCivAI()->GetGreatWorkPrice(eMajor) : 0);
 	return 1;
 }
 /// LEKMOD: did this player already get the first-trade-route bonus for iPlayer (Portugal)?
@@ -3580,10 +3580,10 @@ int CvLuaPlayer::lLekmodIsTradePartnerUsed(lua_State* L)
 	return 1;
 }
 /// LEKMOD: does this player get a bonus for the first trade route to each civilization and City-State (Portugal)?
-int CvLuaPlayer::lLekmodHasFirstTradeRouteBonus(lua_State* L)
+int CvLuaPlayer::lHasFirstTradeRouteBonus(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-	lua_pushboolean(L, pkPlayer->GetPlayerTraits()->LekmodHasFirstTradeRouteBonuses());
+	lua_pushboolean(L, pkPlayer->GetPlayerTraits()->HasFirstTradeRouteBonuses());
 	return 1;
 }
 #endif
@@ -3591,7 +3591,7 @@ int CvLuaPlayer::lLekmodHasFirstTradeRouteBonus(lua_State* L)
 int CvLuaPlayer::lLekmodIsPolicyPickPending(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 	lua_pushboolean(L, pkPlayer->IsLekmodPolicyPickPending());
 #else
 	lua_pushboolean(L, false);
@@ -3602,7 +3602,7 @@ int CvLuaPlayer::lLekmodIsPolicyPickPending(lua_State* L)
 int CvLuaPlayer::lLekmodIsBeliefPickPending(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	lua_pushboolean(L, pkPlayer->IsLekmodBeliefPickPending());
 #else
 	lua_pushboolean(L, false);
@@ -3613,7 +3613,7 @@ int CvLuaPlayer::lLekmodIsBeliefPickPending(lua_State* L)
 int CvLuaPlayer::lLekmodIsFreeChoicePending(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#if defined(LEKMOD_POLICY_PICK_FREEZE) && defined(LEKMOD_FREE_CHOICE_FREEZE)
+#if defined(POLICY_PICK_FREEZE) && defined(FREE_CHOICE_FREEZE)
 	lua_pushboolean(L, pkPlayer->IsLekmodFreeChoicePending());
 #else
 	lua_pushboolean(L, false);
@@ -3621,17 +3621,17 @@ int CvLuaPlayer::lLekmodIsFreeChoicePending(lua_State* L)
 	return 1;
 }
 /// LEKMOD: will the next turn processing freeze this player's yields (any pending pick, late grace counted)?
-int CvLuaPlayer::lLekmodWillFreezeYields(lua_State* L)
+int CvLuaPlayer::lWillFreezeYields(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-	lua_pushboolean(L, pkPlayer->LekmodWillFreezeYields());
+#ifdef POLICY_PICK_FREEZE
+	lua_pushboolean(L, pkPlayer->WillFreezeYields());
 #else
 	lua_pushboolean(L, false);
 #endif
 	return 1;
 }
-int CvLuaPlayer::lLekmodGetTradeRangePreview(lua_State* L)
+int CvLuaPlayer::lGetTradeRangePreview(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	CvUnit* pkUnit = CvLuaUnit::GetInstance(L, 2, false);
@@ -3660,9 +3660,9 @@ int CvLuaPlayer::lLekmodGetTradeRangePreview(lua_State* L)
 		if (iModifier <= 0)
 			continue;
 
-		pPlayerTrade->SetLekmodRangePreviewModifier(iModifier);
+		pPlayerTrade->SetRangePreviewModifier(iModifier);
 		const int iPreviewRange = pPlayerTrade->GetTradeRouteRange(eDomain, pOriginCity);
-		pPlayerTrade->SetLekmodRangePreviewModifier(0);
+		pPlayerTrade->SetRangePreviewModifier(0);
 
 		for (int iLoopPlayer = 0; iLoopPlayer < MAX_CIV_PLAYERS; iLoopPlayer++)
 		{
@@ -3683,12 +3683,12 @@ int CvLuaPlayer::lLekmodGetTradeRangePreview(lua_State* L)
 				}
 				if (bNow)
 					continue;
-				pPlayerTrade->SetLekmodRangePreviewModifier(iModifier);
+				pPlayerTrade->SetRangePreviewModifier(iModifier);
 				for (int iType = 0; iType < NUM_TRADE_CONNECTION_TYPES && !bWithBuilding; iType++)
 				{
 					bWithBuilding = pkUnit->canMakeTradeRouteAt(pkUnitPlot, pLoopCity->getX(), pLoopCity->getY(), (TradeConnectionType)iType);
 				}
-				pPlayerTrade->SetLekmodRangePreviewModifier(0);
+				pPlayerTrade->SetRangePreviewModifier(0);
 				if (!bWithBuilding)
 					continue;
 
@@ -4443,7 +4443,7 @@ int CvLuaPlayer::lGetTradeConnectionDomainValueModifier(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	CvPlayerTrade* pPlayerTrade = pkPlayer->GetTrade();
-#ifdef LEKMOD_TRADE_COASTAL_ORIGIN_BONUS
+#ifdef TRADE_COASTAL_ORIGIN_BONUS
 	// The UI calls this with (originCity, destCity, connectionType, yield, domain); the modifier depends on the origin city
 	CvCity* pOriginCity = CvLuaCity::GetInstance(L, 2, true);
 	CvCity* pDestCity = CvLuaCity::GetInstance(L, 3, true);
@@ -4498,7 +4498,7 @@ int CvLuaPlayer::lGetTradeConnectionRiverValueModifier(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 // -----------------------------------------------------------------------------
 // Same arguments as GetTradeConnectionRiverValueModifier
 int CvLuaPlayer::lGetTradeConnectionOriginBuildingValueModifier(lua_State* L)
@@ -6759,11 +6759,11 @@ int CvLuaPlayer::lGetTotalTimePlayed(lua_State* L)
 	return BasicLuaMethod(L, &CvPlayerAI::getTotalTimePlayed);
 }
 //------------------------------------------------------------------------------
-#if defined(LEKMOD_NO_SCORE_IN_MP)
+#if defined(NO_SCORE_IN_MP)
 // LEKMOD (user, 2026-12-17): no score in multiplayer while the game runs: every score read from Lua
 // (our screens, EUI, other UI mods) gets 0; once the game is over the real score shows again (end screens).
 // The game itself always uses the real score.
-static bool LekmodScoreHidden(lua_State* L)
+static bool ScoreHidden(lua_State* L)
 {
 	if(GC.getGame().isGameMultiPlayer() && GC.getGame().getGameState() == GAMESTATE_ON)
 	{
@@ -6775,56 +6775,56 @@ static bool LekmodScoreHidden(lua_State* L)
 #endif
 int CvLuaPlayer::lGetScore(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScore);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromCities(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromCities);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromPopulation(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromPopulation);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromLand(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromLand);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromWonders(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromWonders);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromTechs(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromTechs);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromFutureTech(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromFutureTech);
 }
@@ -6841,8 +6841,8 @@ int CvLuaPlayer::lChangeScoreFromFutureTech(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario1(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario1);
 }
@@ -6859,8 +6859,8 @@ int CvLuaPlayer::lChangeScoreFromScenario1(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario2(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario2);
 }
@@ -6877,8 +6877,8 @@ int CvLuaPlayer::lChangeScoreFromScenario2(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario3(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario3);
 }
@@ -6895,8 +6895,8 @@ int CvLuaPlayer::lChangeScoreFromScenario3(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromScenario4(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromScenario4);
 }
@@ -6913,24 +6913,24 @@ int CvLuaPlayer::lChangeScoreFromScenario4(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromPolicies(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromPolicies);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromGreatWorks(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromGreatWorks);
 }
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetScoreFromReligion(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	return BasicLuaMethod(L, &CvPlayerAI::GetScoreFromReligion);
 }
@@ -7082,10 +7082,10 @@ int CvLuaPlayer::lGetFriendshipChangePerTurnTimes100(lua_State* L)
 	lua_pushinteger(L, iResult);
 	return 1;
 }
-#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+#ifdef CS_INFLUENCE_BREAKDOWN
 //------------------------------------------------------------------------------
-// The parts of this City-State's per-turn Influence rate with a major: a list of {Kind, Value, Extra} (CvMinorCivAI::LekmodInfluencePart)
-int CvLuaPlayer::lLekmodGetInfluenceRateParts(lua_State* L)
+// The parts of this City-State's per-turn Influence rate with a major: a list of {Kind, Value, Extra} (CvMinorCivAI::InfluencePart)
+int CvLuaPlayer::lGetInfluenceRateParts(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	const PlayerTypes ePlayer = (PlayerTypes) lua_tointeger(L, 2);
@@ -7161,7 +7161,7 @@ int CvLuaPlayer::lIsPeaceBlocked(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 //------------------------------------------------------------------------------
 int CvLuaPlayer::lGetMinorCivWaryLevel(lua_State* L)
 {
@@ -8560,8 +8560,8 @@ int CvLuaPlayer::lAI_foundValue(lua_State* L)
 //int getScoreHistory(int iTurn) const;
 int CvLuaPlayer::lGetScoreHistory(lua_State* L)
 {
-#if defined(LEKMOD_NO_SCORE_IN_MP)
-	if(LekmodScoreHidden(L)) return 1;
+#if defined(NO_SCORE_IN_MP)
+	if(ScoreHidden(L)) return 1;
 #endif
 	CvPlayerAI* pkPlayer = GetInstance(L);
 	unsigned int uiTurn = (unsigned int)luaL_checkint(L, 2);
@@ -11857,9 +11857,9 @@ int CvLuaPlayer::lIsAllowPuppetPurchasing(lua_State* L)
 #endif
 
 //------------------------------------------------------------------------------
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 // The espionage screen's Potential column shows the city's Science: always for your own cities, otherwise once a spy has been there
-static int LekmodCityScienceShown(CvCity* pCity, PlayerTypes ePlayer, int iKnownValue)
+static int CityScienceShown(CvCity* pCity, PlayerTypes ePlayer, int iKnownValue)
 {
 	if (pCity->getOwner() == ePlayer || iKnownValue > 0)
 		return std::max(1, pCity->getYieldRateTimes100(YIELD_SCIENCE, false) / 100);
@@ -11901,8 +11901,8 @@ int CvLuaPlayer::lGetEspionageCityStatus(lua_State* L)
 				{
 					iPotential = pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()];
 				}
-#ifdef LEKMOD_SPY_REWORK
-				iPotential = LekmodCityScienceShown(pCity, pkThisPlayer->GetID(), pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()]);
+#ifdef SPY_REWORK
+				iPotential = CityScienceShown(pCity, pkThisPlayer->GetID(), pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()]);
 #endif
 
 				if (iPotential > iLargestBasePotential)
@@ -11958,10 +11958,10 @@ int CvLuaPlayer::lGetEspionageCityStatus(lua_State* L)
 				lua_pushinteger(L, pCity->getPopulation());
 				lua_setfield(L, t, "Population");
 
-#ifdef LEKMOD_SPY_REWORK
-				lua_pushinteger(L, LekmodCityScienceShown(pCity, pkThisPlayer->GetID(), pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()]));
+#ifdef SPY_REWORK
+				lua_pushinteger(L, CityScienceShown(pCity, pkThisPlayer->GetID(), pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()]));
 				lua_setfield(L, t, "Potential");
-				lua_pushinteger(L, LekmodCityScienceShown(pCity, pkThisPlayer->GetID(), pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()]));
+				lua_pushinteger(L, CityScienceShown(pCity, pkThisPlayer->GetID(), pCityEspionage->m_aiLastBasePotential[pkThisPlayer->GetID()]));
 				lua_setfield(L, t, "BasePotential");
 #else
 				if(pCity->getOwner() == pkThisPlayer->GetID())
@@ -12021,11 +12021,11 @@ int CvLuaPlayer::lGetNumUnassignedSpies(lua_State* L)
 }
 
 //------------------------------------------------------------------------------
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 //------------------------------------------------------------------------------
-#ifdef LEKMOD_DIPLOMAT_RULES
-// table LekmodGetHostedDiplomats(): other civs' diplomats in this player's capital {OwnerID, Name, Level, Established}
-int CvLuaPlayer::lLekmodGetHostedDiplomats(lua_State* L)
+#ifdef DIPLOMAT_RULES
+// table GetHostedDiplomats(): other civs' diplomats in this player's capital {OwnerID, Name, Level, Established}
+int CvLuaPlayer::lGetHostedDiplomats(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	lua_createtable(L, 0, 0);
@@ -12057,44 +12057,44 @@ int CvLuaPlayer::lLekmodGetHostedDiplomats(lua_State* L)
 	}
 	return 1;
 }
-// int LekmodGetDiplomatBanTurns(iHost): turns before this player may send a diplomat to iHost again (0 = may)
-int CvLuaPlayer::lLekmodGetDiplomatBanTurns(lua_State* L)
+// int GetDiplomatBanTurns(iHost): turns before this player may send a diplomat to iHost again (0 = may)
+int CvLuaPlayer::lGetDiplomatBanTurns(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	const int iHost = lua_tointeger(L, 2);
-	lua_pushinteger(L, pkThisPlayer->GetEspionage()->LekmodGetExpelBanTurns((PlayerTypes)iHost));
+	lua_pushinteger(L, pkThisPlayer->GetEspionage()->GetExpelBanTurns((PlayerTypes)iHost));
 	return 1;
 }
 #endif
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-// int, int, int, int, int LekmodGetPromotionTemplate(int iCombat, int iSlot): the template's 4 promotion IDs (-1 = empty) and its Auto flag (0/1)
-int CvLuaPlayer::lLekmodGetPromotionTemplate(lua_State* L)
+#ifdef PROMOTION_TEMPLATES
+// int, int, int, int, int GetPromotionTemplate(int iCombat, int iSlot): the template's 4 promotion IDs (-1 = empty) and its Auto flag (0/1)
+int CvLuaPlayer::lGetPromotionTemplate(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	const int iCombat = lua_tointeger(L, 2);
 	const int iSlot = lua_tointeger(L, 3);
-	for (int iField = 0; iField < LEKMOD_PROMOTION_TEMPLATE_FIELDS; iField++)
-		lua_pushinteger(L, pkThisPlayer->LekmodGetPromotionTemplateEntry(iCombat, iSlot, iField));
-	return LEKMOD_PROMOTION_TEMPLATE_FIELDS;
+	for (int iField = 0; iField < PROMOTION_TEMPLATE_FIELDS; iField++)
+		lua_pushinteger(L, pkThisPlayer->GetPromotionTemplateEntry(iCombat, iSlot, iField));
+	return PROMOTION_TEMPLATE_FIELDS;
 }
-// int LekmodGetCityPromotionTemplate(int iCityID, int iCombat): the template (1 or 2) the city's new units of that type get under Auto
-int CvLuaPlayer::lLekmodGetCityPromotionTemplate(lua_State* L)
+// int GetCityPromotionTemplate(int iCityID, int iCombat): the template (1 or 2) the city's new units of that type get under Auto
+int CvLuaPlayer::lGetCityPromotionTemplate(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
-	lua_pushinteger(L, pkThisPlayer->LekmodGetCityPromotionTemplate(lua_tointeger(L, 2), lua_tointeger(L, 3)) + 1);
+	lua_pushinteger(L, pkThisPlayer->GetCityPromotionTemplate(lua_tointeger(L, 2), lua_tointeger(L, 3)) + 1);
 	return 1;
 }
 #endif
-// table LekmodGetCaughtSpies(): enemy spies this player caught and has to judge {Entry, OwnerID, Name, CityName}
-int CvLuaPlayer::lLekmodGetCaughtSpies(lua_State* L)
+// table GetCaughtSpies(): enemy spies this player caught and has to judge {Entry, OwnerID, Name, CityName}
+int CvLuaPlayer::lGetCaughtSpies(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	CvPlayerEspionage* pkEspionage = pkThisPlayer->GetEspionage();
 	lua_createtable(L, 0, 0);
 	int index = 1;
-	for (uint i = 0; i < pkEspionage->m_aLekmodCaught.size(); i++)
+	for (uint i = 0; i < pkEspionage->m_aCaught.size(); i++)
 	{
-		const CvPlayerEspionage::LekmodCaughtSpy& kEntry = pkEspionage->m_aLekmodCaught[i];
+		const CvPlayerEspionage::CaughtSpy& kEntry = pkEspionage->m_aCaught[i];
 		if (kEntry.m_iSpyOwner < 0 || kEntry.m_iSpyOwner >= MAX_MAJOR_CIVS)
 			continue;
 		CvPlayerAI& kOwner = GET_PLAYER((PlayerTypes)kEntry.m_iSpyOwner);
@@ -12117,19 +12117,19 @@ int CvLuaPlayer::lLekmodGetCaughtSpies(lua_State* L)
 	}
 	return 1;
 }
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 //------------------------------------------------------------------------------
-// bool LekmodHasIdeologyCostPenalty(): later policies already cost 10% more (a tenet beyond the free ones was taken)
-int CvLuaPlayer::lLekmodHasIdeologyCostPenalty(lua_State* L)
+// bool HasIdeologyCostPenalty(): later policies already cost 10% more (a tenet beyond the free ones was taken)
+int CvLuaPlayer::lHasIdeologyCostPenalty(lua_State* L)
 {
 	CvPlayerAI* pkPlayer = GetInstance(L);
-	lua_pushboolean(L, pkPlayer->IsLekmodCivFlag(LEKMOD_CIV_FLAG_IDEOLOGY_COST_PENALTY));
+	lua_pushboolean(L, pkPlayer->IsCivFlag(CIV_FLAG_IDEOLOGY_COST_PENALTY));
 	return 1;
 }
 #endif
 //------------------------------------------------------------------------------
-// table LekmodGetSpyStealInfo(int iSpy): Strength, Defense, Turns, Chance, Catch, Level, FullTech
-int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
+// table GetSpyStealInfo(int iSpy): Strength, Defense, Turns, Chance, Catch, Level, FullTech
+int CvLuaPlayer::lGetSpyStealInfo(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	const int iSpy = lua_tointeger(L, 2);
@@ -12142,8 +12142,8 @@ int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
 	CvPlayerEspionage::LekmodParts aStrengthParts;
 	CvPlayerEspionage::LekmodParts aDefenseParts;
 	const bool bOwnCity = pCity != NULL && pCity->getOwner() == pkThisPlayer->GetID();
-	const int iStrength = pCity ? pkEspionage->LekmodGetSpyStrength(iSpy, pCity, &aStrengthParts) : (int)pkEspionage->m_aSpyList[iSpy].m_eRank + 1;
-	const int iDefense = pCity ? pkEspionage->LekmodGetCityDefense(pCity, bOwnCity ? NO_PLAYER : pkThisPlayer->GetID(), &aDefenseParts) : 0;
+	const int iStrength = pCity ? pkEspionage->GetSpyStrength(iSpy, pCity, &aStrengthParts) : (int)pkEspionage->m_aSpyList[iSpy].m_eRank + 1;
+	const int iDefense = pCity ? pkEspionage->GetCityDefense(pCity, bOwnCity ? NO_PLAYER : pkThisPlayer->GetID(), &aDefenseParts) : 0;
 	for (int iList = 0; iList < 2; iList++)
 	{
 		const CvPlayerEspionage::LekmodParts& aParts = iList == 0 ? aStrengthParts : aDefenseParts;
@@ -12162,9 +12162,9 @@ int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
 	}
 	lua_pushinteger(L, pCity ? pCity->getYieldRateTimes100(YIELD_SCIENCE, false) * 8 / 100 : 0);
 	lua_setfield(L, t, "StealAmount");
-	lua_pushinteger(L, pkEspionage->LekmodGetDiplomatScienceTimes100(iSpy));
+	lua_pushinteger(L, pkEspionage->GetDiplomatScienceTimes100(iSpy));
 	lua_setfield(L, t, "DiplomatScience");
-	lua_pushboolean(L, pCity != NULL && pkEspionage->LekmodTheyKnowTechWeLack(pCity->getOwner()));
+	lua_pushboolean(L, pCity != NULL && pkEspionage->TheyKnowTechWeLack(pCity->getOwner()));
 	lua_setfield(L, t, "TechGap");
 	lua_pushboolean(L, pCity != NULL && GET_TEAM(pkThisPlayer->getTeam()).isAtWar(pCity->getTeam()));
 	lua_setfield(L, t, "AtWar");
@@ -12172,7 +12172,7 @@ int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
 	lua_setfield(L, t, "MinorCiv");
 	int iCatchFromBuildings = 0;
 	int iGuardLevel = 0;
-	const int iCatch = pCity ? CvPlayerEspionage::LekmodGetCatchChance(pCity, iStrength, &iCatchFromBuildings, &iGuardLevel) : 0;
+	const int iCatch = pCity ? CvPlayerEspionage::GetCatchChance(pCity, iStrength, &iCatchFromBuildings, &iGuardLevel) : 0;
 	lua_pushinteger(L, iCatchFromBuildings);
 	lua_setfield(L, t, "CatchFromBuildings");
 	lua_pushinteger(L, iCatchFromBuildings / 10);
@@ -12185,14 +12185,14 @@ int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
 	lua_setfield(L, t, "Strength");
 	lua_pushinteger(L, iDefense);
 	lua_setfield(L, t, "Defense");
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 	// steals take longer with Iron Curtain, Kremlin, Great Firewall, Diplomatic Transparency
 	{
 		CvPlayerEspionage::LekmodParts aSlowerParts;
-		const int iSlower = (pCity && !bOwnCity) ? CvPlayerEspionage::LekmodGetStealSlower(pCity, &aSlowerParts) : 0;
+		const int iSlower = (pCity && !bOwnCity) ? CvPlayerEspionage::GetStealSlower(pCity, &aSlowerParts) : 0;
 		CvPlayerEspionage::LekmodParts aTurnsParts;
-		const int iExtraTurns = pCity ? CvPlayerEspionage::LekmodGetStealExtraTurns(pCity, &aTurnsParts) : 0;
-		lua_pushinteger(L, ((CvPlayerEspionage::LekmodGetStealInterval(iStrength, iDefense) + (bOwnCity ? 0 : iExtraTurns)) * (100 + iSlower) + 99) / 100);
+		const int iExtraTurns = pCity ? CvPlayerEspionage::GetStealExtraTurns(pCity, &aTurnsParts) : 0;
+		lua_pushinteger(L, ((CvPlayerEspionage::GetStealInterval(iStrength, iDefense) + (bOwnCity ? 0 : iExtraTurns)) * (100 + iSlower) + 99) / 100);
 		lua_setfield(L, t, "Turns");
 		lua_pushinteger(L, iExtraTurns);
 		lua_setfield(L, t, "ExtraTurns");
@@ -12224,7 +12224,7 @@ int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
 		lua_setfield(L, t, "SlowerParts");
 	}
 #else
-	lua_pushinteger(L, CvPlayerEspionage::LekmodGetStealInterval(iStrength, iDefense));
+	lua_pushinteger(L, CvPlayerEspionage::GetStealInterval(iStrength, iDefense));
 	lua_setfield(L, t, "Turns");
 #endif
 	lua_pushinteger(L, iChance);
@@ -12233,23 +12233,23 @@ int CvLuaPlayer::lLekmodGetSpyStealInfo(lua_State* L)
 	lua_setfield(L, t, "Catch");
 	lua_pushinteger(L, (int)pkEspionage->m_aSpyList[iSpy].m_eRank + 1);
 	lua_setfield(L, t, "Level");
-	lua_pushboolean(L, pkEspionage->m_aSpyList[iSpy].m_bLekmodFullTech);
+	lua_pushboolean(L, pkEspionage->m_aSpyList[iSpy].m_bFullTech);
 	lua_setfield(L, t, "FullTech");
-	lua_pushinteger(L, pkEspionage->m_aSpyList[iSpy].m_iLekmodTurnsInCity);
+	lua_pushinteger(L, pkEspionage->m_aSpyList[iSpy].m_iTurnsInCity);
 	lua_setfield(L, t, "TurnsInCity");
 	return 1;
 }
 //------------------------------------------------------------------------------
-// int LekmodGetDiplomatLevelIn(city): level of this player's established diplomat there (0 = none)
-int CvLuaPlayer::lLekmodGetDiplomatLevelIn(lua_State* L)
+// int GetDiplomatLevelIn(city): level of this player's established diplomat there (0 = none)
+int CvLuaPlayer::lGetDiplomatLevelIn(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	CvCity* pkCity = CvLuaCity::GetInstance(L, 2);
-	lua_pushinteger(L, pkThisPlayer->GetEspionage()->LekmodGetDiplomatLevelIn(pkCity));
+	lua_pushinteger(L, pkThisPlayer->GetEspionage()->GetDiplomatLevelIn(pkCity));
 	return 1;
 }
-// table LekmodGetCoupInfo(int iSpy): Chance, AllyInfluence, MyInfluence, MyLevel, AllyLevel (0 = none), MyValue, AllyValue, Multiplier (x100), Policy, Uncapped
-int CvLuaPlayer::lLekmodGetCoupInfo(lua_State* L)
+// table GetCoupInfo(int iSpy): Chance, AllyInfluence, MyInfluence, MyLevel, AllyLevel (0 = none), MyValue, AllyValue, Multiplier (x100), Policy, Uncapped
+int CvLuaPlayer::lGetCoupInfo(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	const int iSpy = lua_tointeger(L, 2);
@@ -12259,7 +12259,7 @@ int CvLuaPlayer::lLekmodGetCoupInfo(lua_State* L)
 	if (iSpy < 0 || iSpy >= (int)pkEspionage->m_aSpyList.size())
 		return 1;
 	const int iChance = pkEspionage->GetCoupChanceOfSuccess(iSpy);
-	const CvPlayerEspionage::LekmodCoupInfo& k = pkEspionage->m_kLekmodCoupInfo;
+	const CvPlayerEspionage::CoupInfo& k = pkEspionage->m_kCoupInfo;
 	lua_pushinteger(L, iChance);
 	lua_setfield(L, t, "Chance");
 	lua_pushinteger(L, k.iAllyInfluence);
@@ -12283,30 +12283,30 @@ int CvLuaPlayer::lLekmodGetCoupInfo(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
-int CvLuaPlayer::lLekmodGetSweepCost(lua_State* L)
+int CvLuaPlayer::lGetSweepCost(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	CvCity* pCity = pkThisPlayer->getCity(lua_tointeger(L, 2));
-	lua_pushinteger(L, pkThisPlayer->GetEspionage()->LekmodGetSweepCost(pCity));
+	lua_pushinteger(L, pkThisPlayer->GetEspionage()->GetSweepCost(pCity));
 	return 1;
 }
-int CvLuaPlayer::lLekmodCanSweep(lua_State* L)
+int CvLuaPlayer::lCanSweep(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
 	CvCity* pCity = pkThisPlayer->getCity(lua_tointeger(L, 2));
-	lua_pushboolean(L, pkThisPlayer->GetEspionage()->LekmodCanSweep(pCity));
+	lua_pushboolean(L, pkThisPlayer->GetEspionage()->CanSweep(pCity));
 	return 1;
 }
-int CvLuaPlayer::lLekmodGetSpyMaintenance(lua_State* L)
+int CvLuaPlayer::lGetSpyMaintenance(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
-	lua_pushinteger(L, pkThisPlayer->GetEspionage()->LekmodGetSpyMaintenance());
+	lua_pushinteger(L, pkThisPlayer->GetEspionage()->GetSpyMaintenance());
 	return 1;
 }
-int CvLuaPlayer::lLekmodGetDiplomatScience(lua_State* L)
+int CvLuaPlayer::lGetDiplomatScience(lua_State* L)
 {
 	CvPlayerAI* pkThisPlayer = GetInstance(L);
-	lua_pushinteger(L, pkThisPlayer->GetEspionage()->LekmodGetDiplomatScienceTimes100());
+	lua_pushinteger(L, pkThisPlayer->GetEspionage()->GetDiplomatScienceTimes100());
 	return 1;
 }
 #endif
@@ -12364,7 +12364,7 @@ int CvLuaPlayer::lGetEspionageSpies(lua_State* L)
 		case SPY_RANK_SPECIAL_AGENT:
 			lua_pushstring(L, "TXT_KEY_SPY_RANK_2");
 			break;
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		case SPY_RANK_LEVEL_4:
 			lua_pushstring(L, "TXT_KEY_SPY_RANK_3");
 			break;

@@ -232,7 +232,7 @@ function OnChat( fromPlayer, toPlayer, text, eTargetType, bSkipSound, iTurn, iTi
     
     -- LEKMOD: option "Mute the chat message sound"
     local pLekmodOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-    if ( bSkipSound ~= true and pLekmodOptions.GetValue( "LEK_MuteChatSound" ) ~= 1 ) then
+    if ( bSkipSound ~= true and pLekmodOptions.GetValue( "MuteChatSound" ) ~= 1 ) then
 	    Events.AudioPlay2DSound( "AS2D_IF_MP_CHAT_DING" );
     end 
 
@@ -705,11 +705,11 @@ end
 -- NEW: populate Emote Picker
 Controls.EmotePickerButton:RegisterCallback( Mouse.eLClick, function() Controls.EmotePicker:SetHide(not Controls.EmotePicker:IsHidden()) end );
 -- LEKMOD: only the favourites (user's list, 2026-10-08); any other icon can still be typed
-local g_LekmodEmotes = { ICON_HAPPINESS_1 = true, ICON_HAPPINESS_2 = true, ICON_HAPPINESS_3 = true, ICON_HAPPINESS_4 = true,
+local g_Emotes = { ICON_HAPPINESS_1 = true, ICON_HAPPINESS_2 = true, ICON_HAPPINESS_3 = true, ICON_HAPPINESS_4 = true,
     ICON_HAPPINESS_GLOBAL = true, ICON_SABA_PING = true, ICON_HMM = true, ICON_KEKW = true, ICON_KEK_WAIT = true, ICON_FOOD = true };
 for i in GameInfo.IconFontMapping('1 ORDER BY LENGTH(IconFontTexture), rowid') do
   -- LEKMOD (2026-10-24): plus every chat emote (the icons of the emote texture, e.g. Kappa, Pog)
-  if g_LekmodEmotes[i.IconName] or string.find(i.IconName, "G12", 1, true) or i.IconFontTexture == "ICON_EMOTE_TEXTURE_PATCH" then
+  if g_Emotes[i.IconName] or string.find(i.IconName, "G12", 1, true) or i.IconFontTexture == "ICON_EMOTE_TEXTURE_PATCH" then
     local ins = {};
     ContextPtr:BuildInstanceForControl('EmoteInstance', ins, Controls.EmoteStack);
     local emoteText = string.format('[%s]', i.IconName);

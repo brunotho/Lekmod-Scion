@@ -5,31 +5,31 @@
 -- Flow log + all channels below follow it; channels only pick topics when it is true.
 _lek_mapgen_logs = false;
 _lek_pipeline_flow_log = _lek_mapgen_logs;
--- Use 3 when testing islands on Small (LekIslandProbe budget lines need it).
+-- Use 3 when testing islands on Small (IslandProbe budget lines need it).
 _lek_mapgen_log_verbosity = 1;
 _lek_mapgen_log_channels = {
 	islands = false,
 	islands_tiles = false,
-	-- ### LekIslandMap: island type per tile, per map -> Logs/LekmapIslandMap.log.
+	-- ### IslandMap: island type per tile, per map -> Logs/LekmapIslandMap.log.
 	islandmap = true,
 	strategics = false,
 	starts = false,
 	mapgen = false,
 	pangaea = false,
 	bench = false,
-	-- ### LekLandStats (+ LekInlandSea* on Fractal Pangaea) -> Logs/LekmapLandStats.log (+ flow log).
+	-- ### LandStats (+ LekInlandSea* on Fractal Pangaea) -> Logs/LekmapLandStats.log (+ flow log).
 	landstats = true,
 	other = false,
 };
 
 include("Lekmap_PipelineFlowLog");
 _lek_pangaea_land_shape = "fractal_pangaea";
-LekPipelineFlowReset("leaf_FractalPangaea");
-LekPipelineFlow("leaf_after_shape_set");
+PipelineFlowReset("leaf_FractalPangaea");
+PipelineFlow("leaf_after_shape_set");
 
-LekPipelineFlow("leaf_before_pipeline_include");
+PipelineFlow("leaf_before_pipeline_include");
 include("Lekmap_PangaeaPipeline");
-LekPipelineFlow("leaf_after_pipeline_include");
+PipelineFlow("leaf_after_pipeline_include");
 
 -- Starting Locations menu removed: always Geometric Balance (legacy index 13 = 2).
 -- Legacy placement code stays (Equator Ring uses it; Geometric Balance falls back to it).
@@ -39,7 +39,7 @@ _lek_map_visible_option_defaults = { [17] = 1 };
 _lek_map_hidden_option_defaults[13] = 2;
 
 function GetMapScriptInfo()
-	LekPipelineFlow("GetMapScriptInfo_call");
+	PipelineFlow("GetMapScriptInfo_call");
 	local world_age, temperature, rainfall, sea_level, resources = GetCoreMapOptions()
 	return {
 		Name = "[COLOR_HIGHLIGHT_TEXT]Scion Pangaea[ENDCOLOR]",

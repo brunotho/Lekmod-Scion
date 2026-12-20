@@ -22,16 +22,16 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 	CvPlayerAI& kPlayer = GET_PLAYER(pUnit->getOwner());
 	CvPlayerTraits* pTraits = kPlayer.GetPlayerTraits();
 	bool bFasterAlongRiver = pTraits->IsFasterAlongRiver();
-#ifdef LEKMOD_SPECS_2026_12_12
+#ifdef SPECS_2026_12_12
 	// Songhai (patch 3): crossing a river no longer ends movement, but moving between river tiles costs the normal terrain cost
 	// (was 1); before patch 3 the v35.4 rule stays
-	const bool bRiverTilesCostOne = bFasterAlongRiver && LekmodPatchLevel() < 3;
+	const bool bRiverTilesCostOne = bFasterAlongRiver && PatchLevel() < 3;
 #else
 	const bool bRiverTilesCostOne = bFasterAlongRiver;
 #endif
 	bool bFasterInHills = pTraits->IsFasterInHills();
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	if (bFasterInHills && pUnit->IsCombatUnit() && pTraits->IsLekmodFasterInHillsCiviliansOnly())
+#ifdef CIV_TRAIT_FLAGS
+	if (bFasterInHills && pUnit->IsCombatUnit() && pTraits->IsFasterInHillsCiviliansOnly())
 		bFasterInHills = false;
 #endif
 	bool bIgnoreTerrainCost = pUnit->ignoreTerrainCost();
@@ -102,11 +102,11 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 		{
 			iRegularCost = iRegularCost * (100 - pUnit->getHillsMovementDiscountPercent()) / 100;
 		}
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
+#ifdef CIV_PROMOTION_EFFECTS_J
 		// Comanche Riders (flat land), Tunisian Privateer (Coast)
-		const int iLekmodMoveCostMod = pUnit->GetLekmodMoveCostMod(pToPlot);
-		if (iLekmodMoveCostMod != 0)
-			iRegularCost = std::max(1, iRegularCost * (100 + iLekmodMoveCostMod) / 100);
+		const int iMoveCostMod = pUnit->GetMoveCostMod(pToPlot);
+		if (iMoveCostMod != 0)
+			iRegularCost = std::max(1, iRegularCost * (100 + iMoveCostMod) / 100);
 #endif
 	}
 
@@ -161,8 +161,8 @@ void CvUnitMovement::GetCostsForMove(const CvUnit* pUnit, const CvPlot* pFromPlo
 
 	if(pUnit->getDomainType() == DOMAIN_SEA && pToPlot->IsAllowsSailLand())
 	{ // from Izy
-#ifdef LEKMOD_CANAL_PROJECT
-			iRegularCost = iMoveDenominator * LEKMOD_CANAL_NAVAL_MOVE_COST;
+#ifdef CANAL_PROJECT
+			iRegularCost = iMoveDenominator * CANAL_NAVAL_MOVE_COST;
 #else
 			iRegularCost = iMoveDenominator*3;
 #endif
@@ -498,11 +498,11 @@ bool CvUnitMovement::IsSlowedByZOC(const CvUnit* pUnit, const CvPlot* pFromPlot,
 						}
 					}
 				}
-#ifdef LEKMOD_CITADEL_NAVAL_ZOC
+#ifdef CITADEL_NAVAL_ZOC
 				// An enemy Citadel (improvement that damages adjacent enemies) exerts ZoC on naval units, like a city
 				if (unit_domain_type == DOMAIN_SEA && pAdjPlot->getImprovementType() != NO_IMPROVEMENT && !pAdjPlot->IsImprovementPillaged()
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-					&& LekmodPatchLevel() >= 3 // a patch 3 rule (Great General and Citadel)
+#ifdef PATCH_LEVEL_SWITCH
+					&& PatchLevel() >= 3 // a patch 3 rule (Great General and Citadel)
 #endif
 					&& (pAdjPlot->isRevealed(pUnit->getTeam()) || pUnit->plot() == pFromPlot))
 				{
@@ -562,11 +562,11 @@ bool CvUnitMovement::IsSlowedByZOC(const CvUnit* pUnit, const CvPlot* pFromPlot,
 						if(loop_unit_domain_type != unit_domain_type)
 						{
 							// this is valid
-#ifdef LEKMOD_NO_NAVAL_ZOC_VS_LAND
+#ifdef NO_NAVAL_ZOC_VS_LAND
 							// Ships only exert ZoC on land units that move on open water (embarked); never on land or walk-water
 							if(loop_unit_domain_type == DOMAIN_SEA && unit_domain_type && ((pToPlot->isWater() && !pToPlot->IsAllowsWalkWater())
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-								|| LekmodPatchLevel() < 2 // a patch 2 rule: before it, ships exert ZoC on land units everywhere (v35.4)
+#ifdef PATCH_LEVEL_SWITCH
+								|| PatchLevel() < 2 // a patch 2 rule: before it, ships exert ZoC on land units everywhere (v35.4)
 #endif
 								))
 #else
@@ -586,9 +586,9 @@ bool CvUnitMovement::IsSlowedByZOC(const CvUnit* pUnit, const CvPlot* pFromPlot,
 						{
 							continue;
 						}
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 						// Expanded ZOC: any move away from a tile next to this unit ends the move (an attack is not a move)
-						if(!bIsVisibleEnemyUnit && pLoopUnit->IsLekmodExpandedZOC())
+						if(!bIsVisibleEnemyUnit && pLoopUnit->IsExpandedZOC())
 						{
 							return true;
 						}

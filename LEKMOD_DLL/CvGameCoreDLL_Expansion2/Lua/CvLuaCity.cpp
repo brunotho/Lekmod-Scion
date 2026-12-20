@@ -370,7 +370,7 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBaseYieldRate);
 
 	Method(GetBaseYieldRateFromGreatWorks);
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 	Method(GetBaseYieldRateFromGreatWorksTimes100);
 #endif
 
@@ -392,14 +392,14 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetBaseYieldRateFromTraits);
 	Method(GetBaseYieldRateFromLeagues);
 	Method(GetBaseYieldRateFromPolicies);
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 	Method(GetYieldFromMinorCivsTimes100);
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 	Method(LekmodGetTimedBuildingTurns);
 #endif
-#ifdef LEKMOD_LIBERATE_THREAT_RANGE
-	Method(LekmodIsUnderThreat);
+#ifdef LIBERATE_THREAT_RANGE
+	Method(IsUnderThreat);
 #endif
 	Method(ChangeBaseYieldRateFromPolicies);
 	Method(GetBaseYieldRateFromThemedBuildings);
@@ -412,8 +412,8 @@ void CvLuaCity::PushMethods(lua_State* L, int t)
 	Method(GetYieldPerPopTimes100);
 
 	Method(GetBaseYieldRateModifier);
-#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
-	Method(LekmodGetBuildingYieldTimes100);
+#ifdef BUILDING_YIELD_DISPLAY
+	Method(GetBuildingYieldTimes100);
 #endif
 	Method(GetYieldRate);
 	Method(GetYieldRateTimes100);
@@ -3061,7 +3061,7 @@ int CvLuaCity::lGetBaseYieldRateFromGreatWorks(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetBaseYieldRateFromGreatWorks);
 }
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 //------------------------------------------------------------------------------
 int CvLuaCity::lGetBaseYieldRateFromGreatWorksTimes100(lua_State* L)
 {
@@ -3124,11 +3124,11 @@ int CvLuaCity::lChangeBaseYieldRateFromReligion(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaCity::lGetBaseYieldRateFromTraits(lua_State* L)
 {
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// includes Spain's expansion/capital Production so the tooltip lines add up
 	CvCity* pkCity = GetInstance(L);
 	const YieldTypes eYield = (YieldTypes)lua_tointeger(L, 2);
-	const int iResult = pkCity->GetBaseYieldRateFromTraits(eYield) + pkCity->GetLekmodTraitYieldDelta(eYield, pkCity->GetLekmodBaseYieldBeforeTraitDelta(eYield));
+	const int iResult = pkCity->GetBaseYieldRateFromTraits(eYield) + pkCity->GetTraitYieldDelta(eYield, pkCity->GetBaseYieldBeforeTraitDelta(eYield));
 	lua_pushinteger(L, iResult);
 	return 1;
 #else
@@ -3145,14 +3145,14 @@ int CvLuaCity::lGetBaseYieldRateFromPolicies(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetBaseYieldRateFromPolicies);
 }
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 //int GetYieldFromMinorCivsTimes100(YieldTypes eIndex);
 int CvLuaCity::lGetYieldFromMinorCivsTimes100(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvCity::GetYieldFromMinorCivsTimes100);
 }
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 //------------------------------------------------------------------------------
 int CvLuaCity::lLekmodGetTimedBuildingTurns(lua_State* L)
 {
@@ -3162,11 +3162,11 @@ int CvLuaCity::lLekmodGetTimedBuildingTurns(lua_State* L)
 	return 1;
 }
 #endif
-#ifdef LEKMOD_LIBERATE_THREAT_RANGE
-int CvLuaCity::lLekmodIsUnderThreat(lua_State* L)
+#ifdef LIBERATE_THREAT_RANGE
+int CvLuaCity::lIsUnderThreat(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
-	lua_pushboolean(L, pkCity->LekmodIsUnderThreat());
+	lua_pushboolean(L, pkCity->IsUnderThreat());
 	return 1;
 }
 #endif
@@ -3216,15 +3216,15 @@ int CvLuaCity::lGetYieldPerPopTimes100(lua_State* L)
 
 //------------------------------------------------------------------------------
 //int getBaseYieldRateModifier(YieldTypes eIndex, int iExtra = 0);
-#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+#ifdef BUILDING_YIELD_DISPLAY
 //------------------------------------------------------------------------------
-// int city:LekmodGetBuildingYieldTimes100(BuildingTypes, YieldTypes): what the building adds to the city's yield
-int CvLuaCity::lLekmodGetBuildingYieldTimes100(lua_State* L)
+// int city:GetBuildingYieldTimes100(BuildingTypes, YieldTypes): what the building adds to the city's yield
+int CvLuaCity::lGetBuildingYieldTimes100(lua_State* L)
 {
 	CvCity* pkCity = GetInstance(L);
 	const BuildingTypes eBuilding = (BuildingTypes)lua_tointeger(L, 2);
 	const YieldTypes eYield = (YieldTypes)lua_tointeger(L, 3);
-	lua_pushinteger(L, pkCity->LekmodGetBuildingYieldTimes100(eBuilding, eYield));
+	lua_pushinteger(L, pkCity->GetBuildingYieldTimes100(eBuilding, eYield));
 	return 1;
 }
 #endif
@@ -4283,8 +4283,8 @@ int CvLuaCity::lGetSpecialistYield(lua_State* L)
 
 	const PlayerTypes ePlayer = pkCity->getOwner();
 
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	const int iValue = GET_PLAYER(ePlayer).specialistYield(eSpecialist, eYield) + pkCity->GetLekmodLocalSpecialistYield(eSpecialist, eYield);
+#ifdef CITY_TIMED_BUILDINGS
+	const int iValue = GET_PLAYER(ePlayer).specialistYield(eSpecialist, eYield) + pkCity->GetLocalSpecialistYield(eSpecialist, eYield);
 #else
 	const int iValue = GET_PLAYER(ePlayer).specialistYield(eSpecialist, eYield);
 #endif

@@ -188,8 +188,8 @@ function GetCityStateStatusText(iMajor, iMinor)
 		strStatusText = Locale.ConvertTextKey("TXT_KEY_PERMANENT_WAR");
 		strStatusText = "[COLOR_NEGATIVE_TEXT]" .. strStatusText .. "[ENDCOLOR]";
 		
-	elseif (IsCityStateNemesis(iMajor, iMinor)) then		-- Nemesis: never makes peace (LEKMOD_CS_WAR_DECLARATION_PENALTIES)
-		strStatusText = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_NEMESIS");
+	elseif (IsCityStateNemesis(iMajor, iMinor)) then		-- Nemesis: never makes peace (CS_WAR_DECLARATION_PENALTIES)
+		strStatusText = Locale.ConvertTextKey("TXT_KEY_CS_NEMESIS");
 		strStatusText = "[COLOR_NEGATIVE_TEXT]" .. strStatusText .. "[ENDCOLOR]";
 
 	elseif (pMinor:IsPeaceBlocked(iActiveTeam)) then		-- Peace blocked by being at war with ally
@@ -224,20 +224,20 @@ function GetCityStateStatusText(iMajor, iMinor)
 	return strStatusText;
 end
 
--- Lekmod (user, 2026-12-07): how the per-turn Influence rate comes together, one line per part (DLL LEKMOD_CS_INFLUENCE_BREAKDOWN)
-local function LekmodSignedNumber(fValue)
+-- Lekmod (user, 2026-12-07): how the per-turn Influence rate comes together, one line per part (DLL CS_INFLUENCE_BREAKDOWN)
+local function SignedNumber(fValue)
 	local sText = string.format("%.2f", math.abs(fValue)):gsub("0+$", ""):gsub("%.$", "");
 	return ((fValue < 0) and "-" or "+") .. sText;
 end
-function LekmodInfluenceRateBreakdown(iMajor, pMinor)
-	if (pMinor == nil or pMinor.LekmodGetInfluenceRateParts == nil) then
+function InfluenceRateBreakdown(iMajor, pMinor)
+	if (pMinor == nil or pMinor.GetInfluenceRateParts == nil) then
 		return "";
 	end
-	local tParts = pMinor:LekmodGetInfluenceRateParts(iMajor);
+	local tParts = pMinor:GetInfluenceRateParts(iMajor);
 	if (tParts == nil or #tParts == 0) then
 		return "";
 	end
-	-- kinds as in CvMinorCivAI::LekmodInfluencePart
+	-- kinds as in CvMinorCivAI::InfluencePart
 	local tModKeys = { [1] = "POLICIES", [2] = "TRAIT", [3] = "RELIGION", [4] = "BELIEF", [5] = "ALIENATED", [6] = "DIPLOMAT", [7] = "PLEDGE" };
 	local tShiftKeys = { [8] = "DIPLOMAT", [9] = "SPIES", [10] = "TRADE", [11] = "AFRAID" };
 	local iSpeed = 100;
@@ -249,19 +249,19 @@ function LekmodInfluenceRateBreakdown(iMajor, pMinor)
 			bDecay = tPart.Value < 0;
 		end
 	end
-	local sWord = Locale.ConvertTextKey(bDecay and "TXT_KEY_LEKMOD_CS_RATE_DECAY" or "TXT_KEY_LEKMOD_CS_RATE_RECOVERY");
+	local sWord = Locale.ConvertTextKey(bDecay and "TXT_KEY_CS_RATE_DECAY" or "TXT_KEY_CS_RATE_RECOVERY");
 	local tLines = {};
 	for _, tPart in ipairs(tParts) do
 		local iKind, iValue, iExtra = tPart.Kind, tPart.Value, tPart.Extra;
 		local sLine = nil;
 		if (iKind == 0) then
-			sLine = Locale.ConvertTextKey(bDecay and "TXT_KEY_LEKMOD_CS_RATE_BASE_DECAY" or "TXT_KEY_LEKMOD_CS_RATE_BASE_RECOVERY", LekmodSignedNumber(iValue * iSpeed / 10000));
+			sLine = Locale.ConvertTextKey(bDecay and "TXT_KEY_CS_RATE_BASE_DECAY" or "TXT_KEY_CS_RATE_BASE_RECOVERY", SignedNumber(iValue * iSpeed / 10000));
 		elseif (tModKeys[iKind] ~= nil) then
-			sLine = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_MOD_" .. tModKeys[iKind], ((iValue > 0) and "+" or "") .. iValue, sWord, iExtra);
+			sLine = Locale.ConvertTextKey("TXT_KEY_CS_RATE_MOD_" .. tModKeys[iKind], ((iValue > 0) and "+" or "") .. iValue, sWord, iExtra);
 		elseif (tShiftKeys[iKind] ~= nil) then
-			sLine = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_SHIFT_" .. tShiftKeys[iKind], LekmodSignedNumber(iValue * iSpeed / 10000), iExtra);
+			sLine = Locale.ConvertTextKey("TXT_KEY_CS_RATE_SHIFT_" .. tShiftKeys[iKind], SignedNumber(iValue * iSpeed / 10000), iExtra);
 		elseif (iKind == 13) then
-			sLine = Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_QUESTS", LekmodSignedNumber(iValue / 100));
+			sLine = Locale.ConvertTextKey("TXT_KEY_CS_RATE_QUESTS", SignedNumber(iValue / 100));
 		end
 		if (sLine ~= nil) then
 			table.insert(tLines, "[ICON_BULLET]" .. sLine);
@@ -270,7 +270,7 @@ function LekmodInfluenceRateBreakdown(iMajor, pMinor)
 	if (#tLines == 0) then
 		return "";
 	end
-	return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_RATE_HEADER") .. "[NEWLINE]" .. table.concat(tLines, "[NEWLINE]");
+	return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_CS_RATE_HEADER") .. "[NEWLINE]" .. table.concat(tLines, "[NEWLINE]");
 end
 
 function GetCityStateStatusToolTip(iMajor, iMinor, bFullInfo)
@@ -321,7 +321,7 @@ function GetCityStateStatusToolTip(iMajor, iMinor, bFullInfo)
 										    
 		strStatusTT = strStatusTT .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_PERMANENT_WAR_CSTATE_TT", strShortDescKey);
 		
-	elseif (IsCityStateNemesis(iMajor, iMinor)) then		-- Nemesis: never makes peace (LEKMOD_CS_WAR_DECLARATION_PENALTIES)
+	elseif (IsCityStateNemesis(iMajor, iMinor)) then		-- Nemesis: never makes peace (CS_WAR_DECLARATION_PENALTIES)
 		strStatusTT = Locale.ConvertTextKey("TXT_KEY_DIPLO_STATUS_TT", Locale.ConvertTextKey(strShortDescKey), Locale.ConvertTextKey("TXT_KEY_ANGRY"),
 										    iInfluence, GameDefines["MINOR_FRIENDSHIP_AT_WAR"]);
 
@@ -381,10 +381,10 @@ function GetCityStateStatusToolTip(iMajor, iMinor, bFullInfo)
 	if (iInfluence ~= iInfluenceAnchor) then
 		strStatusTT = strStatusTT .. "[NEWLINE][NEWLINE]";
 		strStatusTT = strStatusTT .. Locale.ConvertTextKey("TXT_KEY_CSTATE_INFLUENCE_RATE", iInfluenceChangeThisTurn, iInfluenceAnchor);
-		strStatusTT = strStatusTT .. LekmodInfluenceRateBreakdown(iMajor, pMinor);
+		strStatusTT = strStatusTT .. InfluenceRateBreakdown(iMajor, pMinor);
 	end
 
-	-- War declaration penalties (LEKMOD_CS_WAR_DECLARATION_PENALTIES)
+	-- War declaration penalties (CS_WAR_DECLARATION_PENALTIES)
 	local strWarPenaltyTT = GetCityStateWarPenaltyToolTip(iMajor, iMinor);
 	if (strWarPenaltyTT ~= nil) then
 		strStatusTT = strStatusTT .. "[NEWLINE][NEWLINE]" .. strWarPenaltyTT;
@@ -479,8 +479,8 @@ function GetCityStateStatusToolTip(iMajor, iMinor, bFullInfo)
 	end
 
 	-- LEKMOD: capturing a cultural city-state from the Medieval Era on gives a great work
-	if (pMinor ~= nil and pMinor:GetMinorCivTrait() == MinorCivTraitTypes.MINOR_CIV_TRAIT_CULTURED and (pMinor.LekmodGetGreatWorkBuyState == nil or pMinor:LekmodGetGreatWorkBuyState(Game.GetActivePlayer()) ~= 4)) then
-		strStatusTT = strStatusTT.. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_CULTURED_CAPTURE_GREAT_WORK");
+	if (pMinor ~= nil and pMinor:GetMinorCivTrait() == MinorCivTraitTypes.MINOR_CIV_TRAIT_CULTURED and (pMinor.GetGreatWorkBuyState == nil or pMinor:GetGreatWorkBuyState(Game.GetActivePlayer()) ~= 4)) then
+		strStatusTT = strStatusTT.. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_CS_CULTURED_CAPTURE_GREAT_WORK");
 	end
 
 	return strStatusTT;
@@ -663,16 +663,16 @@ function GetGreatPersonQuestIconText(iUnitType)
 end
 
 -- Lekmod: per-turn Influence from a completed trade route (slot 0) or resource (slot 1) quest, one line each
-function LekmodQuestOverTimeLines(iMajor, pMinor)
+function QuestOverTimeLines(iMajor, pMinor)
 	local tLines = {};
-	if (pMinor == nil or pMinor.LekmodGetQuestOverTime == nil) then
+	if (pMinor == nil or pMinor.GetQuestOverTime == nil) then
 		return tLines;
 	end
-	local iPerTurn = 2; -- LEKMOD_CS_QUEST_OVER_TIME_PER_TURN (DLL define)
+	local iPerTurn = 2; -- CS_QUEST_OVER_TIME_PER_TURN (DLL define)
 	for iSlot = 0, 1 do
-		local iTurns, bPaying = pMinor:LekmodGetQuestOverTime(iMajor, iSlot);
+		local iTurns, bPaying = pMinor:GetQuestOverTime(iMajor, iSlot);
 		if (iTurns ~= nil and iTurns > 0) then
-			local sKey = (iSlot == 0) and "TXT_KEY_LEKMOD_CS_QUEST_OVER_TIME_ROUTE" or "TXT_KEY_LEKMOD_CS_QUEST_OVER_TIME_RESOURCE";
+			local sKey = (iSlot == 0) and "TXT_KEY_CS_QUEST_OVER_TIME_ROUTE" or "TXT_KEY_CS_QUEST_OVER_TIME_RESOURCE";
 			if (not bPaying) then
 				sKey = sKey .. "_ENDS";
 			end
@@ -769,8 +769,8 @@ function GetActiveQuestToolTip(iMajor, iMinor)
 		end
 	end
 
-	-- Completed trade route / resource quests that still pay Influence per turn (LEKMOD_CS_QUESTS_OVER_TIME)
-	for _, sLine in ipairs(LekmodQuestOverTimeLines(iMajor, pMinor)) do
+	-- Completed trade route / resource quests that still pay Influence per turn (CS_QUESTS_OVER_TIME)
+	for _, sLine in ipairs(QuestOverTimeLines(iMajor, pMinor)) do
 		iNumQuests = iNumQuests + 1;
 		if (sToolTipText ~= "") then
 			sToolTipText = sToolTipText .. "[NEWLINE]";
@@ -835,8 +835,8 @@ function GetCityStateTraitToolTip(iMinor)
 		local iTrait = pMinor:GetMinorCivTrait();
 		if (iTrait == MinorCivTraitTypes.MINOR_CIV_TRAIT_CULTURED) then
 			strTraitTT = Locale.ConvertTextKey("TXT_KEY_CITY_STATE_CULTURED_TT");
-			if (pMinor.LekmodGetGreatWorkBuyState == nil or pMinor:LekmodGetGreatWorkBuyState(Game.GetActivePlayer()) ~= 4) then
-				strTraitTT = strTraitTT .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_CS_CULTURED_CAPTURE_GREAT_WORK");
+			if (pMinor.GetGreatWorkBuyState == nil or pMinor:GetGreatWorkBuyState(Game.GetActivePlayer()) ~= 4) then
+				strTraitTT = strTraitTT .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_CS_CULTURED_CAPTURE_GREAT_WORK");
 			end
 		elseif (iTrait == MinorCivTraitTypes.MINOR_CIV_TRAIT_MILITARISTIC) then
 			strTraitTT = Locale.ConvertTextKey("TXT_KEY_CITY_STATE_MILITARISTIC_NO_UU_TT");
@@ -874,6 +874,6 @@ function GetCityStateTraitToolTip(iMinor)
 	return strTraitTT;
 end
 
--- LEKMOD_CS_WAR_DECLARATION_PENALTIES: IsCityStateNemesis, GetCityStateNemesisToolTip, GetCityStateWarPenaltyToolTip and
+-- CS_WAR_DECLARATION_PENALTIES: IsCityStateNemesis, GetCityStateNemesisToolTip, GetCityStateWarPenaltyToolTip and
 -- GetCityStateWarPreviewToolTip live in Lua/LekmodCityStateHelper.lua (also used with EUI's version of this file)
 

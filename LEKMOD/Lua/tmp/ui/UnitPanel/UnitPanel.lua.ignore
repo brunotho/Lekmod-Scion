@@ -94,12 +94,12 @@ Controls.SecondaryButton:RegisterCallback( Mouse.eLClick, OnSecondaryButton );
 
 
 -- LEKMOD: whether a promotion survives upgrading the unit
-function LekmodPromotionUpgradeText( promotion )
+function PromotionUpgradeText( promotion )
 	if promotion == nil then return "" end
 	if promotion.LostWithUpgrade then
-		return "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PROMOTION_LOST_ON_UPGRADE" )
+		return "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_PROMOTION_LOST_ON_UPGRADE" )
 	end
-	return "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PROMOTION_KEPT_ON_UPGRADE" )
+	return "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_PROMOTION_KEPT_ON_UPGRADE" )
 end
 
 local GetActionIconIndexAndAtlas = {
@@ -157,15 +157,15 @@ end
 -- LEKMOD: action order for the panel. Promotions go last, sorted so that lines available early (Drill, Shock...)
 -- sit on the left and later ones further right; all tiers of a line share their line's place. This keeps the
 -- numbers of the keyless promotions (1-9) as stable as possible while a unit levels up.
-local g_LekmodActionOrder = nil;
-local function LekmodPromotionLine( promoType )
+local g_ActionOrder = nil;
+local function PromotionLine( promoType )
 	local line = string.gsub( promoType, "_%d+$", "" );
 	line = string.gsub( line, "_[IV]+$", "" );
 	return line;
 end
-function LekmodGetActionOrder()
-	if g_LekmodActionOrder ~= nil then
-		return g_LekmodActionOrder;
+function GetActionOrder()
+	if g_ActionOrder ~= nil then
+		return g_ActionOrder;
 	end
 	local prereqs = {};
 	pcall( function()
@@ -194,7 +194,7 @@ function LekmodGetActionOrder()
 	end
 	local lineDepth, lineID = {}, {};
 	for promo in GameInfo.UnitPromotions() do
-		local line = LekmodPromotionLine( promo.Type );
+		local line = PromotionLine( promo.Type );
 		local d = Depth( promo.Type );
 		if lineDepth[line] == nil or d < lineDepth[line] then lineDepth[line] = d; end
 		if lineID[line] == nil or promo.ID < lineID[line] then lineID[line] = promo.ID; end
@@ -204,7 +204,7 @@ function LekmodGetActionOrder()
 		local action = GameInfoActions[iAction];
 		if action ~= nil and action.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION and GameInfo.UnitPromotions[action.Type] ~= nil then
 			local promo = GameInfo.UnitPromotions[action.Type];
-			local line = LekmodPromotionLine( promo.Type );
+			local line = PromotionLine( promo.Type );
 			local d = lineDepth[line] or 0;
 			if promo.Type == "PROMOTION_INSTA_HEAL" then
 				d = 1000; -- only shows while the unit is damaged: last, so it doesn't push the others around
@@ -222,21 +222,21 @@ function LekmodGetActionOrder()
 	for _, p in ipairs( promos ) do
 		table.insert( order, p.iAction );
 	end
-	g_LekmodActionOrder = order;
+	g_ActionOrder = order;
 	return order;
 end
 
 -- LEKMOD: an action's hotkey as shown next to its button: modifiers ("Alt", "Shift+Alt") and the key, long key names shortened
-local g_LekmodShortKeyNames = { SPACE = "Space", SPACEBAR = "Space", ["SPACE BAR"] = "Space", BACKSPACE = "Bksp", DELETE = "Del", INSERT = "Ins", RETURN = "Ent", ENTER = "Ent", ESCAPE = "Esc", TAB = "Tab", HOME = "Home", END = "End" };
-local g_LekmodModifierNames = { alt = "Alt", shift = "Shift", ctrl = "Ctrl", control = "Ctrl" };
-function LekmodShortHotKey( strHotKey )
+local g_ShortKeyNames = { SPACE = "Space", SPACEBAR = "Space", ["SPACE BAR"] = "Space", BACKSPACE = "Bksp", DELETE = "Del", INSERT = "Ins", RETURN = "Ent", ENTER = "Ent", ESCAPE = "Esc", TAB = "Tab", HOME = "Home", END = "End" };
+local g_ModifierNames = { alt = "Alt", shift = "Shift", ctrl = "Ctrl", control = "Ctrl" };
+function ShortHotKey( strHotKey )
 	if strHotKey == nil or strHotKey == "" then
 		return "", "";
 	end
 	local mods = {};
 	local words = {};
 	for token in string.gmatch( tostring( strHotKey ), "[^%+%s%-]+" ) do
-		local mod = g_LekmodModifierNames[string.lower( token )];
+		local mod = g_ModifierNames[string.lower( token )];
 		if mod ~= nil then
 			table.insert( mods, mod );
 		elseif string.lower( token ) ~= "key" then
@@ -249,13 +249,13 @@ function LekmodShortHotKey( strHotKey )
 		key = "-";
 	end
 	key = string.gsub( key, "^KB_", "" );
-	key = g_LekmodShortKeyNames[string.upper( key )] or key;
+	key = g_ShortKeyNames[string.upper( key )] or key;
 	return table.concat( mods, "+" ), key;
 end
 
 -- LEKMOD: the key an action is shown with: its own hotkey, for promotions the promotion's key as a fallback
-function LekmodActionKey( action )
-	local strMods, strKey = LekmodShortHotKey( action.HotKey );
+function ActionKey( action )
+	local strMods, strKey = ShortHotKey( action.HotKey );
 	if strKey ~= "" and strMods == "" then
 		local mods = {};
 		if action.CtrlDown then table.insert( mods, "Ctrl" ); end
@@ -274,16 +274,16 @@ function LekmodActionKey( action )
 end
 
 -- LEKMOD: keys that two or more of the unit's visible actions share (e.g. Citadel and Holy Site both "D");
--- those builds and promotions show a number 1-9 instead, which picks them (LekmodPromoNumberInput).
+-- those builds and promotions show a number 1-9 instead, which picks them (PromoNumberInput).
 -- Only actions the unit can do right now count: greyed-out builds share keys all the time (Pasture and
 -- Plantation are both P), and the key already picks the one that is possible.
-function LekmodConflictingKeys( order, bUnitHasMovesLeft )
+function ConflictingKeys( order, bUnitHasMovesLeft )
 	local count = {};
 	for _, iAction in ipairs( order ) do
 		local action = GameInfoActions[iAction];
 		local bShown = bUnitHasMovesLeft or action.Type == "COMMAND_CANCEL" or action.Type == "COMMAND_STOP_AUTOMATION" or action.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION;
 		if bShown and action.Visible and Game.CanHandleAction( iAction ) then
-			local strMods, strKey = LekmodActionKey( action );
+			local strMods, strKey = ActionKey( action );
 			if strKey ~= "" then
 				local combo = strMods .. "|" .. string.upper( strKey );
 				count[combo] = (count[combo] or 0) + 1;
@@ -298,11 +298,11 @@ function LekmodConflictingKeys( order, bUnitHasMovesLeft )
 end
 
 -- LEKMOD: the label for a build or promotion; a conflicting or missing key becomes the next number 1-9
-function LekmodNumberedKey( iAction, strMods, strKey, conflicts, bAllowMissing )
+function NumberedKey( iAction, strMods, strKey, conflicts, bAllowMissing )
 	local bConflict = strKey ~= "" and conflicts[strMods .. "|" .. string.upper( strKey )];
-	if (bConflict or (strKey == "" and bAllowMissing)) and #g_LekmodPromoNumberActions < 9 then
-		table.insert( g_LekmodPromoNumberActions, iAction );
-		return "", tostring( #g_LekmodPromoNumberActions );
+	if (bConflict or (strKey == "" and bAllowMissing)) and #g_PromoNumberActions < 9 then
+		table.insert( g_PromoNumberActions, iAction );
+		return "", tostring( #g_PromoNumberActions );
 	end
 	return strMods, strKey;
 end
@@ -310,87 +310,87 @@ end
 -- LEKMOD (2026-11-05): the game's own hotkeys go by the key's place on a US keyboard, not by the letter printed on it.
 -- With a German (QWERTZ) or French (AZERTY) keyboard (Options > Lek Options > Keyboard) the labels show the letter
 -- printed on the key that works.
-local g_LekmodLayoutKeys = {
+local g_LayoutKeys = {
 	[1] = { Y = "Z", Z = "Y" },                                -- QWERTZ
 	[2] = { A = "Q", Q = "A", W = "Z", Z = "W", M = "," },     -- AZERTY
 };
-function LekmodLayoutKey( key )
+function LayoutKey( key )
 	if key == nil or g_LekmodOptions == nil then
 		return key;
 	end
-	local map = g_LekmodLayoutKeys[tonumber( g_LekmodOptions.GetValue( "LEK_KeyboardLayout" ) ) or 0];
+	local map = g_LayoutKeys[tonumber( g_LekmodOptions.GetValue( "KeyboardLayout" ) ) or 0];
 	if map == nil then
 		return key;
 	end
 	return map[string.upper( tostring( key ) )] or key;
 end
 
-function LekmodSetHotKeyLabel( instance, strMods, strKey )
-	if instance.LekmodHotKeyLabel ~= nil then
-		instance.LekmodHotKeyLabel:SetText( LekmodLayoutKey( strKey ) );
+function SetHotKeyLabel( instance, strMods, strKey )
+	if instance.HotKeyLabel ~= nil then
+		instance.HotKeyLabel:SetText( LayoutKey( strKey ) );
 	end
-	if instance.LekmodHotKeyModLabel ~= nil then
-		instance.LekmodHotKeyModLabel:SetText( strMods );
+	if instance.HotKeyModLabel ~= nil then
+		instance.HotKeyModLabel:SetText( strMods );
 	end
 end
 
 -- LEKMOD (New Specs 12, 2026-11-18): a Great General's Citadel can't be built in the last 30 seconds of a timed turn
 -- outside your own territory, nor in the last 15 seconds inside it. The DLL enforces it (CvGame::canHandleAction, so
 -- buttons, clicks and hotkeys in every UI); this only refreshes the button when the lock starts and adds the tooltip line.
-LEKMOD_CITADEL_LOCK_FOREIGN = 30;
-LEKMOD_CITADEL_LOCK_OWN = 15;
-local g_LekmodCitadelBuild = GameInfoTypes.BUILD_CITADEL;
-local g_LekmodCitadelAction = nil;
-local g_LekmodCitadelCanDo = nil;
+CITADEL_LOCK_FOREIGN = 30;
+CITADEL_LOCK_OWN = 15;
+local g_CitadelBuild = GameInfoTypes.BUILD_CITADEL;
+local g_CitadelAction = nil;
+local g_CitadelCanDo = nil;
 for iAction, action in pairs( GameInfoActions ) do
-	if action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD and action.MissionData == g_LekmodCitadelBuild then
-		g_LekmodCitadelAction = iAction;
+	if action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD and action.MissionData == g_CitadelBuild then
+		g_CitadelAction = iAction;
 	end
 end
 
-function LekmodIsCitadelAction( iAction )
-	return iAction ~= nil and iAction == g_LekmodCitadelAction;
+function IsCitadelAction( iAction )
+	return iAction ~= nil and iAction == g_CitadelAction;
 end
 
 Events.EndTurnTimerUpdate.Add( function( fPercentComplete )
 	local unit = UI.GetHeadSelectedUnit();
-	if unit == nil or g_LekmodCitadelAction == nil or not Game.CanHandleAction( g_LekmodCitadelAction, 0, 1 ) then
-		g_LekmodCitadelCanDo = nil;
+	if unit == nil or g_CitadelAction == nil or not Game.CanHandleAction( g_CitadelAction, 0, 1 ) then
+		g_CitadelCanDo = nil;
 		return;
 	end
-	local bCanDo = Game.CanHandleAction( g_LekmodCitadelAction );
-	if bCanDo ~= g_LekmodCitadelCanDo then
-		g_LekmodCitadelCanDo = bCanDo;
+	local bCanDo = Game.CanHandleAction( g_CitadelAction );
+	if bCanDo ~= g_CitadelCanDo then
+		g_CitadelCanDo = bCanDo;
 		UpdateUnitActions( unit );
 	end
 end );
 
 -- LEKMOD: worker builds and promotions sit in fixed columns (icons line up); a button whose hotkey label needs more
 -- room than its column takes two or more columns, and a button that doesn't fit starts a new row (the panel grows)
-local g_LekmodFlow = { col = 0, row = 0, cols = 4, colW = 60 };
-function LekmodFlowReset( panelWidth, x0, buttonSize, minColW )
+local g_Flow = { col = 0, row = 0, cols = 4, colW = 60 };
+function FlowReset( panelWidth, x0, buttonSize, minColW )
 	local inner = panelWidth - x0 - 12;
-	g_LekmodFlow.cols = math.max( 1, math.floor( inner / minColW ) );
-	g_LekmodFlow.colW = math.max( buttonSize, math.floor( inner / g_LekmodFlow.cols ) );
-	g_LekmodFlow.col = 0;
-	g_LekmodFlow.row = 0;
+	g_Flow.cols = math.max( 1, math.floor( inner / minColW ) );
+	g_Flow.colW = math.max( buttonSize, math.floor( inner / g_Flow.cols ) );
+	g_Flow.col = 0;
+	g_Flow.row = 0;
 end
-function LekmodFlowPlace( instance, buttonSize, x0, y0 )
+function FlowPlace( instance, buttonSize, x0, y0 )
 	local labelW = 0;
-	if instance.LekmodHotKeyLabel ~= nil and instance.LekmodHotKeyLabel:GetText() ~= nil and instance.LekmodHotKeyLabel:GetText() ~= "" then
-		labelW = instance.LekmodHotKeyLabel:GetSizeX();
+	if instance.HotKeyLabel ~= nil and instance.HotKeyLabel:GetText() ~= nil and instance.HotKeyLabel:GetText() ~= "" then
+		labelW = instance.HotKeyLabel:GetSizeX();
 	end
-	if instance.LekmodHotKeyModLabel ~= nil and instance.LekmodHotKeyModLabel:GetText() ~= nil and instance.LekmodHotKeyModLabel:GetText() ~= "" then
-		labelW = math.max( labelW, instance.LekmodHotKeyModLabel:GetSizeX() );
+	if instance.HotKeyModLabel ~= nil and instance.HotKeyModLabel:GetText() ~= nil and instance.HotKeyModLabel:GetText() ~= "" then
+		labelW = math.max( labelW, instance.HotKeyModLabel:GetSizeX() );
 	end
 	local w = buttonSize + ((labelW > 0) and (labelW + 4) or 0);
-	local span = math.min( g_LekmodFlow.cols, math.max( 1, math.ceil( w / g_LekmodFlow.colW ) ) );
-	if g_LekmodFlow.col > 0 and g_LekmodFlow.col + span > g_LekmodFlow.cols then
-		g_LekmodFlow.col = 0;
-		g_LekmodFlow.row = g_LekmodFlow.row + 1;
+	local span = math.min( g_Flow.cols, math.max( 1, math.ceil( w / g_Flow.colW ) ) );
+	if g_Flow.col > 0 and g_Flow.col + span > g_Flow.cols then
+		g_Flow.col = 0;
+		g_Flow.row = g_Flow.row + 1;
 	end
-	instance.UnitActionButton:SetOffsetVal( g_LekmodFlow.col * g_LekmodFlow.colW + x0, g_LekmodFlow.row * buttonSize + y0 );
-	g_LekmodFlow.col = g_LekmodFlow.col + span;
+	instance.UnitActionButton:SetOffsetVal( g_Flow.col * g_Flow.colW + x0, g_Flow.row * buttonSize + y0 );
+	g_Flow.col = g_Flow.col + span;
 end
 
 function UpdateUnitActions( unit )
@@ -399,7 +399,7 @@ function UpdateUnitActions( unit )
     g_SecondaryIM:ResetInstances();
     g_BuildIM:ResetInstances();
     g_PromotionIM:ResetInstances();
-    g_LekmodPromoNumberActions = {};
+    g_PromoNumberActions = {};
     Controls.BuildCityButton:SetHide( true );
     Controls.WorkerActionPanel:SetHide(true);
     local pActivePlayer = Players[Game.GetActivePlayer()];
@@ -451,9 +451,9 @@ function UpdateUnitActions( unit )
 	end
 	-- LEKMOD: promotion buttons get extra room to their right for the hotkey letter (fewer per row);
 	-- worker builds too while their hotkeys are shown (two options, both default on)
-	local bShowKeys = g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_PromotionHotkeys" ) ~= 0;
-	local bShowBuildKeys = g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_BuildHotkeys" ) ~= 0;
-	local bShowActionKeys = g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_ActionHotkeys" ) ~= 0;
+	local bShowKeys = g_LekmodOptions == nil or g_LekmodOptions.GetValue( "PromotionHotkeys" ) ~= 0;
+	local bShowBuildKeys = g_LekmodOptions == nil or g_LekmodOptions.GetValue( "BuildHotkeys" ) ~= 0;
+	local bShowActionKeys = g_LekmodOptions == nil or g_LekmodOptions.GetValue( "ActionHotkeys" ) ~= 0;
 	local promoStep = buttonSize + ((numberOfButtonsPerRow == 6) and 14 or 16);
 	local promosPerRow = math.max( 1, math.floor( numberOfButtonsPerRow * buttonSize / promoStep ) );
 	local buildStep = bShowBuildKeys and promoStep or buttonSize;
@@ -477,14 +477,14 @@ function UpdateUnitActions( unit )
 
 
 	-- LEKMOD: columns of a button plus room for a one-letter hotkey while hotkeys are shown, else plain buttons
-	local bLekmodKeys = (hasPromotion and bShowKeys) or ((not hasPromotion) and bShowBuildKeys);
-	LekmodFlowReset( Controls.WorkerActionPanel:GetSizeX(), buttonPadding + buttonOffsetX, buttonSize, bLekmodKeys and promoStep or buttonSize );
+	local bKeys = (hasPromotion and bShowKeys) or ((not hasPromotion) and bShowBuildKeys);
+	FlowReset( Controls.WorkerActionPanel:GetSizeX(), buttonPadding + buttonOffsetX, buttonSize, bKeys and promoStep or buttonSize );
 
-    local lekmodConflicts = LekmodConflictingKeys( LekmodGetActionOrder(), bUnitHasMovesLeft );
+    local lekmodConflicts = ConflictingKeys( GetActionOrder(), bUnitHasMovesLeft );
     local lekmodPrimaryRight = 0; -- LEKMOD: right edge of the widest hotkey label in the left action column
 
-    -- loop over all the game actions (LEKMOD: promotions in the order of LekmodGetActionOrder)
-    for _, iAction in ipairs( LekmodGetActionOrder() )
+    -- loop over all the game actions (LEKMOD: promotions in the order of GetActionOrder)
+    for _, iAction in ipairs( GetActionOrder() )
     do
         local action = GameInfoActions[iAction];
         
@@ -516,21 +516,21 @@ function UpdateUnitActions( unit )
 				bPromotion = true;
                 instance = g_PromotionIM:GetInstance();
 				-- LEKMOD: the promotion's current hotkey on the button (option, default on)
-				if instance.LekmodHotKeyLabel ~= nil then
-					local strMods, strKey = LekmodActionKey( action );
+				if instance.HotKeyLabel ~= nil then
+					local strMods, strKey = ActionKey( action );
 					-- promotions without a key of their own, or with a key another action has too,
-					-- get 1-9 by their place in the panel (LekmodPromoNumberInput)
+					-- get 1-9 by their place in the panel (PromoNumberInput)
 					if bShowKeys then
-						strMods, strKey = LekmodNumberedKey( iAction, strMods, strKey, lekmodConflicts, true );
+						strMods, strKey = NumberedKey( iAction, strMods, strKey, lekmodConflicts, true );
 					end
 					if bShowKeys then
-						LekmodSetHotKeyLabel( instance, strMods, tostring( strKey ) );
+						SetHotKeyLabel( instance, strMods, tostring( strKey ) );
 					else
-						LekmodSetHotKeyLabel( instance, "", "" );
+						SetHotKeyLabel( instance, "", "" );
 					end
 				end
                 instance.UnitActionButton:SetAnchor( "L,B" );
-				LekmodFlowPlace( instance, buttonSize, buttonPadding + buttonOffsetX + extraXOffset, buttonPadding + buttonOffsetY );
+				FlowPlace( instance, buttonSize, buttonPadding + buttonOffsetX + extraXOffset, buttonPadding + buttonOffsetY );
                 numBuildActions = numBuildActions + 1;
                 
             elseif( action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD and hasPromotion == false) then -- LEKMOD: Route To goes to the action column
@@ -540,12 +540,12 @@ function UpdateUnitActions( unit )
 				instance = g_BuildIM:GetInstance();
 				instance.UnitActionButton:SetAnchor( "L,B" );
 				if bShowBuildKeys then
-					local strMods, strKey = LekmodActionKey( action );
-					LekmodSetHotKeyLabel( instance, LekmodNumberedKey( iAction, strMods, strKey, lekmodConflicts, false ) );
+					local strMods, strKey = ActionKey( action );
+					SetHotKeyLabel( instance, NumberedKey( iAction, strMods, strKey, lekmodConflicts, false ) );
 				else
-					LekmodSetHotKeyLabel( instance, "", "" );
+					SetHotKeyLabel( instance, "", "" );
 				end
-				LekmodFlowPlace( instance, buttonSize, buttonPadding + buttonOffsetX + extraXOffset, buttonPadding + buttonOffsetY );
+				FlowPlace( instance, buttonSize, buttonPadding + buttonOffsetX + extraXOffset, buttonPadding + buttonOffsetY );
 				numBuildActions = numBuildActions + 1;
 				-- LEKMOD: no "Recommended" build (the game's tile advice) for workers, ever (user, 2026-10-18)
 				if false and recommendedBuild == nil and unit:IsActionRecommended( iAction ) then
@@ -576,27 +576,27 @@ function UpdateUnitActions( unit )
             end
 
 			-- LEKMOD: the hotkey next to worker builds (promotions set theirs above); the action stacks on the left
-			-- show theirs right of the button like promotions (option, default on; LekmodActionKeyRoom widens the
+			-- show theirs right of the button like promotions (option, default on; ActionKeyRoom widens the
 			-- column), two modifiers shortened ("S+A")
 			if not bPromotion and not bBuild then
 				local strMods, strKey = "", "";
 				if bShowActionKeys then
-					strMods, strKey = LekmodActionKey( action );
+					strMods, strKey = ActionKey( action );
 					if string.find( strMods, "+", 1, true ) then
 						strMods = string.gsub( strMods, "(%a)%a*", "%1" );
 					end
 				end
-				LekmodSetHotKeyLabel( instance, strMods, strKey );
-				if instance.LekmodPrimary and instance.LekmodHotKeyLabel ~= nil then
-					local labelW = math.max( instance.LekmodHotKeyLabel:GetSizeX(), instance.LekmodHotKeyModLabel:GetSizeX() );
+				SetHotKeyLabel( instance, strMods, strKey );
+				if instance.LekmodPrimary and instance.HotKeyLabel ~= nil then
+					local labelW = math.max( instance.HotKeyLabel:GetSizeX(), instance.HotKeyModLabel:GetSizeX() );
 					if strKey == "" and strMods == "" then labelW = 0; end
 					lekmodPrimaryRight = math.max( lekmodPrimaryRight, instance.UnitActionButton:GetSizeX() + 2 + labelW );
 				end
 				-- 4 px further towards the button's middle than on promotions (these instances are only used here)
-				if instance.LekmodHotKeyLabel ~= nil and not instance.LekmodStackOffsetsSet then
-					instance.LekmodStackOffsetsSet = true;
-					instance.LekmodHotKeyLabel:SetOffsetVal( instance.LekmodHotKeyLabel:GetOffsetX(), instance.LekmodHotKeyLabel:GetOffsetY() + 4 );
-					instance.LekmodHotKeyModLabel:SetOffsetVal( instance.LekmodHotKeyModLabel:GetOffsetX(), instance.LekmodHotKeyModLabel:GetOffsetY() + 4 );
+				if instance.HotKeyLabel ~= nil and not instance.StackOffsetsSet then
+					instance.StackOffsetsSet = true;
+					instance.HotKeyLabel:SetOffsetVal( instance.HotKeyLabel:GetOffsetX(), instance.HotKeyLabel:GetOffsetY() + 4 );
+					instance.HotKeyModLabel:SetOffsetVal( instance.HotKeyModLabel:GetOffsetX(), instance.HotKeyModLabel:GetOffsetY() + 4 );
 				end
 			end
 
@@ -614,7 +614,7 @@ function UpdateUnitActions( unit )
 				HookupActionIcon(action, actionIconSize, instance.UnitActionIcon);	
             end
             instance.UnitActionButton:RegisterCallback( Mouse.eLClick, OnUnitActionClicked );
-            instance.UnitActionButton:RegisterCallback( Mouse.eRClick, LekmodOnUnitActionRClicked );
+            instance.UnitActionButton:RegisterCallback( Mouse.eRClick, OnUnitActionRClicked );
             instance.UnitActionButton:SetVoid1( iAction );
 			instance.UnitActionButton:SetToolTipCallback( TipHandler )
            
@@ -633,7 +633,7 @@ function UpdateUnitActions( unit )
     Controls.PrimaryStack:CalculateSize();
     Controls.PrimaryStack:ReprocessAnchoring();
     
-    LekmodActionKeyRoom( bShowActionKeys );
+    ActionKeyRoom( bShowActionKeys );
     local stackSize = Controls.PrimaryStack:GetSize();
     local stretchySize = Controls.PrimaryStretchy:GetSize();
     local buildCityButtonSize = 0;
@@ -675,10 +675,10 @@ function UpdateUnitActions( unit )
 		Controls.WorkerActionPanel:SetHide( false );
 		g_bWorkerActionPanelOpen = true;
 		-- LEKMOD: the panel starts right of the left column's hotkey labels (they are wider in the large UI)
-		if g_LekmodWorkerPanelBaseX == nil then
-			g_LekmodWorkerPanelBaseX = Controls.WorkerActionPanel:GetOffsetX();
+		if g_WorkerPanelBaseX == nil then
+			g_WorkerPanelBaseX = Controls.WorkerActionPanel:GetOffsetX();
 		end
-		local workerX = g_LekmodWorkerPanelBaseX;
+		local workerX = g_WorkerPanelBaseX;
 		if lekmodPrimaryRight > 0 then
 			workerX = math.max( workerX, Controls.PrimaryStack:GetOffsetX() + lekmodPrimaryRight + 6 );
 		end
@@ -708,7 +708,7 @@ function UpdateUnitActions( unit )
 			Controls.PromotionAnimation:SetHide(true);
 			Controls.EditButton:SetHide(true);
 		end
-		Controls.WorkerActionPanel:SetSizeVal( stackSize.x, g_LekmodFlow.row * buttonSize + buttonPadding + buttonOffsetY + rbOffset + workerPanelSizeOffsetY );
+		Controls.WorkerActionPanel:SetSizeVal( stackSize.x, g_Flow.row * buttonSize + buttonPadding + buttonOffsetY + rbOffset + workerPanelSizeOffsetY );
     else
 		Controls.WorkerActionPanel:SetHide( true );
 		g_bWorkerActionPanelOpen = false;
@@ -922,7 +922,7 @@ function UpdateUnitPromotions(unit)
 
             -- Tooltip
             local strToolTip = Locale.ConvertTextKey(unitPromotion.Description);
-            strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(unitPromotion.Help) .. LekmodPromotionUpgradeText(unitPromotion);
+            strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(unitPromotion.Help) .. PromotionUpgradeText(unitPromotion);
             controlTable.UnitPromotionImage:SetToolTipString(strToolTip);
             
         end
@@ -1227,16 +1227,16 @@ end
 
 -- LEKMOD (New Specs 12, 2026-11-19): room for the hotkeys right of the left action buttons, as promotions have:
 -- the primary frame gets wider and the secondary column moves right by the same amount (setting off = base layout)
-local g_LekmodActionBase = nil;
-function LekmodActionKeyRoom( bOn )
-	if g_LekmodActionBase == nil then
-		g_LekmodActionBase = {
+local g_ActionBase = nil;
+function ActionKeyRoom( bOn )
+	if g_ActionBase == nil then
+		g_ActionBase = {
 			primaryW = Controls.PrimaryStretchy:GetSizeX(), secondaryW = Controls.SecondaryStretchy:GetSizeX(),
 			secStretchyX = Controls.SecondaryStretchy:GetOffsetX(), secStretchyY = Controls.SecondaryStretchy:GetOffsetY(),
 			secStackX = Controls.SecondaryStack:GetOffsetX(), secStackY = Controls.SecondaryStack:GetOffsetY(),
 		};
 	end
-	local b = g_LekmodActionBase;
+	local b = g_ActionBase;
 	local w = 0;
 	if bOn then
 		w = (OptionsManager.GetSmallUIAssets() and not UI.IsTouchScreenEnabled()) and 34 or 40;
@@ -1249,10 +1249,10 @@ function LekmodActionKeyRoom( bOn )
 end
 
 -- LEKMOD (New Specs 12, 2026-11-18): Alt + right click opens this action's hotkey in the hotkey manager (OptionsMenu)
-function LekmodOnUnitActionRClicked( iAction )
+function OnUnitActionRClicked( iAction )
 	local action = GameInfoActions[iAction];
 	if action ~= nil and UI.AltKeyDown() then
-		LuaEvents.LekmodOpenHotkeyFor( action.SubType, action.Type );
+		LuaEvents.OpenHotkeyFor( action.SubType, action.Type );
 	end
 end
 
@@ -1262,9 +1262,9 @@ end
 
 -- LEKMOD: number keys 1-9 (top row or numpad) pick the promotions that have no hotkey of their own and the
 -- builds/promotions whose key another action shares, in the order the panel numbers them
-g_LekmodPromoNumberActions = {};
-function LekmodPromoNumberInput( uiMsg, wParam, lParam )
-	if uiMsg ~= KeyEvents.KeyDown or #g_LekmodPromoNumberActions == 0 or Controls.WorkerActionPanel:IsHidden() then
+g_PromoNumberActions = {};
+function PromoNumberInput( uiMsg, wParam, lParam )
+	if uiMsg ~= KeyEvents.KeyDown or #g_PromoNumberActions == 0 or Controls.WorkerActionPanel:IsHidden() then
 		return false;
 	end
 	if UI.CtrlKeyDown() or UI.ShiftKeyDown() or UI.AltKeyDown() then
@@ -1276,14 +1276,14 @@ function LekmodPromoNumberInput( uiMsg, wParam, lParam )
 	elseif wParam >= 97 and wParam <= 105 then
 		n = wParam - 96;          -- numpad 1-9
 	end
-	local iAction = n and g_LekmodPromoNumberActions[n];
+	local iAction = n and g_PromoNumberActions[n];
 	if iAction == nil or not Game.CanHandleAction( iAction ) then
 		return false;
 	end
 	OnUnitActionClicked( iAction );
 	return true;
 end
-ContextPtr:SetInputHandler( LekmodPromoNumberInput );
+ContextPtr:SetInputHandler( PromoNumberInput );
 Events.ActivePlayerTurnEnd.Add( OnActivePlayerTurnEnd );
 
 function OnActivePlayerTurnStart()
@@ -1314,21 +1314,21 @@ Controls.EditButton:RegisterCallback( Mouse.eLClick, OnEditNameClick );
 local tipControlTable = {};
 TTManager:GetTypeControlTable( "TypeUnitAction", tipControlTable );
 -- LEKMOD: religion spreads an action costs (Dalai Lama), 0 otherwise
-function LekmodSpreadCost( unit, action )
+function SpreadCost( unit, action )
 	if unit == nil or action == nil then return 0 end
 	local info = GameInfo.Units[unit:GetUnitType()]
 	if info == nil then return 0 end
-	if action.Type == "MISSION_GOLDEN_AGE" then return info.LekmodGoldenAgeSpreadCost or 0 end
-	if action.Type == "MISSION_LEKMOD_BLESS" then return info.LekmodBlessSpreadCost or 0 end
+	if action.Type == "MISSION_GOLDEN_AGE" then return info.GoldenAgeSpreadCost or 0 end
+	if action.Type == "MISSION_BLESS" then return info.BlessSpreadCost or 0 end
 	if action.SubType == ActionSubTypes.ACTIONSUBTYPE_BUILD then
 		local build = GameInfo.Builds[action.MissionData]
-		if build ~= nil and build.LekmodSpreadCost ~= nil then return build.LekmodSpreadCost end
+		if build ~= nil and build.SpreadCost ~= nil then return build.SpreadCost end
 	end
 	return 0
 end
 
 -- LEKMOD (New Specs 12, 2026-11-18): Gold maintenance of a build's improvement and route (Forts: +1 from the Modern Era)
-function LekmodBuildMaintenance(pBuild)
+function BuildMaintenance(pBuild)
 	if pBuild == nil then
 		return 0
 	end
@@ -1336,8 +1336,8 @@ function LekmodBuildMaintenance(pBuild)
 	local pImprovement = pBuild.ImprovementType and GameInfo.Improvements[pBuild.ImprovementType]
 	if pImprovement then
 		iGold = iGold + (pImprovement.GoldMaintenance or 0)
-		local iEraChange = pImprovement.LekmodGoldMaintenanceEraChange or 0
-		local pEra = pImprovement.LekmodGoldMaintenanceEra and GameInfo.Eras[pImprovement.LekmodGoldMaintenanceEra]
+		local iEraChange = pImprovement.GoldMaintenanceEraChange or 0
+		local pEra = pImprovement.GoldMaintenanceEra and GameInfo.Eras[pImprovement.GoldMaintenanceEra]
 		local pPlayer = Players[Game.GetActivePlayer()]
 		if iEraChange ~= 0 and pEra and pPlayer and pPlayer:GetCurrentEra() >= pEra.ID then
 			iGold = iGold + iEraChange
@@ -1861,7 +1861,7 @@ function TipHandler( control )
 		
 		strActionHelp = "[NEWLINE]" .. Locale.ConvertTextKey( action.Help );
 		if( action.SubType == ActionSubTypes.ACTIONSUBTYPE_PROMOTION ) then
-			strActionHelp = strActionHelp .. LekmodPromotionUpgradeText( GameInfo.UnitPromotions[action.CommandData] );
+			strActionHelp = strActionHelp .. PromotionUpgradeText( GameInfo.UnitPromotions[action.CommandData] );
 		end
         strToolTip = strToolTip .. strActionHelp;
 	end
@@ -1888,9 +1888,9 @@ function TipHandler( control )
 	end
 	
 	-- LEKMOD: abilities that cost religion spreads
-	local iLekmodSpreadCost = LekmodSpreadCost( unit, action );
-	if (iLekmodSpreadCost > 0) then
-		strToolTip = strToolTip .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_SPREADS_LEFT", iLekmodSpreadCost, unit:GetSpreadsLeft() );
+	local iSpreadCost = SpreadCost( unit, action );
+	if (iSpreadCost > 0) then
+		strToolTip = strToolTip .. Locale.ConvertTextKey( "TXT_KEY_SPREADS_LEFT", iSpreadCost, unit:GetSpreadsLeft() );
 	end
 
 	-- Build?
@@ -2083,7 +2083,7 @@ function TipHandler( control )
 					strDisabledString = strDisabledString .. "[NEWLINE]";
 				end
 				strDisabledString = strDisabledString .. "[NEWLINE]";
-				strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILD_BLOCKED_CANAL");
+				strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_BUILD_BLOCKED_CANAL");
 			end
 
 			-- LEKMOD (2026-10-23): an improvement the player's ability allows only on Hills (Malagasy Holy Site)
@@ -2093,25 +2093,25 @@ function TipHandler( control )
 				if (leader ~= nil) then
 					for row in GameInfo.Leader_Traits{ LeaderType = leader.Type } do
 						local trait = GameInfo.Traits[row.TraitType];
-						if (trait ~= nil and trait.LekmodImprovementHillsOnly == pImprovement.Type) then
+						if (trait ~= nil and trait.ImprovementHillsOnly == pImprovement.Type) then
 							if (bFirstEntry) then
 								bFirstEntry = false;
 							else
 								strDisabledString = strDisabledString .. "[NEWLINE]";
 							end
 							strDisabledString = strDisabledString .. "[NEWLINE]";
-							strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILD_BLOCKED_HILLS_ONLY", strImpRouteKey);
+							strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_BUILD_BLOCKED_HILLS_ONLY", strImpRouteKey);
 						end
 					end
 				end
 			end
 
 			-- LEKMOD: unique and Great Person improvements show on every tile; without a listed reason say so, and show the improvement's rules
-			if (pBuild and pBuild.LekmodAlwaysVisible and pImprovement) then
+			if (pBuild and pBuild.AlwaysVisible and pImprovement) then
 				if (bFirstEntry) then
 					bFirstEntry = false;
 					strDisabledString = strDisabledString .. "[NEWLINE]";
-					strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILD_BLOCKED_HERE", strImpRouteKey);
+					strDisabledString = strDisabledString .. Locale.ConvertTextKey("TXT_KEY_BUILD_BLOCKED_HERE", strImpRouteKey);
 				end
 				if (pImprovement.Help) then
 					strDisabledString = strDisabledString .. "[NEWLINE][NEWLINE][ENDCOLOR]" .. Locale.ConvertTextKey(pImprovement.Help) .. "[COLOR_WARNING_TEXT]";
@@ -2217,7 +2217,7 @@ function TipHandler( control )
 				elseif (iYield == YieldTypes.YIELD_FAITH) then
 					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_FAITH_STRING", iYieldChange);
 				elseif (YieldTypes.YIELD_TOURISM ~= nil and iYield == YieldTypes.YIELD_TOURISM) then
-					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILD_TOURISM_STRING", iYieldChange);
+					strBuildYieldString = strBuildYieldString .. Locale.ConvertTextKey("TXT_KEY_BUILD_TOURISM_STRING", iYieldChange);
 				else
 					local pYieldInfo = GameInfo.Yields[iYield];
 					if pYieldInfo then
@@ -2291,15 +2291,15 @@ function TipHandler( control )
 	end
     
 	-- LEKMOD: the Citadel's lock at the end of a turn (red line)
-	if (LekmodIsCitadelAction( iAction )) then
-		strToolTip = strToolTip .. "[NEWLINE][NEWLINE][COLOR_NEGATIVE_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_CITADEL_TURN_END_LOCK", LEKMOD_CITADEL_LOCK_FOREIGN, LEKMOD_CITADEL_LOCK_OWN) .. "[ENDCOLOR]";
+	if (IsCitadelAction( iAction )) then
+		strToolTip = strToolTip .. "[NEWLINE][NEWLINE][COLOR_NEGATIVE_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_CITADEL_TURN_END_LOCK", CITADEL_LOCK_FOREIGN, CITADEL_LOCK_OWN) .. "[ENDCOLOR]";
 	end
 
 	-- LEKMOD: the build's Gold maintenance, as the last line
 	if (bBuild) then
-		local iLekmodMaintenance = LekmodBuildMaintenance(GameInfo.Builds[iBuildID]);
+		local iLekmodMaintenance = BuildMaintenance(GameInfo.Builds[iBuildID]);
 		if (iLekmodMaintenance > 0) then
-			strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILD_MAINTENANCE", iLekmodMaintenance);
+			strToolTip = strToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_BUILD_MAINTENANCE", iLekmodMaintenance);
 		end
 	end
 
@@ -2319,9 +2319,9 @@ function TipHandler( control )
     --    tipControlTable.UnitActionHotKey:SetText( "" );
     if action.HotKey and action.HotKey ~= "" then
         -- LEKMOD: the letter printed on the key that works (keyboard layout option)
-        local strMods, strKey = LekmodShortHotKey( action.HotKey );
+        local strMods, strKey = ShortHotKey( action.HotKey );
         if strKey ~= "" then
-            tipControlTable.UnitActionHotKey:SetText( "(" .. (strMods ~= "" and (strMods .. "+") or "") .. LekmodLayoutKey( strKey ) .. ")" );
+            tipControlTable.UnitActionHotKey:SetText( "(" .. (strMods ~= "" and (strMods .. "+") or "") .. LayoutKey( strKey ) .. ")" );
         else
             tipControlTable.UnitActionHotKey:SetText( "("..tostring(action.HotKey)..")" );
         end

@@ -292,8 +292,8 @@ def main():
     # era-rule costs of hand-costed units before their own patch (tools/dev/split_units.py), after the reverts
     for up in extra_data_files(patch):
         xu += re.sub(r"<!--.*?-->\n?", "", open(up, encoding="utf-8").read(), flags=re.S)
-    # the DLL reads the patch level for rules that exist only in code (LekmodPatchLevel(), CvGlobals.h)
-    xu += "\t<Defines>\n\t\t<Delete Name=\"LEKMOD_PATCH_LEVEL\"/>\n\t\t<Row>\n\t\t\t<Name>LEKMOD_PATCH_LEVEL</Name>\n" \
+    # the DLL reads the patch level for rules that exist only in code (PatchLevel(), CvGlobals.h)
+    xu += "\t<Defines>\n\t\t<Delete Name=\"PATCH_LEVEL\"/>\n\t\t<Row>\n\t\t\t<Name>PATCH_LEVEL</Name>\n" \
           "\t\t\t<Value>%d</Value>\n\t\t</Row>\n\t</Defines>\n" % patch
     for raw, x, name in ((raw_u, xu, "CIV5Units.xml"), (raw_t, xt, "CIV5Units_Mongol.xml")):
         crlf = b"\r\n" in raw

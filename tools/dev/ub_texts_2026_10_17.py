@@ -120,13 +120,13 @@ TEXTS = {
                                  "Mountains worked by this city yield +2 %s (not Natural Wonders)." % G, "City must have one of these resources mined nearby."],
                                 ["[ICON_RES_IRON] Iron worked by this city yields +2 %s, and a mined Iron also counts for the requirement." % G,
                                  "1 Merchant specialist slot."]),
-    "BUILDING_LEKMOD_RUNESTONE": ub("Replaces the Shrine. Costs more.", "Shrine", [],
+    "BUILDING_RUNESTONE": ub("Replaces the Shrine. Costs more.", "Shrine", [],
                                     ["+2 %s (instead of +1)." % R, "Units trained in this city start with +5 XP."]),
     "BUILDING_BURIAL_TOMB": ub("Replaces the Temple. Needs no [ICON_GOLD] Gold maintenance.", "Temple", [],
                                ["+2 [ICON_HAPPINESS_1] Happiness."]),
-    "BUILDING_LEKMOD_FULLING_MILL": ub("Replaces the Water Mill.", "Water Mill", ["+2 %s and +1 %s." % (F, P), WATERMILL_NEED],
+    "BUILDING_FULLING_MILL": ub("Replaces the Water Mill.", "Water Mill", ["+2 %s and +1 %s." % (F, P), WATERMILL_NEED],
                                        ["[ICON_RES_SHEEP] Sheep, [ICON_RES_COTTON] Cotton, [ICON_RES_DYE] Dyes and [ICON_RES_SILK] Silk next to the city yield +1 %s." % P]),
-    "BUILDING_LEKMOD_MI6": ub("Replaces the National Intelligence Agency.", "National Intelligence Agency",
+    "BUILDING_MI6": ub("Replaces the National Intelligence Agency.", "National Intelligence Agency",
                               ["Provides 1 more spy and levels up all your existing spies.", "Enemy spies are 15% less effective.",
                                "Must have a Constabulary in all cities."],
                               ["A dead [ICON_SPY] Spy is replaced 1 turn sooner.", "%s stolen by your spies also gives the same amount of %s." % (S, G),
@@ -136,7 +136,7 @@ TEXTS = {
     "BUILDING_FINNISH_SAUNA": ub("Replaces the Shrine. Costs less and needs no %s maintenance." % G, "Shrine", ["+1 %s." % R],
                                  ["Lake tiles worked by this city yield +2 %s." % C, "Snow tiles of the city next to a lake yield +2 %s and +2 %s." % (F, C),
                                   "Units trained in this city heal +10 HP per turn in your territory."]),
-    "BUILDING_LEKMOD_EIFFEL_TOWER_FRANCE": ub("France's Eiffel Tower: twice the yields.", "Eiffel Tower", ["Comes with a free Broadcast Tower."],
+    "BUILDING_EIFFEL_TOWER_FRANCE": ub("France's Eiffel Tower: twice the yields.", "Eiffel Tower", ["Comes with a free Broadcast Tower."],
                                               ["+2 %s (instead of +1)." % C,
                                                "+30 %s and +6 %s in the Modern Era (instead of +15 and +3)." % (TO, H),
                                                "+60 %s and +12 %s in the Atomic Era (instead of +30 and +6)." % (TO, H),
@@ -187,12 +187,12 @@ TEXTS = {
                               "[ICON_RES_WHALE] Whales worked by this city yield +2 %s." % G]),
     "BUILDING_SLAVE": ub("Replaces the Colosseum. Only Kongo may build it. Needs no %s maintenance. Gives no %s." % (G, H), "Colosseum", [],
                          ["+4 %s and +4 %s, +3 more of each with Industrialization." % (P, G), "Removes 1 [ICON_CITIZEN] Citizen from the city when built."]),
-    "BUILDING_LEKMOD_JONGMYO": ub("Replaces the Temple. Costs less, needs no Shrine and no %s maintenance." % G, "Temple", TEMPLE,
+    "BUILDING_JONGMYO": ub("Replaces the Temple. Costs less, needs no Shrine and no %s maintenance." % G, "Temple", TEMPLE,
                                   ["1 slot for a [ICON_GREAT_WORK] Great Work of Music.", "When built: +4 %s and +4 %s in this city for 7 turns." % (C, R)]),
     "BUILDING_VILNIUS": ub("Replaces the Grand Temple. Costs less and can be built in any city (not only the Holy City).", "Grand Temple",
                            ["+8 %s." % R, "Doubles religious pressure from this city.", "Must have built a Temple in all cities.",
                             "The cost goes up the more cities there are in the empire."], [], NW),
-    "BUILDING_LEKMOD_GYMNASIUM": ub("Replaces the Aqueduct.", "Aqueduct", ["40%% of %s is carried over after a new [ICON_CITIZEN] Citizen is born." % F],
+    "BUILDING_GYMNASIUM": ub("Replaces the Aqueduct.", "Aqueduct", ["40%% of %s is carried over after a new [ICON_CITIZEN] Citizen is born." % F],
                                     ["1 Merchant and 1 Artist specialist slot."]),
     "BUILDING_ROVA": ub("Replaces the Walls. Can also be bought with %s." % R, "Walls", WALLS, ["+2 %s and +2 %s." % (F, R)]),
     "BUILDING_MALI_NATIONAL_TREASURY": ub("Replaces the East India Company. Needs a Market only in this city (not in all cities).", "East India Company",
@@ -203,7 +203,7 @@ TEXTS = {
     "BUILDING_CANTON": ub("Replaces the Bank. Costs half as much.", "Bank", ["+2 %s." % G, MARKET_TRADE, "City must have a Market."],
                           ["+35%% %s (instead of +25%%)." % G, "2 Merchant specialist slots (instead of 1)."]),
     "BUILDING_ASHOKA": ub("Replaces the Monument. Costs half as much and needs no %s maintenance, but needs Pottery." % G, "Monument", ["+2 %s." % C], []),
-    "BUILDING_LEKMOD_MAHAMATRAS_OFFICE": ub("Replaces the Amphitheater. Costs more.", "Amphitheater", AMPHI,
+    "BUILDING_MAHAMATRAS_OFFICE": ub("Replaces the Amphitheater. Costs more.", "Amphitheater", AMPHI,
                                             ["+2 %s and +1 %s." % (F, H), "When built, the city starts an 8-turn 'We Love the King Day'."]),
     "BUILDING_MAYA_PYRAMID": ub("Replaces the Shrine.", "Shrine", [], ["+2 %s (instead of +1) and +1 %s." % (R, S)]),
     "BUILDING_HACIENDA": ub("Replaces the Windmill. Needs no %s maintenance." % G, "Windmill",
@@ -230,7 +230,7 @@ TEXTS = {
     "BUILDING_MC_OMANI_MINAA": ub("Replaces the Caravansary. Available with the Wheel (instead of Horseback Riding).", "Caravansary", CARAVANSARY,
                                   ["+2 %s if the city is connected to the [ICON_CAPITAL] Capital." % F, "+4 %s while a Caravan's route ends here." % C,
                                    "+4 %s while a Cargo Ship's route ends here." % G]),
-    "BUILDING_LEKMOD_SU_KEMERI": ub("Replaces the Aqueduct.", "Aqueduct", ["40%% of %s is carried over after a new [ICON_CITIZEN] Citizen is born." % F],
+    "BUILDING_SU_KEMERI": ub("Replaces the Aqueduct.", "Aqueduct", ["40%% of %s is carried over after a new [ICON_CITIZEN] Citizen is born." % F],
                                     ["+1 %s and +1 %s if the city is next to fresh water or a mountain." % (R, S), "+3 %s and +3 %s if it is next to both." % (R, S)]),
     "BUILDING_PALMYRA_FORUM": ub("Replaces the Amphitheater. Needs no %s maintenance." % G, "Amphitheater", AMPHI,
                                  ["+2 %s." % G, "Oasis tiles worked by this city yield +1 %s, +1 %s and +1 %s." % (P, C, G), "Lake tiles worked by this city yield +1 %s." % P]),
@@ -295,7 +295,7 @@ TEXTS = {
                             ["Comes with a free [ICON_BUILDING_CATHEDRAL] Cathedral.", "+2 [ICON_GREAT_ARTIST] Great Artist points.",
                              "+2 Delegates in the [COLOR_POSITIVE_TEXT]World Congress[ENDCOLOR]."],
                             "[COLOR_CYAN]* National Wonder (each player may build one)[ENDCOLOR]"),
-    "BUILDING_LEKMOD_WATER_PUPPET_THEATRE": ub("Replaces the Amphitheater.", "Amphitheater", AMPHI,
+    "BUILDING_WATER_PUPPET_THEATRE": ub("Replaces the Amphitheater.", "Amphitheater", AMPHI,
                                                ["Flood Plains, Marsh and Lake tiles next to the city yield +1 %s and +1 %s." % (C, G),
                                                 "While a Festival (Great Musician) is next to the city, these tiles also yield +1 %s." % F]),
     "BUILDING_YUGO_SPOMENIK": ub("Replaces the Museum. Costs more.", "Museum", ["+2 %s and +10%% %s." % (C, C), ART_SLOT], ["+20%% %s." % S]),
@@ -309,7 +309,7 @@ TEXTS = {
 
 
 # these two used their base building's Help tag; CIV5Units.xml gives them their own (end of the file)
-OWN_TAGS = {"BUILDING_HIPPODROME": "TXT_KEY_LEKMOD_BUILDING_HIPPODROME_HELP", "BUILDING_CANTON": "TXT_KEY_LEKMOD_BUILDING_CANTON_HELP"}
+OWN_TAGS = {"BUILDING_HIPPODROME": "TXT_KEY_LEKMOD_BUILDING_HIPPODROME_HELP", "BUILDING_CANTON": "TXT_KEY_BUILDING_CANTON_HELP"}
 
 
 def main():

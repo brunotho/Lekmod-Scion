@@ -6,7 +6,7 @@
 -- Budget ~half of Fractal Pangaea (less usable ocean).
 ------------------------------------------------------------------------------
 
-function LekIslands_GetEquatorRingPolicy()
+function Islands_GetEquatorRingPolicy()
 	return {
 		id = "equator_ring",
 		channels = {

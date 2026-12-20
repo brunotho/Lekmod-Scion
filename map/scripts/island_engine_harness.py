@@ -38,7 +38,7 @@ Map={
     return best
   end,
 }
-function LekMapgenChannelEnabled(c) return c=="islandmap" end
+function MapgenChannelEnabled(c) return c=="islandmap" end
 ''')
 include("3_PangaeaIslands")
 L.execute("_G=nil")

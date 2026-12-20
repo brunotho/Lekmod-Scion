@@ -109,7 +109,7 @@ CvString LeagueHelpers::GetTextForChoice(ResolutionDecisionTypes eDecision, int 
 EraTypes LeagueHelpers::GetGameEraForTrigger()
 {
 	EraTypes eGameEra = NO_ERA;
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Congress era = era of the most advanced player
 	for (int i = 0; i < MAX_MAJOR_CIVS; i++)
 	{
@@ -1958,14 +1958,14 @@ CvLeague::CvLeague(void)
 	m_eCurrentSpecialSession = NO_LEAGUE_SPECIAL_SESSION;
 	m_vEnactProposalsOnHold.clear();
 	m_vRepealProposalsOnHold.clear();
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_iLekmodVoteTurn = MAX_INT;
-	m_iLekmodLeaderVoteTurn = -1;
-	m_iLekmodPrivilegeTurn = -1;
-	m_aiLekmodRotation.clear();
-	m_bLekmodHostSession = false;
-#ifdef LEKMOD_SPY_WONDERS
-	m_iLekmodExtraLeaderVoteTurn = -1;
+#ifdef CONGRESS_CYCLE
+	m_iVoteTurn = MAX_INT;
+	m_iLeaderVoteTurn = -1;
+	m_iPrivilegeTurn = -1;
+	m_aiRotation.clear();
+	m_bHostSession = false;
+#ifdef SPY_WONDERS
+	m_iExtraLeaderVoteTurn = -1;
 #endif
 #endif
 }
@@ -2007,8 +2007,8 @@ CvLeague::Member::Member(void)
 	iAbstainedVotes = 0;
 	bEverBeenHost = false;
 	bAlwaysBeenHost = true;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	iLekmodPassedProposals = 0;
+#ifdef CONGRESS_CYCLE
+	iPassedProposals = 0;
 #endif
 }
 
@@ -2036,14 +2036,14 @@ void CvLeague::Init(LeagueSpecialSessionTypes eGoverningSpecialSession)
 	CvAssertMsg(m_eID != NO_LEAGUE, "Initializing a CvLeague without a proper ID. Please send Anton your save file and verison.");
 	CvAssert(eGoverningSpecialSession != NO_LEAGUE_SPECIAL_SESSION);
 	m_eLastSpecialSession = eGoverningSpecialSession; // Fake the last special session so we have data to inform the World Congress's status
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// First cycle: the founder hosts, proposals open at once, voting 3 turns later
-	const int iTurn = GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bLekmodInTransition ? 1 : 0);
-	m_iLekmodVoteTurn = iTurn + 3;
-	m_iLekmodLeaderVoteTurn = -1;
-	m_bLekmodHostSession = false;
+	const int iTurn = GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bInTransition ? 1 : 0);
+	m_iVoteTurn = iTurn + 3;
+	m_iLeaderVoteTurn = -1;
+	m_bHostSession = false;
 	SetTurnsUntilSession(3);
-	LekmodStartProposals(iTurn, /*bCallForProposals*/ false);
+	StartProposals(iTurn, /*bCallForProposals*/ false);
 #else
 	AssignProposalPrivileges();
 #ifdef CAN_PROPOSE_ENACT_UPDATES_ONCE_PER_SESSION
@@ -2053,9 +2053,9 @@ void CvLeague::Init(LeagueSpecialSessionTypes eGoverningSpecialSession)
 #endif
 }
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 /// Congress cycle log (Logs/LekmodCongress.log, needs LoggingEnabled)
-static void LekmodCongressLog(const char* szFormat, int a = 0, int b = 0, int c = 0, int d = 0)
+static void CongressLog(const char* szFormat, int a = 0, int b = 0, int c = 0, int d = 0)
 {
 	if (!GC.getLogging())
 		return;
@@ -2069,16 +2069,16 @@ static void LekmodCongressLog(const char* szFormat, int a = 0, int b = 0, int c 
 
 void CvLeague::DoTurn(LeagueSpecialSessionTypes eTriggeredSpecialSession)
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	const int iTurn = GC.getGame().getGameTurn() + 1; // runs before the game turn is incremented
-	LekmodCongressLog("DoTurn: new turn %d, vote turn %d, in session %d, host session %d", iTurn, m_iLekmodVoteTurn, IsInSession() ? 1 : 0, m_bLekmodHostSession ? 1 : 0);
+	CongressLog("DoTurn: new turn %d, vote turn %d, in session %d, host session %d", iTurn, m_iVoteTurn, IsInSession() ? 1 : 0, m_bHostSession ? 1 : 0);
 	// Fallback: a session whose results should have applied last turn (DoTurnLate missed) resolves now
-	if (IsInSession() && (m_bLekmodHostSession ? (iTurn > m_iLekmodVoteTurn - 3) : (iTurn > m_iLekmodVoteTurn + 1)))
+	if (IsInSession() && (m_bHostSession ? (iTurn > m_iVoteTurn - 3) : (iTurn > m_iVoteTurn + 1)))
 	{
-		LekmodCongressLog("DoTurn: fallback resolve at turn %d", iTurn);
-		GC.getGame().GetGameLeagues()->m_bLekmodInTransition = false;
+		CongressLog("DoTurn: fallback resolve at turn %d", iTurn);
+		GC.getGame().GetGameLeagues()->m_bInTransition = false;
 		LekmodDoTurnLate();
-		GC.getGame().GetGameLeagues()->m_bLekmodInTransition = true;
+		GC.getGame().GetGameLeagues()->m_bInTransition = true;
 	}
 	// Era special sessions only mark the new era
 	if (eTriggeredSpecialSession != NO_LEAGUE_SPECIAL_SESSION)
@@ -2087,36 +2087,36 @@ void CvLeague::DoTurn(LeagueSpecialSessionTypes eTriggeredSpecialSession)
 	}
 
 	// Breakdown of International Relations: no further sessions
-	const bool bLekmodBreakdown = GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BREAKDOWN) != 0;
+	const bool bLekmodBreakdown = GC.getGame().GetGameLeagues()->SumActive(LRC_BREAKDOWN) != 0;
 	if (!IsInSession() && !bLekmodBreakdown)
 	{
 		// Members who could propose since an earlier turn get a random proposal (AIs make their own pick)
-		if (iTurn > m_iLekmodPrivilegeTurn || iTurn >= m_iLekmodVoteTurn)
+		if (iTurn > m_iPrivilegeTurn || iTurn >= m_iVoteTurn)
 		{
 			for (int iPass = 0; iPass < 3; iPass++)
 			{
 				for (uint i = 0; i < m_vMembers.size(); i++)
 				{
-					if (CanPropose(m_vMembers[i].ePlayer) && (iTurn > m_iLekmodPrivilegeTurn || iTurn >= m_iLekmodVoteTurn))
-						LekmodAutoPropose(m_vMembers[i].ePlayer);
+					if (CanPropose(m_vMembers[i].ePlayer) && (iTurn > m_iPrivilegeTurn || iTurn >= m_iVoteTurn))
+						AutoPropose(m_vMembers[i].ePlayer);
 				}
 			}
 		}
 
-		if (iTurn >= m_iLekmodVoteTurn)
+		if (iTurn >= m_iVoteTurn)
 		{
-			m_bLekmodHostSession = false;
+			m_bHostSession = false;
 			StartSession();
 		}
-		else if (iTurn == m_iLekmodVoteTurn - 4 && GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_ROTATION) == 0)
+		else if (iTurn == m_iVoteTurn - 4 && GC.getGame().GetGameLeagues()->SumActive(LRC_ROTATION) == 0)
 		{
-			LekmodStartHostSession();
+			StartHostSession();
 		}
 	}
 
-	if (m_iLekmodVoteTurn != MAX_INT)
+	if (m_iVoteTurn != MAX_INT)
 	{
-		SetTurnsUntilSession(MAX(0, m_iLekmodVoteTurn - iTurn));
+		SetTurnsUntilSession(MAX(0, m_iVoteTurn - iTurn));
 		if (!IsInSession() && GetTurnsUntilSession() == GC.getLEAGUE_SESSION_SOON_WARNING_TURNS())
 		{
 			NotifySessionSoon(GetTurnsUntilSession());
@@ -2124,13 +2124,13 @@ void CvLeague::DoTurn(LeagueSpecialSessionTypes eTriggeredSpecialSession)
 	}
 
 	// World leader votes start 7 turns after the first player reaches the Atomic Era
-	if (m_iLekmodLeaderVoteTurn < 0)
+	if (m_iLeaderVoteTurn < 0)
 	{
 		VictoryTypes eDiploVictory = (VictoryTypes) GC.getInfoTypeForString("VICTORY_DIPLOMATIC", true);
 		EraTypes eAtomic = (EraTypes) GC.getInfoTypeForString("ERA_POSTMODERN", true);
 		if (eDiploVictory != NO_VICTORY && GC.getGame().isVictoryValid(eDiploVictory) && eAtomic != NO_ERA && LeagueHelpers::GetGameEraForTrigger() >= eAtomic)
 		{
-			m_iLekmodLeaderVoteTurn = iTurn + 6;
+			m_iLeaderVoteTurn = iTurn + 6;
 		}
 	}
 
@@ -2259,8 +2259,8 @@ void CvLeague::DoChangeCustomName(PlayerTypes ePlayer, const char* szCustomName)
 
 int CvLeague::GetSessionTurnInterval()
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
-	return LekmodGetSessionInterval();
+#ifdef CONGRESS_CYCLE
+	return GetSessionInterval();
 #endif
 	// Determined by most recent special session
 	int iInterval = GC.getLEAGUE_SESSION_INTERVAL_BASE_TURNS();
@@ -2357,14 +2357,14 @@ void CvLeague::ResetTurnsUntilSession()
 
 int CvLeague::GetTurnsUntilVictorySession()
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
-#ifdef LEKMOD_SPY_WONDERS
-	if (m_iLekmodExtraLeaderVoteTurn >= 0 && (m_iLekmodLeaderVoteTurn < 0 || m_iLekmodExtraLeaderVoteTurn < m_iLekmodLeaderVoteTurn))
-		return MAX(0, m_iLekmodExtraLeaderVoteTurn - (GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bLekmodInTransition ? 1 : 0)));
+#ifdef CONGRESS_CYCLE
+#ifdef SPY_WONDERS
+	if (m_iExtraLeaderVoteTurn >= 0 && (m_iLeaderVoteTurn < 0 || m_iExtraLeaderVoteTurn < m_iLeaderVoteTurn))
+		return MAX(0, m_iExtraLeaderVoteTurn - (GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bInTransition ? 1 : 0)));
 #endif
-	if (m_iLekmodLeaderVoteTurn < 0)
+	if (m_iLeaderVoteTurn < 0)
 		return 999;
-	return MAX(0, m_iLekmodLeaderVoteTurn - (GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bLekmodInTransition ? 1 : 0)));
+	return MAX(0, m_iLeaderVoteTurn - (GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bInTransition ? 1 : 0)));
 #endif
 	VictoryTypes eDiploVictory = (VictoryTypes) GC.getInfoTypeForString("VICTORY_DIPLOMATIC", true);
 	if (eDiploVictory == NO_VICTORY)
@@ -2464,7 +2464,7 @@ LeagueSpecialSessionTypes CvLeague::GetCurrentSpecialSession() const
 
 bool CvLeague::CanStartSpecialSession(LeagueSpecialSessionTypes /*eSpecialSession*/)
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Only marks the era; no session is held
 	return true;
 #endif
@@ -2828,7 +2828,7 @@ bool CvLeague::CanProposeEnact(ResolutionTypes eResolution, PlayerTypes ePropose
 		}
 	}
 	
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	if (pInfo->IsLekmodDisabled())
 	{
 		bValid = false;
@@ -2836,7 +2836,7 @@ bool CvLeague::CanProposeEnact(ResolutionTypes eResolution, PlayerTypes ePropose
 	// Every living (human) major civ must have reached an era
 	for (int iAll = 0; iAll < 2; iAll++)
 	{
-		const EraTypes eAllEra = (iAll == 0) ? pInfo->GetLekmodAllPlayersEra() : pInfo->GetLekmodAllHumansEra();
+		const EraTypes eAllEra = (iAll == 0) ? pInfo->GetAllPlayersEra() : pInfo->GetAllHumansEra();
 		if (eAllEra == NO_ERA)
 			continue;
 		bool bAllThere = true;
@@ -2850,19 +2850,19 @@ bool CvLeague::CanProposeEnact(ResolutionTypes eResolution, PlayerTypes ePropose
 		{
 			if (sTooltipSink != NULL && GC.getEraInfo(eAllEra) != NULL)
 			{
-				Localization::String sTemp = Localization::Lookup(iAll == 0 ? "TXT_KEY_LEKMOD_RESOLUTION_NEEDS_ALL_ERA" : "TXT_KEY_LEKMOD_RESOLUTION_NEEDS_ALL_HUMANS_ERA");
+				Localization::String sTemp = Localization::Lookup(iAll == 0 ? "TXT_KEY_RESOLUTION_NEEDS_ALL_ERA" : "TXT_KEY_RESOLUTION_NEEDS_ALL_HUMANS_ERA");
 				sTemp << GC.getEraInfo(eAllEra)->GetDescriptionKey();
 				(*sTooltipSink) += sTemp.toUTF8();
 			}
 			bValid = false;
 		}
 	}
-	if (pInfo->GetLekmodMinCongressEra() != NO_ERA && LeagueHelpers::GetGameEraForTrigger() < pInfo->GetLekmodMinCongressEra())
+	if (pInfo->GetMinCongressEra() != NO_ERA && LeagueHelpers::GetGameEraForTrigger() < pInfo->GetMinCongressEra())
 	{
-		if (sTooltipSink != NULL && GC.getEraInfo(pInfo->GetLekmodMinCongressEra()) != NULL)
+		if (sTooltipSink != NULL && GC.getEraInfo(pInfo->GetMinCongressEra()) != NULL)
 		{
-			Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_RESOLUTION_NEEDS_ERA");
-			sTemp << GC.getEraInfo(pInfo->GetLekmodMinCongressEra())->GetDescriptionKey();
+			Localization::String sTemp = Localization::Lookup("TXT_KEY_RESOLUTION_NEEDS_ERA");
+			sTemp << GC.getEraInfo(pInfo->GetMinCongressEra())->GetDescriptionKey();
 			(*sTooltipSink) += sTemp.toUTF8();
 		}
 		bValid = false;
@@ -3239,9 +3239,9 @@ bool CvLeague::IsRepealProposed(int iResolutionID) const
 	return false;
 }
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 /// Host vote choices: AIs only while no human major civ is alive
-static bool LekmodIsHostCandidate(PlayerTypes ePlayer)
+static bool IsHostCandidate(PlayerTypes ePlayer)
 {
 	if (GET_PLAYER(ePlayer).isHuman())
 		return true;
@@ -3253,7 +3253,7 @@ static bool LekmodIsHostCandidate(PlayerTypes ePlayer)
 	return true;
 }
 #else
-static bool LekmodIsHostCandidate(PlayerTypes) { return true; }
+static bool IsHostCandidate(PlayerTypes) { return true; }
 #endif
 #if defined(AUI_WARNING_FIXES) || defined(AUI_CONSTIFY)
 std::vector<int> CvLeague::GetChoicesForDecision(ResolutionDecisionTypes eDecision, PlayerTypes eDecider) const
@@ -3311,7 +3311,7 @@ std::vector<int> CvLeague::GetChoicesForDecision(ResolutionDecisionTypes eDecisi
 			for (uint i = 0; i < m_vMembers.size(); i++)
 			{
 				const PlayerTypes eMember = m_vMembers[i].ePlayer;
-				if (bVictoryProposed ? (eMember == eDecider) : (!GET_PLAYER(eMember).isMinorCiv() && LekmodIsHostCandidate(eMember)))
+				if (bVictoryProposed ? (eMember == eDecider) : (!GET_PLAYER(eMember).isMinorCiv() && IsHostCandidate(eMember)))
 					vChoices.push_back(eMember);
 			}
 		}
@@ -3319,7 +3319,7 @@ std::vector<int> CvLeague::GetChoicesForDecision(ResolutionDecisionTypes eDecisi
 #else
 		for (uint i = 0; i < m_vMembers.size(); i++)
 		{
-			if (!GET_PLAYER(m_vMembers[i].ePlayer).isMinorCiv() && LekmodIsHostCandidate(m_vMembers[i].ePlayer))
+			if (!GET_PLAYER(m_vMembers[i].ePlayer).isMinorCiv() && IsHostCandidate(m_vMembers[i].ePlayer))
 			{
 				vChoices.push_back(m_vMembers[i].ePlayer);
 			}
@@ -3389,7 +3389,7 @@ std::vector<ResolutionTypes> CvLeague::GetInactiveResolutions() const
 	{
 		ResolutionTypes e = (ResolutionTypes)i;
 		CvResolutionEntry* pInfo = GC.getResolutionInfo(e);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		if (pInfo && !pInfo->IsLekmodDisabled() && !pInfo->IsNoProposalByPlayer()) // Choose Host and World Leader are never proposed
 #else
 		if (pInfo)
@@ -3523,19 +3523,19 @@ void CvLeague::AssignSecondProposalPrivilege()
 
 	int iPrivileges = GetNumProposersPerSession() - 1;
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Most votes, ties at random
 	while (iPrivileges > 0)
 	{
-		Member* pBest = LekmodPickSecondProposer();
+		Member* pBest = PickSecondProposer();
 		if (pBest == NULL)
 			break;
 		pBest->bMayPropose = true;
 		pBest->iProposals = GC.getLEAGUE_MEMBER_PROPOSALS_BASE();
 		iPrivileges--;
 	}
-	m_iLekmodPrivilegeTurn = GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bLekmodInTransition ? 1 : 0);
-	LekmodCallForProposals();
+	m_iPrivilegeTurn = GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bInTransition ? 1 : 0);
+	CallForProposals();
 #elif defined(LEKMOD_WC_RESPECT_ACTIVATION_ORDER)
 	// Highest votes; ties break by activation order (option on) or lower player ID (option off).
 	while (iPrivileges > 0)
@@ -3779,9 +3779,9 @@ int CvLeague::GetSpentVotesForMember(PlayerTypes ePlayer)
 	return iVotes;
 }
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 /// Congress era as 0..4 (Renaissance or earlier, Industrial, Modern, Atomic, Information) for the vote tables
-static int LekmodCongressEraIndex()
+static int CongressEraIndex()
 {
 	const int iRenaissance = GC.getInfoTypeForString("ERA_RENAISSANCE", true);
 	int iIndex = (int)LeagueHelpers::GetGameEraForTrigger() - iRenaissance;
@@ -3789,10 +3789,10 @@ static int LekmodCongressEraIndex()
 		iIndex = 0;
 	return MIN(iIndex, 4);
 }
-static const int s_aiLekmodMemberVotes[5] = {1, 2, 3, 4, 5};
-static const int s_aiLekmodCapitalVotes[5] = {0, 1, 1, 2, 3};
-static const int s_aiLekmodHostVotes[5] = {1, 1, 2, 2, 2};
-static const int s_aiLekmodCityStateVotes[5] = {0, 1, 1, 1, 2};
+static const int s_aiMemberVotes[5] = {1, 2, 3, 4, 5};
+static const int s_aiCapitalVotes[5] = {0, 1, 1, 2, 3};
+static const int s_aiHostVotes[5] = {1, 1, 2, 2, 2};
+static const int s_aiCityStateVotes[5] = {0, 1, 1, 1, 2};
 #endif
 
 int CvLeague::GetCoreVotesForMember(PlayerTypes ePlayer)
@@ -3819,9 +3819,9 @@ int CvLeague::GetCoreVotesForMember(PlayerTypes ePlayer)
 		CvAssert(pMember != NULL);
 		if (pMember == NULL) return GC.getLEAGUE_MEMBER_VOTES_BASE();
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// Membership: 1/2/3/4/5 by congress era
-		iVotes += s_aiLekmodMemberVotes[LekmodCongressEraIndex()];
+		iVotes += s_aiMemberVotes[CongressEraIndex()];
 #else
 		iVotes += pInfo->GetCivDelegates();
 #endif
@@ -3865,8 +3865,8 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 		int iHostVotes = 0;
 		if (IsHostMember(ePlayer))
 		{
-#ifdef LEKMOD_CONGRESS_CYCLE
-			iHostVotes += s_aiLekmodHostVotes[LekmodCongressEraIndex()];
+#ifdef CONGRESS_CYCLE
+			iHostVotes += s_aiHostVotes[CongressEraIndex()];
 #else
 			iHostVotes += pInfo->GetHostDelegates();
 #endif
@@ -3874,10 +3874,10 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 		iVotes += iHostVotes;
 
 		// City-State allies
-#ifdef LEKMOD_CONGRESS_CYCLE
-		const int iLekmodVotesPerCS = s_aiLekmodCityStateVotes[LekmodCongressEraIndex()];
+#ifdef CONGRESS_CYCLE
+		const int iVotesPerCS = s_aiCityStateVotes[CongressEraIndex()];
 #else
-		const int iLekmodVotesPerCS = pInfo->GetCityStateDelegates();
+		const int iVotesPerCS = pInfo->GetCityStateDelegates();
 #endif
 		int iCityStateVotes = 0;
 		for (int i = MAX_MAJOR_CIVS; i < MAX_CIV_PLAYERS; i++)
@@ -3885,7 +3885,7 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 			PlayerTypes eMinor = (PlayerTypes) i;
 			if (GET_PLAYER(eMinor).isAlive() && GET_PLAYER(eMinor).GetMinorCivAI()->IsAllies(ePlayer))
 			{
-				iCityStateVotes += iLekmodVotesPerCS;
+				iCityStateVotes += iVotesPerCS;
 			}
 		}
 		iVotes += iCityStateVotes;
@@ -3897,14 +3897,14 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 			PlayerTypes eMajor = (PlayerTypes) i;
 			if (GET_PLAYER(eMajor).isAlive())
 			{
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 				// +1 per other civ's diplomat established in our capital
-				if (eMajor != ePlayer && GET_PLAYER(eMajor).GetEspionage()->LekmodHasDiplomatWith(ePlayer))
+				if (eMajor != ePlayer && GET_PLAYER(eMajor).GetEspionage()->HasDiplomatWith(ePlayer))
 				{
 					iDiplomatVotes += 1;
 				}
 				if (false)
-#elif defined(LEKMOD_CONGRESS_CYCLE)
+#elif defined(CONGRESS_CYCLE)
 				if (false) // no Delegates from Diplomats
 #else
 				if (GET_PLAYER(ePlayer).GetEspionage()->IsMyDiplomatVisitingThem(eMajor))
@@ -3918,9 +3918,9 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 
 		// Wonders
 		int iWonderVotes = GET_PLAYER(ePlayer).GetExtraLeagueVotes();
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// Buildings with more votes from the Atomic Era (Forbidden Palace)
-		if (LekmodCongressEraIndex() >= 3)
+		if (CongressEraIndex() >= 3)
 		{
 			for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 			{
@@ -3941,19 +3941,19 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 		iVotes += iTechVotes;
 		// League Votes from Policies
 		int iPolicyVotes = GET_PLAYER(ePlayer).GetPolicyExtraLeagueVotes();
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// Policies with more votes per era from the Industrial Era (Patronage finisher)
 		for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
 		{
 			CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
 			if (pkPolicy != NULL && pkPolicy->GetLeagueVotesPerEraFromIndustrial() != 0 && GET_PLAYER(ePlayer).GetPlayerPolicies()->HasPolicy((PolicyTypes)iPolicy) && !GET_PLAYER(ePlayer).GetPlayerPolicies()->IsPolicyBlocked((PolicyTypes)iPolicy))
-				iPolicyVotes += pkPolicy->GetLeagueVotesPerEraFromIndustrial() * LekmodCongressEraIndex();
+				iPolicyVotes += pkPolicy->GetLeagueVotesPerEraFromIndustrial() * CongressEraIndex();
 		}
 #endif
 		iVotes += iPolicyVotes;
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 		// Free World: +1 per two allied City-States (gone with the ideology)
-		iVotes += GET_PLAYER(ePlayer).GetLekmodAlliedCSVotes();
+		iVotes += GET_PLAYER(ePlayer).GetAlliedCSVotes();
 #endif
 #endif
 
@@ -3964,7 +3964,7 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 		// World Ideology
 		int iWorldIdeologyVotes = GetExtraVotesForFollowingIdeology(ePlayer);
 		iVotes += iWorldIdeologyVotes;
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 		// Beliefs.LeagueVotes of the religion this civ founded (Mandate of God)
 		int iBeliefVotes = 0;
 		{
@@ -3983,24 +3983,24 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 		}
 		iVotes += iBeliefVotes;
 #endif
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// Original capitals of other civilizations
 		int iCapitalVotes = 0;
-		if (s_aiLekmodCapitalVotes[LekmodCongressEraIndex()] + GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_CAPTURED_CAPITAL_VOTES) > 0)
+		if (s_aiCapitalVotes[CongressEraIndex()] + GC.getGame().GetGameLeagues()->SumActive(LRC_CAPTURED_CAPITAL_VOTES) > 0)
 		{
 			int iCityLoop;
 			for (CvCity* pLoopCity = GET_PLAYER(ePlayer).firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iCityLoop))
 			{
 				if (pLoopCity->IsOriginalMajorCapital() && pLoopCity->getOriginalOwner() != ePlayer)
-					iCapitalVotes += s_aiLekmodCapitalVotes[LekmodCongressEraIndex()] + GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_CAPTURED_CAPITAL_VOTES);
+					iCapitalVotes += s_aiCapitalVotes[CongressEraIndex()] + GC.getGame().GetGameLeagues()->SumActive(LRC_CAPTURED_CAPITAL_VOTES);
 			}
 		}
 		iVotes += iCapitalVotes;
 		// Own proposals that passed
-		int iPassedVotes = pMember->iLekmodPassedProposals;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+		int iPassedVotes = pMember->iPassedProposals;
+#ifdef CIV_TRAIT_FLAGS
 		// Switzerland: more per passed proposal
-		iPassedVotes += pMember->iLekmodPassedProposals * GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitInt(LTI_PASSED_PROPOSAL_EXTRA_VOTES);
+		iPassedVotes += pMember->iPassedProposals * GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitInt(LTI_PASSED_PROPOSAL_EXTRA_VOTES);
 #endif
 		iVotes += iPassedVotes;
 		// Embargoed: -1
@@ -4055,17 +4055,17 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 				sTemp << iHostVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
-			if (iLekmodVotesPerCS > 0) // Show even if we have none from this source, to remind players that CS can give Delegates
+			if (iVotesPerCS > 0) // Show even if we have none from this source, to remind players that CS can give Delegates
 			{
 				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_CS_VOTES");
 				sTemp << iCityStateVotes;
-				sTemp << iLekmodVotesPerCS;
+				sTemp << iVotesPerCS;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
 			if (iDiplomatVotes > 0)
 			{
-#ifdef LEKMOD_DIPLOMAT_RULES
-				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_LEAGUE_VOTES_HOSTED_DIPLOMATS");
+#ifdef DIPLOMAT_RULES
+				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_VOTES_HOSTED_DIPLOMATS");
 				sTemp << iDiplomatVotes;
 #else
 				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_OVERVIEW_MEMBER_DETAILS_DIPLOMAT_VOTES");
@@ -4114,36 +4114,36 @@ int CvLeague::CalculateStartingVotesForMember(PlayerTypes ePlayer, bool bForceUp
 				sTemp << iWorldIdeologyVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			if (iCapitalVotes > 0)
 			{
-				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_LEAGUE_VOTES_CAPITALS");
+				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_VOTES_CAPITALS");
 				sTemp << iCapitalVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 			if (iBeliefVotes > 0)
 			{
-				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_LEAGUE_VOTES_BELIEF");
+				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_VOTES_BELIEF");
 				sTemp << iBeliefVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
 #endif
 			if (iPassedVotes > 0)
 			{
-				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_LEAGUE_VOTES_PASSED");
+				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_VOTES_PASSED");
 				sTemp << iPassedVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
 			if (iEmbargoVotes != 0)
 			{
-				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_LEAGUE_VOTES_EMBARGO");
+				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_VOTES_EMBARGO");
 				sTemp << iEmbargoVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
 			if (iInfluenceVotes != 0)
 			{
-				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_LEAGUE_VOTES_INFLUENCE");
+				Localization::String sTemp = Localization::Lookup("TXT_KEY_LEAGUE_VOTES_INFLUENCE");
 				sTemp << iInfluenceVotes;
 				pMember->sVoteSources += sTemp.toUTF8();
 			}
@@ -4595,7 +4595,7 @@ float CvLeague::GetContributionTierThreshold(ContributionTier eTier, LeagueProje
 	case CONTRIBUTION_TIER_1:
 		{
 			fThreshold = GC.getLEAGUE_PROJECT_REWARD_TIER_1_THRESHOLD() * GetProjectCostPerPlayer(eLeagueProject);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			fThreshold = (float)(((int)fThreshold / 100) * 100); // whole Production (250 on quick)
 #endif
 			break;
@@ -4603,7 +4603,7 @@ float CvLeague::GetContributionTierThreshold(ContributionTier eTier, LeagueProje
 	case CONTRIBUTION_TIER_2:
 		{
 			fThreshold = GC.getLEAGUE_PROJECT_REWARD_TIER_2_THRESHOLD() * GetProjectCostPerPlayer(eLeagueProject);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			fThreshold = (float)(((int)fThreshold / 100) * 100); // whole Production (500 on quick)
 #endif
 			break;
@@ -4794,7 +4794,7 @@ bool CvLeague::IsNoTrainingNuclearWeapons()
 int CvLeague::GetExtraVotesForFollowingReligion(PlayerTypes ePlayer)
 {
 	int iVotes = 0;
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// World Religion gives no votes once the congress era is Atomic
 	const EraTypes eAtomic = (EraTypes) GC.getInfoTypeForString("ERA_POSTMODERN", true);
 	if (eAtomic != NO_ERA && LeagueHelpers::GetGameEraForTrigger() >= eAtomic)
@@ -4830,7 +4830,7 @@ int CvLeague::GetCityTourismModifier(const CvCity* pCity)
 				iMod += it->GetEffects()->iHolyCityTourism;
 			}
 		}
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		CvResolutionEntry* pTourismInfo = GC.getResolutionInfo(it->GetType());
 		if (pTourismInfo != NULL)
 			iMod += pTourismInfo->GetLekmodInt(LRC_TOURISM);
@@ -6091,19 +6091,19 @@ void CvLeague::CheckProjectAchievements()
 	}
 }
 
-#ifdef LEKMOD_CONGRESS_CYCLE
-#ifdef LEKMOD_CONGRESS_CYCLE
-static const char* s_aszLekmodResolutionColumns[NUM_LEKMOD_RESOLUTION_COLUMNS] =
+#ifdef CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
+static const char* s_aszResolutionColumns[NUM_RESOLUTION_COLUMNS] =
 {
-	"LekmodDurationTurns", "LekmodSpaceshipCostModifier", "LekmodAttackModifier", "LekmodDevelopmentFund", "LekmodBreakdown",
-	"LekmodCapturedCapitalVotes", "LekmodLuxuryHappinessPercent", "LekmodBlackout", "LekmodRotatingPresidency", "LekmodExperienceModifier",
-	"LekmodAirExperienceModifier", "LekmodTargetVotes", "LekmodTargetCombatModifier", "LekmodTargetNoTrade", "LekmodFirstTechGoldPercent",
-	"LekmodTechDiscountPerCiv", "LekmodClimateReparations", "LekmodHappinessPerFactory", "LekmodTransparency", "LekmodTourismModifier",
-	"LekmodCivilLiberties", "LekmodNukeCostModifier", "LekmodStealSlower"
+	"DurationTurns", "SpaceshipCostModifier", "AttackModifier", "DevelopmentFund", "LekmodBreakdown",
+	"CapturedCapitalVotes", "LuxuryHappinessPercent", "LekmodBlackout", "RotatingPresidency", "ExperienceModifier",
+	"AirExperienceModifier", "TargetVotes", "TargetCombatModifier", "TargetNoTrade", "FirstTechGoldPercent",
+	"TechDiscountPerCiv", "ClimateReparations", "HappinessPerFactory", "LekmodTransparency", "LekmodTourismModifier",
+	"CivilLiberties", "NukeCostModifier", "StealSlower"
 };
 
 /// Sum of a Lekmod column over the active resolutions (only those whose chosen civ is eTarget, if given)
-int CvGameLeagues::LekmodSumActive(int eColumn, PlayerTypes eTarget)
+int CvGameLeagues::SumActive(int eColumn, PlayerTypes eTarget)
 {
 	CvLeague* pLeague = GetActiveLeague();
 	if (pLeague == NULL || GC.getGame().isOption(GAMEOPTION_NO_LEAGUES))
@@ -6138,7 +6138,7 @@ int CvGameLeagues::LekmodBuildingProductionModifier(BuildingClassTypes eClass)
 }
 
 /// Removes an active resolution and its effects (expiry, Breakdown, Blackout)
-void CvLeague::LekmodRemoveActiveResolution(int iResolutionID)
+void CvLeague::RemoveActiveResolution(int iResolutionID)
 {
 	for (ActiveResolutionList::iterator it = m_vActiveResolutions.begin(); it != m_vActiveResolutions.end(); ++it)
 	{
@@ -6159,19 +6159,19 @@ void CvLeague::LekmodRemoveActiveResolution(int iResolutionID)
 }
 
 /// Every major civ sees the cities of the other major civs and 2 tiles around them, live (Diplomatic Transparency).
-/// Refreshed each turn: the vision added last time is removed first (m_aiLekmodTransparencyVision, saved).
-void CvLeague::LekmodRevealCities()
+/// Refreshed each turn: the vision added last time is removed first (m_aiTransparencyVision, saved).
+void CvLeague::RevealCities()
 {
-	for (uint i = 0; i < m_aiLekmodTransparencyVision.size(); i++)
+	for (uint i = 0; i < m_aiTransparencyVision.size(); i++)
 	{
-		const int iPlot = m_aiLekmodTransparencyVision[i] / MAX_TEAMS;
-		const TeamTypes eTeam = (TeamTypes)(m_aiLekmodTransparencyVision[i] % MAX_TEAMS);
+		const int iPlot = m_aiTransparencyVision[i] / MAX_TEAMS;
+		const TeamTypes eTeam = (TeamTypes)(m_aiTransparencyVision[i] % MAX_TEAMS);
 		CvPlot* pPlot = GC.getMap().plotByIndex(iPlot);
 		if (pPlot != NULL)
 			pPlot->changeVisibilityCount(eTeam, -1, NO_INVISIBLE, true, false);
 	}
-	m_aiLekmodTransparencyVision.clear();
-	if (GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_TRANSPARENCY) == 0)
+	m_aiTransparencyVision.clear();
+	if (GC.getGame().GetGameLeagues()->SumActive(LRC_TRANSPARENCY) == 0)
 		return;
 
 	for (int iViewer = 0; iViewer < MAX_MAJOR_CIVS; iViewer++)
@@ -6195,7 +6195,7 @@ void CvLeague::LekmodRevealCities()
 						if (pPlot == NULL)
 							continue;
 						pPlot->changeVisibilityCount(kViewer.getTeam(), 1, NO_INVISIBLE, true, false);
-						m_aiLekmodTransparencyVision.push_back(pPlot->GetPlotIndex() * MAX_TEAMS + (int)kViewer.getTeam());
+						m_aiTransparencyVision.push_back(pPlot->GetPlotIndex() * MAX_TEAMS + (int)kViewer.getTeam());
 					}
 				}
 			}
@@ -6204,7 +6204,7 @@ void CvLeague::LekmodRevealCities()
 }
 
 /// One-shot effects of the new proposals, before the resolution becomes active
-void CvLeague::LekmodDoEnactOneShot(CvEnactProposal* pProposal)
+void CvLeague::DoEnactOneShot(CvEnactProposal* pProposal)
 {
 	CvResolutionEntry* pInfo = GC.getResolutionInfo(pProposal->GetType());
 	if (pInfo == NULL)
@@ -6215,7 +6215,7 @@ void CvLeague::LekmodDoEnactOneShot(CvEnactProposal* pProposal)
 	if (pInfo->GetLekmodInt(LRC_BREAKDOWN) != 0)
 	{
 		while (!m_vActiveResolutions.empty())
-			LekmodRemoveActiveResolution(m_vActiveResolutions.begin()->GetID());
+			RemoveActiveResolution(m_vActiveResolutions.begin()->GetID());
 		for (int iA = 0; iA < MAX_MAJOR_CIVS; iA++)
 		{
 			CvPlayer& kA = GET_PLAYER((PlayerTypes)iA);
@@ -6230,22 +6230,22 @@ void CvLeague::LekmodDoEnactOneShot(CvEnactProposal* pProposal)
 					GET_TEAM(kA.getTeam()).declareWar(kB.getTeam());
 			}
 		}
-		if (m_iLekmodLeaderVoteTurn >= 0)
-			m_iLekmodLeaderVoteTurn += 3;
-#ifdef LEKMOD_SPY_WONDERS
-		if (m_iLekmodExtraLeaderVoteTurn >= 0)
-			m_iLekmodExtraLeaderVoteTurn += 3;
+		if (m_iLeaderVoteTurn >= 0)
+			m_iLeaderVoteTurn += 3;
+#ifdef SPY_WONDERS
+		if (m_iExtraLeaderVoteTurn >= 0)
+			m_iExtraLeaderVoteTurn += 3;
 #endif
 	}
 
 	// Repeals another resolution (Blackout ends Diplomatic Transparency)
-	if (pInfo->GetLekmodRepealsResolution() != NO_RESOLUTION)
+	if (pInfo->GetRepealsResolution() != NO_RESOLUTION)
 	{
 		for (uint i = 0; i < m_vActiveResolutions.size(); i++)
 		{
-			if (m_vActiveResolutions[i].GetType() == pInfo->GetLekmodRepealsResolution())
+			if (m_vActiveResolutions[i].GetType() == pInfo->GetRepealsResolution())
 			{
-				LekmodRemoveActiveResolution(m_vActiveResolutions[i].GetID());
+				RemoveActiveResolution(m_vActiveResolutions[i].GetID());
 				break;
 			}
 		}
@@ -6357,7 +6357,7 @@ void CvLeague::LekmodDoEnactOneShot(CvEnactProposal* pProposal)
 }
 
 /// Resolutions that end after a number of turns
-void CvLeague::LekmodDoExpiry()
+void CvLeague::DoExpiry()
 {
 	const int iTurn = GC.getGame().getGameTurn();
 	bool bAgain = true;
@@ -6370,7 +6370,7 @@ void CvLeague::LekmodDoExpiry()
 			if (pInfo == NULL || pInfo->GetLekmodInt(LRC_DURATION) <= 0 || iTurn < it->GetTurnEnacted() + pInfo->GetLekmodInt(LRC_DURATION))
 				continue;
 			// tell everyone
-			Localization::String sSummary = Localization::Lookup("TXT_KEY_LEKMOD_RESOLUTION_EXPIRED");
+			Localization::String sSummary = Localization::Lookup("TXT_KEY_RESOLUTION_EXPIRED");
 			sSummary << pInfo->GetDescriptionKey();
 			for (uint i = 0; i < m_vMembers.size(); i++)
 			{
@@ -6378,7 +6378,7 @@ void CvLeague::LekmodDoExpiry()
 				if (kPlayer.isHuman() && kPlayer.isAlive() && kPlayer.GetNotifications())
 					kPlayer.GetNotifications()->Add(NOTIFICATION_LEAGUE_VOTING_DONE, sSummary.toUTF8(), sSummary.toUTF8(), -1, -1, GetID());
 			}
-			LekmodRemoveActiveResolution(it->GetID());
+			RemoveActiveResolution(it->GetID());
 			bAgain = true;
 			break;
 		}
@@ -6388,9 +6388,9 @@ void CvLeague::LekmodDoExpiry()
 /// Rotating Presidency: the human civs in alphabetical order (fixed the first time it is enacted, AIs skipped);
 /// each session takes the next two places as host and second proposer, so with an even count the second round swaps the pairs
 /// (ABCDEF: A/B, C/D, E/F, B/A, D/C, F/E, ...). Civs that are gone drop out and the rest move up.
-void CvLeague::LekmodPickRotationHost()
+void CvLeague::PickRotationHost()
 {
-	if (m_aiLekmodRotation.empty())
+	if (m_aiRotation.empty())
 	{
 		std::vector< std::pair<CvString, int> > vOrder;
 		for (uint i = 0; i < m_vMembers.size(); i++)
@@ -6404,26 +6404,26 @@ void CvLeague::LekmodPickRotationHost()
 			vOrder.push_back(std::make_pair(CvString(pCiv ? pCiv->GetType() : ""), (int)ePlayer));
 		}
 		std::sort(vOrder.begin(), vOrder.end());
-		m_aiLekmodRotation.push_back(0);
-		m_aiLekmodRotation.push_back(NO_PLAYER);
+		m_aiRotation.push_back(0);
+		m_aiRotation.push_back(NO_PLAYER);
 		for (uint i = 0; i < vOrder.size(); i++)
-			m_aiLekmodRotation.push_back(vOrder[i].second);
+			m_aiRotation.push_back(vOrder[i].second);
 	}
 
 	std::vector<PlayerTypes> vLiving;
-	for (uint i = 2; i < m_aiLekmodRotation.size(); i++)
+	for (uint i = 2; i < m_aiRotation.size(); i++)
 	{
-		PlayerTypes ePlayer = (PlayerTypes)m_aiLekmodRotation[i];
+		PlayerTypes ePlayer = (PlayerTypes)m_aiRotation[i];
 		if (ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS && GET_PLAYER(ePlayer).isAlive() && GET_PLAYER(ePlayer).isHuman() && IsMember(ePlayer))
 			vLiving.push_back(ePlayer);
 	}
-	m_aiLekmodRotation[1] = NO_PLAYER;
+	m_aiRotation[1] = NO_PLAYER;
 	const int iNum = (int)vLiving.size();
 	if (iNum == 0)
 		return;
 
-	const int iSession = m_aiLekmodRotation[0];
-	m_aiLekmodRotation[0] = iSession + 1;
+	const int iSession = m_aiRotation[0];
+	m_aiRotation[0] = iSession + 1;
 	if (iNum == 1)
 	{
 		SetHostMember(vLiving[0]);
@@ -6443,16 +6443,16 @@ void CvLeague::LekmodPickRotationHost()
 		iHost = 2 * iPair + (bSwapped ? 1 : 0);
 		iSecond = 2 * iPair + (bSwapped ? 0 : 1);
 	}
-	m_aiLekmodRotation[1] = vLiving[iSecond];
+	m_aiRotation[1] = vLiving[iSecond];
 	SetHostMember(vLiving[iHost]);
 }
 
 /// Rotating Presidency: this session's second proposer (NO_PLAYER when the rotation isn't running)
-PlayerTypes CvLeague::LekmodGetRotationSecond() const
+PlayerTypes CvLeague::GetRotationSecond() const
 {
-	if (m_aiLekmodRotation.size() < 2 || GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_ROTATION) == 0)
+	if (m_aiRotation.size() < 2 || GC.getGame().GetGameLeagues()->SumActive(LRC_ROTATION) == 0)
 		return NO_PLAYER;
-	return (PlayerTypes)m_aiLekmodRotation[1];
+	return (PlayerTypes)m_aiRotation[1];
 }
 #endif
 
@@ -6460,11 +6460,11 @@ PlayerTypes CvLeague::LekmodGetRotationSecond() const
 void CvLeague::LekmodDoTurnLate()
 {
 	const int iTurn = GC.getGame().getGameTurn();
-	LekmodCongressLog("DoTurnLate: turn %d, vote turn %d, in session %d, active resolutions %d", iTurn, m_iLekmodVoteTurn, IsInSession() ? 1 : 0, (int)m_vActiveResolutions.size());
+	CongressLog("DoTurnLate: turn %d, vote turn %d, in session %d, active resolutions %d", iTurn, m_iVoteTurn, IsInSession() ? 1 : 0, (int)m_vActiveResolutions.size());
 	if (IsInSession())
 	{
 		// Host election runs during V-4, voting during V; both resolve at the start of the following turn
-		const bool bDue = m_bLekmodHostSession ? (iTurn > m_iLekmodVoteTurn - 4) : (iTurn > m_iLekmodVoteTurn);
+		const bool bDue = m_bHostSession ? (iTurn > m_iVoteTurn - 4) : (iTurn > m_iVoteTurn);
 		if (bDue)
 		{
 			for (uint i = 0; i < m_vMembers.size(); i++)
@@ -6472,64 +6472,64 @@ void CvLeague::LekmodDoTurnLate()
 				if (CanVote(m_vMembers[i].ePlayer))
 					DoVoteAbstain(m_vMembers[i].ePlayer, GetRemainingVotesForMember(m_vMembers[i].ePlayer));
 			}
-			const bool bHostSession = m_bLekmodHostSession;
+			const bool bHostSession = m_bHostSession;
 			FinishSession();
 			if (bHostSession)
 			{
-				LekmodStartProposals(iTurn, /*bCallForProposals*/ true);
+				StartProposals(iTurn, /*bCallForProposals*/ true);
 			}
 		}
 	}
 
 	// Rotating Presidency: no host vote; the rotation names the host (and the second proposer) and proposals open
-	if (!IsInSession() && iTurn == m_iLekmodVoteTurn - 3 && m_iLekmodPrivilegeTurn < iTurn && GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_ROTATION) != 0
-		&& GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BREAKDOWN) == 0)
+	if (!IsInSession() && iTurn == m_iVoteTurn - 3 && m_iPrivilegeTurn < iTurn && GC.getGame().GetGameLeagues()->SumActive(LRC_ROTATION) != 0
+		&& GC.getGame().GetGameLeagues()->SumActive(LRC_BREAKDOWN) == 0)
 	{
-		LekmodPickRotationHost();
-		LekmodStartProposals(iTurn, /*bCallForProposals*/ true);
+		PickRotationHost();
+		StartProposals(iTurn, /*bCallForProposals*/ true);
 	}
-	LekmodDoExpiry();
-	LekmodRevealCities();
+	DoExpiry();
+	RevealCities();
 	// last turn's World Leader vote takes effect now
-	LekmodResolveWorldLeaderVote();
-	if (m_iLekmodLeaderVoteTurn >= 0 && iTurn >= m_iLekmodLeaderVoteTurn)
+	ResolveWorldLeaderVote();
+	if (m_iLeaderVoteTurn >= 0 && iTurn >= m_iLeaderVoteTurn)
 	{
-		m_iLekmodLeaderVoteTurn = iTurn + 7;
-		LekmodDoWorldLeaderVote();
+		m_iLeaderVoteTurn = iTurn + 7;
+		DoWorldLeaderVote();
 	}
-#ifdef LEKMOD_SPY_WONDERS
-	else if (m_iLekmodExtraLeaderVoteTurn >= 0 && iTurn >= m_iLekmodExtraLeaderVoteTurn)
+#ifdef SPY_WONDERS
+	else if (m_iExtraLeaderVoteTurn >= 0 && iTurn >= m_iExtraLeaderVoteTurn)
 	{
 		// Extraordinary Session: an extra vote; the regular schedule stays
-		m_iLekmodExtraLeaderVoteTurn = -1;
-		LekmodDoWorldLeaderVote();
+		m_iExtraLeaderVoteTurn = -1;
+		DoWorldLeaderVote();
 	}
 #endif
 	GC.GetEngineUserInterface()->setDirty(LeagueScreen_DIRTY_BIT, true);
 }
 
 /// Host election: a session with only the host proposal
-void CvLeague::LekmodStartHostSession()
+void CvLeague::StartHostSession()
 {
 	ResolutionTypes eHostResolution = (ResolutionTypes) GC.getInfoTypeForString("RESOLUTION_CHANGE_LEAGUE_HOST", true);
 	if (eHostResolution == NO_RESOLUTION)
 		return;
 
 	SetInSession(true);
-	m_bLekmodHostSession = true;
+	m_bHostSession = true;
 	DoProposeEnact(eHostResolution, NO_PLAYER, LeagueHelpers::CHOICE_NONE);
 	AssignStartingVotes();
 }
 
 /// Proposal privileges for the host (and, outside multiplayer, the second proposer)
-void CvLeague::LekmodStartProposals(int iTurn, bool bCallForProposals)
+void CvLeague::StartProposals(int iTurn, bool bCallForProposals)
 {
 	ClearProposalPrivileges();
 	AssignProposalPrivileges();
 #ifdef CAN_PROPOSE_ENACT_UPDATES_ONCE_PER_SESSION
 	UpdateCanProposeEnact();
 #endif
-	m_iLekmodPrivilegeTurn = iTurn;
+	m_iPrivilegeTurn = iTurn;
 #ifdef ASSIGN_SECOND_PROPOSAL_PRIVILEGE
 	// Multiplayer with an AI host (no human left to host): the second proposer doesn't wait for the host
 	if (GC.getGame().isGameMultiPlayer() && GetHostMember() != NO_PLAYER && !GET_PLAYER(GetHostMember()).isHuman() && GetNumProposersPerSession() == 2)
@@ -6537,12 +6537,12 @@ void CvLeague::LekmodStartProposals(int iTurn, bool bCallForProposals)
 #endif
 	if (bCallForProposals)
 	{
-		LekmodCallForProposals();
+		CallForProposals();
 	}
 }
 
 /// AIs propose right away, humans are notified
-void CvLeague::LekmodCallForProposals()
+void CvLeague::CallForProposals()
 {
 	for (uint i = 0; i < m_vMembers.size(); i++)
 	{
@@ -6573,7 +6573,7 @@ void CvLeague::LekmodCallForProposals()
 }
 
 /// A member who did not propose in time: a random proposal (AIs never propose)
-void CvLeague::LekmodAutoPropose(PlayerTypes ePlayer)
+void CvLeague::AutoPropose(PlayerTypes ePlayer)
 {
 	if (!CanPropose(ePlayer))
 		return;
@@ -6657,9 +6657,9 @@ void CvLeague::LekmodAutoPropose(PlayerTypes ePlayer)
 }
 
 /// Most votes among members without a privilege; ties at random
-CvLeague::Member* CvLeague::LekmodPickSecondProposer()
+CvLeague::Member* CvLeague::PickSecondProposer()
 {
-	const PlayerTypes eRotationSecond = LekmodGetRotationSecond();
+	const PlayerTypes eRotationSecond = GetRotationSecond();
 	if (eRotationSecond != NO_PLAYER)
 	{
 		Member* pSecond = GetMember(eRotationSecond);
@@ -6690,7 +6690,7 @@ CvLeague::Member* CvLeague::LekmodPickSecondProposer()
 }
 
 /// Founding host: the qualifying civ with most votes, ties at random; AIs never host (if no human qualified, the human with most votes)
-void CvLeague::LekmodPickFounderHost(const std::vector<PlayerTypes>& vAllCandidates)
+void CvLeague::PickFounderHost(const std::vector<PlayerTypes>& vAllCandidates)
 {
 	std::vector<PlayerTypes> vCandidates;
 	for (uint i = 0; i < vAllCandidates.size(); i++)
@@ -6729,11 +6729,11 @@ void CvLeague::LekmodPickFounderHost(const std::vector<PlayerTypes>& vAllCandida
 	}
 	PlayerTypes eNewHost = vBest[GC.getGame().getJonRandNum((int)vBest.size(), "Lekmod founder host")];
 	SetHostMember(eNewHost);
-	LekmodStartProposals(m_iLekmodPrivilegeTurn, /*bCallForProposals*/ false);
+	StartProposals(m_iPrivilegeTurn, /*bCallForProposals*/ false);
 }
 
 /// Turns between voting sessions by congress era: 15/13/11/9/7 (Renaissance or earlier/Industrial/Modern/Atomic/Information)
-int CvLeague::LekmodGetSessionInterval() const
+int CvLeague::GetSessionInterval() const
 {
 	const int iRenaissance = GC.getInfoTypeForString("ERA_RENAISSANCE", true);
 	int iSteps = (int)LeagueHelpers::GetGameEraForTrigger() - iRenaissance;
@@ -6743,22 +6743,22 @@ int CvLeague::LekmodGetSessionInterval() const
 }
 
 /// World leader vote: every member votes for itself
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 /// Extraordinary Session: an extra World Leader vote in 2 turns; one turn later if a regular vote falls on that turn
-void CvLeague::LekmodScheduleExtraLeaderVote()
+void CvLeague::ScheduleExtraLeaderVote()
 {
-	const int iTurn = GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bLekmodInTransition ? 1 : 0);
-	m_iLekmodExtraLeaderVoteTurn = iTurn + 2;
-	if (m_iLekmodExtraLeaderVoteTurn == m_iLekmodLeaderVoteTurn)
-		m_iLekmodExtraLeaderVoteTurn++;
+	const int iTurn = GC.getGame().getGameTurn() + (GC.getGame().GetGameLeagues()->m_bInTransition ? 1 : 0);
+	m_iExtraLeaderVoteTurn = iTurn + 2;
+	if (m_iExtraLeaderVoteTurn == m_iLeaderVoteTurn)
+		m_iExtraLeaderVoteTurn++;
 	GC.GetEngineUserInterface()->setDirty(LeagueScreen_DIRTY_BIT, true);
 }
 
 #endif
-void CvLeague::LekmodDoWorldLeaderVote()
+void CvLeague::DoWorldLeaderVote()
 {
 	// The vote turn: Delegates are counted and frozen; the World Leader vote screen shows them.
-	// The result applies one turn later (LekmodResolveWorldLeaderVote), so nobody is thrown into the victory screen unannounced.
+	// The result applies one turn later (ResolveWorldLeaderVote), so nobody is thrown into the victory screen unannounced.
 	VictoryTypes eDiploVictory = (VictoryTypes) GC.getInfoTypeForString("VICTORY_DIPLOMATIC", true);
 	if (eDiploVictory == NO_VICTORY || !GC.getGame().isVictoryValid(eDiploVictory))
 		return;
@@ -6775,11 +6775,11 @@ void CvLeague::LekmodDoWorldLeaderVote()
 		if (CanEverVote(ePlayer) && GET_PLAYER(ePlayer).isAlive() && !GET_PLAYER(ePlayer).isMinorCiv())
 		{
 			int iLekmodVotes = CalculateStartingVotesForMember(ePlayer, /*bForceUpdateSources*/ true);
-#if defined(LEKMOD_SPECS_2026_11_18) && defined(LEKMOD_DIPLOMAT_RULES)
+#if defined(SPECS_2026_11_18) && defined(DIPLOMAT_RULES)
 			// Delegates from other civs' diplomats in our capital don't count here
 			for (int iMajor = 0; iMajor < MAX_MAJOR_CIVS; iMajor++)
 			{
-				if ((PlayerTypes)iMajor != ePlayer && GET_PLAYER((PlayerTypes)iMajor).isAlive() && GET_PLAYER((PlayerTypes)iMajor).GetEspionage()->LekmodHasDiplomatWith(ePlayer))
+				if ((PlayerTypes)iMajor != ePlayer && GET_PLAYER((PlayerTypes)iMajor).isAlive() && GET_PLAYER((PlayerTypes)iMajor).GetEspionage()->HasDiplomatWith(ePlayer))
 					iLekmodVotes--;
 			}
 			iLekmodVotes = std::max(0, iLekmodVotes);
@@ -6793,22 +6793,22 @@ void CvLeague::LekmodDoWorldLeaderVote()
 	std::reverse(vVotes.begin(), vVotes.end());
 
 	// turn, Delegates needed, resolved flag, then player / Delegates pairs (most first)
-	m_aiLekmodLastLeaderVote.clear();
-	m_aiLekmodLastLeaderVote.push_back(GC.getGame().getGameTurn());
-	m_aiLekmodLastLeaderVote.push_back(iNeeded);
-	m_aiLekmodLastLeaderVote.push_back(0);
+	m_aiLastLeaderVote.clear();
+	m_aiLastLeaderVote.push_back(GC.getGame().getGameTurn());
+	m_aiLastLeaderVote.push_back(iNeeded);
+	m_aiLastLeaderVote.push_back(0);
 	for (uint i = 0; i < vVotes.size(); i++)
 	{
-		m_aiLekmodLastLeaderVote.push_back((int)vVotes[i].second);
-		m_aiLekmodLastLeaderVote.push_back(vVotes[i].first);
+		m_aiLastLeaderVote.push_back((int)vVotes[i].second);
+		m_aiLastLeaderVote.push_back(vVotes[i].first);
 	}
 }
 
 /// The turn after a World Leader vote: the frozen counts decide. A single first place with enough Delegates wins;
 /// otherwise first and second place (everyone tied counts) each gain a permanent Delegate.
-void CvLeague::LekmodResolveWorldLeaderVote()
+void CvLeague::ResolveWorldLeaderVote()
 {
-	std::vector<int>& v = m_aiLekmodLastLeaderVote;
+	std::vector<int>& v = m_aiLastLeaderVote;
 	if (v.size() < 5 || v[2] != 0 || GC.getGame().getGameTurn() <= v[0])
 		return;
 	v[2] = 1;
@@ -6833,8 +6833,8 @@ void CvLeague::LekmodResolveWorldLeaderVote()
 
 	PlayerTypes eWinner = NO_PLAYER;
 	if (iNumFirst == 1 && iFirst >= iNeeded && GET_PLAYER(vVotes[0].second).isAlive()
-#ifdef LEKMOD_SPECS_2026_11_18
-		&& !GC.getGame().LekmodIsVictoryBlocked(GET_PLAYER(vVotes[0].second).getTeam())
+#ifdef SPECS_2026_11_18
+		&& !GC.getGame().IsVictoryBlocked(GET_PLAYER(vVotes[0].second).getTeam())
 #endif
 		)
 	{
@@ -6869,13 +6869,13 @@ void CvLeague::LekmodResolveWorldLeaderVote()
 	else
 	{
 		sSummary = Localization::Lookup("TXT_KEY_NOTIFICATION_LEAGUE_VOTING_RESULT_WORLD_LEADER_FAIL").toUTF8();
-		Localization::String sTemp = Localization::Lookup("TXT_KEY_LEKMOD_WORLD_LEADER_FAIL_DETAILS");
+		Localization::String sTemp = Localization::Lookup("TXT_KEY_WORLD_LEADER_FAIL_DETAILS");
 		sTemp << iNeeded;
 		sMessage = sTemp.toUTF8();
 	}
 	for (uint i = 0; i < vVotes.size(); i++)
 	{
-		Localization::String sLine = Localization::Lookup("TXT_KEY_LEKMOD_WORLD_LEADER_VOTE_LINE");
+		Localization::String sLine = Localization::Lookup("TXT_KEY_WORLD_LEADER_VOTE_LINE");
 		sLine << GET_PLAYER(vVotes[i].second).getCivilizationShortDescriptionKey() << vVotes[i].first;
 		sMessage += "[NEWLINE]";
 		sMessage += sLine.toUTF8();
@@ -6961,7 +6961,7 @@ void CvLeague::CheckStartSpecialSession(LeagueSpecialSessionTypes eSpecialSessio
 
 			// Only actually hold a session if there is a proposal to be decided
 			CvAssertMsg(pInfo->GetImmediateProposal() != NO_RESOLUTION, "Cannot hold special session because there is no proposal to decide on. Please send Anton your save file and version.");
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			m_eLastSpecialSession = eSpecialSession;
 			if (false)
 #else
@@ -7034,7 +7034,7 @@ void CvLeague::FinishSession()
 	// Find out if we have a recurring proposal
 	ResolutionTypes eRecurringProposal = NO_RESOLUTION;
 	bool bRecurringProposalThisSession = false;
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// World leader votes have their own timer; no recurring proposal
 	if (false)
 #else
@@ -7069,10 +7069,10 @@ void CvLeague::FinishSession()
 		if (it->IsPassed(iTotalSessionVotes))
 		{
 			// Proposer is grateful to people who helped it pass
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			// +1 permanent vote for the proposer
 			if (eProposer != NO_PLAYER && GetMember(eProposer) != NULL)
-				GetMember(eProposer)->iLekmodPassedProposals++;
+				GetMember(eProposer)->iPassedProposals++;
 #endif
 			if (eProposer != NO_PLAYER)
 			{
@@ -7114,10 +7114,10 @@ void CvLeague::FinishSession()
 		if (it->IsPassed(iTotalSessionVotes))
 		{
 			// Proposer is grateful to people who helped it pass
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			// +1 permanent vote for the proposer
 			if (eProposer != NO_PLAYER && GetMember(eProposer) != NULL)
-				GetMember(eProposer)->iLekmodPassedProposals++;
+				GetMember(eProposer)->iPassedProposals++;
 #endif
 			if (eProposer != NO_PLAYER)
 			{
@@ -7186,8 +7186,8 @@ void CvLeague::FinishSession()
 	}
 
 	// Update number of sessions held by consecutively by host
-#ifdef LEKMOD_CONGRESS_CYCLE
-	if (!m_bLekmodHostSession) {}
+#ifdef CONGRESS_CYCLE
+	if (!m_bHostSession) {}
 	else
 #endif
 	if (eNewHost == eOldHost)
@@ -7205,14 +7205,14 @@ void CvLeague::FinishSession()
 	// Clear existing proposal privileges
 	ClearProposalPrivileges();
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Voting session: the next voting turn follows from the congress era at resolution (host elections keep the schedule)
-	if (!m_bLekmodHostSession)
+	if (!m_bHostSession)
 	{
-		m_iLekmodVoteTurn += LekmodGetSessionInterval();
-		SetTurnsUntilSession(MAX(0, m_iLekmodVoteTurn - GC.getGame().getGameTurn()));
+		m_iVoteTurn += GetSessionInterval();
+		SetTurnsUntilSession(MAX(0, m_iVoteTurn - GC.getGame().getGameTurn()));
 	}
-	m_bLekmodHostSession = false;
+	m_bHostSession = false;
 	SetInSession(false);
 	return;
 #endif
@@ -7297,7 +7297,7 @@ void CvLeague::AssignProposalPrivileges()
 
 	// Host gets one
 	PlayerTypes eHost = GetHostMember();
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// AIs never propose
 	if (eHost != NO_PLAYER && !GET_PLAYER(eHost).isHuman())
 	{
@@ -7338,10 +7338,10 @@ void CvLeague::AssignProposalPrivileges()
 	}
 	else
 	{
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		while (iPrivileges > 0)
 		{
-			Member* pBest = LekmodPickSecondProposer();
+			Member* pBest = PickSecondProposer();
 			if (pBest == NULL)
 				break;
 			pBest->bMayPropose = true;
@@ -7465,13 +7465,13 @@ void CvLeague::AssignNewHost()
 
 void CvLeague::DoEnactResolution(CvEnactProposal* pProposal)
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
-	LekmodCongressLog("Enact: resolution %d, choice %d, turn %d", (int)pProposal->GetType(), pProposal->GetProposerDecision()->GetDecision(), GC.getGame().getGameTurn());
+#ifdef CONGRESS_CYCLE
+	CongressLog("Enact: resolution %d, choice %d, turn %d", (int)pProposal->GetType(), pProposal->GetProposerDecision()->GetDecision(), GC.getGame().getGameTurn());
 #endif
 	CvAssertMsg(pProposal->IsPassed(GetVotesSpentThisSession()), "Doing a proposal that has not been passed. Please send Anton your save file and version.");
 
-#ifdef LEKMOD_CONGRESS_CYCLE
-	LekmodDoEnactOneShot(pProposal);
+#ifdef CONGRESS_CYCLE
+	DoEnactOneShot(pProposal);
 	// World Ideology can be flipped: a new one replaces the active one
 	if (pProposal->GetEffects()->iVotesForFollowingIdeology != 0)
 	{
@@ -7516,21 +7516,21 @@ void CvLeague::DoEnactResolution(CvEnactProposal* pProposal)
 #endif
 	
 	// Active Resolutions with only one-time effects immediately expire
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Lekmod proposals keep their effects through their Resolutions.Lekmod* values, which the base game check doesn't know
-	bool bLekmodOngoing = false;
+	bool bOngoing = false;
 	CvResolutionEntry* pLekmodInfo = GC.getResolutionInfo(pProposal->GetType());
 	if (pLekmodInfo != NULL)
 	{
-		if (pLekmodInfo->GetLekmodNukeProductionModifier() != 0)
-			bLekmodOngoing = true;
-		for (int iCol = 0; iCol < NUM_LEKMOD_RESOLUTION_COLUMNS; iCol++)
+		if (pLekmodInfo->GetNukeProductionModifier() != 0)
+			bOngoing = true;
+		for (int iCol = 0; iCol < NUM_RESOLUTION_COLUMNS; iCol++)
 		{
 			if (iCol != LRC_DEVELOPMENT_FUND && iCol != LRC_CLIMATE && iCol != LRC_DURATION && pLekmodInfo->GetLekmodInt(iCol) != 0)
-				bLekmodOngoing = true;
+				bOngoing = true;
 		}
 	}
-	if (resolution.HasOngoingEffects() || bLekmodOngoing)
+	if (resolution.HasOngoingEffects() || bOngoing)
 #else
 	if (resolution.HasOngoingEffects())
 #endif
@@ -8403,11 +8403,11 @@ FDataStream& operator>>(FDataStream& loadFrom, CvLeague& writeTo)
 			temp.bEverBeenHost = false;
 			temp.bAlwaysBeenHost = true;
 		}
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		if (uiVersion >= 16)
-			loadFrom >> temp.iLekmodPassedProposals;
+			loadFrom >> temp.iPassedProposals;
 		else
-			temp.iLekmodPassedProposals = 0;
+			temp.iPassedProposals = 0;
 #endif
 		writeTo.m_vMembers.push_back(temp);
 	}
@@ -8502,27 +8502,27 @@ FDataStream& operator>>(FDataStream& loadFrom, CvLeague& writeTo)
 		writeTo.m_vEnactProposalsOnHold.clear();
 		writeTo.m_vRepealProposalsOnHold.clear();
 	}
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	if (uiVersion >= 15)
 	{
-		loadFrom >> writeTo.m_iLekmodVoteTurn;
-		loadFrom >> writeTo.m_iLekmodLeaderVoteTurn;
-		loadFrom >> writeTo.m_iLekmodPrivilegeTurn;
-		loadFrom >> writeTo.m_bLekmodHostSession;
+		loadFrom >> writeTo.m_iVoteTurn;
+		loadFrom >> writeTo.m_iLeaderVoteTurn;
+		loadFrom >> writeTo.m_iPrivilegeTurn;
+		loadFrom >> writeTo.m_bHostSession;
 	}
 	if (uiVersion >= 17)
 	{
 		int iNumVision = 0;
 		loadFrom >> iNumVision;
-		writeTo.m_aiLekmodTransparencyVision.clear();
+		writeTo.m_aiTransparencyVision.clear();
 		for (int i = 0; i < iNumVision; i++)
 		{
 			int iEntry;
 			loadFrom >> iEntry;
-			writeTo.m_aiLekmodTransparencyVision.push_back(iEntry);
+			writeTo.m_aiTransparencyVision.push_back(iEntry);
 		}
 	}
-	writeTo.m_aiLekmodLastLeaderVote.clear();
+	writeTo.m_aiLastLeaderVote.clear();
 	if (uiVersion >= 18)
 	{
 		int iNumEntries = 0;
@@ -8531,18 +8531,18 @@ FDataStream& operator>>(FDataStream& loadFrom, CvLeague& writeTo)
 		{
 			int iEntry;
 			loadFrom >> iEntry;
-			writeTo.m_aiLekmodLastLeaderVote.push_back(iEntry);
+			writeTo.m_aiLastLeaderVote.push_back(iEntry);
 		}
 	}
 	{
 		int iExtraLeaderVoteTurn = -1;
 		if (uiVersion >= 19)
 			loadFrom >> iExtraLeaderVoteTurn;
-#ifdef LEKMOD_SPY_WONDERS
-		writeTo.m_iLekmodExtraLeaderVoteTurn = iExtraLeaderVoteTurn;
+#ifdef SPY_WONDERS
+		writeTo.m_iExtraLeaderVoteTurn = iExtraLeaderVoteTurn;
 #endif
 	}
-	writeTo.m_aiLekmodRotation.clear();
+	writeTo.m_aiRotation.clear();
 	if (uiVersion >= 20)
 	{
 		int iNumEntries = 0;
@@ -8551,15 +8551,15 @@ FDataStream& operator>>(FDataStream& loadFrom, CvLeague& writeTo)
 		{
 			int iEntry;
 			loadFrom >> iEntry;
-			writeTo.m_aiLekmodRotation.push_back(iEntry);
+			writeTo.m_aiRotation.push_back(iEntry);
 		}
 	}
 	if (uiVersion < 15)
 	{
-		writeTo.m_iLekmodVoteTurn = (writeTo.m_iTurnsUntilSession == MAX_INT) ? MAX_INT : GC.getGame().getGameTurn() + writeTo.m_iTurnsUntilSession;
-		writeTo.m_iLekmodLeaderVoteTurn = -1;
-		writeTo.m_iLekmodPrivilegeTurn = GC.getGame().getGameTurn();
-		writeTo.m_bLekmodHostSession = false;
+		writeTo.m_iVoteTurn = (writeTo.m_iTurnsUntilSession == MAX_INT) ? MAX_INT : GC.getGame().getGameTurn() + writeTo.m_iTurnsUntilSession;
+		writeTo.m_iLeaderVoteTurn = -1;
+		writeTo.m_iPrivilegeTurn = GC.getGame().getGameTurn();
+		writeTo.m_bHostSession = false;
 	}
 #endif
 
@@ -8569,7 +8569,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvLeague& writeTo)
 // Serialization Write
 FDataStream& operator<<(FDataStream& saveTo, const CvLeague& readFrom)
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	uint uiVersion = 20;
 #else
 	uint uiVersion = 14;
@@ -8624,8 +8624,8 @@ FDataStream& operator<<(FDataStream& saveTo, const CvLeague& readFrom)
 		saveTo << it->iAbstainedVotes;
 		saveTo << it->bEverBeenHost;
 		saveTo << it->bAlwaysBeenHost;
-#ifdef LEKMOD_CONGRESS_CYCLE
-		saveTo << it->iLekmodPassedProposals;
+#ifdef CONGRESS_CYCLE
+		saveTo << it->iPassedProposals;
 #endif
 	}
 	saveTo << readFrom.m_eHost;
@@ -8664,25 +8664,25 @@ FDataStream& operator<<(FDataStream& saveTo, const CvLeague& readFrom)
 	{
 		saveTo << *it;
 	}
-#ifdef LEKMOD_CONGRESS_CYCLE
-	saveTo << readFrom.m_iLekmodVoteTurn;
-	saveTo << readFrom.m_iLekmodLeaderVoteTurn;
-	saveTo << readFrom.m_iLekmodPrivilegeTurn;
-	saveTo << readFrom.m_bLekmodHostSession;
-	saveTo << (int)readFrom.m_aiLekmodTransparencyVision.size();
-	for (uint i = 0; i < readFrom.m_aiLekmodTransparencyVision.size(); i++)
-		saveTo << readFrom.m_aiLekmodTransparencyVision[i];
-	saveTo << (int)readFrom.m_aiLekmodLastLeaderVote.size();
-	for (uint i = 0; i < readFrom.m_aiLekmodLastLeaderVote.size(); i++)
-		saveTo << readFrom.m_aiLekmodLastLeaderVote[i];
-#ifdef LEKMOD_SPY_WONDERS
-	saveTo << readFrom.m_iLekmodExtraLeaderVoteTurn;
+#ifdef CONGRESS_CYCLE
+	saveTo << readFrom.m_iVoteTurn;
+	saveTo << readFrom.m_iLeaderVoteTurn;
+	saveTo << readFrom.m_iPrivilegeTurn;
+	saveTo << readFrom.m_bHostSession;
+	saveTo << (int)readFrom.m_aiTransparencyVision.size();
+	for (uint i = 0; i < readFrom.m_aiTransparencyVision.size(); i++)
+		saveTo << readFrom.m_aiTransparencyVision[i];
+	saveTo << (int)readFrom.m_aiLastLeaderVote.size();
+	for (uint i = 0; i < readFrom.m_aiLastLeaderVote.size(); i++)
+		saveTo << readFrom.m_aiLastLeaderVote[i];
+#ifdef SPY_WONDERS
+	saveTo << readFrom.m_iExtraLeaderVoteTurn;
 #else
 	saveTo << -1;
 #endif
-	saveTo << (int)readFrom.m_aiLekmodRotation.size();
-	for (uint i = 0; i < readFrom.m_aiLekmodRotation.size(); i++)
-		saveTo << readFrom.m_aiLekmodRotation[i];
+	saveTo << (int)readFrom.m_aiRotation.size();
+	for (uint i = 0; i < readFrom.m_aiRotation.size(); i++)
+		saveTo << readFrom.m_aiRotation[i];
 #endif
 
 	return saveTo;
@@ -8703,8 +8703,8 @@ CvGameLeagues::CvGameLeagues(void)
 	m_eDiplomaticVictor = NO_PLAYER;
 	m_iGeneratedIDCount = 0;
 	m_eLastEraTrigger = NO_ERA;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_bLekmodInTransition = false;
+#ifdef CONGRESS_CYCLE
+	m_bInTransition = false;
 #endif
 }
 
@@ -8723,8 +8723,8 @@ void CvGameLeagues::Init()
 
 void CvGameLeagues::DoTurn()
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_bLekmodInTransition = true;
+#ifdef CONGRESS_CYCLE
+	m_bInTransition = true;
 #endif
 	if (!GC.getGame().isOption(GAMEOPTION_NO_LEAGUES))
 	{
@@ -8780,7 +8780,7 @@ void CvGameLeagues::DoTurn()
 #ifdef AUI_VOTING_RANDOMIZED_LEAGUE_FOUNDER
 			if (vePossibleFounders.size() > 0)
 			{
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 				// First with the tech hosts; ties: most votes, then random
 				FoundLeague(vePossibleFounders.at(uint(GC.getGame().getJonRandNum(int(vePossibleFounders.size()), "Lekmod founder"))));
 				if (GetActiveLeague() != NULL)
@@ -8788,7 +8788,7 @@ void CvGameLeagues::DoTurn()
 					std::vector<PlayerTypes> vCandidates;
 					for (uint iFounder = 0; iFounder < vePossibleFounders.size(); iFounder++)
 						vCandidates.push_back(vePossibleFounders[iFounder]);
-					GetActiveLeague()->LekmodPickFounderHost(vCandidates);
+					GetActiveLeague()->PickFounderHost(vCandidates);
 				}
 				if (false)
 #elif defined(LEKMOD_WC_RESPECT_ACTIVATION_ORDER)
@@ -8886,14 +8886,14 @@ void CvGameLeagues::DoTurn()
 			CvAssertMsg(!GC.getGame().isVictoryValid(eDiploVictory), "Diplomacy victory is valid, but leagues are disabled.  Please send Anton your save file and version.");
 		}
 	}
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_bLekmodInTransition = false;
+#ifdef CONGRESS_CYCLE
+	m_bInTransition = false;
 #endif
 }
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 /// % Production toward nuclear weapons from active resolutions
-int CvGameLeagues::GetLekmodNukeProductionModifier()
+int CvGameLeagues::GetNukeProductionModifier()
 {
 	CvLeague* pLeague = GetActiveLeague();
 	if (pLeague == NULL)
@@ -8903,7 +8903,7 @@ int CvGameLeagues::GetLekmodNukeProductionModifier()
 	{
 		CvResolutionEntry* pInfo = GC.getResolutionInfo(it->GetType());
 		if (pInfo != NULL)
-			iMod += pInfo->GetLekmodNukeProductionModifier();
+			iMod += pInfo->GetNukeProductionModifier();
 	}
 	return iMod;
 }
@@ -13222,15 +13222,15 @@ CvResolutionEntry::CvResolutionEntry(void)
 	m_iLeadersVoteBonusOnFail			= 0;
 	m_bDiplomaticVictory				= false;
 	m_bChangeLeagueHost					= false;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_eLekmodMinCongressEra = NO_ERA;
-	for (int i = 0; i < NUM_LEKMOD_RESOLUTION_COLUMNS; i++)
-		m_aiLekmodInts[i] = 0;
-	m_eLekmodAllPlayersEra = NO_ERA;
-	m_eLekmodAllHumansEra = NO_ERA;
-	m_eLekmodRepealsResolution = NO_RESOLUTION;
+#ifdef CONGRESS_CYCLE
+	m_eMinCongressEra = NO_ERA;
+	for (int i = 0; i < NUM_RESOLUTION_COLUMNS; i++)
+		m_aiInts[i] = 0;
+	m_eAllPlayersEra = NO_ERA;
+	m_eAllHumansEra = NO_ERA;
+	m_eRepealsResolution = NO_RESOLUTION;
 	m_bLekmodDisabled = false;
-	m_iLekmodNukeProductionModifier = 0;
+	m_iNukeProductionModifier = 0;
 #endif
 	m_iOneTimeGold						= 0;
 	m_iOneTimeGoldPercent				= 0;
@@ -13277,25 +13277,25 @@ bool CvResolutionEntry::CacheResults(Database::Results& kResults, CvDatabaseUtil
 	m_iQuorumPercent					= kResults.GetInt("QuorumPercent");
 	m_iLeadersVoteBonusOnFail			= kResults.GetInt("LeadersVoteBonusOnFail");
 	m_bDiplomaticVictory				= kResults.GetBool("DiplomaticVictory");
-#ifdef LEKMOD_CONGRESS_CYCLE
-	m_eLekmodMinCongressEra = (EraTypes) GC.getInfoTypeForString(kResults.GetText("LekmodMinCongressEra"), true);
+#ifdef CONGRESS_CYCLE
+	m_eMinCongressEra = (EraTypes) GC.getInfoTypeForString(kResults.GetText("MinCongressEra"), true);
 	m_bLekmodDisabled = kResults.GetBool("LekmodDisabled");
-	m_iLekmodNukeProductionModifier = kResults.GetInt("LekmodNukeProductionModifier");
-	for (int i = 0; i < NUM_LEKMOD_RESOLUTION_COLUMNS; i++)
-		m_aiLekmodInts[i] = kResults.GetInt(s_aszLekmodResolutionColumns[i]);
-	m_eLekmodAllPlayersEra = (EraTypes) GC.getInfoTypeForString(kResults.GetText("LekmodAllPlayersEra"), true);
-	m_eLekmodAllHumansEra = (EraTypes) GC.getInfoTypeForString(kResults.GetText("LekmodAllHumansEra"), true);
-	m_eLekmodRepealsResolution = (ResolutionTypes) GC.getInfoTypeForString(kResults.GetText("LekmodRepealsResolution"), true);
+	m_iNukeProductionModifier = kResults.GetInt("NukeProductionModifier");
+	for (int i = 0; i < NUM_RESOLUTION_COLUMNS; i++)
+		m_aiInts[i] = kResults.GetInt(s_aszResolutionColumns[i]);
+	m_eAllPlayersEra = (EraTypes) GC.getInfoTypeForString(kResults.GetText("AllPlayersEra"), true);
+	m_eAllHumansEra = (EraTypes) GC.getInfoTypeForString(kResults.GetText("AllHumansEra"), true);
+	m_eRepealsResolution = (ResolutionTypes) GC.getInfoTypeForString(kResults.GetText("RepealsResolution"), true);
 	{
-		std::string strKey("Resolution_LekmodBuildingClassProductionModifiers");
+		std::string strKey("Resolution_BuildingClassProductionModifiers");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
-			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID, Modifier from Resolution_LekmodBuildingClassProductionModifiers inner join BuildingClasses on BuildingClasses.Type = BuildingClassType where ResolutionType = ?");
+			pResults = kUtility.PrepareResults(strKey, "select BuildingClasses.ID, Modifier from Resolution_BuildingClassProductionModifiers inner join BuildingClasses on BuildingClasses.Type = BuildingClassType where ResolutionType = ?");
 		pResults->Bind(1, GetType());
 		while (pResults->Step())
 		{
-			m_aiLekmodBuildingClassProductionModifiers.push_back(pResults->GetInt(0));
-			m_aiLekmodBuildingClassProductionModifiers.push_back(pResults->GetInt(1));
+			m_aiBuildingClassProductionModifiers.push_back(pResults->GetInt(0));
+			m_aiBuildingClassProductionModifiers.push_back(pResults->GetInt(1));
 		}
 		pResults->Reset();
 	}
@@ -13372,38 +13372,38 @@ bool CvResolutionEntry::IsDiplomaticVictory() const
 {
 	return m_bDiplomaticVictory;
 }
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 int CvResolutionEntry::GetLekmodInt(int eColumn) const
 {
-	return (eColumn >= 0 && eColumn < NUM_LEKMOD_RESOLUTION_COLUMNS) ? m_aiLekmodInts[eColumn] : 0;
+	return (eColumn >= 0 && eColumn < NUM_RESOLUTION_COLUMNS) ? m_aiInts[eColumn] : 0;
 }
 /// Proposable only when every living major civ is in this era or later
-EraTypes CvResolutionEntry::GetLekmodAllPlayersEra() const
+EraTypes CvResolutionEntry::GetAllPlayersEra() const
 {
-	return m_eLekmodAllPlayersEra;
+	return m_eAllPlayersEra;
 }
 /// Proposable only when every living human player is in this era or later
-EraTypes CvResolutionEntry::GetLekmodAllHumansEra() const
+EraTypes CvResolutionEntry::GetAllHumansEra() const
 {
-	return m_eLekmodAllHumansEra;
+	return m_eAllHumansEra;
 }
 /// Ends this other resolution when enacted
-ResolutionTypes CvResolutionEntry::GetLekmodRepealsResolution() const
+ResolutionTypes CvResolutionEntry::GetRepealsResolution() const
 {
-	return m_eLekmodRepealsResolution;
+	return m_eRepealsResolution;
 }
 int CvResolutionEntry::GetLekmodBuildingClassProductionModifier(BuildingClassTypes eClass) const
 {
 	int iMod = 0;
-	for (uint i = 0; i + 1 < m_aiLekmodBuildingClassProductionModifiers.size(); i += 2)
-		if (m_aiLekmodBuildingClassProductionModifiers[i] == (int)eClass)
-			iMod += m_aiLekmodBuildingClassProductionModifiers[i + 1];
+	for (uint i = 0; i + 1 < m_aiBuildingClassProductionModifiers.size(); i += 2)
+		if (m_aiBuildingClassProductionModifiers[i] == (int)eClass)
+			iMod += m_aiBuildingClassProductionModifiers[i + 1];
 	return iMod;
 }
 /// Proposable once the congress era (most advanced civ) reaches this era
-EraTypes CvResolutionEntry::GetLekmodMinCongressEra() const
+EraTypes CvResolutionEntry::GetMinCongressEra() const
 {
-	return m_eLekmodMinCongressEra;
+	return m_eMinCongressEra;
 }
 /// Removed from the game (never listed or proposable)
 bool CvResolutionEntry::IsLekmodDisabled() const
@@ -13411,9 +13411,9 @@ bool CvResolutionEntry::IsLekmodDisabled() const
 	return m_bLekmodDisabled;
 }
 /// % Production toward nuclear weapons while active (Nuclear Non-Proliferation)
-int CvResolutionEntry::GetLekmodNukeProductionModifier() const
+int CvResolutionEntry::GetNukeProductionModifier() const
 {
-	return m_iLekmodNukeProductionModifier;
+	return m_iNukeProductionModifier;
 }
 #endif
 

@@ -264,7 +264,7 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_piPolicyDisables(NULL),
 	m_piYieldModifier(NULL),
 	m_piCityYieldChange(NULL),
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	m_piGarrisonYieldChange(NULL),
 	m_iNonCapitalSettlerProductionModifier(0),
 	m_iCampClearGold(0),
@@ -280,11 +280,11 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_bImmediateMilitaristicGift(false),
 	m_iResistanceTimeModifier(0),
 	m_iConquestFreeUnitClass(NO_UNITCLASS),
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_iLekmodFreeGreatWorks(0),
+#ifdef SPECS_2026_10_24
+	m_iFreeGreatWorks(0),
 #endif
-#ifdef LEKMOD_SPECS_2026_10_29
-	m_bLekmodExplorationReveal(false),
+#ifdef SPECS_2026_10_29
+	m_bExplorationReveal(false),
 #endif
 	m_iNewCityFreeBuildingClass(NO_BUILDINGCLASS),
 	m_iNewCityFreeUnitClass(NO_UNITCLASS),
@@ -314,8 +314,8 @@ CvPolicyEntry::CvPolicyEntry(void):
 	m_iTradeYieldPerEraTimes100(0),
 	m_iTradeYieldEra(NO_ERA),
 	m_bNoExternalTradeRoutes(false),
-#ifdef LEKMOD_SPY_WONDERS
-	m_bLekmodStealTechOnSpyCatch(false),
+#ifdef SPY_WONDERS
+	m_bStealTechOnSpyCatch(false),
 #endif
 #endif
 	m_piCoastalCityYieldChange(NULL),
@@ -430,7 +430,7 @@ CvPolicyEntry::~CvPolicyEntry(void)
 	SAFE_DELETE_ARRAY(m_piPolicyDisables);
 	SAFE_DELETE_ARRAY(m_piYieldModifier);
 	SAFE_DELETE_ARRAY(m_piCityYieldChange);
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	SAFE_DELETE_ARRAY(m_piGarrisonYieldChange);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassPurchaseCostModifier);
 	SAFE_DELETE_ARRAY(m_paiBuildingClassHappinessUntilIdeology);
@@ -817,7 +817,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	const char* szPolicyType = GetType();
 	kUtility.SetYields(m_piYieldModifier, "Policy_YieldModifiers", "PolicyType", szPolicyType);
 	kUtility.SetYields(m_piCityYieldChange, "Policy_CityYieldChanges", "PolicyType", szPolicyType);
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	kUtility.SetYields(m_piGarrisonYieldChange, "Policy_GarrisonYieldChanges", "PolicyType", szPolicyType);
 	m_iNonCapitalSettlerProductionModifier = kResults.GetInt("NonCapitalSettlerProductionModifier");
 	m_iCampClearGold = kResults.GetInt("CampClearGold");
@@ -829,10 +829,10 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_bImmediateMilitaristicGift = kResults.GetBool("ImmediateMilitaristicGift");
 	m_iResistanceTimeModifier = kResults.GetInt("ResistanceTimeModifier");
 	m_iConquestFreeUnitClass = GC.getInfoTypeForString(kResults.GetText("ConquestFreeUnitClass"), true);
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_iLekmodFreeGreatWorks = kResults.GetInt("LekmodFreeGreatWorks");
-#ifdef LEKMOD_SPECS_2026_10_29
-	m_bLekmodExplorationReveal = kResults.GetBool("LekmodExplorationReveal");
+#ifdef SPECS_2026_10_24
+	m_iFreeGreatWorks = kResults.GetInt("FreeGreatWorks");
+#ifdef SPECS_2026_10_29
+	m_bExplorationReveal = kResults.GetBool("ExplorationReveal");
 #endif
 #endif
 	m_iNewCityFreeBuildingClass = GC.getInfoTypeForString(kResults.GetText("NewCityFreeBuildingClass"), true);
@@ -911,7 +911,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		}
 		pResults->Reset();
 	}
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+#ifdef POLICY_SPECIALIST_SLOTS
 	{
 		std::string strKey("Policy_BuildingClassSpecialistCountChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -926,7 +926,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		pResults->Reset();
 	}
 #endif
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
 	{
 		std::string strKey("Policy_CapitalBuildingClassYieldModifiers");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -986,8 +986,8 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iTradeYieldPerEraTimes100 = kResults.GetInt("TradeYieldPerEraTimes100");
 	m_iTradeYieldEra = GC.getInfoTypeForString(kResults.GetText("TradeYieldEraType"), true);
 	m_bNoExternalTradeRoutes = kResults.GetBool("NoExternalTradeRoutes");
-#ifdef LEKMOD_SPY_WONDERS
-	m_bLekmodStealTechOnSpyCatch = kResults.GetBool("StealTechOnSpyCatch");
+#ifdef SPY_WONDERS
+	m_bStealTechOnSpyCatch = kResults.GetBool("StealTechOnSpyCatch");
 #endif
 	{
 		std::string strKey("Policy_UnitClassResourceRequirementChanges");
@@ -1058,18 +1058,18 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		}
 		pResults->Reset();
 	}
-#ifdef LEKMOD_SPECS_2026_10_29
+#ifdef SPECS_2026_10_29
 	{
-		std::string strKey("Policy_LekmodFreeBuildings");
+		std::string strKey("Policy_FreeBuildings");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
-			pResults = kUtility.PrepareResults(strKey, "select Buildings.ID, Policy_LekmodFreeBuildings.OnConquest, Policy_LekmodFreeBuildings.OnFound from Policy_LekmodFreeBuildings inner join Buildings on Buildings.Type = Policy_LekmodFreeBuildings.BuildingType where Policy_LekmodFreeBuildings.PolicyType = ?");
+			pResults = kUtility.PrepareResults(strKey, "select Buildings.ID, Policy_FreeBuildings.OnConquest, Policy_FreeBuildings.OnFound from Policy_FreeBuildings inner join Buildings on Buildings.Type = Policy_FreeBuildings.BuildingType where Policy_FreeBuildings.PolicyType = ?");
 		pResults->Bind(1, szPolicyType);
 		while (pResults->Step())
 		{
-			m_aiLekmodFreeBuildings.push_back(pResults->GetInt(0));
-			m_aiLekmodFreeBuildings.push_back(pResults->GetBool(1) ? 1 : 0);
-			m_aiLekmodFreeBuildings.push_back(pResults->GetBool(2) ? 1 : 0);
+			m_aiFreeBuildings.push_back(pResults->GetInt(0));
+			m_aiFreeBuildings.push_back(pResults->GetBool(1) ? 1 : 0);
+			m_aiFreeBuildings.push_back(pResults->GetBool(2) ? 1 : 0);
 		}
 		pResults->Reset();
 	}
@@ -1095,7 +1095,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		pResults->Bind(1, szPolicyType);
 		while (pResults->Step())
 		{
-			LekmodPolicyBuildingTerrainYield kEntry;
+			PolicyBuildingTerrainYield kEntry;
 			kEntry.iBuildingClass = pResults->GetInt(0);
 			kEntry.iTerrain = pResults->GetInt(1);
 			kEntry.iYield = pResults->GetInt(2);
@@ -1104,7 +1104,7 @@ bool CvPolicyEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			kEntry.bAdjacentCity = pResults->GetBool(5);
 			kEntry.bAdjacentMountain = pResults->GetBool(6);
 			kEntry.bExcludeLakes = pResults->GetBool(7);
-			m_aLekmodBuildingTerrainYields.push_back(kEntry);
+			m_aBuildingTerrainYields.push_back(kEntry);
 		}
 		pResults->Reset();
 	}
@@ -3035,7 +3035,7 @@ int* CvPolicyEntry::GetCityYieldChangeArray() const
 {
 	return m_piCityYieldChange;
 }
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 /// Yield in a city with a non-recon garrison (in every city from the garrison attach turn)
 int CvPolicyEntry::GetGarrisonYieldChange(int i) const
 {
@@ -3197,7 +3197,7 @@ int CvPolicyEntry::GetExternalTradeRouteRangeModifier() const
 {
 	return m_iExternalTradeRouteRangeModifier;
 }
-/// World Congress votes per congress era from the Industrial Era (Patronage finisher; LEKMOD_CONGRESS_CYCLE)
+/// World Congress votes per congress era from the Industrial Era (Patronage finisher; CONGRESS_CYCLE)
 int CvPolicyEntry::GetLeagueVotesPerEraFromIndustrial() const
 {
 	return m_iLeagueVotesPerEraFromIndustrial;
@@ -3207,14 +3207,14 @@ const std::vector<int>& CvPolicyEntry::GetNoMaintenanceBuildingClasses() const
 {
 	return m_aiNoMaintenanceBuildingClasses;
 }
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+#ifdef POLICY_SPECIALIST_SLOTS
 /// (building class, extra specialist slots) pairs (Fine Arts: guilds)
 const std::vector<int>& CvPolicyEntry::GetBuildingClassSpecialistChanges() const
 {
 	return m_aiBuildingClassSpecialistChanges;
 }
 #endif
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
 /// (building class, yield, modifier) triples: capital modifiers that need the building class in the capital
 const std::vector<int>& CvPolicyEntry::GetCapitalBuildingClassYieldModifiers() const
 {
@@ -3321,9 +3321,9 @@ const std::vector<int>& CvPolicyEntry::GetCityHappinessIfBuildingClass() const
 {
 	return m_aiCityHappinessIfBuildingClass;
 }
-const std::vector<LekmodPolicyBuildingTerrainYield>& CvPolicyEntry::GetBuildingTerrainYields() const
+const std::vector<PolicyBuildingTerrainYield>& CvPolicyEntry::GetBuildingTerrainYields() const
 {
-	return m_aLekmodBuildingTerrainYields;
+	return m_aBuildingTerrainYields;
 }
 /// Era from which this unit class can be bought with Gold (-1 = not allowed)
 int CvPolicyEntry::GetGoldPurchaseUnitClassEra(int iUnitClass) const
@@ -4921,9 +4921,9 @@ int CvPlayerPolicies::GetBuildingClassYieldModifier(BuildingClassTypes eBuilding
 	return rtnValue;
 }
 
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+#ifdef POLICY_SPECIALIST_SLOTS
 /// Extra specialist slots the player's policies give every building of this class
-int CvPlayerPolicies::LekmodGetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass)
+int CvPlayerPolicies::GetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass)
 {
 	int iRtn = 0;
 	for (int i = 0; i < (int)m_pPolicies->GetNumPolicies(); i++)
@@ -4940,9 +4940,9 @@ int CvPlayerPolicies::LekmodGetBuildingClassSpecialistChange(BuildingClassTypes 
 	return iRtn;
 }
 #endif
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
 /// Capital yield modifier from policies whose building class the city (the capital) has
-int CvPlayerPolicies::LekmodGetCapitalBuildingYieldModifier(const CvCity* pCity, YieldTypes eYield)
+int CvPlayerPolicies::GetCapitalBuildingYieldModifier(const CvCity* pCity, YieldTypes eYield)
 {
 	int iRtn = 0;
 	if (pCity == NULL)
@@ -5326,7 +5326,7 @@ int CvPlayerPolicies::GetTradeConnectionLandYieldChanges(TradeConnectionType eTr
 			if (pPolicy->GetTradeConnectionLandYieldChanges(eTradeConnection, eYield) > 0)
 			{
 				iYield += pPolicy->GetTradeConnectionLandYieldChanges(eTradeConnection, eYield);
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 				if (pPolicy->GetTradeYieldPerEraTimes100() != 0 && pPolicy->GetTradeYieldEra() != NO_ERA)
 					iYield += pPolicy->GetTradeYieldPerEraTimes100() * std::max(0, (int)m_pPlayer->GetCurrentEra() - pPolicy->GetTradeYieldEra());
 #endif
@@ -5348,7 +5348,7 @@ int CvPlayerPolicies::GetTradeConnectionSeaYieldChanges(TradeConnectionType eTra
 			if (pPolicy->GetTradeConnectionSeaYieldChanges(eTradeConnection, eYield) > 0)
 			{
 				iYield += pPolicy->GetTradeConnectionSeaYieldChanges(eTradeConnection, eYield);
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 				if (pPolicy->GetTradeYieldPerEraTimes100() != 0 && pPolicy->GetTradeYieldEra() != NO_ERA)
 					iYield += pPolicy->GetTradeYieldPerEraTimes100() * std::max(0, (int)m_pPlayer->GetCurrentEra() - pPolicy->GetTradeYieldEra());
 #endif
@@ -5591,9 +5591,9 @@ int CvPlayerPolicies::GetNextPolicyCost()
 	// Policy Cost Mod
 	iCost *= (100 + m_pPlayer->getPolicyCostModifier());
 	iCost /= 100;
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// went deeper into an ideology than its free tenets: 10% more for every later policy (once per game)
-	if (m_pPlayer->IsLekmodCivFlag(LEKMOD_CIV_FLAG_IDEOLOGY_COST_PENALTY))
+	if (m_pPlayer->IsCivFlag(CIV_FLAG_IDEOLOGY_COST_PENALTY))
 	{
 		iCost *= 110;
 		iCost /= 100;
@@ -5949,10 +5949,10 @@ void CvPlayerPolicies::SetPolicyBranchUnlocked(PolicyBranchTypes eBranchType, bo
 				if (pkPolicyBranchInfo->IsPurchaseByLevel())
 				{
 					m_pPlayer->ChangeNumFreeTenets(iFreePolicies, !bRevolution);
-#ifdef LEKMOD_POLICY_REWORK
-					if (m_pPlayer->GetLekmodIdeologyTurn() < 0)
+#ifdef POLICY_REWORK
+					if (m_pPlayer->GetIdeologyTurn() < 0)
 					{
-						m_pPlayer->SetLekmodIdeologyTurn(GC.getGame().getGameTurn());
+						m_pPlayer->SetIdeologyTurn(GC.getGame().getGameTurn());
 					}
 #endif
 

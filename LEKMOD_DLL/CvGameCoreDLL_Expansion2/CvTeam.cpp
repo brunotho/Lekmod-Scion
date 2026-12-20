@@ -1208,14 +1208,14 @@ bool CvTeam::canDeclareWar(TeamTypes eTeam) const
 }
 
 //	-----------------------------------------------------------------------------------------------
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 /// A member of this team is left out of the 'start at war' option (New Zealand)
-bool CvTeam::LekmodHasNoStartWarPlayer() const
+bool CvTeam::HasNoStartWarPlayer() const
 {
 	for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 	{
 		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
-		if (kPlayer.isAlive() && kPlayer.getTeam() == GetID() && kPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_NO_START_WAR) > 0)
+		if (kPlayer.isAlive() && kPlayer.getTeam() == GetID() && kPlayer.GetPlayerTraits()->GetTraitInt(LTI_NO_START_WAR) > 0)
 			return true;
 	}
 	return false;
@@ -1242,18 +1242,18 @@ void CvTeam::DoDeclareWar(TeamTypes eTeam, bool bDefensivePact, bool bMinorAllyP
 		return;
 	}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// New Zealand: remember who declared war on us while we had a Declaration of Friendship with them
 	for (int iVictim = 0; iVictim < MAX_MAJOR_CIVS; iVictim++)
 	{
 		CvPlayer& kVictim = GET_PLAYER((PlayerTypes)iVictim);
-		if (!kVictim.isAlive() || kVictim.getTeam() != eTeam || kVictim.GetPlayerTraits()->GetLekmodTraitInt(LTI_DOF_BETRAYAL_COMBAT) == 0)
+		if (!kVictim.isAlive() || kVictim.getTeam() != eTeam || kVictim.GetPlayerTraits()->GetTraitInt(LTI_DOF_BETRAYAL_COMBAT) == 0)
 			continue;
 		for (int iAttacker = 0; iAttacker < MAX_MAJOR_CIVS; iAttacker++)
 		{
 			CvPlayer& kAttacker = GET_PLAYER((PlayerTypes)iAttacker);
 			if (kAttacker.isAlive() && kAttacker.getTeam() == GetID() && kVictim.GetDiplomacyAI()->IsDoFAccepted((PlayerTypes)iAttacker))
-				kVictim.SetLekmodDoFBetrayer((PlayerTypes)iAttacker);
+				kVictim.SetDoFBetrayer((PlayerTypes)iAttacker);
 		}
 	}
 #endif
@@ -3789,13 +3789,13 @@ void CvTeam::makeHasMet(TeamTypes eIndex, bool bSuppressMessages)
 				}
 			}
 		}
-#ifdef LEKMOD_WAR_START
-		// Start at war: major civs go to war when they meet (peace possible from turn LEKMOD_WAR_START_PEACE_TURN)
-		if(GC.getGame().isOption("GAMEOPTION_LEKMOD_WAR_START") && GetID() != eIndex && !isAtWar(eIndex)
+#ifdef WAR_START
+		// Start at war: major civs go to war when they meet (peace possible from turn WAR_START_PEACE_TURN)
+		if(GC.getGame().isOption("GAMEOPTION_WAR_START") && GetID() != eIndex && !isAtWar(eIndex)
 			&& !isMinorCiv() && !isBarbarian() && !isObserver()
 			&& !GET_TEAM(eIndex).isMinorCiv() && !GET_TEAM(eIndex).isBarbarian() && !GET_TEAM(eIndex).isObserver()
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-			&& !LekmodHasNoStartWarPlayer() && !GET_TEAM(eIndex).LekmodHasNoStartWarPlayer()
+#ifdef CIV_TRAIT_FLAGS
+			&& !HasNoStartWarPlayer() && !GET_TEAM(eIndex).HasNoStartWarPlayer()
 #endif
 			)
 		{
@@ -4316,7 +4316,7 @@ void CvTeam::SetHasEmbassyAtTeam(TeamTypes eIndex, bool bNewValue)
 //	--------------------------------------------------------------------------------
 void CvTeam::EvacuateDiplomatsAtTeam(TeamTypes eIndex)
 {
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// diplomats are not expelled by war
 	UNREFERENCED_PARAMETER(eIndex);
 	return;
@@ -5734,11 +5734,11 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 	if(GetTeamTechs()->HasTech(eIndex) != bNewValue)
 	{
 		CvPlayerAI& kResearchingPlayer = GET_PLAYER(ePlayer);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// Brain Trust: the first civ with a technology gets % of its cost in Gold
 		if (bNewValue && !isMinorCiv() && !isBarbarian() && GC.getGame().countKnownTechNumTeams(eIndex) == 0)
 		{
-			const int iPct = GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_FIRST_TECH_GOLD);
+			const int iPct = GC.getGame().GetGameLeagues()->SumActive(LRC_FIRST_TECH_GOLD);
 			if (iPct > 0)
 				kResearchingPlayer.GetTreasury()->ChangeGold(GetTeamTechs()->GetResearchCost(eIndex) * iPct / 100);
 		}
@@ -5971,21 +5971,21 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 			}
 		}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 		// UAE: Archaeology reveals Oil and places a node in the capital
 		if (bNewValue)
 		{
 			for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 			{
 				CvPlayer& kMember = GET_PLAYER((PlayerTypes)iPlayer);
-				if (!kMember.isAlive() || kMember.getTeam() != GetID() || kMember.GetPlayerTraits()->GetLekmodTraitType(LTI_TECH_REVEAL_TECH) != (int)eIndex)
+				if (!kMember.isAlive() || kMember.getTeam() != GetID() || kMember.GetPlayerTraits()->GetTraitType(LTI_TECH_REVEAL_TECH) != (int)eIndex)
 					continue;
-				const int eResource = kMember.GetPlayerTraits()->GetLekmodTraitType(LTI_TECH_REVEAL_RESOURCE);
+				const int eResource = kMember.GetPlayerTraits()->GetTraitType(LTI_TECH_REVEAL_RESOURCE);
 				if (eResource == -1)
 					continue;
 				setForceRevealedResource((ResourceTypes)eResource, true);
 				CvCity* pCapital = kMember.getCapitalCity();
-				const int iAmount = kMember.GetPlayerTraits()->GetLekmodTraitInt(LTI_TECH_REVEAL_CAPITAL_AMOUNT);
+				const int iAmount = kMember.GetPlayerTraits()->GetTraitInt(LTI_TECH_REVEAL_CAPITAL_AMOUNT);
 				if (pCapital == NULL || iAmount <= 0)
 					continue;
 				// the capital's tile, else its closest own land tile without a resource (no mountains or natural wonders)
@@ -6011,7 +6011,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 		}
 #endif
 		processTech(eIndex, ((bNewValue) ? 1 : -1));
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 		// city tile yields that need all techs of an era (Khmer)
 		for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
 		{
@@ -6020,7 +6020,7 @@ void CvTeam::setHasTech(TechTypes eIndex, bool bNewValue, PlayerTypes ePlayer, b
 				continue;
 			int iCityLoop;
 			for (CvCity* pLoopCity = kMember.firstCity(&iCityLoop); pLoopCity != NULL; pLoopCity = kMember.nextCity(&iCityLoop))
-				if (pLoopCity->LekmodHasCityTileBuildingYields())
+				if (pLoopCity->HasCityTileBuildingYields())
 					pLoopCity->plot()->updateYield();
 		}
 #endif
@@ -6797,12 +6797,12 @@ void CvTeam::testCircumnavigated()
 			}
 		}
 
-#ifdef LEKMOD_CIRCUMNAVIGATION_GOLD
+#ifdef CIRCUMNAVIGATION_GOLD
 		// First team to circumnavigate gets gold; every major civ gets a notification
 		int iGold = GC.getCIRCUMNAVIGATE_GOLD();
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-		const int iLekmodCircPlayers = (LekmodPatchLevel() >= 2) ? MAX_MAJOR_CIVS : 0; // a patch 2 rule
-		for(int iI = 0; iI < iLekmodCircPlayers; iI++)
+#ifdef PATCH_LEVEL_SWITCH
+		const int iCircPlayers = (PatchLevel() >= 2) ? MAX_MAJOR_CIVS : 0; // a patch 2 rule
+		for(int iI = 0; iI < iCircPlayers; iI++)
 #else
 		for(int iI = 0; iI < MAX_MAJOR_CIVS; iI++)
 #endif
@@ -6815,7 +6815,7 @@ void CvTeam::testCircumnavigated()
 			if(kPlayer.getTeam() == eTeamID)
 			{
 				kPlayer.GetTreasury()->ChangeGold(iGold);
-				strText = Localization::Lookup("TXT_KEY_LEKMOD_YOU_CIRC_GLOBE_GOLD");
+				strText = Localization::Lookup("TXT_KEY_YOU_CIRC_GLOBE_GOLD");
 				strText << iGold;
 			}
 			else if(isHasMet(kPlayer.getTeam()))
@@ -6831,7 +6831,7 @@ void CvTeam::testCircumnavigated()
 			CvNotifications* pNotifications = kPlayer.GetNotifications();
 			if(pNotifications)
 			{
-				Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_CIRC_GLOBE_SUMMARY");
+				Localization::String strSummary = Localization::Lookup("TXT_KEY_CIRC_GLOBE_SUMMARY");
 				pNotifications->Add(NOTIFICATION_GENERIC, strText.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
 			}
 		}
@@ -6862,11 +6862,11 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 		SetHasTechForWorldCongress(true);
 	}
 
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// resources from adopted policies that waited for this tech (oil)
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-	const int iLekmodNumWaitingResources = (LekmodPatchLevel() >= 3) ? GC.getNumResourceInfos() : 0; // a patch 3 rule
-	for (int iResource = 0; iResource < iLekmodNumWaitingResources; iResource++)
+#ifdef PATCH_LEVEL_SWITCH
+	const int iNumWaitingResources = (PatchLevel() >= 3) ? GC.getNumResourceInfos() : 0; // a patch 3 rule
+	for (int iResource = 0; iResource < iNumWaitingResources; iResource++)
 #else
 	for (int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
 #endif
@@ -6885,14 +6885,14 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 		}
 	}
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
 	// building terrain yields that need this tech: refresh the cached plot yields
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
 		if (pkBuilding == NULL)
 			continue;
-		const std::vector<LekmodBuildingTechTerrainYield>& aEntries = pkBuilding->GetLekmodTechTerrainYields();
+		const std::vector<BuildingTechTerrainYield>& aEntries = pkBuilding->GetTechTerrainYields();
 		bool bUses = false;
 		for (uint j = 0; j < aEntries.size(); j++)
 			bUses = bUses || aEntries[j].m_eTech == eTech;
@@ -7092,21 +7092,21 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 			kPlayer.GetPlayerTraits()->InitPlayerTraits();
 			kPlayer.recomputePolicyCostModifier();
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-			// Trait_LekmodFreeUnits: more free units at this tech (Oman: Worker and Baghlah at Sailing)
+#ifdef CIV_TRAIT_FLAGS
+			// Trait_FreeUnits: more free units at this tech (Oman: Worker and Baghlah at Sailing)
 			{
-				std::vector<int> aiLekmodFreeClasses;
-				kPlayer.GetPlayerTraits()->LekmodGetFreeUnitsForTech(eTech, aiLekmodFreeClasses);
-				for (uint iFree = 0; iFree < aiLekmodFreeClasses.size(); iFree++)
+				std::vector<int> aiFreeClasses;
+				kPlayer.GetPlayerTraits()->GetFreeUnitsForTech(eTech, aiFreeClasses);
+				for (uint iFree = 0; iFree < aiFreeClasses.size(); iFree++)
 				{
-					const UnitTypes eFreeUnit = (UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits(aiLekmodFreeClasses[iFree]);
+					const UnitTypes eFreeUnit = (UnitTypes)kPlayer.getCivilizationInfo().getCivilizationUnits(aiFreeClasses[iFree]);
 					CvCity* pLekmodCapital = kPlayer.getCapitalCity();
 					if (eFreeUnit == NO_UNIT || pLekmodCapital == NULL)
 						continue;
 					CvUnitEntry* pkFreeUnitInfo = GC.GetGameUnits()->GetEntry(eFreeUnit);
 					const UnitAITypes eFreeAI = (UnitAITypes)pkFreeUnitInfo->GetDefaultUnitAIType();
 					// ships go on the water tile closest to the capital (no lakes, no tiles with other players' units)
-					CvPlot* pLekmodShipPlot = NULL;
+					CvPlot* pShipPlot = NULL;
 					if (pkFreeUnitInfo->GetDomainType() == DOMAIN_SEA)
 					{
 						int iBestDistance = MAX_INT;
@@ -7128,11 +7128,11 @@ void CvTeam::processTech(TechTypes eTech, int iChange)
 							if (bForeignUnit)
 								continue;
 							iBestDistance = iDistance;
-							pLekmodShipPlot = pLoopPlot;
+							pShipPlot = pLoopPlot;
 						}
 					}
-					if (pLekmodShipPlot != NULL)
-						kPlayer.initUnit(eFreeUnit, pLekmodShipPlot->getX(), pLekmodShipPlot->getY(), eFreeAI);
+					if (pShipPlot != NULL)
+						kPlayer.initUnit(eFreeUnit, pShipPlot->getX(), pShipPlot->getY(), eFreeAI);
 					else
 						kPlayer.addFreeUnit(eFreeUnit, eFreeAI);
 				}
@@ -7735,8 +7735,8 @@ void CvTeam::setForceRevealedResource(ResourceTypes eResource, bool bRevealed)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-bool CvTeam::LekmodHasResourceTradeTech(ResourceTypes eResource) const
+#ifdef CIV_TRAIT_FLAGS
+bool CvTeam::HasResourceTradeTech(ResourceTypes eResource) const
 {
 	CvResourceInfo* pkResource = GC.getResourceInfo(eResource);
 	if (pkResource == NULL)
@@ -7748,8 +7748,8 @@ bool CvTeam::LekmodHasResourceTradeTech(ResourceTypes eResource) const
 		CvPlayer& kMember = GET_PLAYER((PlayerTypes)iPlayer);
 		if (!kMember.isAlive() || kMember.getTeam() != GetID())
 			continue;
-		const int eTech = kMember.GetPlayerTraits()->GetLekmodTraitType(LTI_TECH_REVEAL_TECH);
-		if (eTech != -1 && kMember.GetPlayerTraits()->GetLekmodTraitType(LTI_TECH_REVEAL_RESOURCE) == (int)eResource && GetTeamTechs()->HasTech((TechTypes)eTech))
+		const int eTech = kMember.GetPlayerTraits()->GetTraitType(LTI_TECH_REVEAL_TECH);
+		if (eTech != -1 && kMember.GetPlayerTraits()->GetTraitType(LTI_TECH_REVEAL_RESOURCE) == (int)eResource && GetTeamTechs()->HasTech((TechTypes)eTech))
 			return true;
 	}
 	return false;
@@ -7926,7 +7926,7 @@ void CvTeam::SetCurrentEra(EraTypes eNewValue)
 				}
 			}
 
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 			// Beliefs.ExtraSpyEra: one more spy when the team reaches that era (Underground Sect: Renaissance)
 			for (int iLekmodPlayer = 0; iLekmodPlayer < MAX_CIV_PLAYERS; iLekmodPlayer++)
 			{
@@ -8127,7 +8127,7 @@ void CvTeam::SetCurrentEra(EraTypes eNewValue)
 			DLLUI->setDirty(Soundtrack_DIRTY_BIT, true);
 		}
 
-#ifdef LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION
+#ifdef MIDTURN_IDEOLOGY_NOTIFICATION
 		// A new era during the turn (e.g. a technology from a Great Scientist) can open the ideology choice
 		if (GC.getGame().isFinalInitialized())
 		{
@@ -8135,12 +8135,12 @@ void CvTeam::SetCurrentEra(EraTypes eNewValue)
 			{
 				CvPlayer& kMember = GET_PLAYER((PlayerTypes)iPlayer);
 				if (kMember.isAlive() && kMember.getTeam() == GetID())
-					kMember.LekmodTestMidTurnIdeologyNotification();
+					kMember.TestMidTurnIdeologyNotification();
 			}
 		}
 #endif
 
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 		// plot yields that depend on the era (Improvement_YieldPerOwnerEra) are cached per plot
 		for (int iPlayer = 0; iPlayer < MAX_PLAYERS; iPlayer++)
 		{

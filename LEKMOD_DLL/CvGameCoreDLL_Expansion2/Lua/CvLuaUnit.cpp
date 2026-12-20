@@ -411,7 +411,7 @@ void CvLuaUnit::PushMethods(lua_State* L, int t)
 
 
 	Method(IsOutOfAttacks);
-#ifdef LEKMOD_UNIT_ATTACKED_FLAG_ICON
+#ifdef UNIT_ATTACKED_FLAG_ICON
 	Method(GetNumAttacksMadeThisTurn);
 #endif
 	Method(SetMadeAttack);
@@ -1577,8 +1577,8 @@ int CvLuaUnit::lGetNumResourceNeededToUpgrade(lua_State* L)
 		return 0;
 	}
 
-#ifdef LEKMOD_POLICY_REWORK
-	const int iResult = GET_PLAYER(pkUnit->getOwner()).GetLekmodUnitResourceRequirement(eUpgradeUnitType, eResource);
+#ifdef POLICY_REWORK
+	const int iResult = GET_PLAYER(pkUnit->getOwner()).GetUnitResourceRequirement(eUpgradeUnitType, eResource);
 #else
 	const int iResult = pkUnitInfo->GetResourceQuantityRequirement(eResource);
 #endif
@@ -4103,7 +4103,7 @@ int CvLuaUnit::lIsOutOfAttacks(lua_State* L)
 	lua_pushboolean(L, bResult);
 	return 1;
 }
-#ifdef LEKMOD_UNIT_ATTACKED_FLAG_ICON
+#ifdef UNIT_ATTACKED_FLAG_ICON
 //------------------------------------------------------------------------------
 int CvLuaUnit::lGetNumAttacksMadeThisTurn(lua_State* L)
 {

@@ -653,7 +653,7 @@ void CvGame::InitPlayers()
 		}
 	}
 
-#ifdef LEKMOD_HIGH_CONTRAST_CIV_COLORS
+#ifdef HIGH_CONTRAST_CIV_COLORS
 	// Lobby option "Civ Colors: High Contrast": the players get six high-contrast color schemes in random order
 	// (deterministic shuffle from the shared sync seed, so every client assigns the same colors)
 	if(isOption("GAMEOPTION_HIGH_CONTRAST_CIV_COLORS"))
@@ -748,14 +748,14 @@ void CvGame::InitPlayers()
 		iNumMinors = kWorldInfo.getDefaultMinorCivs();
 	}
 
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	// Special City-States (MinorCivilizations.LekmodSpecial): 0, 1 or 2 per game (25% / 50% / 25%), each replacing a regular one.
 	// The engine's own draw may pick a special one as a regular City-State: it is swapped for an unused regular one first.
 	// Seeded from the pregame seeds so that every machine draws the same.
-	m_aiLekmodRegionalLuxuries.clear();
-	m_aiLekmodAuctions.clear();
-	m_aiLekmodBerlin.clear();
-	m_aiLekmodCambridgeWorks.clear();
+	m_aiRegionalLuxuries.clear();
+	m_aiAuctions.clear();
+	m_aiBerlin.clear();
+	m_aiCambridgeWorks.clear();
 	if(iNumMinors > 0)
 	{
 		CvRandom kRand;
@@ -766,7 +766,7 @@ void CvGame::InitPlayers()
 		for(int iInfo = 0; iInfo < iNumInfos; iInfo++)
 		{
 			CvMinorCivInfo* pkInfo = GC.getMinorCivInfo((MinorCivTypes)iInfo);
-			if(pkInfo != NULL && pkInfo->IsLekmodSpecial())
+			if(pkInfo != NULL && pkInfo->IsSpecial())
 				aiSpecial.push_back(iInfo);
 		}
 		const int iFirstSlot = MAX_MAJOR_CIVS;
@@ -781,13 +781,13 @@ void CvGame::InitPlayers()
 		{
 			const int iType = (int)CvPreGame::minorCivType((PlayerTypes)iSlot);
 			CvMinorCivInfo* pkInfo = (iType >= 0 && iType < iNumInfos) ? GC.getMinorCivInfo((MinorCivTypes)iType) : NULL;
-			if(pkInfo == NULL || !pkInfo->IsLekmodSpecial())
+			if(pkInfo == NULL || !pkInfo->IsSpecial())
 				continue;
 			std::vector<int> aiFree;
 			for(int iInfo = 0; iInfo < iNumInfos; iInfo++)
 			{
 				CvMinorCivInfo* pkFree = GC.getMinorCivInfo((MinorCivTypes)iInfo);
-				if(pkFree != NULL && !pkFree->IsLekmodSpecial() && !abUsed[iInfo])
+				if(pkFree != NULL && !pkFree->IsSpecial() && !abUsed[iInfo])
 					aiFree.push_back(iInfo);
 			}
 			if(aiFree.empty())
@@ -797,7 +797,7 @@ void CvGame::InitPlayers()
 			abUsed[iNew] = true;
 		}
 		const int iRoll = kRand.get(100, "Lekmod number of special City-States");
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 		int iCount = (iRoll < 25) ? 1 : ((iRoll < 75) ? 2 : 3);
 #else
 		int iCount = (iRoll < 25) ? 0 : ((iRoll < 75) ? 1 : 2);
@@ -1301,8 +1301,8 @@ void CvGame::uninit()
 // Initializes data members that are serialized.
 void CvGame::reset(HandicapTypes eHandicap, bool bConstructorCall)
 {
-#ifdef LEKMOD_WONDER_TIE_RULES
-	LekmodResetWonderTieData();
+#ifdef WONDER_TIE_RULES
+	ResetWonderTieData();
 #endif
 #ifdef AUI_WARNING_FIXES
 	uint iI;
@@ -3461,11 +3461,11 @@ bool CvGame::canHandleAction(int iAction, CvPlot* pPlot, bool bTestVisible)
 			if(GET_PLAYER(pkHeadSelectedUnit->getOwner()).isSimultaneousTurns() || GET_PLAYER(pkHeadSelectedUnit->getOwner()).isTurnActive())
 #endif
 			{
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 				if (!bTestVisible && pActionInfo->getMissionType() == CvTypes::getMISSION_BUILD())
 				{
 					static const int s_iCitadelBuild = GC.getInfoTypeForString("BUILD_CITADEL", true);
-					if (s_iCitadelBuild != -1 && pActionInfo->getMissionData() == s_iCitadelBuild && LekmodIsCitadelTurnEndLocked(pkHeadSelectedUnit))
+					if (s_iCitadelBuild != -1 && pActionInfo->getMissionData() == s_iCitadelBuild && IsCitadelTurnEndLocked(pkHeadSelectedUnit))
 						return false;
 				}
 #endif
@@ -5868,8 +5868,8 @@ void CvGame::DoInitDiploVictory()
 /// Update diplo victory parameters, such as how many votes are needed to win
 void CvGame::DoUpdateDiploVictory()
 {
-#ifdef LEKMOD_CONGRESS_CYCLE
-	// World leader: LEKMOD_WORLD_LEADER_VOTES_BASE minus 1 per destroyed City-State (annexed ones included)
+#ifdef CONGRESS_CYCLE
+	// World leader: WORLD_LEADER_VOTES_BASE minus 1 per destroyed City-State (annexed ones included)
 	int iDeadCityStates = 0;
 	for (int i = MAX_MAJOR_CIVS; i < MAX_CIV_PLAYERS; i++)
 	{
@@ -5877,7 +5877,7 @@ void CvGame::DoUpdateDiploVictory()
 		if (kMinor.isMinorCiv() && kMinor.isEverAlive() && !kMinor.isAlive())
 			iDeadCityStates++;
 	}
-	SetVotesNeededForDiploVictory(MAX(1, LEKMOD_WORLD_LEADER_VOTES_BASE - iDeadCityStates));
+	SetVotesNeededForDiploVictory(MAX(1, WORLD_LEADER_VOTES_BASE - iDeadCityStates));
 	GC.GetEngineUserInterface()->setDirty(LeagueScreen_DIRTY_BIT, true);
 	return;
 #endif
@@ -8257,11 +8257,11 @@ bool CvGame::isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra)
 		return false;
 	}
 
-#ifndef LEKMOD_WONDER_TIE_RULES
+#ifndef WONDER_TIE_RULES
 	CvAssertMsg(getBuildingClassCreatedCount(eIndex) <= pkBuildingClassInfo->getMaxGlobalInstances(), "Index is expected to be within maximum bounds (invalid Index)");
 #else
 	// "Both": a wonder first finished during this turn's production can still be finished by other cities in the same production pass
-	if(isOption("GAMEOPTION_LEKMOD_WONDER_TIE_BOTH") && LekmodIsWonderTieWindow() && eIndex < (int)s_aiLekmodWonderMaxedTurn.size() && s_aiLekmodWonderMaxedTurn[eIndex] == getGameTurn())
+	if(isOption("GAMEOPTION_WONDER_TIE_BOTH") && IsWonderTieWindow() && eIndex < (int)s_aiWonderMaxedTurn.size() && s_aiWonderMaxedTurn[eIndex] == getGameTurn())
 	{
 		return false;
 	}
@@ -8277,26 +8277,26 @@ void CvGame::incrementBuildingClassCreatedCount(BuildingClassTypes eIndex)
 	CvAssertMsg(eIndex >= 0, "eIndex is expected to be non-negative (invalid Index)");
 	CvAssertMsg(eIndex < GC.getNumBuildingClassInfos(), "eIndex is expected to be within maximum bounds (invalid Index)");
 	m_paiBuildingClassCreatedCount[eIndex]++;
-#ifdef LEKMOD_WONDER_TIE_RULES
+#ifdef WONDER_TIE_RULES
 	// Remember the turn a world wonder was first finished
 	CvBuildingClassInfo* pkClassInfo = GC.getBuildingClassInfo(eIndex);
 	if(pkClassInfo && isWorldWonderClass(*pkClassInfo) && m_paiBuildingClassCreatedCount[eIndex] == pkClassInfo->getMaxGlobalInstances())
 	{
-		if((int)s_aiLekmodWonderMaxedTurn.size() < GC.getNumBuildingClassInfos())
-			s_aiLekmodWonderMaxedTurn.resize(GC.getNumBuildingClassInfos(), -1);
-		s_aiLekmodWonderMaxedTurn[eIndex] = getGameTurn();
+		if((int)s_aiWonderMaxedTurn.size() < GC.getNumBuildingClassInfos())
+			s_aiWonderMaxedTurn.resize(GC.getNumBuildingClassInfos(), -1);
+		s_aiWonderMaxedTurn[eIndex] = getGameTurn();
 	}
 #endif
 }
 
-#ifdef LEKMOD_WONDER_TIE_RULES
+#ifdef WONDER_TIE_RULES
 // Not saved: only meaningful inside one turn's production pass (saves and loads happen between passes)
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 // The City-State era (user, 2026-10-28: one readable rule, shown on the City-State screen): City-States get every tech that
 // MINOR_CIV_TECH_PERCENT (40%) of the living major teams know, rounded down, at least 1 (CvTeam::DoMinorCivTech), so their era
 // is the newest era among those techs. Computed from the majors, so it also works while no City-State is alive.
 // Used for the special City-State events (until 2026-10-28: the average era of the living majors).
-EraTypes CvGame::LekmodGetSpecialCityStateEra() const
+EraTypes CvGame::GetSpecialCityStateEra() const
 {
 	int iMajorTeams = 0;
 	for(int iTeam = 0; iTeam < MAX_CIV_TEAMS; iTeam++)
@@ -8326,12 +8326,12 @@ EraTypes CvGame::LekmodGetSpecialCityStateEra() const
 }
 int& CvGame::LekmodAuction(int iAuction, int iField)
 {
-	if ((int)m_aiLekmodAuctions.size() < NUM_LEKMOD_AUCTIONS * LEKMOD_AUCTION_STRIDE)
-		m_aiLekmodAuctions.resize(NUM_LEKMOD_AUCTIONS * LEKMOD_AUCTION_STRIDE, 0);
-	return m_aiLekmodAuctions[iAuction * LEKMOD_AUCTION_STRIDE + iField];
+	if ((int)m_aiAuctions.size() < NUM_AUCTIONS * AUCTION_STRIDE)
+		m_aiAuctions.resize(NUM_AUCTIONS * AUCTION_STRIDE, 0);
+	return m_aiAuctions[iAuction * AUCTION_STRIDE + iField];
 }
 // Which auction a special City-State holds, and its era window (the average era of the living majors)
-int CvGame::LekmodAuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirstEra, EraTypes& eLastEra)
+int CvGame::AuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirstEra, EraTypes& eLastEra)
 {
 	CvMinorCivInfo* pkInfo = GC.getMinorCivInfo(eMinorType);
 	if (pkInfo == NULL)
@@ -8340,17 +8340,17 @@ int CvGame::LekmodAuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirst
 	const char* szFirst = NULL;
 	const char* szLast = NULL;
 	int iKind = -1;
-	if (strType == "MINOR_CIV_LEKMOD_STPETERSBURG") { iKind = LEKMOD_AUCTION_GREAT_WORKS; szFirst = "ERA_RENAISSANCE"; szLast = "ERA_MODERN"; }
-	else if (strType == "MINOR_CIV_LEKMOD_SHANGHAI") { iKind = LEKMOD_AUCTION_EXHIBITION; szFirst = "ERA_RENAISSANCE"; szLast = "ERA_MODERN"; }
-	else if (strType == "MINOR_CIV_LEKMOD_SPARTA") { iKind = LEKMOD_AUCTION_VETERAN_GENERAL; szFirst = "ERA_CLASSICAL"; szLast = "ERA_RENAISSANCE"; }
-	else if (strType == "MINOR_CIV_LEKMOD_CAMBRIDGE") { iKind = LEKMOD_AUCTION_CAMBRIDGE; szFirst = "ERA_INDUSTRIAL"; szLast = "ERA_MODERN"; }
+	if (strType == "MINOR_CIV_LEKMOD_STPETERSBURG") { iKind = AUCTION_GREAT_WORKS; szFirst = "ERA_RENAISSANCE"; szLast = "ERA_MODERN"; }
+	else if (strType == "MINOR_CIV_LEKMOD_SHANGHAI") { iKind = AUCTION_EXHIBITION; szFirst = "ERA_RENAISSANCE"; szLast = "ERA_MODERN"; }
+	else if (strType == "MINOR_CIV_LEKMOD_SPARTA") { iKind = AUCTION_VETERAN_GENERAL; szFirst = "ERA_CLASSICAL"; szLast = "ERA_RENAISSANCE"; }
+	else if (strType == "MINOR_CIV_LEKMOD_CAMBRIDGE") { iKind = AUCTION_CAMBRIDGE; szFirst = "ERA_INDUSTRIAL"; szLast = "ERA_MODERN"; }
 	if (iKind == -1)
 		return -1;
 	eFirstEra = (EraTypes)GC.getInfoTypeForString(szFirst, true);
 	eLastEra = (EraTypes)GC.getInfoTypeForString(szLast, true);
 	return iKind;
 }
-void CvGame::LekmodAuctionNotify(PlayerTypes eOnly, int iMinor, const char* szMessage, const char* szSummary)
+void CvGame::AuctionNotify(PlayerTypes eOnly, int iMinor, const char* szMessage, const char* szSummary)
 {
 	CvCity* pCity = (iMinor >= 0 && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).getCapitalCity() : NULL;
 	for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
@@ -8359,11 +8359,11 @@ void CvGame::LekmodAuctionNotify(PlayerTypes eOnly, int iMinor, const char* szMe
 			continue;
 		CvPlayer& kPlayer = GET_PLAYER((PlayerTypes)iPlayer);
 		if (kPlayer.isAlive() && kPlayer.GetNotifications())
-			kPlayer.GetNotifications()->Add(NOTIFICATION_DIPLOMACY_DECLARATION, szMessage, szSummary, pCity ? pCity->getX() : -1, pCity ? pCity->getY() : -1, -1, LEKMOD_ANNOUNCEMENT_BANNER_MARKER);
+			kPlayer.GetNotifications()->Add(NOTIFICATION_DIPLOMACY_DECLARATION, szMessage, szSummary, pCity ? pCity->getX() : -1, pCity ? pCity->getY() : -1, -1, ANNOUNCEMENT_BANNER_MARKER);
 	}
 }
 // A Great Work (writing, art or music, whichever has a free slot) for St. Petersburg's auction; false if no slot is free
-bool CvGame::LekmodGiveGreatWork(PlayerTypes ePlayer)
+bool CvGame::GiveGreatWork(PlayerTypes ePlayer)
 {
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 	CvCity* pCapital = kPlayer.getCapitalCity();
@@ -8412,18 +8412,18 @@ bool CvGame::LekmodGiveGreatWork(PlayerTypes ePlayer)
 	}
 	return false;
 }
-int CvGame::LekmodCambridgeNumWorks(PlayerTypes ePlayer) const
+int CvGame::CambridgeNumWorks(PlayerTypes ePlayer) const
 {
 	int iCount = 0;
-	for (uint i = 0; i + 1 < m_aiLekmodCambridgeWorks.size(); i += 2)
-		if (m_aiLekmodCambridgeWorks[i] == (int)ePlayer)
+	for (uint i = 0; i + 1 < m_aiCambridgeWorks.size(); i += 2)
+		if (m_aiCambridgeWorks[i] == (int)ePlayer)
 			iCount++;
 	return iCount;
 }
 // A Great Work the player owns leaves its slot and is held for Cambridge's investment (before the Gold part of the offer)
-bool CvGame::LekmodOfferGreatWork(PlayerTypes ePlayer, int iWork)
+bool CvGame::OfferGreatWork(PlayerTypes ePlayer, int iWork)
 {
-	const int iAuction = LEKMOD_AUCTION_CAMBRIDGE;
+	const int iAuction = AUCTION_CAMBRIDGE;
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || !GET_PLAYER(ePlayer).isAlive() || !GET_PLAYER(ePlayer).isHuman())
 		return false;
 	if (LekmodAuction(iAuction, LAF_STATE) != LAS_OPEN || LekmodAuction(iAuction, LAF_OPEN_TURN) != getGameTurn() || LekmodAuction(iAuction, LAF_BIDS + ePlayer) > 0)
@@ -8437,7 +8437,7 @@ bool CvGame::LekmodOfferGreatWork(PlayerTypes ePlayer, int iWork)
 			const BuildingTypes eBuilding = (BuildingTypes)iBuilding;
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
 			// works in locked slots (Hagia Sophia etc.) stay where they are
-			if (pkBuilding == NULL || pkBuilding->GetGreatWorkCount() <= 0 || pkBuilding->IsLekmodLockedGreatWorkSlots() || pCity->GetCityBuildings()->GetNumBuilding(eBuilding) <= 0)
+			if (pkBuilding == NULL || pkBuilding->GetGreatWorkCount() <= 0 || pkBuilding->IsLockedGreatWorkSlots() || pCity->GetCityBuildings()->GetNumBuilding(eBuilding) <= 0)
 				continue;
 			const int iBuildingClass = pkBuilding->GetBuildingClassType();
 			for (int iSlot = 0; iSlot < pkBuilding->GetGreatWorkCount(); iSlot++)
@@ -8445,8 +8445,8 @@ bool CvGame::LekmodOfferGreatWork(PlayerTypes ePlayer, int iWork)
 				if (pCity->GetCityBuildings()->GetBuildingGreatWork((BuildingClassTypes)iBuildingClass, iSlot) == iWork)
 				{
 					pCity->GetCityBuildings()->SetBuildingGreatWork((BuildingClassTypes)iBuildingClass, iSlot, NO_GREAT_WORK);
-					m_aiLekmodCambridgeWorks.push_back((int)ePlayer);
-					m_aiLekmodCambridgeWorks.push_back(iWork);
+					m_aiCambridgeWorks.push_back((int)ePlayer);
+					m_aiCambridgeWorks.push_back(iWork);
 					return true;
 				}
 			}
@@ -8455,19 +8455,19 @@ bool CvGame::LekmodOfferGreatWork(PlayerTypes ePlayer, int iWork)
 	return false;
 }
 // Cambridge: the player's held Great Works go back into free slots (bReturn) or are given up (the winner)
-void CvGame::LekmodReturnCambridgeWorks(PlayerTypes ePlayer, bool bReturn)
+void CvGame::ReturnCambridgeWorks(PlayerTypes ePlayer, bool bReturn)
 {
 	std::vector<int> aiKeep;
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
-	for (uint i = 0; i + 1 < m_aiLekmodCambridgeWorks.size(); i += 2)
+	for (uint i = 0; i + 1 < m_aiCambridgeWorks.size(); i += 2)
 	{
-		if (m_aiLekmodCambridgeWorks[i] != (int)ePlayer)
+		if (m_aiCambridgeWorks[i] != (int)ePlayer)
 		{
-			aiKeep.push_back(m_aiLekmodCambridgeWorks[i]);
-			aiKeep.push_back(m_aiLekmodCambridgeWorks[i + 1]);
+			aiKeep.push_back(m_aiCambridgeWorks[i]);
+			aiKeep.push_back(m_aiCambridgeWorks[i + 1]);
 			continue;
 		}
-		const int iWork = m_aiLekmodCambridgeWorks[i + 1];
+		const int iWork = m_aiCambridgeWorks[i + 1];
 		CvCity* pCapital = kPlayer.getCapitalCity();
 		if (!bReturn || pCapital == NULL || !kPlayer.isAlive())
 			continue;
@@ -8478,13 +8478,13 @@ void CvGame::LekmodReturnCambridgeWorks(PlayerTypes ePlayer, bool bReturn)
 		if (pCity != NULL)
 			pCity->GetCityBuildings()->SetBuildingGreatWork(eBuildingClass, iSlot, iWork);
 	}
-	m_aiLekmodCambridgeWorks = aiKeep;
+	m_aiCambridgeWorks = aiKeep;
 }
 // The winner of Cambridge's investment is its ally until the payout (CvMinorCivAI::GetEffectiveFriendshipWithMajorTimes100)
-PlayerTypes CvGame::LekmodCambridgeAlly(PlayerTypes eMinor)
+PlayerTypes CvGame::CambridgeAlly(PlayerTypes eMinor)
 {
-	const int iAuction = LEKMOD_AUCTION_CAMBRIDGE;
-	if ((int)m_aiLekmodAuctions.size() < NUM_LEKMOD_AUCTIONS * LEKMOD_AUCTION_STRIDE)
+	const int iAuction = AUCTION_CAMBRIDGE;
+	if ((int)m_aiAuctions.size() < NUM_AUCTIONS * AUCTION_STRIDE)
 		return NO_PLAYER;
 	if (LekmodAuction(iAuction, LAF_STATE) != LAS_DONE || LekmodAuction(iAuction, LAF_MINOR) != (int)eMinor || LekmodAuction(iAuction, LAF_END_TURN) <= 0)
 		return NO_PLAYER;
@@ -8492,19 +8492,19 @@ PlayerTypes CvGame::LekmodCambridgeAlly(PlayerTypes eMinor)
 	return (iWinner >= 0 && iWinner < MAX_MAJOR_CIVS) ? (PlayerTypes)iWinner : NO_PLAYER;
 }
 // Cambridge's investment winner may keep units on Cambridge's city tile until the payout (not while at war with Cambridge)
-bool CvGame::LekmodMayStandInCity(PlayerTypes eUnitOwner, const CvCity* pCity)
+bool CvGame::MayStandInCity(PlayerTypes eUnitOwner, const CvCity* pCity)
 {
 	if (pCity == NULL || eUnitOwner < 0 || eUnitOwner >= MAX_MAJOR_CIVS || !GET_PLAYER(pCity->getOwner()).isMinorCiv())
 		return false;
-	if (LekmodCambridgeAlly(pCity->getOwner()) != eUnitOwner)
+	if (CambridgeAlly(pCity->getOwner()) != eUnitOwner)
 		return false;
 	return !GET_TEAM(GET_PLAYER(eUnitOwner).getTeam()).isAtWar(pCity->getTeam());
 }
 // Units of other players on Cambridge's city tile that may no longer stand there move to the nearest valid tile
-void CvGame::LekmodEjectCambridgeGuests()
+void CvGame::EjectCambridgeGuests()
 {
-	const int iMinor = LekmodAuction(LEKMOD_AUCTION_CAMBRIDGE, LAF_MINOR);
-	if (iMinor < MAX_MAJOR_CIVS || iMinor >= MAX_CIV_PLAYERS || LekmodAuction(LEKMOD_AUCTION_CAMBRIDGE, LAF_STATE) == LAS_NONE)
+	const int iMinor = LekmodAuction(AUCTION_CAMBRIDGE, LAF_MINOR);
+	if (iMinor < MAX_MAJOR_CIVS || iMinor >= MAX_CIV_PLAYERS || LekmodAuction(AUCTION_CAMBRIDGE, LAF_STATE) == LAS_NONE)
 		return;
 	CvCity* pCity = GET_PLAYER((PlayerTypes)iMinor).getCapitalCity();
 	CvPlot* pPlot = pCity ? pCity->plot() : NULL;
@@ -8516,16 +8516,16 @@ void CvGame::LekmodEjectCambridgeGuests()
 	for (IDInfoVector::const_iterator itr = currentUnits.begin(); itr != currentUnits.end(); ++itr)
 	{
 		CvUnit* pLoopUnit = ::getUnit(*itr);
-		if (pLoopUnit == NULL || pLoopUnit->getOwner() == pCity->getOwner() || LekmodMayStandInCity(pLoopUnit->getOwner(), pCity))
+		if (pLoopUnit == NULL || pLoopUnit->getOwner() == pCity->getOwner() || MayStandInCity(pLoopUnit->getOwner(), pCity))
 			continue;
 		if (!pLoopUnit->jumpToNearestValidPlot())
 			pLoopUnit->kill(false);
 	}
 }
 // Start (payout turn set) or end (payout turn cleared) the ally lock, and let the City-State re-evaluate its friends and ally
-void CvGame::LekmodSetCambridgeLock(bool bOn)
+void CvGame::SetCambridgeLock(bool bOn)
 {
-	const int iAuction = LEKMOD_AUCTION_CAMBRIDGE;
+	const int iAuction = AUCTION_CAMBRIDGE;
 	const PlayerTypes eMinor = (PlayerTypes)LekmodAuction(iAuction, LAF_MINOR);
 	const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
 	if (iWinner < 0 || iWinner >= MAX_MAJOR_CIVS || eMinor < MAX_MAJOR_CIVS || eMinor >= MAX_CIV_PLAYERS)
@@ -8533,20 +8533,20 @@ void CvGame::LekmodSetCambridgeLock(bool bOn)
 	CvMinorCivAI* pMinorAI = GET_PLAYER(eMinor).GetMinorCivAI();
 	const int iBefore = pMinorAI->GetEffectiveFriendshipWithMajor((PlayerTypes)iWinner);
 	if (bOn)
-		LekmodAuction(iAuction, LAF_END_TURN) = getGameTurn() + LEKMOD_CAMBRIDGE_PAYOUT_TURNS;
+		LekmodAuction(iAuction, LAF_END_TURN) = getGameTurn() + CAMBRIDGE_PAYOUT_TURNS;
 	else
 		LekmodAuction(iAuction, LAF_END_TURN) = 0;
 	const int iAfter = pMinorAI->GetEffectiveFriendshipWithMajor((PlayerTypes)iWinner);
 	if (GET_PLAYER(eMinor).isAlive() && iBefore != iAfter)
 		pMinorAI->DoFriendshipChangeEffects((PlayerTypes)iWinner, iBefore, iAfter);
 	if (!bOn)
-		LekmodEjectCambridgeGuests();
+		EjectCambridgeGuests();
 }
-bool CvGame::LekmodPlaceBid(PlayerTypes ePlayer, int iAuction, int iGold)
+bool CvGame::PlaceBid(PlayerTypes ePlayer, int iAuction, int iGold)
 {
-	if (iAuction < 0 || iAuction >= NUM_LEKMOD_AUCTIONS || ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || iGold < 0)
+	if (iAuction < 0 || iAuction >= NUM_AUCTIONS || ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS || iGold < 0)
 		return false;
-	const int iWorkValue = (iAuction == LEKMOD_AUCTION_CAMBRIDGE) ? LekmodCambridgeNumWorks(ePlayer) * LEKMOD_CAMBRIDGE_GREAT_WORK_VALUE : 0;
+	const int iWorkValue = (iAuction == AUCTION_CAMBRIDGE) ? CambridgeNumWorks(ePlayer) * CAMBRIDGE_GREAT_WORK_VALUE : 0;
 	if (iGold + iWorkValue <= 0)
 		return false;
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
@@ -8563,53 +8563,53 @@ bool CvGame::LekmodPlaceBid(PlayerTypes ePlayer, int iAuction, int iGold)
 	return true;
 }
 // Once per game turn (after the turn number advanced): resolve the auctions of the turn before, end Shanghai's exhibition, open new ones
-void CvGame::LekmodDoAuctions()
+void CvGame::DoAuctions()
 {
 	const int iTurn = getGameTurn();
-	LekmodEjectCambridgeGuests();
-	for (int iAuction = 0; iAuction < NUM_LEKMOD_AUCTIONS; iAuction++)
+	EjectCambridgeGuests();
+	for (int iAuction = 0; iAuction < NUM_AUCTIONS; iAuction++)
 	{
 		const int iMinor = LekmodAuction(iAuction, LAF_MINOR);
 		const char* szMinorKey = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).getNameKey() : "";
 		// Shanghai's exhibition ends
-		if (iAuction == LEKMOD_AUCTION_EXHIBITION && LekmodAuction(iAuction, LAF_STATE) == LAS_DONE && LekmodAuction(iAuction, LAF_END_TURN) == iTurn)
+		if (iAuction == AUCTION_EXHIBITION && LekmodAuction(iAuction, LAF_STATE) == LAS_DONE && LekmodAuction(iAuction, LAF_END_TURN) == iTurn)
 		{
 			const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
 			if (iWinner >= 0 && iWinner < MAX_MAJOR_CIVS && GET_PLAYER((PlayerTypes)iWinner).isAlive())
 			{
-				GET_PLAYER((PlayerTypes)iWinner).ChangeJONSCultureCityModifier(-LEKMOD_EXHIBITION_CULTURE_PERCENT);
-				Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_EXHIBITION_ENDS");
+				GET_PLAYER((PlayerTypes)iWinner).ChangeJONSCultureCityModifier(-EXHIBITION_CULTURE_PERCENT);
+				Localization::String strMessage = Localization::Lookup("TXT_KEY_AUCTION_EXHIBITION_ENDS");
 				strMessage << szMinorKey;
-				Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_SUMMARY");
+				Localization::String strSummary = Localization::Lookup("TXT_KEY_AUCTION_SUMMARY");
 				strSummary << szMinorKey;
-				LekmodAuctionNotify((PlayerTypes)iWinner, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+				AuctionNotify((PlayerTypes)iWinner, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 			}
 		}
 		// Cambridge's payout
-		if (iAuction == LEKMOD_AUCTION_CAMBRIDGE && LekmodAuction(iAuction, LAF_STATE) == LAS_DONE && LekmodAuction(iAuction, LAF_END_TURN) > 0 && LekmodAuction(iAuction, LAF_END_TURN) <= iTurn)
+		if (iAuction == AUCTION_CAMBRIDGE && LekmodAuction(iAuction, LAF_STATE) == LAS_DONE && LekmodAuction(iAuction, LAF_END_TURN) > 0 && LekmodAuction(iAuction, LAF_END_TURN) <= iTurn)
 		{
 			const int iWinner = LekmodAuction(iAuction, LAF_WINNER);
 			CvCity* pCambridge = (iMinor >= MAX_MAJOR_CIVS && iMinor < MAX_CIV_PLAYERS) ? GET_PLAYER((PlayerTypes)iMinor).getCapitalCity() : NULL;
 			const bool bSafe = (pCambridge != NULL && GET_PLAYER((PlayerTypes)iMinor).isAlive());
-			LekmodSetCambridgeLock(false);
+			SetCambridgeLock(false);
 			if (iWinner >= 0 && iWinner < MAX_MAJOR_CIVS && GET_PLAYER((PlayerTypes)iWinner).isAlive())
 			{
 				CvPlayer& kWinner = GET_PLAYER((PlayerTypes)iWinner);
 				int iScience = 0;
 				if (bSafe)
 				{
-					iScience = kWinner.GetScienceYieldFromPreviousTurns(iTurn, LEKMOD_CAMBRIDGE_SCIENCE_TURNS);
+					iScience = kWinner.GetScienceYieldFromPreviousTurns(iTurn, CAMBRIDGE_SCIENCE_TURNS);
 					const TechTypes eTech = kWinner.GetPlayerTechs()->GetCurrentResearch();
 					if (eTech == NO_TECH)
 						kWinner.changeOverflowResearch(iScience);
 					else
 						GET_TEAM(kWinner.getTeam()).GetTeamTechs()->ChangeResearchProgress(eTech, iScience, (PlayerTypes)iWinner);
 				}
-				Localization::String strMessage = Localization::Lookup(bSafe ? "TXT_KEY_LEKMOD_CAMBRIDGE_PAYOUT" : "TXT_KEY_LEKMOD_CAMBRIDGE_LOST");
+				Localization::String strMessage = Localization::Lookup(bSafe ? "TXT_KEY_CAMBRIDGE_PAYOUT" : "TXT_KEY_CAMBRIDGE_LOST");
 				strMessage << szMinorKey << iScience;
-				Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_SUMMARY");
+				Localization::String strSummary = Localization::Lookup("TXT_KEY_AUCTION_SUMMARY");
 				strSummary << szMinorKey;
-				LekmodAuctionNotify((PlayerTypes)iWinner, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+				AuctionNotify((PlayerTypes)iWinner, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 			}
 		}
 		if (LekmodAuction(iAuction, LAF_STATE) != LAS_OPEN || LekmodAuction(iAuction, LAF_OPEN_TURN) >= iTurn)
@@ -8626,29 +8626,29 @@ void CvGame::LekmodDoAuctions()
 			if (iBid > iBest) { iBest = iBid; aiTop.clear(); }
 			if (iBid == iBest) aiTop.push_back(iPlayer);
 		}
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_SUMMARY");
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_AUCTION_SUMMARY");
 		strSummary << szMinorKey;
-		if (aiTop.empty() && iAuction == LEKMOD_AUCTION_CAMBRIDGE)
+		if (aiTop.empty() && iAuction == AUCTION_CAMBRIDGE)
 		{
 			for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
-				if (LekmodCambridgeNumWorks((PlayerTypes)iPlayer) > 0)
-					LekmodReturnCambridgeWorks((PlayerTypes)iPlayer, true);
+				if (CambridgeNumWorks((PlayerTypes)iPlayer) > 0)
+					ReturnCambridgeWorks((PlayerTypes)iPlayer, true);
 		}
 		if (aiTop.empty())
 		{
-			Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_NO_BIDS");
+			Localization::String strMessage = Localization::Lookup("TXT_KEY_AUCTION_NO_BIDS");
 			strMessage << szMinorKey;
-			LekmodAuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+			AuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 			continue;
 		}
-		if (iAuction == LEKMOD_AUCTION_CAMBRIDGE)
+		if (iAuction == AUCTION_CAMBRIDGE)
 		{
 			for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
-				if (LekmodAuction(iAuction, LAF_BIDS + iPlayer) <= 0 && LekmodCambridgeNumWorks((PlayerTypes)iPlayer) > 0)
-					LekmodReturnCambridgeWorks((PlayerTypes)iPlayer, true);
+				if (LekmodAuction(iAuction, LAF_BIDS + iPlayer) <= 0 && CambridgeNumWorks((PlayerTypes)iPlayer) > 0)
+					ReturnCambridgeWorks((PlayerTypes)iPlayer, true);
 		}
 		// St. Petersburg with a tie for first: every tied bidder gets one Great Work and 67% back
-		const bool bSharedFirst = (iAuction == LEKMOD_AUCTION_GREAT_WORKS && aiTop.size() > 1);
+		const bool bSharedFirst = (iAuction == AUCTION_GREAT_WORKS && aiTop.size() > 1);
 		int iWinner = -1;
 		if (!bSharedFirst)
 		{
@@ -8679,60 +8679,60 @@ void CvGame::LekmodDoAuctions()
 			int iWorks = 0;
 			if (bWon)
 			{
-				if (iAuction == LEKMOD_AUCTION_GREAT_WORKS)
+				if (iAuction == AUCTION_GREAT_WORKS)
 				{
 					const int iPrize = bSharedFirst ? 1 : 3;
 					for (int i = 0; i < iPrize; i++)
-						iWorks += LekmodGiveGreatWork((PlayerTypes)iPlayer) ? 1 : 0;
+						iWorks += GiveGreatWork((PlayerTypes)iPlayer) ? 1 : 0;
 					if (bSharedFirst)
 						iRefund = iBid * 67 / 100;
 				}
-				else if (iAuction == LEKMOD_AUCTION_EXHIBITION)
+				else if (iAuction == AUCTION_EXHIBITION)
 				{
-					kBidder.ChangeJONSCultureCityModifier(LEKMOD_EXHIBITION_CULTURE_PERCENT);
-					LekmodAuction(iAuction, LAF_END_TURN) = iTurn + LEKMOD_EXHIBITION_TURNS;
+					kBidder.ChangeJONSCultureCityModifier(EXHIBITION_CULTURE_PERCENT);
+					LekmodAuction(iAuction, LAF_END_TURN) = iTurn + EXHIBITION_TURNS;
 				}
-				else if (iAuction == LEKMOD_AUCTION_CAMBRIDGE)
+				else if (iAuction == AUCTION_CAMBRIDGE)
 				{
-					LekmodReturnCambridgeWorks((PlayerTypes)iPlayer, false); // given to Cambridge
-					LekmodSetCambridgeLock(true);
+					ReturnCambridgeWorks((PlayerTypes)iPlayer, false); // given to Cambridge
+					SetCambridgeLock(true);
 				}
-				else if (iAuction == LEKMOD_AUCTION_VETERAN_GENERAL)
+				else if (iAuction == AUCTION_VETERAN_GENERAL)
 				{
-					const BuildingTypes eGeneral = (BuildingTypes)GC.getInfoTypeForString("BUILDING_LEKMOD_VETERAN_GENERAL", true);
+					const BuildingTypes eGeneral = (BuildingTypes)GC.getInfoTypeForString("BUILDING_VETERAN_GENERAL", true);
 					if (eGeneral != NO_BUILDING && kBidder.getCapitalCity() != NULL)
 						kBidder.getCapitalCity()->GetCityBuildings()->SetNumRealBuilding(eGeneral, 1);
 				}
 			}
-			else if (iAuction == LEKMOD_AUCTION_CAMBRIDGE)
+			else if (iAuction == AUCTION_CAMBRIDGE)
 			{
-				iRefund = iBid - LekmodCambridgeNumWorks((PlayerTypes)iPlayer) * LEKMOD_CAMBRIDGE_GREAT_WORK_VALUE;
-				LekmodReturnCambridgeWorks((PlayerTypes)iPlayer, true);
+				iRefund = iBid - CambridgeNumWorks((PlayerTypes)iPlayer) * CAMBRIDGE_GREAT_WORK_VALUE;
+				ReturnCambridgeWorks((PlayerTypes)iPlayer, true);
 			}
 			else
-				iRefund = (iAuction == LEKMOD_AUCTION_GREAT_WORKS) ? iBid * 90 / 100 : iBid;
+				iRefund = (iAuction == AUCTION_GREAT_WORKS) ? iBid * 90 / 100 : iBid;
 			if (iRefund > 0)
 				kBidder.GetTreasury()->ChangeGold(iRefund);
-			Localization::String strMessage = Localization::Lookup(bWon ? (iAuction == LEKMOD_AUCTION_GREAT_WORKS ? "TXT_KEY_LEKMOD_AUCTION_YOU_WON_WORKS" : (iAuction == LEKMOD_AUCTION_CAMBRIDGE ? "TXT_KEY_LEKMOD_CAMBRIDGE_YOU_WON" : "TXT_KEY_LEKMOD_AUCTION_YOU_WON")) : (iAuction == LEKMOD_AUCTION_CAMBRIDGE ? "TXT_KEY_LEKMOD_CAMBRIDGE_YOU_LOST" : "TXT_KEY_LEKMOD_AUCTION_YOU_LOST"));
+			Localization::String strMessage = Localization::Lookup(bWon ? (iAuction == AUCTION_GREAT_WORKS ? "TXT_KEY_AUCTION_YOU_WON_WORKS" : (iAuction == AUCTION_CAMBRIDGE ? "TXT_KEY_CAMBRIDGE_YOU_WON" : "TXT_KEY_AUCTION_YOU_WON")) : (iAuction == AUCTION_CAMBRIDGE ? "TXT_KEY_CAMBRIDGE_YOU_LOST" : "TXT_KEY_AUCTION_YOU_LOST"));
 			strMessage << szMinorKey << iBid << iRefund << iWorks;
-			LekmodAuctionNotify((PlayerTypes)iPlayer, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+			AuctionNotify((PlayerTypes)iPlayer, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 		}
 		// everybody hears who won (sealed bids: no amounts)
 		Localization::String strWinners;
 		if (bSharedFirst)
 		{
-			strWinners = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_SHARED");
+			strWinners = Localization::Lookup("TXT_KEY_AUCTION_SHARED");
 			strWinners << szMinorKey << (int)aiTop.size();
 		}
 		else
 		{
-			strWinners = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_WINNER");
+			strWinners = Localization::Lookup("TXT_KEY_AUCTION_WINNER");
 			strWinners << szMinorKey << GET_PLAYER((PlayerTypes)iWinner).getCivilizationShortDescriptionKey();
 		}
-		LekmodAuctionNotify(NO_PLAYER, iMinor, strWinners.toUTF8(), strSummary.toUTF8());
+		AuctionNotify(NO_PLAYER, iMinor, strWinners.toUTF8(), strSummary.toUTF8());
 	}
-	// open new auctions: each special City-State with an auction, alive, in its era window, LEKMOD_AUCTION_CHANCE_PERCENT % per turn, once per game
-	const EraTypes eEra = LekmodGetSpecialCityStateEra();
+	// open new auctions: each special City-State with an auction, alive, in its era window, AUCTION_CHANCE_PERCENT % per turn, once per game
+	const EraTypes eEra = GetSpecialCityStateEra();
 	for (int iMinor = MAX_MAJOR_CIVS; iMinor < MAX_CIV_PLAYERS; iMinor++)
 	{
 		CvPlayer& kMinor = GET_PLAYER((PlayerTypes)iMinor);
@@ -8740,10 +8740,10 @@ void CvGame::LekmodDoAuctions()
 			continue;
 		EraTypes eFirst = NO_ERA;
 		EraTypes eLast = NO_ERA;
-		const int iAuction = LekmodAuctionKindForMinor(kMinor.GetMinorCivAI()->GetMinorCivType(), eFirst, eLast);
+		const int iAuction = AuctionKindForMinor(kMinor.GetMinorCivAI()->GetMinorCivType(), eFirst, eLast);
 		if (iAuction < 0 || LekmodAuction(iAuction, LAF_STATE) != LAS_NONE || eEra < eFirst || eEra > eLast)
 			continue;
-		if (getJonRandNum(100, "Lekmod auction trigger") >= LEKMOD_AUCTION_CHANCE_PERCENT)
+		if (getJonRandNum(100, "Lekmod auction trigger") >= AUCTION_CHANCE_PERCENT)
 			continue;
 		LekmodAuction(iAuction, LAF_STATE) = LAS_OPEN;
 		LekmodAuction(iAuction, LAF_MINOR) = iMinor;
@@ -8754,25 +8754,25 @@ void CvGame::LekmodDoAuctions()
 			LekmodAuction(iAuction, LAF_BIDS + iPlayer) = 0;
 			LekmodAuction(iAuction, LAF_INFLUENCE + iPlayer) = 0;
 		}
-		const char* aszOpen[NUM_LEKMOD_AUCTIONS] = { "TXT_KEY_LEKMOD_AUCTION_OPEN_GREAT_WORKS", "TXT_KEY_LEKMOD_AUCTION_OPEN_EXHIBITION", "TXT_KEY_LEKMOD_AUCTION_OPEN_VETERAN_GENERAL", "TXT_KEY_LEKMOD_AUCTION_OPEN_CAMBRIDGE" };
+		const char* aszOpen[NUM_AUCTIONS] = { "TXT_KEY_AUCTION_OPEN_GREAT_WORKS", "TXT_KEY_AUCTION_OPEN_EXHIBITION", "TXT_KEY_AUCTION_OPEN_VETERAN_GENERAL", "TXT_KEY_AUCTION_OPEN_CAMBRIDGE" };
 		Localization::String strMessage = Localization::Lookup(aszOpen[iAuction]);
 		strMessage << kMinor.getNameKey();
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_AUCTION_SUMMARY");
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_AUCTION_SUMMARY");
 		strSummary << kMinor.getNameKey();
-		LekmodAuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
+		AuctionNotify(NO_PLAYER, iMinor, strMessage.toUTF8(), strSummary.toUTF8());
 	}
 }
 int& CvGame::LekmodBerlin(int iField)
 {
-	if ((int)m_aiLekmodBerlin.size() < NUM_LEKMOD_BERLIN_FIELDS)
+	if ((int)m_aiBerlin.size() < NUM_BERLIN_FIELDS)
 	{
-		m_aiLekmodBerlin.resize(NUM_LEKMOD_BERLIN_FIELDS, 0);
-		m_aiLekmodBerlin[LBF_HEIR] = -1;
+		m_aiBerlin.resize(NUM_BERLIN_FIELDS, 0);
+		m_aiBerlin[LBF_HEIR] = -1;
 	}
-	return m_aiLekmodBerlin[iField];
+	return m_aiBerlin[iField];
 }
 // The player slot of Berlin in this game (alive or not), NO_PLAYER without Berlin
-PlayerTypes CvGame::LekmodBerlinMinor() const
+PlayerTypes CvGame::BerlinMinor() const
 {
 	for (int iMinor = MAX_MAJOR_CIVS; iMinor < MAX_CIV_PLAYERS; iMinor++)
 	{
@@ -8785,9 +8785,9 @@ PlayerTypes CvGame::LekmodBerlinMinor() const
 	return NO_PLAYER;
 }
 // Berlin's city, whoever holds it now
-CvCity* CvGame::LekmodBerlinCity() const
+CvCity* CvGame::BerlinCity() const
 {
-	const PlayerTypes eBerlin = LekmodBerlinMinor();
+	const PlayerTypes eBerlin = BerlinMinor();
 	if (eBerlin == NO_PLAYER)
 		return NULL;
 	for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
@@ -8803,29 +8803,29 @@ CvCity* CvGame::LekmodBerlinCity() const
 	return NULL;
 }
 // Once per game turn: the heir event (3% per turn in the Industrial to Information Era, deadline 7 turns later; whoever holds Berlin then is the heir)
-void CvGame::LekmodDoBerlin()
+void CvGame::DoBerlin()
 {
-	const PlayerTypes eBerlin = LekmodBerlinMinor();
+	const PlayerTypes eBerlin = BerlinMinor();
 	if (eBerlin == NO_PLAYER)
 		return;
 	const int iTurn = getGameTurn();
-	CvCity* pCity = LekmodBerlinCity();
+	CvCity* pCity = BerlinCity();
 	const char* szCity = pCity ? pCity->getNameKey() : GET_PLAYER(eBerlin).getNameKey();
-	Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_BERLIN_SUMMARY");
+	Localization::String strSummary = Localization::Lookup("TXT_KEY_BERLIN_SUMMARY");
 	if (LekmodBerlin(LBF_STATE) == LBS_WAITING)
 	{
-		const EraTypes eEra = LekmodGetSpecialCityStateEra();
+		const EraTypes eEra = GetSpecialCityStateEra();
 		const EraTypes eFirst = (EraTypes)GC.getInfoTypeForString("ERA_INDUSTRIAL", true);
 		const EraTypes eLast = (EraTypes)GC.getInfoTypeForString("ERA_FUTURE", true); // the Information Era
 		if (pCity == NULL || eEra < eFirst || eEra > eLast || iTurn < LekmodBerlin(LBF_RETRY_TURN))
 			return;
-		if (getJonRandNum(100, "Lekmod Berlin event") >= LEKMOD_AUCTION_CHANCE_PERCENT)
+		if (getJonRandNum(100, "Lekmod Berlin event") >= AUCTION_CHANCE_PERCENT)
 			return;
 		LekmodBerlin(LBF_STATE) = LBS_ANNOUNCED;
-		LekmodBerlin(LBF_DEADLINE) = iTurn + LEKMOD_BERLIN_DEADLINE_TURNS;
-		Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_BERLIN_ANNOUNCED");
+		LekmodBerlin(LBF_DEADLINE) = iTurn + BERLIN_DEADLINE_TURNS;
+		Localization::String strMessage = Localization::Lookup("TXT_KEY_BERLIN_ANNOUNCED");
 		strMessage << szCity << LekmodBerlin(LBF_DEADLINE);
-		LekmodAuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
+		AuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
 	}
 	else if (LekmodBerlin(LBF_STATE) == LBS_ANNOUNCED && iTurn >= LekmodBerlin(LBF_DEADLINE))
 	{
@@ -8834,86 +8834,86 @@ void CvGame::LekmodDoBerlin()
 		{
 			LekmodBerlin(LBF_STATE) = LBS_HEIR;
 			LekmodBerlin(LBF_HEIR) = eHolder;
-			Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_BERLIN_HEIR");
+			Localization::String strMessage = Localization::Lookup("TXT_KEY_BERLIN_HEIR");
 			strMessage << szCity << GET_PLAYER(eHolder).getCivilizationShortDescriptionKey();
-			LekmodAuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
+			AuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
 		}
 		else
 		{
 			LekmodBerlin(LBF_STATE) = LBS_WAITING;
-			LekmodBerlin(LBF_RETRY_TURN) = LekmodBerlin(LBF_DEADLINE) + LEKMOD_BERLIN_RETRY_TURNS;
-			Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_BERLIN_NO_HEIR");
+			LekmodBerlin(LBF_RETRY_TURN) = LekmodBerlin(LBF_DEADLINE) + BERLIN_RETRY_TURNS;
+			Localization::String strMessage = Localization::Lookup("TXT_KEY_BERLIN_NO_HEIR");
 			strMessage << szCity;
-			LekmodAuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
+			AuctionNotify(NO_PLAYER, eBerlin, strMessage.toUTF8(), strSummary.toUTF8());
 		}
 	}
 }
 // The heir uses the ability from Berlin's city screen: the temporary attack bonus of Clausewitz's Legacy for 3 more turns
 // (the same bonus as the policy, so the strength never adds up, the turns do); 20 turns cooldown kept by the city
-bool CvGame::LekmodUseBerlinLegacy(PlayerTypes ePlayer, int iCityID)
+bool CvGame::UseBerlinLegacy(PlayerTypes ePlayer, int iCityID)
 {
-	CvCity* pCity = LekmodBerlinCity();
+	CvCity* pCity = BerlinCity();
 	if (pCity == NULL || pCity->getOwner() != ePlayer || pCity->GetID() != iCityID)
 		return false;
 	if (LekmodBerlin(LBF_STATE) != LBS_HEIR || LekmodBerlin(LBF_HEIR) != (int)ePlayer || getGameTurn() < LekmodBerlin(LBF_COOLDOWN_END))
 		return false;
-	GET_PLAYER(ePlayer).ChangeAttackBonusTurns(LEKMOD_BERLIN_LEGACY_TURNS);
-	LekmodBerlin(LBF_COOLDOWN_END) = getGameTurn() + LEKMOD_BERLIN_COOLDOWN_TURNS;
-	Localization::String strMessage = Localization::Lookup("TXT_KEY_LEKMOD_BERLIN_USED");
-	strMessage << LEKMOD_BERLIN_LEGACY_TURNS;
-	Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_BERLIN_SUMMARY");
-	LekmodAuctionNotify(ePlayer, pCity->getOwner(), strMessage.toUTF8(), strSummary.toUTF8());
+	GET_PLAYER(ePlayer).ChangeAttackBonusTurns(BERLIN_LEGACY_TURNS);
+	LekmodBerlin(LBF_COOLDOWN_END) = getGameTurn() + BERLIN_COOLDOWN_TURNS;
+	Localization::String strMessage = Localization::Lookup("TXT_KEY_BERLIN_USED");
+	strMessage << BERLIN_LEGACY_TURNS;
+	Localization::String strSummary = Localization::Lookup("TXT_KEY_BERLIN_SUMMARY");
+	AuctionNotify(ePlayer, pCity->getOwner(), strMessage.toUTF8(), strSummary.toUTF8());
 	return true;
 }
-void CvGame::LekmodSetRegionalLuxury(ResourceTypes eResource, PlayerTypes ePlayer)
+void CvGame::SetRegionalLuxury(ResourceTypes eResource, PlayerTypes ePlayer)
 {
-	if(eResource == NO_RESOURCE || LekmodIsRegionalLuxuryOf(eResource, ePlayer))
+	if(eResource == NO_RESOURCE || IsRegionalLuxuryOf(eResource, ePlayer))
 		return;
-	m_aiLekmodRegionalLuxuries.push_back((int)eResource);
-	m_aiLekmodRegionalLuxuries.push_back((int)ePlayer);
+	m_aiRegionalLuxuries.push_back((int)eResource);
+	m_aiRegionalLuxuries.push_back((int)ePlayer);
 }
-bool CvGame::LekmodIsRegionalLuxury(ResourceTypes eResource) const
+bool CvGame::IsRegionalLuxury(ResourceTypes eResource) const
 {
-	for(uint i = 0; i + 1 < m_aiLekmodRegionalLuxuries.size(); i += 2)
-		if(m_aiLekmodRegionalLuxuries[i] == (int)eResource)
+	for(uint i = 0; i + 1 < m_aiRegionalLuxuries.size(); i += 2)
+		if(m_aiRegionalLuxuries[i] == (int)eResource)
 			return true;
 	return false;
 }
-bool CvGame::LekmodIsRegionalLuxuryOf(ResourceTypes eResource, PlayerTypes ePlayer) const
+bool CvGame::IsRegionalLuxuryOf(ResourceTypes eResource, PlayerTypes ePlayer) const
 {
-	for(uint i = 0; i + 1 < m_aiLekmodRegionalLuxuries.size(); i += 2)
-		if(m_aiLekmodRegionalLuxuries[i] == (int)eResource && m_aiLekmodRegionalLuxuries[i + 1] == (int)ePlayer)
+	for(uint i = 0; i + 1 < m_aiRegionalLuxuries.size(); i += 2)
+		if(m_aiRegionalLuxuries[i] == (int)eResource && m_aiRegionalLuxuries[i + 1] == (int)ePlayer)
 			return true;
 	return false;
 }
 #endif
-std::vector<int> CvGame::s_aiLekmodWonderMaxedTurn;
-std::vector<int> CvGame::s_aiLekmodWonderTieTurn;
-std::vector<int> CvGame::s_aiLekmodCityProductionTurn;
-bool CvGame::s_bLekmodWonderTieWindow = false;
+std::vector<int> CvGame::s_aiWonderMaxedTurn;
+std::vector<int> CvGame::s_aiWonderTieTurn;
+std::vector<int> CvGame::s_aiCityProductionTurn;
+bool CvGame::s_bWonderTieWindow = false;
 
-void CvGame::LekmodSetWonderTieWindow(bool bOpen)
+void CvGame::SetWonderTieWindow(bool bOpen)
 {
-	s_bLekmodWonderTieWindow = bOpen;
+	s_bWonderTieWindow = bOpen;
 }
 
-bool CvGame::LekmodIsWonderTieWindow()
+bool CvGame::IsWonderTieWindow()
 {
-	return s_bLekmodWonderTieWindow;
+	return s_bWonderTieWindow;
 }
 
-void CvGame::LekmodResetWonderTieData()
+void CvGame::ResetWonderTieData()
 {
-	s_aiLekmodWonderMaxedTurn.clear();
-	s_aiLekmodWonderTieTurn.clear();
-	s_bLekmodWonderTieWindow = false;
+	s_aiWonderMaxedTurn.clear();
+	s_aiWonderTieTurn.clear();
+	s_bWonderTieWindow = false;
 }
 
-void CvGame::LekmodMarkWonderTie(BuildingClassTypes eClass)
+void CvGame::MarkWonderTie(BuildingClassTypes eClass)
 {
-	if((int)s_aiLekmodWonderTieTurn.size() < GC.getNumBuildingClassInfos())
-		s_aiLekmodWonderTieTurn.resize(GC.getNumBuildingClassInfos(), -1);
-	s_aiLekmodWonderTieTurn[eClass] = getGameTurn();
+	if((int)s_aiWonderTieTurn.size() < GC.getNumBuildingClassInfos())
+		s_aiWonderTieTurn.resize(GC.getNumBuildingClassInfos(), -1);
+	s_aiWonderTieTurn[eClass] = getGameTurn();
 	// Nobody gets it, and nobody can build it afterwards (user, 2026-12-17): the wonder counts as created, which the save keeps.
 	// Cities of other players that hold production toward it lose it like any beaten wonder (doCheckProduction: gold for the
 	// stored production, this turn's production goes to their next item).
@@ -8922,21 +8922,21 @@ void CvGame::LekmodMarkWonderTie(BuildingClassTypes eClass)
 		m_paiBuildingClassCreatedCount[eClass] = pkTieClass->getMaxGlobalInstances();
 }
 
-bool CvGame::LekmodIsWonderTieMarkedThisTurn(BuildingClassTypes eClass)
+bool CvGame::IsWonderTieMarkedThisTurn(BuildingClassTypes eClass)
 {
-	return eClass >= 0 && eClass < (int)s_aiLekmodWonderTieTurn.size() && s_aiLekmodWonderTieTurn[eClass] == getGameTurn();
+	return eClass >= 0 && eClass < (int)s_aiWonderTieTurn.size() && s_aiWonderTieTurn[eClass] == getGameTurn();
 }
 
 /// "Neither": is another player's city finishing this world wonder in the same production pass?
 /// Cities processed earlier this pass already marked a tie; cities processed later are checked by look-ahead.
-bool CvGame::LekmodIsWonderTiedThisTurn(BuildingTypes eBuilding, const CvCity* pCity)
+bool CvGame::IsWonderTiedThisTurn(BuildingTypes eBuilding, const CvCity* pCity)
 {
 	CvBuildingEntry* pkBuildingInfo = GC.getBuildingInfo(eBuilding);
 	if(pkBuildingInfo == NULL || pCity == NULL)
 		return false;
 	const BuildingClassTypes eClass = (BuildingClassTypes)pkBuildingInfo->GetBuildingClassType();
 
-	if(eClass < (int)s_aiLekmodWonderTieTurn.size() && s_aiLekmodWonderTieTurn[eClass] == getGameTurn())
+	if(eClass < (int)s_aiWonderTieTurn.size() && s_aiWonderTieTurn[eClass] == getGameTurn())
 		return true;
 
 	for(int iPlayerLoop = 0; iPlayerLoop < MAX_MAJOR_CIVS; iPlayerLoop++)
@@ -8955,7 +8955,7 @@ bool CvGame::LekmodIsWonderTiedThisTurn(BuildingTypes eBuilding, const CvCity* p
 			if(pkOtherInfo == NULL || pkOtherInfo->GetBuildingClassType() != eClass)
 				continue;
 			// Already processed this pass: it did not finish (otherwise it would have marked the tie)
-			if(pLoopCity->LekmodGetLastProductionTurn() == getGameTurn())
+			if(pLoopCity->GetLastProductionTurn() == getGameTurn())
 				continue;
 			// Look ahead: will it finish when its turn is processed?
 			if(pLoopCity->getProductionTimes100() + pLoopCity->getCurrentProductionDifferenceTimes100(false, true) >= pLoopCity->getProductionNeeded() * 100)
@@ -9305,9 +9305,9 @@ void CvGame::doTurn()
 #endif
 	incrementGameTurn();
 	incrementElapsedGameTurns();
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	LekmodDoAuctions();
-	LekmodDoBerlin();
+#ifdef SPECIAL_CITY_STATES
+	DoAuctions();
+	DoBerlin();
 #endif
 #ifdef AVOID_UNIT_SPLIT_MID_TURN
 	for (iI = 0; iI < MAX_PLAYERS; iI++)
@@ -9496,7 +9496,7 @@ void CvGame::doTurn()
 		m_kGameDeals.DoTurn();
 	}
 #endif
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// World Congress results once the new turn is processed; simultaneous turns do this in updateMoves after activating the humans
 	if (!isOption(GAMEOPTION_DYNAMIC_TURNS) && !isOption(GAMEOPTION_SIMULTANEOUS_TURNS))
 	{
@@ -9962,9 +9962,9 @@ UnitTypes CvGame::GetRandomUniqueUnitType(bool bIncludeCivsInGame, bool bInclude
 		// We only want unique units
 		if(eLoopUnit == pkUnitClassInfo->getDefaultUnitIndex())
 			continue;
-#if defined(LEKMOD_SPECS_2026_10_23) && defined(LEKMOD_UPGRADE_ONLY_UNITS)
+#if defined(SPECS_2026_10_23) && defined(UPGRADE_ONLY_UNITS)
 		// units nobody can train (Barcid Elephant, Gajasena) are no City-State unit
-		if (pkUnitInfo->IsLekmodUpgradeOnly())
+		if (pkUnitInfo->IsUpgradeOnly())
 			continue;
 #endif
 
@@ -10449,7 +10449,7 @@ void CvGame::updateMoves()
 			m_kGameDeals.DoTurn();
 #endif
 #endif
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			// World Congress results once the new turn is processed (not in the turn transition)
 			GetGameLeagues()->DoTurnLate();
 #endif
@@ -10512,9 +10512,9 @@ void CvGame::testAlive()
 	}
 }
 
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 /// In multiplayer games AI teams never win (any victory type)
-bool CvGame::LekmodIsVictoryBlocked(TeamTypes eTeam) const
+bool CvGame::IsVictoryBlocked(TeamTypes eTeam) const
 {
 	if (eTeam == NO_TEAM || !isGameMultiPlayer())
 		return false;
@@ -10527,7 +10527,7 @@ bool CvGame::LekmodIsVictoryBlocked(TeamTypes eTeam) const
 /// The Great General's Citadel can't be started in the last 30 seconds of a timed turn (15 inside own borders).
 /// Checked only in canHandleAction, i.e. on the issuing player's machine before the order is sent, so the different
 /// wall clocks of the players can't desync the game. Same timer values as the Fast Hand intercept rule (CvUnit::canAirPatrol).
-bool CvGame::LekmodIsCitadelTurnEndLocked(const CvUnit* pUnit)
+bool CvGame::IsCitadelTurnEndLocked(const CvUnit* pUnit)
 {
 	if (pUnit == NULL || !isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) || getElapsedGameTurns() <= 0)
 		return false;
@@ -10564,8 +10564,8 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 		return false;
 	}
 
-#ifdef LEKMOD_SPECS_2026_11_18
-	if(LekmodIsVictoryBlocked(eTeam))
+#ifdef SPECS_2026_11_18
+	if(IsVictoryBlocked(eTeam))
 	{
 		return false;
 	}
@@ -10613,8 +10613,8 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 				for(int iK = 0; iK < MAX_CIV_TEAMS; iK++)
 				{
 					if(GET_TEAM((TeamTypes)iK).isAlive()
-#ifdef LEKMOD_SPECS_2026_11_18
-						&& !LekmodIsVictoryBlocked((TeamTypes)iK)
+#ifdef SPECS_2026_11_18
+						&& !IsVictoryBlocked((TeamTypes)iK)
 #endif
 						)
 					{
@@ -10657,8 +10657,8 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 				for(int iK = 0; iK < MAX_CIV_TEAMS; iK++)
 				{
 					if(GET_TEAM((TeamTypes)iK).isAlive()
-#ifdef LEKMOD_SPECS_2026_11_18
-						&& !LekmodIsVictoryBlocked((TeamTypes)iK)
+#ifdef SPECS_2026_11_18
+						&& !IsVictoryBlocked((TeamTypes)iK)
 #endif
 						)
 					{
@@ -10714,8 +10714,8 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 					bValid = false;
 				}
 			}
-#ifdef LEKMOD_CAPITAL_INFLUENCE_VICTORY
-			if (!bValid && LekmodGetCapitalInfluenceVictory(eTeam) == 1)
+#ifdef CAPITAL_INFLUENCE_VICTORY
+			if (!bValid && GetCapitalInfluenceVictory(eTeam) == 1)
 			{
 				bValid = true;
 			}
@@ -10748,8 +10748,8 @@ bool CvGame::testVictory(VictoryTypes eVictory, TeamTypes eTeam, bool* pbEndScor
 	{
 		if(pkVictoryInfo->isInfluential())
 		{
-#ifdef LEKMOD_CAPITAL_INFLUENCE_VICTORY
-			bValid = (LekmodGetCapitalInfluenceVictory(eTeam) == 2);
+#ifdef CAPITAL_INFLUENCE_VICTORY
+			bValid = (GetCapitalInfluenceVictory(eTeam) == 2);
 #else
 			// See if all players on this team have influential culture with all other players (still alive)
 			bValid = false;
@@ -11043,8 +11043,8 @@ void CvGame::testVictory()
 			int iVPs;
 			for(iTeamLoop = 0; iTeamLoop < MAX_CIV_TEAMS; iTeamLoop++)
 			{
-#ifdef LEKMOD_SPECS_2026_11_18
-				if(LekmodIsVictoryBlocked((TeamTypes)iTeamLoop))
+#ifdef SPECS_2026_11_18
+				if(IsVictoryBlocked((TeamTypes)iTeamLoop))
 					continue;
 #endif
 				iVPs = GET_TEAM((TeamTypes) iTeamLoop).getVictoryPoints();
@@ -11058,8 +11058,8 @@ void CvGame::testVictory()
 			// Now that we know what the highest is, see if any players are tied
 			for(iTeamLoop = 0; iTeamLoop < MAX_CIV_TEAMS; iTeamLoop++)
 			{
-#ifdef LEKMOD_SPECS_2026_11_18
-				if(LekmodIsVictoryBlocked((TeamTypes)iTeamLoop))
+#ifdef SPECS_2026_11_18
+				if(IsVictoryBlocked((TeamTypes)iTeamLoop))
 					continue;
 #endif
 				iVPs = GET_TEAM((TeamTypes) iTeamLoop).getVictoryPoints();
@@ -11103,8 +11103,8 @@ void CvGame::testVictory()
 			int iVPs;
 			for(iTeamLoop = 0; iTeamLoop < MAX_CIV_TEAMS; iTeamLoop++)
 			{
-#ifdef LEKMOD_SPECS_2026_11_18
-				if(LekmodIsVictoryBlocked((TeamTypes)iTeamLoop))
+#ifdef SPECS_2026_11_18
+				if(IsVictoryBlocked((TeamTypes)iTeamLoop))
 					continue;
 #endif
 				iVPs = GET_TEAM((TeamTypes) iTeamLoop).GetScore();
@@ -11118,8 +11118,8 @@ void CvGame::testVictory()
 			// Now that we know what the highest is, see if any players are tied
 			for(iTeamLoop = 0; iTeamLoop < MAX_CIV_TEAMS; iTeamLoop++)
 			{
-#ifdef LEKMOD_SPECS_2026_11_18
-				if(LekmodIsVictoryBlocked((TeamTypes)iTeamLoop))
+#ifdef SPECS_2026_11_18
+				if(IsVictoryBlocked((TeamTypes)iTeamLoop))
 					continue;
 #endif
 				iVPs = GET_TEAM((TeamTypes) iTeamLoop).GetScore();
@@ -11856,11 +11856,11 @@ void CvGame::Read(FDataStream& kStream)
 #endif
 #endif
 
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	kStream >> m_aiLekmodRegionalLuxuries;
-	kStream >> m_aiLekmodAuctions;
-	kStream >> m_aiLekmodBerlin;
-	kStream >> m_aiLekmodCambridgeWorks;
+#ifdef SPECIAL_CITY_STATES
+	kStream >> m_aiRegionalLuxuries;
+	kStream >> m_aiAuctions;
+	kStream >> m_aiBerlin;
+	kStream >> m_aiCambridgeWorks;
 #endif
 
 	//when loading from file, we need to reset m_lastTurnAICivsProcessed 
@@ -12093,11 +12093,11 @@ void CvGame::Write(FDataStream& kStream) const
 	kStream << m_aiMaxTurnLengths;
 #endif
 #endif
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	kStream << m_aiLekmodRegionalLuxuries;
-	kStream << m_aiLekmodAuctions;
-	kStream << m_aiLekmodBerlin;
-	kStream << m_aiLekmodCambridgeWorks;
+#ifdef SPECIAL_CITY_STATES
+	kStream << m_aiRegionalLuxuries;
+	kStream << m_aiAuctions;
+	kStream << m_aiBerlin;
+	kStream << m_aiCambridgeWorks;
 #endif
 }
 
@@ -12836,14 +12836,14 @@ int CvGame::GetResearchAgreementCost(PlayerTypes ePlayer1, PlayerTypes ePlayer2)
 }
 
 
-#ifdef LEKMOD_CAPITAL_INFLUENCE_VICTORY
+#ifdef CAPITAL_INFLUENCE_VICTORY
 //	--------------------------------------------------------------------------------
 /// Capital control and cultural influence stand in for each other.
 /// Domination: every other civ's original capital is held by eTeam, or eTeam is influential over that (living) civ; eTeam holds its own original capitals.
 /// Culture: eTeam is influential over every other living civ, or holds that civ's original capital.
 /// If both hold, the larger count decides (capitals held vs civs influenced); a tie counts as domination.
 /// Returns 1 = domination, 2 = culture, 0 = neither.
-int CvGame::LekmodGetCapitalInfluenceVictory(TeamTypes eTeam) const
+int CvGame::GetCapitalInfluenceVictory(TeamTypes eTeam) const
 {
 	// Team holding each major civ's original capital (NO_TEAM: none exists)
 	TeamTypes aeCapitalHolder[MAX_MAJOR_CIVS];
@@ -13001,20 +13001,20 @@ void CvGame::DoTestConquestVictory()
 		}
 	}
 
-#ifdef LEKMOD_CAPITAL_INFLUENCE_VICTORY
+#ifdef CAPITAL_INFLUENCE_VICTORY
 	// Influence over a living civ replaces holding its capital
 	for (int iTeamLoop = 0; iTeamLoop < MAX_CIV_TEAMS && eTeamWhoWon == NO_TEAM; iTeamLoop++)
 	{
 		CvTeam& kTeam = GET_TEAM((TeamTypes)iTeamLoop);
-		if (kTeam.isAlive() && !kTeam.isMinorCiv() && LekmodGetCapitalInfluenceVictory((TeamTypes)iTeamLoop) == 1)
+		if (kTeam.isAlive() && !kTeam.isMinorCiv() && GetCapitalInfluenceVictory((TeamTypes)iTeamLoop) == 1)
 		{
 			eTeamWhoWon = (TeamTypes)iTeamLoop;
 		}
 	}
 #endif
 
-#ifdef LEKMOD_SPECS_2026_11_18
-	if (LekmodIsVictoryBlocked(eTeamWhoWon))
+#ifdef SPECS_2026_11_18
+	if (IsVictoryBlocked(eTeamWhoWon))
 		eTeamWhoWon = NO_TEAM;
 #endif
 	// If we got here then only one player remains alive!

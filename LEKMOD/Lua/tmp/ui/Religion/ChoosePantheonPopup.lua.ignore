@@ -37,7 +37,7 @@ Controls.BottomPanel:ReprocessAnchoring();
 -------------------------------------------------
 -------------------------------------------------
 -- LEKMOD: refresh the list while typing in the search box
-Controls.LekmodBeliefSearch:RegisterCallback(function()
+Controls.BeliefSearch:RegisterCallback(function()
 	if (not bHidden) then
 		RefreshList();
 	end
@@ -123,7 +123,7 @@ function RefreshList()
 	table.sort(availableBeliefs, function(a,b) return Locale.Compare(a.Name, b.Name) < 0; end);
 
 	-- LEKMOD: keep only the beliefs matching the search box
-	local searchText = string.lower(Controls.LekmodBeliefSearch:GetText() or "");
+	local searchText = string.lower(Controls.BeliefSearch:GetText() or "");
 	if (searchText ~= "") then
 		local filtered = {};
 		for _, b in ipairs(availableBeliefs) do

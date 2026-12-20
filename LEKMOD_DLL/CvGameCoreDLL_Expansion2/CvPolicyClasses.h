@@ -22,8 +22,8 @@ class CvPolicyAI;
 //!  - Populated from XML\GameInfo\CIV5PolicyInfos.xml
 //!  - Array of these contained in CvPolicyXMLEntries class
 //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-#ifdef LEKMOD_POLICY_REWORK
-struct LekmodPolicyBuildingTerrainYield
+#ifdef POLICY_REWORK
+struct PolicyBuildingTerrainYield
 {
 	int iBuildingClass;
 	int iTerrain;
@@ -302,7 +302,7 @@ public:
 	int GetYieldModifier(int i) const;
 	int* GetYieldModifierArray() const;
 	int GetCityYieldChange(int i) const;
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	int GetGarrisonYieldChange(int i) const;
 	int GetNonCapitalSettlerProductionModifier() const;
 	int GetCampClearGold() const;
@@ -319,12 +319,12 @@ public:
 	int GetGoldPurchaseUnitClassEra(int iUnitClass) const;
 	int GetResistanceTimeModifier() const;
 	int GetConquestFreeUnitClass() const;
-#ifdef LEKMOD_SPECS_2026_10_24
-	int GetLekmodFreeGreatWorks() const { return m_iLekmodFreeGreatWorks; }
+#ifdef SPECS_2026_10_24
+	int GetFreeGreatWorks() const { return m_iFreeGreatWorks; }
 #endif
-#ifdef LEKMOD_SPECS_2026_10_29
-	const std::vector<int>& GetLekmodFreeBuildings() const { return m_aiLekmodFreeBuildings; }
-	bool IsLekmodExplorationReveal() const { return m_bLekmodExplorationReveal; }
+#ifdef SPECS_2026_10_29
+	const std::vector<int>& GetFreeBuildings() const { return m_aiFreeBuildings; }
+	bool IsExplorationReveal() const { return m_bExplorationReveal; }
 #endif
 	int GetNewCityFreeBuildingClass() const;
 	int GetNewCityFreeUnitClass() const;
@@ -347,10 +347,10 @@ public:
 	int GetExternalTradeRouteRangeModifier() const;
 	int GetLeagueVotesPerEraFromIndustrial() const;
 	const std::vector<int>& GetNoMaintenanceBuildingClasses() const;
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+#ifdef POLICY_SPECIALIST_SLOTS
 	const std::vector<int>& GetBuildingClassSpecialistChanges() const;
 #endif
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
 	const std::vector<int>& GetCapitalBuildingClassYieldModifiers() const;
 #endif
 	const std::vector<int>& GetBuildingClassFreeBuildings() const;
@@ -367,8 +367,8 @@ public:
 	int GetTradeYieldPerEraTimes100() const;
 	int GetTradeYieldEra() const;
 	bool IsNoExternalTradeRoutes() const;
-#ifdef LEKMOD_SPY_WONDERS
-	bool IsStealTechOnSpyCatch() const { return m_bLekmodStealTechOnSpyCatch; }
+#ifdef SPY_WONDERS
+	bool IsStealTechOnSpyCatch() const { return m_bStealTechOnSpyCatch; }
 #endif
 	const std::vector<int>& GetUnitClassResourceRequirementChanges() const;
 	const std::vector<int>& GetBuildingClassResourceRequirementChanges() const;
@@ -376,7 +376,7 @@ public:
 	const std::vector<int>& GetImprovementYieldModifiers() const;
 	const std::vector<int>& GetCityYieldIfBuildingClass() const;
 	const std::vector<int>& GetCityHappinessIfBuildingClass() const;
-	const std::vector<LekmodPolicyBuildingTerrainYield>& GetBuildingTerrainYields() const;
+	const std::vector<PolicyBuildingTerrainYield>& GetBuildingTerrainYields() const;
 #endif
 	int* GetCityYieldChangeArray() const;
 	int GetCoastalCityYieldChange(int i) const;
@@ -711,7 +711,7 @@ private:
 	int* m_piPolicyDisables;
 	int* m_piYieldModifier;
 	int* m_piCityYieldChange;
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	int* m_piGarrisonYieldChange;
 	int m_iNonCapitalSettlerProductionModifier;
 	int m_iCampClearGold;
@@ -728,12 +728,12 @@ private:
 	std::vector<int> m_aiGoldPurchaseUnitClassEra;
 	int m_iResistanceTimeModifier;
 	int m_iConquestFreeUnitClass;
-#ifdef LEKMOD_SPECS_2026_10_24
-	int m_iLekmodFreeGreatWorks;
+#ifdef SPECS_2026_10_24
+	int m_iFreeGreatWorks;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_29
-	std::vector<int> m_aiLekmodFreeBuildings; // building, on conquest, on founding (triples)
-	bool m_bLekmodExplorationReveal;
+#ifdef SPECS_2026_10_29
+	std::vector<int> m_aiFreeBuildings; // building, on conquest, on founding (triples)
+	bool m_bExplorationReveal;
 #endif
 	int m_iNewCityFreeBuildingClass;
 	int m_iNewCityFreeUnitClass;
@@ -756,10 +756,10 @@ private:
 	int m_iExternalTradeRouteRangeModifier;
 	int m_iLeagueVotesPerEraFromIndustrial;
 	std::vector<int> m_aiNoMaintenanceBuildingClasses;
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
+#ifdef POLICY_SPECIALIST_SLOTS
 	std::vector<int> m_aiBuildingClassSpecialistChanges;
 #endif
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
 	std::vector<int> m_aiCapitalBuildingClassYieldModifiers;
 #endif
 	std::vector<int> m_aiBuildingClassFreeBuildings;
@@ -776,8 +776,8 @@ private:
 	int m_iTradeYieldPerEraTimes100;
 	int m_iTradeYieldEra;
 	bool m_bNoExternalTradeRoutes;
-#ifdef LEKMOD_SPY_WONDERS
-	bool m_bLekmodStealTechOnSpyCatch;
+#ifdef SPY_WONDERS
+	bool m_bStealTechOnSpyCatch;
 #endif
 	std::vector<int> m_aiUnitClassResourceRequirementChanges;
 	std::vector<int> m_aiBuildingClassResourceRequirementChanges;
@@ -785,7 +785,7 @@ private:
 	std::vector<int> m_aiImprovementYieldModifiers;
 	std::vector<int> m_aiCityYieldIfBuildingClass;
 	std::vector<int> m_aiCityHappinessIfBuildingClass;
-	std::vector<LekmodPolicyBuildingTerrainYield> m_aLekmodBuildingTerrainYields;
+	std::vector<PolicyBuildingTerrainYield> m_aBuildingTerrainYields;
 #endif
 	int* m_piCoastalCityYieldChange;
 	int* m_piCapitalYieldChange;
@@ -1131,11 +1131,11 @@ public:
 	int GetYieldModifier(YieldTypes eYieldType);
 	int GetBuildingClassYieldModifier(BuildingClassTypes eBuildingClass, YieldTypes eYieldType);
 	int GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType);
-#ifdef LEKMOD_POLICY_SPECIALIST_SLOTS
-	int LekmodGetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass);
+#ifdef POLICY_SPECIALIST_SLOTS
+	int GetBuildingClassSpecialistChange(BuildingClassTypes eBuildingClass);
 #endif
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
-	int LekmodGetCapitalBuildingYieldModifier(const CvCity* pCity, YieldTypes eYield);
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
+	int GetCapitalBuildingYieldModifier(const CvCity* pCity, YieldTypes eYield);
 #endif
 #if defined(LEKMOD_POLICY_TERRAIN_FEATURE_YIELDS)
 	int GetPolicyTerrainYieldChange(TerrainTypes eTerrain, YieldTypes eYield, bool bUnimprovedPlot, bool bNoResourcePlot, bool bLakePlot);

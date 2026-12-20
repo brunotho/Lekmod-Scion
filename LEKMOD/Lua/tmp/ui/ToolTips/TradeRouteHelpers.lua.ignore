@@ -351,10 +351,10 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 				domainModifierText = string.format("%s %+d%%%s (%+g%s)", domainModifierText, domainModifier, yieldIcon, bonus, yieldIcon)
 				hasModifiers = true
 			end
-			-- LEKMOD: your diplomat in the destination capital: +15% Gold per level (LEKMOD_DIPLOMAT_TRADE_GOLD_PER_LEVEL)
+			-- LEKMOD: your diplomat in the destination capital: +15% Gold per level (DIPLOMAT_TRADE_GOLD_PER_LEVEL)
 			local diplomatModifier = 0
-			if bAsOrigin and yieldID == YieldTypes.YIELD_GOLD and pPlayer.LekmodGetDiplomatLevelIn and pTargetCity:GetOwner() ~= pPlayer:GetID() then
-				diplomatModifier = 15 * pPlayer:LekmodGetDiplomatLevelIn(pTargetCity)
+			if bAsOrigin and yieldID == YieldTypes.YIELD_GOLD and pPlayer.GetDiplomatLevelIn and pTargetCity:GetOwner() ~= pPlayer:GetID() then
+				diplomatModifier = 15 * pPlayer:GetDiplomatLevelIn(pTargetCity)
 			end
 			if diplomatModifier ~= 0 then
 				local bonus = sumValue * diplomatModifier / 100
@@ -441,7 +441,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 		if activeText ~= "" then
 			return text .. activeText
 		end
-		return "[COLOR_LEKMOD_INACTIVE]" .. text .. "[ENDCOLOR]"
+		return "[COLOR_INACTIVE]" .. text .. "[ENDCOLOR]"
 	end
 	local function AddEntries(entries, nameOf)
 		local sorted = {}
@@ -458,7 +458,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 			if entry.Active then
 				lines[#lines + 1] = "  [ICON_BULLET]" .. nameOf(entry) .. ":" .. entry.Text
 			else
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. nameOf(entry) .. ":" .. entry.Text .. "[ENDCOLOR]"
+				lines[#lines + 1] = "  [ICON_BULLET][COLOR_INACTIVE]" .. nameOf(entry) .. ":" .. entry.Text .. "[ENDCOLOR]"
 			end
 		end
 	end
@@ -547,7 +547,7 @@ local function BuildSingleSide(pPlayer, pOriginCity, pTargetCity, eConnectionTyp
 
 		for _, entry in pairs(potentialPolicyModifiers) do
 			if not entry.Active then
-				lines[#lines + 1] = "  [ICON_BULLET][COLOR_LEKMOD_INACTIVE]" .. PolicyName(entry) .. ":" .. entry.Text .. "[ENDCOLOR]"
+				lines[#lines + 1] = "  [ICON_BULLET][COLOR_INACTIVE]" .. PolicyName(entry) .. ":" .. entry.Text .. "[ENDCOLOR]"
 			end
 		end
 	end

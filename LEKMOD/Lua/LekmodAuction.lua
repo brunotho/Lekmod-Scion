@@ -1,8 +1,8 @@
 -------------------------------------------------
--- LEKMOD: special City-State auctions (LEKMOD_SPECIAL_CITY_STATES; CvGame::LekmodDoAuctions)
+-- LEKMOD: special City-State auctions (SPECIAL_CITY_STATES; CvGame::DoAuctions)
 -- An auction runs for one turn: every human civilization may place one sealed Gold bid. The Gold is held
 -- right away; the result comes at the start of the next turn (winner announced, the others refunded).
--- Opens by itself when an auction starts; LuaEvents.LekmodShowAuctions() opens it again (City-State screen).
+-- Opens by itself when an auction starts; LuaEvents.ShowAuctions() opens it again (City-State screen).
 -- The bid goes over the network as Network.SendGiftUnit(Gold * 4 + auction, -26).
 -------------------------------------------------
 include("InstanceManager");
@@ -12,7 +12,7 @@ local g_iShownTurn = -1;
 local g_tSent = {}; -- auctions this machine already sent a bid for (until the bid arrives back)
 local g_aKinds = { [0] = "GREAT_WORKS", [1] = "EXHIBITION", [2] = "VETERAN_GENERAL", [3] = "CAMBRIDGE" };
 local CAMBRIDGE = 3;
-local GREAT_WORK_VALUE = 400; -- LEKMOD_CAMBRIDGE_GREAT_WORK_VALUE
+local GREAT_WORK_VALUE = 400; -- CAMBRIDGE_GREAT_WORK_VALUE
 local g_tWorkInstances = {}; -- per auction row: the instance manager of its Great Work list
 
 -- the active player's Great Works: { {Index, Name}, ... }
@@ -22,7 +22,7 @@ local function MyGreatWorks()
 	for pCity in pPlayer:Cities() do
 		for building in GameInfo.Buildings() do
 			-- works in locked slots (Hagia Sophia etc.) can't be offered
-			local bLocked = (building.LekmodLockedGreatWorkSlots == true or building.LekmodLockedGreatWorkSlots == 1);
+			local bLocked = (building.LockedGreatWorkSlots == true or building.LockedGreatWorkSlots == 1);
 			if ((building.GreatWorkCount or 0) > 0 and not bLocked and pCity:IsHasBuilding(building.ID)) then
 				local iClass = GameInfo.BuildingClasses[building.BuildingClass].ID;
 				for iSlot = 0, building.GreatWorkCount - 1 do
@@ -51,10 +51,10 @@ end);
 
 local function OpenAuctions()
 	local aOpen = {};
-	if (Game.LekmodGetAuctions == nil) then
+	if (Game.GetAuctions == nil) then
 		return aOpen;
 	end
-	for _, a in ipairs(Game.LekmodGetAuctions(Game.GetActivePlayer())) do
+	for _, a in ipairs(Game.GetAuctions(Game.GetActivePlayer())) do
 		if (a.State == 1 and a.OpenTurn == Game.GetGameTurn() and g_aKinds[a.Index] ~= nil) then
 			table.insert(aOpen, a);
 		end
@@ -68,8 +68,8 @@ local function Refresh()
 	for _, a in ipairs(OpenAuctions()) do
 		local inst = g_Instances:GetInstance();
 		local strMinor = Players[a.Minor]:GetCivilizationShortDescriptionKey();
-		inst.Heading:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_HEADING_" .. g_aKinds[a.Index], strMinor));
-		inst.Description:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_RULES_" .. g_aKinds[a.Index]));
+		inst.Heading:SetText(Locale.Lookup("TXT_KEY_AUCTION_HEADING_" .. g_aKinds[a.Index], strMinor));
+		inst.Description:SetText(Locale.Lookup("TXT_KEY_AUCTION_RULES_" .. g_aKinds[a.Index]));
 		-- Cambridge: Great Works to offer (400 Gold each)
 		local tChecks = {};
 		if (g_tWorkInstances[inst.WorkStack] == nil) then
@@ -91,13 +91,13 @@ local function Refresh()
 		local bCanBid = (not bBid) and (g_tSent[a.Index] == nil) and pPlayer:IsTurnActive();
 		inst.BidRow:SetHide(not bCanBid);
 		if (bBid and a.Index == CAMBRIDGE) then
-			inst.Status:SetText(Locale.Lookup("TXT_KEY_LEKMOD_CAMBRIDGE_YOUR_OFFER", a.MyBid - a.MyWorks * GREAT_WORK_VALUE, a.MyWorks, a.MyBid));
+			inst.Status:SetText(Locale.Lookup("TXT_KEY_CAMBRIDGE_YOUR_OFFER", a.MyBid - a.MyWorks * GREAT_WORK_VALUE, a.MyWorks, a.MyBid));
 		elseif (bBid) then
-			inst.Status:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_YOUR_BID", a.MyBid));
+			inst.Status:SetText(Locale.Lookup("TXT_KEY_AUCTION_YOUR_BID", a.MyBid));
 		elseif (g_tSent[a.Index] ~= nil) then
-			inst.Status:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_SENDING"));
+			inst.Status:SetText(Locale.Lookup("TXT_KEY_AUCTION_SENDING"));
 		else
-			inst.Status:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_NO_BID_YET"));
+			inst.Status:SetText(Locale.Lookup("TXT_KEY_AUCTION_NO_BID_YET"));
 		end
 		local iAuction = a.Index;
 		inst.BidButton:RegisterCallback(Mouse.eLClick, function()
@@ -110,7 +110,7 @@ local function Refresh()
 				end
 			end
 			if (iGold < 0 or iGold > pPlayer:GetGold() or (iGold == 0 and #aOffered == 0) or not pPlayer:IsTurnActive()) then
-				inst.Status:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_BAD_BID", pPlayer:GetGold()));
+				inst.Status:SetText(Locale.Lookup("TXT_KEY_AUCTION_BAD_BID", pPlayer:GetGold()));
 				return;
 			end
 			g_tSent[iAuction] = iGold;
@@ -118,11 +118,11 @@ local function Refresh()
 				Network.SendGiftUnit(iWork, -28); -- Cambridge: held like the Gold, before the Gold message closes the offer
 			end
 			Network.SendGiftUnit(iGold * 4 + iAuction, -26);
-			LuaEvents.LekmodAuctionBidSent(iAuction); -- the big notification prompt goes away
+			LuaEvents.AuctionBidSent(iAuction); -- the big notification prompt goes away
 			Refresh();
 		end);
 	end
-	Controls.Gold:SetText(Locale.Lookup("TXT_KEY_LEKMOD_AUCTION_GOLD", pPlayer:GetGold()));
+	Controls.Gold:SetText(Locale.Lookup("TXT_KEY_AUCTION_GOLD", pPlayer:GetGold()));
 	Controls.AuctionStack:CalculateSize();
 	Controls.AuctionStack:ReprocessAnchoring();
 	-- the auction list scrolls when it doesn't fit: the window (title, Gold line, Close button: about 230 px) stays on the screen
@@ -152,7 +152,7 @@ local function Show()
 	Controls.AuctionScroll:SetScrollValue(0);
 	UIManager:QueuePopup(ContextPtr, PopupPriority.VoteResults);
 end
-LuaEvents.LekmodShowAuctions.Add(Show);
+LuaEvents.ShowAuctions.Add(Show);
 
 -- an auction starts with the turn: open once per turn by itself
 local function OnTurnStart()

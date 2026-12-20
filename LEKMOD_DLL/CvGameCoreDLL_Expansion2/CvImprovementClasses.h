@@ -58,9 +58,9 @@ public:
 #endif
 
 	int GetGoldMaintenance() const;
-#ifdef LEKMOD_SPECS_2026_11_18
-	int GetLekmodGoldMaintenanceEra() const;
-	int GetLekmodGoldMaintenanceEraChange() const;
+#ifdef SPECS_2026_11_18
+	int GetGoldMaintenanceEra() const;
+	int GetGoldMaintenanceEraChange() const;
 #endif
 	int GetCultureBombRadius() const;
 	int GetCultureBombRadiusNeutral() const;
@@ -79,20 +79,20 @@ public:
 	int GetNearbyEnemyDamage() const;
 	int GetPillageGold() const;
 	int GetResourceExtractionMod() const;
-#ifdef LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
-	bool IsLekmodRequiresAdjacentMountain() const;
+#ifdef IMPROVEMENT_ADJACENT_MOUNTAIN
+	bool IsRequiresAdjacentMountain() const;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	bool IsLekmodNoFeature() const;
+#ifdef IMPROVEMENT_NO_FEATURE
+	bool IsNoFeature() const;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_FORT_GROUP
-	bool IsLekmodCountsAsFort() const;
+#ifdef IMPROVEMENT_FORT_GROUP
+	bool IsCountsAsFort() const;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	const char* GetLekmodReplacesImprovement() const { return m_strLekmodReplacesImprovement.c_str(); }
+#ifdef IMPROVEMENT_NO_FEATURE
+	const char* GetReplacesImprovement() const { return m_strReplacesImprovement.c_str(); }
 #endif
-#ifdef LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
-	const std::vector<std::pair<int, std::pair<int, int> > >& GetLekmodIsolatedYields() const; // tech, (yield, amount)
+#ifdef IMPROVEMENT_ISOLATED_YIELDS
+	const std::vector<std::pair<int, std::pair<int, int> > >& GetIsolatedYields() const; // tech, (yield, amount)
 #endif
 	int GetLuxuryCopiesSiphonedFromMinor() const;
 	int GetImprovementPillage() const;
@@ -132,7 +132,7 @@ public:
 	bool IsAdjacentLuxury() const;
 	bool IsAllowsWalkWater() const;
 	bool IsAllowsSailLand() const;
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	bool IsOverridesTileYields() const;
 	bool IsRequiresTwoWaterBodies() const;
 #endif
@@ -165,7 +165,7 @@ public:
 	int GetYieldChange(int i) const;
 	int* GetYieldChangeArray();
 	int GetYieldChangePerEra(int i) const;
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 	int GetYieldPerOwnerEra(int i) const;
 #endif
 	int GetRiverSideYieldChange(int i) const;
@@ -225,9 +225,9 @@ protected:
 #endif
 
 	int m_iGoldMaintenance;
-#ifdef LEKMOD_SPECS_2026_11_18
-	int m_iLekmodGoldMaintenanceEra;
-	int m_iLekmodGoldMaintenanceEraChange;
+#ifdef SPECS_2026_11_18
+	int m_iGoldMaintenanceEra;
+	int m_iGoldMaintenanceEraChange;
 #endif
 	int m_iCultureBombRadius;
 	int m_iCultureBombRadiusNeutral;
@@ -246,20 +246,20 @@ protected:
 	int m_iNearbyEnemyDamage;
 	int m_iPillageGold;
 	int m_iResourceExtractionMod;
-#ifdef LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
-	bool m_bLekmodRequiresAdjacentMountain;
+#ifdef IMPROVEMENT_ADJACENT_MOUNTAIN
+	bool m_bRequiresAdjacentMountain;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	bool m_bLekmodNoFeature;
+#ifdef IMPROVEMENT_NO_FEATURE
+	bool m_bNoFeature;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_FORT_GROUP
-	bool m_bLekmodCountsAsFort;
+#ifdef IMPROVEMENT_FORT_GROUP
+	bool m_bCountsAsFort;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	CvString m_strLekmodReplacesImprovement; // its civ can't build this improvement (resolved late: the replaced one may load later)
+#ifdef IMPROVEMENT_NO_FEATURE
+	CvString m_strReplacesImprovement; // its civ can't build this improvement (resolved late: the replaced one may load later)
 #endif
-#ifdef LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
-	std::vector<std::pair<int, std::pair<int, int> > > m_aLekmodIsolatedYields;
+#ifdef IMPROVEMENT_ISOLATED_YIELDS
+	std::vector<std::pair<int, std::pair<int, int> > > m_aIsolatedYields;
 #endif
 	int m_iLuxuryCopiesSiphonedFromMinor;
 	int m_iImprovementPillage;
@@ -297,7 +297,7 @@ protected:
     bool m_bAdjacentLuxury;
 	bool m_bAllowsWalkWater;
 	bool m_bAllowsSailLand;
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	bool m_bOverridesTileYields;
 	bool m_bRequiresTwoWaterBodies;
 #endif
@@ -322,7 +322,7 @@ protected:
 	int* m_piPrereqNatureYield;
 	int* m_piYieldChange;
 	int* m_piYieldPerEra;
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 	int* m_piYieldPerOwnerEra;
 #endif
 	int* m_piRiverSideYieldChange;

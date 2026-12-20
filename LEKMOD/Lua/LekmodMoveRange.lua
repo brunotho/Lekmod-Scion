@@ -1,4 +1,4 @@
--- LEKMOD (user, 2026-12-18): Lek Options "Always show where a unit can move" (LEK_UiMoveRangeAlways, off by default).
+-- LEKMOD (user, 2026-12-18): Lek Options "Always show where a unit can move" (UiMoveRangeAlways, off by default).
 -- The game shows the tiles a unit can reach this turn only after Move (M); with the setting on they show whenever one of
 -- your units is selected. Uses the game's own drawing (Events.ShowMovementRange -> WorldView's MovementRangeBorder).
 -- Its own context (loaded by InGame.lua) so that it also works with EUI.
@@ -9,7 +9,7 @@ local g_bDirty = false;
 
 local function IsOn()
 	local v = nil;
-	pcall( function() v = g_Options.GetValue( "LEK_UiMoveRangeAlways" ); end );
+	pcall( function() v = g_Options.GetValue( "UiMoveRangeAlways" ); end );
 	return v ~= nil and v ~= 0;
 end
 
@@ -55,7 +55,7 @@ end
 -- it calls this right after, so the range is drawn again in the same frame: from where the unit still stands until
 -- the move arrives and the next event redraws it from the new tile (user 2026-12-18: the range blinked out on each
 -- step, and a right-click on the unit itself left it hidden until the unit was selected again)
-LuaEvents.LekmodMoveRangeRedraw.Add( Refresh );
+LuaEvents.MoveRangeRedraw.Add( Refresh );
 -- the game clears the range itself on some moves
 Events.ClearUnitMoveHexRange.Add( MarkDirty );
 
@@ -65,4 +65,4 @@ Events.SerialEventUnitInfoDirty.Add( MarkDirty );
 Events.UnitMoveQueueChanged.Add( MarkDirty );
 Events.ActivePlayerTurnStart.Add( MarkDirty );
 Events.GameOptionsChanged.Add( MarkDirty );
-LuaEvents.LekmodMoveRangeChanged.Add( MarkDirty );
+LuaEvents.MoveRangeChanged.Add( MarkDirty );

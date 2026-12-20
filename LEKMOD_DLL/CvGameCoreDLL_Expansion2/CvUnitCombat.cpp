@@ -146,9 +146,9 @@ void CvUnitCombat::GenerateMeleeCombatInfo(CvCombatInfo* pkCombatInfo)
 }
 
 //	---------------------------------------------------------------------------
-#ifdef LEKMOD_SPECS_2026_11_18
-/// GameEvents.LekmodMeleeAttackerDied(owner, unit type): a unit died attacking in melee (Lua/LekmodCombatSounds.lua plays a sound)
-static void LekmodMeleeAttackerDiedHook(const CvUnit* pkAttacker)
+#ifdef SPECS_2026_11_18
+/// GameEvents.MeleeAttackerDied(owner, unit type): a unit died attacking in melee (Lua/LekmodCombatSounds.lua plays a sound)
+static void MeleeAttackerDiedHook(const CvUnit* pkAttacker)
 {
 	if (pkAttacker == NULL)
 		return;
@@ -159,7 +159,7 @@ static void LekmodMeleeAttackerDiedHook(const CvUnit* pkAttacker)
 		args->Push((int)pkAttacker->getOwner());
 		args->Push((int)pkAttacker->getUnitType());
 		bool bResult = false;
-		LuaSupport::CallHook(pkScriptSystem, "LekmodMeleeAttackerDied", args.get(), bResult);
+		LuaSupport::CallHook(pkScriptSystem, "MeleeAttackerDied", args.get(), bResult);
 	}
 }
 
@@ -235,8 +235,8 @@ void CvUnitCombat::ResolveMeleeCombat(const CvCombatInfo& kCombatInfo, uint uiPa
 			CvPlayerAI& kDefenderOwner = GET_PLAYER(pkDefender->getOwner());
 			kDefenderOwner.GetPlayerAchievements().KilledUnitWithUnit(pkDefender, pkAttacker);
 
-#ifdef LEKMOD_SPECS_2026_11_18
-			LekmodMeleeAttackerDiedHook(pkAttacker);
+#ifdef SPECS_2026_11_18
+			MeleeAttackerDiedHook(pkAttacker);
 #endif
 			auto_ptr<ICvUnit1> pAttacker = GC.WrapUnitPointer(pkAttacker);
 			gDLL->GameplayUnitDestroyedInCombat(pAttacker.get());
@@ -939,8 +939,8 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 		// Attacker died
 		else if(pkAttacker->IsDead())
 		{
-#ifdef LEKMOD_SPECS_2026_11_18
-			LekmodMeleeAttackerDiedHook(pkAttacker);
+#ifdef SPECS_2026_11_18
+			MeleeAttackerDiedHook(pkAttacker);
 #endif
 			auto_ptr<ICvUnit1> pAttacker = GC.WrapUnitPointer(pkAttacker);
 			gDLL->GameplayUnitDestroyedInCombat(pAttacker.get());
@@ -991,7 +991,7 @@ void CvUnitCombat::ResolveCityMeleeCombat(const CvCombatInfo& kCombatInfo, uint 
 			}
 #ifdef LEKMOD_MOVE_PENALTY_CITY_COMBAT
 			int iPenalty = pkAttacker->GetCityAttackMovePenalty();
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 			// Coastal Raider (-1 per level) can remove the extra cost, but an attack never gives moves back
 			iPenalty = std::max(0, iPenalty);
 #endif
@@ -2051,11 +2051,11 @@ void CvUnitCombat::GenerateNuclearExplosionDamage(CvPlot* pkTargetPlot, int iDam
 									iNukeDamage *= std::max(0, (pLoopCity->getNukeModifier() + 100));
 									iNukeDamage /= 100;
 								}
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 								// Bomb Shelter: military units (planes too) in the city take exactly this damage
-								if (pLoopCity != NULL && (pLoopUnit->IsCombatUnit() || pLoopUnit->getDomainType() == DOMAIN_AIR) && pLoopCity->GetLekmodBuildingStat(5, true) > 0)
+								if (pLoopCity != NULL && (pLoopUnit->IsCombatUnit() || pLoopUnit->getDomainType() == DOMAIN_AIR) && pLoopCity->GetBuildingStat(5, true) > 0)
 								{
-									iNukeDamage = pLoopCity->GetLekmodBuildingStat(5, true);
+									iNukeDamage = pLoopCity->GetBuildingStat(5, true);
 								}
 #endif
 #ifdef LEKMOD_NUKE_RESISTANCE
@@ -2250,7 +2250,7 @@ void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID
 		auto_ptr<ICvUnit1> pDllUnit(new CvDllUnit(pDefenderSupport));
 		gDLL->GameplayUnitVisibility(pDllUnit.get(), !pDefenderSupport->isInvisible(eActiveTeam, false));
 	}
-#ifdef LEKMOD_AIR_COMBAT_FEEDBACK
+#ifdef AIR_COMBAT_FEEDBACK
 	// Remember where the air unit started: it may die during resolution
 	const int iAirFeedbackX = pAttacker ? pAttacker->getX() : -1;
 	const int iAirFeedbackY = pAttacker ? pAttacker->getY() : -1;
@@ -2322,7 +2322,7 @@ void CvUnitCombat::ResolveCombat(const CvCombatInfo& kInfo, uint uiParentEventID
 		}
 	}
 
-#ifdef LEKMOD_AIR_COMBAT_FEEDBACK
+#ifdef AIR_COMBAT_FEEDBACK
 	// Without the combat animation (quick combat) nothing shows what an air strike or sweep did: float the damage numbers
 	if((kInfo.getAttackIsBombingMission() || kInfo.getAttackIsAirSweep()) && !kInfo.getVisualizeCombat())
 	{
@@ -2883,9 +2883,9 @@ CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackAirSweep(CvUnit& kAttacker, CvPl
 			Localization::String localizedText = Localization::Lookup("TXT_KEY_AIR_PATROL_FOUND_NOTHING");
 			localizedText << kAttacker.getUnitInfo().GetTextKey();
 			GC.GetEngineUserInterface()->AddMessage(0, kAttacker.getOwner(), false, GC.getEVENT_MESSAGE_TIME(), localizedText.toUTF8());
-#ifdef LEKMOD_AIR_COMBAT_FEEDBACK
+#ifdef AIR_COMBAT_FEEDBACK
 			// Show it on the map too
-			GC.GetEngineUserInterface()->AddPopupText(targetPlot.getX(), targetPlot.getY(), GetLocalizedText("TXT_KEY_LEKMOD_AIR_SWEEP_NO_RESISTANCE"), 0.0f);
+			GC.GetEngineUserInterface()->AddPopupText(targetPlot.getX(), targetPlot.getY(), GetLocalizedText("TXT_KEY_AIR_SWEEP_NO_RESISTANCE"), 0.0f);
 #endif
 		}
 
@@ -3033,9 +3033,9 @@ CvUnitCombat::ATTACK_RESULT CvUnitCombat::AttackNuclear(CvUnit& kAttacker, int i
 {
 	ATTACK_RESULT eResult = ATTACK_ABORTED;
 
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Non-Proliferation: launching a nuke declares war on every met civilization and City-State, except your City-State allies
-	if (GC.getMap().plot(iX, iY) != NULL && GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_NUKE_COST) > 0 && !GC.getGame().isOption(GAMEOPTION_ALWAYS_PEACE))
+	if (GC.getMap().plot(iX, iY) != NULL && GC.getGame().GetGameLeagues()->SumActive(LRC_NUKE_COST) > 0 && !GC.getGame().isOption(GAMEOPTION_ALWAYS_PEACE))
 	{
 		CvTeam& kAttackerTeam = GET_TEAM(kAttacker.getTeam());
 		for (int iPlayer = 0; iPlayer < MAX_CIV_PLAYERS; iPlayer++)
@@ -3142,11 +3142,11 @@ void CvUnitCombat::ApplyPostCombatTraitEffects(CvUnit* pkWinner, CvUnit* pkLoser
 	}
 #endif
 
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	// Mandekalu Cavalry: extra movement after a kill
-	if (pkWinner->GetLekmodMovesAfterKill() > 0)
+	if (pkWinner->GetMovesAfterKill() > 0)
 	{
-		pkWinner->changeMoves(pkWinner->GetLekmodMovesAfterKill() * GC.getMOVE_DENOMINATOR());
+		pkWinner->changeMoves(pkWinner->GetMovesAfterKill() * GC.getMOVE_DENOMINATOR());
 	}
 #endif
 	// "Heal if defeat enemy" promotion; doesn't apply if defeat a barbarian

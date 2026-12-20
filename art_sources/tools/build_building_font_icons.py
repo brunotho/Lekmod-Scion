@@ -1,5 +1,5 @@
-"""Font icons for buildings that have no base-game font icon, for tooltips: [ICON_BUILDING_LEKMOD_SLAVE_MARKET] (1),
-[ICON_BUILDING_LEKMOD_FEITORIA] (2). Each is the building's 64 px round icon from LEKMOD_BUILDING_ATLAS scaled to
+"""Font icons for buildings that have no base-game font icon, for tooltips: [ICON_BUILDING_SLAVE_MARKET] (1),
+[ICON_BUILDING_FEITORIA] (2). Each is the building's 64 px round icon from LEKMOD_BUILDING_ATLAS scaled to
 22x22, in one 64x64 texture (LekmodBuildingFontIcons.dds) with its glyph file LekmodBuildingFontIcons_22.ggxml
 (the pattern of the resource font icons; glyph ch = IconMapping). Written uncompressed (B8G8R8A8) with texconv.
 To add one: append (atlas index, name) to ICONS, rerun, and add the IconFontMapping row (next number).

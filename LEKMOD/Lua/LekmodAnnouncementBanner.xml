@@ -3,7 +3,7 @@
      (special City-States, wonders others complete, wars). Lua/LekmodAnnouncementBanner.lua; click it to close it. -->
 <Context ColorSet="Beige_Black_Alpha" Font="TwCenMT18" FontStyle="Shadow">
 	<Container Anchor="C,T" Offset="0,96" Size="760,90" ConsumeMouse="1" ID="Banner" Hidden="1">
-		<Button Anchor="C,C" Size="760,90" ID="BannerButton" ToolTip="TXT_KEY_LEKMOD_BANNER_TT">
+		<Button Anchor="C,C" Size="760,90" ID="BannerButton" ToolTip="TXT_KEY_BANNER_TT">
 			<Stack Anchor="C,C" StackGrowth="Bottom" Padding="4" ID="BannerStack">
 				<Label Anchor="C,T" Font="TwCenMT24" FontStyle="Stroke" Color0="255,230,150,255" Color1="0,0,0,255" ID="Title"/>
 				<Label Anchor="C,T" WrapWidth="700" Font="TwCenMT20" FontStyle="Stroke" Color0="255,255,230,255" Color1="0,0,0,255" ID="Body"/>

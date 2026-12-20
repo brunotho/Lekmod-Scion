@@ -9,18 +9,18 @@ include( "InstanceManager" );
 -- LEKMOD: wrap long [ICON_BULLET] lines ourselves so the wrapped part starts under the text, not under the bullet.
 -- Widths are estimated in pixels of the tooltip font (measured from a screenshot, 2026-10-11); the game's own wrap is about 300 px,
 -- our lines stay below it so the game never wraps first (its wrapped part would start at the left edge).
-local LEKMOD_BULLET_LINE_PIXELS = 275;
-local LEKMOD_BULLET_INDENT = "     ";	-- 5 spaces = about the bullet icon plus its gap (22 px)
-local LEKMOD_CHAR_PIXELS = { [" "] = 4, ["i"] = 3, ["l"] = 3, ["j"] = 3, ["."] = 3, [","] = 3, [";"] = 3, [":"] = 3, ["'"] = 3, ["!"] = 3, ["|"] = 3,
+local BULLET_LINE_PIXELS = 275;
+local BULLET_INDENT = "     ";	-- 5 spaces = about the bullet icon plus its gap (22 px)
+local CHAR_PIXELS = { [" "] = 4, ["i"] = 3, ["l"] = 3, ["j"] = 3, ["."] = 3, [","] = 3, [";"] = 3, [":"] = 3, ["'"] = 3, ["!"] = 3, ["|"] = 3,
 	["f"] = 4, ["t"] = 4, ["r"] = 4, ["("] = 4, [")"] = 4, ["I"] = 4, ["m"] = 10, ["w"] = 9, ["M"] = 11, ["W"] = 11, ["%"] = 9 };
-local function LekmodVisibleLength(s)
+local function VisibleLength(s)
 	s = string.gsub(s, "%[COLOR_[%w_]+%]", "");
 	s = string.gsub(s, "%[ENDCOLOR%]", "");
 	local iWidth = 0;
 	s = string.gsub(s, "%[ICON_[%w_]+%]", function() iWidth = iWidth + 22; return ""; end);
 	for i = 1, string.len(s) do
 		local c = string.sub(s, i, i);
-		local w = LEKMOD_CHAR_PIXELS[c];
+		local w = CHAR_PIXELS[c];
 		if w == nil then
 			w = (string.find(c, "%u") ~= nil) and 8 or 6.5;
 		end
@@ -28,7 +28,7 @@ local function LekmodVisibleLength(s)
 	end
 	return iWidth * 1.18;	-- calibrated: the table alone came out about 15% short of the screenshot
 end
-function LekmodHangingIndent(text)
+function HangingIndent(text)
 	if text == nil or string.find(text, "[ICON_BULLET]", 1, true) == nil then
 		return text;
 	end
@@ -39,14 +39,14 @@ function LekmodHangingIndent(text)
 		if i == nil then break; end
 		local line = string.sub(rest, 1, i - 1);
 		rest = string.sub(rest, i + 9);
-		if string.find(line, "[ICON_BULLET]", 1, true) == 1 and LekmodVisibleLength(line) > LEKMOD_BULLET_LINE_PIXELS then
+		if string.find(line, "[ICON_BULLET]", 1, true) == 1 and VisibleLength(line) > BULLET_LINE_PIXELS then
 			local current = "";
 			for word in string.gmatch(line, "%S+") do
 				local candidate = (current == "") and word or (current .. " " .. word);
-				local limit = LEKMOD_BULLET_LINE_PIXELS;
-				if current ~= "" and LekmodVisibleLength(candidate) > limit then
+				local limit = BULLET_LINE_PIXELS;
+				if current ~= "" and VisibleLength(candidate) > limit then
 					table.insert(out, current);
-					current = LEKMOD_BULLET_INDENT .. word;
+					current = BULLET_INDENT .. word;
 				else
 					current = candidate;
 				end
@@ -60,14 +60,14 @@ function LekmodHangingIndent(text)
 end
 
 -- LEKMOD: policies with era-based City-State yields (Scholasticism) show the numbers of the player's current era
-function LekmodPolicyEraTooltip(policyInfo, player)
+function PolicyEraTooltip(policyInfo, player)
 	local currentEra = Teams[player:GetTeam()]:GetCurrentEra();
 	local text = "";
 	for row in GameInfo.Policy_CityStateRelationshipYieldBonus{ PolicyType = policyInfo.Type } do
 		local era = GameInfo.Eras[row.EraType];
 		local yield = GameInfo.Yields[row.YieldType];
 		if era and yield and era.ID == currentEra then
-			text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_POLICY_CS_YIELD_THIS_ERA", era.Description,
+			text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_POLICY_CS_YIELD_THIS_ERA", era.Description,
 				(row.AllyYieldBonusTimes100 or 0) / 100, (row.FriendYieldBonusTimes100 or 0) / 100, yield.IconString or "");
 		end
 	end
@@ -482,7 +482,7 @@ function UpdateDisplay()
 			end
 			
 			-- Update tooltips
-			thisButton:SetToolTipString(LekmodHangingIndent(strToolTip));
+			thisButton:SetToolTipString(HangingIndent(strToolTip));
 			
 			-- If the player doesn't have the era prereq, then dim out the branch
 			if (bEraLock) then
@@ -530,7 +530,7 @@ function UpdateDisplay()
 			local thisPolicyIcon = policyIcons[i];
 			
 			-- Tooltip
-			local strTooltip = Locale.ConvertTextKey( policyInfo.Help ) .. LekmodPolicyEraTooltip( policyInfo, player );
+			local strTooltip = Locale.ConvertTextKey( policyInfo.Help ) .. PolicyEraTooltip( policyInfo, player );
 			
 			-- Player already has Policy
 			if player:HasPolicy( i ) then
@@ -603,7 +603,7 @@ function UpdateDisplay()
 				end
 			end
 				
-			thisPolicyIcon.PolicyIcon:SetToolTipString( LekmodHangingIndent(strTooltip) );
+			thisPolicyIcon.PolicyIcon:SetToolTipString( HangingIndent(strTooltip) );
 		end
 		
 		i = i + 1;
@@ -793,7 +793,7 @@ function UpdateDisplay()
 		end
 		-- LEKMOD: Charter of Civil Liberties uses 5 levels
 		if (player.LekmodGetDissatisfactionLevel ~= nil and player:LekmodGetDissatisfactionLevel() > 0) then
-			szOpinionString = Locale.ConvertTextKey("TXT_KEY_LEKMOD_OPINION_LEVEL_" .. player:LekmodGetDissatisfactionLevel());
+			szOpinionString = Locale.ConvertTextKey("TXT_KEY_OPINION_LEVEL_" .. player:LekmodGetDissatisfactionLevel());
 		end
 		Controls.PublicOpinion:SetText(szOpinionString);
 		Controls.PublicOpinion:SetToolTipString(player:GetPublicOpinionTooltip());
@@ -846,7 +846,7 @@ Events.EventPoliciesDirty.Add( UpdateDisplay );
 -------------------------------------------------
 -- On Tenet Selected
 -- LEKMOD (2026-10-28): the tenets of a level, sorted by name
-function LekmodSortedTenets(player, iLevel)
+function SortedTenets(player, iLevel)
 	local aTenets = {};
 	for _, v in ipairs(player:GetAvailableTenets(iLevel)) do
 		local tenet = GameInfo.Policies[v];
@@ -878,7 +878,7 @@ function TenetSelect(ideologyButtonNumber)
 		g_TenetInstanceManager:ResetInstances();
 		 
 		local availableTenets = {};
-		for i,v in ipairs(LekmodSortedTenets(player, iLevel)) do
+		for i,v in ipairs(SortedTenets(player, iLevel)) do
 			local tenet = GameInfo.Policies[v];
 			if (tenet ~= nil) then
 				local entry = g_TenetInstanceManager:GetInstance();
@@ -1318,8 +1318,8 @@ function ChooseTenet(tenet, name)
 	-- LEKMOD (2026-10-24): the first tenet beyond the free ones raises all later policy costs by 10% (once per game)
 	local strConfirm = Locale.ConvertTextKey("TXT_KEY_POLICYSCREEN_CONFIRM_TENET", name);
 	local pLekmodPlayer = Players[Game.GetActivePlayer()];
-	if (pLekmodPlayer.LekmodHasIdeologyCostPenalty ~= nil and not pLekmodPlayer:LekmodHasIdeologyCostPenalty() and pLekmodPlayer:GetNumFreeTenets() == 0) then
-		strConfirm = strConfirm .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_CONFIRM_TENET_COST_PENALTY");
+	if (pLekmodPlayer.HasIdeologyCostPenalty ~= nil and not pLekmodPlayer:HasIdeologyCostPenalty() and pLekmodPlayer:GetNumFreeTenets() == 0) then
+		strConfirm = strConfirm .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_CONFIRM_TENET_COST_PENALTY");
 	end
 	Controls.LabelConfirmTenet:SetText(strConfirm);
 	Controls.TenetConfirm:SetHide(false);

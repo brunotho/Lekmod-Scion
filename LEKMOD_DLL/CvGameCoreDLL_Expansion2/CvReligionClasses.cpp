@@ -300,8 +300,8 @@ void CvGameReligions::Init()
 	m_iMinimumFaithForNextPantheon = GC.getRELIGION_MIN_FAITH_FIRST_PANTHEON();
 	m_iMinimumFaithForNextPantheon *= GC.getGame().getGameSpeedInfo().getTrainPercent();
 	m_iMinimumFaithForNextPantheon /= 100;
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	m_aiLekmodBeliefFirstTurn.clear();
+#ifdef SAME_TURN_BELIEFS
+	m_aiBeliefFirstTurn.clear();
 #endif
 }
 
@@ -405,8 +405,8 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 
 #ifndef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 	int iFaithPerTurn = kPlayer.GetTotalFaithPerTurn();
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-	if (kPlayer.IsLekmodYieldsFrozen())
+#ifdef POLICY_PICK_FREEZE
+	if (kPlayer.IsYieldsFrozen())
 		iFaithPerTurn = 0;
 #endif
 	if(iFaithPerTurn > 0)
@@ -440,9 +440,9 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 				CvNotifications* pNotifications = kPlayer.GetNotifications();
 				if(pNotifications)
 				{
-#ifdef LEKMOD_PANTHEON_NOTIFICATION_EACH_TURN
+#ifdef PANTHEON_NOTIFICATION_EACH_TURN
 					// Replace last turn's prompt with a fresh one, so the UI shows it again even if it lost it
-					pNotifications->LekmodDismissType(NOTIFICATION_FOUND_PANTHEON);
+					pNotifications->DismissType(NOTIFICATION_FOUND_PANTHEON);
 #endif
 					CvString strBuffer = GetLocalizedText("TXT_KEY_NOTIFICATION_ENOUGH_FAITH_FOR_PANTHEON");
 
@@ -462,8 +462,8 @@ void CvGameReligions::DoPlayerTurn(CvPlayer& kPlayer)
 		{
 		case NO_AUTOMATIC_FAITH_PURCHASE:
 		case FAITH_PURCHASE_SAVE_PROPHET:
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-				if (!LekmodIsProphetSpawnBlocked(ePlayer))
+#ifdef CAPITAL_PANTHEON_EFFECTS
+				if (!IsProphetSpawnBlocked(ePlayer))
 #endif
 				CheckSpawnGreatProphet(kPlayer);
 				break;
@@ -800,11 +800,11 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 
 	// Found it
 	m_CurrentReligions.push_back(newReligion);
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	LekmodRecordBeliefTaken(eBelief);
+#ifdef SAME_TURN_BELIEFS
+	RecordBeliefTaken(eBelief);
 #endif
 
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// Beliefs.FoundFreeUnitClass: a free unit in the capital when the pantheon is founded (The Tide's Calling: Skiff, Nelayan for Brunei)
 	{
 		CvBeliefEntry* pkFoundBelief = GC.GetGameBeliefs()->GetEntry(eBelief);
@@ -867,7 +867,7 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 		// Add enough pressure to make this the likely majority religion
 		pLoopCity->GetCityReligions()->AddReligiousPressure(FOLLOWER_CHANGE_PANTHEON_FOUNDED, newReligion.m_eReligion, GC.getRELIGION_ATHEISM_PRESSURE_PER_POP() * pLoopCity->getPopulation() * 2);
 	}
-#ifdef LEKMOD_PANTHEON_PROMOTION_EXISTING_UNITS
+#ifdef PANTHEON_PROMOTION_EXISTING_UNITS
 	// The pantheon's new-unit promotion also goes to the units the player already has (same units as for new ones)
 	{
 		CvBeliefEntry* pkPromoBelief = GC.GetGameBeliefs()->GetEntry(eBelief);
@@ -952,10 +952,10 @@ void CvGameReligions::FoundPantheon(PlayerTypes ePlayer, BeliefTypes eBelief)
 /// Create a new religion
 void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion, const char* szCustomName, BeliefTypes eBelief1, BeliefTypes eBelief2, BeliefTypes eBelief3, BeliefTypes eBelief4, CvCity* pkHolyCity)
 {
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Aksum: Faith for founding a religion
-	if (ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitInt(LTI_FOUND_RELIGION_FAITH) > 0)
-		GET_PLAYER(ePlayer).ChangeFaith(GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitInt(LTI_FOUND_RELIGION_FAITH));
+	if (ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitInt(LTI_FOUND_RELIGION_FAITH) > 0)
+		GET_PLAYER(ePlayer).ChangeFaith(GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitInt(LTI_FOUND_RELIGION_FAITH));
 #endif
 	CvPlayer& kPlayer = GET_PLAYER(ePlayer);
 
@@ -989,17 +989,17 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 
 	// Inform the holy city
 	pkHolyCity->GetCityReligions()->DoReligionFounded(kReligion.m_eReligion);
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	LekmodOnBeliefAdopted(ePlayer, eBelief1);
-	LekmodOnBeliefAdopted(ePlayer, eBelief2);
-	LekmodOnBeliefAdopted(ePlayer, eBelief3);
-	LekmodOnBeliefAdopted(ePlayer, eBelief4);
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	OnBeliefAdopted(ePlayer, eBelief1);
+	OnBeliefAdopted(ePlayer, eBelief2);
+	OnBeliefAdopted(ePlayer, eBelief3);
+	OnBeliefAdopted(ePlayer, eBelief4);
 #endif
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	LekmodRecordBeliefTaken(eBelief1);
-	LekmodRecordBeliefTaken(eBelief2);
-	LekmodRecordBeliefTaken(eBelief3);
-	LekmodRecordBeliefTaken(eBelief4);
+#ifdef SAME_TURN_BELIEFS
+	RecordBeliefTaken(eBelief1);
+	RecordBeliefTaken(eBelief2);
+	RecordBeliefTaken(eBelief3);
+	RecordBeliefTaken(eBelief4);
 #endif
 
 	// Update game systems
@@ -1049,7 +1049,7 @@ void CvGameReligions::FoundReligion(PlayerTypes ePlayer, ReligionTypes eReligion
 		
 	}
 #endif
-#ifdef LEKMOD_REFORMATION_ON_FOUNDING
+#ifdef REFORMATION_ON_FOUNDING
 	// A Reformation policy adopted before the religion: offer the belief right away, in the same turn (user, 2026-12-17: it only
 	// came with the next turn start, and the pending pick froze that turn's yields)
 	if (kPlayer.isHuman() && kPlayer.GetPlayerPolicies()->HasPolicyGrantingReformationBelief() && !HasAddedReformationBelief(ePlayer))
@@ -1234,9 +1234,9 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanFoundReligion(PlayerTypes e
 					for(int iDestBelief = kReligion.m_Beliefs.GetNumBeliefs(); iDestBelief--;)
 					{
 						BeliefTypes eDestBelief = kReligion.m_Beliefs.GetBelief(iDestBelief);
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 						// the founder's own pantheon belief may be shared with other pantheons; others count only once the turn is over
-						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief && eDestBelief != eBelief && LekmodIsBeliefTaken(eDestBelief, ePlayer))
+						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief && eDestBelief != eBelief && IsBeliefTaken(eDestBelief, ePlayer))
 #else
 						if(eDestBelief != NO_BELIEF && eDestBelief == eSrcBelief)
 #endif
@@ -1279,16 +1279,16 @@ void CvGameReligions::EnhanceReligion(PlayerTypes ePlayer, ReligionTypes eReligi
 #endif
 	it->m_Beliefs.AddBelief(eBelief1);
 	it->m_Beliefs.AddBelief(eBelief2);
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	LekmodRecordBeliefTaken(eBelief1);
-	LekmodRecordBeliefTaken(eBelief2);
+#ifdef SAME_TURN_BELIEFS
+	RecordBeliefTaken(eBelief1);
+	RecordBeliefTaken(eBelief2);
 #endif
 #ifndef AUI_WARNING_FIXES
 	it->m_bEnhanced = true;
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	LekmodOnBeliefAdopted(ePlayer, eBelief1);
-	LekmodOnBeliefAdopted(ePlayer, eBelief2);
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	OnBeliefAdopted(ePlayer, eBelief1);
+	OnBeliefAdopted(ePlayer, eBelief2);
 #endif
 	// Update game systems
 	UpdateAllCitiesThisReligion(eReligion);
@@ -1415,10 +1415,10 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanEnhanceReligion(PlayerTypes
 #ifndef AUI_WARNING_FIXES
 	if(bFoundIt)
 	{
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(eBelief1 != NO_BELIEF && LekmodIsBeliefTaken(eBelief1, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(eBelief1 != NO_BELIEF && IsBeliefTaken(eBelief1, ePlayer))
 			return FOUNDING_BELIEF_IN_USE;
-		if(eBelief2 != NO_BELIEF && LekmodIsBeliefTaken(eBelief2, ePlayer))
+		if(eBelief2 != NO_BELIEF && IsBeliefTaken(eBelief2, ePlayer))
 			return FOUNDING_BELIEF_IN_USE;
 #else
 		if(eBelief1 != NO_BELIEF && IsInSomeReligion(eBelief1))
@@ -1435,9 +1435,9 @@ CvGameReligions::FOUNDING_RESULT CvGameReligions::CanEnhanceReligion(PlayerTypes
 }
 
 /// Add an extra belief to a religion (through a policy)
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 //	--------------------------------------------------------------------------------
-void CvGameReligions::LekmodOnBeliefAdopted(PlayerTypes ePlayer, BeliefTypes eBelief)
+void CvGameReligions::OnBeliefAdopted(PlayerTypes ePlayer, BeliefTypes eBelief)
 {
 	if (eBelief == NO_BELIEF || ePlayer == NO_PLAYER)
 		return;
@@ -1474,7 +1474,7 @@ void CvGameReligions::LekmodOnBeliefAdopted(PlayerTypes ePlayer, BeliefTypes eBe
 }
 
 //	--------------------------------------------------------------------------------
-bool CvGameReligions::LekmodIsProphetSpawnBlocked(PlayerTypes ePlayer) const
+bool CvGameReligions::IsProphetSpawnBlocked(PlayerTypes ePlayer) const
 {
 	ReligionTypes eReligion = GetReligionCreatedByPlayer(ePlayer);
 	if (eReligion <= RELIGION_PANTHEON)
@@ -1519,11 +1519,11 @@ void CvGameReligions::AddReformationBelief(PlayerTypes ePlayer, ReligionTypes eR
 	}
 
 	it->m_Beliefs.AddBelief(eBelief1);
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	LekmodRecordBeliefTaken(eBelief1);
+#ifdef SAME_TURN_BELIEFS
+	RecordBeliefTaken(eBelief1);
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	LekmodOnBeliefAdopted(ePlayer, eBelief1);
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	OnBeliefAdopted(ePlayer, eBelief1);
 #endif
 
 	// Update game systems
@@ -1748,10 +1748,10 @@ bool CvGameReligions::IsInSomeReligion(BeliefTypes eBelief) const
 	return false;
 }
 
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 /// May ePlayer no longer pick this belief? Beliefs of the player's own pantheon or religion: always taken. Beliefs of other
 /// players: only once the game turn in which the first player took them is over. NO_PLAYER = the base rule (taken by anyone).
-bool CvGameReligions::LekmodIsBeliefTaken(BeliefTypes eBelief, PlayerTypes ePlayer) const
+bool CvGameReligions::IsBeliefTaken(BeliefTypes eBelief, PlayerTypes ePlayer) const
 {
 	if (ePlayer == NO_PLAYER)
 		return IsInSomeReligion(eBelief);
@@ -1766,18 +1766,18 @@ bool CvGameReligions::LekmodIsBeliefTaken(BeliefTypes eBelief, PlayerTypes ePlay
 	}
 	if (!bTakenByOthers)
 		return false;
-	const int iFirstTurn = ((int)eBelief >= 0 && (int)eBelief < (int)m_aiLekmodBeliefFirstTurn.size()) ? m_aiLekmodBeliefFirstTurn[eBelief] : -1;
+	const int iFirstTurn = ((int)eBelief >= 0 && (int)eBelief < (int)m_aiBeliefFirstTurn.size()) ? m_aiBeliefFirstTurn[eBelief] : -1;
 	return iFirstTurn < 0 || iFirstTurn < GC.getGame().getGameTurn();
 }
 /// Note the game turn in which a belief was first taken
-void CvGameReligions::LekmodRecordBeliefTaken(BeliefTypes eBelief)
+void CvGameReligions::RecordBeliefTaken(BeliefTypes eBelief)
 {
 	if ((int)eBelief < 0 || (int)eBelief >= GC.GetGameBeliefs()->GetNumBeliefs())
 		return;
-	if ((int)m_aiLekmodBeliefFirstTurn.size() < GC.GetGameBeliefs()->GetNumBeliefs())
-		m_aiLekmodBeliefFirstTurn.resize(GC.GetGameBeliefs()->GetNumBeliefs(), -1);
-	if (m_aiLekmodBeliefFirstTurn[eBelief] < 0)
-		m_aiLekmodBeliefFirstTurn[eBelief] = GC.getGame().getGameTurn();
+	if ((int)m_aiBeliefFirstTurn.size() < GC.GetGameBeliefs()->GetNumBeliefs())
+		m_aiBeliefFirstTurn.resize(GC.GetGameBeliefs()->GetNumBeliefs(), -1);
+	if (m_aiBeliefFirstTurn[eBelief] < 0)
+		m_aiBeliefFirstTurn[eBelief] = GC.getGame().getGameTurn();
 }
 #endif
 
@@ -1862,8 +1862,8 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailablePantheonBeliefs(PlayerType
 		{
 			if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 		if(!IsInSomeReligion(eBelief))
 #endif
@@ -1894,8 +1894,8 @@ bool CvGameReligions::IsPantheonBeliefAvailable(BeliefTypes eBelief, PlayerTypes
 	{
 		if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+	if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 	if(!IsInSomeReligion(eBelief))
 #endif
@@ -2168,8 +2168,8 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFounderBeliefs(PlayerTypes
 		{
 			if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 		if(!IsInSomeReligion(eBelief))
 #endif
@@ -2204,8 +2204,8 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableFollowerBeliefs(PlayerType
 		{
 			if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 		if(!IsInSomeReligion(eBelief))
 #endif
@@ -2240,8 +2240,8 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableEnhancerBeliefs(PlayerType
 		{
 			if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 		if(!IsInSomeReligion(eBelief))
 #endif
@@ -2276,8 +2276,8 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableBonusBeliefs(PlayerTypes e
 		{
 			if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 		if(!IsInSomeReligion(eBelief))
 #endif
@@ -2312,8 +2312,8 @@ std::vector<BeliefTypes> CvGameReligions::GetAvailableReformationBeliefs(PlayerT
 		{
 			if (!IsInSomeReligion(eBelief))
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-		if(!LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+		if(!IsBeliefTaken(eBelief, ePlayer))
 #else
 		if(!IsInSomeReligion(eBelief))
 #endif
@@ -2499,7 +2499,7 @@ int CvGameReligions::GetAdjacentCityReligiousPressure (ReligionTypes eReligion, 
 		{
 			if (GC.getGame().GetGameTrade()->IsCityConnectedFromCityToCity(pFromCity, pToCity))
 			{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 				// Ottomans: the bonus also applies to pressure coming into their cities (the higher of both sides, no stacking)
 				int iTradeReligionModifer = std::max(GET_PLAYER(pFromCity->getOwner()).GetPlayerTraits()->GetTradeReligionModifier(),
 					GET_PLAYER(pToCity->getOwner()).GetPlayerTraits()->GetTradeReligionModifier());
@@ -2685,12 +2685,12 @@ int CvGameReligions::GetBeliefYieldForKill(YieldTypes eYield, int iX, int iY, Pl
 			}
 			else
 			{
-				std::vector<BeliefTypes> aeLekmodExtra;
-				pLoopCity->GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
+				std::vector<BeliefTypes> aeExtra;
+				pLoopCity->GetCityReligions()->GetExtraPantheons(aeExtra);
 				bool bLekmodFound = false;
-				for (uint iLX = 0; iLX < aeLekmodExtra.size() && !bLekmodFound; iLX++)
+				for (uint iLX = 0; iLX < aeExtra.size() && !bLekmodFound; iLX++)
 				{
-					const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+					const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 					iMultiplier = GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetFaithFromKills();
 					if(iMultiplier > 0 && iDistance <= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMaxDistance())
 					{
@@ -2985,8 +2985,8 @@ FDataStream& operator>>(FDataStream& loadFrom, CvGameReligions& writeTo)
 			writeTo.m_CurrentReligions.push_back(tempItem);
 		}
 	}
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	writeTo.m_aiLekmodBeliefFirstTurn.clear();
+#ifdef SAME_TURN_BELIEFS
+	writeTo.m_aiBeliefFirstTurn.clear();
 	if(uiVersion >= 5)
 	{
 		int iNum;
@@ -2995,7 +2995,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvGameReligions& writeTo)
 		{
 			int iTurn;
 			loadFrom >> iTurn;
-			writeTo.m_aiLekmodBeliefFirstTurn.push_back(iTurn);
+			writeTo.m_aiBeliefFirstTurn.push_back(iTurn);
 		}
 	}
 #endif
@@ -3006,7 +3006,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvGameReligions& writeTo)
 /// Serialization write
 FDataStream& operator<<(FDataStream& saveTo, const CvGameReligions& readFrom)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	uint uiVersion = 5;
 #else
 	uint uiVersion = 4;
@@ -3025,9 +3025,9 @@ FDataStream& operator<<(FDataStream& saveTo, const CvGameReligions& readFrom)
 	{
 		saveTo << *it;
 	}
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-	saveTo << (int)readFrom.m_aiLekmodBeliefFirstTurn.size();
-	for (std::vector<int>::const_iterator itTurn = readFrom.m_aiLekmodBeliefFirstTurn.begin(); itTurn != readFrom.m_aiLekmodBeliefFirstTurn.end(); ++itTurn)
+#ifdef SAME_TURN_BELIEFS
+	saveTo << (int)readFrom.m_aiBeliefFirstTurn.size();
+	for (std::vector<int>::const_iterator itTurn = readFrom.m_aiBeliefFirstTurn.begin(); itTurn != readFrom.m_aiBeliefFirstTurn.end(); ++itTurn)
 		saveTo << *itTurn;
 #endif
 
@@ -3498,9 +3498,9 @@ void CvCityReligions::Copy(CvCityReligions* pOldCity)
 	}
 }
 
-#ifdef LEKMOD_CAPTURE_SCALES_PRESSURE
+#ifdef CAPTURE_SCALES_PRESSURE
 /// Scale every religion's pressure (after a capture shrank the city); followers are recomputed from the new totals
-void CvCityReligions::LekmodScalePressure(int iNumerator, int iDenominator)
+void CvCityReligions::ScalePressure(int iNumerator, int iDenominator)
 {
 	if (iDenominator <= 0 || iNumerator >= iDenominator || iNumerator < 0)
 		return;
@@ -3893,10 +3893,10 @@ BeliefTypes CvCityReligions::GetSecondaryReligionPantheonBelief()
 	return eRtnValue;
 }
 
-#ifdef LEKMOD_EXTRA_PANTHEONS
+#ifdef EXTRA_PANTHEONS
 /// Pantheon beliefs this city uses besides those of its majority religion: the secondary religion's (Religious Tolerance),
 /// and for the Ottomans the pantheon belief of every other religion with followers here; no duplicates, none the majority already has
-void CvCityReligions::LekmodGetExtraPantheons(std::vector<BeliefTypes>& aeBeliefs)
+void CvCityReligions::GetExtraPantheons(std::vector<BeliefTypes>& aeBeliefs)
 {
 	aeBeliefs.clear();
 	const ReligionTypes eMajority = GetReligiousMajority();
@@ -3909,7 +3909,7 @@ void CvCityReligions::LekmodGetExtraPantheons(std::vector<BeliefTypes>& aeBelief
 	const BeliefTypes eSecondary = GetSecondaryReligionPantheonBelief();
 	if (eSecondary != NO_BELIEF)
 		aeBeliefs.push_back(eSecondary);
-	if (eMajority == NO_RELIGION || GET_PLAYER(eOwner).GetPlayerTraits()->GetLekmodTraitInt(LTI_ALL_PANTHEONS) <= 0)
+	if (eMajority == NO_RELIGION || GET_PLAYER(eOwner).GetPlayerTraits()->GetTraitInt(LTI_ALL_PANTHEONS) <= 0)
 		return;
 
 	for (ReligionInCityList::const_iterator religionIt = m_ReligionStatus.begin(); religionIt != m_ReligionStatus.end(); ++religionIt)
@@ -3933,26 +3933,26 @@ void CvCityReligions::LekmodGetExtraPantheons(std::vector<BeliefTypes>& aeBelief
 	}
 }
 
-int CvCityReligions::LekmodGetNumExtraPantheons()
+int CvCityReligions::GetNumExtraPantheons()
 {
 	std::vector<BeliefTypes> aeBeliefs;
-	LekmodGetExtraPantheons(aeBeliefs);
+	GetExtraPantheons(aeBeliefs);
 	return (int)aeBeliefs.size();
 }
 
-BeliefTypes CvCityReligions::LekmodGetExtraPantheon(int iIndex)
+BeliefTypes CvCityReligions::GetExtraPantheon(int iIndex)
 {
 	std::vector<BeliefTypes> aeBeliefs;
-	LekmodGetExtraPantheons(aeBeliefs);
+	GetExtraPantheons(aeBeliefs);
 	return (iIndex >= 0 && iIndex < (int)aeBeliefs.size()) ? aeBeliefs[iIndex] : NO_BELIEF;
 }
 
-bool CvCityReligions::LekmodIsExtraPantheon(BeliefTypes eBelief)
+bool CvCityReligions::IsExtraPantheon(BeliefTypes eBelief)
 {
 	if (eBelief == NO_BELIEF)
 		return false;
 	std::vector<BeliefTypes> aeBeliefs;
-	LekmodGetExtraPantheons(aeBeliefs);
+	GetExtraPantheons(aeBeliefs);
 	return std::find(aeBeliefs.begin(), aeBeliefs.end(), eBelief) != aeBeliefs.end();
 }
 #endif
@@ -4727,9 +4727,9 @@ void CvCityReligions::ResetNumTradeRoutePressure()
 /// Calculate the number of followers for each religion
 void CvCityReligions::RecomputeFollowers(CvReligiousFollowChangeReason eReason, ReligionTypes eOldMajorityReligion, PlayerTypes eResponsibleParty)
 {
-#ifdef LEKMOD_EXTRA_PANTHEONS
-	std::vector<BeliefTypes> aeLekmodOldExtra;
-	LekmodGetExtraPantheons(aeLekmodOldExtra);
+#ifdef EXTRA_PANTHEONS
+	std::vector<BeliefTypes> aeOldExtra;
+	GetExtraPantheons(aeOldExtra);
 #endif
 	int iOldFollowers = GetNumFollowers(eOldMajorityReligion);
 	int iUnassignedFollowers = m_pCity->getPopulation();
@@ -4818,13 +4818,13 @@ void CvCityReligions::RecomputeFollowers(CvReligiousFollowChangeReason eReason, 
 		GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 		LogFollowersChange(eReason);
 	}
-#ifdef LEKMOD_EXTRA_PANTHEONS
+#ifdef EXTRA_PANTHEONS
 	else
 	{
 		// another religion's pantheon became active or inactive here (Ottomans, Religious Tolerance)
-		std::vector<BeliefTypes> aeLekmodNewExtra;
-		LekmodGetExtraPantheons(aeLekmodNewExtra);
-		if (aeLekmodNewExtra != aeLekmodOldExtra)
+		std::vector<BeliefTypes> aeNewExtra;
+		GetExtraPantheons(aeNewExtra);
+		if (aeNewExtra != aeOldExtra)
 		{
 			m_pCity->UpdateReligion(eMajority);
 			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);

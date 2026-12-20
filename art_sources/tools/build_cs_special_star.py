@@ -1,5 +1,5 @@
 """Small gold star for special City-States: on the city banner (LekmodSpecialCityStateStar14.dds, 14x14) and as
-the font icon [ICON_LEKMOD_SPECIAL_CS] for tooltips (LekmodSpecialCityStateStar_FontIcon.dds, 22x22, with its
+the font icon [ICON_SPECIAL_CS] for tooltips (LekmodSpecialCityStateStar_FontIcon.dds, 22x22, with its
 glyph file LekmodSpecialCityStateStarFontIcon_22.ggxml, the pattern of the resource font icons).
 
 Drawn from scratch in the style of the capital star font icon ([ICON_CAPITAL]): a gold five-pointed star

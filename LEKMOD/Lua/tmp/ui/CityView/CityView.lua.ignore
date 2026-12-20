@@ -39,26 +39,26 @@ local InterfaceModeMessageHandler =
 	[InterfaceModeTypes.INTERFACEMODE_PURCHASE_PLOT] = {}
 }
 -- LEKMOD (2026-11-27): Lek Options "EUI-style interface" (on unless switched off): off = no turns on the Great People meters
-local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_EuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
-function LekmodUiOption( key )
+function UiOption( key )
 	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
-	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
+	if g_EuiStyleOptions.GetValue( "UiBaseUI" ) ~= 0 then
 		return false;
 	end
-	local v = g_LekmodEuiStyleOptions.GetValue( key );
+	local v = g_EuiStyleOptions.GetValue( key );
 	if v == nil then
-		v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
+		v = g_EuiStyleOptions.GetValue( "EuiStyleUI" );
 	end
 	return v ~= 0;
 end
-function LekmodEuiStyle()
-	return LekmodUiOption( "LEK_UiGreatPersonTurns" );
+function EuiStyle()
+	return UiOption( "UiGreatPersonTurns" );
 end
 
 -- LEKMOD: great person points with up to two decimals (trailing zeros dropped)
-function LekmodFormatGPPoints( fValue )
+function FormatGPPoints( fValue )
 	-- cut off like the game core (it keeps hundredths and drops the rest), not rounded
 	local s = string.format( "%.2f", math.floor( fValue * 100 + 0.000001 ) / 100 );
 	s = s:gsub( "0+$", "" ):gsub( "%.$", "" );
@@ -225,8 +225,8 @@ local unemployedTexture = "citizenUnemployed.dds";
 local workerTexture = "citizenWorker.dds";
 local emptySlotString = Locale.ConvertTextKey("TXT_KEY_CITYVIEW_EMPTY_SLOT");
 -- LEKMOD (2026-11-28, Lek Options "City screen"): specialist buildings grouped by specialist in this order, then by name
-local g_LekmodSpecialistOrder = { SPECIALIST_ENGINEER = 1, SPECIALIST_MERCHANT = 2, SPECIALIST_SCIENTIST = 3, SPECIALIST_WRITER = 4, SPECIALIST_ARTIST = 5, SPECIALIST_MUSICIAN = 6 };
-function LekmodFmtYield( f )
+local g_SpecialistOrder = { SPECIALIST_ENGINEER = 1, SPECIALIST_MERCHANT = 2, SPECIALIST_SCIENTIST = 3, SPECIALIST_WRITER = 4, SPECIALIST_ARTIST = 5, SPECIALIST_MUSICIAN = 6 };
+function FmtYield( f )
 	return string.format( "%g", math.floor( f * 100 + 0.5 ) / 100 );
 end
 
@@ -369,17 +369,17 @@ function AddBuildingButton( pCity, building )
 		-- LEKMOD (2026-11-29): what the building adds to the city's yields, computed by the game core with Lekmod's own
 		-- building yields (conditional yields, policy, belief and civ bonuses, the city's modifiers); behind the
 		-- Lek Options setting "City screen: specialists"
-		if controlTable.LekmodBuildingYields ~= nil then
+		if controlTable.BuildingYields ~= nil then
 			local strYields = "";
-			if LekmodUiOption( "LEK_UiCityScreen" ) and pCity.LekmodGetBuildingYieldTimes100 ~= nil then
+			if UiOption( "UiCityScreen" ) and pCity.GetBuildingYieldTimes100 ~= nil then
 				for pYield in GameInfo.Yields() do
-					local iValue = pCity:LekmodGetBuildingYieldTimes100( buildingID, pYield.ID );
+					local iValue = pCity:GetBuildingYieldTimes100( buildingID, pYield.ID );
 					if iValue ~= 0 then
-						strYields = strYields .. ( iValue > 0 and "+" or "" ) .. LekmodFmtYield( iValue / 100 ) .. pYield.IconString .. " ";
+						strYields = strYields .. ( iValue > 0 and "+" or "" ) .. FmtYield( iValue / 100 ) .. pYield.IconString .. " ";
 					end
 				end
 			end
-			controlTable.LekmodBuildingYields:SetText( strYields );
+			controlTable.BuildingYields:SetText( strYields );
 		end
 
 		pediaSearchStrings[tostring(controlTable.BuildingButton)] = Locale.ConvertTextKey(building.Description);
@@ -404,7 +404,7 @@ function AddBuildingButton( pCity, building )
 		
 		-- LEKMOD (City screen setting, user 2026-11-29): no Great Work slots in the building rows, to make room for the
 		-- yields; the Great Works screen shows them
-		if(building.GreatWorkSlotType ~= nil and building.GreatWorkCount > 0 and not LekmodUiOption("LEK_UiCityScreen")) then
+		if(building.GreatWorkSlotType ~= nil and building.GreatWorkCount > 0 and not UiOption("UiCityScreen")) then
 			local buildingGreatWorkSlotType = building.GreatWorkSlotType;
 			local buildingGreatWorkSlot = GameInfo.GreatWorkSlots[buildingGreatWorkSlotType];
 			local filledTexture = buildingGreatWorkSlot.FilledIcon;
@@ -532,14 +532,14 @@ function AddBuildingButton( pCity, building )
 			-- Culture
 			local iCultureFromSpecialist = pCity:GetCultureFromSpecialist(iSpecialistID);
 			-- LEKMOD (City screen setting): what one specialist adds after the city's modifiers, as in EUI
-			local bLekmodModded = LekmodUiOption("LEK_UiCityScreen");
+			local bModded = UiOption("UiCityScreen");
 			if (iCultureFromSpecialist > 0) then
 				local fCulture = iCultureFromSpecialist;
-				if bLekmodModded then
+				if bModded then
 					local pOwner = Players[pCity:GetOwner()];
 					fCulture = fCulture * (100 + pCity:GetCultureRateModifier() + pOwner:GetCultureCityModifier() + ((pCity:GetNumWorldWonders() > 0) and pOwner:GetCultureWonderMultiplier() or 0)) / 100;
 				end
-				ToolTipString = ToolTipString .. " +" .. LekmodFmtYield(fCulture) .. "[ICON_CULTURE]";
+				ToolTipString = ToolTipString .. " +" .. FmtYield(fCulture) .. "[ICON_CULTURE]";
 			end
 			-- Yield
 			for pYieldInfo in GameInfo.Yields() do
@@ -551,10 +551,10 @@ function AddBuildingButton( pCity, building )
 
 				if (iYieldAmount > 0) then
 					local fAmount = iYieldAmount;
-					if bLekmodModded and iYieldID ~= YieldTypes.YIELD_CULTURE then
+					if bModded and iYieldID ~= YieldTypes.YIELD_CULTURE then
 						fAmount = iYieldAmount * pCity:GetBaseYieldRateModifier(iYieldID) / 100;
 					end
-					ToolTipString = ToolTipString .. " +" .. LekmodFmtYield(fAmount) .. pYieldInfo.IconString;
+					ToolTipString = ToolTipString .. " +" .. FmtYield(fAmount) .. pYieldInfo.IconString;
 				end
 			end
 			if pSpecialistInfo.GreatPeopleRateChange > 0 then
@@ -712,7 +712,7 @@ function AddBuildingButton( pCity, building )
 
 		-- LEKMOD (2026-11-29): when the yields line would run into the specialist / Great Work slot icons (Palace in the
 		-- user's screenshot), the row gets taller and the line goes below them
-		if controlTable.LekmodBuildingYields ~= nil then
+		if controlTable.BuildingYields ~= nil then
 			local iSlots = 0;
 			for _, name in ipairs( { "BuildingFilledSpecialistSlot1", "BuildingFilledSpecialistSlot2", "BuildingFilledSpecialistSlot3",
 				"BuildingEmptySpecialistSlot1", "BuildingEmptySpecialistSlot2", "BuildingEmptySpecialistSlot3",
@@ -725,11 +725,11 @@ function AddBuildingButton( pCity, building )
 			local iRoom = controlTable.BuildingButton:GetSizeX() - 64 - 12 - iSlots * 32;
 			-- the label's measured width leaves out its yield icons (cityscreen_17: the Palace's 4 yields ran under
 			-- its picture), so each icon is counted on top
-			local strYieldLine = controlTable.LekmodBuildingYields:GetText() or "";
+			local strYieldLine = controlTable.BuildingYields:GetText() or "";
 			local _, iIcons = string.gsub( strYieldLine, "%[ICON_", "" );
-			local bOwnLine = strYieldLine ~= "" and controlTable.LekmodBuildingYields:GetSizeX() + iIcons * 18 > iRoom;
+			local bOwnLine = strYieldLine ~= "" and controlTable.BuildingYields:GetSizeX() + iIcons * 18 > iRoom;
 			controlTable.BuildingButton:SetSizeY( bOwnLine and 94 or 64 );
-			controlTable.LekmodBuildingYields:SetOffsetVal( 6, bOwnLine and 7 or 8 );	-- clear of the bottom separator
+			controlTable.BuildingYields:SetOffsetVal( 6, bOwnLine and 7 or 8 );	-- clear of the bottom separator
 		end
 	end
 end
@@ -817,22 +817,22 @@ end
 -------------------------------------------------
 -- LEKMOD (2026-10-21): Korea's Jaegye, the Jongmyo Shrine's timed building, shows under the luxury / We Love the
 -- King Day box with its turns left (City:LekmodGetTimedBuildingTurns; an older DLL without it shows no turns)
-function LekmodShowJaegye(pCity)
-	if (Controls.LekmodJaegyeBox == nil) then
+function ShowJaegye(pCity)
+	if (Controls.JaegyeBox == nil) then
 		return;
 	end
-	local building = GameInfo.Buildings["BUILDING_LEKMOD_JAEGYE"];
+	local building = GameInfo.Buildings["BUILDING_JAEGYE"];
 	local bActive = (building ~= nil and pCity ~= nil and pCity:IsHasBuilding(building.ID));
-	Controls.LekmodJaegyeBox:SetHide(not bActive);
+	Controls.JaegyeBox:SetHide(not bActive);
 	if (bActive) then
 		local iTurns = (pCity.LekmodGetTimedBuildingTurns ~= nil) and pCity:LekmodGetTimedBuildingTurns(building.ID) or 0;
 		if (iTurns > 0) then
-			Controls.LekmodJaegyeString:SetText(Locale.ConvertTextKey("TXT_KEY_LEKMOD_CITYVIEW_JAEGYE", iTurns));
+			Controls.JaegyeString:SetText(Locale.ConvertTextKey("TXT_KEY_CITYVIEW_JAEGYE", iTurns));
 		else
-			Controls.LekmodJaegyeString:SetText(Locale.ConvertTextKey("TXT_KEY_LEKMOD_CITYVIEW_JAEGYE_ACTIVE"));
+			Controls.JaegyeString:SetText(Locale.ConvertTextKey("TXT_KEY_CITYVIEW_JAEGYE_ACTIVE"));
 		end
-		Controls.LekmodJaegyeBox:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_CITYVIEW_JAEGYE_TT"));
-		Controls.LekmodJaegyeBox:SetSizeX(Controls.LekmodJaegyeString:GetSizeX() + 10);
+		Controls.JaegyeBox:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_CITYVIEW_JAEGYE_TT"));
+		Controls.JaegyeBox:SetSizeX(Controls.JaegyeString:GetSizeX() + 10);
 	end
 end
 
@@ -1197,13 +1197,13 @@ function OnCityViewUpdate()
 			local iSpecialistIndex = pSpecialistInfo.ID;			
 			local iProgress = pCity:GetSpecialistGreatPersonProgressTimes100(iSpecialistIndex) / 100;
 			-- LEKMOD: also show a meter when points come in but none are stored yet (like EUI)
-			local iLekmodBaseRate = pSpecialistInfo.GreatPeopleRateChange * pCity:GetSpecialistCount( pSpecialistInfo.ID );
+			local iBaseRate = pSpecialistInfo.GreatPeopleRateChange * pCity:GetSpecialistCount( pSpecialistInfo.ID );
 			for building in GameInfo.Buildings{SpecialistType = pSpecialistInfo.Type} do
 				if (pCity:IsHasBuilding(building.ID)) then
-					iLekmodBaseRate = iLekmodBaseRate + building.GreatPeopleRateChange;
+					iBaseRate = iBaseRate + building.GreatPeopleRateChange;
 				end
 			end
-			if (iProgress > 0 or (iLekmodBaseRate > 0 and LekmodEuiStyle())) then
+			if (iProgress > 0 or (iBaseRate > 0 and EuiStyle())) then
 				numGPs = numGPs + 1;		
 			
 				local unitClass = GameInfo.UnitClasses[pSpecialistInfo.GreatPeopleUnitClass];
@@ -1222,7 +1222,7 @@ function OnCityViewUpdate()
 					controlTable.GPImage:RegisterCallback( Mouse.eRClick, GetPedia );
 					
 					local strToolTipText = Locale.ConvertTextKey("TXT_KEY_PROGRESS_TOWARDS",labelText);
-					strToolTipText = strToolTipText .. ": " .. LekmodFormatGPPoints(iProgress) .. "/" .. tostring(threshold);					
+					strToolTipText = strToolTipText .. ": " .. FormatGPPoints(iProgress) .. "/" .. tostring(threshold);					
 					local iCount = pCity:GetSpecialistCount( pSpecialistInfo.ID );
 					local iGPPChange = pSpecialistInfo.GreatPeopleRateChange * iCount * 100;
 					for building in GameInfo.Buildings{SpecialistType = pSpecialistInfo.Type} do
@@ -1297,12 +1297,12 @@ function OnCityViewUpdate()
 						
 						local iMod = iPlayerMod + iPolicyMod + iWorldCongressMod + iCityMod + iGoldenAgeMod;
 						iGPPChange = (iGPPChange * (100 + iMod)) / 100;
-						strToolTipText = strToolTipText .. " (+" .. LekmodFormatGPPoints(iGPPChange/100) .. "[ICON_GREAT_PEOPLE])";
+						strToolTipText = strToolTipText .. " (+" .. FormatGPPoints(iGPPChange/100) .. "[ICON_GREAT_PEOPLE])";
 						-- LEKMOD: turns until the great person appears, on the meter (like EUI)
-						if LekmodEuiStyle() then
+						if EuiStyle() then
 							local iLekmodTurns = math.ceil( math.max(0, threshold - iProgress) / (iGPPChange / 100) );
 							controlTable.GreatPersonLabel:SetText( labelText .. ": " .. Locale.ToLower( Locale.ConvertTextKey("TXT_KEY_STR_TURNS", iLekmodTurns) ) );
-							strToolTipText = strToolTipText .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_GP_APPEARS_IN", iLekmodTurns);
+							strToolTipText = strToolTipText .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_GP_APPEARS_IN", iLekmodTurns);
 						end
 						if (iPlayerMod > 0) then
 							strToolTipText = strToolTipText .. "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_PLAYER_GP_MOD", iPlayerMod);
@@ -1454,14 +1454,14 @@ function OnCityViewUpdate()
 						local name = Locale.ConvertTextKey( building.Description )
 						element.name = name;
 						element.ID = building.ID;
-						element.group = (building.SpecialistType and g_LekmodSpecialistOrder[building.SpecialistType]) or 99;
+						element.group = (building.SpecialistType and g_SpecialistOrder[building.SpecialistType]) or 99;
 						sortedList[thisId] = element;
 						thisId = thisId + 1;
 					end
 				end
 			end
 		end
-		if LekmodUiOption("LEK_UiCityScreen") then
+		if UiOption("UiCityScreen") then
 			table.sort(sortedList, function(a, b) if a.group ~= b.group then return a.group < b.group end return a.name < b.name end);
 		else
 			table.sort(sortedList, function(a, b) return a.name < b.name end);
@@ -1686,7 +1686,7 @@ function OnCityViewUpdate()
 		
 		Controls.ResourceDemandedString:SetText(szText);
 		Controls.ResourceDemandedBox:SetSizeX(Controls.ResourceDemandedString:GetSizeX() + 10);
-		LekmodShowJaegye(pCity);
+		ShowJaegye(pCity);
 		
 		Controls.IconsStack:CalculateSize();
 		Controls.IconsStack:ReprocessAnchoring();
@@ -1883,8 +1883,8 @@ function OnCityViewUpdate()
 			Controls.EditButton:SetHide(true);
 		end
 		-- LEKMOD: EUI-style production column (defined further down, so checked by name)
-		if LekmodUpdateProdColumn ~= nil then
-			LekmodUpdateProdColumn(pCity);
+		if UpdateProdColumn ~= nil then
+			UpdateProdColumn(pCity);
 		end
 	end
 end
@@ -2306,7 +2306,7 @@ function UpdateWorkingHexes()
 				Events.SerialEventHexHighlight( ToHexFromGrid( Vector2( aPurchasablePlots[i]:GetX(), aPurchasablePlots[i]:GetY() ) ), true, Vector4( 1.0, 0.0, 1.0, 1 ) );
 			end
 		end
-		LekmodShadeOtherTiles( pCity );
+		ShadeOtherTiles( pCity );
     end
 end
 Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
@@ -2317,26 +2317,26 @@ Events.SerialEventCityHexHighlightDirty.Add(UpdateWorkingHexes);
 -- fill + outline per tile (styles from EUI in Highlights.xml): worked by this city green, worked by another of your cities
 -- blue, workable but unworked cyan, blocked (enemy unit, blockade) red; tiles you don't own get nothing.
 -- (Rounds 1-7: dark/light fills, a soft outline, a fog experiment; see the changelog card.)
--- Round 9 (user): no colour on worked tiles (the green looked bad); free tiles off-white (LekmodVacant*) instead of cyan.
-local LEKMOD_TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "LekmodTilesBlueFill", "LekmodTilesBlueOutline", "LekmodTilesGoldFill", "LekmodTilesGoldOutline", "EnemyFill", "EnemyOutline", "LekmodCityOwnTiles", "LekmodCityOtherTile" };
-local function LekmodClearTileStyles()
-	for _, style in ipairs( LEKMOD_TILE_STYLES ) do
+-- Round 9 (user): no colour on worked tiles (the green looked bad); free tiles off-white (Vacant*) instead of cyan.
+local TILE_STYLES = { "WorkedFill", "WorkedOutline", "OverlapFill", "OverlapOutline", "VacantFill", "VacantOutline", "LekmodVacantFill", "LekmodVacantOutline", "TilesBlueFill", "TilesBlueOutline", "TilesGoldFill", "TilesGoldOutline", "EnemyFill", "EnemyOutline", "CityOwnTiles", "CityOtherTile" };
+local function ClearTileStyles()
+	for _, style in ipairs( TILE_STYLES ) do
 		Events.ClearHexHighlightStyle( style );
 	end
 end
 -- Round 11 (user, 2026-11-30): one mark only. Every tile assigned to this city (the tiles it can work, worked or not, and
 -- the city's own tile) gets the off-white fill + outline; everything else stays unmarked. Which tiles are worked is shown
 -- by the base game's filled citizen icons, as before.
-function LekmodShadeOtherTiles( pCity )
-	LekmodClearTileStyles();
-	if pCity == nil or not UI.IsCityScreenUp() or not LekmodUiOption( "LEK_UiCityTileShade" ) then
+function ShadeOtherTiles( pCity )
+	ClearTileStyles();
+	if pCity == nil or not UI.IsCityScreenUp() or not UiOption( "UiCityTileShade" ) then
 		return;
 	end
 	local iOwner = pCity:GetOwner();
 	local iCityID = pCity:GetID();
 	-- Lek Options colour (round 12): 0 white, 1 light blue, 2 gold (was light purple, dark brown, gray)
-	local iColor = tonumber( g_LekmodEuiStyleOptions.GetValue( "LEK_UiCityTileColor" ) ) or 0;
-	local prefix = ({ [0] = "LekmodVacant", [1] = "LekmodTilesBlue", [2] = "LekmodTilesGold" })[iColor] or "LekmodVacant";
+	local iColor = tonumber( g_EuiStyleOptions.GetValue( "UiCityTileColor" ) ) or 0;
+	local prefix = ({ [0] = "Vacant", [1] = "TilesBlue", [2] = "TilesGold" })[iColor] or "Vacant";
 	for i = 0, pCity:GetNumCityPlots() - 1 do
 		local plot = pCity:GetCityIndexPlot( i );
 		if plot ~= nil and plot:GetOwner() == iOwner then
@@ -2350,7 +2350,7 @@ function LekmodShadeOtherTiles( pCity )
 		end
 	end
 end
-Events.SerialEventExitCityScreen.Add( LekmodClearTileStyles );
+Events.SerialEventExitCityScreen.Add( ClearTileStyles );
 
 -------------------------------------------------
 function DoTestViewingModeOnly(controlTable)
@@ -2637,7 +2637,7 @@ Controls.ReturnToMapButton:RegisterCallback( Mouse.eLClick, OnReturnToMapButton)
 
 -------------------------------------------------
 -------------------------------------------------
--- LEKMOD_SPECIAL_CITY_STATES: the Clausewitz's Legacy (Berlin) and Liberate buttons live in Lua/LekmodCityButtons.lua
+-- SPECIAL_CITY_STATES: the Clausewitz's Legacy (Berlin) and Liberate buttons live in Lua/LekmodCityButtons.lua
 -- since 2026-12-17, so that they also work with EUI's city screen.
 
 function OnRazeButton()
@@ -2823,75 +2823,75 @@ end
 ---------------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------------
 -- LEKMOD (2026-11-28, New Specs 21): production list in the city screen, Lek Options "City screen: production list"
--- (LEK_UiCityProdList, on unless switched off). With it the bottom-left production panel is replaced by one frame
+-- (UiCityProdList, on unless switched off). With it the bottom-left production panel is replaced by one frame
 -- under the city info in the base production window's look (top-bound list, base rows and headers; user 2026-11-28):
 -- everything the city can make (click = add behind the current production, Shift+click = replace the queue, right
 -- click = Civilopedia) with one-click Gold and Faith prices, then the production line, the current item and the
 -- queue, whose entries can be dragged to a new place (as in EUI).
 ---------------------------------------------------------------------------------------
-g_LekmodColumnActive = false;
-local g_LekmodSelIM = {
-	units = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelUnitsStack ),
-	buildings = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelBuildingsStack ),
-	wonders = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelWondersStack ),
-	other = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelOtherStack ),
-	hidden = InstanceManager:new( "LekmodSelectInstance", "Button", Controls.LekmodSelHiddenStack ),
+g_ColumnActive = false;
+local g_SelIM = {
+	units = InstanceManager:new( "SelectInstance", "Button", Controls.SelUnitsStack ),
+	buildings = InstanceManager:new( "SelectInstance", "Button", Controls.SelBuildingsStack ),
+	wonders = InstanceManager:new( "SelectInstance", "Button", Controls.SelWondersStack ),
+	other = InstanceManager:new( "SelectInstance", "Button", Controls.SelOtherStack ),
+	hidden = InstanceManager:new( "SelectInstance", "Button", Controls.SelHiddenStack ),
 };
-local g_LekmodSelStacks = { units = Controls.LekmodSelUnitsStack, buildings = Controls.LekmodSelBuildingsStack,
-	wonders = Controls.LekmodSelWondersStack, other = Controls.LekmodSelOtherStack, hidden = Controls.LekmodSelHiddenStack };
-local g_LekmodSelHeaders = { units = Controls.LekmodSelUnitsHeader, buildings = Controls.LekmodSelBuildingsHeader,
-	wonders = Controls.LekmodSelWondersHeader, other = Controls.LekmodSelOtherHeader, hidden = Controls.LekmodSelHiddenHeader };
-local g_LekmodSelLabels = { units = Controls.LekmodSelUnitsLabel, buildings = Controls.LekmodSelBuildingsLabel,
-	wonders = Controls.LekmodSelWondersLabel, other = Controls.LekmodSelOtherLabel, hidden = Controls.LekmodSelHiddenLabel };
-local g_LekmodSelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_POP_BUILDINGS", wonders = "TXT_KEY_POP_WONDERS", other = "TXT_KEY_CITYVIEW_OTHER",
-	hidden = "TXT_KEY_LEKMOD_PROD_HIDDEN_ITEMS" };
+local g_SelStacks = { units = Controls.SelUnitsStack, buildings = Controls.SelBuildingsStack,
+	wonders = Controls.SelWondersStack, other = Controls.SelOtherStack, hidden = Controls.SelHiddenStack };
+local g_SelHeaders = { units = Controls.SelUnitsHeader, buildings = Controls.SelBuildingsHeader,
+	wonders = Controls.SelWondersHeader, other = Controls.SelOtherHeader, hidden = Controls.SelHiddenHeader };
+local g_SelLabels = { units = Controls.SelUnitsLabel, buildings = Controls.SelBuildingsLabel,
+	wonders = Controls.SelWondersLabel, other = Controls.SelOtherLabel, hidden = Controls.SelHiddenLabel };
+local g_SelTitles = { units = "TXT_KEY_POP_UNITS", buildings = "TXT_KEY_POP_BUILDINGS", wonders = "TXT_KEY_POP_WONDERS", other = "TXT_KEY_CITYVIEW_OTHER",
+	hidden = "TXT_KEY_PROD_HIDDEN_ITEMS" };
 -- the Hidden Items section starts folded; while it is open every row offers Hide (or Unhide) instead of its prices
-local g_LekmodSelCollapsed = { hidden = true };
+local g_SelCollapsed = { hidden = true };
 -- items hidden from the list (user, New Specs 28, 2026-12-12): for every city of this game. Kept in the game's save
 -- data, per player: a new game starts with none (user, 2026-12-13: the profile store carried them into the next game)
-local g_LekmodHiddenData = Modding.OpenSaveData();
-local g_LekmodHiddenCache = {};
-local function LekmodItemKey( orderID, itemID )
+local g_HiddenData = Modding.OpenSaveData();
+local g_HiddenCache = {};
+local function ItemKey( orderID, itemID )
 	local t = nil;
 	if orderID == OrderTypes.ORDER_TRAIN then t = GameInfo.Units[itemID];
 	elseif orderID == OrderTypes.ORDER_CONSTRUCT then t = GameInfo.Buildings[itemID];
 	elseif orderID == OrderTypes.ORDER_CREATE then t = GameInfo.Projects[itemID];
 	elseif orderID == OrderTypes.ORDER_MAINTAIN then t = GameInfo.Processes[itemID]; end
-	return t ~= nil and ( "LEK_HIDDEN_" .. Game.GetActivePlayer() .. "_" .. t.Type ) or nil;
+	return t ~= nil and ( "HIDDEN_" .. Game.GetActivePlayer() .. "_" .. t.Type ) or nil;
 end
 local function LekmodIsHidden( orderID, itemID )
-	local key = LekmodItemKey( orderID, itemID );
+	local key = ItemKey( orderID, itemID );
 	if key == nil then return false; end
-	if g_LekmodHiddenCache[key] == nil then
-		g_LekmodHiddenCache[key] = g_LekmodHiddenData.GetValue( key ) == 1;
+	if g_HiddenCache[key] == nil then
+		g_HiddenCache[key] = g_HiddenData.GetValue( key ) == 1;
 	end
-	return g_LekmodHiddenCache[key];
+	return g_HiddenCache[key];
 end
 local function LekmodSetHidden( orderID, itemID, bHidden )
-	local key = LekmodItemKey( orderID, itemID );
+	local key = ItemKey( orderID, itemID );
 	if key == nil then return; end
-	g_LekmodHiddenCache[key] = bHidden;
-	g_LekmodHiddenData.SetValue( key, bHidden and 1 or 0 );
+	g_HiddenCache[key] = bHidden;
+	g_HiddenData.SetValue( key, bHidden and 1 or 0 );
 	OnCityViewUpdate();
 end
-function LekmodHideClick( orderID, itemID ) LekmodSetHidden( orderID, itemID, true ); end
-function LekmodUnhideClick( orderID, itemID ) LekmodSetHidden( orderID, itemID, false ); end
-local g_LekmodQueueIM = InstanceManager:new( "LekmodQueueInstance", "PQbox", Controls.LekmodQueueStack );
-local g_LekmodDragFrom = nil;
-local g_LekmodQueueGrab = {};	-- queue index -> its "held" tint (LekmodPQgrab / PQgrab)
+function HideClick( orderID, itemID ) LekmodSetHidden( orderID, itemID, true ); end
+function UnhideClick( orderID, itemID ) LekmodSetHidden( orderID, itemID, false ); end
+local g_QueueIM = InstanceManager:new( "QueueInstance", "PQbox", Controls.QueueStack );
+local g_DragFrom = nil;
+local g_QueueGrab = {};	-- queue index -> its "held" tint (LekmodPQgrab / PQgrab)
 local g_LekmodGrabShown = nil;
-local LEKMOD_ROW_HEIGHT = 42;
-LEKMOD_QUEUE_MAX = 5;
-LEKMOD_BOTTOM_STRIP = 30;
-LEKMOD_LIST_X = 20;		-- the list and queue start at the frame's inner left edge ...
-LEKMOD_LIST_X_SCROLL = 46;	-- ... or right of the scroll bar's lane when the list scrolls
-LEKMOD_LIST_SCROLL_GAP = 4;	-- room between the scroll bar and the rows (user, 2026-12-02: they touched)
+local ROW_HEIGHT = 42;
+QUEUE_MAX = 5;
+BOTTOM_STRIP = 30;
+LIST_X = 20;		-- the list and queue start at the frame's inner left edge ...
+LIST_X_SCROLL = 46;	-- ... or right of the scroll bar's lane when the list scrolls
+LIST_SCROLL_GAP = 4;	-- room between the scroll bar and the rows (user, 2026-12-02: they touched)
 
-function LekmodProdColumnOn()
-	return LekmodUiOption( "LEK_UiCityProdList" );
+function ProdColumnOn()
+	return UiOption( "UiCityProdList" );
 end
 
-local function LekmodManageableCity()
+local function ManageableCity()
 	local pCity = UI.GetHeadSelectedCity();
 	if pCity == nil or pCity:GetOwner() ~= Game.GetActivePlayer() or UI.IsCityScreenViewingMode() then
 		return nil;
@@ -2905,14 +2905,14 @@ local function LekmodManageableCity()
 	return pCity;
 end
 
-local function LekmodTurnsText( iTurns )
+local function TurnsText( iTurns )
 	if iTurns == nil or iTurns < 0 or iTurns > 999 then
 		return Locale.ConvertTextKey( "TXT_KEY_PRODUCTION_HELP_INFINITE_TURNS" );
 	end
 	return Locale.ConvertTextKey( "TXT_KEY_STR_TURNS", iTurns );
 end
 
-local function LekmodOrderInfo( pCity, orderID, itemID, queueIndex )
+local function OrderInfo( pCity, orderID, itemID, queueIndex )
 	-- returns the item's row, portrait index and atlas, turns left (nil for processes)
 	if orderID == OrderTypes.ORDER_TRAIN then
 		local item = GameInfo.Units[itemID];
@@ -2931,7 +2931,7 @@ local function LekmodOrderInfo( pCity, orderID, itemID, queueIndex )
 	return nil;
 end
 
-local function LekmodOrderTooltip( pCity, orderID, itemID )
+local function OrderTooltip( pCity, orderID, itemID )
 	if orderID == OrderTypes.ORDER_TRAIN then
 		return Locale.ConvertTextKey( GetHelpTextForUnit( itemID, true, pCity ) );
 	elseif orderID == OrderTypes.ORDER_CONSTRUCT then
@@ -2944,35 +2944,35 @@ local function LekmodOrderTooltip( pCity, orderID, itemID )
 	return "";
 end
 
-local function LekmodOrderPedia( orderID, itemID )
-	local item = LekmodOrderInfo( UI.GetHeadSelectedCity(), orderID, itemID, -1 );
+local function OrderPedia( orderID, itemID )
+	local item = OrderInfo( UI.GetHeadSelectedCity(), orderID, itemID, -1 );
 	if item ~= nil then
 		Events.SearchForPediaEntry( Locale.ConvertTextKey( item.Description ) );
 	end
 end
 
-local function LekmodRefreshCity( pCity )
+local function RefreshCity( pCity )
 	Events.SpecificCityInfoDirty( pCity:GetOwner(), pCity:GetID(), CityUpdateTypes.CITY_UPDATE_TYPE_BANNER );
 	Events.SpecificCityInfoDirty( pCity:GetOwner(), pCity:GetID(), CityUpdateTypes.CITY_UPDATE_TYPE_PRODUCTION );
 end
 
 -- click = add behind what is in production (the base screen's queue rule; EUI put it in front), Shift = replace the queue
-function LekmodSelectClick( orderID, itemID )
-	local pCity = LekmodManageableCity();
+function SelectClick( orderID, itemID )
+	local pCity = ManageableCity();
 	if pCity == nil then
 		return;
 	end
 	-- at most 5 items in the queue (user, 2026-11-28); Shift+click replaces the queue
-	if not UI.ShiftKeyDown() and pCity:GetOrderQueueLength() >= LEKMOD_QUEUE_MAX then
+	if not UI.ShiftKeyDown() and pCity:GetOrderQueueLength() >= QUEUE_MAX then
 		return;
 	end
 	local bRepeat = UI.AltKeyDown() and orderID == OrderTypes.ORDER_TRAIN;
 	Game.CityPushOrder( pCity, orderID, itemID, bRepeat, UI.ShiftKeyDown(), true );
-	LekmodRefreshCity( pCity );
+	RefreshCity( pCity );
 end
 
 local function LekmodPurchase( orderID, itemID, eYield )
-	local pCity = LekmodManageableCity();
+	local pCity = ManageableCity();
 	if pCity == nil then
 		return;
 	end
@@ -2993,20 +2993,20 @@ local function LekmodPurchase( orderID, itemID, eYield )
 		Game.CityPurchaseProject( pCity, p, eYield );
 	end
 	Events.AudioPlay2DSound( eYield == YieldTypes.YIELD_FAITH and "AS2D_INTERFACE_FAITH_PURCHASE" or "AS2D_INTERFACE_CITY_SCREEN_PURCHASE" );
-	LekmodRefreshCity( pCity );
+	RefreshCity( pCity );
 end
-function LekmodGoldClick( orderID, itemID ) LekmodPurchase( orderID, itemID, YieldTypes.YIELD_GOLD ); end
-function LekmodFaithClick( orderID, itemID ) LekmodPurchase( orderID, itemID, YieldTypes.YIELD_FAITH ); end
+function GoldClick( orderID, itemID ) LekmodPurchase( orderID, itemID, YieldTypes.YIELD_GOLD ); end
+function FaithClick( orderID, itemID ) LekmodPurchase( orderID, itemID, YieldTypes.YIELD_FAITH ); end
 
 -- tooltips are built when the mouse enters a row (building them all on every refresh would be slow)
-local function LekmodSetRowTooltip( control )
+local function SetRowTooltip( control )
 	local pCity = UI.GetHeadSelectedCity();
 	if pCity ~= nil then
-		control:SetToolTipString( LekmodOrderTooltip( pCity, control:GetVoid1(), control:GetVoid2() ) );
+		control:SetToolTipString( OrderTooltip( pCity, control:GetVoid1(), control:GetVoid2() ) );
 	end
 end
 
-local function LekmodAddSelection( list, pCity, item, orderID, canFn, goldFn, faithFn, u, b, p )
+local function AddSelection( list, pCity, item, orderID, canFn, goldFn, faithFn, u, b, p )
 	local itemID = item.ID;
 	local bVisible = canFn( pCity, itemID, 0, 1 );
 	local bCan = canFn( pCity, itemID );
@@ -3029,14 +3029,14 @@ local function LekmodAddSelection( list, pCity, item, orderID, canFn, goldFn, fa
 	end
 end
 
-local function LekmodShowSelection( key, list, pCity )
+local function ShowSelection( key, list, pCity )
 	table.sort( list, function( a, x ) return a.name < x.name; end );
-	local im = g_LekmodSelIM[key];
+	local im = g_SelIM[key];
 	im:ResetInstances();
 	local pPlayer = Players[pCity:GetOwner()];
 	local iCash = pPlayer:GetGold();
 	local iFaithHave = pPlayer:GetFaith();
-	local bHideMode = not g_LekmodSelCollapsed.hidden;
+	local bHideMode = not g_SelCollapsed.hidden;
 	for _, e in ipairs( list ) do
 		local inst = im:GetInstance();
 		local itemID = e.item.ID;
@@ -3049,9 +3049,9 @@ local function LekmodShowSelection( key, list, pCity )
 		inst.Name:SetText( e.name );
 		local iTurns = nil;
 		if e.visible and e.order ~= OrderTypes.ORDER_MAINTAIN then
-			local _, _, _, t = LekmodOrderInfo( pCity, e.order, itemID, -1 );
+			local _, _, _, t = OrderInfo( pCity, e.order, itemID, -1 );
 			iTurns = t;
-			inst.Turns:SetText( LekmodTurnsText( iTurns ) );
+			inst.Turns:SetText( TurnsText( iTurns ) );
 		end
 		inst.Turns:SetHide( iTurns == nil );
 		local fAlpha = ( e.can or e.canGold or e.canFaith ) and 1 or 0.4;
@@ -3060,9 +3060,9 @@ local function LekmodShowSelection( key, list, pCity )
 		inst.Name:SetAlpha( fAlpha );
 		inst.Turns:SetAlpha( fAlpha );
 		inst.Button:SetVoids( e.order, itemID );
-		inst.Button:RegisterCallback( Mouse.eLClick, LekmodSelectClick );
-		inst.Button:RegisterCallback( Mouse.eRClick, LekmodOrderPedia );
-		inst.Button:RegisterCallback( Mouse.eMouseEnter, function() LekmodSetRowTooltip( inst.Button ); end );
+		inst.Button:RegisterCallback( Mouse.eLClick, SelectClick );
+		inst.Button:RegisterCallback( Mouse.eRClick, OrderPedia );
+		inst.Button:RegisterCallback( Mouse.eMouseEnter, function() SetRowTooltip( inst.Button ); end );
 		-- an item with a Faith price but no Gold price keeps an empty Gold slot, so the Faith button always
 		-- sits in the same place (user, 2026-11-29)
 		inst.GoldButton:SetHide( e.gold == nil and e.faith == nil );
@@ -3072,11 +3072,11 @@ local function LekmodShowSelection( key, list, pCity )
 			inst.GoldButton:SetAlpha( 1 );
 			inst.GoldButton:SetVoids( e.order, itemID );
 			if key == "hidden" then
-				inst.GoldButton:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PROD_UNHIDE" ) );
-				inst.GoldButton:RegisterCallback( Mouse.eLClick, LekmodUnhideClick );
+				inst.GoldButton:SetText( Locale.ConvertTextKey( "TXT_KEY_PROD_UNHIDE" ) );
+				inst.GoldButton:RegisterCallback( Mouse.eLClick, UnhideClick );
 			else
-				inst.GoldButton:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PROD_HIDE" ) );
-				inst.GoldButton:RegisterCallback( Mouse.eLClick, LekmodHideClick );
+				inst.GoldButton:SetText( Locale.ConvertTextKey( "TXT_KEY_PROD_HIDE" ) );
+				inst.GoldButton:RegisterCallback( Mouse.eLClick, HideClick );
 			end
 		elseif e.gold == nil then
 			inst.GoldButton:SetDisabled( true );
@@ -3086,7 +3086,7 @@ local function LekmodShowSelection( key, list, pCity )
 			inst.GoldButton:SetDisabled( not e.canGold );
 			inst.GoldButton:SetAlpha( e.canGold and 1 or 0.5 );
 			inst.GoldButton:SetVoids( e.order, itemID );
-			inst.GoldButton:RegisterCallback( Mouse.eLClick, LekmodGoldClick );
+			inst.GoldButton:RegisterCallback( Mouse.eLClick, GoldClick );
 			-- what is still missing when you can't afford it, as EUI
 			inst.GoldButton:SetText( ( iCash >= e.gold and tostring( e.gold ) or ( "[COLOR_WARNING_TEXT]" .. ( e.gold - iCash ) .. "[ENDCOLOR]" ) ) .. "[ICON_GOLD]" );
 		end
@@ -3095,44 +3095,44 @@ local function LekmodShowSelection( key, list, pCity )
 			inst.FaithButton:SetDisabled( not e.canFaith );
 			inst.FaithButton:SetAlpha( e.canFaith and 1 or 0.5 );
 			inst.FaithButton:SetVoids( e.order, itemID );
-			inst.FaithButton:RegisterCallback( Mouse.eLClick, LekmodFaithClick );
+			inst.FaithButton:RegisterCallback( Mouse.eLClick, FaithClick );
 			inst.FaithButton:SetText( ( iFaithHave >= e.faith and tostring( e.faith ) or ( "[COLOR_WARNING_TEXT]" .. ( e.faith - iFaithHave ) .. "[ENDCOLOR]" ) ) .. "[ICON_PEACE]" );
 		end
 	end
 	-- the Hidden Items header always shows, so the list can be opened to hide something
-	g_LekmodSelHeaders[key]:SetHide( #list == 0 and key ~= "hidden" );
+	g_SelHeaders[key]:SetHide( #list == 0 and key ~= "hidden" );
 	-- header as in the base production window: [-] open, [+] folded
-	g_LekmodSelLabels[key]:SetText( ( g_LekmodSelCollapsed[key] and "[ICON_PLUS] " or "[ICON_MINUS] " ) .. Locale.ConvertTextKey( g_LekmodSelTitles[key] ) );
-	g_LekmodSelStacks[key]:SetHide( #list == 0 or g_LekmodSelCollapsed[key] == true );
-	g_LekmodSelStacks[key]:CalculateSize();
+	g_SelLabels[key]:SetText( ( g_SelCollapsed[key] and "[ICON_PLUS] " or "[ICON_MINUS] " ) .. Locale.ConvertTextKey( g_SelTitles[key] ) );
+	g_SelStacks[key]:SetHide( #list == 0 or g_SelCollapsed[key] == true );
+	g_SelStacks[key]:CalculateSize();
 end
 
-local function LekmodUpdateSelection( pCity, queued )
+local function UpdateSelection( pCity, queued )
 	local lists = { units = {}, buildings = {}, wonders = {}, other = {}, hidden = {} };
 	local o = OrderTypes.ORDER_CONSTRUCT;
 	for item in GameInfo.Buildings() do
 		if not queued[o .. ":" .. item.ID] then
 			local cls = GameInfo.BuildingClasses[item.BuildingClass];
 			local bWonder = cls ~= nil and ( cls.MaxGlobalInstances > 0 or cls.MaxPlayerInstances == 1 or cls.MaxTeamInstances > 0 );
-			LekmodAddSelection( bWonder and lists.wonders or lists.buildings, pCity, item, o, pCity.CanConstruct,
+			AddSelection( bWonder and lists.wonders or lists.buildings, pCity, item, o, pCity.CanConstruct,
 				pCity.GetBuildingPurchaseCost, pCity.GetBuildingFaithPurchaseCost, -1, item.ID, -1 );
 		end
 	end
 	o = OrderTypes.ORDER_TRAIN;
 	for item in GameInfo.Units() do
-		LekmodAddSelection( lists.units, pCity, item, o, pCity.CanTrain,
+		AddSelection( lists.units, pCity, item, o, pCity.CanTrain,
 			pCity.GetUnitPurchaseCost, function( c, id ) return c:GetUnitFaithPurchaseCost( id, true ); end, item.ID, -1, -1 );
 	end
 	o = OrderTypes.ORDER_CREATE;
 	for item in GameInfo.Projects() do
 		if not queued[o .. ":" .. item.ID] then
-			LekmodAddSelection( lists.wonders, pCity, item, o, pCity.CanCreate, pCity.GetProjectPurchaseCost, nil, -1, -1, item.ID );
+			AddSelection( lists.wonders, pCity, item, o, pCity.CanCreate, pCity.GetProjectPurchaseCost, nil, -1, -1, item.ID );
 		end
 	end
 	o = OrderTypes.ORDER_MAINTAIN;
 	for item in GameInfo.Processes() do
 		if not queued[o .. ":" .. item.ID] then
-			LekmodAddSelection( lists.other, pCity, item, o, pCity.CanMaintain, nil, nil, -1, -1, -1 );
+			AddSelection( lists.other, pCity, item, o, pCity.CanMaintain, nil, nil, -1, -1, -1 );
 		end
 	end
 	for _, key in ipairs( { "units", "buildings", "wonders", "other" } ) do
@@ -3143,30 +3143,30 @@ local function LekmodUpdateSelection( pCity, queued )
 		lists[key] = kept;
 	end
 	for _, key in ipairs( { "units", "buildings", "wonders", "other", "hidden" } ) do
-		LekmodShowSelection( key, lists[key], pCity );
+		ShowSelection( key, lists[key], pCity );
 	end
 end
 
-function LekmodToggleSelHeader( key )
-	g_LekmodSelCollapsed[key] = not g_LekmodSelCollapsed[key];
+function ToggleSelHeader( key )
+	g_SelCollapsed[key] = not g_SelCollapsed[key];
 	OnCityViewUpdate();
 end
-Controls.LekmodSelUnitsHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "units" ); end );
-Controls.LekmodSelBuildingsHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "buildings" ); end );
-Controls.LekmodSelWondersHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "wonders" ); end );
-Controls.LekmodSelOtherHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "other" ); end );
-Controls.LekmodSelHiddenHeader:RegisterCallback( Mouse.eLClick, function() LekmodToggleSelHeader( "hidden" ); end );
+Controls.SelUnitsHeader:RegisterCallback( Mouse.eLClick, function() ToggleSelHeader( "units" ); end );
+Controls.SelBuildingsHeader:RegisterCallback( Mouse.eLClick, function() ToggleSelHeader( "buildings" ); end );
+Controls.SelWondersHeader:RegisterCallback( Mouse.eLClick, function() ToggleSelHeader( "wonders" ); end );
+Controls.SelOtherHeader:RegisterCallback( Mouse.eLClick, function() ToggleSelHeader( "other" ); end );
+Controls.SelHiddenHeader:RegisterCallback( Mouse.eLClick, function() ToggleSelHeader( "hidden" ); end );
 
 -- queue: remove, and drag an entry onto another to move it there (EUI's QueueSlider tracks the held mouse button)
-function LekmodQueueRemove( n )
-	local pCity = LekmodManageableCity();
+function QueueRemove( n )
+	local pCity = ManageableCity();
 	if pCity ~= nil and pCity:GetOrderQueueLength() > n then
 		Game.SelectedCitiesGameNetMessage( GameMessageTypes.GAMEMESSAGE_POP_ORDER, n );
 	end
 end
-function LekmodQueueEnter( n )
-	if g_LekmodDragFrom ~= nil and g_LekmodDragFrom ~= n and Controls.LekmodQueueSlider:IsTrackingLeftMouseButton() and LekmodManageableCity() ~= nil then
-		local a, b = g_LekmodDragFrom, n;
+function QueueEnter( n )
+	if g_DragFrom ~= nil and g_DragFrom ~= n and Controls.LekmodQueueSlider:IsTrackingLeftMouseButton() and ManageableCity() ~= nil then
+		local a, b = g_DragFrom, n;
 		if a > b then a, b = b, a; end
 		for i = a, b - 1 do
 			Game.SelectedCitiesGameNetMessage( GameMessageTypes.GAMEMESSAGE_SWAP_ORDER, i );
@@ -3175,24 +3175,24 @@ function LekmodQueueEnter( n )
 			Game.SelectedCitiesGameNetMessage( GameMessageTypes.GAMEMESSAGE_SWAP_ORDER, i );
 		end
 	end
-	g_LekmodDragFrom = n;
+	g_DragFrom = n;
 end
 Controls.LekmodPQremove:SetVoid1( 0 );
-Controls.LekmodPQremove:RegisterCallback( Mouse.eLClick, LekmodQueueRemove );
+Controls.LekmodPQremove:RegisterCallback( Mouse.eLClick, QueueRemove );
 Controls.LekmodPQbox:SetVoid1( 0 );
-Controls.LekmodPQbox:RegisterCallback( Mouse.eMouseEnter, LekmodQueueEnter );
+Controls.LekmodPQbox:RegisterCallback( Mouse.eMouseEnter, QueueEnter );
 Controls.LekmodPQbox:RegisterCallback( Mouse.eRClick, function()
 	local pCity = UI.GetHeadSelectedCity();
 	if pCity ~= nil and pCity:GetOrderQueueLength() > 0 then
 		local orderID, itemID = pCity:GetOrderFromQueue( 0 );
-		LekmodOrderPedia( orderID, itemID );
+		OrderPedia( orderID, itemID );
 	end
 end );
 
-local function LekmodSetQueueRow( pCity, ctl, i, qLength, bManage )
+local function SetQueueRow( pCity, ctl, i, qLength, bManage )
 	-- ctl: { box, rank, portrait, name, turns, remove }
 	local orderID, itemID, _, bRepeat = pCity:GetOrderFromQueue( i );
-	local item, iIndex, strAtlas, iTurns = LekmodOrderInfo( pCity, orderID, itemID, i );
+	local item, iIndex, strAtlas, iTurns = OrderInfo( pCity, orderID, itemID, i );
 	if item == nil then
 		return;
 	end
@@ -3202,16 +3202,16 @@ local function LekmodSetQueueRow( pCity, ctl, i, qLength, bManage )
 	if orderID == OrderTypes.ORDER_MAINTAIN or bRepeat then
 		ctl.turns:SetText( "[ICON_TURNS_REMAINING]" );
 	else
-		ctl.turns:SetText( LekmodTurnsText( iTurns ) );
+		ctl.turns:SetText( TurnsText( iTurns ) );
 	end
 	if ctl.rank ~= nil then
 		ctl.rank:SetText( ( i + 1 ) .. "." );
 	end
 	ctl.remove:SetHide( not bManage );
-	ctl.box:SetToolTipString( LekmodOrderTooltip( pCity, orderID, itemID ) );
+	ctl.box:SetToolTipString( OrderTooltip( pCity, orderID, itemID ) );
 end
 
-local function LekmodLayoutProdColumn( qLength )
+local function LayoutProdColumn( qLength )
 	-- the frame starts under the city info and ends just above the bottom edge;
 	-- its texture draws the border ~35 px inside the control's top and bottom edges
 	local top;
@@ -3229,85 +3229,85 @@ local function LekmodLayoutProdColumn( qLength )
 	end
 	-- the city view keeps a black strip of ~30 px along the bottom edge (2026-11-28 screenshot): the frame's border
 	-- (drawn ~35 px inside the control) sits right above it
-	local gridH = fullH - LEKMOD_BOTTOM_STRIP + 35 - gridTop;
-	Controls.LekmodProdColumn:SetOffsetY( gridTop );
-	Controls.LekmodProdColumn:SetSizeY( gridH );
-	Controls.LekmodQueueStack:CalculateSize();
-	Controls.LekmodProdStack:CalculateSize();
-	Controls.LekmodProdStack:ReprocessAnchoring();
+	local gridH = fullH - BOTTOM_STRIP + 35 - gridTop;
+	Controls.ProdColumn:SetOffsetY( gridTop );
+	Controls.ProdColumn:SetSizeY( gridH );
+	Controls.QueueStack:CalculateSize();
+	Controls.ProdStack:CalculateSize();
+	Controls.ProdStack:ReprocessAnchoring();
 	-- the list fills the frame from its top down to the production line
-	local listH = math.max( 84, gridH - 46 - 46 - Controls.LekmodProdStack:GetSizeY() - 12 );
-	Controls.LekmodSelectBox:SetSizeY( listH );
-	Controls.LekmodSelectScroll:SetSizeY( listH );
-	Controls.LekmodSelectScrollBar:SetSizeY( listH - 36 );
-	Controls.LekmodSelectStacks:CalculateSize();
-	Controls.LekmodSelectScroll:CalculateInternalSize();
-	Controls.LekmodSelectScroll:ReprocessAnchoring();
-	Controls.LekmodQueueSlider:SetSizeY( LEKMOD_ROW_HEIGHT * math.max( qLength, 1 ) );
+	local listH = math.max( 84, gridH - 46 - 46 - Controls.ProdStack:GetSizeY() - 12 );
+	Controls.SelectBox:SetSizeY( listH );
+	Controls.SelectScroll:SetSizeY( listH );
+	Controls.SelectScrollBar:SetSizeY( listH - 36 );
+	Controls.SelectStacks:CalculateSize();
+	Controls.SelectScroll:CalculateInternalSize();
+	Controls.SelectScroll:ReprocessAnchoring();
+	Controls.LekmodQueueSlider:SetSizeY( ROW_HEIGHT * math.max( qLength, 1 ) );
 	-- the list and the queue always start right of the scroll bar's lane (user, 2026-11-29: a full-width list without
 	-- the scroll bar looked off; a decorative strip in the lane didn't fit: the screen's own strip runs left of the frame)
-	local x = LEKMOD_LIST_X_SCROLL;
+	local x = LIST_X_SCROLL;
 	-- the scroll panel starts the gap earlier (its scroll bar hangs off its left edge) and its rows start at x
-	Controls.LekmodSelectBox:SetOffsetVal( x - LEKMOD_LIST_SCROLL_GAP, 46 );
-	Controls.LekmodSelectBox:SetSizeX( 340 + LEKMOD_LIST_SCROLL_GAP );
-	Controls.LekmodSelectScroll:SetSizeX( 340 + LEKMOD_LIST_SCROLL_GAP );
-	Controls.LekmodSelectStacks:SetOffsetVal( LEKMOD_LIST_SCROLL_GAP, 0 );
-	Controls.LekmodProdStack:SetOffsetVal( x, 46 );
+	Controls.SelectBox:SetOffsetVal( x - LIST_SCROLL_GAP, 46 );
+	Controls.SelectBox:SetSizeX( 340 + LIST_SCROLL_GAP );
+	Controls.SelectScroll:SetSizeX( 340 + LIST_SCROLL_GAP );
+	Controls.SelectStacks:SetOffsetVal( LIST_SCROLL_GAP, 0 );
+	Controls.ProdStack:SetOffsetVal( x, 46 );
 	Controls.LekmodQueueSlider:SetOffsetVal( x + 56, 46 );
 	-- without a scroll bar the header bars reach the frame's left edge, as the production line below does (user,
 	-- 2026-11-29: the least bad look); their texts stay in line with the rows. With a scroll bar it sits in the lane.
-	local bScroll = Controls.LekmodSelectStacks:GetSizeY() > listH;
-	local reach = bScroll and 1 or (LEKMOD_LIST_X - x);
-	for _, header in pairs( g_LekmodSelHeaders ) do
+	local bScroll = Controls.SelectStacks:GetSizeY() > listH;
+	local reach = bScroll and 1 or (LIST_X - x);
+	for _, header in pairs( g_SelHeaders ) do
 		header:SetOffsetVal( reach, 0 );
 		header:SetSizeX( 343 - reach );
 	end
-	for _, label in pairs( g_LekmodSelLabels ) do
+	for _, label in pairs( g_SelLabels ) do
 		label:SetOffsetVal( bScroll and 0 or -reach, 0 );
 	end
 	-- the production bar always reaches the frame's left edge: the scroll bar's lane ends above it (user, 2026-12-02:
 	-- with a scrolling list it started at the lane and left a gap to the frame)
-	local prodReach = LEKMOD_LIST_X - x;
-	Controls.LekmodProdHeader:SetOffsetVal( prodReach, 0 );
-	Controls.LekmodProdHeader:SetSizeX( 343 - prodReach );
-	Controls.LekmodProdHeaderLabel:SetOffsetVal( -prodReach, 0 );
+	local prodReach = LIST_X - x;
+	Controls.ProdHeader:SetOffsetVal( prodReach, 0 );
+	Controls.ProdHeader:SetSizeX( 343 - prodReach );
+	Controls.ProdHeaderLabel:SetOffsetVal( -prodReach, 0 );
 	-- the right border hugs the rows
-	Controls.LekmodProdColumn:SetSizeX( x + 348 );
-	Controls.LekmodProdStack:CalculateSize();
-	Controls.LekmodProdStack:ReprocessAnchoring();
-	Controls.LekmodSelectStacks:CalculateSize();
-	Controls.LekmodSelectStacks:ReprocessAnchoring();
+	Controls.ProdColumn:SetSizeX( x + 348 );
+	Controls.ProdStack:CalculateSize();
+	Controls.ProdStack:ReprocessAnchoring();
+	Controls.SelectStacks:CalculateSize();
+	Controls.SelectStacks:ReprocessAnchoring();
 end
 
-function LekmodUpdateProdColumn( pCity )
-	local bOn = pCity ~= nil and LekmodProdColumnOn() and pCity:GetOwner() == Game.GetActivePlayer();
-	if bOn ~= g_LekmodColumnActive then
+function UpdateProdColumn( pCity )
+	local bOn = pCity ~= nil and ProdColumnOn() and pCity:GetOwner() == Game.GetActivePlayer();
+	if bOn ~= g_ColumnActive then
 		-- the base panel comes back when the setting is switched off (or for a city that isn't yours)
 		Controls.ProdQueueBackground:SetHide( bOn );
 		Controls.LeftTrim:SetHide( bOn );
 	end
-	g_LekmodColumnActive = bOn;
-	Controls.LekmodProdColumn:SetHide( not bOn );
+	g_ColumnActive = bOn;
+	Controls.ProdColumn:SetHide( not bOn );
 	if not bOn then
 		return;
 	end
 	Controls.ProdQueueBackground:SetHide( true );
 	Controls.LeftTrim:SetHide( true );
-	local bManage = LekmodManageableCity() ~= nil;
+	local bManage = ManageableCity() ~= nil;
 	local qLength = pCity:GetOrderQueueLength();
 
 	-- production line: per turn and stored / needed
 	local iPerTurn100 = pCity:GetCurrentProductionDifferenceTimes100( false, false );
-	local strHeader = Locale.ToUpper( Locale.ConvertTextKey( "TXT_KEY_CITYVIEW_PROD_TEXT" ) ) .. "  +" .. LekmodFmtYield( iPerTurn100 / 100 ) .. "[ICON_PRODUCTION]";
+	local strHeader = Locale.ToUpper( Locale.ConvertTextKey( "TXT_KEY_CITYVIEW_PROD_TEXT" ) ) .. "  +" .. FmtYield( iPerTurn100 / 100 ) .. "[ICON_PRODUCTION]";
 	if qLength > 0 and not pCity:IsProductionProcess() then
-		strHeader = strHeader .. "   " .. LekmodFmtYield( pCity:GetProductionTimes100() / 100 ) .. " / " .. pCity:GetProductionNeeded();
+		strHeader = strHeader .. "   " .. FmtYield( pCity:GetProductionTimes100() / 100 ) .. " / " .. pCity:GetProductionNeeded();
 	end
-	Controls.LekmodProdHeaderLabel:SetText( strHeader );
+	Controls.ProdHeaderLabel:SetText( strHeader );
 
 	-- current item and queue
 	local queued = {};
-	g_LekmodQueueIM:ResetInstances();
-	g_LekmodQueueGrab = { [0] = Controls.LekmodPQgrab };
+	g_QueueIM:ResetInstances();
+	g_QueueGrab = { [0] = Controls.LekmodPQgrab };
 	g_LekmodGrabShown = nil;
 	Controls.LekmodPQgrab:SetHide( true );
 	if qLength == 0 then
@@ -3322,55 +3322,55 @@ function LekmodUpdateProdColumn( pCity )
 		local orderID, itemID = pCity:GetOrderFromQueue( i );
 		queued[orderID .. ":" .. itemID] = true;
 		if i == 0 then
-			LekmodSetQueueRow( pCity, { box = Controls.LekmodPQbox, rank = Controls.LekmodPQrank, portrait = Controls.LekmodPQportrait, name = Controls.LekmodPQname,
+			SetQueueRow( pCity, { box = Controls.LekmodPQbox, rank = Controls.LekmodPQrank, portrait = Controls.LekmodPQportrait, name = Controls.LekmodPQname,
 				turns = Controls.LekmodPQturns, remove = Controls.LekmodPQremove }, 0, qLength, bManage );
 		else
-			local inst = g_LekmodQueueIM:GetInstance();
+			local inst = g_QueueIM:GetInstance();
 			inst.PQbox:SetVoid1( i );
-			inst.PQbox:RegisterCallback( Mouse.eMouseEnter, LekmodQueueEnter );
-			inst.PQbox:RegisterCallback( Mouse.eRClick, function() LekmodOrderPedia( orderID, itemID ); end );
+			inst.PQbox:RegisterCallback( Mouse.eMouseEnter, QueueEnter );
+			inst.PQbox:RegisterCallback( Mouse.eRClick, function() OrderPedia( orderID, itemID ); end );
 			inst.PQremove:SetVoid1( i );
 			inst.PQgrab:SetHide( true );
-			g_LekmodQueueGrab[i] = inst.PQgrab;
-			inst.PQremove:RegisterCallback( Mouse.eLClick, LekmodQueueRemove );
-			LekmodSetQueueRow( pCity, { box = inst.PQbox, rank = inst.PQrank, portrait = inst.PQportrait, name = inst.PQname,
+			g_QueueGrab[i] = inst.PQgrab;
+			inst.PQremove:RegisterCallback( Mouse.eLClick, QueueRemove );
+			SetQueueRow( pCity, { box = inst.PQbox, rank = inst.PQrank, portrait = inst.PQportrait, name = inst.PQname,
 				turns = inst.PQturns, remove = inst.PQremove }, i, qLength, bManage );
 		end
 	end
 	Controls.LekmodQueueSlider:SetHide( not bManage or qLength < 2 );
 
 	-- the list (only for a city you can manage)
-	Controls.LekmodSelectBox:SetHide( not bManage );
+	Controls.SelectBox:SetHide( not bManage );
 	if bManage then
-		LekmodUpdateSelection( pCity, queued );
+		UpdateSelection( pCity, queued );
 	end
-	LekmodLayoutProdColumn( qLength );
+	LayoutProdColumn( qLength );
 end
-Events.SerialEventExitCityScreen.Add( function() g_LekmodDragFrom = nil; end );
+Events.SerialEventExitCityScreen.Add( function() g_DragFrom = nil; end );
 
 -- while a queue entry is held with the left button (the drag tracker is tracking), that entry looks pressed in
-function LekmodUpdateQueueGrab()
+function UpdateQueueGrab()
 	local iShow = nil;
-	if g_LekmodColumnActive and g_LekmodDragFrom ~= nil and not Controls.LekmodQueueSlider:IsHidden()
+	if g_ColumnActive and g_DragFrom ~= nil and not Controls.LekmodQueueSlider:IsHidden()
 		and Controls.LekmodQueueSlider:IsTrackingLeftMouseButton() then
-		iShow = g_LekmodDragFrom;
+		iShow = g_DragFrom;
 	end
 	if iShow ~= g_LekmodGrabShown then
-		if g_LekmodGrabShown ~= nil and g_LekmodQueueGrab[g_LekmodGrabShown] ~= nil then
-			g_LekmodQueueGrab[g_LekmodGrabShown]:SetHide( true );
+		if g_LekmodGrabShown ~= nil and g_QueueGrab[g_LekmodGrabShown] ~= nil then
+			g_QueueGrab[g_LekmodGrabShown]:SetHide( true );
 		end
-		if iShow ~= nil and g_LekmodQueueGrab[iShow] ~= nil then
-			g_LekmodQueueGrab[iShow]:SetHide( false );
+		if iShow ~= nil and g_QueueGrab[iShow] ~= nil then
+			g_QueueGrab[iShow]:SetHide( false );
 		end
 		g_LekmodGrabShown = iShow;
 	end
 end
-ContextPtr:SetUpdate( LekmodUpdateQueueGrab );
+ContextPtr:SetUpdate( UpdateQueueGrab );
 
 function OnProductionPopup( bIsHide )
 	-- LEKMOD: with the production column on, the base production panel stays hidden and the column hides with it
-	local bBase = bIsHide and not g_LekmodColumnActive;
-	Controls.LekmodProdColumn:SetHide( not (bIsHide and g_LekmodColumnActive) );
+	local bBase = bIsHide and not g_ColumnActive;
+	Controls.ProdColumn:SetHide( not (bIsHide and g_ColumnActive) );
 	if OptionsManager.GetSmallUIAssets() then
 		Controls.TopLeft:SetHide( not bIsHide );
 		Controls.CivIconFrame:SetHide( not bIsHide );

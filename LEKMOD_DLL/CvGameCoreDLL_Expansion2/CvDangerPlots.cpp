@@ -199,8 +199,8 @@ void CvDangerPlots::UpdateDanger(bool bPretendWarWithAllCivs, bool bIgnoreVisibi
 				continue;
 			}
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
-			int iRange = pLoopCity->GetLekmodAttackRange();
+#ifdef DEFENSE_BUILDINGS
+			int iRange = pLoopCity->GetAttackRange();
 #else
 			int iRange = GC.getCITY_ATTACK_RANGE();
 #endif

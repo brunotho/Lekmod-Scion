@@ -22,9 +22,9 @@ function GetHelpTextForUnit(iUnitID, bIncludeRequirementsInfo, pCity)
 	-- Since 2026-12-18 (user) the first line of the second part, right under its "----" line.
 	local strTypeLine = nil;
 	if pUnitInfo.CombatClass ~= nil and (pUnitInfo.Combat > 0 or pUnitInfo.RangedCombat > 0) then
-		local typeKey = "TXT_KEY_LEKMOD_PT_" .. pUnitInfo.CombatClass;
+		local typeKey = "TXT_KEY_PT_" .. pUnitInfo.CombatClass;
 		if Locale.HasTextKey( typeKey ) then
-			strTypeLine = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_UNIT_TYPE_LINE", Locale.ConvertTextKey( typeKey ) );
+			strTypeLine = Locale.ConvertTextKey( "TXT_KEY_UNIT_TYPE_LINE", Locale.ConvertTextKey( typeKey ) );
 		end
 	end
 
@@ -120,7 +120,7 @@ end
 -- BUILDING
 -- LEKMOD (New Specs 12, 2026-11-18): buildings with a limit per empire above 1 (Oil Refinery, Recycling Center, Ziggurat, ...):
 -- "Per empire: 2/5 (Rome, Antium being built)"; cities count that have it or have it in their production queue, like the game does
-function LekmodEmpireLimitLine(pPlayer, iBuildingClassID)
+function EmpireLimitLine(pPlayer, iBuildingClassID)
 	if pPlayer == nil or iBuildingClassID == nil then
 		return nil
 	end
@@ -157,10 +157,10 @@ function LekmodEmpireLimitLine(pPlayer, iBuildingClassID)
 		if bHas then
 			table.insert(aNames, pCity:GetName())
 		elseif bMaking then
-			table.insert(aNames, Locale.ConvertTextKey("TXT_KEY_LEKMOD_EMPIRE_LIMIT_MAKING", pCity:GetName()))
+			table.insert(aNames, Locale.ConvertTextKey("TXT_KEY_EMPIRE_LIMIT_MAKING", pCity:GetName()))
 		end
 	end
-	local s = Locale.ConvertTextKey("TXT_KEY_LEKMOD_EMPIRE_LIMIT", #aNames, iMax)
+	local s = Locale.ConvertTextKey("TXT_KEY_EMPIRE_LIMIT", #aNames, iMax)
 	if #aNames > 0 then
 		s = s .. " (" .. table.concat(aNames, ", ") .. ")"
 	end
@@ -181,7 +181,7 @@ function GetHelpTextForBuilding(iBuildingID, bExcludeName, bExcludeHeader, bNoMa
 	local strHelpText = "";
 	
 	local lines = {};
-	local sLekmodLimit = nil;
+	local sLimit = nil;
 	if (not bExcludeHeader) then
 		
 		if (not bExcludeName) then
@@ -221,7 +221,7 @@ function GetHelpTextForBuilding(iBuildingID, bExcludeName, bExcludeHeader, bNoMa
 
 		-- LEKMOD: limit per empire, with the cities that have it or are building it (added as the last line of the
 		-- upper part, below the yields; user 2026-11-27)
-		sLekmodLimit = LekmodEmpireLimitLine(pActivePlayer, buildingClassID);
+		sLimit = EmpireLimitLine(pActivePlayer, buildingClassID);
 		
 	end
 	
@@ -242,7 +242,7 @@ function GetHelpTextForBuilding(iBuildingID, bExcludeName, bExcludeHeader, bNoMa
 	if (iHappinessTotal ~= 0) then
 		if (iHappinessTotal < 0) then
 			-- LEKMOD: negative building Happiness (Art Hall) without the "+" sign
-			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_HAPPINESS_NEGATIVE", iHappinessTotal));
+			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_HAPPINESS_NEGATIVE", iHappinessTotal));
 		else
 			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_PRODUCTION_BUILDING_HAPPINESS", iHappinessTotal));
 		end
@@ -278,24 +278,24 @@ function GetHelpTextForBuilding(iBuildingID, bExcludeName, bExcludeHeader, bNoMa
 			end
 		end
 		AddRequired(pBuildingInfo.Type);
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_CITY_HITPOINTS", iTotal));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_CITY_HITPOINTS", iTotal));
 	end
 	-- LEKMOD: city healing per turn (the highest rate among the city's buildings counts)
 	local iCityHeal = pBuildingInfo.CityHealRate;
 	if (iCityHeal ~= nil and iCityHeal > 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_CITY_HEAL", iCityHeal));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_CITY_HEAL", iCityHeal));
 	end
 	if ((pBuildingInfo.HillCityStrength or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_HILL_STRENGTH", pBuildingInfo.HillCityStrength));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_HILL_STRENGTH", pBuildingInfo.HillCityStrength));
 	end
 	if ((pBuildingInfo.MountainCityStrength or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_MOUNTAIN_STRENGTH", pBuildingInfo.MountainCityStrength));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_MOUNTAIN_STRENGTH", pBuildingInfo.MountainCityStrength));
 	end
 	if ((pBuildingInfo.CityAttackRangeChange or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_CITY_RANGE", GameDefines.CITY_ATTACK_RANGE + pBuildingInfo.CityAttackRangeChange));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_CITY_RANGE", GameDefines.CITY_ATTACK_RANGE + pBuildingInfo.CityAttackRangeChange));
 	end
 	if ((pBuildingInfo.AdjacentEnemyDamage or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_BUILDING_ADJACENT_DAMAGE", pBuildingInfo.AdjacentEnemyDamage));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_BUILDING_ADJACENT_DAMAGE", pBuildingInfo.AdjacentEnemyDamage));
 	end
 	-- START Yields, this should support all yields, including modded Yields as long as they are defined in the XML
 	for Yields in GameInfo.Yields() do
@@ -424,8 +424,8 @@ function GetHelpTextForBuilding(iBuildingID, bExcludeName, bExcludeHeader, bNoMa
 		table.insert(lines, localizedText);
 	end	
 	
-	if (sLekmodLimit ~= nil) then
-		table.insert(lines, sLekmodLimit);
+	if (sLimit ~= nil) then
+		table.insert(lines, sLimit);
 	end
 	strHelpText = strHelpText .. table.concat(lines, "[NEWLINE]");
 	
@@ -865,7 +865,7 @@ function GetYieldTooltip(pCity, iYieldType, iBase, iTotal, strIconString, strMod
 	if (pCity.GetYieldFromMinorCivsTimes100) then
 		local fYieldFromCityStates = pCity:GetYieldFromMinorCivsTimes100(iYieldType) / 100;
 		if (fYieldFromCityStates ~= 0) then
-			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_YIELD_FROM_CITY_STATES", fYieldFromCityStates, strIconString);
+			strYieldBreakdown = strYieldBreakdown .. "[ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_YIELD_FROM_CITY_STATES", fYieldFromCityStates, strIconString);
 			strYieldBreakdown = strYieldBreakdown .. "[NEWLINE]";
 		end
 	end

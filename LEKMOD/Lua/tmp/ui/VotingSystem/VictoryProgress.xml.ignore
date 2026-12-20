@@ -149,7 +149,7 @@
       <Box Anchor="C,T" Size="300,32" Offset="0,0" Color="0.0.0.128">
         <Stack Anchor="L,T" Size="971,32" Offset="0,0" Padding="0" StackGrowth="Right">
           <Box Anchor="L,T" Size="300,24" Offset="0,0" Color="0.0.0.128">
-            <Label ID="LekmodScoreHeader" Anchor="c,C" Offset="0,0" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_VP_SCORE"/>
+            <Label ID="ScoreHeader" Anchor="c,C" Offset="0,0" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_VP_SCORE"/>
           </Box>
           <Image Anchor="R,T" Offset="0,0" Texture="VerticalTrim.dds" Size="5.572"/>
           <Box Anchor="C,T" Size="626,24" Offset="0,0" Color="255.255.255.0">

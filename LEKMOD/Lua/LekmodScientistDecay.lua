@@ -4,18 +4,18 @@
 
 local g_LastAmount = {}   -- unit ID -> discover amount at the last check
 
-local function LekmodIsScientist(unit)
+local function IsScientist(unit)
 	return unit ~= nil and unit.GetDiscoverAmount ~= nil and GameInfo.Units[unit:GetUnitType()].BaseBeakersTurnsToCount > 0
 end
 
-local function LekmodCheckScientists(bShow)
+local function CheckScientists(bShow)
 	local player = Players[Game.GetActivePlayer()]
 	if player == nil or not player:IsAlive() then
 		return
 	end
 	local seen = {}
 	for unit in player:Units() do
-		if LekmodIsScientist(unit) then
+		if IsScientist(unit) then
 			local id = unit:GetID()
 			local amount = unit:GetDiscoverAmount()
 			local last = g_LastAmount[id]
@@ -37,8 +37,8 @@ local function LekmodCheckScientists(bShow)
 	end
 end
 
-Events.ActivePlayerTurnStart.Add(function() LekmodCheckScientists(true) end)
-Events.LoadScreenClose.Add(function() LekmodCheckScientists(false) end)
+Events.ActivePlayerTurnStart.Add(function() CheckScientists(true) end)
+Events.LoadScreenClose.Add(function() CheckScientists(false) end)
 -- A Great Scientist born during the turn: note its value so the first drop shows too
 Events.SerialEventUnitCreated.Add(function(playerID, unitID)
 	if playerID ~= Game.GetActivePlayer() then
@@ -46,7 +46,7 @@ Events.SerialEventUnitCreated.Add(function(playerID, unitID)
 	end
 	local player = Players[playerID]
 	local unit = player and player:GetUnitByID(unitID)
-	if LekmodIsScientist(unit) and g_LastAmount[unitID] == nil then
+	if IsScientist(unit) and g_LastAmount[unitID] == nil then
 		g_LastAmount[unitID] = unit:GetDiscoverAmount()
 	end
 end)

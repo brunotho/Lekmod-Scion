@@ -31,26 +31,26 @@ local function LookupOrFallback(key, fallback)
 end
 
 -- LEKMOD (2026-11-28): the version button fits its text, so the Changelog link sits right next to it
-local LEKMOD_CHANGELOG_URL = "http://brunotho.github.io/Lekmod-Scion/index.html";
-function LekmodFitVersionRow()
-	if Controls.LekmodVersionRow == nil then
+local CHANGELOG_URL = "http://brunotho.github.io/Lekmod-Scion/index.html";
+function FitVersionRow()
+	if Controls.VersionRow == nil then
 		return;
 	end
 	Controls.LekmodVersionButton:SetSizeX( Controls.LekmodVersionLabel:GetSizeX() + 10 );
-	Controls.LekmodVersionRow:CalculateSize();
-	Controls.LekmodVersionRow:ReprocessAnchoring();
+	Controls.VersionRow:CalculateSize();
+	Controls.VersionRow:ReprocessAnchoring();
 end
-if Controls.LekmodChangelogLink ~= nil then
-	Controls.LekmodChangelogLink:RegisterCallback( Mouse.eLClick, function()
-		LekmodVersion.OpenDownload( LEKMOD_CHANGELOG_URL );
+if Controls.ChangelogLink ~= nil then
+	Controls.ChangelogLink:RegisterCallback( Mouse.eLClick, function()
+		LekmodVersion.OpenDownload( CHANGELOG_URL );
 	end );
 end
 
 local function ApplyLekmodVersionInfo(info)
-	LekmodApplyVersionInfoText(info);
-	LekmodFitVersionRow();
+	ApplyVersionInfoText(info);
+	FitVersionRow();
 end
-function LekmodApplyVersionInfoText(info)
+function ApplyVersionInfoText(info)
 	if Controls.LekmodVersionLabel == nil then
 		return;
 	end
@@ -162,7 +162,7 @@ local function UpdateLekmodVersionLabel()
 	if Controls.LekmodVersionLabel:GetText() == "TXT_KEY_LEKMOD_MENU_VERSION_CHECKING" then
 		Controls.LekmodVersionLabel:SetText("Running Scion " .. localVersion .. " - Checking for updates...");
 	end
-	LekmodFitVersionRow();
+	FitVersionRow();
 
 	g_LekmodVersionCheckActive = true;
 
@@ -185,36 +185,36 @@ UpdateLekmodVersionLabel();
 
 
 -- LEKMOD (2026-11-27): Lekmap Scion ships in the mod's Maps folder. The DLL copies it into Assets\Maps\Lekmap Scion
--- when it loads (LEKMOD_BUNDLED_MAPS), after the game has already listed the map scripts, so a copy that changed
+-- when it loads (BUNDLED_MAPS), after the game has already listed the map scripts, so a copy that changed
 -- files (first install, update) only shows in the lobby after a restart. Asked once per main menu load.
 -- Since 2026-11-29 (user) only when the lobby list is out of date: a new map file, a changed GetMapScriptInfo block
 -- (name, options) or a removed listed map. Map code is read fresh from disk at map generation, so other changes need no restart.
-local g_LekmodMapsNoticeShown = false;
+local g_MapsNoticeShown = false;
 
 -- LEKMOD (2026-11-27): tile recommendations are off by default. They use the base game's option (Options > Game >
 -- "No tile recommendations"); this ticks it once per player. Who had them on in the old Lek Options switch keeps them on.
-function LekmodTileRecommendationsDefault()
+function TileRecommendationsDefault()
 	local opts = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-	if opts == nil or opts.GetValue( "LEK_TileRecsDefaultDone" ) == 1 then
+	if opts == nil or opts.GetValue( "TileRecsDefaultDone" ) == 1 then
 		return;
 	end
-	opts.SetValue( "LEK_TileRecsDefaultDone", 1 );
+	opts.SetValue( "TileRecsDefaultDone", 1 );
 	local bShow = opts.GetValue( "LEK_ShowTileRecommendations" ) == 1;
 	if OptionsManager.IsNoTileRecommendations() == bShow then
 		OptionsManager.SetNoTileRecommendations_Cached( not bShow );
 		OptionsManager.CommitGameOptions();
 	end
 end
-LekmodTileRecommendationsDefault();
-function LekmodShowMapsNotice()
-	if g_LekmodMapsNoticeShown then
+TileRecommendationsDefault();
+function ShowMapsNotice()
+	if g_MapsNoticeShown then
 		return;
 	end
-	g_LekmodMapsNoticeShown = true;
+	g_MapsNoticeShown = true;
 	-- (2026-11-27, user: only say something when something is wrong) the state as the game sees it:
 	--  * the map list has no Lekmap Scion in Assets\Maps\Lekmap Scion (first install: not scanned yet, or copy failed) -> restart
 	--  * the map list has Lekmap Scion in another folder (an old standalone download) -> name it, ask to delete it
-	local row = GameInfo.Defines{ Name = "LEKMOD_MAPS_CHANGED" }();
+	local row = GameInfo.Defines{ Name = "MAPS_CHANGED" }();
 	local iChanged = (row ~= nil and tonumber(row.Value)) or 0;
 	local bListed = false;
 	local oldFolders = {};
@@ -235,11 +235,11 @@ function LekmodShowMapsNotice()
 	-- Only a map that isn't listed (first install) needs the restart; an old folder that is still listed after the DLL
 	-- deleted its files (iChanged > 0) goes away with the restart too.
 	if not bListed or (#oldFolders > 0 and iChanged > 0) then
-		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_UPDATED" ) );
+		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_MAPS_UPDATED" ) );
 	end
-	-- the DLL deletes old copies itself (LekmodRemoveOtherCopies); this only shows when that failed
+	-- the DLL deletes old copies itself (RemoveOtherCopies); this only shows when that failed
 	if #oldFolders > 0 and iChanged == 0 then
-		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAPS_OLD_FOLDER", table.concat( oldFolders, ", " ) ) );
+		table.insert( parts, Locale.ConvertTextKey( "TXT_KEY_MAPS_OLD_FOLDER", table.concat( oldFolders, ", " ) ) );
 	end
 	print( "Lekmap Scion: " .. iChanged .. " map list changes this launch, listed: " .. tostring( bListed ) .. ", old folders: " .. #oldFolders );
 	if #parts > 0 then
@@ -252,9 +252,9 @@ function ShowHideHandler( bIsHide, bIsInit )
         Controls.Civ5Logo:SetTexture( "CivilzationV_Logo.dds" );
 
         UpdateLekmodVersionLabel();
-        LekmodShowMapsNotice();
-        if LekmodUpdateMultiplayerButtons ~= nil then
-            LekmodUpdateMultiplayerButtons();
+        ShowMapsNotice();
+        if UpdateMultiplayerButtons ~= nil then
+            UpdateMultiplayerButtons();
         end
 
         if (not ContextPtr:IsHotLoad()) then
@@ -295,22 +295,22 @@ Controls.MultiplayerButton:RegisterCallback( Mouse.eLClick, MultiplayerClick );
 
 -- LEKMOD (2026-11-28, New Specs 21): New Multiplayer / Load Multiplayer run the multiplayer menu's own New Game /
 -- Load Game buttons (MultiplayerSelect.lua opens itself and starts them, so the screens keep their usual parent).
-function LekmodMainMenuNewMultiplayer()
-	LuaEvents.LekmodMainMenuMultiplayer( "new" );
+function MainMenuNewMultiplayer()
+	LuaEvents.MainMenuMultiplayer( "new" );
 end
-Controls.LekmodMPNewButton:RegisterCallback( Mouse.eLClick, LekmodMainMenuNewMultiplayer );
-function LekmodMainMenuLoadMultiplayer()
-	LuaEvents.LekmodMainMenuMultiplayer( "load" );
+Controls.MPNewButton:RegisterCallback( Mouse.eLClick, MainMenuNewMultiplayer );
+function MainMenuLoadMultiplayer()
+	LuaEvents.MainMenuMultiplayer( "load" );
 end
-Controls.LekmodMPLoadButton:RegisterCallback( Mouse.eLClick, LekmodMainMenuLoadMultiplayer );
-function LekmodUpdateMultiplayerButtons()
+Controls.MPLoadButton:RegisterCallback( Mouse.eLClick, MainMenuLoadMultiplayer );
+function UpdateMultiplayerButtons()
 	local bSteam = Network.IsConnectedToSteam();
-	Controls.LekmodMPNewButton:SetDisabled( not bSteam );
-	Controls.LekmodMPLoadButton:SetDisabled( not bSteam );
+	Controls.MPNewButton:SetDisabled( not bSteam );
+	Controls.MPLoadButton:SetDisabled( not bSteam );
 	-- no hover text like the other main menu buttons (user, 2026-11-28), except why they are disabled
 	local strTip = bSteam and "" or Locale.ConvertTextKey( "TXT_KEY_STEAM_CONNECTED_NO" );
-	Controls.LekmodMPNewButton:SetToolTipString( strTip );
-	Controls.LekmodMPLoadButton:SetToolTipString( strTip );
+	Controls.MPNewButton:SetToolTipString( strTip );
+	Controls.MPLoadButton:SetToolTipString( strTip );
 end
 
 

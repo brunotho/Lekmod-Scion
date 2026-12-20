@@ -87,7 +87,7 @@
 							<Stack Anchor="L,T" Offset="0,0" Size="128,0" StackGrowth="Bottom" Padding="0" Hidden="0" ID="UsPocketVoteStack"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_ALLOW_EMBASSY" ID="UsPocketAllowEmbassy"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="UsPocketOpenBorders"/>
-							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_INDEFINITE" ID="UsPocketOpenBordersIndef"/>
+							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS_INDEFINITE" ID="UsPocketOpenBordersIndef"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="UsPocketDefensivePact"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_RESCH_AGREEMENT" ID="UsPocketResearchAgreement"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_TRADE_AGREEMENT" ID="UsPocketTradeAgreement" Hidden="1"/>
@@ -131,7 +131,7 @@
 							<Stack Anchor="L,T" Offset="0,0" Size="128,0" StackGrowth="Bottom" Padding="0" Hidden="0" ID="ThemPocketVoteStack"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_ALLOW_EMBASSY" ID="ThemPocketAllowEmbassy"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="ThemPocketOpenBorders"/>
-							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_INDEFINITE" ID="ThemPocketOpenBordersIndef"/>
+							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS_INDEFINITE" ID="ThemPocketOpenBordersIndef"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="ThemPocketDefensivePact"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_RESCH_AGREEMENT" ID="ThemPocketResearchAgreement"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_TRADE_AGREEMENT" ID="ThemPocketTradeAgreement" Hidden="1"/>
@@ -185,7 +185,7 @@
 							</Stack>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_ALLOW_EMBASSY" ID="UsTableAllowEmbassy"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="UsTableOpenBorders"/>
-							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_INDEFINITE" ID="UsTableOpenBordersIndef"/>
+							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS_INDEFINITE" ID="UsTableOpenBordersIndef"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="UsTableDefensivePact"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="Research agreement" ID="UsTableResearchAgreement"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_TRADE_AGREEMENT" ID="UsTableTradeAgreement"/>
@@ -241,7 +241,7 @@
 							</Stack>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_ALLOW_EMBASSY" ID="ThemTableAllowEmbassy"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS" ID="ThemTableOpenBorders"/>
-							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_INDEFINITE" ID="ThemTableOpenBordersIndef"/>
+							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_OPEN_BORDERS_INDEFINITE" ID="ThemTableOpenBordersIndef"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_DEF_PACT" ID="ThemTableDefensivePact"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="Research agreement" ID="ThemTableResearchAgreement"/>
 							<Button Style="TradeItemButton" Anchor="L,C" String="TXT_KEY_DIPLO_TRADE_AGREEMENT" ID="ThemTableTradeAgreement"/>

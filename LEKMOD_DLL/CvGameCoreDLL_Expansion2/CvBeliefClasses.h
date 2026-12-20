@@ -93,45 +93,45 @@ public:
 	int GetOtherReligionPressureErosion() const;
 	int GetSpyPressure() const;
 	int GetInquisitorPressureRetention() const;
-#ifdef LEKMOD_BELIEF_IMPROVEMENT_NEEDS_RESOURCE
-	bool IsImprovementYieldNeedsResource() const { return m_bLekmodImprovementYieldNeedsResource; }
+#ifdef BELIEF_IMPROVEMENT_NEEDS_RESOURCE
+	bool IsImprovementYieldNeedsResource() const { return m_bImprovementYieldNeedsResource; }
 #endif
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 	// a = first key, b = second key, c = yield/unit class, d = amount (see the loader in CacheResults)
 	struct LekmodRow { int a; int b; int c; int d; int e; };
-	const std::vector<LekmodRow>& GetLekmodBuildingFreeUnits() const { return m_aLekmodBuildingFreeUnits; }		// BuildingClass, UnitClass, -, Count
-	const std::vector<LekmodRow>& GetLekmodFlatOpenTerrainYields() const { return m_aLekmodFlatOpenTerrainYields; }	// Terrain, Yield, -, Yield
-	const std::vector<LekmodRow>& GetLekmodImprovementBuildingYields() const { return m_aLekmodImprovementBuildingYields; }	// Improvement, BuildingClass, Yield, Yield
-	const std::vector<LekmodRow>& GetLekmodCityConditionYields() const { return m_aLekmodCityConditionYields; }
-	const std::vector<LekmodRow>& GetLekmodCityFeatureAdjacentYields() const { return m_aLekmodCityFeatureAdjacentYields; }	// Resource, Feature, Yield, Yield, adjacent Feature (tile next to a city and to that feature)	// Condition (0 no fresh water, 1 next to a mountain), Yield, -, Yield
+	const std::vector<LekmodRow>& GetBuildingFreeUnits() const { return m_aBuildingFreeUnits; }		// BuildingClass, UnitClass, -, Count
+	const std::vector<LekmodRow>& GetFlatOpenTerrainYields() const { return m_aFlatOpenTerrainYields; }	// Terrain, Yield, -, Yield
+	const std::vector<LekmodRow>& GetImprovementBuildingYields() const { return m_aImprovementBuildingYields; }	// Improvement, BuildingClass, Yield, Yield
+	const std::vector<LekmodRow>& GetCityConditionYields() const { return m_aCityConditionYields; }
+	const std::vector<LekmodRow>& GetCityFeatureAdjacentYields() const { return m_aCityFeatureAdjacentYields; }	// Resource, Feature, Yield, Yield, adjacent Feature (tile next to a city and to that feature)	// Condition (0 no fresh water, 1 next to a mountain), Yield, -, Yield
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	int GetNewUnitPromotion() const { return m_iLekmodNewUnitPromotion; }
-	bool IsNewUnitPromotionAllLand() const { return m_bLekmodNewUnitPromotionAllLand; }
-	int GetCampClearCapitalPopulation() const { return m_iLekmodCampClearCapitalPopulation; }
-	int GetCampClearFaith() const { return m_iLekmodCampClearFaith; }
-	int GetFoundFreeUnitClass() const { return m_iLekmodFoundFreeUnitClass; }
-	int GetStarvationFaith() const { return m_iLekmodStarvationFaith; }
-	int GetStarvationCapitalPlots() const { return m_iLekmodStarvationCapitalPlots; }
-	int GetFirstGrowthBuildingClass() const { return m_iLekmodFirstGrowthBuildingClass; }
-	int GetFirstGrowthFaith() const { return m_iLekmodFirstGrowthFaith; }
-	int GetWLTKDAtPopulation() const { return m_iLekmodWLTKDAtPopulation; }
-	bool IsNoProphetSpawn() const { return m_bLekmodNoProphetSpawn; }
-	int GetExtraSpyEra() const { return m_iLekmodExtraSpyEra; }
-	bool IsInvisibleMissionaries() const { return m_bLekmodInvisibleMissionaries; }
-	int GetYieldPerMinorityCity(int i) const { return (i >= 0 && i < NUM_YIELD_TYPES) ? m_aiLekmodYieldPerMinorityCity[i] : 0; }
-	int GetFreeBuildingClassInCapital() const { return m_iLekmodFreeBuildingClassInCapital; }
-	int GetOnAdoptCulture() const { return m_iLekmodOnAdoptCulture; }
-	int GetLeagueVotes() const { return m_iLekmodLeagueVotes; } // World Congress Delegates for the religion's founder (Mandate of God)
-	int GetOnAdoptGold() const { return m_iLekmodOnAdoptGold; }
-	int GetOnAdoptCityPlots() const { return m_iLekmodOnAdoptCityPlots; }
-	const std::vector<int>& GetFaithPurchaseUnitClasses() const { return m_aiLekmodFaithPurchaseUnitClasses; }
-	int GetCapitalYieldPerExpand(int i) const { return (i >= 0 && i < NUM_YIELD_TYPES) ? m_aiLekmodCapitalYieldPerExpand[i] : 0; }
-	int GetCoastalCapitalYieldPerInlandCity(int i) const { return (i >= 0 && i < NUM_YIELD_TYPES) ? m_aiLekmodCoastalCapitalYieldPerInlandCity[i] : 0; }
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	int GetNewUnitPromotion() const { return m_iNewUnitPromotion; }
+	bool IsNewUnitPromotionAllLand() const { return m_bNewUnitPromotionAllLand; }
+	int GetCampClearCapitalPopulation() const { return m_iCampClearCapitalPopulation; }
+	int GetCampClearFaith() const { return m_iCampClearFaith; }
+	int GetFoundFreeUnitClass() const { return m_iFoundFreeUnitClass; }
+	int GetStarvationFaith() const { return m_iStarvationFaith; }
+	int GetStarvationCapitalPlots() const { return m_iStarvationCapitalPlots; }
+	int GetFirstGrowthBuildingClass() const { return m_iFirstGrowthBuildingClass; }
+	int GetFirstGrowthFaith() const { return m_iFirstGrowthFaith; }
+	int GetWLTKDAtPopulation() const { return m_iWLTKDAtPopulation; }
+	bool IsNoProphetSpawn() const { return m_bNoProphetSpawn; }
+	int GetExtraSpyEra() const { return m_iExtraSpyEra; }
+	bool IsInvisibleMissionaries() const { return m_bInvisibleMissionaries; }
+	int GetYieldPerMinorityCity(int i) const { return (i >= 0 && i < NUM_YIELD_TYPES) ? m_aiYieldPerMinorityCity[i] : 0; }
+	int GetFreeBuildingClassInCapital() const { return m_iFreeBuildingClassInCapital; }
+	int GetOnAdoptCulture() const { return m_iOnAdoptCulture; }
+	int GetLeagueVotes() const { return m_iLeagueVotes; } // World Congress Delegates for the religion's founder (Mandate of God)
+	int GetOnAdoptGold() const { return m_iOnAdoptGold; }
+	int GetOnAdoptCityPlots() const { return m_iOnAdoptCityPlots; }
+	const std::vector<int>& GetFaithPurchaseUnitClasses() const { return m_aiFaithPurchaseUnitClasses; }
+	int GetCapitalYieldPerExpand(int i) const { return (i >= 0 && i < NUM_YIELD_TYPES) ? m_aiCapitalYieldPerExpand[i] : 0; }
+	int GetCoastalCapitalYieldPerInlandCity(int i) const { return (i >= 0 && i < NUM_YIELD_TYPES) ? m_aiCoastalCapitalYieldPerInlandCity[i] : 0; }
 #endif
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
-	bool IsMissionaryProphetSpread() const { return m_bLekmodMissionaryProphetSpread; }
-	int GetMissionaryExtraMoves() const { return m_iLekmodMissionaryExtraMoves; }
+#ifdef JUST_WAR_MISSIONARIES
+	bool IsMissionaryProphetSpread() const { return m_bMissionaryProphetSpread; }
+	int GetMissionaryExtraMoves() const { return m_iMissionaryExtraMoves; }
 #endif
 	int GetFaithBuildingTourism() const;
 #ifdef NQ_FREE_SETTLERS_FROM_BELIEF
@@ -347,43 +347,43 @@ protected:
 	int* m_piMaxYieldModifierPerFollower;
 	bool* m_pbFaithPurchaseUnitEraEnabled;
     bool* m_pbBuildingClassEnabled;
-#ifdef LEKMOD_BELIEF_IMPROVEMENT_NEEDS_RESOURCE
-	bool m_bLekmodImprovementYieldNeedsResource;
+#ifdef BELIEF_IMPROVEMENT_NEEDS_RESOURCE
+	bool m_bImprovementYieldNeedsResource;
 #endif
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
-	std::vector<LekmodRow> m_aLekmodBuildingFreeUnits;
-	std::vector<LekmodRow> m_aLekmodFlatOpenTerrainYields;
-	std::vector<LekmodRow> m_aLekmodImprovementBuildingYields;
-	std::vector<LekmodRow> m_aLekmodCityConditionYields;
-	std::vector<LekmodRow> m_aLekmodCityFeatureAdjacentYields;
+#ifdef BELIEF_EXTRA_TABLES
+	std::vector<LekmodRow> m_aBuildingFreeUnits;
+	std::vector<LekmodRow> m_aFlatOpenTerrainYields;
+	std::vector<LekmodRow> m_aImprovementBuildingYields;
+	std::vector<LekmodRow> m_aCityConditionYields;
+	std::vector<LekmodRow> m_aCityFeatureAdjacentYields;
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	int m_iLekmodNewUnitPromotion;
-	bool m_bLekmodNewUnitPromotionAllLand;
-	int m_iLekmodCampClearCapitalPopulation;
-	int m_iLekmodCampClearFaith;
-	int m_iLekmodFoundFreeUnitClass;
-	int m_iLekmodStarvationFaith;
-	int m_iLekmodStarvationCapitalPlots;
-	int m_iLekmodFirstGrowthBuildingClass;
-	int m_iLekmodFirstGrowthFaith;
-	int m_iLekmodWLTKDAtPopulation;
-	bool m_bLekmodNoProphetSpawn;
-	int m_iLekmodExtraSpyEra;
-	bool m_bLekmodInvisibleMissionaries;
-	int m_aiLekmodYieldPerMinorityCity[NUM_YIELD_TYPES];
-	int m_iLekmodFreeBuildingClassInCapital;
-	int m_iLekmodOnAdoptCulture;
-	int m_iLekmodLeagueVotes;
-	int m_iLekmodOnAdoptGold;
-	int m_iLekmodOnAdoptCityPlots;
-	std::vector<int> m_aiLekmodFaithPurchaseUnitClasses;
-	int m_aiLekmodCapitalYieldPerExpand[NUM_YIELD_TYPES];
-	int m_aiLekmodCoastalCapitalYieldPerInlandCity[NUM_YIELD_TYPES];
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	int m_iNewUnitPromotion;
+	bool m_bNewUnitPromotionAllLand;
+	int m_iCampClearCapitalPopulation;
+	int m_iCampClearFaith;
+	int m_iFoundFreeUnitClass;
+	int m_iStarvationFaith;
+	int m_iStarvationCapitalPlots;
+	int m_iFirstGrowthBuildingClass;
+	int m_iFirstGrowthFaith;
+	int m_iWLTKDAtPopulation;
+	bool m_bNoProphetSpawn;
+	int m_iExtraSpyEra;
+	bool m_bInvisibleMissionaries;
+	int m_aiYieldPerMinorityCity[NUM_YIELD_TYPES];
+	int m_iFreeBuildingClassInCapital;
+	int m_iOnAdoptCulture;
+	int m_iLeagueVotes;
+	int m_iOnAdoptGold;
+	int m_iOnAdoptCityPlots;
+	std::vector<int> m_aiFaithPurchaseUnitClasses;
+	int m_aiCapitalYieldPerExpand[NUM_YIELD_TYPES];
+	int m_aiCoastalCapitalYieldPerInlandCity[NUM_YIELD_TYPES];
 #endif
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
-	bool m_bLekmodMissionaryProphetSpread;
-	int m_iLekmodMissionaryExtraMoves;
+#ifdef JUST_WAR_MISSIONARIES
+	bool m_bMissionaryProphetSpread;
+	int m_iMissionaryExtraMoves;
 #endif
 
 private:

@@ -1,12 +1,12 @@
 -------------------------------------------------
 -- LEKMOD (2026-10-28): announcement banner at the top of the screen.
 -- Big announcements also show as a banner for a few seconds (one after the other, fading in and out):
---   special City-State announcements (the DLL marks them with iExtraGameData LEKMOD_ANNOUNCEMENT_BANNER_MARKER),
+--   special City-State announcements (the DLL marks them with iExtraGameData ANNOUNCEMENT_BANNER_MARKER),
 --   a world wonder another civilization completed, and declarations of war.
 -- The notification itself stays in the notification panel as usual. Click the banner to close it early.
 -- Only the local player's own notifications; nothing is sent over the network.
 -------------------------------------------------
-local BANNER_MARKER = 4242 -- LEKMOD_ANNOUNCEMENT_BANNER_MARKER (_Defines.h)
+local BANNER_MARKER = 4242 -- ANNOUNCEMENT_BANNER_MARKER (_Defines.h)
 local SHOW_SECONDS = 5.0
 local FADE_SECONDS = 0.6
 

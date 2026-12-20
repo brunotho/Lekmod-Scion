@@ -40,7 +40,7 @@ Scope: Pangaea / global-six play with resource_setting == 5 (current default pat
 ----------------------------------------------------
 - [ ] Balance majors: still **6 horse majors + 6 iron majors** from the existing balance pass (same player/region logic).
 - [ ] Extra majors: **per-type** extra majors (non–`strat_balance_region`) within **0–4** for **~90%** of rolled maps; **hard clamp** per map acceptable.
-- [ ] Total horse+iron nodes: **~15%** lower than baseline aggregate from `LEK_STRAT_TOTAL` (or agreed benchmark batch).
+- [ ] Total horse+iron nodes: **~15%** lower than baseline aggregate from `STRAT_TOTAL` (or agreed benchmark batch).
 - [ ] Mix: small share of horse+iron **not lower** than baseline after that cut (target: **slightly higher** share for small).
 - [ ] **Zero** small iron on hills in final maps (audit or spot-check).
-- [ ] Logs: `LEK_STRAT_TOTAL` / `LEK_STRAT_PHASE` remain usable for regression batches.
+- [ ] Logs: `STRAT_TOTAL` / `STRAT_PHASE` remain usable for regression batches.

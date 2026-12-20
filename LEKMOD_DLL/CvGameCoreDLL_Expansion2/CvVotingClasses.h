@@ -19,34 +19,34 @@ class CvLeague;
 
 
 // Helper namespace
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 // Integer columns of the new World Congress proposals (Resolutions.Lekmod*), read at runtime from the resolution info
-enum LekmodResolutionColumn
+enum ResolutionColumn
 {
-	LRC_DURATION,					// LekmodDurationTurns: repealed automatically after N turns
-	LRC_SPACESHIP_COST,				// LekmodSpaceshipCostModifier: % cost of spaceship parts
-	LRC_ATTACK,						// LekmodAttackModifier: % attack for everyone (not with Clausewitz's Legacy)
-	LRC_DEVELOPMENT_FUND,			// LekmodDevelopmentFund: one-shot policies and techs
+	LRC_DURATION,					// DurationTurns: repealed automatically after N turns
+	LRC_SPACESHIP_COST,				// SpaceshipCostModifier: % cost of spaceship parts
+	LRC_ATTACK,						// AttackModifier: % attack for everyone (not with Clausewitz's Legacy)
+	LRC_DEVELOPMENT_FUND,			// DevelopmentFund: one-shot policies and techs
 	LRC_BREAKDOWN,					// LekmodBreakdown: total war, no more sessions
-	LRC_CAPTURED_CAPITAL_VOTES,		// LekmodCapturedCapitalVotes: votes per held original capital of another civ
-	LRC_LUXURY_HAPPINESS,			// LekmodLuxuryHappinessPercent: % Happiness from luxuries
+	LRC_CAPTURED_CAPITAL_VOTES,		// CapturedCapitalVotes: votes per held original capital of another civ
+	LRC_LUXURY_HAPPINESS,			// LuxuryHappinessPercent: % Happiness from luxuries
 	LRC_BLACKOUT,					// LekmodBlackout: no Demographics
-	LRC_ROTATION,					// LekmodRotatingPresidency: no host votes, host and second proposer by a fixed rotation
-	LRC_EXPERIENCE,					// LekmodExperienceModifier: % XP (not air)
-	LRC_AIR_EXPERIENCE,				// LekmodAirExperienceModifier: % XP for air units
-	LRC_TARGET_VOTES,				// LekmodTargetVotes: votes of the chosen civ
-	LRC_TARGET_COMBAT,				// LekmodTargetCombatModifier: % combat strength of the chosen civ
-	LRC_TARGET_NO_TRADE,			// LekmodTargetNoTrade: nobody can trade with the chosen civ
-	LRC_FIRST_TECH_GOLD,			// LekmodFirstTechGoldPercent: first civ with a tech gets % of its cost in Gold
-	LRC_TECH_DISCOUNT_PER_CIV,		// LekmodTechDiscountPerCiv: research x (100 + N x value)% for techs N other civs know
-	LRC_CLIMATE,					// LekmodClimateReparations: one-shot Gold loss per Factory
-	LRC_HAPPINESS_PER_FACTORY,		// LekmodHappinessPerFactory
+	LRC_ROTATION,					// RotatingPresidency: no host votes, host and second proposer by a fixed rotation
+	LRC_EXPERIENCE,					// ExperienceModifier: % XP (not air)
+	LRC_AIR_EXPERIENCE,				// AirExperienceModifier: % XP for air units
+	LRC_TARGET_VOTES,				// TargetVotes: votes of the chosen civ
+	LRC_TARGET_COMBAT,				// TargetCombatModifier: % combat strength of the chosen civ
+	LRC_TARGET_NO_TRADE,			// TargetNoTrade: nobody can trade with the chosen civ
+	LRC_FIRST_TECH_GOLD,			// FirstTechGoldPercent: first civ with a tech gets % of its cost in Gold
+	LRC_TECH_DISCOUNT_PER_CIV,		// TechDiscountPerCiv: research x (100 + N x value)% for techs N other civs know
+	LRC_CLIMATE,					// ClimateReparations: one-shot Gold loss per Factory
+	LRC_HAPPINESS_PER_FACTORY,		// HappinessPerFactory
 	LRC_TRANSPARENCY,				// LekmodTransparency: other civs' cities revealed (radius 2)
 	LRC_TOURISM,					// LekmodTourismModifier: % Tourism everywhere
-	LRC_CHARTER,					// LekmodCivilLiberties: ideology unhappiness from other ideologies' influence returns (weaker formula)
-	LRC_NUKE_COST,					// LekmodNukeCostModifier: % cost of nuclear weapons (Non-Proliferation; also for purchases)
-	LRC_STEAL_SLOWER,				// LekmodStealSlower: spies everywhere take % longer per steal (Diplomatic Transparency)
-	NUM_LEKMOD_RESOLUTION_COLUMNS
+	LRC_CHARTER,					// CivilLiberties: ideology unhappiness from other ideologies' influence returns (weaker formula)
+	LRC_NUKE_COST,					// NukeCostModifier: % cost of nuclear weapons (Non-Proliferation; also for purchases)
+	LRC_STEAL_SLOWER,				// StealSlower: spies everywhere take % longer per steal (Diplomatic Transparency)
+	NUM_RESOLUTION_COLUMNS
 };
 #endif
 
@@ -525,8 +525,8 @@ public:
 
 		bool bEverBeenHost;
 		bool bAlwaysBeenHost;
-#ifdef LEKMOD_CONGRESS_CYCLE
-		int iLekmodPassedProposals; // proposals by this member that passed: +1 vote each
+#ifdef CONGRESS_CYCLE
+		int iPassedProposals; // proposals by this member that passed: +1 vote each
 #endif
 	};
 	typedef FStaticVector<Member, MAX_CIV_PLAYERS, false, c_eCiv5GameplayDLL> MemberList;
@@ -729,38 +729,38 @@ public:
 	LeagueSpecialSessionTypes m_eCurrentSpecialSession;
 	EnactProposalList m_vEnactProposalsOnHold;
 	RepealProposalList m_vRepealProposalsOnHold;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	int m_iLekmodVoteTurn;
-	int m_iLekmodLeaderVoteTurn;
-	int m_iLekmodPrivilegeTurn;
-	bool m_bLekmodHostSession;
-#ifdef LEKMOD_SPY_WONDERS
-	int m_iLekmodExtraLeaderVoteTurn; // extra World Leader vote (Extraordinary Session), -1 = none (saved)
-	void LekmodScheduleExtraLeaderVote();
-	int LekmodGetExtraLeaderVoteTurn() const { return m_iLekmodExtraLeaderVoteTurn; }
+#ifdef CONGRESS_CYCLE
+	int m_iVoteTurn;
+	int m_iLeaderVoteTurn;
+	int m_iPrivilegeTurn;
+	bool m_bHostSession;
+#ifdef SPY_WONDERS
+	int m_iExtraLeaderVoteTurn; // extra World Leader vote (Extraordinary Session), -1 = none (saved)
+	void ScheduleExtraLeaderVote();
+	int GetExtraLeaderVoteTurn() const { return m_iExtraLeaderVoteTurn; }
 #endif
 
 	void LekmodDoTurnLate();
-	void LekmodStartProposals(int iTurn, bool bCallForProposals);
-	void LekmodCallForProposals();
-	void LekmodAutoPropose(PlayerTypes ePlayer);
-	void LekmodStartHostSession();
-	void LekmodDoWorldLeaderVote();
-	void LekmodResolveWorldLeaderVote();
-	int LekmodGetSessionInterval() const;
-	void LekmodPickFounderHost(const std::vector<PlayerTypes>& vCandidates);
-	Member* LekmodPickSecondProposer();
-	void LekmodRemoveActiveResolution(int iResolutionID);
-	void LekmodRevealCities();
-	std::vector<int> m_aiLekmodTransparencyVision; // plot index x MAX_TEAMS + team with Transparency vision (saved)
-	std::vector<int> m_aiLekmodLastLeaderVote; // last World Leader vote: turn, Delegates needed, resolved, then player / Delegates pairs (saved)
+	void StartProposals(int iTurn, bool bCallForProposals);
+	void CallForProposals();
+	void AutoPropose(PlayerTypes ePlayer);
+	void StartHostSession();
+	void DoWorldLeaderVote();
+	void ResolveWorldLeaderVote();
+	int GetSessionInterval() const;
+	void PickFounderHost(const std::vector<PlayerTypes>& vCandidates);
+	Member* PickSecondProposer();
+	void RemoveActiveResolution(int iResolutionID);
+	void RevealCities();
+	std::vector<int> m_aiTransparencyVision; // plot index x MAX_TEAMS + team with Transparency vision (saved)
+	std::vector<int> m_aiLastLeaderVote; // last World Leader vote: turn, Delegates needed, resolved, then player / Delegates pairs (saved)
 public:
-	const std::vector<int>& LekmodGetLastLeaderVote() const { return m_aiLekmodLastLeaderVote; }
-	void LekmodDoEnactOneShot(CvEnactProposal* pProposal);
-	void LekmodDoExpiry();
-	void LekmodPickRotationHost();
-	PlayerTypes LekmodGetRotationSecond() const;
-	std::vector<int> m_aiLekmodRotation; // Rotating Presidency: next session index, second proposer, then the player order (saved)
+	const std::vector<int>& GetLastLeaderVote() const { return m_aiLastLeaderVote; }
+	void DoEnactOneShot(CvEnactProposal* pProposal);
+	void DoExpiry();
+	void PickRotationHost();
+	PlayerTypes GetRotationSecond() const;
+	std::vector<int> m_aiRotation; // Rotating Presidency: next session index, second proposer, then the player order (saved)
 #endif
 
 private:
@@ -836,13 +836,13 @@ public:
 
 	// Called each player turn
 	void DoPlayerTurn(CvPlayer& kPlayer);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Called once the new turn's players are processed (session results, world leader votes)
 	void DoTurnLate();
-	int GetLekmodNukeProductionModifier();
-	int LekmodSumActive(int eColumn, PlayerTypes eTarget = NO_PLAYER);
+	int GetNukeProductionModifier();
+	int SumActive(int eColumn, PlayerTypes eTarget = NO_PLAYER);
 	int LekmodBuildingProductionModifier(BuildingClassTypes eClass);
-	bool m_bLekmodInTransition; // true while DoTurn runs (before the game turn is incremented); not saved
+	bool m_bInTransition; // true while DoTurn runs (before the game turn is incremented); not saved
 #endif
 
 	void FoundLeague(PlayerTypes eFounder = NO_PLAYER);
@@ -1426,15 +1426,15 @@ public:
 	int GetLeadersVoteBonusOnFail() const;
 	bool IsDiplomaticVictory() const;
 	bool IsChangeLeagueHost() const;
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	int GetLekmodInt(int eColumn) const;
-	EraTypes GetLekmodAllPlayersEra() const;
-	EraTypes GetLekmodAllHumansEra() const;
-	ResolutionTypes GetLekmodRepealsResolution() const;
+	EraTypes GetAllPlayersEra() const;
+	EraTypes GetAllHumansEra() const;
+	ResolutionTypes GetRepealsResolution() const;
 	int GetLekmodBuildingClassProductionModifier(BuildingClassTypes eClass) const;
-	EraTypes GetLekmodMinCongressEra() const;
+	EraTypes GetMinCongressEra() const;
 	bool IsLekmodDisabled() const;
-	int GetLekmodNukeProductionModifier() const;
+	int GetNukeProductionModifier() const;
 #endif
 	int GetOneTimeGold() const;
 	int GetOneTimeGoldPercent() const;
@@ -1470,15 +1470,15 @@ protected:
 	int m_iQuorumPercent;
 	int m_iLeadersVoteBonusOnFail;
 	bool m_bDiplomaticVictory;
-#ifdef LEKMOD_CONGRESS_CYCLE
-	EraTypes m_eLekmodMinCongressEra;
-	int m_aiLekmodInts[NUM_LEKMOD_RESOLUTION_COLUMNS];
-	EraTypes m_eLekmodAllPlayersEra;
-	EraTypes m_eLekmodAllHumansEra;
-	ResolutionTypes m_eLekmodRepealsResolution;
-	std::vector<int> m_aiLekmodBuildingClassProductionModifiers;
+#ifdef CONGRESS_CYCLE
+	EraTypes m_eMinCongressEra;
+	int m_aiInts[NUM_RESOLUTION_COLUMNS];
+	EraTypes m_eAllPlayersEra;
+	EraTypes m_eAllHumansEra;
+	ResolutionTypes m_eRepealsResolution;
+	std::vector<int> m_aiBuildingClassProductionModifiers;
 	bool m_bLekmodDisabled;
-	int m_iLekmodNukeProductionModifier;
+	int m_iNukeProductionModifier;
 #endif
 	bool m_bChangeLeagueHost;
 	int m_iOneTimeGold;

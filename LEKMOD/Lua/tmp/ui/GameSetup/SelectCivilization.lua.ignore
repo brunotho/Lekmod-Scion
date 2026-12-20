@@ -146,16 +146,16 @@ function AddCivilizationEntry(traitsQuery, populateUniqueBonuses, civ, leaderTyp
 	-- the ability text ends 8 px before the leftmost one (row width 902, text starts at 116, base wrap width 565)
 	populateUniqueBonuses( controlTable, civ.Type, true );	-- LEKMOD: full tooltips on the unique item icons (user, 2026-11-29)
 	-- hidden slots take no room once the stack is recalculated, so the icons stay at the right edge
-	if controlTable.LekmodUniqueStack ~= nil then
-		controlTable.LekmodUniqueStack:CalculateSize();
-		controlTable.LekmodUniqueStack:ReprocessAnchoring();
+	if controlTable.UniqueStack ~= nil then
+		controlTable.UniqueStack:CalculateSize();
+		controlTable.UniqueStack:ReprocessAnchoring();
 	end
 	-- LEKMOD: the row shows only the leader, the civ and the icons (2026-10-17, user); the ability's name,
 	-- its text and the start bias are in the row's tooltip
 	for row in traitsQuery(leaderType) do
 		local strFull = Locale.ConvertTextKey( row.Description );
 		-- the ability's name (light blue, own line) above its text
-		controlTable.Button:SetToolTipString( "[COLOR_CYAN]" .. Locale.ConvertTextKey( row.ShortDescription ) .. "[ENDCOLOR][NEWLINE]" .. strFull .. LekmodStartBiasText( civ.Type ) );
+		controlTable.Button:SetToolTipString( "[COLOR_CYAN]" .. Locale.ConvertTextKey( row.ShortDescription ) .. "[ENDCOLOR][NEWLINE]" .. strFull .. StartBiasText( civ.Type ) );
 		shortDescription = row.ShortDescription;
 	end
 	
@@ -170,28 +170,28 @@ function AddCivilizationEntry(traitsQuery, populateUniqueBonuses, civ, leaderTyp
 end
 
 -- LEKMOD: start biases of a civilization (the data the map script uses), as text for UA tooltips
-function LekmodStartBiasText( civType )
+function StartBiasText( civType )
 	if civType == nil then return ""; end
 	local prefer = {};
 	local avoid = {};
 	for row in GameInfo.Civilization_Start_Along_Ocean{ CivilizationType = civType } do
-		if row.StartAlongOcean then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS_COAST" ) ); end
+		if row.StartAlongOcean then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_BIAS_COAST" ) ); end
 	end
 	for row in GameInfo.Civilization_Start_Along_River{ CivilizationType = civType } do
-		if row.StartAlongRiver then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS_RIVER" ) ); end
+		if row.StartAlongRiver then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_BIAS_RIVER" ) ); end
 	end
 	for row in GameInfo.Civilization_Start_Region_Priority{ CivilizationType = civType } do
-		table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_" .. row.RegionType ) );
+		table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_" .. row.RegionType ) );
 	end
 	for row in GameInfo.Civilization_Start_Region_Avoid{ CivilizationType = civType } do
-		table.insert( avoid, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_" .. row.RegionType ) );
+		table.insert( avoid, Locale.ConvertTextKey( "TXT_KEY_START_" .. row.RegionType ) );
 	end
 	local text = "";
 	if #prefer > 0 then
-		text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS", table.concat( prefer, ", " ) );
+		text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_START_BIAS", table.concat( prefer, ", " ) );
 	end
 	if #avoid > 0 then
-		text = text .. ( #prefer > 0 and "[NEWLINE]" or "[NEWLINE][NEWLINE]" ) .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_AVOID", table.concat( avoid, ", " ) );
+		text = text .. ( #prefer > 0 and "[NEWLINE]" or "[NEWLINE][NEWLINE]" ) .. Locale.ConvertTextKey( "TXT_KEY_START_AVOID", table.concat( avoid, ", " ) );
 	end
 	return text;
 end

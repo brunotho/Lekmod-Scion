@@ -156,7 +156,7 @@ function UpdateDisplay()
 						else
 							strTurns = "--";
 						end
-						strProgress = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_GPLIST_TT", LekmodFormatGPPoints( iRate ), LekmodFormatGPPoints( iProgress ), iThreshold );
+						strProgress = Locale.ConvertTextKey( "TXT_KEY_GPLIST_TT", FormatGPPoints( iRate ), FormatGPPoints( iProgress ), iThreshold );
 
 						sortEntry.turns = iNumTurns;
 						-- ties: the city founded first gets its Great Person first (cities are processed in that order)
@@ -262,7 +262,7 @@ end
 -------------------------------------------------
 --given a city and GP, returns the progress per turn
 -- LEKMOD: great person points with up to two decimals (trailing zeros dropped), as in the city screen
-function LekmodFormatGPPoints( fValue )
+function FormatGPPoints( fValue )
 	-- cut off like the game core (it keeps hundredths and drops the rest), not rounded
 	local s = string.format( "%.2f", math.floor( fValue * 100 + 0.000001 ) / 100 );
 	s = s:gsub( "0+$", "" ):gsub( "%.$", "" );

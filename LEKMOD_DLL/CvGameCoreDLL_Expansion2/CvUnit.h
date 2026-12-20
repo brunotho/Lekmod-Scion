@@ -402,17 +402,17 @@ public:
 	void PerformCultureBomb(int iRadius);
 	void PerformNeutralCultureBomb(int iRadius);
 
-#ifdef LEKMOD_SPECS_2026_10_24
-	bool canLekmodRetire(const CvPlot* pPlot, bool bTestVisible = false) const;
+#ifdef SPECS_2026_10_24
+	bool canRetire(const CvPlot* pPlot, bool bTestVisible = false) const;
 	bool lekmodRetire();
 #endif
 	bool canGoldenAge(const CvPlot* pPlot, bool bTestVisible = false) const;
-#ifdef LEKMOD_SPREAD_ABILITIES
-	bool canLekmodBless(const CvPlot* pPlot, bool bTestVisible = false) const;
+#ifdef SPREAD_ABILITIES
+	bool canBless(const CvPlot* pPlot, bool bTestVisible = false) const;
 	bool lekmodBless();
-	CvUnit* LekmodGetBlessTarget() const;
-	void LekmodUseSpreads(int iSpreads);
-	int GetLekmodHealRateMod() const;
+	CvUnit* GetBlessTarget() const;
+	void UseSpreads(int iSpreads);
+	int GetHealRateMod() const;
 #endif
 	bool goldenAge();
 	int GetGoldenAgeTurns() const;
@@ -718,39 +718,39 @@ public:
 	int unitClassAttackModifier(UnitClassTypes eUnitClass) const;
 	int unitClassDefenseModifier(UnitClassTypes eUnitClass) const;
 	int unitCombatModifier(UnitCombatTypes eUnitCombat) const;
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
-	int GetLekmodUnitCombatAttackDefenseMod(UnitCombatTypes eUnitCombat, bool bAttack) const;
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
+	int GetUnitCombatAttackDefenseMod(UnitCombatTypes eUnitCombat, bool bAttack) const;
 #endif
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef NAVAL_PENALTY_PROMOTIONS
+#ifdef CIV_PROMOTION_EFFECTS
 	bool IsLekmodFightWellDamaged() const;
-	bool IsLekmodNoFortify() const;
-	int GetLekmodStrongerEnemyMod(const CvUnit* pOtherUnit) const;
-	int GetLekmodAdjacentEnemiesMod(int* piNumEnemies = NULL) const;
-	int GetLekmodMovesAfterKill() const;
-	int GetLekmodFarFromCityMod() const;
-	int GetLekmodAuraVsWoundedMod(const CvUnit* pDefender) const;
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
-	int GetLekmodMoveCostMod(const CvPlot* pToPlot) const;
-	int GetLekmodCoastAttackMod(const CvPlot* pTargetPlot) const;
-	bool IsLekmodAlwaysHealFriendly() const;
+	bool IsNoFortify() const;
+	int GetStrongerEnemyMod(const CvUnit* pOtherUnit) const;
+	int GetAdjacentEnemiesMod(int* piNumEnemies = NULL) const;
+	int GetMovesAfterKill() const;
+	int GetFarFromCityMod() const;
+	int GetAuraVsWoundedMod(const CvUnit* pDefender) const;
+#ifdef CIV_PROMOTION_EFFECTS_J
+	int GetMoveCostMod(const CvPlot* pToPlot) const;
+	int GetCoastAttackMod(const CvPlot* pTargetPlot) const;
+	bool IsAlwaysHealFriendly() const;
 #ifdef LEKMOD_PORTUGAL
-	int LekmodGetNauAura(int iKind) const;
+	int GetNauAura(int iKind) const;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	bool IsLekmodExpandedZOC() const;
-	bool IsLekmodCivilianFor(PromotionTypes ePromotion) const;
+#ifdef POST_CHANGES
+	bool IsExpandedZOC() const;
+	bool IsCivilianFor(PromotionTypes ePromotion) const;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-	int GetLekmodFarRangedDamageMod(const CvPlot* pTargetPlot) const;
-	int GetLekmodFriendlyAuraMod() const;
-	void LekmodDoDeathHeal() const;
+#ifdef SPECS_2026_10_24
+	int GetFarRangedDamageMod(const CvPlot* pTargetPlot) const;
+	int GetFriendlyAuraMod() const;
+	void DoDeathHeal() const;
 #endif
-	int GetLekmodAttackFullHPMod(const CvUnit* pDefender) const;
-	void LekmodApplySpawnRandomPromotions();
+	int GetAttackFullHPMod(const CvUnit* pDefender) const;
+	void ApplySpawnRandomPromotions();
 #endif
 #endif
-	int GetLekmodWoundedDamageMod() const;
+	int GetWoundedDamageMod() const;
 	int GetLekmodAdjacentRangedAttackMod() const;
 	bool IsLekmodNoAdjacentRangedAttack() const;
 	bool IsLekmodNoAttackFromCity() const;
@@ -758,7 +758,7 @@ public:
 #ifdef LEKMOD_NUKE_RESISTANCE
 	int GetLekmodNukeDamageFixed() const;
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 	int GetLekmodAttackVsEmbarkedMod() const;
 #endif
 	int domainModifier(DomainTypes eDomain) const;
@@ -936,18 +936,18 @@ public:
 	void ChangeExtraAttackVsFullHPCount(int iChange);
 	bool IsExtraAttackVsFullHPUsed() const;
 	void SetExtraAttackVsFullHPUsed(bool bValue);
-	bool IsLekmodAirportRebased() const { return m_bLekmodAirportRebased; }
-#ifdef LEKMOD_INFLUENCE_COMBAT_BONUS
-	int GetLekmodInfluenceCombatModifier(PlayerTypes eOtherPlayer) const;
+	bool IsAirportRebased() const { return m_bAirportRebased; }
+#ifdef INFLUENCE_COMBAT_BONUS
+	int GetInfluenceCombatModifier(PlayerTypes eOtherPlayer) const;
 #endif
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
+#ifdef JUST_WAR_MISSIONARIES
 	// missionary effects from its religion's beliefs (Just War): 0 = prophet-strength spread, 1 = extra moves
-	int GetLekmodMissionaryBeliefValue(int iWhich) const;
-#ifdef LEKMOD_SPECS_2026_10_23
-	CvCity* LekmodGetJustWarSpreadCity(const CvPlot* pPlot) const;
+	int GetMissionaryBeliefValue(int iWhich) const;
+#ifdef SPECS_2026_10_23
+	CvCity* GetJustWarSpreadCity(const CvPlot* pPlot) const;
 #endif
 #endif
-	void SetLekmodAirportRebased(bool bValue) { m_bLekmodAirportRebased = bValue; }
+	void SetAirportRebased(bool bValue) { m_bAirportRebased = bValue; }
 	void RefundAttack();
 	int GetMovesNearGeneralChange() const;
 	void ChangeMovesNearGeneralChange(int iChange);
@@ -1083,7 +1083,7 @@ public:
 #ifdef LEKMOD_LONGSHIP_ALL_PROMO
 	int GetLandUnitStackMovement() const;
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	int GetReverseGreatGeneralModifier(CvString* pSource = NULL) const;
 #else
 	int GetReverseGreatGeneralModifier() const;
@@ -1191,7 +1191,7 @@ public:
 	void changeDropRange(int iChange);
 
 	bool isOutOfAttacks() const;
-#ifdef LEKMOD_UNIT_ATTACKED_FLAG_ICON
+#ifdef UNIT_ATTACKED_FLAG_ICON
 	int GetNumAttacksMadeThisTurn() const
 	{
 		return m_iAttacksMade;
@@ -1750,7 +1750,7 @@ protected:
 	int m_iHealWhileEmbarkedCount;
 	int m_iExtraAttackVsFullHPCount;
 	bool m_bExtraAttackVsFullHPUsed;
-	bool m_bLekmodAirportRebased;
+	bool m_bAirportRebased;
 	int m_iMovesNearGeneralChange;
 	int m_iCanCrossMountainsCount;
 	int m_iCarpetBombingCount;

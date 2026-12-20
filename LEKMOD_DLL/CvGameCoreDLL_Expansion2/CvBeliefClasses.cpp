@@ -87,32 +87,32 @@ CvBeliefEntry::CvBeliefEntry() :
 	m_iSpyPressure(0),
 	m_iInquisitorPressureRetention(0),
 	m_iFaithBuildingTourism(0),
-#ifdef LEKMOD_BELIEF_IMPROVEMENT_NEEDS_RESOURCE
-	m_bLekmodImprovementYieldNeedsResource(false),
+#ifdef BELIEF_IMPROVEMENT_NEEDS_RESOURCE
+	m_bImprovementYieldNeedsResource(false),
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	m_iLekmodNewUnitPromotion(-1),
-	m_bLekmodNewUnitPromotionAllLand(false),
-	m_iLekmodCampClearCapitalPopulation(0),
-	m_iLekmodCampClearFaith(0),
-	m_iLekmodFoundFreeUnitClass(-1),
-	m_iLekmodStarvationFaith(0),
-	m_iLekmodStarvationCapitalPlots(0),
-	m_iLekmodFirstGrowthBuildingClass(-1),
-	m_iLekmodFirstGrowthFaith(0),
-	m_iLekmodWLTKDAtPopulation(0),
-	m_bLekmodNoProphetSpawn(false),
-	m_iLekmodExtraSpyEra(-1),
-	m_bLekmodInvisibleMissionaries(false),
-	m_iLekmodFreeBuildingClassInCapital(-1),
-	m_iLekmodOnAdoptCulture(0),
-	m_iLekmodLeagueVotes(0),
-	m_iLekmodOnAdoptGold(0),
-	m_iLekmodOnAdoptCityPlots(0),
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	m_iNewUnitPromotion(-1),
+	m_bNewUnitPromotionAllLand(false),
+	m_iCampClearCapitalPopulation(0),
+	m_iCampClearFaith(0),
+	m_iFoundFreeUnitClass(-1),
+	m_iStarvationFaith(0),
+	m_iStarvationCapitalPlots(0),
+	m_iFirstGrowthBuildingClass(-1),
+	m_iFirstGrowthFaith(0),
+	m_iWLTKDAtPopulation(0),
+	m_bNoProphetSpawn(false),
+	m_iExtraSpyEra(-1),
+	m_bInvisibleMissionaries(false),
+	m_iFreeBuildingClassInCapital(-1),
+	m_iOnAdoptCulture(0),
+	m_iLeagueVotes(0),
+	m_iOnAdoptGold(0),
+	m_iOnAdoptCityPlots(0),
 #endif
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
-	m_bLekmodMissionaryProphetSpread(false),
-	m_iLekmodMissionaryExtraMoves(0),
+#ifdef JUST_WAR_MISSIONARIES
+	m_bMissionaryProphetSpread(false),
+	m_iMissionaryExtraMoves(0),
 #endif
 #ifdef NQ_FREE_SETTLERS_FROM_BELIEF
 	m_iNumFreeSettlers(0),
@@ -954,25 +954,25 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 	m_iOtherReligionPressureErosion   = kResults.GetInt("OtherReligionPressureErosion");
 	m_iSpyPressure					  = kResults.GetInt("SpyPressure");
 	m_iInquisitorPressureRetention    = kResults.GetInt("InquisitorPressureRetention");
-#ifdef LEKMOD_BELIEF_IMPROVEMENT_NEEDS_RESOURCE
-	m_bLekmodImprovementYieldNeedsResource = kResults.GetBool("ImprovementYieldNeedsResource");
+#ifdef BELIEF_IMPROVEMENT_NEEDS_RESOURCE
+	m_bImprovementYieldNeedsResource = kResults.GetBool("ImprovementYieldNeedsResource");
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	m_iLekmodNewUnitPromotion = GC.getInfoTypeForString(kResults.GetText("NewUnitPromotion"), true);
-	m_bLekmodNewUnitPromotionAllLand = kResults.GetBool("NewUnitPromotionAllLand");
-	m_iLekmodCampClearCapitalPopulation = kResults.GetInt("CampClearCapitalPopulation");
-	m_iLekmodCampClearFaith = kResults.GetInt("CampClearFaith");
-	m_iLekmodFoundFreeUnitClass = GC.getInfoTypeForString(kResults.GetText("FoundFreeUnitClass"), true);
-	m_iLekmodStarvationFaith = kResults.GetInt("StarvationFaith");
-	m_iLekmodStarvationCapitalPlots = kResults.GetInt("StarvationCapitalPlots");
-	m_iLekmodFirstGrowthBuildingClass = GC.getInfoTypeForString(kResults.GetText("FirstGrowthBuildingClass"), true);
-	m_iLekmodFirstGrowthFaith = kResults.GetInt("FirstGrowthFaith");
-	m_iLekmodWLTKDAtPopulation = kResults.GetInt("WLTKDAtPopulation");
-	m_bLekmodNoProphetSpawn = kResults.GetBool("NoProphetSpawn");
-	m_iLekmodExtraSpyEra = GC.getInfoTypeForString(kResults.GetText("ExtraSpyEra"), true);
-	m_bLekmodInvisibleMissionaries = kResults.GetBool("InvisibleMissionaries");
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	m_iNewUnitPromotion = GC.getInfoTypeForString(kResults.GetText("NewUnitPromotion"), true);
+	m_bNewUnitPromotionAllLand = kResults.GetBool("NewUnitPromotionAllLand");
+	m_iCampClearCapitalPopulation = kResults.GetInt("CampClearCapitalPopulation");
+	m_iCampClearFaith = kResults.GetInt("CampClearFaith");
+	m_iFoundFreeUnitClass = GC.getInfoTypeForString(kResults.GetText("FoundFreeUnitClass"), true);
+	m_iStarvationFaith = kResults.GetInt("StarvationFaith");
+	m_iStarvationCapitalPlots = kResults.GetInt("StarvationCapitalPlots");
+	m_iFirstGrowthBuildingClass = GC.getInfoTypeForString(kResults.GetText("FirstGrowthBuildingClass"), true);
+	m_iFirstGrowthFaith = kResults.GetInt("FirstGrowthFaith");
+	m_iWLTKDAtPopulation = kResults.GetInt("WLTKDAtPopulation");
+	m_bNoProphetSpawn = kResults.GetBool("NoProphetSpawn");
+	m_iExtraSpyEra = GC.getInfoTypeForString(kResults.GetText("ExtraSpyEra"), true);
+	m_bInvisibleMissionaries = kResults.GetBool("InvisibleMissionaries");
 	for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
-		m_aiLekmodYieldPerMinorityCity[iY] = 0;
+		m_aiYieldPerMinorityCity[iY] = 0;
 	{
 		std::string strKey("Belief_YieldPerMinorityCity");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -983,15 +983,15 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		{
 			const int iYieldID = pResults->GetInt(0);
 			if (iYieldID >= 0 && iYieldID < NUM_YIELD_TYPES)
-				m_aiLekmodYieldPerMinorityCity[iYieldID] = pResults->GetInt(1);
+				m_aiYieldPerMinorityCity[iYieldID] = pResults->GetInt(1);
 		}
 	}
-	m_iLekmodFreeBuildingClassInCapital = GC.getInfoTypeForString(kResults.GetText("FreeBuildingClassInCapital"), true);
-	m_iLekmodOnAdoptCulture = kResults.GetInt("OnAdoptCulture");
-	m_iLekmodLeagueVotes = kResults.GetInt("LeagueVotes");
-	m_iLekmodOnAdoptGold = kResults.GetInt("OnAdoptGold");
-	m_iLekmodOnAdoptCityPlots = kResults.GetInt("OnAdoptCityPlots");
-	m_aiLekmodFaithPurchaseUnitClasses.clear();
+	m_iFreeBuildingClassInCapital = GC.getInfoTypeForString(kResults.GetText("FreeBuildingClassInCapital"), true);
+	m_iOnAdoptCulture = kResults.GetInt("OnAdoptCulture");
+	m_iLeagueVotes = kResults.GetInt("LeagueVotes");
+	m_iOnAdoptGold = kResults.GetInt("OnAdoptGold");
+	m_iOnAdoptCityPlots = kResults.GetInt("OnAdoptCityPlots");
+	m_aiFaithPurchaseUnitClasses.clear();
 	{
 		std::string strKey("Belief_UnitClassFaithPurchase");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -999,10 +999,10 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			pResults = kUtility.PrepareResults(strKey, "select UnitClasses.ID from Belief_UnitClassFaithPurchase inner join UnitClasses on UnitClasses.Type = UnitClassType where BeliefType = ?");
 		pResults->Bind(1, GetType());
 		while (pResults->Step())
-			m_aiLekmodFaithPurchaseUnitClasses.push_back(pResults->GetInt(0));
+			m_aiFaithPurchaseUnitClasses.push_back(pResults->GetInt(0));
 	}
 	for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
-		m_aiLekmodCapitalYieldPerExpand[iY] = 0;
+		m_aiCapitalYieldPerExpand[iY] = 0;
 	{
 		std::string strKey("Belief_CapitalYieldPerExpand");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1013,11 +1013,11 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		{
 			const int iYieldID = pResults->GetInt(0);
 			if (iYieldID >= 0 && iYieldID < NUM_YIELD_TYPES)
-				m_aiLekmodCapitalYieldPerExpand[iYieldID] = pResults->GetInt(1);
+				m_aiCapitalYieldPerExpand[iYieldID] = pResults->GetInt(1);
 		}
 	}
 	for (int iY = 0; iY < NUM_YIELD_TYPES; iY++)
-		m_aiLekmodCoastalCapitalYieldPerInlandCity[iY] = 0;
+		m_aiCoastalCapitalYieldPerInlandCity[iY] = 0;
 	{
 		std::string strKey("Belief_CoastalCapitalYieldPerInlandCity");
 		Database::Results* pResults = kUtility.GetResults(strKey);
@@ -1028,17 +1028,17 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		{
 			const int iYieldID = pResults->GetInt(0);
 			if (iYieldID >= 0 && iYieldID < NUM_YIELD_TYPES)
-				m_aiLekmodCoastalCapitalYieldPerInlandCity[iYieldID] = pResults->GetInt(1);
+				m_aiCoastalCapitalYieldPerInlandCity[iYieldID] = pResults->GetInt(1);
 		}
 	}
 #endif
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
-	m_bLekmodMissionaryProphetSpread = kResults.GetBool("MissionaryProphetSpread");
-	m_iLekmodMissionaryExtraMoves = kResults.GetInt("MissionaryExtraMoves");
+#ifdef JUST_WAR_MISSIONARIES
+	m_bMissionaryProphetSpread = kResults.GetBool("MissionaryProphetSpread");
+	m_iMissionaryExtraMoves = kResults.GetInt("MissionaryExtraMoves");
 #endif
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 	{
-		const char* szLekmodBelief = GetType();
+		const char* szBelief = GetType();
 		const char* aszSql[5] = {
 			"select BuildingClasses.ID, UnitClasses.ID, 0, Count from Belief_BuildingClassFreeUnits inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner join UnitClasses on UnitClasses.Type = UnitClassType where BeliefType = ?",
 			"select Terrains.ID, Yields.ID, 0, Yield from Belief_FlatOpenTerrainYieldChanges inner join Terrains on Terrains.Type = TerrainType inner join Yields on Yields.Type = YieldType where BeliefType = ?",
@@ -1046,7 +1046,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			"select case Condition when 'NO_FRESH_WATER' then 0 when 'ADJACENT_MOUNTAIN' then 1 when 'NOT_CAPITAL' then 2 when 'CAPITAL' then 3 else -1 end, Yields.ID, 0, Yield, -1 from Belief_CityConditionYieldChanges inner join Yields on Yields.Type = YieldType where BeliefType = ?",
 			"select coalesce((select ID from Resources where Type = t.ResourceType), -1), coalesce((select ID from Features where Type = t.FeatureType), -1), Yields.ID, t.Yield, coalesce((select ID from Features where Type = t.AdjacentFeatureType), -1) from Belief_CityFeatureAdjacentYieldChanges t inner join Yields on Yields.Type = t.YieldType where t.BeliefType = ?" };
 		const char* aszKey[5] = { "Belief_BuildingClassFreeUnits", "Belief_FlatOpenTerrainYieldChanges", "Belief_ImprovementBuildingYieldChanges", "Belief_CityConditionYieldChanges", "Belief_CityFeatureAdjacentYieldChanges" };
-		std::vector<LekmodRow>* apVec[5] = { &m_aLekmodBuildingFreeUnits, &m_aLekmodFlatOpenTerrainYields, &m_aLekmodImprovementBuildingYields, &m_aLekmodCityConditionYields, &m_aLekmodCityFeatureAdjacentYields };
+		std::vector<LekmodRow>* apVec[5] = { &m_aBuildingFreeUnits, &m_aFlatOpenTerrainYields, &m_aImprovementBuildingYields, &m_aCityConditionYields, &m_aCityFeatureAdjacentYields };
 		for (int iTable = 0; iTable < 5; iTable++)
 		{
 			apVec[iTable]->clear();
@@ -1054,7 +1054,7 @@ bool CvBeliefEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 			Database::Results* pResults = kUtility.GetResults(strKey);
 			if (pResults == NULL)
 				pResults = kUtility.PrepareResults(strKey, aszSql[iTable]);
-			pResults->Bind(1, szLekmodBelief);
+			pResults->Bind(1, szBelief);
 			while (pResults->Step())
 			{
 				LekmodRow kRow;

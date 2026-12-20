@@ -2167,8 +2167,8 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 	{
 		return false;
 	}
-#ifdef LEKMOD_IMPROVEMENT_ADJACENT_MOUNTAIN
-	if(pkImprovementInfo->IsLekmodRequiresAdjacentMountain())
+#ifdef IMPROVEMENT_ADJACENT_MOUNTAIN
+	if(pkImprovementInfo->IsRequiresAdjacentMountain())
 	{
 		bool bNextToMountain = false;
 		for(int iDirection = 0; iDirection < NUM_DIRECTION_TYPES && !bNextToMountain; iDirection++)
@@ -2227,7 +2227,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 #endif
 	if(pkImprovementInfo->IsRequiresFlatlandsOrFreshWater() && !isFlatlands() && !bIsFreshWater)
 	{
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 		// The resource lets its improvement skip the flatland / fresh water rule (Maize: farms on hills)
 		if(!(thisResource != NO_RESOURCE && pkImprovementInfo->IsImprovementResourceMakesValid(thisResource) && GC.getResourceInfo(thisResource)->isImprovementIgnoresFreshWater()))
 #endif
@@ -2238,8 +2238,8 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 	{
 		return false;
 	}
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	if (pkImprovementInfo->IsLekmodNoFeature() && getFeatureType() != NO_FEATURE && !pkImprovementInfo->GetFeatureMakesValid(getFeatureType()))
+#ifdef IMPROVEMENT_NO_FEATURE
+	if (pkImprovementInfo->IsNoFeature() && getFeatureType() != NO_FEATURE && !pkImprovementInfo->GetFeatureMakesValid(getFeatureType()))
 	{
 		return false;
 	}
@@ -2261,7 +2261,7 @@ bool CvPlot::canHaveImprovement(ImprovementTypes eImprovement, TeamTypes eTeam, 
 	{
 		return false;
 	}
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	if (pkImprovementInfo->IsRequiresTwoWaterBodies())
 	{
 		// The tile must touch water itself; an adjacent city extends the water bodies it touches (water-city-canal-water)
@@ -2443,10 +2443,10 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 
 	// Repairing an Improvement that's been pillaged
 	CvBuildInfo& thisBuildInfo = *GC.getBuildInfo(eBuild);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Malagasy: Holy Sites only on Hills
 	if (thisBuildInfo.getImprovement() != NO_IMPROVEMENT && !isHills()
-		&& GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitType(LTI_IMPROVEMENT_HILLS_ONLY) == thisBuildInfo.getImprovement())
+		&& GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitType(LTI_IMPROVEMENT_HILLS_ONLY) == thisBuildInfo.getImprovement())
 		return false;
 #endif
 	if(thisBuildInfo.isRepair())
@@ -2625,11 +2625,11 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 							{
 								return false;
 							}
-#ifdef LEKMOD_IMPROVEMENT_FORT_GROUP
-							if (pkImprovement->IsLekmodCountsAsFort())
+#ifdef IMPROVEMENT_FORT_GROUP
+							if (pkImprovement->IsCountsAsFort())
 							{
 								CvImprovementEntry* pkAdjacentImprovement = (eAdjacentImprovement != NO_IMPROVEMENT) ? GC.getImprovementInfo(eAdjacentImprovement) : NULL;
-								if (pkAdjacentImprovement && pkAdjacentImprovement->IsLekmodCountsAsFort())
+								if (pkAdjacentImprovement && pkAdjacentImprovement->IsCountsAsFort())
 								{
 									return false;
 								}
@@ -2639,7 +2639,7 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 									if (pkLekmodBuild == NULL || pkLekmodBuild->getImprovement() == NO_IMPROVEMENT)
 										continue;
 									CvImprovementEntry* pkBuildImprovement = GC.getImprovementInfo((ImprovementTypes)pkLekmodBuild->getImprovement());
-									if (pkBuildImprovement && pkBuildImprovement->IsLekmodCountsAsFort() && pAdjacentPlot->getBuildProgress((BuildTypes)iLekmodBuild) > 0)
+									if (pkBuildImprovement && pkBuildImprovement->IsCountsAsFort() && pAdjacentPlot->getBuildProgress((BuildTypes)iLekmodBuild) > 0)
 									{
 										return false;
 									}
@@ -2733,8 +2733,8 @@ bool CvPlot::canBuild(BuildTypes eBuild, PlayerTypes ePlayer, bool bTestVisible,
 	// Route
 	if(eRoute != NO_ROUTE)
 	{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		if (getFeatureType() != NO_FEATURE && !isCity() && GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitType(LTI_NO_ROUTE_FEATURE) == (int)getFeatureType())
+#ifdef CIV_TRAIT_FLAGS
+		if (getFeatureType() != NO_FEATURE && !isCity() && GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitType(LTI_NO_ROUTE_FEATURE) == (int)getFeatureType())
 			return false;
 #endif
 #if defined(LEKMOD_WATER_WALK_IMPROVEMENT_RULES)
@@ -2817,10 +2817,10 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 	CvAssertMsg(getTerrainType() != NO_TERRAIN, "TerrainType is not assigned a valid value");
 
 	iTime = GC.getBuildInfo(eBuild)->getTime();
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Morocco: routes on a Kasbah are built in one turn
 	if (ePlayer != NO_PLAYER && GC.getBuildInfo(eBuild)->getRoute() != NO_ROUTE && getImprovementType() != NO_IMPROVEMENT
-		&& GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitType(LTI_FAST_ROUTE_IMPROVEMENT) == (int)getImprovementType())
+		&& GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitType(LTI_FAST_ROUTE_IMPROVEMENT) == (int)getImprovementType())
 		return 1;
 #endif
 #ifdef LEKMOD_BUILD_TIME_OVERRIDE
@@ -2866,7 +2866,7 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 			iTime += GET_TEAM(eTeam).getBuildTimeChange(eBuild);
 		}
 	}
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 	// Some resources take longer to improve (only the improvement that connects them)
 	if (ePlayer != NO_PLAYER)
 	{
@@ -2930,8 +2930,8 @@ int CvPlot::getBuildTime(BuildTypes eBuild, PlayerTypes ePlayer) const
 	// End Repair time mod
 
 
-#ifdef LEKMOD_POST_CHANGES
-	if(getFeatureType() != NO_FEATURE && !(ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).LekmodKeepsFeatureOnBuild(getFeatureType())))
+#ifdef POST_CHANGES
+	if(getFeatureType() != NO_FEATURE && !(ePlayer != NO_PLAYER && GET_PLAYER(ePlayer).KeepsFeatureOnBuild(getFeatureType())))
 #else
 	if(getFeatureType() != NO_FEATURE)
 #endif
@@ -3453,7 +3453,7 @@ int CvPlot::defenseModifier(TeamTypes eDefender, bool, bool bHelp) const
 			iImprovementGlobal = pkImprovement->GetDefenseModifierGlobal();
 		}
 	}
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	// a pillaged canal keeps its defense penalty
 	else if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement) && GC.getImprovementInfo(eImprovement)->IsAllowsSailLand())
 	{
@@ -3587,7 +3587,7 @@ bool CvPlot::IsAllowsWalkWater() const
 bool CvPlot::IsAllowsSailLand() const
 {
     ImprovementTypes eImprovement = getImprovementType();
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
     // a pillaged canal no longer lets ships through
     if (IsImprovementPillaged())
         return false;
@@ -3600,10 +3600,10 @@ bool CvPlot::IsAllowsSailLand() const
     }
     return false;
 }
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 // --------------------------------------------------------------------------------
 /// Canal tile, pillaged or not (defense penalty and no attacks apply either way)
-bool CvPlot::IsLekmodCanalTile() const
+bool CvPlot::IsCanalTile() const
 {
 	ImprovementTypes eImprovement = getImprovementType();
 	if (eImprovement == NO_IMPROVEMENT)
@@ -6073,7 +6073,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 						SetResourceLinkedCity(NULL);
 					}
 
-					if(GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+					if(GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 					{
 #ifdef LEKMOD_PRESERVE_UNDISCOVERED_RESOURCES_ON_REMOVE_IMPROVEMENT
 						if(getImprovementType() != NO_IMPROVEMENT && DoesImprovementConnectResource(getResourceType()))
@@ -6252,7 +6252,7 @@ void CvPlot::setOwner(PlayerTypes eNewValue, int iAcquiringCityID, bool bCheckUn
 				if(getResourceType() != NO_RESOURCE)
 				{
 					// Add Resource Quantity to total
-					if(GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+					if(GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 					{
 #ifdef LEKMOD_PRESERVE_UNDISCOVERED_RESOURCES_ON_REMOVE_IMPROVEMENT
 						if(getImprovementType() != NO_IMPROVEMENT && DoesImprovementConnectResource(getResourceType()))
@@ -6899,7 +6899,7 @@ ResourceTypes CvPlot::getResourceType(TeamTypes eTeam) const
 				}
 			}
 
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 			const int iPolicyRevealOr = GC.getResourceInfo((ResourceTypes)m_eResourceType)->getPolicyRevealOr();
 			if (!bDebug && iPolicyRevealOr != NO_POLICY && GET_TEAM(eTeam).HavePolicyInTeam((PolicyTypes)iPolicyRevealOr))
 				return (ResourceTypes)m_eResourceType;
@@ -7024,7 +7024,7 @@ void CvPlot::changeNumResource(int iChange)
 }
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION
+#ifdef IMPROVEMENT_STRATEGIC_EXTRACTION
 int CvPlot::getNumResourceForPlayer(PlayerTypes ePlayer) const
 {
 	return getNumResourceForPlayer(ePlayer, getImprovementType());
@@ -7051,7 +7051,7 @@ int CvPlot::getNumResourceForPlayer(PlayerTypes ePlayer) const
 					int iQuantityMod = GET_PLAYER(ePlayer).GetPlayerTraits()->GetStrategicResourceQuantityModifier(getTerrainType());
 					iRtnValue *= 100 + iQuantityMod;
 					iRtnValue /= 100;
-#ifdef LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION
+#ifdef IMPROVEMENT_STRATEGIC_EXTRACTION
 					// Improvements with ResourceExtractionMod (Customs House) give more of a strategic resource
 					CvImprovementEntry* pkExtractionImprovement = (eImprovement != NO_IMPROVEMENT) ? GC.getImprovementInfo(eImprovement) : NULL;
 					if (pkExtractionImprovement != NULL && pkExtractionImprovement->GetResourceExtractionMod() != 0)
@@ -7060,11 +7060,11 @@ int CvPlot::getNumResourceForPlayer(PlayerTypes ePlayer) const
 						iRtnValue /= 100;
 					}
 #endif
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 					// Policy_ImprovementResourceExtractionMods (Rationalism finisher: Academies)
 					if (eImprovement != NO_IMPROVEMENT && ePlayer != NO_PLAYER)
 					{
-						const int iPolicyExtraction = GET_PLAYER(ePlayer).GetLekmodImprovementExtractionMod(eImprovement);
+						const int iPolicyExtraction = GET_PLAYER(ePlayer).GetImprovementExtractionMod(eImprovement);
 						if (iPolicyExtraction != 0)
 						{
 							iRtnValue *= 100 + iPolicyExtraction;
@@ -7444,11 +7444,11 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 					bool bBuilderHasTech = false;
 					if (eBuilder != NO_PLAYER)
 					{
-						bBuilderHasTech = GET_TEAM(GET_PLAYER(eBuilder).getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType());
+						bBuilderHasTech = GET_TEAM(GET_PLAYER(eBuilder).getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType());
 					}
-					if (bIgnoreResourceTechPrereq && bBuilderHasTech || GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+					if (bIgnoreResourceTechPrereq && bBuilderHasTech || GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 #else
-					if (bIgnoreResourceTechPrereq || GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+					if (bIgnoreResourceTechPrereq || GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 #endif
 					{
 						if(newImprovementEntry.IsImprovementResourceTrade(getResourceType()))
@@ -7495,17 +7495,17 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 					bool bBuilderHasTech = false;
 					if (eBuilder != NO_PLAYER)
 					{
-						bBuilderHasTech = GET_TEAM(GET_PLAYER(eBuilder).getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType());
+						bBuilderHasTech = GET_TEAM(GET_PLAYER(eBuilder).getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType());
 					}
-					if (IsImprovedByGiftFromMajor() && bBuilderHasTech || GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+					if (IsImprovedByGiftFromMajor() && bBuilderHasTech || GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 #else
 					if (IsImprovedByGiftFromMajor() || // If old improvement was a gift, it ignored our tech limits, so be sure to remove resources properly
-						GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+						GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 #endif
 					{
 						if(GC.getImprovementInfo(eOldImprovement)->IsImprovementResourceTrade(getResourceType()))
 						{
-#ifdef LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION
+#ifdef IMPROVEMENT_STRATEGIC_EXTRACTION
 							owningPlayer.changeNumResourceTotal(getResourceType(), -getNumResourceForPlayer(owningPlayerID, eOldImprovement));
 #else
 							owningPlayer.changeNumResourceTotal(getResourceType(), -getNumResourceForPlayer(owningPlayerID));
@@ -7546,8 +7546,8 @@ void CvPlot::setImprovementType(ImprovementTypes eNewValue, PlayerTypes eBuilder
 		}
 #endif
 		updateYield();
-#if defined(LEKMOD_POST_CHANGES) && defined(LEKMOD_BUILDING_ADJACENT_CITY_YIELDS)
-		LekmodRefreshAdjacentCities();
+#if defined(POST_CHANGES) && defined(BUILDING_ADJACENT_CITY_YIELDS)
+		RefreshAdjacentCities();
 #endif
 
 		// Update the amount of a Resource used up by this Improvement
@@ -7635,8 +7635,8 @@ void CvPlot::SetImprovementPillaged(bool bPillaged)
 #endif
 		m_bImprovementPillaged = bPillaged;
 		updateYield();
-#if defined(LEKMOD_POST_CHANGES) && defined(LEKMOD_BUILDING_ADJACENT_CITY_YIELDS)
-		LekmodRefreshAdjacentCities();
+#if defined(POST_CHANGES) && defined(BUILDING_ADJACENT_CITY_YIELDS)
+		RefreshAdjacentCities();
 #endif
 #if defined(LEKMOD_WATER_WALK_IMPROVEMENT_RULES)
 		if (bWalkWaterImprovement)
@@ -7684,7 +7684,7 @@ void CvPlot::SetImprovementPillaged(bool bPillaged)
 		{
 			if(getTeam() != NO_TEAM)
 			{
-				if(GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)getResourceType()))
+				if(GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)getResourceType()))
 				{
 #ifdef LEKMOD_PRESERVE_UNDISCOVERED_RESOURCES_ON_REMOVE_IMPROVEMENT
 					if(DoesImprovementConnectResource(getResourceType()))
@@ -8447,7 +8447,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	ResourceTypes eResource;
 	int iYield;
 	ReligionTypes eMajority = NO_RELIGION;
-	std::vector<BeliefTypes> aeLekmodExtra;
+	std::vector<BeliefTypes> aeExtra;
 #if !defined(LEKMOD_MOUNTAINS)
 	if(isImpassable() || isMountain())
 #else
@@ -8467,7 +8467,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	if(pWorkingCity)
 	{
 		eMajority = pWorkingCity->GetCityReligions()->GetReligiousMajority();
-		pWorkingCity->GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
+		pWorkingCity->GetCityReligions()->GetExtraPantheons(aeExtra);
 	}
 
 	CvAssertMsg(getTerrainType() != NO_TERRAIN, "TerrainType is not assigned a valid value");
@@ -8500,9 +8500,9 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 				if (pReligion)
 				{
 					iYield += pReligion->m_Beliefs.GetFeatureYieldChange(FEATURE_ICE, eYield);
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 					{
-						const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+						const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 						iYield += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetFeatureYieldChange(FEATURE_ICE, eYield);
 					}
 				}
@@ -8568,9 +8568,9 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 #endif
 				{
 					int iReligionChange = pReligion->m_Beliefs.GetFeatureYieldChange(getFeatureType(), eYield);
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 					{
-						const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+						const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 						iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetFeatureYieldChange(getFeatureType(), eYield);
 					}
 					iYieldChange += iReligionChange;
@@ -8605,17 +8605,17 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 					if(pReligion)
 					{
 						int iReligionChange = pReligion->m_Beliefs.GetYieldChangeNaturalWonder(eYield);
-						for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+						for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 						{
-							const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+							const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 							iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetYieldChangeNaturalWonder(eYield);
 						}
 						iYieldChange += iReligionChange;
 
 						int iReligionMod = pReligion->m_Beliefs.GetYieldModifierNaturalWonder(eYield);
-						for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+						for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 						{
-							const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+							const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 							iReligionMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetYieldModifierNaturalWonder(eYield);
 						}
 						iMod += iReligionMod;
@@ -8624,11 +8624,11 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 
 				iYieldChange += GET_PLAYER((PlayerTypes)m_eOwner).GetPlayerTraits()->GetYieldChangeNaturalWonder(eYield);
 
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 				// Extra yield when the working city has a building / is a holy city
 				if (pWorkingCity != NULL)
 				{
-					const std::vector<CvFeatureInfo::LekmodYieldRule>& aRules = pFeatureInfo->getBuildingClassYieldRules();
+					const std::vector<CvFeatureInfo::YieldRule>& aRules = pFeatureInfo->getBuildingClassYieldRules();
 					for (uint iRule = 0; iRule < aRules.size(); iRule++)
 					{
 						if (aRules[iRule].iYield != eYield)
@@ -8689,9 +8689,9 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 				{
 					int iIceBelief = pReligion->m_Beliefs.GetFeatureYieldChange(FEATURE_ICE, eYield);
 					int iFeatureBelief = pReligion->m_Beliefs.GetFeatureYieldChange(getFeatureType(), eYield);
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 					{
-						const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+						const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 						CvBeliefEntry* pSecondary = GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon);
 						if (pSecondary != NULL)
 						{
@@ -8722,7 +8722,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	}
 #endif
 
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// Belief_CoastalCapitalYieldPerInlandCity: the coastal capital's tile gets yields per inland city (The Tide's Calling)
 	if (pWorkingCity != NULL && pWorkingCity->plot() == this && pWorkingCity->isCapital() && pWorkingCity->isCoastal())
 	{
@@ -8731,7 +8731,7 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 		for (int iBelief = 0; iBelief < pkBeliefs->GetNumBeliefs(); iBelief++)
 		{
 			CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
-			if (pkBelief == NULL || pkBelief->GetCoastalCapitalYieldPerInlandCity(eYield) == 0 || !kCapitalOwner.LekmodCapitalHasBelief((BeliefTypes)iBelief))
+			if (pkBelief == NULL || pkBelief->GetCoastalCapitalYieldPerInlandCity(eYield) == 0 || !kCapitalOwner.CapitalHasBelief((BeliefTypes)iBelief))
 				continue;
 			int iInland = 0;
 			int iCityLoop;
@@ -8743,17 +8743,17 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 	}
 	// The Hungering Throne: the capital's tile gets yields per other city with the belief
 	if (pWorkingCity != NULL && pWorkingCity->plot() == this && pWorkingCity->isCapital())
-		iYield += pWorkingCity->LekmodCapitalYieldFromExpands(eYield);
+		iYield += pWorkingCity->CapitalYieldFromExpands(eYield);
 #endif
-#if defined(LEKMOD_POST_CHANGES) && defined(LEKMOD_CONDITIONAL_BUILDING_YIELDS)
-	// UA dummy buildings with LekmodYieldsOnCityTile: their conditional yields show on the city tile (user, 2026-10-16)
+#if defined(POST_CHANGES) && defined(CONDITIONAL_BUILDING_YIELDS)
+	// UA dummy buildings with YieldsOnCityTile: their conditional yields show on the city tile (user, 2026-10-16)
 	if (pWorkingCity != NULL && pWorkingCity->plot() == this)
-		iYield += pWorkingCity->GetLekmodConditionalBuildingYield(eYield, true);
+		iYield += pWorkingCity->GetConditionalBuildingYield(eYield, true);
 #endif
 #ifdef LEKMOD_PORTUGAL
 	// Feitoria: the capital's tile gets yields per such building anywhere in the empire
 	if (pWorkingCity != NULL && pWorkingCity->plot() == this && pWorkingCity->isCapital())
-		iYield += GET_PLAYER(pWorkingCity->getOwner()).GetLekmodCapitalBuildingYield(eYield);
+		iYield += GET_PLAYER(pWorkingCity->getOwner()).GetCapitalBuildingYield(eYield);
 #endif
 	// GJS - this was moved after the Feature terrain yield replacement if statement (just above this) to allow yield changes from religion based on terrain with replacement features
 	// Extra yield for religion on this terrain
@@ -8763,12 +8763,12 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 		if(pReligion)
 		{
 			int iReligionChange = pReligion->m_Beliefs.GetTerrainYieldChange(getTerrainType(), eYield);
-			for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+			for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 			{
-				const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+				const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 				iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetTerrainYieldChange(getTerrainType(), eYield);
 			}
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 			// Belief_CityFeatureAdjacentYieldChanges: resource/feature tiles next to a city and next to a feature (Mangrove Mysteries)
 			{
 				bool bNextToCity = false;
@@ -8784,11 +8784,11 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 					for (int iBelief = 0; iBelief < pkBeliefs->GetNumBeliefs(); iBelief++)
 					{
 						CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
-						if (pkBelief == NULL || pkBelief->GetLekmodCityFeatureAdjacentYields().empty())
+						if (pkBelief == NULL || pkBelief->GetCityFeatureAdjacentYields().empty())
 							continue;
-						if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeLekmodExtra.begin(), aeLekmodExtra.end(), (BeliefTypes)iBelief) == aeLekmodExtra.end())
+						if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeExtra.begin(), aeExtra.end(), (BeliefTypes)iBelief) == aeExtra.end())
 							continue;
-						const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetLekmodCityFeatureAdjacentYields();
+						const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetCityFeatureAdjacentYields();
 						for (uint j = 0; j < aRows.size(); j++)
 						{
 							if (aRows[j].c != eYield)
@@ -8814,11 +8814,11 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 				for (int iBelief = 0; iBelief < pkBeliefs->GetNumBeliefs(); iBelief++)
 				{
 					CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
-					if (pkBelief == NULL || pkBelief->GetLekmodFlatOpenTerrainYields().empty())
+					if (pkBelief == NULL || pkBelief->GetFlatOpenTerrainYields().empty())
 						continue;
-					if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeLekmodExtra.begin(), aeLekmodExtra.end(), (BeliefTypes)iBelief) == aeLekmodExtra.end())
+					if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeExtra.begin(), aeExtra.end(), (BeliefTypes)iBelief) == aeExtra.end())
 						continue;
-					const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetLekmodFlatOpenTerrainYields();
+					const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetFlatOpenTerrainYields();
 					for (uint j = 0; j < aRows.size(); j++)
 						if (aRows[j].a == getTerrainType() && aRows[j].b == eYield)
 							iReligionChange += aRows[j].d;
@@ -8844,9 +8844,9 @@ int CvPlot::calculateNatureYield(YieldTypes eYield, TeamTypes eTeam, bool bIgnor
 				if(pReligion)
 				{
 					int iReligionChange = pReligion->m_Beliefs.GetResourceYieldChange(eResource, eYield);
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 					{
-						const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+						const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 						iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetResourceYieldChange(eResource, eYield);
 					}
 					iYield += iReligionChange;
@@ -8951,7 +8951,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 			iYield += (iNumEras * iYieldChangePerEra);
 		}
 	}
-#ifdef LEKMOD_IMPROVEMENT_YIELD_PER_OWNER_ERA
+#ifdef IMPROVEMENT_YIELD_PER_OWNER_ERA
 	if (ePlayer != NO_PLAYER && pImprovement->GetYieldPerOwnerEra(eYield) != 0)
 	{
 		iYield += pImprovement->GetYieldPerOwnerEra(eYield) * ((int)GET_PLAYER(ePlayer).GetCurrentEra() + 1);
@@ -9206,25 +9206,25 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 			if(pReligion)
 			{
 				int iReligionChange = pReligion->m_Beliefs.GetImprovementYieldChange(eImprovement, eYield);
-				std::vector<BeliefTypes> aeLekmodExtra;
-				pWorkingCity->GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-				for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+				std::vector<BeliefTypes> aeExtra;
+				pWorkingCity->GetCityReligions()->GetExtraPantheons(aeExtra);
+				for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 				{
-					const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+					const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 					iReligionChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetImprovementYieldChange(eImprovement, eYield);
 				}
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 				// Belief_ImprovementBuildingYieldChanges: improvement yields only in cities with the building (Ocean's Bounty: Fishing Boats with a Lighthouse)
 				{
 					CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
 					for (int iBelief = 0; iBelief < pkBeliefs->GetNumBeliefs(); iBelief++)
 					{
 						CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
-						if (pkBelief == NULL || pkBelief->GetLekmodImprovementBuildingYields().empty())
+						if (pkBelief == NULL || pkBelief->GetImprovementBuildingYields().empty())
 							continue;
-						if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeLekmodExtra.begin(), aeLekmodExtra.end(), (BeliefTypes)iBelief) == aeLekmodExtra.end())
+						if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeExtra.begin(), aeExtra.end(), (BeliefTypes)iBelief) == aeExtra.end())
 							continue;
-						const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetLekmodImprovementBuildingYields();
+						const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetImprovementBuildingYields();
 						for (uint j = 0; j < aRows.size(); j++)
 						{
 							if (aRows[j].a != eImprovement || aRows[j].c != eYield)
@@ -9235,7 +9235,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 					}
 				}
 #endif
-#ifdef LEKMOD_BELIEF_IMPROVEMENT_NEEDS_RESOURCE
+#ifdef BELIEF_IMPROVEMENT_NEEDS_RESOURCE
 				// Beliefs.ImprovementYieldNeedsResource: their improvement yields count only on tiles with a resource (Earth Mother: mines)
 				if (getResourceType(pWorkingCity->getTeam()) == NO_RESOURCE)
 				{
@@ -9247,7 +9247,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 							continue;
 						if (pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief))
 							iReligionChange -= pkBelief->GetImprovementYieldChange(eImprovement, eYield);
-						if (std::find(aeLekmodExtra.begin(), aeLekmodExtra.end(), (BeliefTypes)iBelief) != aeLekmodExtra.end())
+						if (std::find(aeExtra.begin(), aeExtra.end(), (BeliefTypes)iBelief) != aeExtra.end())
 							iReligionChange -= pkBelief->GetImprovementYieldChange(eImprovement, eYield);
 					}
 				}
@@ -9257,9 +9257,9 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		}
 	}
 
-#ifdef LEKMOD_IMPROVEMENT_ISOLATED_YIELDS
+#ifdef IMPROVEMENT_ISOLATED_YIELDS
 	// Polder: yield when no adjacent plot has the same improvement
-	if (!pImprovement->GetLekmodIsolatedYields().empty())
+	if (!pImprovement->GetIsolatedYields().empty())
 	{
 		bool bIsolated = true;
 		for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES && bIsolated; iDirection++)
@@ -9270,7 +9270,7 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		}
 		if (bIsolated)
 		{
-			const std::vector<std::pair<int, std::pair<int, int> > >& aRows = pImprovement->GetLekmodIsolatedYields();
+			const std::vector<std::pair<int, std::pair<int, int> > >& aRows = pImprovement->GetIsolatedYields();
 			for (uint i = 0; i < aRows.size(); i++)
 			{
 				if (aRows[i].second.first != eYield)
@@ -9282,16 +9282,16 @@ int CvPlot::calculateImprovementYieldChange(ImprovementTypes eImprovement, Yield
 		}
 	}
 #endif
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// policies: yield per era and next to other improvements (Soft Power, Republic of Letters)
 	if (ePlayer != NO_PLAYER)
-		iYield += GET_PLAYER(ePlayer).GetLekmodPolicyImprovementYield(this, eImprovement, eYield);
+		iYield += GET_PLAYER(ePlayer).GetPolicyImprovementYield(this, eImprovement, eYield);
 #endif
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// policies: % on this improvement's yields (Socialist Heritage: Landmarks and Festivals)
 	if (ePlayer != NO_PLAYER && iYield > 0)
 	{
-		const int iMod = GET_PLAYER(ePlayer).GetLekmodImprovementYieldModifier(eImprovement);
+		const int iMod = GET_PLAYER(ePlayer).GetImprovementYieldModifier(eImprovement);
 		if (iMod != 0)
 			iYield = iYield * (100 + iMod) / 100;
 	}
@@ -9388,11 +9388,11 @@ int CvPlot::calculateImprovementAdjacentYieldChange(YieldTypes eYield, Improveme
 }
 #endif
 
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 //	--------------------------------------------------------------------------------
 /// Yield this plot gets from adjacent features (natural wonders) through Feature_AdjacentPlotYieldChanges,
 /// given the improvement and feature the plot has (or would have)
-int CvPlot::GetLekmodAdjacentFeatureYield(YieldTypes eYield, ImprovementTypes eImprovement, FeatureTypes eFeature) const
+int CvPlot::GetAdjacentFeatureYield(YieldTypes eYield, ImprovementTypes eImprovement, FeatureTypes eFeature) const
 {
 	if (eImprovement != NO_IMPROVEMENT && eImprovement == getImprovementType() && IsImprovementPillaged())
 	{
@@ -9411,10 +9411,10 @@ int CvPlot::GetLekmodAdjacentFeatureYield(YieldTypes eYield, ImprovementTypes eI
 		{
 			continue;
 		}
-		const std::vector<CvFeatureInfo::LekmodYieldRule>& aRules = pkFeature->getAdjacentPlotYieldRules();
+		const std::vector<CvFeatureInfo::YieldRule>& aRules = pkFeature->getAdjacentPlotYieldRules();
 		for (uint iRule = 0; iRule < aRules.size(); iRule++)
 		{
-			const CvFeatureInfo::LekmodYieldRule& kRule = aRules[iRule];
+			const CvFeatureInfo::YieldRule& kRule = aRules[iRule];
 			if (kRule.iYield != eYield)
 				continue;
 			if (kRule.iImprovement != -1 && kRule.iImprovement != eImprovement)
@@ -9429,10 +9429,10 @@ int CvPlot::GetLekmodAdjacentFeatureYield(YieldTypes eYield, ImprovementTypes eI
 #endif
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
 //	--------------------------------------------------------------------------------
 /// An improvement next to a city changed: its buildings' adjacent-tile yields may depend on it (Water Puppet Theatre + Festival)
-void CvPlot::LekmodRefreshAdjacentCities()
+void CvPlot::RefreshAdjacentCities()
 {
 	for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
 	{
@@ -9442,7 +9442,7 @@ void CvPlot::LekmodRefreshAdjacentCities()
 	}
 }
 /// Yield from buildings of ePlayer's cities next to this plot (Building_AdjacentCityPlotYieldChanges)
-int CvPlot::GetLekmodAdjacentCityBuildingYield(YieldTypes eYield, PlayerTypes ePlayer, ImprovementTypes eImprovement) const
+int CvPlot::GetAdjacentCityBuildingYield(YieldTypes eYield, PlayerTypes ePlayer, ImprovementTypes eImprovement) const
 {
 	if (ePlayer == NO_PLAYER || isCity())
 		return 0;
@@ -9454,7 +9454,7 @@ int CvPlot::GetLekmodAdjacentCityBuildingYield(YieldTypes eYield, PlayerTypes eP
 			continue;
 		CvCity* pAdjacentCity = pAdjacentPlot->getPlotCity();
 		if (pAdjacentCity && pAdjacentCity->getOwner() == ePlayer)
-			iYield += pAdjacentCity->GetLekmodAdjacentCityPlotYield(this, eYield, eImprovement);
+			iYield += pAdjacentCity->GetAdjacentCityPlotYield(this, eYield, eImprovement);
 	}
 	return iYield;
 }
@@ -9506,7 +9506,7 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		eRoute = getRouteType();
 	}
 
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	if (eImprovement != NO_IMPROVEMENT && !IsImprovementPillaged())
 	{
 		CvImprovementEntry* pkFixedYieldImprovement = GC.getImprovementInfo(eImprovement);
@@ -9620,9 +9620,9 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 
 			}
 		}
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 		if (pWorkingCity != NULL && (!bDisplay || pWorkingCity->isRevealed(GC.getGame().getActiveTeam(), false)))
-			iYield += pWorkingCity->GetLekmodPolicyBuildingTerrainYield(this, eYield);
+			iYield += pWorkingCity->GetPolicyBuildingTerrainYield(this, eYield);
 #endif
 #if defined(LEKMOD_BUGANDA_LAKE)
 		// Real lakes already received this in the water block. Lake Victoria is impassable, so that block skips it.
@@ -9704,9 +9704,9 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 				CvPlayer &kPlayer = GET_PLAYER(ePlayer);
 				iYield += pWorkingCity->GetImprovementExtraYield(eImprovement, eYield);
 				iYield += kPlayer.GetImprovementExtraYield(eImprovement, eYield);
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 				if (isFreshWater())
-					iYield += pWorkingCity->GetLekmodFreshWaterImprovementYield(eImprovement, eYield);
+					iYield += pWorkingCity->GetFreshWaterImprovementYield(eImprovement, eYield);
 #endif
 			}
 		}
@@ -9716,8 +9716,8 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 			if(pWorkingCity != NULL && !isImpassable() && !isMountain())
 			{
 				iYield += pWorkingCity->GetTerrainExtraYield(getTerrainType(), eYield);
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-				iYield += pWorkingCity->GetLekmodTechTerrainYield(this, eYield);
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
+				iYield += pWorkingCity->GetTechTerrainYield(this, eYield);
 #endif
 			}
 		}
@@ -9847,30 +9847,30 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 	}
 
 	iYield += GC.getGame().getPlotExtraYield(m_iX, m_iY, eYield);
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
-	iYield += GetLekmodAdjacentFeatureYield(eYield, getImprovementType(), getFeatureType());
+#ifdef NATURAL_WONDER_EFFECTS
+	iYield += GetAdjacentFeatureYield(eYield, getImprovementType(), getFeatureType());
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-	iYield += GetLekmodAdjacentCityBuildingYield(eYield, ePlayer, (IsImprovementPillaged() ? NO_IMPROVEMENT : eImprovement));
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
+	iYield += GetAdjacentCityBuildingYield(eYield, ePlayer, (IsImprovementPillaged() ? NO_IMPROVEMENT : eImprovement));
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
+#ifdef BUILDING_PLOT_YIELDS
 	if (ePlayer != NO_PLAYER && getOwner() == ePlayer && getWorkingCity() != NULL && getWorkingCity()->getOwner() == ePlayer)
-		iYield += getWorkingCity()->GetLekmodBuildingPlotYield(this, eYield);
+		iYield += getWorkingCity()->GetBuildingPlotYield(this, eYield);
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	if (ePlayer != NO_PLAYER && isCity() && getPlotCity() != NULL && getPlotCity()->getOwner() == ePlayer)
-		iYield += getPlotCity()->GetLekmodFilledGreatWorkYieldOfKind(eYield, 1);
+		iYield += getPlotCity()->GetFilledGreatWorkYieldOfKind(eYield, 1);
 #endif
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
+#ifdef TRAIT_PLOT_YIELDS
 	if (ePlayer != NO_PLAYER && getOwner() == ePlayer)
-		iYield += GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitPlotYield(this, eYield, (IsImprovementPillaged() ? NO_IMPROVEMENT : eImprovement));
+		iYield += GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitPlotYield(this, eYield, (IsImprovementPillaged() ? NO_IMPROVEMENT : eImprovement));
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Malagasy: tiles next to an own city that has a Holy Site next to it yield Culture
 	if (eYield == YIELD_CULTURE && ePlayer != NO_PLAYER && getOwner() == ePlayer && !isCity()
-		&& GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitType(LTI_RING_IMPROVEMENT) != -1)
+		&& GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitType(LTI_RING_IMPROVEMENT) != -1)
 	{
-		const ImprovementTypes eRing = (ImprovementTypes)GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitType(LTI_RING_IMPROVEMENT);
+		const ImprovementTypes eRing = (ImprovementTypes)GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitType(LTI_RING_IMPROVEMENT);
 		bool bFound = false;
 		for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES && !bFound; iDirection++)
 		{
@@ -9885,14 +9885,14 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 			}
 		}
 		if (bFound)
-			iYield += GET_PLAYER(ePlayer).GetPlayerTraits()->GetLekmodTraitInt(LTI_RING_IMPROVEMENT_CULTURE);
+			iYield += GET_PLAYER(ePlayer).GetPlayerTraits()->GetTraitInt(LTI_RING_IMPROVEMENT_CULTURE);
 	}
 	// Celts: from their era, unimproved forest next to an own city yields Faith (on the tile, user 2026-10-14)
 	if (eYield == YIELD_FAITH && ePlayer != NO_PLAYER && getOwner() == ePlayer && getFeatureType() == FEATURE_FOREST && getImprovementType() == NO_IMPROVEMENT)
 	{
 		const CvPlayerTraits* pTraits = GET_PLAYER(ePlayer).GetPlayerTraits();
-		const int iPerForest = pTraits->GetLekmodTraitInt(LTI_FOREST_CITY_FAITH_PER_FOREST);
-		const int eEra = pTraits->GetLekmodTraitType(LTI_FOREST_CITY_ERA);
+		const int iPerForest = pTraits->GetTraitInt(LTI_FOREST_CITY_FAITH_PER_FOREST);
+		const int eEra = pTraits->GetTraitType(LTI_FOREST_CITY_ERA);
 		if (iPerForest != 0 && eEra != -1 && (int)GET_PLAYER(ePlayer).GetCurrentEra() >= eEra)
 		{
 			for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
@@ -9942,19 +9942,19 @@ int CvPlot::calculateYield(YieldTypes eYield, bool bDisplay)
 		}
 	}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// UAE: from the Modern Era luxury tiles yield less Gold (not below 0)
 	if (eYield == YIELD_GOLD && ePlayer != NO_PLAYER && getOwner() == ePlayer)
 	{
 		const CvPlayerTraits* pTraits = GET_PLAYER(ePlayer).GetPlayerTraits();
-		const int eEra = pTraits->GetLekmodTraitType(LTI_ERA_BONUS_ERA);
+		const int eEra = pTraits->GetTraitType(LTI_ERA_BONUS_ERA);
 		const ResourceTypes eLux = getResourceType(GET_PLAYER(ePlayer).getTeam());
-		if (eEra != -1 && pTraits->GetLekmodTraitInt(LTI_ERA_LUXURY_GOLD) != 0 && (int)GET_PLAYER(ePlayer).GetCurrentEra() >= eEra
+		if (eEra != -1 && pTraits->GetTraitInt(LTI_ERA_LUXURY_GOLD) != 0 && (int)GET_PLAYER(ePlayer).GetCurrentEra() >= eEra
 			&& eLux != NO_RESOURCE && GC.getResourceInfo(eLux)->getResourceUsage() == RESOURCEUSAGE_LUXURY)
-#ifdef LEKMOD_SPECS_2026_10_23
-			iYield = std::max(0, iYield + pTraits->GetLekmodTraitInt(LTI_ERA_LUXURY_GOLD) * ((int)GET_PLAYER(ePlayer).GetCurrentEra() - eEra + 1));
+#ifdef SPECS_2026_10_23
+			iYield = std::max(0, iYield + pTraits->GetTraitInt(LTI_ERA_LUXURY_GOLD) * ((int)GET_PLAYER(ePlayer).GetCurrentEra() - eEra + 1));
 #else
-			iYield = std::max(0, iYield + pTraits->GetLekmodTraitInt(LTI_ERA_LUXURY_GOLD));
+			iYield = std::max(0, iYield + pTraits->GetTraitInt(LTI_ERA_LUXURY_GOLD));
 #endif
 	}
 #endif
@@ -10644,8 +10644,8 @@ bool CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 									if(playerI.getTeam() == eTeam)
 									{
 										iFinderGold += playerI.GetPlayerTraits()->GetNaturalWonderFirstFinderGold();
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-										iFinderGold += playerI.GetPlayerTraits()->GetLekmodTraitInt(LTI_NW_FINDER_GOLD_PER_ERA) * ((int)GET_TEAM(eTeam).GetCurrentEra() + 1);
+#ifdef CIV_TRAIT_FLAGS
+										iFinderGold += playerI.GetPlayerTraits()->GetTraitInt(LTI_NW_FINDER_GOLD_PER_ERA) * ((int)GET_TEAM(eTeam).GetCurrentEra() + 1);
 #endif
 									}
 								}
@@ -10678,8 +10678,8 @@ bool CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 									if(playerI.getTeam() == eTeam)
 									{
 										iFinderGold += playerI.GetPlayerTraits()->GetNaturalWonderSubsequentFinderGold();
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-										iFinderGold += playerI.GetPlayerTraits()->GetLekmodTraitInt(LTI_NW_FINDER_GOLD_PER_ERA) * ((int)GET_TEAM(eTeam).GetCurrentEra() + 1);
+#ifdef CIV_TRAIT_FLAGS
+										iFinderGold += playerI.GetPlayerTraits()->GetTraitInt(LTI_NW_FINDER_GOLD_PER_ERA) * ((int)GET_TEAM(eTeam).GetCurrentEra() + 1);
 #endif
 
 									}
@@ -10717,7 +10717,7 @@ bool CvPlot::setRevealed(TeamTypes eTeam, bool bNewValue, bool bTerrainOnly, Tea
 								}
 							}
 						}
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 						// First finder gold per era of the finding team (Ancient = 1x), not scaled by difficulty
 						if (bFirstFinder)
 						{
@@ -11422,9 +11422,9 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 			// Remove Feature
 			if(getFeatureType() != NO_FEATURE)
 			{
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 				// an improvement build keeps a feature the builder's civ keeps (Vietnam: Marsh); the plain "Remove" build still clears it
-				if(pkBuildInfo->isFeatureRemove(getFeatureType()) && !(pkBuildInfo->getImprovement() != NO_IMPROVEMENT && GET_PLAYER(ePlayer).LekmodKeepsFeatureOnBuild(getFeatureType())))
+				if(pkBuildInfo->isFeatureRemove(getFeatureType()) && !(pkBuildInfo->getImprovement() != NO_IMPROVEMENT && GET_PLAYER(ePlayer).KeepsFeatureOnBuild(getFeatureType())))
 #else
 				if(pkBuildInfo->isFeatureRemove(getFeatureType()))
 #endif
@@ -11439,11 +11439,11 @@ bool CvPlot::changeBuildProgress(BuildTypes eBuild, int iChange, PlayerTypes ePl
 						GET_PLAYER(pCity->getOwner()).ChangeNumChops(iProduction);
 #endif
 						pCity->changeFeatureProduction(iProduction);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-						if (GET_PLAYER(pCity->getOwner()).GetPlayerTraits()->GetLekmodTraitInt(LTI_CHOP_FAITH_COST) > 0)
+#ifdef CIV_TRAIT_FLAGS
+						if (GET_PLAYER(pCity->getOwner()).GetPlayerTraits()->GetTraitInt(LTI_CHOP_FAITH_COST) > 0)
 						{
 							CvPlayer& kChopper = GET_PLAYER(pCity->getOwner());
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 							const int iFaithLost = std::min(iProduction, kChopper.GetFaith());
 							kChopper.ChangeFaith(-iFaithLost);
 							if (iFaithLost > 0 && kChopper.GetID() == GC.getGame().getActivePlayer())
@@ -12790,7 +12790,7 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 	}
 
 	// Nature yield
-#ifdef LEKMOD_YIELD_WITH_BUILD_VIEWER_TEAM
+#ifdef YIELD_WITH_BUILD_VIEWER_TEAM
 	// the resource counts if ePlayer's team sees it (getTeam() is the plot owner's: NO_TEAM on unowned plots, which dropped the resource's own yield)
 	iYield = calculateNatureYield(eYield, eTeam, bIgnoreFeature);
 #else
@@ -12798,7 +12798,7 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 #endif
 
 	ImprovementTypes eImprovement = (ImprovementTypes)GC.getBuildInfo(eBuild)->getImprovement();
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 	if (eImprovement != NO_IMPROVEMENT && GC.getImprovementInfo(eImprovement) && GC.getImprovementInfo(eImprovement)->IsOverridesTileYields())
 	{
 		return GC.getImprovementInfo(eImprovement)->GetYieldChange(eYield);
@@ -13051,8 +13051,8 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 			if(pWorkingCity != NULL && !isImpassable() && !isMountain())
 			{
 				iYield += pWorkingCity->GetTerrainExtraYield(getTerrainType(), eYield);
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-				iYield += pWorkingCity->GetLekmodTechTerrainYield(this, eYield);
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
+				iYield += pWorkingCity->GetTechTerrainYield(this, eYield);
 #endif
 			}
 		}
@@ -13125,9 +13125,9 @@ int CvPlot::getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUp
 	}
 
 	iYield += GC.getGame().getPlotExtraYield(m_iX, m_iY, eYield);
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 	// the plot as it would be after the build
-	iYield += GetLekmodAdjacentFeatureYield(eYield, (eImprovement != NO_IMPROVEMENT) ? eImprovement : getImprovementType(), bIgnoreFeature ? NO_FEATURE : getFeatureType());
+	iYield += GetAdjacentFeatureYield(eYield, (eImprovement != NO_IMPROVEMENT) ? eImprovement : getImprovementType(), bIgnoreFeature ? NO_FEATURE : getFeatureType());
 #endif
 
 	if(ePlayer != NO_PLAYER)

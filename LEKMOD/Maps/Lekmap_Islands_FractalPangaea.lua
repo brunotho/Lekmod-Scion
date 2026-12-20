@@ -3,7 +3,7 @@
 -- Coastal bonus + inland-sea spray are NOT owned here.
 ------------------------------------------------------------------------------
 
-function LekIslands_GetFractalPangaeaPolicy()
+function Islands_GetFractalPangaeaPolicy()
 	return {
 		id = "fractal_pangaea",
 		channels = {
@@ -94,6 +94,6 @@ function LekIslands_GetFractalPangaeaPolicy()
 end
 
 -- Back-compat alias for older includes / docs.
-function LekIslands_GetCompactPolicy()
-	return LekIslands_GetFractalPangaeaPolicy();
+function Islands_GetCompactPolicy()
+	return Islands_GetFractalPangaeaPolicy();
 end

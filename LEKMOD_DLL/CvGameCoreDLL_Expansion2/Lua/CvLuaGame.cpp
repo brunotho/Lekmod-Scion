@@ -206,13 +206,13 @@ void CvLuaGame::RegisterMembers(lua_State* L)
 
 	Method(GetVotesNeededForDiploVictory);
 	Method(IsUnitedNationsActive);
-#ifdef LEKMOD_CONGRESS_CYCLE
-	Method(LekmodIsBlackout);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	Method(LekmodSetRegionalLuxury);
-	Method(LekmodIsRegionalLuxury);
-	Method(LekmodGetAuctions);
-	Method(LekmodGetBerlin);
+#ifdef CONGRESS_CYCLE
+	Method(IsBlackout);
+#ifdef SPECIAL_CITY_STATES
+	Method(SetRegionalLuxury);
+	Method(IsRegionalLuxury);
+	Method(GetAuctions);
+	Method(GetBerlin);
 #endif
 #endif
 
@@ -1329,24 +1329,24 @@ int CvLuaGame::lGetVotesNeededForDiploVictory(lua_State* L)
 {
 	return BasicLuaMethod(L, &CvGame::GetVotesNeededForDiploVictory);
 }
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 //------------------------------------------------------------------------------
-//bool LekmodIsBlackout(int iObserver = -1); Demographics are disabled (Blackout proposal; for iObserver also when
+//bool IsBlackout(int iObserver = -1); Demographics are disabled (Blackout proposal; for iObserver also when
 //another civ owns a building with Buildings.DemographicsBlackout, the Ministry of Truth)
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-int CvLuaGame::lLekmodSetRegionalLuxury(lua_State* L)
+#ifdef SPECIAL_CITY_STATES
+int CvLuaGame::lSetRegionalLuxury(lua_State* L)
 {
-	GC.getGame().LekmodSetRegionalLuxury((ResourceTypes)lua_tointeger(L, 1), (PlayerTypes)luaL_optint(L, 2, -1));
+	GC.getGame().SetRegionalLuxury((ResourceTypes)lua_tointeger(L, 1), (PlayerTypes)luaL_optint(L, 2, -1));
 	return 0;
 }
-// Game.LekmodGetAuctions(iPlayer): { {Index, State (0 none, 1 open, 2 done), Minor, OpenTurn, Winner, EndTurn, MyBid}, ... } for the auctions that ever opened
-int CvLuaGame::lLekmodGetAuctions(lua_State* L)
+// Game.GetAuctions(iPlayer): { {Index, State (0 none, 1 open, 2 done), Minor, OpenTurn, Winner, EndTurn, MyBid}, ... } for the auctions that ever opened
+int CvLuaGame::lGetAuctions(lua_State* L)
 {
 	const int iPlayer = lua_tointeger(L, 1);
 	CvGame& kGame = GC.getGame();
 	lua_createtable(L, 0, 0);
 	int iIndex = 1;
-	for (int iAuction = 0; iAuction < CvGame::NUM_LEKMOD_AUCTIONS; iAuction++)
+	for (int iAuction = 0; iAuction < CvGame::NUM_AUCTIONS; iAuction++)
 	{
 		if (kGame.LekmodAuction(iAuction, CvGame::LAF_STATE) == CvGame::LAS_NONE)
 			continue;
@@ -1358,21 +1358,21 @@ int CvLuaGame::lLekmodGetAuctions(lua_State* L)
 		lua_pushinteger(L, kGame.LekmodAuction(iAuction, CvGame::LAF_WINNER)); lua_setfield(L, -2, "Winner");
 		lua_pushinteger(L, kGame.LekmodAuction(iAuction, CvGame::LAF_END_TURN)); lua_setfield(L, -2, "EndTurn");
 		lua_pushinteger(L, (iPlayer >= 0 && iPlayer < MAX_MAJOR_CIVS) ? kGame.LekmodAuction(iAuction, CvGame::LAF_BIDS + iPlayer) : 0); lua_setfield(L, -2, "MyBid");
-		lua_pushinteger(L, (iPlayer >= 0 && iPlayer < MAX_MAJOR_CIVS) ? kGame.LekmodCambridgeNumWorks((PlayerTypes)iPlayer) : 0); lua_setfield(L, -2, "MyWorks");
+		lua_pushinteger(L, (iPlayer >= 0 && iPlayer < MAX_MAJOR_CIVS) ? kGame.CambridgeNumWorks((PlayerTypes)iPlayer) : 0); lua_setfield(L, -2, "MyWorks");
 		lua_rawseti(L, -2, iIndex++);
 	}
 	return 1;
 }
-// Game.LekmodGetBerlin(): {State (0 waiting, 1 announced, 2 heir chosen), Deadline, Heir, CooldownEnd, CityOwner, CityID}; nil without Berlin
-int CvLuaGame::lLekmodGetBerlin(lua_State* L)
+// Game.GetBerlin(): {State (0 waiting, 1 announced, 2 heir chosen), Deadline, Heir, CooldownEnd, CityOwner, CityID}; nil without Berlin
+int CvLuaGame::lGetBerlin(lua_State* L)
 {
 	CvGame& kGame = GC.getGame();
-	if (kGame.LekmodBerlinMinor() == NO_PLAYER)
+	if (kGame.BerlinMinor() == NO_PLAYER)
 	{
 		lua_pushnil(L);
 		return 1;
 	}
-	CvCity* pCity = kGame.LekmodBerlinCity();
+	CvCity* pCity = kGame.BerlinCity();
 	lua_createtable(L, 0, 6);
 	lua_pushinteger(L, kGame.LekmodBerlin(CvGame::LBF_STATE)); lua_setfield(L, -2, "State");
 	lua_pushinteger(L, kGame.LekmodBerlin(CvGame::LBF_DEADLINE)); lua_setfield(L, -2, "Deadline");
@@ -1382,21 +1382,21 @@ int CvLuaGame::lLekmodGetBerlin(lua_State* L)
 	lua_pushinteger(L, pCity ? pCity->GetID() : -1); lua_setfield(L, -2, "CityID");
 	return 1;
 }
-int CvLuaGame::lLekmodIsRegionalLuxury(lua_State* L)
+int CvLuaGame::lIsRegionalLuxury(lua_State* L)
 {
-	lua_pushboolean(L, GC.getGame().LekmodIsRegionalLuxury((ResourceTypes)lua_tointeger(L, 1)));
+	lua_pushboolean(L, GC.getGame().IsRegionalLuxury((ResourceTypes)lua_tointeger(L, 1)));
 	return 1;
 }
 #endif
-int CvLuaGame::lLekmodIsBlackout(lua_State* L)
+int CvLuaGame::lIsBlackout(lua_State* L)
 {
-	bool bBlackout = GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BLACKOUT) != 0;
-#ifdef LEKMOD_SPY_WONDERS
+	bool bBlackout = GC.getGame().GetGameLeagues()->SumActive(LRC_BLACKOUT) != 0;
+#ifdef SPY_WONDERS
 	const int iObserver = luaL_optint(L, 1, -1);
 	for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS && !bBlackout && iObserver >= 0; iPlayer++)
 	{
 		if (iPlayer != iObserver && GET_PLAYER((PlayerTypes)iPlayer).isAlive()
-			&& CvPlayerEspionage::LekmodPlayerBuildingValue((PlayerTypes)iPlayer, CvPlayerEspionage::LSB_DEMOGRAPHICS_BLACKOUT) > 0)
+			&& CvPlayerEspionage::PlayerBuildingValue((PlayerTypes)iPlayer, CvPlayerEspionage::LSB_DEMOGRAPHICS_BLACKOUT) > 0)
 			bBlackout = true;
 	}
 #endif
@@ -2032,8 +2032,8 @@ int CvLuaGame::lGetNumResourceRequiredForUnit(lua_State* L)
 		return 0;
 	}
 
-#ifdef LEKMOD_POLICY_REWORK
-	const int iNumNeeded = (GC.getGame().getActivePlayer() != NO_PLAYER) ? GET_PLAYER(GC.getGame().getActivePlayer()).GetLekmodUnitResourceRequirement(eUnit, eResource) : pkUnitInfo->GetResourceQuantityRequirement(eResource);
+#ifdef POLICY_REWORK
+	const int iNumNeeded = (GC.getGame().getActivePlayer() != NO_PLAYER) ? GET_PLAYER(GC.getGame().getActivePlayer()).GetUnitResourceRequirement(eUnit, eResource) : pkUnitInfo->GetResourceQuantityRequirement(eResource);
 #else
 	const int iNumNeeded = pkUnitInfo->GetResourceQuantityRequirement(eResource);
 #endif
@@ -2054,8 +2054,8 @@ int CvLuaGame::lGetNumResourceRequiredForBuilding(lua_State* L)
 	int iNumNeeded = 0;
 	if(pkBuildingInfo && pkResourceInfo)
 	{
-#ifdef LEKMOD_POLICY_REWORK
-		iNumNeeded = (GC.getGame().getActivePlayer() != NO_PLAYER) ? GET_PLAYER(GC.getGame().getActivePlayer()).GetLekmodBuildingResourceRequirement(eBuilding, eResource) : pkBuildingInfo->GetResourceQuantityRequirement(eResource);
+#ifdef POLICY_REWORK
+		iNumNeeded = (GC.getGame().getActivePlayer() != NO_PLAYER) ? GET_PLAYER(GC.getGame().getActivePlayer()).GetBuildingResourceRequirement(eBuilding, eResource) : pkBuildingInfo->GetResourceQuantityRequirement(eResource);
 #else
 		iNumNeeded = pkBuildingInfo->GetResourceQuantityRequirement(eResource);
 #endif
@@ -2379,7 +2379,7 @@ int CvLuaGame::lSetMinimumFaithNextPantheon(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetAvailablePantheonBeliefs(lua_State* L)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// read the optional player before lua_createtable: with no argument the new table would sit at index 1
 	const PlayerTypes eLekmodPlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
 #endif
@@ -2391,7 +2391,7 @@ int CvLuaGame::lGetAvailablePantheonBeliefs(lua_State* L)
 	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailablePantheonBeliefs();
 	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// UI only: optional player (default: the active player), so beliefs taken this turn by others still show
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailablePantheonBeliefs(eLekmodPlayer);
 #else
@@ -2411,7 +2411,7 @@ int CvLuaGame::lGetAvailablePantheonBeliefs(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetAvailableFounderBeliefs(lua_State* L)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// read the optional player before lua_createtable: with no argument the new table would sit at index 1
 	const PlayerTypes eLekmodPlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
 #endif
@@ -2423,7 +2423,7 @@ int CvLuaGame::lGetAvailableFounderBeliefs(lua_State* L)
 	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFounderBeliefs();
 	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// UI only: optional player (default: the active player), so beliefs taken this turn by others still show
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFounderBeliefs(eLekmodPlayer);
 #else
@@ -2443,7 +2443,7 @@ int CvLuaGame::lGetAvailableFounderBeliefs(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetAvailableFollowerBeliefs(lua_State* L)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// read the optional player before lua_createtable: with no argument the new table would sit at index 1
 	const PlayerTypes eLekmodPlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
 #endif
@@ -2455,7 +2455,7 @@ int CvLuaGame::lGetAvailableFollowerBeliefs(lua_State* L)
 	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFollowerBeliefs();
 	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// UI only: optional player (default: the active player), so beliefs taken this turn by others still show
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableFollowerBeliefs(eLekmodPlayer);
 #else
@@ -2475,7 +2475,7 @@ int CvLuaGame::lGetAvailableFollowerBeliefs(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetAvailableEnhancerBeliefs(lua_State* L)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// read the optional player before lua_createtable: with no argument the new table would sit at index 1
 	const PlayerTypes eLekmodPlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
 #endif
@@ -2487,7 +2487,7 @@ int CvLuaGame::lGetAvailableEnhancerBeliefs(lua_State* L)
 	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableEnhancerBeliefs();
 	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// UI only: optional player (default: the active player), so beliefs taken this turn by others still show
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableEnhancerBeliefs(eLekmodPlayer);
 #else
@@ -2507,7 +2507,7 @@ int CvLuaGame::lGetAvailableEnhancerBeliefs(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetAvailableBonusBeliefs(lua_State* L)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// read the optional player before lua_createtable: with no argument the new table would sit at index 1
 	const PlayerTypes eLekmodPlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
 #endif
@@ -2519,7 +2519,7 @@ int CvLuaGame::lGetAvailableBonusBeliefs(lua_State* L)
 	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableBonusBeliefs();
 	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// UI only: optional player (default: the active player), so beliefs taken this turn by others still show
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableBonusBeliefs(eLekmodPlayer);
 #else
@@ -2539,7 +2539,7 @@ int CvLuaGame::lGetAvailableBonusBeliefs(lua_State* L)
 //------------------------------------------------------------------------------
 int CvLuaGame::lGetAvailableReformationBeliefs(lua_State* L)
 {
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// read the optional player before lua_createtable: with no argument the new table would sit at index 1
 	const PlayerTypes eLekmodPlayer = (PlayerTypes)luaL_optint(L, 1, GC.getGame().getActivePlayer());
 #endif
@@ -2551,7 +2551,7 @@ int CvLuaGame::lGetAvailableReformationBeliefs(lua_State* L)
 	const std::vector<BeliefTypes>& availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableReformationBeliefs();
 	for (std::vector<BeliefTypes>::const_iterator it = availableBeliefs.begin(); it != availableBeliefs.end(); ++it)
 #else
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	// UI only: optional player (default: the active player), so beliefs taken this turn by others still show
 	std::vector<BeliefTypes> availableBeliefs = GC.getGame().GetGameReligions()->GetAvailableReformationBeliefs(eLekmodPlayer);
 #else

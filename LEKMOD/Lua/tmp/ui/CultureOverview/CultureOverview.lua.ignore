@@ -65,39 +65,39 @@ g_InfluenceByPlayer = nil;		-- The data model for the "Influence by Player" tab.
 g_YourCultureSelectionMode = "ClickToMove";	-- Determines whether to use "click to move" or "click to view".
 
 -- LEKMOD (2026-10-24): several works picked with Shift+click, moved together into one building's empty slots
-g_LekmodMultiSelection = {};
-local function LekmodSameSlot(a, b)
+g_MultiSelection = {};
+local function SameSlot(a, b)
 	return a.CityID == b.CityID and a.BuildingClassID == b.BuildingClassID and a.GreatWorkSlotIndex == b.GreatWorkSlotIndex;
 end
-function LekmodMultiSelectionIndex(slot)
-	for i, v in ipairs(g_LekmodMultiSelection) do
-		if (LekmodSameSlot(v, slot)) then return i; end
+function MultiSelectionIndex(slot)
+	for i, v in ipairs(g_MultiSelection) do
+		if (SameSlot(v, slot)) then return i; end
 	end
 	return nil;
 end
-function LekmodToggleMultiSelection(slot)
-	local i = LekmodMultiSelectionIndex(slot);
+function ToggleMultiSelection(slot)
+	local i = MultiSelectionIndex(slot);
 	if (i ~= nil) then
-		table.remove(g_LekmodMultiSelection, i);
+		table.remove(g_MultiSelection, i);
 	elseif (slot.GreatWorkIndex ~= -1 and not slot.Locked
-		and (#g_LekmodMultiSelection == 0 or g_LekmodMultiSelection[1].GreatWorkSlotType == slot.GreatWorkSlotType)) then
-		table.insert(g_LekmodMultiSelection, {CityID = slot.CityID, BuildingClassID = slot.BuildingClassID,
+		and (#g_MultiSelection == 0 or g_MultiSelection[1].GreatWorkSlotType == slot.GreatWorkSlotType)) then
+		table.insert(g_MultiSelection, {CityID = slot.CityID, BuildingClassID = slot.BuildingClassID,
 			GreatWorkSlotIndex = slot.GreatWorkSlotIndex, GreatWorkSlotType = slot.GreatWorkSlotType});
 	end
 end
 -- the picked works go into the empty slots of the clicked building, as many as fit; the rest stay
-function LekmodMoveMultiSelection(target)
+function MoveMultiSelection(target)
 	local playerID = Game.GetActivePlayer();
 	local freeSlots = {};
 	for _, v in ipairs(g_GreatWorkSlots) do
 		if (v.CityID == target.CityID and v.BuildingClassID == target.BuildingClassID and v.GreatWorkIndex == -1
-			and v.GreatWorkSlotType == g_LekmodMultiSelection[1].GreatWorkSlotType) then
+			and v.GreatWorkSlotType == g_MultiSelection[1].GreatWorkSlotType) then
 			table.insert(freeSlots, v);
 		end
 	end
 	table.sort(freeSlots, function(a, b) return a.GreatWorkSlotIndex < b.GreatWorkSlotIndex; end);
 	local n = 1;
-	for _, work in ipairs(g_LekmodMultiSelection) do
+	for _, work in ipairs(g_MultiSelection) do
 		local dest = freeSlots[n];
 		if (dest == nil) then break; end
 		if (not (work.CityID == dest.CityID and work.BuildingClassID == dest.BuildingClassID)) then
@@ -106,7 +106,7 @@ function LekmodMoveMultiSelection(target)
 			n = n + 1;
 		end
 	end
-	g_LekmodMultiSelection = {};
+	g_MultiSelection = {};
 end
 
 g_CurrentGreatWorkSlot = nil;	-- The selected great work slot.
@@ -503,8 +503,8 @@ Controls.TabButtonSwapGreatWorks:RegisterCallback( Mouse.eLClick, function() Tab
 -- LEKMOD (user, 2026-12-18): Great Works are only swapped with AI players, so multiplayer has no Swap tab
 if Game.IsGameMultiPlayer() then
 	Controls.TabButtonSwapGreatWorks:SetHide(true);
-	Controls.LekmodTabStack:CalculateSize();
-	Controls.LekmodTabStack:ReprocessAnchoring();
+	Controls.TabStack:CalculateSize();
+	Controls.TabStack:ReprocessAnchoring();
 end
 Controls.TabButtonCultureVictory:RegisterCallback( Mouse.eLClick, function() TabSelect("CultureVictory"); end );
 Controls.TabButtonPlayerInfluence:RegisterCallback( Mouse.eLClick, function() TabSelect("PlayerInfluence"); end );
@@ -610,66 +610,66 @@ g_ColumnSizes = {
 -- Kyte End
 
 -- LEKMOD: what Great Works in this building do (column header and wonder icon tooltips), read from the building data
-local function LekmodIsTrue(v)
+local function IsTrue(v)
 	return v == true or v == 1;
 end
-local function LekmodYieldList(rows)
+local function YieldList(rows)
 	local parts = {};
 	for _, r in ipairs(rows) do
 		local yield = GameInfo.Yields[r.YieldType];
 		local s = "+" .. r.Value .. " " .. (yield and yield.IconString or "") .. " " .. (yield and Locale.ConvertTextKey(yield.Description) or "");
 		if (r.PerEra) then
-			s = s .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_PER_ERA");
+			s = s .. Locale.ConvertTextKey("TXT_KEY_GWFX_PER_ERA");
 		end
 		table.insert(parts, s);
 	end
 	return table.concat(parts, ", ");
 end
-function LekmodGreatWorkEffectText(building)
+function GreatWorkEffectText(building)
 	local lines = {};
 	local cityRows, holdRows = {}, {};
 	for row in GameInfo.Building_GreatWorkYieldChanges{BuildingType = building.Type} do
 		if ((row.YieldChange or 0) ~= 0) then table.insert(cityRows, {YieldType = row.YieldType, Value = row.YieldChange}); end
 		if ((row.HoldingYield or 0) ~= 0) then table.insert(holdRows, {YieldType = row.YieldType, Value = row.HoldingYield}); end
 	end
-	if (#cityRows > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_CITY", LekmodYieldList(cityRows))); end
-	if (#holdRows > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_HOLDING", LekmodYieldList(holdRows))); end
+	if (#cityRows > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_CITY", YieldList(cityRows))); end
+	if (#holdRows > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_HOLDING", YieldList(holdRows))); end
 	local mod = building.GreatWorkYieldModifier or 0;
 	if (mod == 100) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_DOUBLE"));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_DOUBLE"));
 	elseif (mod ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_MOD", mod));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_MOD", mod));
 	end
 	if ((building.GreatWorkHappiness or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_HAPPINESS", building.GreatWorkHappiness));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_HAPPINESS", building.GreatWorkHappiness));
 	end
 	if ((building.GreatWorkMilitaryProductionModifier or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_MILITARY", building.GreatWorkMilitaryProductionModifier));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_MILITARY", building.GreatWorkMilitaryProductionModifier));
 	end
 	local perSlot, allFilled = {}, {};
 	-- LEKMOD (2026-10-24): rows on the city tile, in every city, or as % modifiers
 	local perSlotMod, allTile, allGlobal = {}, {}, {};
 	for row in GameInfo.Building_GreatWorkFilledYields{BuildingType = building.Type} do
-		local r = {YieldType = row.YieldType, Value = row.Yield, PerEra = LekmodIsTrue(row.PerEra)};
-		if (LekmodIsTrue(row.Modifier)) then
+		local r = {YieldType = row.YieldType, Value = row.Yield, PerEra = IsTrue(row.PerEra)};
+		if (IsTrue(row.Modifier)) then
 			r.Value = r.Value .. "%";
 			table.insert(perSlotMod, r);
-		elseif (LekmodIsTrue(row.CityTile)) then table.insert(allTile, r);
-		elseif (LekmodIsTrue(row.Global)) then table.insert(allGlobal, r);
-		elseif (LekmodIsTrue(row.PerSlot)) then table.insert(perSlot, r); else table.insert(allFilled, r); end
+		elseif (IsTrue(row.CityTile)) then table.insert(allTile, r);
+		elseif (IsTrue(row.Global)) then table.insert(allGlobal, r);
+		elseif (IsTrue(row.PerSlot)) then table.insert(perSlot, r); else table.insert(allFilled, r); end
 	end
-	if (#perSlot > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_PER_SLOT", LekmodYieldList(perSlot))); end
-	if (#perSlotMod > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_PER_SLOT_MOD", LekmodYieldList(perSlotMod))); end
+	if (#perSlot > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_PER_SLOT", YieldList(perSlot))); end
+	if (#perSlotMod > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_PER_SLOT_MOD", YieldList(perSlotMod))); end
 	local count = building.GreatWorkCount or 0;
-	if (#allFilled > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_ALL", count, LekmodYieldList(allFilled))); end
-	if (#allTile > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_ALL_TILE", count, LekmodYieldList(allTile))); end
-	if (#allGlobal > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_ALL_GLOBAL", count, LekmodYieldList(allGlobal))); end
-	if (LekmodIsTrue(building.LekmodLockedGreatWorkSlots)) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_LOCKED")); end
+	if (#allFilled > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_ALL", count, YieldList(allFilled))); end
+	if (#allTile > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_ALL_TILE", count, YieldList(allTile))); end
+	if (#allGlobal > 0) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_ALL_GLOBAL", count, YieldList(allGlobal))); end
+	if (IsTrue(building.LockedGreatWorkSlots)) then table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_LOCKED")); end
 	if ((building.GreatWorkFilledGPRateModifier or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_GP", count, building.GreatWorkFilledGPRateModifier));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_GP", count, building.GreatWorkFilledGPRateModifier));
 	end
 	if ((building.GreatWorkFilledNearbyTourismMod or 0) ~= 0) then
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_NEARBY_TOURISM", count, building.GreatWorkFilledNearbyTourismMod, building.GreatWorkFilledNearbyTourismRange or 0));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_GWFX_NEARBY_TOURISM", count, building.GreatWorkFilledNearbyTourismMod, building.GreatWorkFilledNearbyTourismRange or 0));
 	end
 	local text = Locale.ConvertTextKey(building.Description);
 	if (#lines > 0) then
@@ -748,7 +748,7 @@ function RefreshYourCulture()
 		}
 		
 		IconHookup(building.PortraitIndex, g_IconSize, building.IconAtlas, data.ColumnImageControl);
-		data.ColumnImageControl:SetToolTipString(LekmodGreatWorkEffectText(building));
+		data.ColumnImageControl:SetToolTipString(GreatWorkEffectText(building));
   
 		return entry;
     end
@@ -864,10 +864,10 @@ function RefreshYourCulture()
 				PortraitIndex = building.PortraitIndex,
 				IconAtlas = building.IconAtlas,
 				Description = building.Description,
-				LekmodToolTip = LekmodGreatWorkEffectText(building),
+				LekmodToolTip = GreatWorkEffectText(building),
 				GreatWorkSlotType = building.GreatWorkSlotType,
 				GreatWorkSlotIcons = greatWorkSlotIcons[building.GreatWorkSlotType],
-				Locked = LekmodIsTrue(building.LekmodLockedGreatWorkSlots),
+				Locked = IsTrue(building.LockedGreatWorkSlots),
 			});
 		end
 	end
@@ -1036,10 +1036,10 @@ function SortAndDisplayYourCulture()
     function GetHighlightTexture(data)
 		local currentGreatWorkSlot = g_CurrentGreatWorkSlot;
 		-- LEKMOD (2026-10-24): picked works shine, empty slots of the same type are the targets
-		if (#g_LekmodMultiSelection > 0) then
-			if (LekmodMultiSelectionIndex(data) ~= nil) then
+		if (#g_MultiSelection > 0) then
+			if (MultiSelectionIndex(data) ~= nil) then
 				return data.Icons.SelectedIcon;
-			elseif (data.GreatWorkIndex == -1 and data.GreatWorkSlotType == g_LekmodMultiSelection[1].GreatWorkSlotType) then
+			elseif (data.GreatWorkIndex == -1 and data.GreatWorkSlotType == g_MultiSelection[1].GreatWorkSlotType) then
 				return "GreatWorks_Yellow_HL_34.dds";
 			end
 			return nil;
@@ -1307,14 +1307,14 @@ function SortAndDisplayYourCulture()
 					if(greatWork.Index >= 0) then
 						control.Icon:SetTexture(icons.FilledIcon);
 						if (selectionPoint.Locked) then
-							control.Icon:SetToolTipString(greatWork.ToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_GW_SLOT_LOCKED"));
+							control.Icon:SetToolTipString(greatWork.ToolTip .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_GW_SLOT_LOCKED"));
 						else
 							control.Icon:SetToolTipString(greatWork.ToolTip);
 						end
 					else
 						control.Icon:SetTexture(icons.EmptyIcon);
 						if (wonder.Locked) then
-							control.Icon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_GWFX_LOCKED"));
+							control.Icon:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_GWFX_LOCKED"));
 						else
 							control.Icon:SetToolTipString(nil);
 						end
@@ -1370,9 +1370,9 @@ function SortAndDisplayYourCulture()
 				-- A work in a locked slot never leaves it (it can't be picked, and nothing can be swapped with it).
 				if (UIManager:GetShift()) then
 					g_CurrentGreatWorkSlot = nil;
-					LekmodToggleMultiSelection(selectionPoint);
-				elseif (#g_LekmodMultiSelection > 0) then
-					LekmodMoveMultiSelection(selectionPoint);
+					ToggleMultiSelection(selectionPoint);
+				elseif (#g_MultiSelection > 0) then
+					MoveMultiSelection(selectionPoint);
 				elseif(g_CurrentGreatWorkSlot and (g_CurrentGreatWorkSlot.GreatWorkSlotType == selectionPoint.GreatWorkSlotType)) then
 
 					local currentGreatWorkSlot = g_CurrentGreatWorkSlot;
@@ -2153,7 +2153,7 @@ function RefreshCultureVictory()
 				end
 				-- LEKMOD: Charter of Civil Liberties uses 5 levels
 				if (pPlayer.LekmodGetDissatisfactionLevel ~= nil and pPlayer:LekmodGetDissatisfactionLevel() > 0) then
-					szOpinionString = Locale.ConvertTextKey("TXT_KEY_LEKMOD_OPINION_LEVEL_" .. pPlayer:LekmodGetDissatisfactionLevel());
+					szOpinionString = Locale.ConvertTextKey("TXT_KEY_OPINION_LEVEL_" .. pPlayer:LekmodGetDissatisfactionLevel());
 				end
 				row.iPublicOpinion = iOpinion;
 				row.strPublicOpinion = szOpinionString;

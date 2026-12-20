@@ -621,7 +621,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		
 		const std::vector<FreeResourceCities>& vRules = trait->GetFreeResourceCities();
 		std::vector<const FreeResourceCities*> vRulesToPlace;
-		std::map<const FreeResourceCities*, int> mapLekmodQuantity; // Indonesia: smaller grants for coastal cities on a used landmass
+		std::map<const FreeResourceCities*, int> mapQuantity; // Indonesia: smaller grants for coastal cities on a used landmass
 		std::map<int, std::vector<const FreeResourceCities*> > groupedRules;
 
 		for (size_t i = 0; i < vRules.size(); ++i)
@@ -660,8 +660,8 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 				if (bAlreadyUsedArea)
 				{
 					// a coastal city other than the first may still get the smaller grant
-					if (kRule.m_iLekmodCoastalQuantity > 0 && isCoastal() && owningPlayer.GetNumCitiesFounded() > 1)
-						mapLekmodQuantity[&kRule] = kRule.m_iLekmodCoastalQuantity;
+					if (kRule.m_iCoastalQuantity > 0 && isCoastal() && owningPlayer.GetNumCitiesFounded() > 1)
+						mapQuantity[&kRule] = kRule.m_iCoastalQuantity;
 					else
 						continue;
 				}
@@ -697,9 +697,9 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 				}
 			}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 			// Indonesia: one rule of the group is left out for the whole game (picked from the starting plot, the same on every machine)
-			if (owningPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_CYCLE_GROUP_SKIP_ONE) > 0 && owningPlayer.getStartingPlot() != NULL)
+			if (owningPlayer.GetPlayerTraits()->GetTraitInt(LTI_CYCLE_GROUP_SKIP_ONE) > 0 && owningPlayer.getStartingPlot() != NULL)
 			{
 				int iGroupSize = 0;
 				for (size_t iAll = 0; iAll < vRules.size(); ++iAll)
@@ -757,23 +757,23 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 			const FreeResourceCities* pRule = vRulesToPlace[i];
 			if (!pRule)
 				continue;
-			const int iLekmodQuantity = (mapLekmodQuantity.find(pRule) != mapLekmodQuantity.end()) ? mapLekmodQuantity[pRule] : pRule->m_iResourceQuantity;
+			const int iLekmodQuantity = (mapQuantity.find(pRule) != mapQuantity.end()) ? mapQuantity[pRule] : pRule->m_iResourceQuantity;
 
 			if (pRule->m_bCity)
 			{
 #ifdef LEKMOD_FREE_RESOURCE_CITY_GRANT
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-				if (owningPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_FREE_RESOURCE_ON_CITY_TILE) > 0)
+#ifdef CIV_TRAIT_FLAGS
+				if (owningPlayer.GetPlayerTraits()->GetTraitInt(LTI_FREE_RESOURCE_ON_CITY_TILE) > 0)
 				{
 					// Indonesia: the resource replaces the city tile's resource (kept by the tile on capture);
 					// the city yields of Trait_FreeResourceCityYieldChanges still apply once per city
-					bool bLekmodHasYield = false;
+					bool bHasYield = false;
 					for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
 						if (GetYieldFromFreeResourceCity((YieldTypes)iYield) != 0)
-							bLekmodHasYield = true;
+							bHasYield = true;
 					plot()->setResourceType(NO_RESOURCE, 0);
 					plot()->setResourceType(pRule->m_eResource, iLekmodQuantity);
-					if (!bLekmodHasYield)
+					if (!bHasYield)
 						for (int iYield = 0; iYield < NUM_YIELD_TYPES; ++iYield)
 						{
 							const int iYieldChange = owningPlayer.GetPlayerTraits()->GetFreeResourceCityYieldChange((YieldTypes)iYield);
@@ -853,7 +853,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	// Add Resource Quantity to total (placed early to make sure policies can handle the resources located on the city tile)
 	if (plot()->getResourceType() != NO_RESOURCE)
 	{
-		if (GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)plot()->getResourceType()))
+		if (GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)plot()->getResourceType()))
 		{
 			owningPlayer.changeNumResourceTotal(plot()->getResourceType(), plot()->getNumResourceForPlayer(getOwner()));
 		}
@@ -919,7 +919,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 	// Add Resource Quantity to total
 	if(plot()->getResourceType() != NO_RESOURCE)
 	{
-		if(GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)plot()->getResourceType()))
+		if(GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)plot()->getResourceType()))
 		{
 			owningPlayer.changeNumResourceTotal(plot()->getResourceType(), plot()->getNumResourceForPlayer(getOwner()));
 		}
@@ -1020,7 +1020,7 @@ void CvCity::init(int iID, PlayerTypes eOwner, int iX, int iY, bool bBumpUnits, 
 		}
 	}
 
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 	// One-time effects for founding the city on a resource (Salt, Stone, Cattle...)
 	if (bInitialFounding)
 	{
@@ -1220,8 +1220,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 {
 	VALIDATE_OBJECT
 	m_syncArchive.reset();
-#ifdef LEKMOD_WONDER_TIE_RULES
-	m_iLekmodLastProductionTurn = -1;
+#ifdef WONDER_TIE_RULES
+	m_iLastProductionTurn = -1;
 #endif
 
 #ifdef AUI_WARNING_FIXES
@@ -1280,8 +1280,8 @@ void CvCity::reset(int iID, PlayerTypes eOwner, int iX, int iY, bool bConstructo
 #if defined(LEKMOD_BUILDING_EXCESS_GROWTH)
 	m_iExcessGrowthModifier = 0;
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	m_aLekmodTimedBuildings.clear();
+#ifdef CITY_TIMED_BUILDINGS
+	m_aTimedBuildings.clear();
 #endif
 	m_iOverflowProduction = 0;
 	m_iFeatureProduction = 0;
@@ -1964,7 +1964,7 @@ void CvCity::PreKill()
 	// If this city was built on a Resource, remove its Quantity from total
 	if(pPlot->getResourceType() != NO_RESOURCE)
 	{
-		if(GET_TEAM(getTeam()).LekmodHasResourceTradeTech((ResourceTypes)pPlot->getResourceType()))
+		if(GET_TEAM(getTeam()).HasResourceTradeTech((ResourceTypes)pPlot->getResourceType()))
 		{
 			GET_PLAYER(getOwner()).changeNumResourceTotal(pPlot->getResourceType(), -pPlot->getNumResourceForPlayer(getOwner()));
 		}
@@ -2253,11 +2253,11 @@ void CvCity::doUpdateCacheOnTurn()
 //	--------------------------------------------------------------------------------
 void CvCity::doTurn()
 {
-#ifdef LEKMOD_POLICY_REWORK
-	LekmodUpdatePolicyFreeBuildings();
+#ifdef POLICY_REWORK
+	UpdatePolicyFreeBuildings();
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	LekmodDoTimedBuildings();
+#ifdef CITY_TIMED_BUILDINGS
+	DoTimedBuildings();
 #endif
 #ifdef AUI_PERF_LOGGING_FORMATTING_TWEAKS
 	AI_PERF_FORMAT("City-AI-perf.csv", ("CvCity::doTurn, Turn %03d, %s, %s", GC.getGame().getElapsedGameTurns(), GetPlayer()->getCivilizationShortDescription(), getName().c_str()));
@@ -2266,9 +2266,9 @@ void CvCity::doTurn()
 #endif
 
 	doUpdateCacheOnTurn();
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
+#ifdef CONDITIONAL_BUILDING_YIELDS
 	// conditional yields on the city tile (borders, connections, religions next door) change without a plot event
-	if (LekmodHasCityTileBuildingYields())
+	if (HasCityTileBuildingYields())
 		plot()->updateYield();
 #endif
 
@@ -2280,11 +2280,11 @@ void CvCity::doTurn()
 	{
 		CvAssertMsg(m_iDamage <= GetMaxHitPoints(), "Somehow a city has more damage than hit points. Please show this to a gameplay programmer immediately.");
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 		// Base rate, or the defense buildings' rate (Walls 15 ... Command Bunker 50); no capital or building-defense bonus
-		int iHitsHealed = GetLekmodHealPerTurn();
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-		if (LekmodPatchLevel() < 4)
+		int iHitsHealed = GetHealPerTurn();
+#ifdef PATCH_LEVEL_SWITCH
+		if (PatchLevel() < 4)
 		{
 			iHitsHealed = GetV354HealPerTurn(); // city healing is a patch 4 rule
 		}
@@ -2352,8 +2352,8 @@ void CvCity::doTurn()
 			}
 		}
 #endif
-#ifdef LEKMOD_WONDER_TIE_RULES
-		CvGame::LekmodSetWonderTieWindow(true);
+#ifdef WONDER_TIE_RULES
+		CvGame::SetWonderTieWindow(true);
 #endif
 		bool bAllowNoProduction = !doCheckProduction();
 
@@ -2362,9 +2362,9 @@ void CvCity::doTurn()
 		DoUpdateIndustrialRouteToCapital();
 
 		doProduction(bAllowNoProduction);
-#ifdef LEKMOD_WONDER_TIE_RULES
-		CvGame::LekmodSetWonderTieWindow(false);
-		m_iLekmodLastProductionTurn = GC.getGame().getGameTurn();
+#ifdef WONDER_TIE_RULES
+		CvGame::SetWonderTieWindow(false);
+		m_iLastProductionTurn = GC.getGame().getGameTurn();
 #endif
 
 		doDecay();
@@ -2408,8 +2408,8 @@ void CvCity::doTurn()
 #endif
 #elif defined(AUI_PLAYER_FIX_JONS_CULTURE_IS_T100)
 		if (getJONSCulturePerTurnTimes100() > 0
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-			&& !GET_PLAYER(getOwner()).IsLekmodYieldsFrozen()
+#ifdef POLICY_PICK_FREEZE
+			&& !GET_PLAYER(getOwner()).IsYieldsFrozen()
 #endif
 			)
 		{
@@ -3157,11 +3157,11 @@ void CvCity::buildWonderYieldCache()
 						iReligionYield += pReligion->m_Beliefs.GetYieldChangeWorldWonder(eYield);
 #if defined(LEKMOD_RELIGIOUS_TOLERANCE_EXTENDED)
 						{
-							std::vector<BeliefTypes> aeLekmodExtra;
-							GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-							for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+							std::vector<BeliefTypes> aeExtra;
+							GetCityReligions()->GetExtraPantheons(aeExtra);
+							for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 							{
-								CvBeliefEntry* pkSecondaryBelief = GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX]);
+								CvBeliefEntry* pkSecondaryBelief = GC.GetGameBeliefs()->GetEntry(aeExtra[iLX]);
 								if (pkSecondaryBelief != NULL)
 								{
 									iReligionYield += pkSecondaryBelief->GetBuildingClassYieldChange(eBuildingClass, eYield);
@@ -3417,11 +3417,11 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 	{
 		return false;
 	}
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 	// a captured Militaristic City-State's unique unit: only the captured city trains it
-	if ((UnitTypes)getCivilizationInfo().getCivilizationUnits(pkUnitEntry->GetUnitClassType()) != eUnit && !GET_PLAYER(getOwner()).LekmodHasCapturedMilitaristicUU(eUnit, this)
-#ifdef LEKMOD_SPECS_2026_11_18
-		&& !GET_PLAYER(getOwner()).LekmodCanTrainReplacedUnit(eUnit)
+	if ((UnitTypes)getCivilizationInfo().getCivilizationUnits(pkUnitEntry->GetUnitClassType()) != eUnit && !GET_PLAYER(getOwner()).HasCapturedMilitaristicUU(eUnit, this)
+#ifdef SPECS_2026_11_18
+		&& !GET_PLAYER(getOwner()).CanTrainReplacedUnit(eUnit)
 #endif
 		)
 	{
@@ -3429,7 +3429,7 @@ bool CvCity::canTrain(UnitTypes eUnit, bool bContinue, bool bTestVisible, bool b
 	}
 #endif
 
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	if (pkUnitEntry->IsLekmodCapitalOnly() && !isCapital())
 	{
 		return false;
@@ -3608,7 +3608,7 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 	{
 		return false;
 	}
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// another building of the same class in the city (a Baray from Angkor Wat) rules this one out (the Garden)
 	{
 		static std::vector<std::vector<BuildingTypes> > s_aClassMembers;
@@ -3688,8 +3688,8 @@ bool CvCity::canConstruct(BuildingTypes eBuilding, bool bContinue, bool bTestVis
 			continue;
 		}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		if(pkBuildingInfo->IsBuildingClassNeededInCity(iI) && !GET_PLAYER(getOwner()).GetPlayerTraits()->IsLekmodBuildingNoClassesNeeded((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()))
+#ifdef CIV_TRAIT_FLAGS
+		if(pkBuildingInfo->IsBuildingClassNeededInCity(iI) && !GET_PLAYER(getOwner()).GetPlayerTraits()->IsBuildingNoClassesNeeded((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()))
 #else
 		if(pkBuildingInfo->IsBuildingClassNeededInCity(iI))
 #endif
@@ -4697,7 +4697,7 @@ void CvCity::DoPickResourceDemanded(bool bCurrentResourceInvalid)
 #ifdef NQ_WLTKD_RESOURCE_DEMAND_EXPIRES
 			// after doing so, reset the timer so that this demand expires and a new one
 			// will replace it if it isn't fulfilled. The duration is 2x the length of the WTLKD
-#ifdef LEKMOD_WLTKD_DEMAND_EXPIRES_AFTER_ONE_LENGTH
+#ifdef WLTKD_DEMAND_EXPIRES_AFTER_ONE_LENGTH
 			int iNumTurns = GC.getCITY_RESOURCE_WLTKD_TURNS();
 #else
 			int iNumTurns = GC.getCITY_RESOURCE_WLTKD_TURNS() * 2;
@@ -5078,11 +5078,11 @@ int CvCity::getProductionExperience(UnitTypes eUnit)
 			}
 			iExperience += getDomainFreeExperience((DomainTypes)(pkUnitInfo->GetDomainType()));
 			iExperience += getDomainFreeExperienceFromGreatWorks((DomainTypes)(pkUnitInfo->GetDomainType()));
-#ifdef LEKMOD_UNIT_FREE_EXPERIENCE
+#ifdef UNIT_FREE_EXPERIENCE
 			iExperience += pkUnitInfo->GetLekmodFreeExperience();
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-			iExperience += kOwner.GetPlayerTraits()->GetLekmodTrainedUnitExperience(this);
+#ifdef CIV_TRAIT_FLAGS
+			iExperience += kOwner.GetPlayerTraits()->GetTrainedUnitExperience(this);
 #endif
 
 			iExperience += getSpecialistFreeExperience();
@@ -5144,8 +5144,8 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 				{
 					pUnit->setHasPromotion(ePromotion, true);
 				}
-#ifdef LEKMOD_POST_CHANGES
-				else if (pUnit->IsLekmodCivilianFor(ePromotion))
+#ifdef POST_CHANGES
+				else if (pUnit->IsCivilianFor(ePromotion))
 				{
 					pUnit->setHasPromotion(ePromotion, true);
 				}
@@ -5153,16 +5153,16 @@ void CvCity::addProductionExperience(CvUnit* pUnit, bool bConscript)
 			}
 		}
 	}
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	GET_PLAYER(getOwner()).GetPlayerTraits()->LekmodApplyTrainedUnitEffects(this, pUnit);
+#ifdef CIV_TRAIT_FLAGS
+	GET_PLAYER(getOwner()).GetPlayerTraits()->ApplyTrainedUnitEffects(this, pUnit);
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	LekmodOnUnitTrained(pUnit);
+#ifdef CITY_TIMED_BUILDINGS
+	OnUnitTrained(pUnit);
 #endif
-#ifdef LEKMOD_UNIT_IDEOLOGY_PROMOTIONS
+#ifdef UNIT_IDEOLOGY_PROMOTIONS
 	{
 		const PolicyBranchTypes eIdeology = GET_PLAYER(getOwner()).GetPlayerPolicies()->GetLateGamePolicyTree();
-		const std::vector<std::pair<int, int> >& aIdeologyPromotions = pUnit->getUnitInfo().GetLekmodIdeologyPromotions();
+		const std::vector<std::pair<int, int> >& aIdeologyPromotions = pUnit->getUnitInfo().GetIdeologyPromotions();
 		for (uint i = 0; i < aIdeologyPromotions.size() && eIdeology != NO_POLICY_BRANCH_TYPE; i++)
 			if (aIdeologyPromotions[i].first == (int)eIdeology)
 				pUnit->setHasPromotion((PromotionTypes)aIdeologyPromotions[i].second, true);
@@ -6164,20 +6164,20 @@ int CvCity::GetPurchaseCost(UnitTypes eUnit)
 		return 0;
 	}
 
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Great People bought with Gold: escalating shared cost (Patronage finisher)
-	if (GET_PLAYER(getOwner()).LekmodCanGoldPurchaseGreatPerson(eUnit))
+	if (GET_PLAYER(getOwner()).CanGoldPurchaseGreatPerson(eUnit))
 	{
-		return GET_PLAYER(getOwner()).GetLekmodGreatPersonGoldCost();
+		return GET_PLAYER(getOwner()).GetGreatPersonGoldCost();
 	}
 	// Allied Militaristic City-States' unique units: fixed % of the normal price, no other purchase modifiers (Treaty of Arms)
-	if (GET_PLAYER(getOwner()).LekmodIsAllyMilitaristicUU(eUnit))
+	if (GET_PLAYER(getOwner()).IsAllyMilitaristicUU(eUnit))
 	{
 		int iUUCost = GetPurchaseCostFromProduction(getProductionNeeded(eUnit));
-		iUUCost *= (100 + GET_PLAYER(getOwner()).GetLekmodAllyUUPurchaseMod());
+		iUUCost *= (100 + GET_PLAYER(getOwner()).GetAllyUUPurchaseMod());
 		iUUCost /= 100;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		iUUCost = iUUCost * (100 - GET_PLAYER(getOwner()).GetLekmodEarlyMilitaryPurchaseDiscount(eUnit)) / 100;
+#ifdef CIV_TRAIT_FLAGS
+		iUUCost = iUUCost * (100 - GET_PLAYER(getOwner()).GetEarlyMilitaryPurchaseDiscount(eUnit)) / 100;
 #endif
 		const int iUUDivisor = GC.getGOLD_PURCHASE_VISIBLE_DIVISOR();
 		iUUCost /= iUUDivisor;
@@ -6201,9 +6201,9 @@ int CvCity::GetPurchaseCost(UnitTypes eUnit)
 	// Cost of purchasing units modified?
 	iCost *= (100 + GET_PLAYER(getOwner()).GetUnitPurchaseCostModifier());
 	iCost /= 100;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Tunisia: cheaper early military units
-	iCost = iCost * (100 - GET_PLAYER(getOwner()).GetLekmodEarlyMilitaryPurchaseDiscount(eUnit)) / 100;
+	iCost = iCost * (100 - GET_PLAYER(getOwner()).GetEarlyMilitaryPurchaseDiscount(eUnit)) / 100;
 #endif
 #if defined(LEKMOD_BUILDING_FIRST_PURCHASE_DISCOUNT)
 	if (GetNumThingsPurchasedThisTurn() == 0)
@@ -6529,8 +6529,8 @@ int CvCity::GetPurchaseCost(BuildingTypes eBuilding)
 	// Cost of purchasing buildings modified?
 	iCost *= (100 + GET_PLAYER(getOwner()).GetPlayerPolicies()->GetNumericModifier(POLICYMOD_BUILDING_PURCHASE_COST_MODIFIER));
 	iCost /= 100;
-#ifdef LEKMOD_POLICY_REWORK
-	iCost *= (100 + GET_PLAYER(getOwner()).GetLekmodBuildingClassPurchaseMod((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()));
+#ifdef POLICY_REWORK
+	iCost *= (100 + GET_PLAYER(getOwner()).GetBuildingClassPurchaseMod((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()));
 	iCost /= 100;
 #endif
 #if defined(LEKMOD_BUILDING_FIRST_PURCHASE_DISCOUNT)
@@ -6887,8 +6887,8 @@ int CvCity::getGeneralProductionModifiers(CvString* toolTipSink) const
 {
 	int iMultiplier = 0;
 
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
-	iMultiplier += GetLekmodResourceProductionMod(NO_UNITCOMBAT, toolTipSink);
+#ifdef RESOURCE_CITY_EFFECTS
+	iMultiplier += GetResourceProductionMod(NO_UNITCOMBAT, toolTipSink);
 #endif
 
 	// Railroad to capital?
@@ -6917,11 +6917,11 @@ int CvCity::getGeneralProductionModifiers(CvString* toolTipSink) const
 	return iMultiplier;
 }
 
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 //	--------------------------------------------------------------------------------
 /// Production bonus from resources whose ProductionModUnitCombat equals eOnlyCombat (NO_UNITCOMBAT = all production):
 /// LocalProductionMod when connected in this city, CityCenterProductionMod instead when the city stands on it
-int CvCity::GetLekmodResourceProductionMod(UnitCombatTypes eOnlyCombat, CvString* toolTipSink) const
+int CvCity::GetResourceProductionMod(UnitCombatTypes eOnlyCombat, CvString* toolTipSink) const
 {
 	int iMultiplier = 0;
 	for (int iResource = 0; iResource < GC.getNumResourceInfos(); iResource++)
@@ -6936,12 +6936,12 @@ int CvCity::GetLekmodResourceProductionMod(UnitCombatTypes eOnlyCombat, CvString
 		if (pkResource->getCityCenterProductionMod() != 0 && plot()->getResourceType() == eResource)
 		{
 			iTempMod = pkResource->getCityCenterProductionMod();
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_CITY_CENTER_RESOURCE", iTempMod, pkResource->GetTextKey());
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CITY_CENTER_RESOURCE", iTempMod, pkResource->GetTextKey());
 		}
 		else if (pkResource->getLocalProductionMod() != 0 && IsHasResourceLocal(eResource, /*bTestVisible*/ false))
 		{
 			iTempMod = pkResource->getLocalProductionMod();
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_LOCAL_RESOURCE", iTempMod, pkResource->GetTextKey());
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LOCAL_RESOURCE", iTempMod, pkResource->GetTextKey());
 		}
 		iMultiplier += iTempMod;
 	}
@@ -6997,12 +6997,12 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		iMultiplier += iTempMod;
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CAPITAL_SETTLER_PLAYER", iTempMod);
 	}
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	if (!isCapital() && pkUnitInfo->IsFound())
 	{
-		iTempMod = GetLekmodNonCapitalSettlerModifier();
+		iTempMod = GetNonCapitalSettlerModifier();
 		iMultiplier += iTempMod;
-		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_NONCAPITAL_SETTLER", iTempMod);
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_NONCAPITAL_SETTLER", iTempMod);
 	}
 #endif
 
@@ -7024,7 +7024,7 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		{
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_UNIT_COMBAT_TYPE", iTempMod);
 		}
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 		// City built on a resource (e.g. Rubber: armored units)
 		const ResourceTypes eCenterResource = plot()->getResourceType();
 		if (eCenterResource != NO_RESOURCE)
@@ -7034,11 +7034,11 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 			{
 				iTempMod = pkCenterResource->getCityCenterUnitCombatProductionMod();
 				iMultiplier += iTempMod;
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_CITY_CENTER_RESOURCE", iTempMod, pkCenterResource->GetTextKey());
+				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CITY_CENTER_RESOURCE", iTempMod, pkCenterResource->GetTextKey());
 			}
 		}
 		// Resource production bonus limited to this unit combat type (e.g. Obsidian: Melee)
-		iMultiplier += GetLekmodResourceProductionMod(eUnitCombatType, toolTipSink);
+		iMultiplier += GetResourceProductionMod(eUnitCombatType, toolTipSink);
 #endif
 	}
 
@@ -7068,8 +7068,8 @@ int CvCity::getProductionModifier(UnitTypes eUnit, CvString* toolTipSink) const
 		}
 
 		iTempMod = thisPlayer.getSpaceProductionModifier();
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-		iTempMod += thisPlayer.LekmodSpecialCSAllySpaceProductionModifier(); // Baikonur's ally
+#ifdef SPECIAL_CITY_STATES
+		iTempMod += thisPlayer.SpecialCSAllySpaceProductionModifier(); // Baikonur's ally
 #endif
 		iMultiplier += iTempMod;
 		if(toolTipSink && iTempMod)
@@ -7136,35 +7136,35 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 
 	int iTempMod;
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// trait: % Production towards early buildings in cities with an improvement (Inca: Quarry, Ancient Era buildings)
-	iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodEarlyBuildingProductionMod(this, eBuilding);
+	iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetEarlyBuildingProductionMod(this, eBuilding);
 	if (iTempMod != 0)
 	{
 		iMultiplier += iTempMod;
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_BUILDING_TRAIT", iTempMod);
 	}
 	// trait: % Production towards buildings and wonders with enough adjacent unimproved forest (Celts, from an era)
-	if (GetLekmodForestCityCount() >= std::max(1, GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodTraitInt(LTI_FOREST_CITY_COUNT)))
+	if (GetForestCityCount() >= std::max(1, GET_PLAYER(getOwner()).GetPlayerTraits()->GetTraitInt(LTI_FOREST_CITY_COUNT)))
 	{
-		iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodTraitInt(LTI_FOREST_CITY_PRODUCTION_MOD);
+		iTempMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetTraitInt(LTI_FOREST_CITY_PRODUCTION_MOD);
 		if (iTempMod != 0)
 		{
 			iMultiplier += iTempMod;
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_FOREST_CITY", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_FOREST_CITY", iTempMod);
 		}
 	}
 #endif
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// World Congress (Climate Change Reparations: power plants)
 	iTempMod = GC.getGame().GetGameLeagues()->LekmodBuildingProductionModifier((BuildingClassTypes)thisBuildingEntry->GetBuildingClassType());
 	if (iTempMod != 0)
 	{
 		iMultiplier += iTempMod;
-		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_CONGRESS", iTempMod);
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CONGRESS", iTempMod);
 	}
 #endif
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// policies: % Production toward early buildings (Colonial Infrastructure: buildings from before the Renaissance; not wonders)
 	if (!::isWorldWonderClass(kBuildingClassInfo) && !::isTeamWonderClass(kBuildingClassInfo) && !::isNationalWonderClass(kBuildingClassInfo))
 	{
@@ -7182,7 +7182,7 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 		}
 		iMultiplier += iTempMod;
 		if (toolTipSink && iTempMod)
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_EARLY_BUILDING", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_EARLY_BUILDING", iTempMod);
 	}
 #endif
 
@@ -7226,11 +7226,11 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 						if(eEra != NO_ERA)
 						{
 							iTempMod = pReligion->m_Beliefs.GetWonderProductionModifier(eEra);
-							std::vector<BeliefTypes> aeLekmodExtra;
-							GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-							for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+							std::vector<BeliefTypes> aeExtra;
+							GetCityReligions()->GetExtraPantheons(aeExtra);
+							for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 							{
-								const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+								const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 								if((int)eEra < GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetObsoleteEra())
 								{
 									iTempMod += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetWonderProductionModifier();
@@ -7256,13 +7256,13 @@ int CvCity::getProductionModifier(BuildingTypes eBuilding, CvString* toolTipSink
 		{
 			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_BUILDING_CITY", iTempMod);
 		}
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 		// Ziggurat: % per city of the owner
-		iTempMod = GetLekmodBuildingStat(12, false) * GET_PLAYER(getOwner()).getNumCities();
+		iTempMod = GetBuildingStat(12, false) * GET_PLAYER(getOwner()).getNumCities();
 		iMultiplier += iTempMod;
 		if(toolTipSink && iTempMod)
 		{
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_BUILDING_PER_CITY", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_BUILDING_PER_CITY", iTempMod);
 		}
 #endif
 	}
@@ -7912,9 +7912,9 @@ void CvCity::processResource(ResourceTypes eResource, int iChange)
 
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 // Florence: an art Great Work into the next empty slot of this building when the newest one is iTurns old (the first one at once)
-void CvCity::LekmodCollectArtGreatWork(BuildingTypes eBuilding, int iTurns)
+void CvCity::CollectArtGreatWork(BuildingTypes eBuilding, int iTurns)
 {
 	CvBuildingEntry* pBuildingInfo = GC.getBuildingInfo(eBuilding);
 	CvGameCulture* pCulture = GC.getGame().GetGameCulture();
@@ -7970,16 +7970,16 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 	if(pBuildingInfo == NULL)
 		return;
 
-#ifdef LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION
+#ifdef MIDTURN_IDEOLOGY_NOTIFICATION
 	// A Factory (or another ideology building) during the turn: the ideology prompt appears now, not at the next turn
-	const bool bLekmodIdeologyBuilding = iChange > 0 && !bObsolete && pBuildingInfo->GetXBuiltTriggersIdeologyChoice() > 0
+	const bool bIdeologyBuilding = iChange > 0 && !bObsolete && pBuildingInfo->GetXBuiltTriggersIdeologyChoice() > 0
 		&& GC.getGame().isFinalInitialized();
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Malagasy: completing the Heroic Epic gives a Mpiambina
-	if (iChange > 0 && bFirst && !bObsolete && GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodTraitType(LTI_BUILDING_FREE_UNIT_BUILDING) == pBuildingInfo->GetBuildingClassType())
+	if (iChange > 0 && bFirst && !bObsolete && GET_PLAYER(getOwner()).GetPlayerTraits()->GetTraitType(LTI_BUILDING_FREE_UNIT_BUILDING) == pBuildingInfo->GetBuildingClassType())
 	{
-		const int eUnitClass = GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodTraitType(LTI_BUILDING_FREE_UNIT_CLASS);
+		const int eUnitClass = GET_PLAYER(getOwner()).GetPlayerTraits()->GetTraitType(LTI_BUILDING_FREE_UNIT_CLASS);
 		const UnitTypes eFreeUnit = (eUnitClass != -1) ? (UnitTypes)GET_PLAYER(getOwner()).getCivilizationInfo().getCivilizationUnits(eUnitClass) : NO_UNIT;
 		if (eFreeUnit != NO_UNIT)
 		{
@@ -7989,7 +7989,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 		}
 	}
 #endif
-#ifdef LEKMOD_CITY_VISION_BUILDINGS
+#ifdef CITY_VISION_BUILDINGS
 	// Extra city vision, ignoring terrain: every plot within the range counts as seen while the building stands
 	if (pBuildingInfo->GetCityVisionChange() > 0 && iChange != 0)
 	{
@@ -8005,7 +8005,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 #endif
 	BuildingClassTypes eBuildingClass = (BuildingClassTypes) pBuildingInfo->GetBuildingClassType();
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	// Houses of Worship (Buildings.WorshipHouse): the first in a city gives 4 Culture, the second 2, further ones nothing
 	if (pBuildingInfo->IsWorshipHouse() && iChange != 0)
 	{
@@ -8025,17 +8025,17 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 #ifdef LEKMOD_PORTUGAL
 	if (iChange != 0)
-		LekmodRefreshFeitoriaEffects(*pBuildingInfo);
+		RefreshFeitoriaEffects(*pBuildingInfo);
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	if (iChange != 0 && pBuildingInfo->IsLekmodYieldsOnCityTile())
+#ifdef POST_CHANGES
+	if (iChange != 0 && pBuildingInfo->IsYieldsOnCityTile())
 		plot()->updateYield();
 #endif
 	CvPlayer& owningPlayer = GET_PLAYER(getOwner());
 	CvTeam& owningTeam = GET_TEAM(getTeam());
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	// fresh water improvement yields are read by the plots: refresh them
-	if (!pBuildingInfo->GetLekmodFreshWaterImprovementYields().empty())
+	if (!pBuildingInfo->GetFreshWaterImprovementYields().empty())
 		updateYield();
 #endif
 #if defined(STANDARDIZE_YIELDS) // move policy and trait pointers moved to the top of processBuilding
@@ -8049,11 +8049,11 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 		// One-shot items
 		if(bFirst && iChange > 0)
 		{
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 			// One-time Science per citizen (Ziggurat)
-			if (pBuildingInfo->GetLekmodInstantSciencePerPop() > 0)
+			if (pBuildingInfo->GetInstantSciencePerPop() > 0)
 			{
-				const int iScience = pBuildingInfo->GetLekmodInstantSciencePerPop() * getPopulation();
+				const int iScience = pBuildingInfo->GetInstantSciencePerPop() * getPopulation();
 				TechTypes eCurrentTech = owningPlayer.GetPlayerTechs()->GetCurrentResearch();
 				if (eCurrentTech != NO_TECH)
 					GET_TEAM(getTeam()).GetTeamTechs()->ChangeResearchProgress(eCurrentTech, iScience, getOwner());
@@ -8067,7 +8067,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				}
 			}
 #endif
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 			// Belief_BuildingClassFreeUnits: the owner's founded religion grants units when this building is finished (Grand Temple)
 			{
 				ReligionTypes eOwnReligion = GC.getGame().GetGameReligions()->GetReligionCreatedByPlayer(getOwner());
@@ -8080,7 +8080,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 						CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
 						if (pkBelief == NULL || !pOwnReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief))
 							continue;
-						const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetLekmodBuildingFreeUnits();
+						const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetBuildingFreeUnits();
 						for (uint j = 0; j < aRows.size(); j++)
 						{
 							if (aRows[j].a != eBuildingClass)
@@ -8097,11 +8097,11 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				}
 			}
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 			// Buildings.ClosestCoastalMinorInfluence: one-time influence with the closest coastal city-state we are at peace with (Colossus)
 			if (pBuildingInfo->GetClosestCoastalMinorInfluence() != 0)
 			{
-				PlayerTypes eMinor = LekmodGetClosestCoastalMinor();
+				PlayerTypes eMinor = GetClosestCoastalMinor();
 				if (eMinor != NO_PLAYER)
 					GET_PLAYER(eMinor).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), pBuildingInfo->GetClosestCoastalMinorInfluence());
 			}
@@ -8129,16 +8129,16 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					GET_PLAYER(eBest).GetMinorCivAI()->AddQuestForPlayer(getOwner(), MINOR_CIV_QUEST_TRADE_ROUTE, GC.getGame().getGameTurn());
 			}
 #endif
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 			// Buildings.ExtraWorldLeaderVote (Extraordinary Session): an extra World Leader vote in 2 turns
 			if (pBuildingInfo->IsExtraWorldLeaderVote())
 			{
 				CvLeague* pLeague = GC.getGame().GetGameLeagues()->GetActiveLeague();
 				if (pLeague != NULL)
-					pLeague->LekmodScheduleExtraLeaderVote();
+					pLeague->ScheduleExtraLeaderVote();
 			}
 #endif
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 			// Buildings.RevealResource: the team sees this resource from now on (saved team list, also used by the base game)
 			if (pBuildingInfo->GetRevealResource() != -1)
 				owningTeam.setForceRevealedResource((ResourceTypes)pBuildingInfo->GetRevealResource(), true);
@@ -8439,10 +8439,10 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				}
 			}
 
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 			// policies: Great Works in empty slots for each new building of a class (Liberated Arts: Courthouses)
 			if (owningPlayer.GetLekmodBuildingClassGreatWorks(eBuildingClass) > 0)
-				owningPlayer.LekmodGrantGreatWorks(this, owningPlayer.GetLekmodBuildingClassGreatWorks(eBuildingClass));
+				owningPlayer.GrantGreatWorks(this, owningPlayer.GetLekmodBuildingClassGreatWorks(eBuildingClass));
 #endif
 #ifdef IDEOLOGY_REWORK_2026_12
 			// policies: Golden Age points for each new building of a class (War Trophies: Courthouses)
@@ -8461,10 +8461,10 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					m_pCityBuildings->SetNumFreeBuilding(eFreeBuildingThisCity, 1);
 				}
 			}
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 			// this exact building comes free (Angkor Wat: the Khmer Baray); it replaces the city's building of its class (the Garden)
 			{
-				const BuildingTypes eFreeSpecific = pBuildingInfo->GetLekmodFreeBuildingThisCityType();
+				const BuildingTypes eFreeSpecific = pBuildingInfo->GetFreeBuildingThisCityType();
 				CvBuildingEntry* pkFreeSpecific = (eFreeSpecific != NO_BUILDING) ? GC.getBuildingInfo(eFreeSpecific) : NULL;
 				if (pkFreeSpecific != NULL)
 				{
@@ -8600,7 +8600,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				else
 				{
 					// get the great work we're spawning		
-#ifdef LEKMOD_GENERIC_GREAT_WORKS
+#ifdef GENERIC_GREAT_WORKS
 					GreatWorkSlotType eGreatWorkSlot = pBuildingInfo->GetGreatWorkSlotType();
 #else
 					GreatWorkSlotType eGreatWorkSlot = CvTypes::getGREAT_WORK_SLOT_LITERATURE();
@@ -8737,7 +8737,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 		ChangeNoOccupiedUnhappinessCount(pBuildingInfo->IsNoOccupiedUnhappiness() * iChange);
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 		// negative building Happiness counts too (Art Hall -1)
 		if(pBuildingInfo->GetHappiness() != 0)
 #else
@@ -8903,7 +8903,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					ResourceTypes eLoopResource = pLoopPlot->getResourceType();
 					if(eLoopResource != NO_RESOURCE && GC.getResourceInfo(eLoopResource)->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 					{
-						if(owningTeam.LekmodHasResourceTradeTech((ResourceTypes)eLoopResource))
+						if(owningTeam.HasResourceTradeTech((ResourceTypes)eLoopResource))
 						{
 							if(pLoopPlot == plot() || (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pLoopPlot->getImprovementType())->IsImprovementResourceTrade(eLoopResource)))
 							{
@@ -8929,7 +8929,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 					ResourceTypes eLoopResource = pLoopPlot->getResourceType();
 					if(eLoopResource != NO_RESOURCE && GC.getResourceInfo(eLoopResource)->getResourceUsage() == RESOURCEUSAGE_LUXURY)
 					{
-						if(owningTeam.LekmodHasResourceTradeTech((ResourceTypes)eLoopResource))
+						if(owningTeam.HasResourceTradeTech((ResourceTypes)eLoopResource))
 						{
 							if(pLoopPlot == plot() || (pLoopPlot->getImprovementType() != NO_IMPROVEMENT && GC.getImprovementInfo(pLoopPlot->getImprovementType())->IsImprovementResourceTrade(eLoopResource)))
 							{
@@ -9070,16 +9070,16 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			{
 				ChangeTerrainExtraYield(((TerrainTypes)iJ), eYield, (GC.getBuildingInfo(eBuilding)->GetTerrainYieldChange(iJ, eYield) * iChange));
 			}
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-			if (eYield == 0 && !pBuildingInfo->GetLekmodTechTerrainYields().empty())
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
+			if (eYield == 0 && !pBuildingInfo->GetTechTerrainYields().empty())
 				updateYield();
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
-			if (eYield == 0 && !pBuildingInfo->GetLekmodPlotYields().empty())
+#ifdef BUILDING_PLOT_YIELDS
+			if (eYield == 0 && !pBuildingInfo->GetPlotYields().empty())
 				updateYield();
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-			if (eYield == 0 && !pBuildingInfo->GetLekmodAdjacentCityYields().empty())
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
+			if (eYield == 0 && !pBuildingInfo->GetAdjacentCityYields().empty())
 			{
 				for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
 				{
@@ -9089,8 +9089,8 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 				}
 			}
 #endif
-#ifdef LEKMOD_POLICY_REWORK
-			if (eYield == 0 && GET_PLAYER(getOwner()).LekmodHasPolicyBuildingTerrainYields())
+#ifdef POLICY_REWORK
+			if (eYield == 0 && GET_PLAYER(getOwner()).HasPolicyBuildingTerrainYields())
 				updateYield();
 #endif
 
@@ -9211,9 +9211,9 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 			if(pkUnitCombatClassInfo)
 			{
 				changeUnitCombatFreeExperience(eUnitCombatClass, pBuildingInfo->GetUnitCombatFreeExperience(iI) * iChange);
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-				if(pBuildingInfo->GetLekmodGlobalUnitCombatFreeExperience(iI) != 0)
-					GET_PLAYER(getOwner()).changeUnitCombatFreeExperiences(eUnitCombatClass, pBuildingInfo->GetLekmodGlobalUnitCombatFreeExperience(iI) * iChange);
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+				if(pBuildingInfo->GetGlobalUnitCombatFreeExperience(iI) != 0)
+					GET_PLAYER(getOwner()).changeUnitCombatFreeExperiences(eUnitCombatClass, pBuildingInfo->GetGlobalUnitCombatFreeExperience(iI) * iChange);
 #endif
 				changeUnitCombatProductionModifier(eUnitCombatClass, pBuildingInfo->GetUnitCombatProductionModifier(iI) * iChange);
 			}
@@ -9244,16 +9244,16 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 	if(!bObsolete)
 	{
 		m_pCityBuildings->ChangeBuildingDefense(pBuildingInfo->GetDefenseModifier() * iChange);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		m_pCityBuildings->ChangeBuildingDefense(GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodBuildingClassDefense((BuildingClassTypes)pBuildingInfo->GetBuildingClassType()) * iChange);
+#ifdef CIV_TRAIT_FLAGS
+		m_pCityBuildings->ChangeBuildingDefense(GET_PLAYER(getOwner()).GetPlayerTraits()->GetBuildingClassDefense((BuildingClassTypes)pBuildingInfo->GetBuildingClassType()) * iChange);
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 		if (iChange > 0)
-			LekmodOnBuildingAdded(pBuildingInfo);
+			OnBuildingAdded(pBuildingInfo);
 #endif
-#ifdef LEKMOD_SPECS_2026_12_12
-		if (iChange > 0 && bFirst && pBuildingInfo->GetLekmodFreeFoundedReligionMissionaries() > 0)
-			LekmodSpawnFoundedReligionMissionaries(pBuildingInfo->GetLekmodFreeFoundedReligionMissionaries());
+#ifdef SPECS_2026_12_12
+		if (iChange > 0 && bFirst && pBuildingInfo->GetFreeFoundedReligionMissionaries() > 0)
+			SpawnFoundedReligionMissionaries(pBuildingInfo->GetFreeFoundedReligionMissionaries());
 #endif
 #if defined(LEKMOD_GARRISON_YIELD_EFFECTS) // Add the garrison strength bonus NOTE: this is not inside of a if(GetGarrisonedUnit()) since that would make it only apply if the city is garrisoned on construction
 		m_pCityBuildings->ChangeGarrisonStrengthBonus(pBuildingInfo->GetGarrisonStrengthBonus() * iChange);
@@ -9268,9 +9268,9 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, 
 
 		owningTeam.changeBuildingClassCount(eBuildingClass, iChange);
 		owningPlayer.changeBuildingClassCount(eBuildingClass, iChange);
-#ifdef LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION
-		if (bLekmodIdeologyBuilding)
-			owningPlayer.LekmodTestMidTurnIdeologyNotification();
+#ifdef MIDTURN_IDEOLOGY_NOTIFICATION
+		if (bIdeologyBuilding)
+			owningPlayer.TestMidTurnIdeologyNotification();
 #endif
 	}
 
@@ -9391,21 +9391,21 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 				int iFollowers = GetCityReligions()->GetNumFollowers(eNewMajority);
 
 				int iReligionYieldChange = pReligion->m_Beliefs.GetCityYieldChange(getPopulation(), (YieldTypes)iYield);
-#ifdef LEKMOD_HOLY_CITY_YIELDS
+#ifdef HOLY_CITY_YIELDS
 				// Belief_HolyCityYieldChanges for yields other than Culture/Faith (those go to the player totals): Salat +4 Production
 				if (iYield != YIELD_CULTURE && iYield != YIELD_FAITH && GetCityReligions()->IsHolyCityForReligion(eNewMajority))
 					iReligionYieldChange += pReligion->m_Beliefs.GetHolyCityYieldChange((YieldTypes)iYield);
 #endif
-				std::vector<BeliefTypes> aeLekmodExtra;
-				GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-				for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
+				std::vector<BeliefTypes> aeExtra;
+				GetCityReligions()->GetExtraPantheons(aeExtra);
+				for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
 				{
-					const BeliefTypes eSecondaryPantheon = aeLekmodExtra[iLX];
+					const BeliefTypes eSecondaryPantheon = aeExtra[iLX];
 					if (getPopulation() >= GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetMinPopulation())
 						iReligionYieldChange += GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon)->GetCityYieldChange((YieldTypes)iYield);
 				}
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
-				iReligionYieldChange += GetLekmodBeliefCityConditionYield(pReligion, NO_BELIEF, (YieldTypes)iYield);
+#ifdef BELIEF_EXTRA_TABLES
+				iReligionYieldChange += GetBeliefCityConditionYield(pReligion, NO_BELIEF, (YieldTypes)iYield);
 #endif
 #if !defined(STANDARDIZE_YIELDS) // remove switch and compress stack
 				switch (iYield)
@@ -9426,8 +9426,8 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 				if (IsRouteToCapitalConnected())
 				{
 					int iReligionChange = pReligion->m_Beliefs.GetYieldChangeTradeRoute((YieldTypes)iYield);
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-						iReligionChange += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetYieldChangeTradeRoute((YieldTypes)iYield);
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+						iReligionChange += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetYieldChangeTradeRoute((YieldTypes)iYield);
 #if !defined(STANDARDIZE_YIELDS) // remove switch and compress stack
 					switch (iYield)
 					{
@@ -9467,8 +9467,8 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 					ChangeBaseYieldRateFromReligion((YieldTypes)iYield, pReligion->m_Beliefs.GetYieldChangeAnySpecialist((YieldTypes)iYield));
 #else
 					int iReligionChange = pReligion->m_Beliefs.GetYieldChangeAnySpecialist((YieldTypes)iYield);
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-						iReligionChange += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetYieldChangeAnySpecialist((YieldTypes)iYield);
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+						iReligionChange += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetYieldChangeAnySpecialist((YieldTypes)iYield);
 					ChangeBaseYieldRateFromReligion((YieldTypes)iYield, iReligionChange);
 #endif
 #endif
@@ -9493,15 +9493,15 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 					{
 						int iYieldFromBuilding = pReligion->m_Beliefs.GetBuildingClassYieldChange(eBuildingClass, (YieldTypes)iYield, iFollowers);
 #if defined(LEKMOD_RELIGIOUS_TOLERANCE_EXTENDED)
-						for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-							iYieldFromBuilding += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetBuildingClassYieldChange(eBuildingClass, (YieldTypes)iYield);
+						for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+							iYieldFromBuilding += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetBuildingClassYieldChange(eBuildingClass, (YieldTypes)iYield);
 #endif
 						if (isWorldWonderClass(*pkBuildingClassInfo))
 						{
 							iYieldFromBuilding += pReligion->m_Beliefs.GetYieldChangeWorldWonder((YieldTypes)iYield);
 #if defined(LEKMOD_RELIGIOUS_TOLERANCE_EXTENDED)
-							for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-								iYieldFromBuilding += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetYieldChangeWorldWonder((YieldTypes)iYield);
+							for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+								iYieldFromBuilding += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetYieldChangeWorldWonder((YieldTypes)iYield);
 #endif
 						}
 
@@ -9597,7 +9597,7 @@ void CvCity::UpdateReligion(ReligionTypes eNewMajority)
 		}
 	}
 
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// The Hungering Throne counts the other cities' religions: refresh the capital's tile
 	if (!isCapital() && GET_PLAYER(getOwner()).getCapitalCity() != NULL)
 		GET_PLAYER(getOwner()).getCapitalCity()->plot()->updateYield();
@@ -9879,10 +9879,10 @@ int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink) const
 			{
 				bool bAtPeace = GET_TEAM(getTeam()).getAtWarCount(false) == 0;
 				iReligionGrowthMod = pReligion->m_Beliefs.GetCityGrowthModifier(bAtPeace);
-				std::vector<BeliefTypes> aeLekmodExtra;
-				GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-				for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-					iReligionGrowthMod += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetCityGrowthModifier();
+				std::vector<BeliefTypes> aeExtra;
+				GetCityReligions()->GetExtraPantheons(aeExtra);
+				for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+					iReligionGrowthMod += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetCityGrowthModifier();
 				iTotalMod += iReligionGrowthMod;
 				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_FOODMOD_RELIGION", iReligionGrowthMod);
 			}
@@ -9890,8 +9890,8 @@ int CvCity::foodDifferenceTimes100(bool bBottom, CvString* toolTipSink) const
 
 		// Cities stop growing when empire is very unhappy
 #ifdef AUI_CITIZENS_GET_VALUE_CONSIDER_GROWTH_MODIFIERS
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		if (!GC.getGame().isOption(GAMEOPTION_NO_HAPPINESS) && GET_PLAYER(getOwner()).GetLekmodPenaltyExcessHappiness(iExtraHappiness) <= /*-10*/ GC.getVERY_UNHAPPY_THRESHOLD())
+#ifdef CIV_TRAIT_FLAGS
+		if (!GC.getGame().isOption(GAMEOPTION_NO_HAPPINESS) && GET_PLAYER(getOwner()).GetPenaltyExcessHappiness(iExtraHappiness) <= /*-10*/ GC.getVERY_UNHAPPY_THRESHOLD())
 #else
 		if (!GC.getGame().isOption(GAMEOPTION_NO_HAPPINESS) && GET_PLAYER(getOwner()).GetExcessHappiness() + iExtraHappiness <= /*-10*/ GC.getVERY_UNHAPPY_THRESHOLD())
 #endif
@@ -10381,17 +10381,17 @@ int CvCity::getPopulation() const
 //	Be very careful with setting bReassignPop to false.  This assumes that the caller
 //  is manually adjusting the worker assignments *and* handling the setting of
 //  the CityCitizens unassigned worker value.
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 //	--------------------------------------------------------------------------------
 /// Brunei: a Kampong Ayer on the closest owned water tile for every new population step (Drydocks and Offshore Platforms stay)
-void CvCity::LekmodDoGrowthImprovement(int iOldHighest, int iNewPopulation)
+void CvCity::DoGrowthImprovement(int iOldHighest, int iNewPopulation)
 {
 	const CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
-	const int eImprovement = pTraits->GetLekmodTraitType(LTI_GROWTH_IMPROVEMENT);
-	const int iStep = pTraits->GetLekmodTraitInt(LTI_GROWTH_IMPROVEMENT_POP);
+	const int eImprovement = pTraits->GetTraitType(LTI_GROWTH_IMPROVEMENT);
+	const int iStep = pTraits->GetTraitInt(LTI_GROWTH_IMPROVEMENT_POP);
 	if (eImprovement == -1 || iStep <= 0)
 		return;
-	const int iRange = isCapital() ? pTraits->GetLekmodTraitInt(LTI_GROWTH_IMPROVEMENT_CAPITAL_RANGE) : pTraits->GetLekmodTraitInt(LTI_GROWTH_IMPROVEMENT_RANGE);
+	const int iRange = isCapital() ? pTraits->GetTraitInt(LTI_GROWTH_IMPROVEMENT_CAPITAL_RANGE) : pTraits->GetTraitInt(LTI_GROWTH_IMPROVEMENT_RANGE);
 	const ImprovementTypes eDock = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_DOCK", true);
 	const ImprovementTypes ePlatform = (ImprovementTypes)GC.getInfoTypeForString("IMPROVEMENT_OFFSHORE_PLATFORM", true);
 	for (int iSteps = iNewPopulation / iStep - iOldHighest / iStep; iSteps > 0; iSteps--)
@@ -10460,8 +10460,8 @@ void CvCity::setPopulation(int iNewValue, bool bReassignPop /* = true */)
 
 		if(getPopulation() > getHighestPopulation())
 		{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-			LekmodDoGrowthImprovement(getHighestPopulation(), getPopulation());
+#ifdef CIV_TRAIT_FLAGS
+			DoGrowthImprovement(getHighestPopulation(), getPopulation());
 #endif
 			setHighestPopulation(getPopulation());
 		}
@@ -10642,8 +10642,8 @@ void CvCity::changeBaseGreatPeopleRate(int iChange)
 int CvCity::getGreatPeopleRateModifier() const
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	return m_iGreatPeopleRateModifier + GetLekmodFilledGPRateModifier();
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	return m_iGreatPeopleRateModifier + GetFilledGPRateModifier();
 #endif
 	return m_iGreatPeopleRateModifier;
 }
@@ -10841,32 +10841,32 @@ int CvCity::GetJONSCultureThreshold() const
 		{
 			iReligionMod = pReligion->m_Beliefs.GetPlotCultureCostModifier();
 #ifndef NQ_PLOT_COST_FROM_BELIEF_IS_UNIQUE
-			std::vector<BeliefTypes> aeLekmodExtra;
-			GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-			for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-				iReligionMod += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetPlotCultureCostModifier();
+			std::vector<BeliefTypes> aeExtra;
+			GetCityReligions()->GetExtraPantheons(aeExtra);
+			for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+				iReligionMod += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetPlotCultureCostModifier();
 #endif
 		}
 	}
 
 	// -50 = 50% cost
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 	// Serai: cheaper tiles while no other one of the owner is within range
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-		if (pkBuilding == NULL || pkBuilding->GetLekmodIsolatedPlotCultureCostMod() == 0 || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
+		if (pkBuilding == NULL || pkBuilding->GetIsolatedPlotCultureCostMod() == 0 || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
 			continue;
 		bool bIsolated = true;
 		int iCityLoop;
 		for (const CvCity* pLoopCity = GET_PLAYER(getOwner()).firstCity(&iCityLoop); pLoopCity != NULL && bIsolated; pLoopCity = GET_PLAYER(getOwner()).nextCity(&iCityLoop))
 		{
 			if (pLoopCity != this && pLoopCity->GetCityBuildings()->GetNumBuilding((BuildingTypes)iBuilding) > 0
-				&& plotDistance(getX(), getY(), pLoopCity->getX(), pLoopCity->getY()) <= pkBuilding->GetLekmodIsolatedRange())
+				&& plotDistance(getX(), getY(), pLoopCity->getX(), pLoopCity->getY()) <= pkBuilding->GetIsolatedRange())
 				bIsolated = false;
 		}
 		if (bIsolated)
-			iReligionMod += pkBuilding->GetLekmodIsolatedPlotCultureCostMod();
+			iReligionMod += pkBuilding->GetIsolatedPlotCultureCostMod();
 	}
 #endif
 	int iModifier = GET_PLAYER(getOwner()).GetPlotCultureCostModifier() + m_iPlotCultureCostModifier + iReligionMod;
@@ -11347,10 +11347,10 @@ int CvCity::GetFlatFaithOnCitizenBorn() const
 		if (pReligion)
 		{
 			iValue = pReligion->m_Beliefs.GetFlatFaithPerCitizenBorn();
-			std::vector<BeliefTypes> aeLekmodExtra;
-			GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-			for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-				iValue += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetFlatFaithPerCitizenBorn();
+			std::vector<BeliefTypes> aeExtra;
+			GetCityReligions()->GetExtraPantheons(aeExtra);
+			for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+				iValue += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetFlatFaithPerCitizenBorn();
 		}
 	}
 	return iValue;
@@ -11493,7 +11493,7 @@ int CvCity::GetLocalResourceWonderProductionMod(BuildingTypes eBuilding, CvStrin
 			if(pkResource)
 			{
 				int iBonus = pkResource->getWonderProductionMod();
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 				// A city standing on the resource gets its CityCenterWonderProductionMod instead (below)
 				if (pkResource->getCityCenterWonderProductionMod() != 0 && plot()->getResourceType() == eResource)
 				{
@@ -11534,7 +11534,7 @@ int CvCity::GetLocalResourceWonderProductionMod(BuildingTypes eBuilding, CvStrin
 			}
 		}
 
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 		// City built on a resource (e.g. Marble): extra bonus for wonders before the resource's obsolete era
 		const ResourceTypes eCenterResource = plot()->getResourceType();
 		CvResourceInfo* pkCenterResource = (eCenterResource != NO_RESOURCE) ? GC.getResourceInfo(eCenterResource) : NULL;
@@ -11555,7 +11555,7 @@ int CvCity::GetLocalResourceWonderProductionMod(BuildingTypes eBuilding, CvStrin
 			{
 				const int iBonus = pkCenterResource->getCityCenterWonderProductionMod();
 				iMultiplier += iBonus;
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_CITY_CENTER_RESOURCE", iBonus, pkCenterResource->GetTextKey());
+				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_CITY_CENTER_RESOURCE", iBonus, pkCenterResource->GetTextKey());
 			}
 		}
 #endif
@@ -12165,7 +12165,7 @@ void CvCity::SetPuppet(bool bValue)
 		{
 			if (bValue)
 			{
-#ifdef LEKMOD_PUPPET_PRODUCTION_FOCUS
+#ifdef PUPPET_PRODUCTION_FOCUS
 				GetCityCitizens()->SetFocusType(CITY_AI_FOCUS_TYPE_PRODUCTION);
 #else
 				GetCityCitizens()->SetFocusType(CITY_AI_FOCUS_TYPE_GOLD);
@@ -12345,7 +12345,7 @@ int CvCity::GetLocalHappiness() const
 	int iHappinessPerGarrison = kPlayer.GetHappinessPerGarrisonedUnit();
 	if(iHappinessPerGarrison > 0)
 	{
-#if defined(LEKMOD_POLICY_GARRISON_ATTACH_TURN)
+#if defined(POLICY_GARRISON_ATTACH_TURN)
 		if(GetGarrisonedUnit() != NULL || IsPolicyGarrisonAttached())
 #else
 		if(GetGarrisonedUnit() != NULL)
@@ -12363,23 +12363,23 @@ int CvCity::GetLocalHappiness() const
 	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
 	if(eMajority != NO_RELIGION)
 	{
-		std::vector<BeliefTypes> aeLekmodExtra;
-		GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
+		std::vector<BeliefTypes> aeExtra;
+		GetCityReligions()->GetExtraPantheons(aeExtra);
 		int iFollowers = GetCityReligions()->GetNumFollowers(eMajority);
 
 		const CvReligion* pReligion = pReligions->GetReligion(eMajority, kPlayer.GetID());
 		if(pReligion)
 		{
 			iHappinessFromReligion += pReligion->m_Beliefs.GetHappinessPerCity(getPopulation());
-			for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-				if (getPopulation() >= GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetMinPopulation())
-					iHappinessFromReligion += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetHappinessPerCity();
+			for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+				if (getPopulation() >= GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetMinPopulation())
+					iHappinessFromReligion += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetHappinessPerCity();
 
 			if(plot()->isRiver())
 			{
 				iHappinessFromReligion += pReligion->m_Beliefs.GetRiverHappiness();
-				for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-					iHappinessFromReligion += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetRiverHappiness();
+				for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+					iHappinessFromReligion += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetRiverHappiness();
 			}
 #if !defined(LEKMOD_NONCIV_BUILDINGCLASS_YIELD_CHANGE)
 			// Buildings
@@ -12428,8 +12428,8 @@ int CvCity::GetLocalHappiness() const
 					iHappinessFromReligion += pReligion->m_Beliefs.GetBuildingClassHappiness(eBuildingClass, iFollowers);
 #if defined(LEKMOD_RELIGIOUS_TOLERANCE_EXTENDED)
 					
-					for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-						iHappinessFromReligion += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetBuildingClassHappiness(eBuildingClass);
+					for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+						iHappinessFromReligion += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetBuildingClassHappiness(eBuildingClass);
 #endif
 				}
 			}
@@ -12525,7 +12525,7 @@ int CvCity::GetLocalHappiness() const
 		if (GetCityBuildings()->GetNumBuilding(eBuilding) > 0)
 		{
 			iPolicyBuildingHappiness += kPlayer.GetPlayerPolicies()->GetBuildingClassHappiness(eBuildingClass);
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 			// only until the player adopts an ideology (Sovereignty)
 			if (kPlayer.GetPlayerPolicies()->GetLateGamePolicyTree() == NO_POLICY_BRANCH_TYPE)
 				iPolicyBuildingHappiness += kPlayer.GetLekmodBuildingClassHappinessUntilIdeology(eBuildingClass);
@@ -12535,8 +12535,8 @@ int CvCity::GetLocalHappiness() const
 #endif // TRAITIFY
 		}
 	}
-#ifdef LEKMOD_POLICY_REWORK
-	iPolicyBuildingHappiness += GetLekmodPolicyBuildingCityHappiness();
+#ifdef POLICY_REWORK
+	iPolicyBuildingHappiness += GetPolicyBuildingCityHappiness();
 #endif
 	iLocalHappiness += iPolicyBuildingHappiness;
 #if defined(TRAITIFY)
@@ -12578,8 +12578,8 @@ void CvCity::ChangeBaseHappinessFromBuildings(int iChange)
 //	--------------------------------------------------------------------------------
 int CvCity::GetUnmoddedHappinessFromBuildings() const
 {
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	return m_iUnmoddedHappinessFromBuildings + GetLekmodEraHappiness();
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	return m_iUnmoddedHappinessFromBuildings + GetEraHappiness();
 #endif
 	return m_iUnmoddedHappinessFromBuildings;
 }
@@ -13206,42 +13206,42 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_RESOURCES", iTempMod);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// UAE: more Gold from the Modern Era
 	if (eIndex == YIELD_GOLD)
 	{
-		const int eEra = kPlayer.GetPlayerTraits()->GetLekmodTraitType(LTI_ERA_BONUS_ERA);
-		iTempMod = kPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_ERA_GOLD_MOD);
+		const int eEra = kPlayer.GetPlayerTraits()->GetTraitType(LTI_ERA_BONUS_ERA);
+		iTempMod = kPlayer.GetPlayerTraits()->GetTraitInt(LTI_ERA_GOLD_MOD);
 		if (eEra != -1 && iTempMod != 0 && (int)kPlayer.GetCurrentEra() >= eEra)
 		{
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 			iTempMod *= (int)kPlayer.GetCurrentEra() - eEra + 1;
 #endif
 			iModifier += iTempMod;
 			if(toolTipSink)
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_GOLD_MODERN_ERA", iTempMod);
+				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_GOLD_MODERN_ERA", iTempMod);
 		}
 	}
 	// Zulu: less Gold while not at war with another major civ
 	if (eIndex == YIELD_GOLD)
 	{
-		iTempMod = kPlayer.GetPlayerTraits()->GetLekmodGoldModifierAtPeace();
+		iTempMod = kPlayer.GetPlayerTraits()->GetGoldModifierAtPeace();
 		if (iTempMod != 0 && GET_TEAM(getTeam()).getAtWarCount(true) == 0)
 		{
 			iModifier += iTempMod;
 			if(toolTipSink)
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_GOLD_AT_PEACE", iTempMod);
+				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_GOLD_AT_PEACE", iTempMod);
 		}
 	}
 #endif
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Temporary Science from a policy (Scientific Revolution)
 	if (eIndex == YIELD_SCIENCE)
 	{
 		iTempMod = kPlayer.GetLekmodTempScienceModifier();
 		iModifier += iTempMod;
 		if (toolTipSink && iTempMod != 0)
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_TEMP_SCIENCE", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_TEMP_SCIENCE", iTempMod);
 	}
 #endif
 
@@ -13250,15 +13250,15 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_HAPPINESS", iTempMod);
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// Great Works in wonder slots (Alhambra: +10% Culture per filled slot)
-	iTempMod = GetLekmodFilledGreatWorkYieldOfKind(eIndex, 3);
+	iTempMod = GetFilledGreatWorkYieldOfKind(eIndex, 3);
 	iModifier += iTempMod;
 	if (toolTipSink && iTempMod != 0)
-		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_FILLED_GREAT_WORKS", iTempMod);
+		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_FILLED_GREAT_WORKS", iTempMod);
 #endif
 
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 	// City next to a natural wonder (e.g. Fountain of Youth)
 	for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
 	{
@@ -13270,7 +13270,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 			if (iTempMod != 0)
 			{
 				iModifier += iTempMod;
-				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_LEKMOD_ADJACENT_FEATURE", iTempMod, pkFeature->GetDescriptionKey());
+				GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_ADJACENT_FEATURE", iTempMod, pkFeature->GetDescriptionKey());
 			}
 		}
 	}
@@ -13291,14 +13291,14 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_PLAYER", iTempMod);
 
-#ifdef LEKMOD_FUTURE_TECH_BONUS
+#ifdef FUTURE_TECH_BONUS
 	// Future Tech: +X% food, production, gold, culture and tourism per Future Tech researched
 	if(eIndex == YIELD_FOOD || eIndex == YIELD_PRODUCTION || eIndex == YIELD_GOLD || eIndex == YIELD_CULTURE || eIndex == YIELD_TOURISM)
 	{
 		iTempMod = kPlayer.GetFutureTechBonusModifier();
 		iModifier += iTempMod;
 		if(toolTipSink)
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_FUTURE_TECH", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_FUTURE_TECH", iTempMod);
 	}
 #endif
 
@@ -13306,8 +13306,8 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	if(isCapital())
 	{
 		iTempMod = kPlayer.getCapitalYieldRateModifier(eIndex);
-#ifdef LEKMOD_POLICY_CAPITAL_BUILDING_MODIFIERS
-		iTempMod += kPlayer.GetPlayerPolicies()->LekmodGetCapitalBuildingYieldModifier(this, eIndex);
+#ifdef POLICY_CAPITAL_BUILDING_MODIFIERS
+		iTempMod += kPlayer.GetPlayerPolicies()->GetCapitalBuildingYieldModifier(this, eIndex);
 #endif
 		iModifier += iTempMod;
 		if(toolTipSink)
@@ -13319,7 +13319,7 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 	iModifier += iTempMod;
 	if(toolTipSink)
 		GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_YIELD_WORLD_RELIGION", iTempMod);
-#ifdef LEKMOD_BUILDING_FILLED_SLOT_TOURISM
+#ifdef BUILDING_FILLED_SLOT_TOURISM
 	// buildings with all Great Work slots filled (Dance Hall)
 	if (YIELD_TOURISM == eIndex)
 	{
@@ -13327,26 +13327,26 @@ int CvCity::getBaseYieldRateModifier(YieldTypes eIndex, int iExtra, CvString* to
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding == NULL || pkBuilding->GetLekmodGreatWorkFilledTourismModifier() == 0 || pkBuilding->GetGreatWorkCount() <= 0)
+			if (pkBuilding == NULL || pkBuilding->GetGreatWorkFilledTourismModifier() == 0 || pkBuilding->GetGreatWorkCount() <= 0)
 				continue;
 			if (m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
 				continue;
 			if ((int)m_pCityBuildings->GetNumGreatWorksInBuilding((BuildingClassTypes)pkBuilding->GetBuildingClassType()) >= (int)pkBuilding->GetGreatWorkCount())
-				iTempMod += pkBuilding->GetLekmodGreatWorkFilledTourismModifier();
+				iTempMod += pkBuilding->GetGreatWorkFilledTourismModifier();
 		}
 		iModifier += iTempMod;
 		if (toolTipSink && iTempMod != 0)
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_FILLED_SLOT_TOURISM", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_FILLED_SLOT_TOURISM", iTempMod);
 	}
 #endif
 
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	if (YIELD_TOURISM == eIndex)
 	{
-		iTempMod = kPlayer.GetLekmodTourismModFromAlliedCS();
+		iTempMod = kPlayer.GetTourismModFromAlliedCS();
 		iModifier += iTempMod;
 		if (toolTipSink && iTempMod)
-			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_LEKMOD_PRODMOD_ALLIED_CS_TOURISM", iTempMod);
+			GC.getGame().BuildProdModHelpText(toolTipSink, "TXT_KEY_PRODMOD_ALLIED_CS_TOURISM", iTempMod);
 	}
 #endif
 	if (kPlayer.GetTourismBonusTurns() > 0 && YIELD_TOURISM == eIndex) // International Games
@@ -13533,8 +13533,8 @@ int CvCity::getHappinessModifier(YieldTypes eIndex) const
 
 	if (kPlayer.IsEmpireUnhappy())
 	{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		int iUnhappy = -1 * kPlayer.GetLekmodPenaltyExcessHappiness();
+#ifdef CIV_TRAIT_FLAGS
+		int iUnhappy = -1 * kPlayer.GetPenaltyExcessHappiness();
 #else
 		int iUnhappy = -1 * kPlayer.GetExcessHappiness();
 #endif
@@ -13584,11 +13584,11 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 	}
 	// Sum up yield rate
 	int iBaseYield = getBaseYieldRate(eIndex) * 100;
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 	// the base yield holds the Great Works' whole part: add their hundredths (user 2026-12-04)
 	iBaseYield += GetCityBuildings()->GetYieldFromGreatWorksTimes100(eIndex) % 100;
 #endif
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 	iBaseYield += GetYieldFromMinorCivsTimes100(eIndex);
 #endif
 
@@ -13624,7 +13624,7 @@ int CvCity::getYieldRateTimes100(YieldTypes eIndex, bool bIgnoreTrade) const
 }
 
 
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 //	--------------------------------------------------------------------------------
 /// Food from Maritime city-states (friends/allies), in hundredths: the capital gets the capital amount, other cities the other-cities amount
 int CvCity::GetYieldFromMinorCivsTimes100(YieldTypes eIndex) const
@@ -13656,9 +13656,9 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	int iValue = GetLekmodBaseYieldBeforeTraitDelta(eIndex);
-	iValue += GetLekmodTraitYieldDelta(eIndex, iValue);
+#ifdef CIV_TRAIT_FLAGS
+	int iValue = GetBaseYieldBeforeTraitDelta(eIndex);
+	iValue += GetTraitYieldDelta(eIndex, iValue);
 #else
 	int iValue = 0;
 	iValue += GetBaseYieldRateFromTerrain(eIndex);
@@ -13681,10 +13681,10 @@ int CvCity::getBaseYieldRate(YieldTypes eIndex) const
 
 	return iValue;
 }
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 //	--------------------------------------------------------------------------------
 /// Base yield without the trait changes that depend on the city's own total (Spain) and without landmarks
-int CvCity::GetLekmodBaseYieldBeforeTraitDelta(YieldTypes eIndex) const
+int CvCity::GetBaseYieldBeforeTraitDelta(YieldTypes eIndex) const
 {
 	int iValue = 0;
 	iValue += GetBaseYieldRateFromTerrain(eIndex);
@@ -13706,14 +13706,14 @@ int CvCity::GetLekmodBaseYieldBeforeTraitDelta(YieldTypes eIndex) const
 }
 //	--------------------------------------------------------------------------------
 /// Spain: expansions +Production, the capital loses Production per expansion (not below 0 from this)
-int CvCity::GetLekmodTraitYieldDelta(YieldTypes eIndex, int iOtherBase) const
+int CvCity::GetTraitYieldDelta(YieldTypes eIndex, int iOtherBase) const
 {
 	int iValue = iOtherBase;
 	if (eIndex == YIELD_PRODUCTION)
 	{
 		const CvPlayerTraits* pTraits = GET_PLAYER(getOwner()).GetPlayerTraits();
 		if (!isCapital())
-			iValue += pTraits->GetLekmodTraitInt(LTI_EXPANSION_PRODUCTION);
+			iValue += pTraits->GetTraitInt(LTI_EXPANSION_PRODUCTION);
 		else
 		{
 			// every other city counts (founded or captured), puppets don't (user, 2026-10-14)
@@ -13724,7 +13724,7 @@ int CvCity::GetLekmodTraitYieldDelta(YieldTypes eIndex, int iOtherBase) const
 				if (pLoopCity != this && !pLoopCity->IsPuppet())
 					iExpansions++;
 			}
-			const int iPenalty = pTraits->GetLekmodTraitInt(LTI_CAPITAL_PRODUCTION_PER_EXPANSION) * iExpansions;
+			const int iPenalty = pTraits->GetTraitInt(LTI_CAPITAL_PRODUCTION_PER_EXPANSION) * iExpansions;
 			if (iPenalty < 0)
 				iValue = std::max(iValue + iPenalty, std::min(iValue, 0));
 		}
@@ -13741,12 +13741,12 @@ int CvCity::GetBaseYieldRateFromGreatWorks(YieldTypes eIndex) const
 	VALIDATE_OBJECT
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	return GetCityBuildings()->GetYieldFromGreatWorks(eIndex) + GetLekmodFilledGreatWorkYield(eIndex);
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	return GetCityBuildings()->GetYieldFromGreatWorks(eIndex) + GetFilledGreatWorkYield(eIndex);
 #endif
 	return GetCityBuildings()->GetYieldFromGreatWorks(eIndex);
 }
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 /// Base yield rate from Great Works in hundredths (for the screens)
 int CvCity::GetBaseYieldRateFromGreatWorksTimes100(YieldTypes eIndex) const
 {
@@ -13794,14 +13794,14 @@ void CvCity::ChangeBaseYieldRateFromTerrain(YieldTypes eIndex, int iChange)
 
 //	--------------------------------------------------------------------------------
 /// Base yield rate from Buildings
-#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
+#ifdef BUILDING_YIELD_DISPLAY
 /// What one building adds to this city's yield, in hundredths, after the city's yield modifiers (city screen; UI only).
 /// Flat part = the sources processBuilding adds for the building (live #if branches as of 2026-11-29: STANDARDIZE_YIELDS,
 /// TRAITIFY, LEKMOD_EXPERIMENTAL_CHANGES, LEKMOD_FIX_BUILDING_RESOURCE_YIELD_CHANGE, LEKMOD_ERA_ENHANCED_YIELDS,
 /// LEKMOD_NEARBY_TERRAIN_FREE_YIELDS) + its conditional yields + yield per population; then
 /// flat x city modifier + (rest of the city's base yield) x the building's own % modifier.
 /// Not included: specialists and Great Works in the building (shown on their slots), tile yields.
-int CvCity::LekmodGetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes eYield) const
+int CvCity::GetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes eYield) const
 {
 	CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
 	if (pkBuilding == NULL || eYield < 0 || eYield >= NUM_YIELD_TYPES || m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
@@ -13832,8 +13832,8 @@ int CvCity::LekmodGetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes e
 	if (iClassBonus > 0)
 		iFlat += iClassBonus;
 	iFlat += GetFreeTerrainYieldChangeFromBuilding(pkBuilding, eYield);
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-	iFlat += GetLekmodConditionalBuildingYield(eYield, false, eBuilding);
+#ifdef CONDITIONAL_BUILDING_YIELDS
+	iFlat += GetConditionalBuildingYield(eYield, false, eBuilding);
 #endif
 	const int iFlat100 = iFlat * 100 + pkBuilding->GetYieldChangePerPop(eYield) * getPopulation();
 
@@ -13849,34 +13849,34 @@ int CvCity::GetBaseYieldRateFromBuildings(YieldTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 
-	int iLekmodConditional = 0;
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-	iLekmodConditional = GetLekmodConditionalBuildingYield(eIndex);
+	int iConditional = 0;
+#ifdef CONDITIONAL_BUILDING_YIELDS
+	iConditional = GetConditionalBuildingYield(eIndex);
 #endif
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	if (eIndex == YIELD_GOLD)
 	{
-		return m_aiBaseYieldRateFromBuildings[eIndex] + GetLekmodEarlierIdeologyGold() + GetLekmodPolicyBuildingCityYield(eIndex) + iLekmodConditional;
+		return m_aiBaseYieldRateFromBuildings[eIndex] + GetEarlierIdeologyGold() + GetPolicyBuildingCityYield(eIndex) + iConditional;
 	}
 	if (eIndex == YIELD_TOURISM && getOriginalOwner() != getOwner() && GET_PLAYER(getOwner()).GetLekmodTourismPerCapturedWonder() != 0)
-		return m_aiBaseYieldRateFromBuildings[eIndex] + GetLekmodPolicyBuildingCityYield(eIndex) + getNumWorldWonders() * GET_PLAYER(getOwner()).GetLekmodTourismPerCapturedWonder() + iLekmodConditional;
-	return m_aiBaseYieldRateFromBuildings[eIndex] + GetLekmodPolicyBuildingCityYield(eIndex) + iLekmodConditional;
+		return m_aiBaseYieldRateFromBuildings[eIndex] + GetPolicyBuildingCityYield(eIndex) + getNumWorldWonders() * GET_PLAYER(getOwner()).GetLekmodTourismPerCapturedWonder() + iConditional;
+	return m_aiBaseYieldRateFromBuildings[eIndex] + GetPolicyBuildingCityYield(eIndex) + iConditional;
 #endif
-	return m_aiBaseYieldRateFromBuildings[eIndex] + iLekmodConditional;
+	return m_aiBaseYieldRateFromBuildings[eIndex] + iConditional;
 }
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 //	--------------------------------------------------------------------------------
 //	--------------------------------------------------------------------------------
 //	--------------------------------------------------------------------------------
 /// Buildings policies give to cities that have another building (Liberated Arts: Courthouse Great Work slots); removed when the condition is gone
-void CvCity::LekmodUpdatePolicyFreeBuildings()
+void CvCity::UpdatePolicyFreeBuildings()
 {
 	const CvPlayer& kPlayer = GET_PLAYER(getOwner());
-	const std::vector<int>& aiRows = kPlayer.GetLekmodFreeBuildingRows();
+	const std::vector<int>& aiRows = kPlayer.GetFreeBuildingRows();
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkGranted = GC.getBuildingInfo((BuildingTypes)iBuilding);
-		if (pkGranted == NULL || !pkGranted->IsLekmodPolicyGranted())
+		if (pkGranted == NULL || !pkGranted->IsPolicyGranted())
 			continue;
 		bool bWanted = false;
 		for (uint i = 0; i + 1 < aiRows.size() && !bWanted; i += 2)
@@ -13892,7 +13892,7 @@ void CvCity::LekmodUpdatePolicyFreeBuildings()
 	}
 }
 /// Policy_CityYieldIfBuildingClass: per yield the largest value among the rows whose building the city has (Colonial Administration and Military Tradition don't stack)
-int CvCity::GetLekmodPolicyBuildingCityYield(YieldTypes eYield) const
+int CvCity::GetPolicyBuildingCityYield(YieldTypes eYield) const
 {
 	const CvPlayer& kPlayer = GET_PLAYER(getOwner());
 	int iBest = 0;
@@ -13914,7 +13914,7 @@ int CvCity::GetLekmodPolicyBuildingCityYield(YieldTypes eYield) const
 }
 /// Policy_CityHappinessIfBuildingClass: per policy the largest value among its rows whose building the city has
 /// (a Courthouse and a Crown Office don't add up); different policies add up (Military Caste + Colonial Infrastructure, user 2026-11-05)
-int CvCity::GetLekmodPolicyBuildingCityHappiness() const
+int CvCity::GetPolicyBuildingCityHappiness() const
 {
 	const CvPlayer& kPlayer = GET_PLAYER(getOwner());
 	int iTotal = 0;
@@ -13937,7 +13937,7 @@ int CvCity::GetLekmodPolicyBuildingCityHappiness() const
 	return iTotal;
 }
 /// Policy_BuildingTerrainYieldChanges: tile yield from adopted policies when this city has the building (Treasure Fleets)
-int CvCity::GetLekmodPolicyBuildingTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const
+int CvCity::GetPolicyBuildingTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const
 {
 	if (pPlot == NULL)
 		return 0;
@@ -13948,10 +13948,10 @@ int CvCity::GetLekmodPolicyBuildingTerrainYield(const CvPlot* pPlot, YieldTypes 
 		CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
 		if (pkPolicy == NULL || !kPlayer.GetPlayerPolicies()->HasPolicy((PolicyTypes)iPolicy) || kPlayer.GetPlayerPolicies()->IsPolicyBlocked((PolicyTypes)iPolicy))
 			continue;
-		const std::vector<LekmodPolicyBuildingTerrainYield>& aRows = pkPolicy->GetBuildingTerrainYields();
+		const std::vector<PolicyBuildingTerrainYield>& aRows = pkPolicy->GetBuildingTerrainYields();
 		for (uint i = 0; i < aRows.size(); i++)
 		{
-			const LekmodPolicyBuildingTerrainYield& kRow = aRows[i];
+			const PolicyBuildingTerrainYield& kRow = aRows[i];
 			if (kRow.iYield != eYield || !pPlot->LekmodIsTerrain((TerrainTypes)kRow.iTerrain))
 				continue;
 			if (kRow.bExcludeLakes && pPlot->isLake())
@@ -13979,10 +13979,10 @@ int CvCity::GetLekmodPolicyBuildingTerrainYield(const CvPlot* pPlot, YieldTypes 
 	return iValue;
 }
 /// Policy_BuildingClassGoldPerEarlierIdeology: Gold from buildings per other civ that adopted an ideology before us (Sovereignty: Banks)
-int CvCity::GetLekmodEarlierIdeologyGold() const
+int CvCity::GetEarlierIdeologyGold() const
 {
 	const CvPlayer& kPlayer = GET_PLAYER(getOwner());
-	const int iCount = kPlayer.GetLekmodEarlierIdeologyCount();
+	const int iCount = kPlayer.GetEarlierIdeologyCount();
 	if (iCount <= 0)
 		return 0;
 	int iValue = 0;
@@ -14027,18 +14027,18 @@ void CvCity::ChangeBaseYieldRateFromBuildings(YieldTypes eIndex, int iChange)
 	}
 }
 
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 //	--------------------------------------------------------------------------------
-/// Extra yield of one specialist of this type in this city (Building_LekmodLocalSpecialistYields), for the specialist tooltips
-int CvCity::GetLekmodLocalSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const
+/// Extra yield of one specialist of this type in this city (Building_LocalSpecialistYields), for the specialist tooltips
+int CvCity::GetLocalSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const
 {
 	int iYield = 0;
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-		if (pkBuilding == NULL || pkBuilding->GetLekmodLocalSpecialistYields().empty() || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
+		if (pkBuilding == NULL || pkBuilding->GetLocalSpecialistYields().empty() || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
 			continue;
-		const std::vector<std::pair<int, std::pair<int, int> > >& aRows = pkBuilding->GetLekmodLocalSpecialistYields();
+		const std::vector<std::pair<int, std::pair<int, int> > >& aRows = pkBuilding->GetLocalSpecialistYields();
 		for (uint j = 0; j < aRows.size(); j++)
 			if (aRows[j].first == (int)eSpecialist && aRows[j].second.first == (int)eYield)
 				iYield += aRows[j].second.second;
@@ -14054,8 +14054,8 @@ int CvCity::GetBaseYieldRateFromSpecialists(YieldTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	// Building_LekmodLocalSpecialistYields: specialists of this city only
+#ifdef CITY_TIMED_BUILDINGS
+	// Building_LocalSpecialistYields: specialists of this city only
 	static std::vector<int> s_aiLocalSpecialistBuildings;
 	static bool s_bLocalSpecialistInit = false;
 	if (!s_bLocalSpecialistInit)
@@ -14063,7 +14063,7 @@ int CvCity::GetBaseYieldRateFromSpecialists(YieldTypes eIndex) const
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding && !pkBuilding->GetLekmodLocalSpecialistYields().empty())
+			if (pkBuilding && !pkBuilding->GetLocalSpecialistYields().empty())
 				s_aiLocalSpecialistBuildings.push_back(iBuilding);
 		}
 		s_bLocalSpecialistInit = true;
@@ -14073,7 +14073,7 @@ int CvCity::GetBaseYieldRateFromSpecialists(YieldTypes eIndex) const
 	{
 		if (m_pCityBuildings->GetNumBuilding((BuildingTypes)s_aiLocalSpecialistBuildings[i]) <= 0)
 			continue;
-		const std::vector<std::pair<int, std::pair<int, int> > >& aRows = GC.getBuildingInfo((BuildingTypes)s_aiLocalSpecialistBuildings[i])->GetLekmodLocalSpecialistYields();
+		const std::vector<std::pair<int, std::pair<int, int> > >& aRows = GC.getBuildingInfo((BuildingTypes)s_aiLocalSpecialistBuildings[i])->GetLocalSpecialistYields();
 		for (uint j = 0; j < aRows.size(); j++)
 			if (aRows[j].second.first == (int)eIndex)
 				iLocal += aRows[j].second.second * GetCityCitizens()->GetSpecialistCount((SpecialistTypes)aRows[j].first);
@@ -14311,21 +14311,21 @@ int CvCity::GetBaseYieldRateFromTraits(YieldTypes eIndex) const
 				iRtnValue = 1;
 		}
 	}
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	if (eIndex == YIELD_FOOD) // Morocco: Food in cities founded on Desert, as a civilization ability line (user 2026-10-14)
 	{
 		const CvPlayerTraits* pTraits = GET_PLAYER(m_eOwner).GetPlayerTraits();
-		const int eDesertBuilding = pTraits->GetLekmodTraitType(LTI_DESERT_FOUND_BUILDING);
-		const int eTech = pTraits->GetLekmodTraitType(LTI_DESERT_FOUND_FOOD_TECH);
+		const int eDesertBuilding = pTraits->GetTraitType(LTI_DESERT_FOUND_BUILDING);
+		const int eTech = pTraits->GetTraitType(LTI_DESERT_FOUND_FOOD_TECH);
 		if (eDesertBuilding != -1 && m_pCityBuildings->GetNumBuilding((BuildingTypes)eDesertBuilding) > 0
 			&& (eTech == -1 || GET_TEAM(getTeam()).GetTeamTechs()->HasTech((TechTypes)eTech)))
-			iRtnValue += pTraits->GetLekmodTraitInt(LTI_DESERT_FOUND_FOOD);
+			iRtnValue += pTraits->GetTraitInt(LTI_DESERT_FOUND_FOOD);
 	}
 	if (false && eIndex == YIELD_FAITH) // Celts: moved onto the forest tiles (CvPlot::calculateYield, user 2026-10-14)
 	{
-		const int iPerForest = GET_PLAYER(m_eOwner).GetPlayerTraits()->GetLekmodTraitInt(LTI_FOREST_CITY_FAITH_PER_FOREST);
+		const int iPerForest = GET_PLAYER(m_eOwner).GetPlayerTraits()->GetTraitInt(LTI_FOREST_CITY_FAITH_PER_FOREST);
 		if (iPerForest != 0)
-			iRtnValue += iPerForest * std::max(0, GetLekmodForestCityCount());
+			iRtnValue += iPerForest * std::max(0, GetForestCityCount());
 	}
 #endif
 	if (eIndex == YIELD_CULTURE) // Sumer :)
@@ -14398,32 +14398,32 @@ int CvCity::GetBaseYieldRateFromGarrison(YieldTypes eIndex) const
 	CvAssertMsg(eIndex >= 0, "eIndex expected to be >= 0");
 	CvAssertMsg(eIndex < NUM_YIELD_TYPES, "eIndex expected to be < NUM_YIELD_TYPES");
 
-#if defined(LEKMOD_POLICY_GARRISON_ATTACH_TURN)
+#if defined(POLICY_GARRISON_ATTACH_TURN)
 	if (GetGarrisonedUnit() == NULL && IsPolicyGarrisonAttached())
 	{
 		// No garrison: from the attach turn the whole garrison bonus counts (policies and buildings, e.g. the Mughal Caravansary)
 		int iValue = GetGarrisonYieldBonus(eIndex);
-#ifdef LEKMOD_POLICY_REWORK
-		iValue += GetLekmodPolicyGarrisonYield(eIndex);
+#ifdef POLICY_REWORK
+		iValue += GetPolicyGarrisonYield(eIndex);
 #endif
 		return iValue;
 	}
 #endif
-#ifdef LEKMOD_POLICY_REWORK
-	return ((GetGarrisonedUnit() != NULL) ? GetGarrisonYieldBonus(eIndex) : 0) + GetLekmodPolicyGarrisonYield(eIndex);
+#ifdef POLICY_REWORK
+	return ((GetGarrisonedUnit() != NULL) ? GetGarrisonYieldBonus(eIndex) : 0) + GetPolicyGarrisonYield(eIndex);
 #else
 	return (GetGarrisonedUnit() != NULL) ? GetGarrisonYieldBonus(eIndex) : 0;
 #endif
 }
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 //	--------------------------------------------------------------------------------
 /// Policy_GarrisonYieldChanges: needs a non-recon garrison (any city from the garrison attach turn)
-int CvCity::GetLekmodPolicyGarrisonYield(YieldTypes eIndex) const
+int CvCity::GetPolicyGarrisonYield(YieldTypes eIndex) const
 {
 	const CvUnit* pGarrison = GetGarrisonedUnit();
 	const UnitCombatTypes eRecon = (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_RECON", true);
 	bool bCounts = (pGarrison != NULL && pGarrison->getUnitCombatType() != eRecon);
-#if defined(LEKMOD_POLICY_GARRISON_ATTACH_TURN)
+#if defined(POLICY_GARRISON_ATTACH_TURN)
 	bCounts = bCounts || IsPolicyGarrisonAttached();
 #endif
 	if (!bCounts)
@@ -14440,7 +14440,7 @@ int CvCity::GetLekmodPolicyGarrisonYield(YieldTypes eIndex) const
 	return iValue;
 }
 /// Policies.NonCapitalSettlerProductionModifier of the owner's adopted policies
-int CvCity::GetLekmodNonCapitalSettlerModifier() const
+int CvCity::GetNonCapitalSettlerModifier() const
 {
 	const CvPlayer& kPlayer = GET_PLAYER(getOwner());
 	int iValue = 0;
@@ -14454,12 +14454,12 @@ int CvCity::GetLekmodNonCapitalSettlerModifier() const
 	return iValue;
 }
 #endif
-#if defined(LEKMOD_POLICY_GARRISON_ATTACH_TURN)
+#if defined(POLICY_GARRISON_ATTACH_TURN)
 //	--------------------------------------------------------------------------------
 /// From the owner's Renaissance Era on, policy garrison effects count for every city
 bool CvCity::IsPolicyGarrisonAttached() const
 {
-	return GET_PLAYER(getOwner()).GetCurrentEra() >= (EraTypes)GC.getInfoTypeForString(LEKMOD_POLICY_GARRISON_ATTACH_ERA, true);
+	return GET_PLAYER(getOwner()).GetCurrentEra() >= (EraTypes)GC.getInfoTypeForString(POLICY_GARRISON_ATTACH_ERA, true);
 }
 #endif
 //	--------------------------------------------------------------------------------
@@ -14968,7 +14968,7 @@ CvPlot* CvCity::addResourceLocally(CvPlot* pFromPlot, ResourceTypes eResource, i
 			// no overriding
 			if (resource != NO_RESOURCE)
 				continue;
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 			// never under a city, and at most 3 tiles away (Cuba's Tobacco, user 2026-10-15)
 			if (plot == this->plot() || plot->isCity() || plotDistance(plot->getX(), plot->getY(), getX(), getY()) > 3)
 				continue;
@@ -15009,7 +15009,7 @@ CvPlot* CvCity::addResourceLocally(CvPlot* pFromPlot, ResourceTypes eResource, i
 			weight += plot->isHills() && info->isHills() ? 15 : -10; // Hills
 			weight += plot->isRiver() && info->isNoRiverSide() ? -15 : 5; // River
 			weight += plot->isFlatlands() && info->isFlatlands() ? 15 : -10; // Flatlands
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 			// a fitting tile right next to the city is preferred (Cuba's Tobacco, user 2026-10-15)
 			if (iDistance == 1 && info->isTerrain(terrain))
 				weight += 100;
@@ -15568,10 +15568,10 @@ void CvCity::RecomputeFreeTerrainYieldChanges()
 }
 #endif
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 //	--------------------------------------------------------------------------------
 /// Buildings with Lekmod wonder effects (great work slot effects, era happiness, nearby auras); looked up once
-static const std::vector<BuildingTypes>& LekmodWonderEffectBuildings()
+static const std::vector<BuildingTypes>& WonderEffectBuildings()
 {
 	static std::vector<BuildingTypes> s_aBuildings;
 	static bool s_bInit = false;
@@ -15581,7 +15581,7 @@ static const std::vector<BuildingTypes>& LekmodWonderEffectBuildings()
 		for (int i = 0; i < GC.getNumBuildingInfos(); i++)
 		{
 			CvBuildingEntry* pkInfo = GC.getBuildingInfo((BuildingTypes)i);
-			if (pkInfo && pkInfo->HasLekmodWonderEffects())
+			if (pkInfo && pkInfo->HasWonderEffects())
 				s_aBuildings.push_back((BuildingTypes)i);
 		}
 	}
@@ -15589,7 +15589,7 @@ static const std::vector<BuildingTypes>& LekmodWonderEffectBuildings()
 }
 
 /// Filled great work slots of this building in the city (-1 if the city doesn't have the building)
-int CvCity::GetLekmodGreatWorksInBuilding(BuildingTypes eBuilding) const
+int CvCity::GetGreatWorksInBuilding(BuildingTypes eBuilding) const
 {
 	CvBuildingEntry* pkInfo = GC.getBuildingInfo(eBuilding);
 	if (pkInfo == NULL || m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
@@ -15597,26 +15597,26 @@ int CvCity::GetLekmodGreatWorksInBuilding(BuildingTypes eBuilding) const
 	return (int)m_pCityBuildings->GetNumGreatWorksInBuilding((BuildingClassTypes)pkInfo->GetBuildingClassType());
 }
 
-bool CvCity::IsLekmodGreatWorkSlotsFilled(BuildingTypes eBuilding) const
+bool CvCity::IsGreatWorkSlotsFilled(BuildingTypes eBuilding) const
 {
 	CvBuildingEntry* pkInfo = GC.getBuildingInfo(eBuilding);
 	if (pkInfo == NULL || (int)pkInfo->GetGreatWorkCount() <= 0)
 		return false;
-	return GetLekmodGreatWorksInBuilding(eBuilding) >= (int)pkInfo->GetGreatWorkCount();
+	return GetGreatWorksInBuilding(eBuilding) >= (int)pkInfo->GetGreatWorkCount();
 }
 
 /// Building_GreatWorkFilledYields: yields once all slots are filled, or per filled slot; PerEra multiplies by (era + 1)
-int CvCity::GetLekmodFilledGreatWorkYield(YieldTypes eYield) const
+int CvCity::GetFilledGreatWorkYield(YieldTypes eYield) const
 {
 	int iTotal = 0;
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		CvBuildingEntry* pkInfo = GC.getBuildingInfo(aBuildings[i]);
-		const std::vector<LekmodGreatWorkFilledYield>& aRows = pkInfo->GetLekmodGreatWorkFilledYields();
+		const std::vector<GreatWorkFilledYield>& aRows = pkInfo->GetGreatWorkFilledYields();
 		if (aRows.empty())
 			continue;
-		int iFilled = GetLekmodGreatWorksInBuilding(aBuildings[i]);
+		int iFilled = GetGreatWorksInBuilding(aBuildings[i]);
 		if (iFilled <= 0)
 			continue;
 		const bool bAll = iFilled >= (int)pkInfo->GetGreatWorkCount();
@@ -15624,7 +15624,7 @@ int CvCity::GetLekmodFilledGreatWorkYield(YieldTypes eYield) const
 		{
 			if (aRows[j].m_eYield != eYield)
 				continue;
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 			if (aRows[j].m_bCityTile || aRows[j].m_bGlobal || aRows[j].m_bModifier)
 				continue;
 #endif
@@ -15634,30 +15634,30 @@ int CvCity::GetLekmodFilledGreatWorkYield(YieldTypes eYield) const
 			iTotal += iValue;
 		}
 	}
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// rows for every city of the owner (Angkor Wat), from whichever city holds the building
 	{
 		const CvPlayer& kOwner = GET_PLAYER(getOwner());
 		int iLoop;
 		for (const CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
-			iTotal += pLoopCity->GetLekmodFilledGreatWorkYieldOfKind(eYield, 2);
+			iTotal += pLoopCity->GetFilledGreatWorkYieldOfKind(eYield, 2);
 	}
 #endif
 	return iTotal;
 }
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 /// Building_GreatWorkFilledYields rows of one kind: 1 = on the city tile, 2 = for every city of the owner, 3 = % modifier in this city
-int CvCity::GetLekmodFilledGreatWorkYieldOfKind(YieldTypes eYield, int iKind) const
+int CvCity::GetFilledGreatWorkYieldOfKind(YieldTypes eYield, int iKind) const
 {
 	int iTotal = 0;
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		CvBuildingEntry* pkInfo = GC.getBuildingInfo(aBuildings[i]);
-		const std::vector<LekmodGreatWorkFilledYield>& aRows = pkInfo->GetLekmodGreatWorkFilledYields();
+		const std::vector<GreatWorkFilledYield>& aRows = pkInfo->GetGreatWorkFilledYields();
 		if (aRows.empty())
 			continue;
-		int iFilled = GetLekmodGreatWorksInBuilding(aBuildings[i]);
+		int iFilled = GetGreatWorksInBuilding(aBuildings[i]);
 		if (iFilled <= 0)
 			continue;
 		const bool bAll = iFilled >= (int)pkInfo->GetGreatWorkCount();
@@ -15676,19 +15676,19 @@ int CvCity::GetLekmodFilledGreatWorkYieldOfKind(YieldTypes eYield, int iKind) co
 	}
 	return iTotal;
 }
-/// Buildings.LekmodLockedGreatWorkSlots: a Great Work placed in this slot stays there
-bool CvCity::IsLekmodGreatWorkSlotLocked(BuildingClassTypes eBuildingClass, int iSlot) const
+/// Buildings.LockedGreatWorkSlots: a Great Work placed in this slot stays there
+bool CvCity::IsGreatWorkSlotLocked(BuildingClassTypes eBuildingClass, int iSlot) const
 {
 	if (eBuildingClass == NO_BUILDINGCLASS || iSlot < 0)
 		return false;
 	const BuildingTypes eBuilding = (BuildingTypes)getCivilizationInfo().getCivilizationBuildings(eBuildingClass);
 	CvBuildingEntry* pkInfo = (eBuilding != NO_BUILDING) ? GC.getBuildingInfo(eBuilding) : NULL;
-	if (pkInfo == NULL || !pkInfo->IsLekmodLockedGreatWorkSlots())
+	if (pkInfo == NULL || !pkInfo->IsLockedGreatWorkSlots())
 		return false;
 	return m_pCityBuildings->GetBuildingGreatWork(eBuildingClass, iSlot) != -1;
 }
 /// Is this Great Work in a locked slot of this city?
-bool CvCity::LekmodHoldsLockedGreatWork(int iGreatWorkIndex) const
+bool CvCity::HoldsLockedGreatWork(int iGreatWorkIndex) const
 {
 	if (iGreatWorkIndex < 0)
 		return false;
@@ -15696,7 +15696,7 @@ bool CvCity::LekmodHoldsLockedGreatWork(int iGreatWorkIndex) const
 	{
 		const BuildingTypes eBuilding = (BuildingTypes)getCivilizationInfo().getCivilizationBuildings((BuildingClassTypes)iClass);
 		CvBuildingEntry* pkInfo = (eBuilding != NO_BUILDING) ? GC.getBuildingInfo(eBuilding) : NULL;
-		if (pkInfo == NULL || !pkInfo->IsLekmodLockedGreatWorkSlots() || m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
+		if (pkInfo == NULL || !pkInfo->IsLockedGreatWorkSlots() || m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
 			continue;
 		for (int iSlot = 0; iSlot < pkInfo->GetGreatWorkCount(); iSlot++)
 			if (m_pCityBuildings->GetBuildingGreatWork((BuildingClassTypes)iClass, iSlot) == iGreatWorkIndex)
@@ -15707,30 +15707,30 @@ bool CvCity::LekmodHoldsLockedGreatWork(int iGreatWorkIndex) const
 #endif
 
 /// Buildings.GreatWorkFilledGPRateModifier: more Great People in the city while all slots of the building are filled (National Epic)
-int CvCity::GetLekmodFilledGPRateModifier() const
+int CvCity::GetFilledGPRateModifier() const
 {
 	int iTotal = 0;
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		CvBuildingEntry* pkInfo = GC.getBuildingInfo(aBuildings[i]);
-		if (pkInfo->GetGreatWorkFilledGPRateModifier() != 0 && IsLekmodGreatWorkSlotsFilled(aBuildings[i]))
+		if (pkInfo->GetGreatWorkFilledGPRateModifier() != 0 && IsGreatWorkSlotsFilled(aBuildings[i]))
 			iTotal += pkInfo->GetGreatWorkFilledGPRateModifier();
 	}
 	return iTotal;
 }
 
 /// Building_EraHappiness: happiness rows of every era up to the owner's current era (Eiffel Tower)
-int CvCity::GetLekmodEraHappiness() const
+int CvCity::GetEraHappiness() const
 {
 	int iTotal = 0;
 	const int iEra = (int)GET_PLAYER(getOwner()).GetCurrentEra();
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		if (m_pCityBuildings->GetNumBuilding(aBuildings[i]) <= 0)
 			continue;
-		const std::vector<std::pair<int, int> >& aRows = GC.getBuildingInfo(aBuildings[i])->GetLekmodEraHappiness();
+		const std::vector<std::pair<int, int> >& aRows = GC.getBuildingInfo(aBuildings[i])->GetEraHappiness();
 		for (uint j = 0; j < aRows.size(); j++)
 		{
 			if (aRows[j].first <= iEra)
@@ -15741,13 +15741,13 @@ int CvCity::GetLekmodEraHappiness() const
 }
 
 /// Building_FreshWaterImprovementYieldChanges of this city's buildings (Angkor Wat)
-int CvCity::GetLekmodFreshWaterImprovementYield(ImprovementTypes eImprovement, YieldTypes eYield) const
+int CvCity::GetFreshWaterImprovementYield(ImprovementTypes eImprovement, YieldTypes eYield) const
 {
 	int iTotal = 0;
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
-		const std::vector<LekmodFreshWaterImprovementYield>& aRows = GC.getBuildingInfo(aBuildings[i])->GetLekmodFreshWaterImprovementYields();
+		const std::vector<FreshWaterImprovementYield>& aRows = GC.getBuildingInfo(aBuildings[i])->GetFreshWaterImprovementYields();
 		if (aRows.empty() || m_pCityBuildings->GetNumBuilding(aBuildings[i]) <= 0)
 			continue;
 		for (uint j = 0; j < aRows.size(); j++)
@@ -15760,10 +15760,10 @@ int CvCity::GetLekmodFreshWaterImprovementYield(ImprovementTypes eImprovement, Y
 }
 
 /// Buildings.GoldenAgePopulationChange: the city gains/loses population when the owner's golden age starts (Chichen Itza: -1, never below 1)
-void CvCity::LekmodOnGoldenAgeStart()
+void CvCity::OnGoldenAgeStart()
 {
 	int iChange = 0;
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		if (m_pCityBuildings->GetNumBuilding(aBuildings[i]) > 0)
@@ -15776,7 +15776,7 @@ void CvCity::LekmodOnGoldenAgeStart()
 }
 
 /// The closest city-state (met, at peace) with a coastal capital (Colossus, Great Lighthouse)
-PlayerTypes CvCity::LekmodGetClosestCoastalMinor() const
+PlayerTypes CvCity::GetClosestCoastalMinor() const
 {
 	PlayerTypes eBest = NO_PLAYER;
 	int iBestDistance = MAX_INT;
@@ -15805,7 +15805,7 @@ int CvCity::LekmodNearbyMinorRestingInfluence(PlayerTypes eMajor, const CvCity* 
 		return 0;
 	int iTotal = 0;
 	CvPlayer& kMajor = GET_PLAYER(eMajor);
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		CvBuildingEntry* pkInfo = GC.getBuildingInfo(aBuildings[i]);
@@ -15827,7 +15827,7 @@ int CvCity::LekmodNearbyMinorRestingInfluence(PlayerTypes eMajor, const CvCity* 
 
 /// Buildings.NearbyEnemyCombatMod: units within range of a city with the building whose owner is at war with them fight weaker (Statue of Zeus);
 /// the strongest penalty counts, combined with unit auras in CvUnit::GetReverseGreatGeneralModifier
-int CvCity::LekmodNearbyEnemyCombatModifier(PlayerTypes eUnitOwner, const CvPlot* pPlot, BuildingTypes* peSource)
+int CvCity::NearbyEnemyCombatModifier(PlayerTypes eUnitOwner, const CvPlot* pPlot, BuildingTypes* peSource)
 {
 	if (peSource != NULL)
 		*peSource = NO_BUILDING;
@@ -15835,7 +15835,7 @@ int CvCity::LekmodNearbyEnemyCombatModifier(PlayerTypes eUnitOwner, const CvPlot
 		return 0;
 	int iTotal = 0;
 	CvTeam& kUnitTeam = GET_TEAM(GET_PLAYER(eUnitOwner).getTeam());
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		CvBuildingEntry* pkInfo = GC.getBuildingInfo(aBuildings[i]);
@@ -15869,13 +15869,13 @@ int CvCity::LekmodNearbyEnemyCombatModifier(PlayerTypes eUnitOwner, const CvPlot
 }
 
 /// Buildings.GreatWorkFilledNearbyTourismMod: more Tourism toward players owning a tile in range of our city whose building has all slots filled (CN Tower)
-int CvCity::LekmodNearbyBordersTourismModifier(PlayerTypes eFrom, PlayerTypes eTo)
+int CvCity::NearbyBordersTourismModifier(PlayerTypes eFrom, PlayerTypes eTo)
 {
 	if (eFrom == NO_PLAYER || eTo == NO_PLAYER || eFrom == eTo)
 		return 0;
 	int iTotal = 0;
 	CvPlayer& kFrom = GET_PLAYER(eFrom);
-	const std::vector<BuildingTypes>& aBuildings = LekmodWonderEffectBuildings();
+	const std::vector<BuildingTypes>& aBuildings = WonderEffectBuildings();
 	for (uint i = 0; i < aBuildings.size(); i++)
 	{
 		CvBuildingEntry* pkInfo = GC.getBuildingInfo(aBuildings[i]);
@@ -15886,7 +15886,7 @@ int CvCity::LekmodNearbyBordersTourismModifier(PlayerTypes eFrom, PlayerTypes eT
 		int iLoop;
 		for (const CvCity* pLoopCity = kFrom.firstCity(&iLoop); pLoopCity != NULL && !bFound; pLoopCity = kFrom.nextCity(&iLoop))
 		{
-			if (!pLoopCity->IsLekmodGreatWorkSlotsFilled(aBuildings[i]))
+			if (!pLoopCity->IsGreatWorkSlotsFilled(aBuildings[i]))
 				continue;
 			for (int iDX = -iRange; iDX <= iRange && !bFound; iDX++)
 			{
@@ -15904,9 +15904,9 @@ int CvCity::LekmodNearbyBordersTourismModifier(PlayerTypes eFrom, PlayerTypes eT
 	return iTotal;
 }
 #endif
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 //	--------------------------------------------------------------------------------
-int CvCity::GetLekmodBuildingStat(int iStat, bool bMax) const
+int CvCity::GetBuildingStat(int iStat, bool bMax) const
 {
 	int iTotal = 0;
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
@@ -15924,23 +15924,23 @@ int CvCity::GetLekmodBuildingStat(int iStat, bool bMax) const
 		case 4: iValue = pkBuilding->GetCityAttackRangeChange(); break;
 		case 5: iValue = pkBuilding->GetNukeUnitDamageFixed(); break;
 		case 6: iValue = pkBuilding->IsAirportRebase() ? 1 : 0; break;
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 		case 7: iValue = pkBuilding->GetTradeRouteOriginYieldModifier(); break;
-		case 8: iValue = pkBuilding->GetLekmodTradeRecipientGoldPerEra(); break;
-		case 9: iValue = pkBuilding->GetLekmodInternalTradePerPartnerMod(); break;
+		case 8: iValue = pkBuilding->GetTradeRecipientGoldPerEra(); break;
+		case 9: iValue = pkBuilding->GetInternalTradePerPartnerMod(); break;
 #endif
 #ifdef LEKMOD_PORTUGAL
-		case 10: iValue = pkBuilding->GetLekmodTradeToCapitalGoldPerEra(); break;
-		case 11: iValue = pkBuilding->GetLekmodTradeFromCapitalFood(); break;
+		case 10: iValue = pkBuilding->GetTradeToCapitalGoldPerEra(); break;
+		case 11: iValue = pkBuilding->GetTradeFromCapitalFood(); break;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-		case 12: iValue = pkBuilding->GetLekmodBuildingProductionPerCity(); break;
+#ifdef POST_CHANGES
+		case 12: iValue = pkBuilding->GetBuildingProductionPerCity(); break;
 #endif
 		}
 		if (iValue == 0 || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
 			continue;
 #ifdef LEKMOD_PORTUGAL
-		if (iStat >= 10 && !LekmodIsBuildingEffectActive(*pkBuilding))
+		if (iStat >= 10 && !IsBuildingEffectActive(*pkBuilding))
 			continue;
 #endif
 		iTotal = bMax ? std::max(iTotal, iValue) : iTotal + iValue;
@@ -15948,14 +15948,14 @@ int CvCity::GetLekmodBuildingStat(int iStat, bool bMax) const
 	return iTotal;
 }
 
-int CvCity::GetLekmodAttackRange() const
+int CvCity::GetAttackRange() const
 {
-	return GC.getCITY_ATTACK_RANGE() + GetLekmodBuildingStat(4, false);
+	return GC.getCITY_ATTACK_RANGE() + GetBuildingStat(4, false);
 }
 
-int CvCity::GetLekmodHealPerTurn() const
+int CvCity::GetHealPerTurn() const
 {
-	return std::max(GC.getCITY_HIT_POINTS_HEALED_PER_TURN(), GetLekmodBuildingStat(0, true));
+	return std::max(GC.getCITY_HIT_POINTS_HEALED_PER_TURN(), GetBuildingStat(0, true));
 }
 
 // The v35.4 city healing (patch split: used below patch 4): base rate, +1 in a major civ's capital,
@@ -15988,12 +15988,12 @@ int CvCity::GetV354HealPerTurn()
 }
 #endif
 
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 //	--------------------------------------------------------------------------------
 /// is the belief active in this city (majority religion or secondary pantheon)?
-bool CvCity::LekmodCityHasBelief(BeliefTypes eBelief) const
+bool CvCity::CityHasBelief(BeliefTypes eBelief) const
 {
-	if (GetCityReligions()->LekmodIsExtraPantheon(eBelief))
+	if (GetCityReligions()->IsExtraPantheon(eBelief))
 		return true;
 	ReligionTypes eMajority = GetCityReligions()->GetReligiousMajority();
 	if (eMajority == NO_RELIGION)
@@ -16003,7 +16003,7 @@ bool CvCity::LekmodCityHasBelief(BeliefTypes eBelief) const
 }
 
 /// the city lost a citizen to starvation (Ascetic Discipline: Faith; The Hungering Throne: the capital claims tiles)
-void CvCity::LekmodOnStarvation()
+void CvCity::OnStarvation()
 {
 	CvPlayer& kOwner = GET_PLAYER(getOwner());
 	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
@@ -16012,7 +16012,7 @@ void CvCity::LekmodOnStarvation()
 		CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
 		if (pkBelief == NULL || (pkBelief->GetStarvationFaith() == 0 && pkBelief->GetStarvationCapitalPlots() == 0))
 			continue;
-		if (!LekmodCityHasBelief((BeliefTypes)iBelief))
+		if (!CityHasBelief((BeliefTypes)iBelief))
 			continue;
 		if (pkBelief->GetStarvationFaith() != 0)
 			kOwner.ChangeFaith(pkBelief->GetStarvationFaith());
@@ -16030,9 +16030,9 @@ void CvCity::LekmodOnStarvation()
 }
 
 /// the city reached 2 citizens (Rite of the First-Born: back to 1, Faith, and a permanent building marks the city)
-void CvCity::LekmodOnGrowth()
+void CvCity::OnGrowth()
 {
-#ifdef LEKMOD_SPECS_2026_12_12
+#ifdef SPECS_2026_12_12
 	// Goddess of Love: growing to the belief's size starts We Love the King Day (the usual length, 10 turns at quick speed)
 	{
 		CvBeliefXMLEntries* pkLoveBeliefs = GC.GetGameBeliefs();
@@ -16041,7 +16041,7 @@ void CvCity::LekmodOnGrowth()
 			CvBeliefEntry* pkBelief = pkLoveBeliefs->GetEntry(iBelief);
 			if (pkBelief == NULL || pkBelief->GetWLTKDAtPopulation() <= 0 || pkBelief->GetWLTKDAtPopulation() != getPopulation())
 				continue;
-			if (!LekmodCityHasBelief((BeliefTypes)iBelief))
+			if (!CityHasBelief((BeliefTypes)iBelief))
 				continue;
 			int iTurns = GC.getCITY_RESOURCE_WLTKD_TURNS() * GC.getGame().getGameSpeedInfo().getCulturePercent() / 100;
 			if (GetWeLoveTheKingDayCounter() < iTurns)
@@ -16062,7 +16062,7 @@ void CvCity::LekmodOnGrowth()
 		BuildingTypes eMarker = (BuildingTypes)getCivilizationInfo().getCivilizationBuildings(pkBelief->GetFirstGrowthBuildingClass());
 		if (eMarker == NO_BUILDING || GetCityBuildings()->GetNumBuilding(eMarker) > 0)
 			continue;
-		if (!LekmodCityHasBelief((BeliefTypes)iBelief))
+		if (!CityHasBelief((BeliefTypes)iBelief))
 			continue;
 		changePopulation(-1);
 		kOwner.ChangeFaith(pkBelief->GetFirstGrowthFaith());
@@ -16072,7 +16072,7 @@ void CvCity::LekmodOnGrowth()
 }
 
 /// The Hungering Throne: yields in the capital for each other city where the belief is active
-int CvCity::LekmodCapitalYieldFromExpands(YieldTypes eYield) const
+int CvCity::CapitalYieldFromExpands(YieldTypes eYield) const
 {
 	if (!isCapital())
 		return 0;
@@ -16086,17 +16086,17 @@ int CvCity::LekmodCapitalYieldFromExpands(YieldTypes eYield) const
 			continue;
 		int iLoop;
 		for (const CvCity* pLoopCity = kOwner.firstCity(&iLoop); pLoopCity != NULL; pLoopCity = kOwner.nextCity(&iLoop))
-			if (pLoopCity != this && pLoopCity->LekmodCityHasBelief((BeliefTypes)iBelief))
+			if (pLoopCity != this && pLoopCity->CityHasBelief((BeliefTypes)iBelief))
 				iTotal += pkBelief->GetCapitalYieldPerExpand(eYield);
 	}
 	return iTotal;
 }
 #endif
 
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
+#ifdef BELIEF_EXTRA_TABLES
 //	--------------------------------------------------------------------------------
 /// Belief_CityConditionYieldChanges: city yields when the city meets a condition (Zamzam: no fresh water; Pillars of Heaven: next to a mountain)
-int CvCity::GetLekmodBeliefCityConditionYield(const CvReligion* pReligion, BeliefTypes eSecondaryPantheon, YieldTypes eYield) const
+int CvCity::GetBeliefCityConditionYield(const CvReligion* pReligion, BeliefTypes eSecondaryPantheon, YieldTypes eYield) const
 {
 	if (pReligion == NULL)
 		return 0;
@@ -16112,19 +16112,19 @@ int CvCity::GetLekmodBeliefCityConditionYield(const CvReligion* pReligion, Belie
 			abCondition[1] = true;
 	}
 	int iYield = 0;
-	std::vector<BeliefTypes> aeLekmodExtra;
-	GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-	if (eSecondaryPantheon != NO_BELIEF && std::find(aeLekmodExtra.begin(), aeLekmodExtra.end(), eSecondaryPantheon) == aeLekmodExtra.end())
-		aeLekmodExtra.push_back(eSecondaryPantheon);
+	std::vector<BeliefTypes> aeExtra;
+	GetCityReligions()->GetExtraPantheons(aeExtra);
+	if (eSecondaryPantheon != NO_BELIEF && std::find(aeExtra.begin(), aeExtra.end(), eSecondaryPantheon) == aeExtra.end())
+		aeExtra.push_back(eSecondaryPantheon);
 	CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
 	for (int iBelief = 0; iBelief < pkBeliefs->GetNumBeliefs(); iBelief++)
 	{
 		CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
-		if (pkBelief == NULL || pkBelief->GetLekmodCityConditionYields().empty())
+		if (pkBelief == NULL || pkBelief->GetCityConditionYields().empty())
 			continue;
-		if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeLekmodExtra.begin(), aeLekmodExtra.end(), (BeliefTypes)iBelief) == aeLekmodExtra.end())
+		if (!pReligion->m_Beliefs.HasBelief((BeliefTypes)iBelief) && std::find(aeExtra.begin(), aeExtra.end(), (BeliefTypes)iBelief) == aeExtra.end())
 			continue;
-		const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetLekmodCityConditionYields();
+		const std::vector<CvBeliefEntry::LekmodRow>& aRows = pkBelief->GetCityConditionYields();
 		for (uint j = 0; j < aRows.size(); j++)
 			if (aRows[j].a >= 0 && aRows[j].a < 4 && abCondition[aRows[j].a] && aRows[j].b == eYield)
 				iYield += aRows[j].d;
@@ -16133,10 +16133,10 @@ int CvCity::GetLekmodBeliefCityConditionYield(const CvReligion* pReligion, Belie
 }
 #endif
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 //	--------------------------------------------------------------------------------
 /// Spread a religion here with the strength of a Great Prophet (Arabia's trade routes, Outremer)
-void CvCity::LekmodProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer)
+void CvCity::ProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer)
 {
 	if (eReligion <= RELIGION_PANTHEON)
 		return;
@@ -16145,11 +16145,11 @@ void CvCity::LekmodProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsib
 	GetCityReligions()->AddProphetSpread(eReligion, GC.getRELIGION_MISSIONARY_PRESSURE_MULTIPLIER() * iStrength, eResponsiblePlayer);
 }
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 //	--------------------------------------------------------------------------------
 /// A building was added: start its timed dummy building and/or We Love the King Day (turn columns are standard speed)
 // Missionaries of the religion the owner founded, in the owner's capital (Great Mosque of Djenne; New Specs 28)
-void CvCity::LekmodSpawnFoundedReligionMissionaries(int iCount)
+void CvCity::SpawnFoundedReligionMissionaries(int iCount)
 {
 	CvPlayer& kPlayer = GET_PLAYER(getOwner());
 	const ReligionTypes eReligion = kPlayer.GetReligions()->GetReligionCreatedByPlayer();
@@ -16179,44 +16179,44 @@ void CvCity::LekmodSpawnFoundedReligionMissionaries(int iCount)
 	}
 }
 
-void CvCity::LekmodOnBuildingAdded(const CvBuildingEntry* pkBuilding)
+void CvCity::OnBuildingAdded(const CvBuildingEntry* pkBuilding)
 {
 	if (pkBuilding == NULL)
 		return;
 	const int iSpeed = GC.getGame().getGameSpeedInfo().getTrainPercent();
-	if (pkBuilding->GetLekmodTimedBuilding() != -1 && pkBuilding->GetLekmodTimedBuildingTurns() > 0)
+	if (pkBuilding->GetTimedBuilding() != -1 && pkBuilding->GetLekmodTimedBuildingTurns() > 0)
 	{
-		const BuildingTypes eTimed = (BuildingTypes)pkBuilding->GetLekmodTimedBuilding();
+		const BuildingTypes eTimed = (BuildingTypes)pkBuilding->GetTimedBuilding();
 		const int iTurns = std::max(1, pkBuilding->GetLekmodTimedBuildingTurns() * iSpeed / 100);
 		bool bFound = false;
-		for (uint i = 0; i < m_aLekmodTimedBuildings.size(); i++)
+		for (uint i = 0; i < m_aTimedBuildings.size(); i++)
 		{
-			if (m_aLekmodTimedBuildings[i].first == (int)eTimed)
+			if (m_aTimedBuildings[i].first == (int)eTimed)
 			{
-				m_aLekmodTimedBuildings[i].second = std::max(m_aLekmodTimedBuildings[i].second, iTurns);
+				m_aTimedBuildings[i].second = std::max(m_aTimedBuildings[i].second, iTurns);
 				bFound = true;
 			}
 		}
 		if (!bFound)
-			m_aLekmodTimedBuildings.push_back(std::make_pair((int)eTimed, iTurns));
+			m_aTimedBuildings.push_back(std::make_pair((int)eTimed, iTurns));
 		if (m_pCityBuildings->GetNumRealBuilding(eTimed) <= 0)
 			m_pCityBuildings->SetNumRealBuilding(eTimed, 1);
-		LekmodNotifyTimedBuilding(eTimed, LekmodGetTimedBuildingTurns(eTimed));
+		NotifyTimedBuilding(eTimed, LekmodGetTimedBuildingTurns(eTimed));
 	}
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	if (pkBuilding->IsLekmodSpreadCapitalReligionOnBuild() && GET_PLAYER(getOwner()).getCapitalCity() != NULL)
-		LekmodProphetSpread(GET_PLAYER(getOwner()).getCapitalCity()->GetCityReligions()->GetReligiousMajority(), getOwner());
+#ifdef CIV_TRAIT_FLAGS
+	if (pkBuilding->IsSpreadCapitalReligionOnBuild() && GET_PLAYER(getOwner()).getCapitalCity() != NULL)
+		ProphetSpread(GET_PLAYER(getOwner()).getCapitalCity()->GetCityReligions()->GetReligiousMajority(), getOwner());
 #endif
-	if (pkBuilding->GetLekmodWLTKDTurnsOnBuild() > 0)
+	if (pkBuilding->GetWLTKDTurnsOnBuild() > 0)
 	{
-		const int iTurns = std::max(1, pkBuilding->GetLekmodWLTKDTurnsOnBuild() * iSpeed / 100);
+		const int iTurns = std::max(1, pkBuilding->GetWLTKDTurnsOnBuild() * iSpeed / 100);
 		if (GetWeLoveTheKingDayCounter() < iTurns)
 			SetWeLoveTheKingDayCounter(iTurns);
 	}
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 	// Outremer muster: units in or next to the city get the moves at once, in the turn the building is finished or bought
 	// (units have already been reset for this turn; the dummy is removed at the end of the turn in CvPlayer::DoUnitReset)
-	if (pkBuilding->GetLekmodStartTurnMovesAround() > 0)
+	if (pkBuilding->GetStartTurnMovesAround() > 0)
 	{
 		for (int iDirection = -1; iDirection < NUM_DIRECTION_TYPES; iDirection++)
 		{
@@ -16227,19 +16227,19 @@ void CvCity::LekmodOnBuildingAdded(const CvBuildingEntry* pkBuilding)
 			{
 				CvUnit* pLoopUnit = pNear->getUnitByIndex(iUnit);
 				if (pLoopUnit && pLoopUnit->getOwner() == getOwner() && pLoopUnit->getDomainType() != DOMAIN_AIR)
-					pLoopUnit->changeMoves(pkBuilding->GetLekmodStartTurnMovesAround() * GC.getMOVE_DENOMINATOR());
+					pLoopUnit->changeMoves(pkBuilding->GetStartTurnMovesAround() * GC.getMOVE_DENOMINATOR());
 			}
 		}
 	}
 #endif
 }
-#ifdef LEKMOD_LIBERATE_THREAT_RANGE
-/// A visible military unit of a major civ at war with the city's owner is within LEKMOD_LIBERATE_THREAT_RANGE tiles
-/// (Lua: City:LekmodIsUnderThreat; blocks the Liberate button, user 2026-12-18)
-bool CvCity::LekmodIsUnderThreat() const
+#ifdef LIBERATE_THREAT_RANGE
+/// A visible military unit of a major civ at war with the city's owner is within LIBERATE_THREAT_RANGE tiles
+/// (Lua: City:IsUnderThreat; blocks the Liberate button, user 2026-12-18)
+bool CvCity::IsUnderThreat() const
 {
 	const TeamTypes eTeam = getTeam();
-	const int iRange = LEKMOD_LIBERATE_THREAT_RANGE;
+	const int iRange = LIBERATE_THREAT_RANGE;
 	for (int iDX = -iRange; iDX <= iRange; iDX++)
 	{
 		for (int iDY = -iRange; iDY <= iRange; iDY++)
@@ -16266,71 +16266,71 @@ bool CvCity::LekmodIsUnderThreat() const
 /// Turns left of a timed dummy building (Jaegye), 0 when it isn't running (Lua: City:LekmodGetTimedBuildingTurns)
 int CvCity::LekmodGetTimedBuildingTurns(BuildingTypes eBuilding) const
 {
-	for (uint i = 0; i < m_aLekmodTimedBuildings.size(); i++)
+	for (uint i = 0; i < m_aTimedBuildings.size(); i++)
 	{
-		if (m_aLekmodTimedBuildings[i].first == (int)eBuilding)
-			return m_aLekmodTimedBuildings[i].second;
+		if (m_aTimedBuildings[i].first == (int)eBuilding)
+			return m_aTimedBuildings[i].second;
 	}
 	return 0;
 }
 /// Tell the owner that a timed dummy building started (iTurns > 0) or ended (iTurns 0) in this city (user, 2026-10-21: Jaegye)
-void CvCity::LekmodNotifyTimedBuilding(BuildingTypes eTimed, int iTurns) const
+void CvCity::NotifyTimedBuilding(BuildingTypes eTimed, int iTurns) const
 {
 	CvBuildingEntry* pkTimed = GC.getBuildingInfo(eTimed);
 	CvNotifications* pNotifications = GET_PLAYER(getOwner()).GetNotifications();
 	if (pkTimed == NULL || pNotifications == NULL || !GET_PLAYER(getOwner()).isHuman())
 		return;
-	Localization::String strText = Localization::Lookup(iTurns > 0 ? "TXT_KEY_LEKMOD_TIMED_BUILDING_STARTED" : "TXT_KEY_LEKMOD_TIMED_BUILDING_ENDED");
+	Localization::String strText = Localization::Lookup(iTurns > 0 ? "TXT_KEY_TIMED_BUILDING_STARTED" : "TXT_KEY_TIMED_BUILDING_ENDED");
 	strText << pkTimed->GetDescription();
 	strText << getNameKey();
 	strText << iTurns;
-	Localization::String strSummary = Localization::Lookup(iTurns > 0 ? "TXT_KEY_LEKMOD_TIMED_BUILDING_STARTED_SUMMARY" : "TXT_KEY_LEKMOD_TIMED_BUILDING_ENDED_SUMMARY");
+	Localization::String strSummary = Localization::Lookup(iTurns > 0 ? "TXT_KEY_TIMED_BUILDING_STARTED_SUMMARY" : "TXT_KEY_TIMED_BUILDING_ENDED_SUMMARY");
 	strSummary << pkTimed->GetDescription();
 	strSummary << getNameKey();
 	pNotifications->Add(NOTIFICATION_GENERIC, strText.toUTF8(), strSummary.toUTF8(), getX(), getY(), -1);
 }
 /// Count down the timed dummy buildings; remove them when their time is up
-void CvCity::LekmodDoTimedBuildings()
+void CvCity::DoTimedBuildings()
 {
-	for (int i = (int)m_aLekmodTimedBuildings.size() - 1; i >= 0; i--)
+	for (int i = (int)m_aTimedBuildings.size() - 1; i >= 0; i--)
 	{
-		m_aLekmodTimedBuildings[i].second--;
-		if (m_aLekmodTimedBuildings[i].second <= 0)
+		m_aTimedBuildings[i].second--;
+		if (m_aTimedBuildings[i].second <= 0)
 		{
-			const BuildingTypes eTimed = (BuildingTypes)m_aLekmodTimedBuildings[i].first;
-			m_aLekmodTimedBuildings.erase(m_aLekmodTimedBuildings.begin() + i);
+			const BuildingTypes eTimed = (BuildingTypes)m_aTimedBuildings[i].first;
+			m_aTimedBuildings.erase(m_aTimedBuildings.begin() + i);
 			if (eTimed != NO_BUILDING && m_pCityBuildings->GetNumRealBuilding(eTimed) > 0)
 			{
 				m_pCityBuildings->SetNumRealBuilding(eTimed, 0);
-				LekmodNotifyTimedBuilding(eTimed, 0);
+				NotifyTimedBuilding(eTimed, 0);
 			}
 		}
 	}
 }
 /// A unit was trained here: stack dummy buildings for military units (not recon; Dojo)
-void CvCity::LekmodOnUnitTrained(const CvUnit* pUnit)
+void CvCity::OnUnitTrained(const CvUnit* pUnit)
 {
 	if (pUnit == NULL || !pUnit->IsCombatUnit() || pUnit->getUnitCombatType() == (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_RECON", true))
 		return;
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-		if (pkBuilding == NULL || pkBuilding->GetLekmodTrainedUnitStackBuilding() == -1 || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
+		if (pkBuilding == NULL || pkBuilding->GetTrainedUnitStackBuilding() == -1 || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
 			continue;
-		const BuildingTypes eStack = (BuildingTypes)pkBuilding->GetLekmodTrainedUnitStackBuilding();
+		const BuildingTypes eStack = (BuildingTypes)pkBuilding->GetTrainedUnitStackBuilding();
 		const int iHave = m_pCityBuildings->GetNumRealBuilding(eStack);
-		if (iHave < pkBuilding->GetLekmodTrainedUnitStackMax())
+		if (iHave < pkBuilding->GetTrainedUnitStackMax())
 			m_pCityBuildings->SetNumRealBuilding(eStack, iHave + 1);
 	}
 }
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 //	--------------------------------------------------------------------------------
 /// Adjacent unimproved forest tiles once the owner's forest city rules are active (Celts); -1 when they are not
-int CvCity::GetLekmodForestCityCount() const
+int CvCity::GetForestCityCount() const
 {
 	const CvPlayer& kOwner = GET_PLAYER(getOwner());
-	const int eEra = kOwner.GetPlayerTraits()->GetLekmodTraitType(LTI_FOREST_CITY_ERA);
+	const int eEra = kOwner.GetPlayerTraits()->GetTraitType(LTI_FOREST_CITY_ERA);
 	if (eEra == -1 || (int)kOwner.GetCurrentEra() < eEra)
 		return -1;
 	int iCount = 0;
@@ -16343,9 +16343,9 @@ int CvCity::GetLekmodForestCityCount() const
 	return iCount;
 }
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 /// A building in this city that makes the next tile purchase free (Buildings.FreePlotPurchase), or NO_BUILDING
-BuildingTypes CvCity::GetLekmodFreePlotPurchaseBuilding() const
+BuildingTypes CvCity::GetFreePlotPurchaseBuilding() const
 {
 	static std::vector<int> s_aiBuildings;
 	static bool s_bInit = false;
@@ -16354,7 +16354,7 @@ BuildingTypes CvCity::GetLekmodFreePlotPurchaseBuilding() const
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding && pkBuilding->IsLekmodFreePlotPurchase())
+			if (pkBuilding && pkBuilding->IsFreePlotPurchase())
 				s_aiBuildings.push_back(iBuilding);
 		}
 		s_bInit = true;
@@ -16365,9 +16365,9 @@ BuildingTypes CvCity::GetLekmodFreePlotPurchaseBuilding() const
 	return NO_BUILDING;
 }
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
+#ifdef BUILDING_PLOT_YIELDS
 //	--------------------------------------------------------------------------------
-static const std::vector<int>& LekmodBuildingPlotYieldBuildings()
+static const std::vector<int>& BuildingPlotYieldBuildings()
 {
 	static std::vector<int> s_aiBuildings;
 	static bool s_bInit = false;
@@ -16376,17 +16376,17 @@ static const std::vector<int>& LekmodBuildingPlotYieldBuildings()
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding && !pkBuilding->GetLekmodPlotYields().empty())
+			if (pkBuilding && !pkBuilding->GetPlotYields().empty())
 				s_aiBuildings.push_back(iBuilding);
 		}
 		s_bInit = true;
 	}
 	return s_aiBuildings;
 }
-/// Does the player have any building with Building_LekmodPlotYields (they need a per-turn plot refresh)
-bool CvCity::LekmodHasBuildingPlotYields(const CvPlayer& kPlayer)
+/// Does the player have any building with Building_PlotYields (they need a per-turn plot refresh)
+bool CvCity::HasBuildingPlotYields(const CvPlayer& kPlayer)
 {
-	const std::vector<int>& aiBuildings = LekmodBuildingPlotYieldBuildings();
+	const std::vector<int>& aiBuildings = BuildingPlotYieldBuildings();
 	for (uint i = 0; i < aiBuildings.size(); i++)
 		if (kPlayer.getBuildingClassCount((BuildingClassTypes)GC.getBuildingInfo((BuildingTypes)aiBuildings[i])->GetBuildingClassType()) > 0)
 			return true;
@@ -16395,23 +16395,23 @@ bool CvCity::LekmodHasBuildingPlotYields(const CvPlayer& kPlayer)
 #ifdef LEKMOD_PORTUGAL
 /// Feitoria: after a building change, refresh the capital tile (capital yield per Feitoria) and the trade route values (route bonuses),
 /// so both count from this turn on, not from the next turn's update
-void CvCity::LekmodRefreshFeitoriaEffects(const CvBuildingEntry& kChanged)
+void CvCity::RefreshFeitoriaEffects(const CvBuildingEntry& kChanged)
 {
 	CvPlayer& kOwner = GET_PLAYER(getOwner());
-	bool bCapitalTile = (kChanged.GetLekmodCapitalYield() != 0);
-	bool bTrade = (kChanged.GetLekmodTradeToCapitalGoldPerEra() != 0 || kChanged.GetLekmodTradeFromCapitalFood() != 0);
+	bool bCapitalTile = (kChanged.GetCapitalYield() != 0);
+	bool bTrade = (kChanged.GetTradeToCapitalGoldPerEra() != 0 || kChanged.GetTradeFromCapitalFood() != 0);
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
 		if (pkBuilding == NULL || m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) <= 0)
 			continue;
-		if (pkBuilding->GetLekmodTradeToCapitalGoldPerEra() == 0 && pkBuilding->GetLekmodTradeFromCapitalFood() == 0)
+		if (pkBuilding->GetTradeToCapitalGoldPerEra() == 0 && pkBuilding->GetTradeFromCapitalFood() == 0)
 			continue;
 		// a Courthouse or Crown Office switches this city's Feitoria effects on or off; a new Palace moves the capital
-		if (pkBuilding->GetLekmodEffectsNeedClass1() == kChanged.GetBuildingClassType() || pkBuilding->GetLekmodEffectsNeedClass2() == kChanged.GetBuildingClassType() || kChanged.IsCapital())
+		if (pkBuilding->GetEffectsNeedClass1() == kChanged.GetBuildingClassType() || pkBuilding->GetEffectsNeedClass2() == kChanged.GetBuildingClassType() || kChanged.IsCapital())
 			bTrade = true;
 	}
-	if (kChanged.IsCapital() && kOwner.GetLekmodCapitalBuildingYield(YIELD_GOLD) != 0)
+	if (kChanged.IsCapital() && kOwner.GetCapitalBuildingYield(YIELD_GOLD) != 0)
 		bCapitalTile = true;
 	if (bCapitalTile)
 	{
@@ -16423,21 +16423,21 @@ void CvCity::LekmodRefreshFeitoriaEffects(const CvBuildingEntry& kChanged)
 	if (bTrade)
 		kOwner.GetTrade()->UpdateTradeConnectionValues();
 }
-/// Buildings.LekmodEffectsNeedClass1/2: the building's Lekmod plot yields and trade effects need one of these classes in the city (Feitoria)
-bool CvCity::LekmodIsBuildingEffectActive(const CvBuildingEntry& kBuilding) const
+/// Buildings.EffectsNeedClass1/2: the building's Lekmod plot yields and trade effects need one of these classes in the city (Feitoria)
+bool CvCity::IsBuildingEffectActive(const CvBuildingEntry& kBuilding) const
 {
-	const int eNeed1 = kBuilding.GetLekmodEffectsNeedClass1();
-	const int eNeed2 = kBuilding.GetLekmodEffectsNeedClass2();
+	const int eNeed1 = kBuilding.GetEffectsNeedClass1();
+	const int eNeed2 = kBuilding.GetEffectsNeedClass2();
 	if (eNeed1 == NO_BUILDINGCLASS && eNeed2 == NO_BUILDINGCLASS)
 		return true;
 	return (eNeed1 != NO_BUILDINGCLASS && LekmodHasBuildingClass((BuildingClassTypes)eNeed1))
 		|| (eNeed2 != NO_BUILDINGCLASS && LekmodHasBuildingClass((BuildingClassTypes)eNeed2));
 }
 #endif
-/// Yield on one of this city's tiles from its buildings (Building_LekmodPlotYields)
-int CvCity::GetLekmodBuildingPlotYield(const CvPlot* pPlot, YieldTypes eYield) const
+/// Yield on one of this city's tiles from its buildings (Building_PlotYields)
+int CvCity::GetBuildingPlotYield(const CvPlot* pPlot, YieldTypes eYield) const
 {
-	const std::vector<int>& aiBuildings = LekmodBuildingPlotYieldBuildings();
+	const std::vector<int>& aiBuildings = BuildingPlotYieldBuildings();
 	if (pPlot == NULL || aiBuildings.empty())
 		return 0;
 	int iYield = 0;
@@ -16446,13 +16446,13 @@ int CvCity::GetLekmodBuildingPlotYield(const CvPlot* pPlot, YieldTypes eYield) c
 		if (m_pCityBuildings->GetNumBuilding((BuildingTypes)aiBuildings[i]) <= 0)
 			continue;
 #ifdef LEKMOD_PORTUGAL
-		if (!LekmodIsBuildingEffectActive(*GC.getBuildingInfo((BuildingTypes)aiBuildings[i])))
+		if (!IsBuildingEffectActive(*GC.getBuildingInfo((BuildingTypes)aiBuildings[i])))
 			continue;
 #endif
-		const std::vector<LekmodBuildingPlotYield>& aRows = GC.getBuildingInfo((BuildingTypes)aiBuildings[i])->GetLekmodPlotYields();
+		const std::vector<BuildingPlotYield>& aRows = GC.getBuildingInfo((BuildingTypes)aiBuildings[i])->GetPlotYields();
 		for (uint j = 0; j < aRows.size(); j++)
 		{
-			const LekmodBuildingPlotYield& kRow = aRows[j];
+			const BuildingPlotYield& kRow = aRows[j];
 			if (kRow.m_eYield != eYield)
 				continue;
 			if (kRow.m_eTerrain != NO_TERRAIN && !pPlot->LekmodIsTerrain(kRow.m_eTerrain))
@@ -16504,7 +16504,7 @@ int CvCity::GetLekmodBuildingPlotYield(const CvPlot* pPlot, YieldTypes eYield) c
 	return iYield;
 }
 #endif
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
+#ifdef CONDITIONAL_BUILDING_YIELDS
 //	--------------------------------------------------------------------------------
 /// Any building of the class (CvCityBuildings::HasBuildingClass is broken, see CLAUDE.md)
 bool CvCity::LekmodHasBuildingClass(BuildingClassTypes eClass) const
@@ -16520,21 +16520,21 @@ bool CvCity::LekmodHasBuildingClass(BuildingClassTypes eClass) const
 	return false;
 }
 //	--------------------------------------------------------------------------------
-/// City yield from this city's buildings with conditions (Building_LekmodConditionalYields)
+/// City yield from this city's buildings with conditions (Building_ConditionalYields)
 /// Does this city have a building whose conditional yields sit on the city tile? (its tile is refreshed every turn)
-bool CvCity::LekmodHasCityTileBuildingYields() const
+bool CvCity::HasCityTileBuildingYields() const
 {
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 	for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 	{
 		CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-		if (pkBuilding && pkBuilding->IsLekmodYieldsOnCityTile() && m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) > 0)
+		if (pkBuilding && pkBuilding->IsYieldsOnCityTile() && m_pCityBuildings->GetNumBuilding((BuildingTypes)iBuilding) > 0)
 			return true;
 	}
 #endif
 	return false;
 }
-int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile, BuildingTypes eOnlyBuilding) const
+int CvCity::GetConditionalBuildingYield(YieldTypes eYield, bool bCityTile, BuildingTypes eOnlyBuilding) const
 {
 	static std::vector<int> s_aiBuildings;
 	static bool s_bInit = false;
@@ -16543,7 +16543,7 @@ int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile,
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding && !pkBuilding->GetLekmodConditionalYields().empty())
+			if (pkBuilding && !pkBuilding->GetConditionalYields().empty())
 				s_aiBuildings.push_back(iBuilding);
 		}
 		s_bInit = true;
@@ -16559,9 +16559,9 @@ int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile,
 			continue;
 		if (m_pCityBuildings->GetNumBuilding(eBuilding) <= 0)
 			continue;
-#ifdef LEKMOD_POST_CHANGES
-		// tile yields (Food to Faith) of LekmodYieldsOnCityTile buildings count on the city tile (CvPlot::calculateYield), the rest in the city
-		const bool bOnTile = GC.getBuildingInfo(eBuilding)->IsLekmodYieldsOnCityTile() && eYield <= YIELD_FAITH;
+#ifdef POST_CHANGES
+		// tile yields (Food to Faith) of YieldsOnCityTile buildings count on the city tile (CvPlot::calculateYield), the rest in the city
+		const bool bOnTile = GC.getBuildingInfo(eBuilding)->IsYieldsOnCityTile() && eYield <= YIELD_FAITH;
 		if (bOnTile != bCityTile)
 			continue;
 		// city tile yields count once per copy of the building (the Dojo's trained-unit dummy stacks up to 3)
@@ -16569,10 +16569,10 @@ int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile,
 #else
 		const int iCopies = 1;
 #endif
-		const std::vector<LekmodBuildingConditionalYield>& aRows = GC.getBuildingInfo(eBuilding)->GetLekmodConditionalYields();
+		const std::vector<BuildingConditionalYield>& aRows = GC.getBuildingInfo(eBuilding)->GetConditionalYields();
 		for (uint j = 0; j < aRows.size(); j++)
 		{
-			const LekmodBuildingConditionalYield& kRow = aRows[j];
+			const BuildingConditionalYield& kRow = aRows[j];
 			if (kRow.m_eYield != eYield || kRow.m_iYield == 0)
 				continue;
 			if (kRow.m_eRequiredClass != NO_BUILDINGCLASS && !LekmodHasBuildingClass(kRow.m_eRequiredClass))
@@ -16712,10 +16712,10 @@ int CvCity::GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile,
 	return iTotal;
 }
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
 //	--------------------------------------------------------------------------------
 /// Extra yield on pPlot (next to this city) from this city's buildings (Building_AdjacentCityPlotYieldChanges)
-int CvCity::GetLekmodAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const
+int CvCity::GetAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const
 {
 	static std::vector<int> s_aiBuildings;
 	static bool s_bInit = false;
@@ -16724,7 +16724,7 @@ int CvCity::GetLekmodAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYiel
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding && !pkBuilding->GetLekmodAdjacentCityYields().empty())
+			if (pkBuilding && !pkBuilding->GetAdjacentCityYields().empty())
 				s_aiBuildings.push_back(iBuilding);
 		}
 		s_bInit = true;
@@ -16737,10 +16737,10 @@ int CvCity::GetLekmodAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYiel
 	{
 		if (m_pCityBuildings->GetNumBuilding((BuildingTypes)s_aiBuildings[i]) <= 0)
 			continue;
-		const std::vector<LekmodBuildingAdjacentYield>& aEntries = GC.getBuildingInfo((BuildingTypes)s_aiBuildings[i])->GetLekmodAdjacentCityYields();
+		const std::vector<BuildingAdjacentYield>& aEntries = GC.getBuildingInfo((BuildingTypes)s_aiBuildings[i])->GetAdjacentCityYields();
 		for (uint j = 0; j < aEntries.size(); j++)
 		{
-			const LekmodBuildingAdjacentYield& kEntry = aEntries[j];
+			const BuildingAdjacentYield& kEntry = aEntries[j];
 			if (kEntry.m_eYield != eYield)
 				continue;
 			if (kEntry.m_eImprovement != NO_IMPROVEMENT && kEntry.m_eImprovement != eImprovement)
@@ -16770,10 +16770,10 @@ int CvCity::GetLekmodAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYiel
 	return iYield;
 }
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
 //	--------------------------------------------------------------------------------
 /// Extra yield on pPlot from this city's buildings whose terrain bonus needs a tech (Lighthouse: Coast, not lakes)
-int CvCity::GetLekmodTechTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const
+int CvCity::GetTechTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const
 {
 	static std::vector<int> s_aiBuildings;
 	static bool s_bInit = false;
@@ -16782,7 +16782,7 @@ int CvCity::GetLekmodTechTerrainYield(const CvPlot* pPlot, YieldTypes eYield) co
 		for (int iBuilding = 0; iBuilding < GC.getNumBuildingInfos(); iBuilding++)
 		{
 			CvBuildingEntry* pkBuilding = GC.getBuildingInfo((BuildingTypes)iBuilding);
-			if (pkBuilding && !pkBuilding->GetLekmodTechTerrainYields().empty())
+			if (pkBuilding && !pkBuilding->GetTechTerrainYields().empty())
 				s_aiBuildings.push_back(iBuilding);
 		}
 		s_bInit = true;
@@ -16795,7 +16795,7 @@ int CvCity::GetLekmodTechTerrainYield(const CvPlot* pPlot, YieldTypes eYield) co
 	{
 		if (m_pCityBuildings->GetNumBuilding((BuildingTypes)s_aiBuildings[i]) <= 0)
 			continue;
-		const std::vector<LekmodBuildingTechTerrainYield>& aEntries = GC.getBuildingInfo((BuildingTypes)s_aiBuildings[i])->GetLekmodTechTerrainYields();
+		const std::vector<BuildingTechTerrainYield>& aEntries = GC.getBuildingInfo((BuildingTypes)s_aiBuildings[i])->GetTechTerrainYields();
 		for (uint j = 0; j < aEntries.size(); j++)
 		{
 			if (aEntries[j].m_eYield == eYield && pPlot->LekmodIsTerrain(aEntries[j].m_eTerrain) && pTechs->HasTech(aEntries[j].m_eTech))
@@ -16863,18 +16863,18 @@ int CvCity::calculateStrengthValue(bool bForRangeStrike, CvCombatModifierList* k
 		if (GetGarrisonedUnit())
 			iBuildingStrength += m_pCityBuildings->GetGarrisonStrengthBonus();
 #endif
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 		// Walls: +1 on a hill, +1 next to a mountain; Castle: +3 next to a mountain
 		if (plot()->isHills())
-			iBuildingStrength += GetLekmodBuildingStat(2, false) * 100;
-		if (GetLekmodBuildingStat(3, false) != 0)
+			iBuildingStrength += GetBuildingStat(2, false) * 100;
+		if (GetBuildingStat(3, false) != 0)
 		{
 			for (int iDir = 0; iDir < NUM_DIRECTION_TYPES; iDir++)
 			{
 				CvPlot* pAdjacent = plotDirection(getX(), getY(), (DirectionTypes)iDir);
 				if (pAdjacent != NULL && pAdjacent->isMountain())
 				{
-					iBuildingStrength += GetLekmodBuildingStat(3, false) * 100;
+					iBuildingStrength += GetBuildingStat(3, false) * 100;
 					break;
 				}
 			}
@@ -16968,10 +16968,10 @@ int CvCity::calculateStrengthValue(bool bForRangeStrike, CvCombatModifierList* k
 			if (pReligion)
 			{
 				iReligionMod = pReligion->m_Beliefs.GetCityRangeStrikeModifier();
-				std::vector<BeliefTypes> aeLekmodExtra;
-				GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-				for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-					iReligionMod += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetCityRangeStrikeModifier();
+				std::vector<BeliefTypes> aeExtra;
+				GetCityReligions()->GetExtraPantheons(aeExtra);
+				for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+					iReligionMod += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetCityRangeStrikeModifier();
 			}
 		}
 
@@ -18089,7 +18089,7 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	}
 
 	// Base cost
-#ifdef LEKMOD_PLOT_BUY_DISCOUNT_CAP
+#ifdef PLOT_BUY_DISCOUNT_CAP
 	int iCost = GET_PLAYER(getOwner()).GetBuyPlotCostWithoutMod();
 #else
 	int iCost = GET_PLAYER(getOwner()).GetBuyPlotCost();
@@ -18101,9 +18101,9 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	const int iMaxRange = /*3*/ GC.getMAXIMUM_BUY_PLOT_DISTANCE();
 	if(plotDistance(iPlotX, iPlotY, getX(), getY()) > iMaxRange)
 		return 9999; // Critical hit!
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Goths: the first tile purchase of each city is free (marker building)
-	if (GetLekmodFreePlotPurchaseBuilding() != NO_BUILDING)
+	if (GetFreePlotPurchaseBuilding() != NO_BUILDING)
 		return 0;
 #endif
 
@@ -18129,7 +18129,7 @@ int CvCity::GetBuyPlotCost(int iPlotX, int iPlotY) const
 	iCost *= GC.getGame().getGameSpeedInfo().getGoldPercent();
 	iCost /= 100;
 
-#ifdef LEKMOD_PLOT_BUY_DISCOUNT_CAP
+#ifdef PLOT_BUY_DISCOUNT_CAP
 	// Player and city discounts stack multiplicatively, but the total discount is capped
 	int iPercent = (100 + GET_PLAYER(getOwner()).GetPlotGoldCostMod()) * (100 + getPlotBuyCostModifier()) / 100;
 	iPercent = std::max(iPercent, 100 - GC.getPLOT_BUY_MAX_DISCOUNT());
@@ -18167,10 +18167,10 @@ void CvCity::BuyPlot(int iPlotX, int iPlotY)
 	thisPlayer.ChangeGoldSpentBuys(iCost);
 #endif
 	thisPlayer.ChangeNumPlotsBought(1);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	{
 		// the marker is a trait free building (or a real one): clear both
-		const BuildingTypes eFreePlotBuilding = GetLekmodFreePlotPurchaseBuilding();
+		const BuildingTypes eFreePlotBuilding = GetFreePlotPurchaseBuilding();
 		if (eFreePlotBuilding != NO_BUILDING)
 		{
 			GetCityBuildings()->SetNumFreeBuilding(eFreePlotBuilding, 0);
@@ -18709,9 +18709,9 @@ void CvCity::pushOrder(OrderTypes eOrder, int iData1, int iData2, bool bSave, bo
 
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 /// Floating text on the city when production beyond the overflow cap turns into Gold (both in hundredths)
-void CvCity::LekmodShowOverflowGold(int iLostProductionTimes100, int iGoldTimes100)
+void CvCity::ShowOverflowGold(int iLostProductionTimes100, int iGoldTimes100)
 {
 	if (getOwner() != GC.getGame().getActivePlayer() || iGoldTimes100 < 100)
 		return;
@@ -18875,8 +18875,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				if(iProductionGold > 0)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
-					#ifdef LEKMOD_POST_CHANGES
-					LekmodShowOverflowGold(iLostProduction, iProductionGold);
+					#ifdef POST_CHANGES
+					ShowOverflowGold(iLostProduction, iProductionGold);
 #endif
 				}
 			}
@@ -18948,8 +18948,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 				if(iProductionGold > 0)
 				{
 					kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
-					#ifdef LEKMOD_POST_CHANGES
-					LekmodShowOverflowGold(iLostProduction, iProductionGold);
+					#ifdef POST_CHANGES
+					ShowOverflowGold(iLostProduction, iProductionGold);
 #endif
 				}
 
@@ -19026,8 +19026,8 @@ void CvCity::popOrder(int iNum, bool bFinish, bool bChoose)
 			if(iProductionGold > 0)
 			{
 				kOwner.GetTreasury()->ChangeGoldTimes100(iProductionGold);
-				#ifdef LEKMOD_POST_CHANGES
-				LekmodShowOverflowGold(iLostProduction, iProductionGold);
+				#ifdef POST_CHANGES
+				ShowOverflowGold(iLostProduction, iProductionGold);
 #endif
 			}
 		}
@@ -19381,7 +19381,7 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 	}
 
 	addProductionExperience(pUnit);
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// policies: promotions for units of a combat class trained in a city with a building (Five Year Offensive: siege + Refinery)
 	for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
 	{
@@ -19398,8 +19398,8 @@ int CvCity::CreateUnit(UnitTypes eUnitType, UnitAITypes eAIType, bool bUseToSati
 		}
 	}
 #endif
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-	thisPlayer.LekmodApplyAutoPromotionTemplate(pUnit, this);
+#ifdef PROMOTION_TEMPLATES
+	thisPlayer.ApplyAutoPromotionTemplate(pUnit, this);
 #endif
 
 	CvPlot* pRallyPlot = getRallyPlot();
@@ -19555,7 +19555,7 @@ bool CvCity::CreateProject(ProjectTypes eProjectType)
 	CvTeam& thisTeam = GET_TEAM(getTeam());
 	thisTeam.changeProjectCount(eProjectType, 1);
 
-#ifdef LEKMOD_PROJECT_FREE_BUILDING
+#ifdef PROJECT_FREE_BUILDING
 	// Projects.FreeBuildingClass: the completing city gets this building for free (Apollo Program: +20% Science)
 	CvProjectEntry* pkLekmodProject = GC.getProjectInfo(eProjectType);
 	if (pkLekmodProject && pkLekmodProject->GetLekmodFreeBuildingClass() != -1)
@@ -19766,10 +19766,10 @@ bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitType
 		// Unit
 		if(eUnitType != NO_UNIT)
 		{
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 			// policy-granted Gold purchases skip the normal training rules (allied City-State unique units, Great People)
-			const bool bLekmodSpecialPurchase = GET_PLAYER(getOwner()).LekmodIsAllyMilitaristicUU(eUnitType) || GET_PLAYER(getOwner()).LekmodCanGoldPurchaseGreatPerson(eUnitType);
-			if(!bLekmodSpecialPurchase && !canTrain(eUnitType, false, !bTestTrainable, false /*bIgnoreCost*/, true /*bWillPurchase*/))
+			const bool bSpecialPurchase = GET_PLAYER(getOwner()).IsAllyMilitaristicUU(eUnitType) || GET_PLAYER(getOwner()).CanGoldPurchaseGreatPerson(eUnitType);
+			if(!bSpecialPurchase && !canTrain(eUnitType, false, !bTestTrainable, false /*bIgnoreCost*/, true /*bWillPurchase*/))
 #else
 			if(!canTrain(eUnitType, false, !bTestTrainable, false /*bIgnoreCost*/, true /*bWillPurchase*/))
 #endif
@@ -19879,7 +19879,7 @@ bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitType
 			{
 				return false;
 			}
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 			// Belief_UnitClassFaithPurchase: these unit classes can only be bought with Faith where the city's religion has such a belief (Work Ethic: Workers)
 			{
 				CvUnitEntry* pkLekmodUnit = GC.getUnitInfo(eUnitType);
@@ -20082,8 +20082,8 @@ bool CvCity::IsCanPurchase(bool bTestPurchaseCost, bool bTestTrainable, UnitType
 					continue;
 				}
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-				if(pkBuildingInfo->IsBuildingClassNeededInCity(iI) && !GET_PLAYER(getOwner()).GetPlayerTraits()->IsLekmodBuildingNoClassesNeeded((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()))
+#ifdef CIV_TRAIT_FLAGS
+				if(pkBuildingInfo->IsBuildingClassNeededInCity(iI) && !GET_PLAYER(getOwner()).GetPlayerTraits()->IsBuildingNoClassesNeeded((BuildingClassTypes)pkBuildingInfo->GetBuildingClassType()))
 #else
 				if(pkBuildingInfo->IsBuildingClassNeededInCity(iI))
 #endif
@@ -20200,9 +20200,9 @@ void CvCity::Purchase(UnitTypes eUnitType, BuildingTypes eBuildingType, ProjectT
 		bool bResult = false;
 		if(eUnitType >= 0)
 		{
-#ifdef LEKMOD_POLICY_REWORK
-			if (ePurchaseYield == YIELD_GOLD && kPlayer.LekmodCanGoldPurchaseGreatPerson(eUnitType))
-				kPlayer.ChangeLekmodGoldGreatPeoplePurchased(1);
+#ifdef POLICY_REWORK
+			if (ePurchaseYield == YIELD_GOLD && kPlayer.CanGoldPurchaseGreatPerson(eUnitType))
+				kPlayer.ChangeGoldGreatPeoplePurchased(1);
 #endif
 			int iResult = CreateUnit(eUnitType);
 			CvAssertMsg(iResult != FFreeList::INVALID_INDEX, "Unable to create unit");
@@ -20538,9 +20538,9 @@ void CvCity::doGrowth()
 #else
 	int iDiff = foodDifferenceTimes100();
 #endif
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 	// pending policy pick: no growth (starvation still happens)
-	if (iDiff > 0 && GET_PLAYER(getOwner()).IsLekmodYieldsFrozen())
+	if (iDiff > 0 && GET_PLAYER(getOwner()).IsYieldsFrozen())
 		iDiff = 0;
 #endif
 
@@ -20599,8 +20599,8 @@ void CvCity::doGrowth()
 			changeFood(-(std::max(0, (growthThreshold() - getFoodKept()))));
 #endif
 			changePopulation(1);
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-			LekmodOnGrowth();
+#ifdef CAPITAL_PANTHEON_EFFECTS
+			OnGrowth();
 #endif
 
 			// Only show notification if the city is small
@@ -20634,8 +20634,8 @@ void CvCity::doGrowth()
 		if(getPopulation() > 1)
 		{
 			changePopulation(-1);
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-			LekmodOnStarvation();
+#ifdef CAPITAL_PANTHEON_EFFECTS
+			OnStarvation();
 #endif
 #ifdef AUI_CITY_FIX_DO_GROWTH_USE_FOOD_AFTER_POP_CHANGE
 			int iNewDiff = foodDifferenceTimes100() - iDiff;
@@ -20769,9 +20769,9 @@ bool CvCity::doCheckProduction()
 
 						if(getOwner() == GC.getGame().getActivePlayer())
 						{
-#ifdef LEKMOD_WONDER_TIE_RULES
+#ifdef WONDER_TIE_RULES
 							// a wonder that went to nobody this turn ("Neither") says so
-							Localization::String localizedText = Localization::Lookup(GC.getGame().LekmodIsWonderTieMarkedThisTurn(eExpiredBuildingClass) ? "TXT_KEY_LEKMOD_WONDER_TIE_NEITHER" : "TXT_KEY_MISC_LOST_WONDER_PROD_CONVERTED");
+							Localization::String localizedText = Localization::Lookup(GC.getGame().IsWonderTieMarkedThisTurn(eExpiredBuildingClass) ? "TXT_KEY_WONDER_TIE_NEITHER" : "TXT_KEY_MISC_LOST_WONDER_PROD_CONVERTED");
 #else
 							Localization::String localizedText = Localization::Lookup("TXT_KEY_MISC_LOST_WONDER_PROD_CONVERTED");
 #endif
@@ -21001,15 +21001,15 @@ void CvCity::doProduction(bool bAllowNoProduction)
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 		changeProductionTimes100(getCachedProductionT100ForThisTurn());
 #else
-#ifdef LEKMOD_WONDER_TIE_RULES
-		int iLekmodTurnProductionT100 = 0;
+#ifdef WONDER_TIE_RULES
+		int iTurnProductionT100 = 0;
 #endif
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-		if (!GET_PLAYER(getOwner()).IsLekmodYieldsFrozen())
+#ifdef POLICY_PICK_FREEZE
+		if (!GET_PLAYER(getOwner()).IsYieldsFrozen())
 #endif
 		{
-#ifdef LEKMOD_WONDER_TIE_RULES
-		iLekmodTurnProductionT100 = getCurrentProductionDifferenceTimes100(false, true);
+#ifdef WONDER_TIE_RULES
+		iTurnProductionT100 = getCurrentProductionDifferenceTimes100(false, true);
 #endif
 		changeProductionTimes100(getCurrentProductionDifferenceTimes100(false, true));
 		}
@@ -21018,26 +21018,26 @@ void CvCity::doProduction(bool bAllowNoProduction)
 		setOverflowProduction(0);
 		setFeatureProduction(0);
 
-#ifdef LEKMOD_WONDER_TIE_RULES
+#ifdef WONDER_TIE_RULES
 		// "Neither": a world wonder that another player also finishes this turn goes to nobody; everyone gets the gold instead
-		if(getProduction() >= getProductionNeeded() && !isProductionProcess() && isProductionBuilding() && GC.getGame().isOption("GAMEOPTION_LEKMOD_WONDER_TIE_NEITHER"))
+		if(getProduction() >= getProductionNeeded() && !isProductionProcess() && isProductionBuilding() && GC.getGame().isOption("GAMEOPTION_WONDER_TIE_NEITHER"))
 		{
 			const BuildingTypes eTieBuilding = getProductionBuilding();
 			CvBuildingEntry* pkTieInfo = GC.getBuildingInfo(eTieBuilding);
-			if(pkTieInfo && isWorldWonderClass(pkTieInfo->GetBuildingClassInfo()) && GC.getGame().LekmodIsWonderTiedThisTurn(eTieBuilding, this))
+			if(pkTieInfo && isWorldWonderClass(pkTieInfo->GetBuildingClassInfo()) && GC.getGame().IsWonderTiedThisTurn(eTieBuilding, this))
 			{
-				GC.getGame().LekmodMarkWonderTie((BuildingClassTypes)pkTieInfo->GetBuildingClassType());
+				GC.getGame().MarkWonderTie((BuildingClassTypes)pkTieInfo->GetBuildingClassType());
 				// This turn's own production is kept for the next item, like a city beaten to a wonder (user, 2026-12-17);
 				// only what was stored before (Great Engineer hurries included) becomes gold
-				const int iLekmodKeptT100 = std::max(0, std::min(iLekmodTurnProductionT100, m_pCityBuildings->GetBuildingProductionTimes100(eTieBuilding)));
-				changeOverflowProductionTimes100(iLekmodKeptT100);
-				const int iProductionGold = ((m_pCityBuildings->GetBuildingProductionTimes100(eTieBuilding) - iLekmodKeptT100) / 100 * GC.getMAXED_BUILDING_GOLD_PERCENT()) / 100;
+				const int iKeptT100 = std::max(0, std::min(iTurnProductionT100, m_pCityBuildings->GetBuildingProductionTimes100(eTieBuilding)));
+				changeOverflowProductionTimes100(iKeptT100);
+				const int iProductionGold = ((m_pCityBuildings->GetBuildingProductionTimes100(eTieBuilding) - iKeptT100) / 100 * GC.getMAXED_BUILDING_GOLD_PERCENT()) / 100;
 				if(iProductionGold > 0)
 				{
 					GET_PLAYER(getOwner()).GetTreasury()->ChangeGold(iProductionGold);
 					if(getOwner() == GC.getGame().getActivePlayer())
 					{
-						Localization::String localizedText = Localization::Lookup("TXT_KEY_LEKMOD_WONDER_TIE_NEITHER");
+						Localization::String localizedText = Localization::Lookup("TXT_KEY_WONDER_TIE_NEITHER");
 						localizedText << getNameKey() << pkTieInfo->GetTextKey() << iProductionGold;
 						DLLUI->AddCityMessage(0, GetIDInfo(), getOwner(), false, GC.getEVENT_MESSAGE_TIME(), localizedText.toUTF8());
 					}
@@ -21080,8 +21080,8 @@ void CvCity::doProduction(bool bAllowNoProduction)
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
 		changeOverflowProductionTimes100(getCachedProductionT100ForThisTurn());
 #else
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-		if (!GET_PLAYER(getOwner()).IsLekmodYieldsFrozen())
+#ifdef POLICY_PICK_FREEZE
+		if (!GET_PLAYER(getOwner()).IsYieldsFrozen())
 #endif
 		changeOverflowProductionTimes100(getCurrentProductionDifferenceTimes100(false, false));
 #endif
@@ -21657,8 +21657,8 @@ void CvCity::read(FDataStream& kStream)
 
 	kStream >> m_yieldChanges;
 
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	m_aLekmodTimedBuildings.clear();
+#ifdef CITY_TIMED_BUILDINGS
+	m_aTimedBuildings.clear();
 	if (uiVersion >= 7)
 	{
 		int iNumTimed = 0;
@@ -21668,7 +21668,7 @@ void CvCity::read(FDataStream& kStream)
 			int iBuilding = 0, iTurns = 0;
 			kStream >> iBuilding;
 			kStream >> iTurns;
-			m_aLekmodTimedBuildings.push_back(std::make_pair(iBuilding, iTurns));
+			m_aTimedBuildings.push_back(std::make_pair(iBuilding, iTurns));
 		}
 	}
 #endif
@@ -21682,7 +21682,7 @@ void CvCity::write(FDataStream& kStream) const
 	VALIDATE_OBJECT
 
 	// Current version number
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 	uint uiVersion = 7;
 #else
 	uint uiVersion = 6;
@@ -21929,12 +21929,12 @@ void CvCity::write(FDataStream& kStream) const
 	kStream << m_iExtraHitPoints;
 
 	kStream << m_yieldChanges;
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	kStream << (int)m_aLekmodTimedBuildings.size();
-	for (uint iTimed = 0; iTimed < m_aLekmodTimedBuildings.size(); iTimed++)
+#ifdef CITY_TIMED_BUILDINGS
+	kStream << (int)m_aTimedBuildings.size();
+	for (uint iTimed = 0; iTimed < m_aTimedBuildings.size(); iTimed++)
 	{
-		kStream << m_aLekmodTimedBuildings[iTimed].first;
-		kStream << m_aLekmodTimedBuildings[iTimed].second;
+		kStream << m_aTimedBuildings[iTimed].first;
+		kStream << m_aTimedBuildings[iTimed].second;
 	}
 #endif
 }
@@ -21974,7 +21974,7 @@ bool CvCity::isValidBuildingLocation(BuildingTypes eBuilding) const
 			return false;
 	}
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	// Requires a river on the city tile or next to it
 	if (pkBuildingInfo->IsNearRiver() && !plot()->isRiver())
 	{
@@ -22225,8 +22225,8 @@ bool CvCity::CanRangeStrikeNow() const
 		return false;
 	}
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
-	int iRange = GetLekmodAttackRange();
+#ifdef DEFENSE_BUILDINGS
+	int iRange = GetAttackRange();
 #else
 	int iRange = GC.getCITY_ATTACK_RANGE();
 #endif
@@ -22352,8 +22352,8 @@ bool CvCity::canRangeStrikeAt(int iX, int iY) const
 		return false;
 	}
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
-	int iAttackRange = GetLekmodAttackRange();
+#ifdef DEFENSE_BUILDINGS
+	int iAttackRange = GetAttackRange();
 #else
 	int iAttackRange = GC.getCITY_ATTACK_RANGE();
 #endif
@@ -22754,8 +22754,8 @@ void CvCity::DoNearbyEnemy()
 	if(!canRangeStrike())
 		return;
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
-	int iSearchRange = GetLekmodAttackRange();
+#ifdef DEFENSE_BUILDINGS
+	int iSearchRange = GetAttackRange();
 #else
 	int iSearchRange = GC.getCITY_ATTACK_RANGE();
 #endif

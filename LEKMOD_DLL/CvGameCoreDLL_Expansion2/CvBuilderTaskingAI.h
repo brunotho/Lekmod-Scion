@@ -86,7 +86,7 @@ public:
 
 	void Update(void);
 	void UpdateRoutePlots(void);
-#ifdef LEKMOD_MINOR_CIV_RING_ROADS
+#ifdef MINOR_CIV_RING_ROADS
 	void UpdateMinorCivFirstRingRoutePlots(void);
 #endif
 

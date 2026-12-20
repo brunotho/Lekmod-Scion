@@ -89,11 +89,11 @@ MissionTypes s_eMISSION_SURFACE = NO_MISSION;
 #if defined(LEKMOD_RETRAIN_MISSION)
 MissionTypes s_eMISSION_RETRAIN = NO_MISSION;
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-MissionTypes s_eMISSION_LEKMOD_BLESS = NO_MISSION;
+#ifdef SPREAD_ABILITIES
+MissionTypes s_eMISSION_BLESS = NO_MISSION;
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-MissionTypes s_eMISSION_LEKMOD_RETIRE = NO_MISSION;
+#ifdef SPECS_2026_10_24
+MissionTypes s_eMISSION_RETIRE = NO_MISSION;
 #endif
 unsigned int s_uiNUM_MISSION_TYPES = 0;
 
@@ -242,11 +242,11 @@ void CvTypes::AcquireTypes(Database::Connection& db)
 #if defined(LEKMOD_RETRAIN_MISSION)
 		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_RETRAIN"), &s_eMISSION_RETRAIN));
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_LEKMOD_BLESS"), &s_eMISSION_LEKMOD_BLESS));
+#ifdef SPREAD_ABILITIES
+		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_BLESS"), &s_eMISSION_BLESS));
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_LEKMOD_RETIRE"), &s_eMISSION_LEKMOD_RETIRE));
+#ifdef SPECS_2026_10_24
+		kMissionTypesLookupTable.insert(make_pair(std::string("MISSION_RETIRE"), &s_eMISSION_RETIRE));
 #endif
 
 		Database::Results kResults;
@@ -588,16 +588,16 @@ const MissionTypes CvTypes::getMISSION_RETRAIN()
 	return s_eMISSION_RETRAIN;
 }
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-const MissionTypes CvTypes::getMISSION_LEKMOD_BLESS()
+#ifdef SPREAD_ABILITIES
+const MissionTypes CvTypes::getMISSION_BLESS()
 {
-	return s_eMISSION_LEKMOD_BLESS;
+	return s_eMISSION_BLESS;
 }
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-const MissionTypes CvTypes::getMISSION_LEKMOD_RETIRE()
+#ifdef SPECS_2026_10_24
+const MissionTypes CvTypes::getMISSION_RETIRE()
 {
-	return s_eMISSION_LEKMOD_RETIRE;
+	return s_eMISSION_RETIRE;
 }
 #endif
 //-------------------------------------------------------------------------

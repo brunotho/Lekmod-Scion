@@ -14,67 +14,67 @@ g_DLCAllowedManager = InstanceManager:new("GameOptionInstance", "GameOptionRoot"
 -- LEKMOD: lobby dropdown settings and modes
 -- Each dropdown value is a set of (hidden) on/off game options.
 ----------------------------------------------------------------
-g_LekmodModeDropDown = {
-	Name = "TXT_KEY_LEKMOD_LOBBY_MODE",
+g_ModeDropDown = {
+	Name = "TXT_KEY_LOBBY_MODE",
 	Values = {
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_MODE_TOURNAMENT", Help = "TXT_KEY_LEKMOD_LOBBY_MODE_TOURNAMENT_HELP", Options = { GAMEOPTION_LEKMOD_MODE_CASUAL = false, GAMEOPTION_LEKMOD_MODE_CUSTOM = false } },
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_MODE_CASUAL", Help = "TXT_KEY_LEKMOD_LOBBY_MODE_CASUAL_HELP", Options = { GAMEOPTION_LEKMOD_MODE_CASUAL = true, GAMEOPTION_LEKMOD_MODE_CUSTOM = false } },
+		{ Name = "TXT_KEY_LOBBY_MODE_TOURNAMENT", Help = "TXT_KEY_LOBBY_MODE_TOURNAMENT_HELP", Options = { GAMEOPTION_MODE_CASUAL = false, GAMEOPTION_MODE_CUSTOM = false } },
+		{ Name = "TXT_KEY_LOBBY_MODE_CASUAL", Help = "TXT_KEY_LOBBY_MODE_CASUAL_HELP", Options = { GAMEOPTION_MODE_CASUAL = true, GAMEOPTION_MODE_CUSTOM = false } },
 		-- Custom keeps the current settings and shows every setting the other modes hide
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_MODE_CUSTOM", Help = "TXT_KEY_LEKMOD_LOBBY_MODE_CUSTOM_HELP", Options = { GAMEOPTION_LEKMOD_MODE_CUSTOM = true } },
+		{ Name = "TXT_KEY_LOBBY_MODE_CUSTOM", Help = "TXT_KEY_LOBBY_MODE_CUSTOM_HELP", Options = { GAMEOPTION_MODE_CUSTOM = true } },
 	},
 	OnSelect = function( value )
-		if value.Options.GAMEOPTION_LEKMOD_MODE_CUSTOM then
+		if value.Options.GAMEOPTION_MODE_CUSTOM then
 			UpdateGameOptionsDisplay();
 		else
-			LekmodApplyModePreset( value.Options.GAMEOPTION_LEKMOD_MODE_CASUAL );
+			ApplyModePreset( value.Options.GAMEOPTION_MODE_CASUAL );
 		end
 	end,
 };
 
 -- Same-turn wonders, shown as a setting in Custom mode (neither option = Random)
-g_LekmodWonderTieDropDown = {
-	Name = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE",
-	Help = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_HELP",
+g_WonderTieDropDown = {
+	Name = "TXT_KEY_LOBBY_WONDER_TIE",
+	Help = "TXT_KEY_LOBBY_WONDER_TIE_HELP",
 	Values = {
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_NEITHER", Help = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_NEITHER_HELP", Options = { GAMEOPTION_LEKMOD_WONDER_TIE_NEITHER = true, GAMEOPTION_LEKMOD_WONDER_TIE_BOTH = false } },
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_BOTH", Help = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_BOTH_HELP", Options = { GAMEOPTION_LEKMOD_WONDER_TIE_NEITHER = false, GAMEOPTION_LEKMOD_WONDER_TIE_BOTH = true } },
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_RANDOM", Help = "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_RANDOM_HELP", Options = { GAMEOPTION_LEKMOD_WONDER_TIE_NEITHER = false, GAMEOPTION_LEKMOD_WONDER_TIE_BOTH = false } },
+		{ Name = "TXT_KEY_LOBBY_WONDER_TIE_NEITHER", Help = "TXT_KEY_LOBBY_WONDER_TIE_NEITHER_HELP", Options = { GAMEOPTION_WONDER_TIE_NEITHER = true, GAMEOPTION_WONDER_TIE_BOTH = false } },
+		{ Name = "TXT_KEY_LOBBY_WONDER_TIE_BOTH", Help = "TXT_KEY_LOBBY_WONDER_TIE_BOTH_HELP", Options = { GAMEOPTION_WONDER_TIE_NEITHER = false, GAMEOPTION_WONDER_TIE_BOTH = true } },
+		{ Name = "TXT_KEY_LOBBY_WONDER_TIE_RANDOM", Help = "TXT_KEY_LOBBY_WONDER_TIE_RANDOM_HELP", Options = { GAMEOPTION_WONDER_TIE_NEITHER = false, GAMEOPTION_WONDER_TIE_BOTH = false } },
 	},
 };
 
-function LekmodIsCustomMode()
-	local v = PreGame.GetGameOption( "GAMEOPTION_LEKMOD_MODE_CUSTOM" );
+function IsCustomMode()
+	local v = PreGame.GetGameOption( "GAMEOPTION_MODE_CUSTOM" );
 	return v ~= nil and v > 0;
 end
 
-g_LekmodCivColorsDropDown = {
-	Name = "TXT_KEY_LEKMOD_LOBBY_CIV_COLORS",
+g_CivColorsDropDown = {
+	Name = "TXT_KEY_LOBBY_CIV_COLORS",
 	Values = {
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_CIV_COLORS_ORIGINAL", Help = "TXT_KEY_LEKMOD_LOBBY_CIV_COLORS_ORIGINAL_HELP", Options = { GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = false } },
-		{ Name = "TXT_KEY_LEKMOD_LOBBY_CIV_COLORS_HIGH_CONTRAST", Help = "TXT_KEY_LEKMOD_LOBBY_CIV_COLORS_HIGH_CONTRAST_HELP", Options = { GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = true } },
+		{ Name = "TXT_KEY_LOBBY_CIV_COLORS_ORIGINAL", Help = "TXT_KEY_LOBBY_CIV_COLORS_ORIGINAL_HELP", Options = { GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = false } },
+		{ Name = "TXT_KEY_LOBBY_CIV_COLORS_HIGH_CONTRAST", Help = "TXT_KEY_LOBBY_CIV_COLORS_HIGH_CONTRAST_HELP", Options = { GAMEOPTION_HIGH_CONTRAST_CIV_COLORS = true } },
 	},
 };
 
 -- What the mode decides, shown as plain text below it: { option, text when on, text when off, tooltip }
-g_LekmodModeInfoLines = {
-	{ "GAMEOPTION_DISABLE_CHAT", "TXT_KEY_LEKMOD_LOBBY_INFO_NO_CHAT", "TXT_KEY_LEKMOD_LOBBY_INFO_CHAT", "TXT_KEY_GAME_OPTION_DISABLE_CHAT_HELP" },
-	{ "GAMEOPTION_LEKMOD_WAR_START", "TXT_KEY_LEKMOD_LOBBY_INFO_WAR_START", "TXT_KEY_LEKMOD_LOBBY_INFO_PEACE_START", "TXT_KEY_GAME_OPTION_LEKMOD_WAR_START_HELP" },
-	{ "GAMEOPTION_LEKMOD_WONDER_TIE_BOTH", "TXT_KEY_LEKMOD_LOBBY_INFO_WONDER_BOTH", "TXT_KEY_LEKMOD_LOBBY_INFO_WONDER_NEITHER", "TXT_KEY_LEKMOD_LOBBY_WONDER_TIE_HELP" },
+g_ModeInfoLines = {
+	{ "GAMEOPTION_DISABLE_CHAT", "TXT_KEY_LOBBY_INFO_NO_CHAT", "TXT_KEY_LOBBY_INFO_CHAT", "TXT_KEY_GAME_OPTION_DISABLE_CHAT_HELP" },
+	{ "GAMEOPTION_WAR_START", "TXT_KEY_LOBBY_INFO_WAR_START", "TXT_KEY_LOBBY_INFO_PEACE_START", "TXT_KEY_GAME_OPTION_WAR_START_HELP" },
+	{ "GAMEOPTION_WONDER_TIE_BOTH", "TXT_KEY_LOBBY_INFO_WONDER_BOTH", "TXT_KEY_LOBBY_INFO_WONDER_NEITHER", "TXT_KEY_LOBBY_WONDER_TIE_HELP" },
 };
 
 -- Checkbox game options the lobby still lists (the modes decide all others)
-g_LekmodLobbyShownOptions = {};
+g_LobbyShownOptions = {};
 
 -- Hide every setting the modes decide (user decision 2026-10-08); Custom shows them all (2026-11-28)
-local g_LekmodModeContainers = {
-	"LekmodCityStateBox", "LekmodMapSizeRoot", "LekmodGameSpeedRoot", "LekmodEraRoot",
-	"LekmodVictoryHeader", "VictoryConditionsStack", "LekmodAdvancedHeader", "LekmodMaxTurnsBox", "LekmodTurnTimerBox",
-	"LekmodAIOptionsBox", "LekmodAdditionalOptionsBox", "LekmodDLCHeader", "DLCAllowedStack",
+local g_ModeContainers = {
+	"CityStateBox", "MapSizeRoot", "GameSpeedRoot", "EraRoot",
+	"VictoryHeader", "VictoryConditionsStack", "AdvancedHeader", "MaxTurnsBox", "TurnTimerBox",
+	"AIOptionsBox", "AdditionalOptionsBox", "DLCHeader", "DLCAllowedStack",
 };
-function LekmodApplyLobbyVisibility()
-	if LekmodIsCustomMode() then
+function ApplyLobbyVisibility()
+	if IsCustomMode() then
 		-- The inner boxes (AI options, additional options, turn mode) are shown or hidden by the base code above
-		for _, id in ipairs( g_LekmodModeContainers ) do
+		for _, id in ipairs( g_ModeContainers ) do
 			if Controls[id] ~= nil then
 				Controls[id]:SetHide( false );
 			end
@@ -85,9 +85,9 @@ function LekmodApplyLobbyVisibility()
 		return;
 	end
 	local hidden = {
-		"LekmodCityStateBox", "LekmodMapSizeRoot", "LekmodGameSpeedRoot", "LekmodEraRoot", "TurnModeRoot",
-		"LekmodVictoryHeader", "VictoryConditionsStack", "LekmodAdvancedHeader", "LekmodMaxTurnsBox", "LekmodTurnTimerBox",
-		"LekmodAIOptionsBox", "LekmodAdditionalOptionsBox", "LekmodDLCHeader", "DLCAllowedStack",
+		"CityStateBox", "MapSizeRoot", "GameSpeedRoot", "EraRoot", "TurnModeRoot",
+		"VictoryHeader", "VictoryConditionsStack", "AdvancedHeader", "MaxTurnsBox", "TurnTimerBox",
+		"AIOptionsBox", "AdditionalOptionsBox", "DLCHeader", "DLCAllowedStack",
 		"AIAlwaysAcceptWhitePeaceBox", "AICannotAccumulateCultureBox", "AICannotBuildSettlersBox", "AICannotBuildWorldWondersBox",
 		"AICannotCoupCityStatesBox", "AICannotFoundReligionBox", "AICannotSpreadReligionCSBox", "AICannotSpreadReligionHumansBox",
 		"AICannotVoteInCongressBox", "AICannotBeLiberatedBox", "AICannotHaveWealsWithHumansBox", "DisableAIDemographicsBox",
@@ -106,17 +106,17 @@ function LekmodApplyLobbyVisibility()
 	Controls.OptionsScrollPanel:CalculateInternalSize();
 end
 
-local function LekmodIsOptionOn( optionType )
+local function IsOptionOn( optionType )
 	local v = PreGame.GetGameOption( optionType );
 	return v ~= nil and v > 0;
 end
 
 -- The value whose options match the current settings (the first one otherwise)
-local function LekmodGetCurrentValue( dropDown )
+local function GetCurrentValue( dropDown )
 	for _, value in ipairs( dropDown.Values ) do
 		local bMatch = true;
 		for optionType, bOn in pairs( value.Options ) do
-			if LekmodIsOptionOn( optionType ) ~= bOn then
+			if IsOptionOn( optionType ) ~= bOn then
 				bMatch = false;
 				break;
 			end
@@ -134,7 +134,7 @@ local function LekmodSetValue( value )
 	end
 end
 
-function LekmodBuildDropDown( manager, dropDown, bCanEdit )
+function BuildDropDown( manager, dropDown, bCanEdit )
 	local instance = manager:GetInstance();
 	instance.OptionName:SetText( Locale.ConvertTextKey( dropDown.Name ) );
 	instance.OptionName:SetToolTipString( dropDown.Help and Locale.ConvertTextKey( dropDown.Help ) or nil );
@@ -158,14 +158,14 @@ function LekmodBuildDropDown( manager, dropDown, bCanEdit )
 		end );
 	end
 
-	local current = LekmodGetCurrentValue( dropDown );
+	local current = GetCurrentValue( dropDown );
 	button:SetText( Locale.ConvertTextKey( current.Name ) );
 	button:SetToolTipString( current.Help and Locale.ConvertTextKey( current.Help ) or nil );
 	instance.OptionDropDown:CalculateInternals();
 end
 
 -- A plain text line (a dropdown row without its dropdown)
-function LekmodBuildInfoLine( manager, text, help )
+function BuildInfoLine( manager, text, help )
 	local instance = manager:GetInstance();
 	instance.OptionName:SetText( "  [ICON_BULLET] " .. Locale.ConvertTextKey( text ) );
 	instance.OptionName:SetToolTipString( help and Locale.ConvertTextKey( help ) or nil );
@@ -173,10 +173,10 @@ function LekmodBuildInfoLine( manager, text, help )
 end
 
 -- Settings both modes share, then what differs (from the spec "MODE: tournament/casual")
--- Topic patch of the loaded mod data (Defines.LEKMOD_PATCH_LEVEL, written by tools/dev/patch_layers.py; missing = 4)
-function LekmodPatchLevel()
+-- Topic patch of the loaded mod data (Defines.PATCH_LEVEL, written by tools/dev/patch_layers.py; missing = 4)
+function PatchLevel()
 	local iLevel = 4;
-	for row in GameInfo.Defines{ Name = "LEKMOD_PATCH_LEVEL" } do
+	for row in GameInfo.Defines{ Name = "PATCH_LEVEL" } do
 		iLevel = tonumber( row.Value ) or 4;
 	end
 	if iLevel < 1 or iLevel > 4 then
@@ -185,13 +185,13 @@ function LekmodPatchLevel()
 	return iLevel;
 end
 
-function LekmodApplyModePreset( bCasual )
+function ApplyModePreset( bCasual )
 	if not CanEditGameOptions() then
 		return;
 	end
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_MODE_CASUAL", bCasual );
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_MODE_CUSTOM", false );
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_PRESET_APPLIED", true );
+	PreGame.SetGameOption( "GAMEOPTION_MODE_CASUAL", bCasual );
+	PreGame.SetGameOption( "GAMEOPTION_MODE_CUSTOM", false );
+	PreGame.SetGameOption( "GAMEOPTION_PRESET_APPLIED", true );
 
 	-- Turns: simultaneous, pitboss, relative turn timer at 70
 	PreGame.SetGameOption( "GAMEOPTION_SIMULTANEOUS_TURNS", true );
@@ -287,12 +287,12 @@ function LekmodApplyModePreset( bCasual )
 	-- What differs
 	PreGame.SetGameOption( "GAMEOPTION_DISABLE_CHAT", not bCasual );
 	-- Start at War and no strategic trading come with patch 3 (patch split)
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WAR_START", not bCasual and LekmodPatchLevel() >= 3 );
-	if LekmodPatchLevel() < 3 then
+	PreGame.SetGameOption( "GAMEOPTION_WAR_START", not bCasual and PatchLevel() >= 3 );
+	if PatchLevel() < 3 then
 		PreGame.SetGameOption( "GAMEOPTION_DISABLE_STRATEGIC_TRADING", false );
 	end
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WONDER_TIE_NEITHER", not bCasual );
-	PreGame.SetGameOption( "GAMEOPTION_LEKMOD_WONDER_TIE_BOTH", bCasual );
+	PreGame.SetGameOption( "GAMEOPTION_WONDER_TIE_NEITHER", not bCasual );
+	PreGame.SetGameOption( "GAMEOPTION_WONDER_TIE_BOTH", bCasual );
 
 	if Controls.TurnTimerEdit ~= nil then
 		Controls.TurnTimerEdit:SetText( 70 );
@@ -301,14 +301,14 @@ function LekmodApplyModePreset( bCasual )
 end
 
 -- Host, new game, mode never chosen: start in Tournament
-function LekmodEnsureModeInitialized()
+function EnsureModeInitialized()
 	if not CanEditGameOptions() or not Matchmaking.IsHost() or PreGame.GetLoadFileName() ~= "" then
 		return;
 	end
 	-- An unset option reads as its database default (0): a new lobby has no preset yet
-	local v = PreGame.GetGameOption( "GAMEOPTION_LEKMOD_PRESET_APPLIED" );
+	local v = PreGame.GetGameOption( "GAMEOPTION_PRESET_APPLIED" );
 	if v == nil or v <= 0 then
-		LekmodApplyModePreset( false );
+		ApplyModePreset( false );
 	end
 end
 
@@ -577,7 +577,7 @@ function UpdateGameOptionsDisplay(bUpdateOnly)
 	ValidateCivSelections();
 
 	-- LEKMOD: a new lobby starts in Tournament mode
-	LekmodEnsureModeInitialized();
+	EnsureModeInitialized();
 	
 	local bCanEdit = CanEditGameOptions();
 	
@@ -893,7 +893,7 @@ function UpdateGameOptionsDisplay(bUpdateOnly)
 	-- Update the options panel
 	RefreshGameOptions();
 	-- LEKMOD: hide what the modes decide (runs before the map options are added; they stay visible)
-	LekmodApplyLobbyVisibility();
+	ApplyLobbyVisibility();
 	RefreshDropDownOptions();		
 	
 	if (not bUpdateOnly) then
@@ -1991,17 +1991,17 @@ function RefreshDropDownOptions()
 	g_DropDownOptionsManager:ResetInstances();
 
 	-- LEKMOD: the mode comes first, above the map options
-	LekmodBuildDropDown(g_DropDownOptionsManager, g_LekmodModeDropDown, CanEditGameOptions());
-	if LekmodIsCustomMode() then
+	BuildDropDown(g_DropDownOptionsManager, g_ModeDropDown, CanEditGameOptions());
+	if IsCustomMode() then
 		-- Chat and Start at War are checkboxes then
-		LekmodBuildDropDown(g_DropDownOptionsManager, g_LekmodWonderTieDropDown, CanEditGameOptions());
+		BuildDropDown(g_DropDownOptionsManager, g_WonderTieDropDown, CanEditGameOptions());
 	else
-		for _, line in ipairs(g_LekmodModeInfoLines) do
+		for _, line in ipairs(g_ModeInfoLines) do
 			local bOn = PreGame.GetGameOption(line[1]) == 1;
-			LekmodBuildInfoLine(g_DropDownOptionsManager, bOn and line[2] or line[3], line[4]);
+			BuildInfoLine(g_DropDownOptionsManager, bOn and line[2] or line[3], line[4]);
 		end
 	end
-	LekmodBuildDropDown(g_DropDownOptionsManager, g_LekmodCivColorsDropDown, CanEditGameOptions());
+	BuildDropDown(g_DropDownOptionsManager, g_CivColorsDropDown, CanEditGameOptions());
 	
 	local currentMapScript = PreGame.GetMapScript();
 	
@@ -2190,7 +2190,7 @@ function RefreshGameOptions()
 			-- The turn timer ends up being an exception to this because we manually add the UI for that option.
 			local DontDisplay = (PreGame.IsHotSeatGame() and not option.SupportsSinglePlayer) 
 											 or (not PreGame.IsHotSeatGame() and not option.SupportsMultiplayer)
-											 or (g_LekmodLobbyShownOptions[option.Type] == nil and not LekmodIsCustomMode()); -- LEKMOD: the modes decide the rest (Custom shows all)
+											 or (g_LobbyShownOptions[option.Type] == nil and not IsCustomMode()); -- LEKMOD: the modes decide the rest (Custom shows all)
 			if( not DontDisplay ) then
 				table.insert(options, option);
 			end

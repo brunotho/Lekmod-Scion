@@ -95,9 +95,9 @@
 			<!-- List of Icons -->
 			<Stack ID="IconsStack" Anchor="C,C" Offset="0,30" StackGrowth="Right" Padding="3">
 				<!-- LEKMOD: the luxury your city demands for We Love the King Day -->
-				<Label ID="LekmodWLTKDIcon" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
+				<Label ID="WLTKDIcon" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<!-- LEKMOD (user, 2026-12-13): the city's citizen focus (EUI-style; Lek Options) -->
-				<Label ID="LekmodFocusIcon" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
+				<Label ID="FocusIcon" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<Label ID="RazingIcon" Anchor="C,C" Offset="0,0" String="[ICON_RAZING]" Hidden="1"/>
 				<Label ID="ResistanceIcon" Anchor="C,C" Offset="0,0" String="[ICON_RESISTANCE]" Hidden="1"/>
 				<Label ID="ConnectedIcon" Anchor="C,C" Offset="0,0" String="[ICON_CONNECTED]" Hidden="1"/>
@@ -145,8 +145,8 @@
 				</Image>
 				<Stack ID="NameStack" Anchor="C,C" Offset="0,1" StackGrowth="Right" Padding="2">
           <Image Anchor="L,C" Offset="0,0" Size="32,32" Texture="Assets/UI/Art/Icons/CivSymbolAtlas32.dds" Color="201,248,255,255" ID="MinorIndicator">
-            <!-- LEKMOD_SPECIAL_CITY_STATES: a small capital-style star on special City-States -->
-            <Image Anchor="R,T" Offset="-3,1" Size="14,14" Texture="LekmodSpecialCityStateStar14.dds" ID="LekmodSpecialStar" Hidden="1"/>
+            <!-- SPECIAL_CITY_STATES: a small capital-style star on special City-States -->
+            <Image Anchor="R,T" Offset="-3,1" Size="14,14" Texture="LekmodSpecialCityStateStar14.dds" ID="SpecialStar" Hidden="1"/>
           </Image>
           <Label Anchor="L,C" Offset="0,-1" Font="TwCenMT18" FontStyle="Shadow" ID="CityName" Hidden="0"/>
           <Container Anchor="L,C" Size="32,32" Hidden="0" ID="ReligiousIconContainer">
@@ -174,8 +174,8 @@
 			<Stack ID="IconsStack" Anchor="C,C" Offset="0,26" StackGrowth="Right" Padding="3">
 				<!-- LEKMOD: the city-state's quests for you, the icons of the City-State screen -->
 				<!-- a button (user, 2026-12-17): a click went through to the map; it now jumps to the camp of a camp quest like the City-State screen -->
-				<Button ID="LekmodQuestButton" Anchor="C,C" Size="24,24" Hidden="1">
-					<Label ID="LekmodQuestIcons" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow"/>
+				<Button ID="QuestButton" Anchor="C,C" Size="24,24" Hidden="1">
+					<Label ID="QuestIcons" Anchor="C,C" Offset="0,3" String="" Font="TwCenMT18" FontStyle="Shadow"/>
 				</Button>
 				<Label ID="RazingIcon" Anchor="C,C" Offset="0,0" String="[ICON_RAZING]" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
 				<Label ID="ResistanceIcon" Anchor="C,C" Offset="0,0" String="[ICON_RESISTANCE]" Font="TwCenMT18" FontStyle="Shadow" Hidden="1"/>
@@ -212,10 +212,10 @@
 		</WorldAnchor>
 	</Instance>
 
-	<!-- LEKMOD (2026-11-29): tooltip of other civilizations' city banners, filled only while hovered (CityBannerManager.lua LekmodBannerTipHandler) -->
-	<ToolTipType Name="LekmodCityBannerTooltip" >
-		<Grid Size="330,90" Offset="8.0" Padding="8,8" Style="GridBlack8" ID="LekmodBannerTipBox" NoClip="1" >
-			<Label Offset="12,12" Font="TwCenMT16" ID="LekmodBannerTipLabel" String="" LeadingOffset="-5" WrapWidth="300" />
+	<!-- LEKMOD (2026-11-29): tooltip of other civilizations' city banners, filled only while hovered (CityBannerManager.lua BannerTipHandler) -->
+	<ToolTipType Name="CityBannerTooltip" >
+		<Grid Size="330,90" Offset="8.0" Padding="8,8" Style="GridBlack8" ID="BannerTipBox" NoClip="1" >
+			<Label Offset="12,12" Font="TwCenMT16" ID="BannerTipLabel" String="" LeadingOffset="-5" WrapWidth="300" />
 		</Grid>
 	</ToolTipType>
 </Context>

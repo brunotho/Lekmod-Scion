@@ -1198,17 +1198,17 @@ end
 -- LEKMOD: civ info panel to the left of the lobby. Shows the full civ text (ability, uniques,
 -- start bias) instead of a floating tooltip over the lobby. Falls back to the tooltip when the
 -- screen leaves too little room left of the lobby.
-local LEKMOD_CIV_INFO_MIN_WIDTH = 260;
-local LEKMOD_CIV_INFO_MAX_WIDTH = 420;
+local CIV_INFO_MIN_WIDTH = 260;
+local CIV_INFO_MAX_WIDTH = 420;
 
 local function Draft_CivInfoGeometry()
-	if Controls.LekmodCivInfoPanel == nil or Controls.MainGrid == nil then
+	if Controls.CivInfoPanel == nil or Controls.MainGrid == nil then
 		return nil;
 	end
 	local screenX = UIManager:GetScreenSizeVal();
 	local lobbyLeft = math.floor((screenX - Controls.MainGrid:GetSizeX()) / 2);
-	local width = math.min(lobbyLeft - 16, LEKMOD_CIV_INFO_MAX_WIDTH);
-	if width < LEKMOD_CIV_INFO_MIN_WIDTH then
+	local width = math.min(lobbyLeft - 16, CIV_INFO_MAX_WIDTH);
+	if width < CIV_INFO_MIN_WIDTH then
 		return nil;
 	end
 	return width, lobbyLeft - width - 8;
@@ -1228,8 +1228,8 @@ end
 function Draft_GetCivInfoText(civID)
 	local civ = GameInfo.Civilizations[civID];
 	local text = Draft_GetCivBonusTooltip(civID);
-	if civ ~= nil and LekmodStartBiasText ~= nil then
-		text = text .. LekmodStartBiasText(civ.Type);
+	if civ ~= nil and StartBiasText ~= nil then
+		text = text .. StartBiasText(civ.Type);
 	end
 	return text;
 end
@@ -1242,22 +1242,22 @@ function Draft_ShowCivInfoPanel(title, text)
 	local wrap = width - 30;
 	-- one empty line between the leader's name and the ability
 	text = "[NEWLINE]" .. (text or "");
-	Controls.LekmodCivInfoTitle:SetWrapWidth(wrap);
-	Controls.LekmodCivInfoText:SetWrapWidth(wrap);
-	Controls.LekmodCivInfoTitle:SetText(title or "");
-	Controls.LekmodCivInfoText:SetText(text or "");
-	Controls.LekmodCivInfoStack:CalculateSize();
-	local height = Controls.LekmodCivInfoStack:GetSizeY() + 30;
-	Controls.LekmodCivInfoPanel:SetSizeVal(width, height);
-	Controls.LekmodCivInfoBack:SetSizeVal(width - 8, height - 8);
-	Controls.LekmodCivInfoPanel:SetOffsetVal(x, 0);
-	Controls.LekmodCivInfoPanel:SetHide(false);
+	Controls.CivInfoTitle:SetWrapWidth(wrap);
+	Controls.CivInfoText:SetWrapWidth(wrap);
+	Controls.CivInfoTitle:SetText(title or "");
+	Controls.CivInfoText:SetText(text or "");
+	Controls.CivInfoStack:CalculateSize();
+	local height = Controls.CivInfoStack:GetSizeY() + 30;
+	Controls.CivInfoPanel:SetSizeVal(width, height);
+	Controls.CivInfoBack:SetSizeVal(width - 8, height - 8);
+	Controls.CivInfoPanel:SetOffsetVal(x, 0);
+	Controls.CivInfoPanel:SetHide(false);
 	return true;
 end
 
 function Draft_HideCivInfoPanel()
-	if Controls.LekmodCivInfoPanel ~= nil then
-		Controls.LekmodCivInfoPanel:SetHide(true);
+	if Controls.CivInfoPanel ~= nil then
+		Controls.CivInfoPanel:SetHide(true);
 	end
 end
 

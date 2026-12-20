@@ -9,7 +9,7 @@ local g_TheirCombatDataIM = InstanceManager:new( "ThemCombatInfo", "Root", Contr
 local g_TheirNoteIM = InstanceManager:new( "ThemCombatNote", "Root", Controls.TheirCombatResultsStack );
 
 -- LEKMOD: a modifier text that wraps to two lines (e.g. "Fear Aura (source)") gets a taller row instead of overlapping the next one
-function LekmodFitCombatRows()
+function FitCombatRows()
 	for _, im in ipairs({ g_MyCombatDataIM, g_TheirCombatDataIM, g_TheirNoteIM }) do
 		for _, inst in ipairs(im.m_AllocatedInstances or {}) do
 			if (inst.Text ~= nil and inst.Root ~= nil) then
@@ -425,7 +425,7 @@ function UpdateCombatOddsUnitVsCity(pMyUnit, pCity)
 		SetCombatIndicator("Green", "TXT_KEY_EUPANEL_SAFE_ATTACK");
 	end
 
-	LekmodFitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
+	FitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
 	Controls.TheirCombatResultsStack:CalculateSize();
 
 	local sizeX = Controls.DetailsGrid:GetSizeX();
@@ -623,7 +623,7 @@ function UpdateCombatOddsUnitVsUnit(pMyUnit, pTheirUnit, pBattlePlot)
 		end
 	end
 	
-    LekmodFitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
+    FitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
     Controls.TheirCombatResultsStack:CalculateSize();
     
     local sizeX = Controls.DetailsGrid:GetSizeX();
@@ -698,7 +698,7 @@ function UpdateCombatOddsCityVsUnit(myCity, theirUnit)
 
 	SetCombatIndicator("Green", "TXT_KEY_INTERFACEMODE_RANGE_ATTACK");
 
-	LekmodFitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
+	FitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
 	Controls.TheirCombatResultsStack:CalculateSize();
 
 	local sizeX = Controls.DetailsGrid:GetSizeX();
@@ -788,7 +788,7 @@ function UpdateCombatOddsCityVsCity(myCity, theirCity)
 	SetCombatIndicator("Green", "TXT_KEY_INTERFACEMODE_RANGE_ATTACK");
 
 
-	LekmodFitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
+	FitCombatRows(); Controls.MyCombatResultsStack:CalculateSize();
 	Controls.TheirCombatResultsStack:CalculateSize();
 
 	local sizeX = Controls.DetailsGrid:GetSizeX();

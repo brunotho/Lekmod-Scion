@@ -21,7 +21,7 @@ enum CvSpyRank
     SPY_RANK_RECRUIT,
     SPY_RANK_AGENT,
     SPY_RANK_SPECIAL_AGENT,
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
     SPY_RANK_LEVEL_4,
     SPY_RANK_LEVEL_5,
 #endif
@@ -78,13 +78,13 @@ public:
 	CvSpyState m_eSpyState;
 	int m_iReviveCounter; // after killed, counter to reincarnate a spy
 	bool m_bIsDiplomat;
-#ifdef LEKMOD_SPY_REWORK
-	int m_iLekmodTurnsInCity; // diplomats: turns established in the same city (+1 level every 25), saved
-	int m_iLekmodSightRadius; // vision radius currently applied (saved, with its plot)
-	bool m_bLekmodFullTech; // level 3+: the next steal goes for a whole technology (saved)
-	int m_iLekmodSightX;
-	int m_iLekmodSightY;
-	int m_iLekmodSightShareMask; // teams the vision is shared with (bit per team), saved
+#ifdef SPY_REWORK
+	int m_iTurnsInCity; // diplomats: turns established in the same city (+1 level every 25), saved
+	int m_iSightRadius; // vision radius currently applied (saved, with its plot)
+	bool m_bFullTech; // level 3+: the next steal goes for a whole technology (saved)
+	int m_iSightX;
+	int m_iSightY;
+	int m_iSightShareMask; // teams the vision is shared with (bit per team), saved
 #endif
 	bool m_bEvaluateReassignment; // used by the AI. Flag to indicate if the spy should be evaluated to be reassigned
 #ifdef AUI_YIELDS_APPLIED_AFTER_TURN_NOT_BEFORE
@@ -169,28 +169,28 @@ public:
 	bool MoveSpyTo(CvCity* pCity, uint uiSpyIndex, bool bAsDiplomat);
 	bool ExtractSpyFromCity(uint uiSpyIndex);
 	void LevelUpSpy(uint uiSpyIndex);
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	typedef std::vector< std::pair<const char*, int> > LekmodParts; // (text key, value) for the interface
-	int LekmodGetSpyStrength(uint uiSpyIndex, CvCity* pCity, LekmodParts* pParts = NULL);
-	int LekmodGetCityDefense(CvCity* pCity, PlayerTypes eSpyOwner, LekmodParts* pParts = NULL);
-	int LekmodGetDiplomatScienceTimes100(uint uiSpyIndex);
-	bool LekmodTheyKnowTechWeLack(PlayerTypes eOther);
-	static int LekmodGetStealInterval(int iStrength, int iDefense);
-	static int LekmodGetCatchChance(CvCity* pCity, int iStrength, int* piFromBuildings = NULL, int* piGuardLevel = NULL);
-	void LekmodSpyCaught(uint uiSpyIndex, CvCity* pCity, bool bExecute);
-	int LekmodGetDiplomatLevelIn(CvCity* pCity);
-	int LekmodGetSpyLevelIn(CvCity* pCity);
-	int LekmodGetDiplomatScienceTimes100();
-	int LekmodGetSpyMaintenance();
-	void LekmodUpdateSight(uint uiSpyIndex);
-	void LekmodRemoveSight(uint uiSpyIndex);
-	bool LekmodHasDiplomatWith(PlayerTypes eOther);
-#ifdef LEKMOD_DIPLOMAT_RULES
-	bool LekmodExpelDiplomat(PlayerTypes eDiplomatOwner);
-	int LekmodGetExpelBanTurns(PlayerTypes eHost) const;
-	int m_aiLekmodExpelBanUntil[MAX_MAJOR_CIVS]; // per host: no diplomat with them before this turn (saved)
+	int GetSpyStrength(uint uiSpyIndex, CvCity* pCity, LekmodParts* pParts = NULL);
+	int GetCityDefense(CvCity* pCity, PlayerTypes eSpyOwner, LekmodParts* pParts = NULL);
+	int GetDiplomatScienceTimes100(uint uiSpyIndex);
+	bool TheyKnowTechWeLack(PlayerTypes eOther);
+	static int GetStealInterval(int iStrength, int iDefense);
+	static int GetCatchChance(CvCity* pCity, int iStrength, int* piFromBuildings = NULL, int* piGuardLevel = NULL);
+	void SpyCaught(uint uiSpyIndex, CvCity* pCity, bool bExecute);
+	int GetDiplomatLevelIn(CvCity* pCity);
+	int GetSpyLevelIn(CvCity* pCity);
+	int GetDiplomatScienceTimes100();
+	int GetSpyMaintenance();
+	void UpdateSight(uint uiSpyIndex);
+	void RemoveSight(uint uiSpyIndex);
+	bool HasDiplomatWith(PlayerTypes eOther);
+#ifdef DIPLOMAT_RULES
+	bool ExpelDiplomat(PlayerTypes eDiplomatOwner);
+	int GetExpelBanTurns(PlayerTypes eHost) const;
+	int m_aiExpelBanUntil[MAX_MAJOR_CIVS]; // per host: no diplomat with them before this turn (saved)
 #endif
-	struct LekmodCoupInfo // parts of the last GetCoupChanceOfSuccess result, for the interface (not saved)
+	struct CoupInfo // parts of the last GetCoupChanceOfSuccess result, for the interface (not saved)
 	{
 		int iAllyInfluence;
 		int iMyInfluence;
@@ -202,8 +202,8 @@ public:
 		int iPolicy;
 		int iUncapped;
 	};
-	LekmodCoupInfo m_kLekmodCoupInfo;
-	struct LekmodCaughtSpy
+	CoupInfo m_kCoupInfo;
+	struct CaughtSpy
 	{
 		int m_iSpyOwner;
 		int m_iSpyIndex;
@@ -211,24 +211,24 @@ public:
 		int m_iCityY;
 		int m_iTurn;
 	};
-	std::vector<LekmodCaughtSpy> m_aLekmodCaught; // spies this player caught, waiting for Execute/Evict (saved)
-	void LekmodFinishCaughtSpy(uint uiSpyIndex, PlayerTypes eCityOwner, int iCityX, int iCityY, bool bExecute);
-	void LekmodResolveCaughtSpy(int iEntry, bool bExecute);
-	void LekmodResolveOldCaughtSpies();
-	bool LekmodCanSweep(CvCity* pCity);
-	int LekmodGetSweepCost(CvCity* pCity);
-	bool LekmodDoSweep(CvCity* pCity);
-#ifdef LEKMOD_SPY_WONDERS
-	enum LekmodSpyBuildingStat { LSB_STEAL_SLOWER, LSB_GUARD_LEVEL, LSB_EXECUTE_CAUGHT, LSB_FAST_ESTABLISH, LSB_DEMOGRAPHICS_BLACKOUT, LSB_REVIVE_TURNS, LSB_STOLEN_SCIENCE_GOLD, LSB_COUP_GOLD_PER_ERA };
-	static int LekmodPlayerBuildingValue(PlayerTypes ePlayer, LekmodSpyBuildingStat eStat);
-	static bool LekmodCityBlocksSpies(CvCity* pCity);
-	static int LekmodGetStealSlower(CvCity* pCity, LekmodParts* pParts = NULL);
-	static int LekmodGetStealExtraTurns(CvCity* pCity, LekmodParts* pParts = NULL);
-	int LekmodGetStealTurnsTimes100(uint uiSpyIndex, CvCity* pCity);
-	void LekmodEvictBlockedAgents();
-	void LekmodInterrogate(PlayerTypes eSpyOwner);
+	std::vector<CaughtSpy> m_aCaught; // spies this player caught, waiting for Execute/Evict (saved)
+	void FinishCaughtSpy(uint uiSpyIndex, PlayerTypes eCityOwner, int iCityX, int iCityY, bool bExecute);
+	void ResolveCaughtSpy(int iEntry, bool bExecute);
+	void ResolveOldCaughtSpies();
+	bool CanSweep(CvCity* pCity);
+	int GetSweepCost(CvCity* pCity);
+	bool DoSweep(CvCity* pCity);
+#ifdef SPY_WONDERS
+	enum SpyBuildingStat { LSB_STEAL_SLOWER, LSB_GUARD_LEVEL, LSB_EXECUTE_CAUGHT, LSB_FAST_ESTABLISH, LSB_DEMOGRAPHICS_BLACKOUT, LSB_REVIVE_TURNS, LSB_STOLEN_SCIENCE_GOLD, LSB_COUP_GOLD_PER_ERA };
+	static int PlayerBuildingValue(PlayerTypes ePlayer, SpyBuildingStat eStat);
+	static bool CityBlocksSpies(CvCity* pCity);
+	static int GetStealSlower(CvCity* pCity, LekmodParts* pParts = NULL);
+	static int GetStealExtraTurns(CvCity* pCity, LekmodParts* pParts = NULL);
+	int GetStealTurnsTimes100(uint uiSpyIndex, CvCity* pCity);
+	void EvictBlockedAgents();
+	void Interrogate(PlayerTypes eSpyOwner);
 #endif
-	void LekmodToggleFullTech(uint uiSpyIndex);
+	void ToggleFullTech(uint uiSpyIndex);
 #endif
 
 	void UpdateSpies();

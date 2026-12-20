@@ -99,30 +99,30 @@ Events.GameplaySetActivePlayer.Add(OnChangeEvent);
 -------------------------------------------------
 -- LEKMOD: promotions the player chose (not those the unit type starts with, nor ones that can't be picked)
 -------------------------------------------------
-local LEKMOD_MAX_PROMO_ICONS = 10;
-local g_LekmodPickable = nil;
-local g_LekmodFreeByUnit = {};
+local MAX_PROMO_ICONS = 10;
+local g_Pickable = nil;
+local g_FreeByUnit = {};
 
-function LekmodChosenPromotions( unit )
-	if g_LekmodPickable == nil then
-		g_LekmodPickable = {};
+function ChosenPromotions( unit )
+	if g_Pickable == nil then
+		g_Pickable = {};
 		for promo in GameInfo.UnitPromotions() do
 			if not promo.CannotBeChosen and promo.IconAtlas ~= nil then
-				table.insert( g_LekmodPickable, promo );
+				table.insert( g_Pickable, promo );
 			end
 		end
 	end
 	local unitType = GameInfo.Units[unit:GetUnitType()].Type;
-	local free = g_LekmodFreeByUnit[unitType];
+	local free = g_FreeByUnit[unitType];
 	if free == nil then
 		free = {};
 		for row in GameInfo.Unit_FreePromotions{ UnitType = unitType } do
 			free[row.PromotionType] = true;
 		end
-		g_LekmodFreeByUnit[unitType] = free;
+		g_FreeByUnit[unitType] = free;
 	end
 	local list = {};
-	for _, promo in ipairs( g_LekmodPickable ) do
+	for _, promo in ipairs( g_Pickable ) do
 		if not free[promo.Type] and unit:IsHasPromotion( promo.ID ) then
 			table.insert( list, promo );
 		end
@@ -132,9 +132,9 @@ end
 
 -- Fills the promotions column (it replaces the Status column) with icons from the left.
 -- The icons move closer together (overlapping) when they don't fit. Returns the number of chosen promotions.
-function LekmodShowPromotions( instance, unit )
-	local list = LekmodChosenPromotions( unit );
-	local n = math.min( #list, LEKMOD_MAX_PROMO_ICONS );
+function ShowPromotions( instance, unit )
+	local list = ChosenPromotions( unit );
+	local n = math.min( #list, MAX_PROMO_ICONS );
 	local freeX = instance.PromoBox:GetSizeX();
 	local step = 34;
 	if n > 1 and (n - 1) * step + 32 > freeX then
@@ -142,7 +142,7 @@ function LekmodShowPromotions( instance, unit )
 	end
 
 	local names = {};
-	for i = 1, LEKMOD_MAX_PROMO_ICONS do
+	for i = 1, MAX_PROMO_ICONS do
 		local icon = instance["Promo" .. i];
 		if i <= n then
 			local promo = list[i];
@@ -172,19 +172,19 @@ end
 -- Order: in strike range (farthest first), then out of range (closest first, distance dimmed), then all other units;
 -- units out of moves or attacks last. Tab (InGame.lua) selects the in-range planes in the same order.
 -------------------------------------------------
-local g_LekmodTarget = nil;
-local LEKMOD_DIST_ALPHA_OUT = 0.4;
+local g_Target = nil;
+local DIST_ALPHA_OUT = 0.4;
 
-function LekmodTargetDistance( unit, sortEntry )
+function TargetDistance( unit, sortEntry )
 	sortEntry.lekBucket = 3;
 	sortEntry.lekKey = 0;
 	-- units out of moves or attacks go to the very bottom (in the same order among themselves)
 	sortEntry.lekSpent = (not unit:CanMove()) or ((unit:IsCombatUnit() or unit:GetDomainType() == DomainTypes.DOMAIN_AIR) and unit:IsOutOfAttacks());
-	if g_LekmodTarget == nil or unit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
+	if g_Target == nil or unit:GetDomainType() ~= DomainTypes.DOMAIN_AIR then
 		return nil, false;
 	end
 	local plot = unit:GetPlot();
-	local iDist = Map.PlotDistance( plot:GetX(), plot:GetY(), g_LekmodTarget.x, g_LekmodTarget.y );
+	local iDist = Map.PlotDistance( plot:GetX(), plot:GetY(), g_Target.x, g_Target.y );
 	if iDist <= unit:Range() then
 		sortEntry.lekBucket = 1;
 		sortEntry.lekKey = -iDist;
@@ -195,13 +195,13 @@ function LekmodTargetDistance( unit, sortEntry )
 	return iDist, false;
 end
 
--- the distance column takes its room from the promotions column; call before LekmodShowPromotions
-function LekmodShowDistance( instance, unit, sortEntry )
-	local bOn = g_LekmodTarget ~= nil;
+-- the distance column takes its room from the promotions column; call before ShowPromotions
+function ShowDistance( instance, unit, sortEntry )
+	local bOn = g_Target ~= nil;
 	instance.StatusBox:SetSizeX( bOn and 124 or 160 );
 	instance.PromoBox:SetSizeX( bOn and 116 or 152 );
 	instance.DistBox:SetHide( not bOn );
-	local iDist, bInRange = LekmodTargetDistance( unit, sortEntry );
+	local iDist, bInRange = TargetDistance( unit, sortEntry );
 	if iDist == nil then
 		instance.Dist:SetText( "" );
 	else
@@ -209,12 +209,12 @@ function LekmodShowDistance( instance, unit, sortEntry )
 		if bInRange then
 			instance.Dist:SetAlpha( 1.0 );
 		else
-			instance.Dist:SetAlpha( LEKMOD_DIST_ALPHA_OUT );
+			instance.Dist:SetAlpha( DIST_ALPHA_OUT );
 		end
 	end
 end
 
-function LekmodDistanceLess( entryA, entryB, nameA, nameB )
+function DistanceLess( entryA, entryB, nameA, nameB )
 	if entryA.lekSpent ~= entryB.lekSpent then
 		return entryB.lekSpent;
 	end
@@ -230,8 +230,8 @@ function LekmodDistanceLess( entryA, entryB, nameA, nameB )
 	return entryA.unit:GetID() < entryB.unit:GetID();
 end
 
-function LekmodApplyDistanceColumn()
-	local bOn = g_LekmodTarget ~= nil;
+function ApplyDistanceColumn()
+	local bOn = g_Target ~= nil;
 	Controls.SortDistance:SetHide( not bOn );
 	Controls.SortStatus:SetSizeX( bOn and 114 or 150 );
 	Controls.SortStatusAnim:SetSizeX( bOn and 114 or 150 );
@@ -241,35 +241,35 @@ function LekmodApplyDistanceColumn()
 end
 
 -- a new tile sorts by distance at once; clearing it goes back to sorting by name
-function LekmodOnTargetTileChanged( x, y )
+function OnTargetTileChanged( x, y )
 	if x < 0 then
-		g_LekmodTarget = nil;
+		g_Target = nil;
 		if m_SortMode == eDistance then
 			m_SortMode = eName;
 			m_bSortReverse = false;
 		end
 	else
-		g_LekmodTarget = { x = x, y = y };
+		g_Target = { x = x, y = y };
 		m_SortMode = eDistance;
 	end
-	LekmodApplyDistanceColumn();
+	ApplyDistanceColumn();
 	if not ContextPtr:IsHidden() then
 		LekmodRefresh();
 	end
 end
-LuaEvents.LekmodTargetTileChanged.Add( LekmodOnTargetTileChanged );
+LuaEvents.TargetTileChanged.Add( OnTargetTileChanged );
 
 function LekmodRefresh()
 	UpdateDisplay();
 end
 
 -- LEKMOD: "Air units only" checkbox (kept in step with the other unit screen)
-local g_LekmodAirOnly = false;
+local g_AirOnly = false;
 
 function LekmodUnits( pPlayer )
 	local list = {};
 	for unit in pPlayer:Units() do
-		if not g_LekmodAirOnly or unit:GetDomainType() == DomainTypes.DOMAIN_AIR then
+		if not g_AirOnly or unit:GetDomainType() == DomainTypes.DOMAIN_AIR then
 			table.insert( list, unit );
 		end
 	end
@@ -280,15 +280,15 @@ function LekmodUnits( pPlayer )
 	end
 end
 
-function LekmodOnAirOnlyChanged( bOn )
-	g_LekmodAirOnly = bOn;
-	Controls.LekmodAirOnly:SetCheck( bOn );
+function OnAirOnlyChanged( bOn )
+	g_AirOnly = bOn;
+	Controls.AirOnly:SetCheck( bOn );
 	if not ContextPtr:IsHidden() then
 		LekmodRefresh();
 	end
 end
-LuaEvents.LekmodAirOnlyChanged.Add( LekmodOnAirOnlyChanged );
-Controls.LekmodAirOnly:RegisterCheckHandler( function( bChecked ) LuaEvents.LekmodAirOnlyChanged( bChecked ); end );
+LuaEvents.AirOnlyChanged.Add( OnAirOnlyChanged );
+Controls.AirOnly:RegisterCheckHandler( function( bChecked ) LuaEvents.AirOnlyChanged( bChecked ); end );
 
 -------------------------------------------------
 -------------------------------------------------
@@ -309,7 +309,7 @@ function UpdateDisplay()
     
     m_MilitaryIM:ResetInstances();
     m_CivilianIM:ResetInstances();
-    LekmodApplyDistanceColumn();
+    ApplyDistanceColumn();
    
     for unit in LekmodUnits( pPlayer ) -- LEKMOD: "Air units only" filter
     do
@@ -435,8 +435,8 @@ function UpdateDisplay()
 	    -- LEKMOD: the Status column shows the chosen promotions instead (the status is still used for sorting by name);
 	    -- the row grows for the icons (instances are reused, so always set the size)
 	    instance.Status:SetHide( true );
-	    LekmodShowDistance( instance, unit, sortEntry );
-	    sortEntry.promoCount = LekmodShowPromotions( instance, unit );
+	    ShowDistance( instance, unit, sortEntry );
+	    sortEntry.promoCount = ShowPromotions( instance, unit );
 	    local rowY = 24;
 	    if sortEntry.promoCount > 0 then rowY = 32; end
 	    instance.StatusBox:SetSizeY(rowY);
@@ -513,7 +513,7 @@ function SortFunction( a, b )
         end;
     else
 		if( m_SortMode == eDistance ) then -- LEKMOD
-			return LekmodDistanceLess( entryA, entryB, entryA.name, entryB.name );
+			return DistanceLess( entryA, entryB, entryA.name, entryB.name );
 		end
 		if( m_SortMode == eName ) then
 			valueA = Locale.ConvertTextKey( entryA.unit:GetNameKey() );

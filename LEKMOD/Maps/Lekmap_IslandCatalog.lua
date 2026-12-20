@@ -35,7 +35,7 @@ LekIslandTypePlace = {
 };
 
 -- Optional capability tags for future policy deny filters (engine does not require yet).
-LekIslandTypeTags = {
+IslandTypeTags = {
 	wrapSoftLandbridge = { "wrap_landbridge", "needs_ew_ocean_gap" },
 	polarMerge = { "needs_polar_merge", "needs_deep_ocean" },
 	shoreSineChain = { "shore_close" },

@@ -193,13 +193,13 @@ protected:
 
 	static int lGetVotesNeededForDiploVictory(lua_State* L);
 	static int lIsUnitedNationsActive(lua_State* L);
-#ifdef LEKMOD_CONGRESS_CYCLE
-	static int lLekmodIsBlackout(lua_State* L);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	static int lLekmodSetRegionalLuxury(lua_State* L);
-	static int lLekmodIsRegionalLuxury(lua_State* L);
-	static int lLekmodGetAuctions(lua_State* L);
-	static int lLekmodGetBerlin(lua_State* L);
+#ifdef CONGRESS_CYCLE
+	static int lIsBlackout(lua_State* L);
+#ifdef SPECIAL_CITY_STATES
+	static int lSetRegionalLuxury(lua_State* L);
+	static int lIsRegionalLuxury(lua_State* L);
+	static int lGetAuctions(lua_State* L);
+	static int lGetBerlin(lua_State* L);
 #endif
 #endif
 

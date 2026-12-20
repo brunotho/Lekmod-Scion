@@ -42,13 +42,13 @@ POLICY_BRANCH_EXPLORATION
 
 # ---- religion: coastal and tile-yield pantheons
 BELIEF_GOD_SEA
-BELIEF_LEKMOD_MANGROVE
+BELIEF_MANGROVE
 BELIEF_OCEANS_BOUNTY
-BELIEF_LEKMOD_SALT_STARS
+BELIEF_SALT_STARS
 BELIEF_SEAFOOD
-BELIEF_LEKMOD_SONGS_LEVIATHAN
+BELIEF_SONGS_LEVIATHAN
 BELIEF_TEARS_OF_NOOBS
-BELIEF_LEKMOD_TIDES_CALLING
+BELIEF_TIDES_CALLING
 
 # ---- tiles and resources: Academy, marsh clearing, water yields, luxury yields, natural wonders, settle-on effects
 IMPROVEMENT_ACADEMY
@@ -66,7 +66,7 @@ FEATURE_LAKE_VICTORIA@Feature_YieldChanges
 FEATURE_MESA@Feature_YieldChanges
 FEATURE_MESA@Feature_BuildingClassYieldChanges
 FEATURE_MESA.Help
-TEXT:TXT_KEY_LEKMOD_FEATURE_MESA_HELP
+TEXT:TXT_KEY_FEATURE_MESA_HELP
 FEATURE_MT_SINAI@Feature_YieldChanges
 FEATURE_POTOSI@Feature_YieldChanges
 FEATURE_SOLOMONS_MINES@Feature_YieldChanges
@@ -137,7 +137,7 @@ RESOURCE_OBSIDIAN.ProductionModUnitCombat
 RESOURCE_RUBBER.CityCenterUnitCombat
 RESOURCE_RUBBER.CityCenterUnitCombatProductionMod
 
-# ---- code-only rules of patch 2 (LekmodPatchLevel() < 2 turns them off): see the DEFINE list in CLAUDE.md / TODO
+# ---- code-only rules of patch 2 (PatchLevel() < 2 turns them off): see the DEFINE list in CLAUDE.md / TODO
 
 # ---- Defines: Heal Instantly 25 (promotion), circumnavigation Gold
 INSTA_HEAL_RATE
@@ -146,7 +146,7 @@ CIRCUMNAVIGATE_GOLD
 # ---- naval rework: the Ship of the Line class for everyone (England's unit moves into it)
 UNITCLASS_SHIP_OF_THE_LINE
 
-# ---- coastal trade: the v35.4 sea route +100% comes back below patch 2 (code: LekmodPatchLevel in CvTradeClasses)
+# ---- coastal trade: the v35.4 sea route +100% comes back below patch 2 (code: PatchLevel in CvTradeClasses)
 DOMAIN_SEA@TradeConnections_DomainYieldModifiers
 
 # ---- Expansionism's Civilopedia section

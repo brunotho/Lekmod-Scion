@@ -7,7 +7,7 @@
 
   <!-- Listing Button Instance -->
 
-  <Grid Size="960,658" Anchor="C,C" Offset="0,36" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1" ID="LekmodOptionsFrame">
+  <Grid Size="960,658" Anchor="C,C" Offset="0,36" Padding="0,0" Style="Grid9DetailFive140" ConsumeMouse="1" ID="OptionsFrame">
 
 
 
@@ -24,7 +24,7 @@
     <Label Style="MenuTitleCaption" ID="TitleLabel" />
 
 
-    <Label ID="LekmodOptText1" Anchor="C,T" Offset="0,18" Font="TwCenMT22" FontStyle="SoftShadow" ColorSet="Beige_Black_Alpha" />
+    <Label ID="OptText1" Anchor="C,T" Offset="0,18" Font="TwCenMT22" FontStyle="SoftShadow" ColorSet="Beige_Black_Alpha" />
 
 
 
@@ -71,7 +71,7 @@
         </Button>
 
 		<!-- LEKMOD (2026-10-21): the Multiplayer tab (turn notification e-mails for async games) gives its place to Lek Options -->
-        <Button  Anchor="L,T" Size="160,24" Font="TwCenMT18" Offset="0,0"  String="TXT_KEY_LEKMOD_OPTIONS_TAB" ID="LekmodButton" >
+        <Button  Anchor="L,T" Size="160,24" Font="TwCenMT18" Offset="0,0"  String="TXT_KEY_OPTIONS_TAB" ID="LekmodButton" >
           <ShowOnMouseOver>
             <AlphaAnim Anchor="L,T" Size="160,27" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
               <Grid   Size="160,27" Offset="0,-1" Padding="0,0" Style="Grid9FrameTurnsHL" />
@@ -118,11 +118,11 @@
         <Slider Length="555" Anchor="C,C" ID="Tooltip2TimerSlider" Style="Slider" WheelSteps="10" /-->
 
         <PullDown Offset="0,25" Anchor="C,C" Style="GenericPullDown" ScrollThreshold="200"   SpaceForScroll="0" Size="300,32" ID="TutorialPull" ToolTip="TXT_KEY_OPSCREEN_TUTORIAL_LEVEL_TT" >
-          <Label ID="LekmodOptText2" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_TUTORIAL_LEVEL" />
+          <Label ID="OptText2" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_TUTORIAL_LEVEL" />
         </PullDown>
 
         <GridButton Offset="0,15" Anchor="C,B" Size="300,32" ID="ResetTutorialButton" Style="SmallButton" ToolTip="TXT_KEY_OPSCREEN_RESET_TUTORIAL_TT">
-          <Label ID="LekmodOptText3" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_RESET_TUTORIAL" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
+          <Label ID="OptText3" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_RESET_TUTORIAL" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
         </GridButton>
         <CheckBox String="TXT_KEY_OPSCREEN_SPLAYER_AUTO_END_TURN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="SinglePlayerAutoEndTurnCheckBox" ToolTip="TXT_KEY_OPSCREEN_SPLAYER_AUTO_END_TURN_TT" />
         <CheckBox String="TXT_KEY_OPSCREEN_MULTIPLAYER_AUTO_END_TURN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="MultiplayerAutoEndTurnCheckbox" ToolTip="TXT_KEY_OPSCREEN_MULTIPLAYER_AUTO_END_TURN_TT" />
@@ -149,14 +149,14 @@
     <Container Size="971,500" Offset="0,44" ID="IFacePanel" Hidden="1">
       <Stack ID="IFaceStack" Anchor="C,t" Padding="20" Offset="0,90" >
         <Box Anchor="c,c" Size="400,120" Offset="100,0" Color="White,0" >
-          <Label ID="LekmodOptText4" Anchor="R,T" Offset="44,9" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURNS_FOR_AUTOSAVES" ToolTip="TXT_KEY_OPSCREEN_TURNS_FOR_AUTOSAVES_TT" >
+          <Label ID="OptText4" Anchor="R,T" Offset="44,9" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURNS_FOR_AUTOSAVES" ToolTip="TXT_KEY_OPSCREEN_TURNS_FOR_AUTOSAVES_TT" >
             <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="34,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" Size="30,18" Anchor="C,C" ID="AutosaveTurnsEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" />
               </Box>
             </Box>
           </Label>
-          <Label ID="LekmodOptText5" Anchor="R,B" Offset="44,48" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_MAX_AUTOSAVES_KEPT" ToolTip="TXT_KEY_OPSCREEN_MAX_AUTOSAVES_KEPT_TT" >
+          <Label ID="OptText5" Anchor="R,B" Offset="44,48" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_MAX_AUTOSAVES_KEPT" ToolTip="TXT_KEY_OPSCREEN_MAX_AUTOSAVES_KEPT_TT" >
             <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="34,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" Size="30,18" Anchor="C,C" ID="AutosaveMaxEdit" Font="TwCenMT14" NumberInput="1" MaxLength="3" />
@@ -164,7 +164,7 @@
             </Box>
           </Label>
           <PullDown Offset="0,-5" Anchor="R,B" Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="200,32" ID="BindMousePull" ToolTip="TXT_KEY_BIND_MOUSE_TT" >
-            <Label ID="LekmodOptText6" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_BIND_MOUSE" />
+            <Label ID="OptText6" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_BIND_MOUSE" />
           </PullDown>
 
           <CheckBox Anchor="L,B" Offset="0,128" String="TXT_KEY_OPSCREEN_DYNAMIC_CAMERA_ZOOM" IsChecked="0" ID="ZoomCheck" ToolTip="TXT_KEY_OPSCREEN_DYNAMIC_CAMERA_ZOOM_TT" />
@@ -183,10 +183,10 @@
             <CheckBox Anchor="R,C" String="TXT_KEY_OPSCREEN_AUTOSIZE_UI" IsChecked="1" ID="AutoUIAssetsCheck" ToolTip="TXT_KEY_OPSCREEN_AUTOSIZE_UI_TT" />
             <CheckBox Offset="0,-10" Anchor="R,C" String="TXT_KEY_OPSCREEN_USE_SMALL_UI" Font="TwCenMT16" IsChecked="0" ID="SmallUIAssetsCheck" NoStateChange="1" Disabled="1" ToolTip="TXT_KEY_OPSCREEN_USE_SMALL_UI_TT" />
             <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="LanguagePull" Hidden="1" >
-              <Label ID="LekmodOptText7" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_SELECT_LANG" />
+              <Label ID="OptText7" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_SELECT_LANG" />
             </PullDown>
             <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="SpokenLanguagePull" >
-              <Label ID="LekmodOptText8" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_SELECT_SPOKEN_LANG" />
+              <Label ID="OptText8" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_SELECT_SPOKEN_LANG" />
             </PullDown>
           </Stack>
           <Stack ID="TabletInterfaceOptions" Anchor="L,T" Padding="5" Offset="0,-10" Hidden="0" >
@@ -207,18 +207,18 @@
       <Grid Offset="40,100" Size="395,200" Color="White,128" Style="Grid9FrameButtons" >
         <Stack Anchor ="R,T" Offset ="10,20">
           <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="210,32" ID="FSResolutionPull" >
-            <Label ID="LekmodOptText9" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_RESOLUTION" />
+            <Label ID="OptText9" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_RESOLUTION" />
           </PullDown>
           <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="210,32" ID="WResolutionPull" Hidden="1" >
-            <Label ID="LekmodOptText10" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_RESOLUTION" />
+            <Label ID="OptText10" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_RESOLUTION" />
           </PullDown>
           <PullDown Style="GenericPullDown" Anchor="R,T" Offset="0,4" ScrollThreshold="200" SpaceForScroll="0" Size="130,32" ID="MSAAPull" Hidden="0" >
-            <Label ID="LekmodOptText11" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_MSAA" />
+            <Label ID="OptText11" Anchor="L,C" AnchorSide="o,i" Offset="10,0" String="TXT_KEY_OPSCREEN_MSAA" />
           </PullDown>
           <CheckBox Anchor="R,T" String="TXT_KEY_OPSCREEN_FULLSCREEN" IsChecked="0" ID="FullscreenCheck" />
         </Stack>
         <GridButton Anchor="C,B" Size="200,32" Offset="0,20" ID="ApplyResButton" Style="SmallButton" ToolTip="TXT_KEY_OPSCREEN_APPLY_RESOLUTION_TT">
-          <Label ID="LekmodOptText12" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_APPLY_RESOLUTION" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
+          <Label ID="OptText12" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_APPLY_RESOLUTION" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
         </GridButton>
       </Grid>
 
@@ -235,39 +235,39 @@
 
       <Stack Offset="700,100" Padding="10" >
         <PullDown Style="GenericPullDown" ScrollThreshold="200"   SpaceForScroll="0" Size="230,32" ID="LeaderPull" >
-          <Label ID="LekmodOptText13" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_LEADER_QUALITY" />
+          <Label ID="OptText13" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_LEADER_QUALITY" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200"   SpaceForScroll="0" Size="230,32" ID="OverlayPull" >
-          <Label ID="LekmodOptText14" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_OVERLAY_DETAIL" />
+          <Label ID="OptText14" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_OVERLAY_DETAIL" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="ShadowPull" >
-          <Label ID="LekmodOptText15" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_SHADOW_QUALITY" />
+          <Label ID="OptText15" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_SHADOW_QUALITY" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="FOWPull" >
-          <Label ID="LekmodOptText16" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_FOW_QUALITY" />
+          <Label ID="OptText16" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_FOW_QUALITY" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="TerrainDetailPull" >
-          <Label ID="LekmodOptText17" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TERRAIN_DETAIL_LEVEL" />
+          <Label ID="OptText17" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TERRAIN_DETAIL_LEVEL" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="TerrainTessPull" >
-          <Label ID="LekmodOptText18" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TERRAIN_TESS_LEVEL" />
+          <Label ID="OptText18" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TERRAIN_TESS_LEVEL" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="TerrainShadowPull" >
-          <Label ID="LekmodOptText19" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TERRAIN_SHADOW_QUALITY" />
+          <Label ID="OptText19" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TERRAIN_SHADOW_QUALITY" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="WaterPull" >
-          <Label ID="LekmodOptText20" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_WATER_QUALITY" />
+          <Label ID="OptText20" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_WATER_QUALITY" />
         </PullDown>
 
         <PullDown Style="GenericPullDown" ScrollThreshold="200" SpaceForScroll="0" Size="230,32" ID="TextureQualityPull" >
-          <Label ID="LekmodOptText21" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TEXTURE_QUALITY" />
+          <Label ID="OptText21" Anchor="L,C" AnchorSide="o,i" Offset="10,0" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TEXTURE_QUALITY" />
         </PullDown>
 
         <!--
@@ -277,7 +277,7 @@
                 -->
       </Stack>
       <Box Offset="16,28" Size="928,460" Color="Black.200" ID="VideoPanelBlock" Hidden="1" ConsumeMouse="1" >
-        <Label ID="LekmodOptText22" Font="TwCenMT24" Offset="0,30" Anchor="C,T" String="TXT_KEY_OPSCREEN_VDOP_DISABLED" />
+        <Label ID="OptText22" Font="TwCenMT24" Offset="0,30" Anchor="C,T" String="TXT_KEY_OPSCREEN_VDOP_DISABLED" />
       </Box>
     </Container>
 
@@ -303,64 +303,64 @@
     <!-- LEKMOD: Lek Options (2026-10-21): every Lekmod setting in one tab; 2026-11-27: two columns of headed groups -->
     <Container Size="971,500" Offset="0,44" ID="LekmodPanel" Hidden="1" >
       <!-- LEKMOD (2026-11-28): the interface column scrolls when it is taller than the panel; chat moved to the right column -->
-      <ScrollPanel Anchor="C,T" Offset="-235,70" Size="400,440" Vertical="1" AutoScrollBar="1" ID="LekmodInterfaceScroll" >
-        <ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O.I" Length="404" ID="LekmodInterfaceScrollBar" />
+      <ScrollPanel Anchor="C,T" Offset="-235,70" Size="400,440" Vertical="1" AutoScrollBar="1" ID="InterfaceScroll" >
+        <ScrollBar Style="VertSlider" Anchor="R,C" AnchorSide="O.I" Length="404" ID="InterfaceScrollBar" />
         <UpButton Style="ScrollBarUp" Anchor="R,T" AnchorSide="O.I" />
         <DownButton Style="ScrollBarDown" Anchor="R,B" AnchorSide="O.I" />
-      <Stack Anchor="L,T" Offset="0,0" Padding="10" StackGrowth="Bottom" ID="LekmodInterfaceStack" >
-        <Label ID="LekmodOptText23" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_INTERFACE" />
+      <Stack Anchor="L,T" Offset="0,0" Padding="10" StackGrowth="Bottom" ID="InterfaceStack" >
+        <Label ID="OptText23" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_GROUP_INTERFACE" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
-        <!-- LEKMOD (2026-12-17): with EUI installed (ui_check.bat writes LekmodEuiInstalled), EUI's own six settings
+        <!-- LEKMOD (2026-12-17): with EUI installed (ui_check.bat writes EuiInstalled), EUI's own six settings
              (the ones EUI's options screen has) and a note; the interface pieces of our replaced screens are hidden -->
-        <Label ID="LekmodEuiNote" Anchor="L,C" Offset="0,0" WrapWidth="370" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_EUI_NOTE" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_CIV_RIBBON" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CivRibbonCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_CIV_RIBBON_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_CITY_RIBBON" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CityRibbonCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_CITY_RIBBON_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_UNIT_RIBBON" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UnitRibbonCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_UNIT_RIBBON_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CityAdvisorCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_CITY_ADVISOR_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="AutoCloseCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_AUTOCLOSE_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_EUI_CLOCK" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="ClockCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_EUI_CLOCK_TT" Hidden="1" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_BANNERS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiBannersCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_BANNERS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TOPBAR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTopBarCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TOPBAR_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiCityScreenCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_SCREEN_TT" />
-        <Container Anchor="R,C" Size="350,30" ID="LekmodTileColorRow">
-            <Label ID="LekmodTileColorLabel" Anchor="L,C" Offset="30,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT"/>
-            <PullDown Anchor="R,C" Size="130,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_UI_CITY_TILES_TT" ID="LekmodTileColorPullDown"/>
+        <Label ID="EuiNote" Anchor="L,C" Offset="0,0" WrapWidth="370" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_EUI_NOTE" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_EUI_CIV_RIBBON" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CivRibbonCheckbox" ToolTip="TXT_KEY_OPT_EUI_CIV_RIBBON_TT" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_EUI_CITY_RIBBON" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CityRibbonCheckbox" ToolTip="TXT_KEY_OPT_EUI_CITY_RIBBON_TT" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_EUI_UNIT_RIBBON" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UnitRibbonCheckbox" ToolTip="TXT_KEY_OPT_EUI_UNIT_RIBBON_TT" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_EUI_CITY_ADVISOR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="CityAdvisorCheckbox" ToolTip="TXT_KEY_OPT_EUI_CITY_ADVISOR_TT" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_EUI_AUTOCLOSE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="AutoCloseCheckbox" ToolTip="TXT_KEY_OPT_EUI_AUTOCLOSE_TT" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_EUI_CLOCK" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="ClockCheckbox" ToolTip="TXT_KEY_OPT_EUI_CLOCK_TT" Hidden="1" />
+        <CheckBox String="TXT_KEY_OPT_UI_BANNERS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiBannersCheckbox" ToolTip="TXT_KEY_OPT_UI_BANNERS_TT" />
+        <CheckBox String="TXT_KEY_OPT_UI_TOPBAR" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiTopBarCheckbox" ToolTip="TXT_KEY_OPT_UI_TOPBAR_TT" />
+        <CheckBox String="TXT_KEY_OPT_UI_CITY_SCREEN" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiCityScreenCheckbox" ToolTip="TXT_KEY_OPT_UI_CITY_SCREEN_TT" />
+        <Container Anchor="R,C" Size="350,30" ID="TileColorRow">
+            <Label ID="TileColorLabel" Anchor="L,C" Offset="30,0" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_UI_CITY_TILES" ToolTip="TXT_KEY_OPT_UI_CITY_TILES_TT"/>
+            <PullDown Anchor="R,C" Size="130,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_OPT_UI_CITY_TILES_TT" ID="TileColorPullDown"/>
         </Container>
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiTechTreeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_TECH_TREE_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiPlayerListCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_PLAYER_LIST_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_HIDE_PINGS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodHidePingsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_HIDE_PINGS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodUiAircraftCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_UI_AIRCRAFT_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodFlagPromotionsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_FLAG_PROMOTIONS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_MOVE_RANGE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodMoveRangeCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_MOVE_RANGE_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodImportantNotifsCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_IMPORTANT_NOTIFS_TT" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_BASE_UI" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodBaseUICheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_BASE_UI_TT" />
+        <CheckBox String="TXT_KEY_OPT_UI_TECH_TREE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiTechTreeCheckbox" ToolTip="TXT_KEY_OPT_UI_TECH_TREE_TT" />
+        <CheckBox String="TXT_KEY_OPT_UI_PLAYER_LIST" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiPlayerListCheckbox" ToolTip="TXT_KEY_OPT_UI_PLAYER_LIST_TT" />
+        <CheckBox String="TXT_KEY_OPT_HIDE_PINGS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="HidePingsCheckbox" ToolTip="TXT_KEY_OPT_HIDE_PINGS_TT" />
+        <CheckBox String="TXT_KEY_OPT_UI_AIRCRAFT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="UiAircraftCheckbox" ToolTip="TXT_KEY_OPT_UI_AIRCRAFT_TT" />
+        <CheckBox String="TXT_KEY_OPT_FLAG_PROMOTIONS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="FlagPromotionsCheckbox" ToolTip="TXT_KEY_OPT_FLAG_PROMOTIONS_TT" />
+        <CheckBox String="TXT_KEY_OPT_MOVE_RANGE" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="MoveRangeCheckbox" ToolTip="TXT_KEY_OPT_MOVE_RANGE_TT" />
+        <CheckBox String="TXT_KEY_OPT_IMPORTANT_NOTIFS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="ImportantNotifsCheckbox" ToolTip="TXT_KEY_OPT_IMPORTANT_NOTIFS_TT" />
+        <CheckBox String="TXT_KEY_OPT_BASE_UI" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="BaseUICheckbox" ToolTip="TXT_KEY_OPT_BASE_UI_TT" />
       </Stack>
       </ScrollPanel>
       <Stack Anchor="C,T" Offset="235,70" Padding="10" StackGrowth="Bottom" ID="LekmodRightStack" >
-        <Label ID="LekmodOptText24" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_HOTKEYS" />
+        <Label ID="OptText24" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_GROUP_HOTKEYS" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_PROMO_HOTKEYS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodPromoHotkeysCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_PROMO_HOTKEYS_TT"  />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_BUILD_HOTKEYS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodBuildHotkeysCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_BUILD_HOTKEYS_TT"  />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_ACTION_HOTKEYS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodActionHotkeysCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_ACTION_HOTKEYS_TT"  />
+        <CheckBox String="TXT_KEY_OPT_PROMO_HOTKEYS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="PromoHotkeysCheckbox" ToolTip="TXT_KEY_OPT_PROMO_HOTKEYS_TT"  />
+        <CheckBox String="TXT_KEY_OPT_BUILD_HOTKEYS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="BuildHotkeysCheckbox" ToolTip="TXT_KEY_OPT_BUILD_HOTKEYS_TT"  />
+        <CheckBox String="TXT_KEY_OPT_ACTION_HOTKEYS" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="ActionHotkeysCheckbox" ToolTip="TXT_KEY_OPT_ACTION_HOTKEYS_TT"  />
         <Container Anchor="R,C" Size="350,30">
-            <Label ID="LekmodOptText25" Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_KEYBOARD" ToolTip="TXT_KEY_LEKMOD_OPT_KEYBOARD_TT"/>
-            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_KEYBOARD_TT" ID="LekmodKeyboardPullDown"/>
+            <Label ID="OptText25" Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_KEYBOARD" ToolTip="TXT_KEY_OPT_KEYBOARD_TT"/>
+            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_OPT_KEYBOARD_TT" ID="KeyboardPullDown"/>
           </Container>
-        <Box Size="380,14" Color="0,0,0,0" ID="LekmodChatGap" />
-        <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_CHAT" ID="LekmodChatHeader" />
-        <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" ID="LekmodChatTrim" />
-        <CheckBox String="TXT_KEY_LEKMOD_OPT_MUTE_CHAT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="LekmodMuteChatCheckbox" ToolTip="TXT_KEY_LEKMOD_OPT_MUTE_CHAT_TT" />
+        <Box Size="380,14" Color="0,0,0,0" ID="ChatGap" />
+        <Label Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_GROUP_CHAT" ID="ChatHeader" />
+        <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" ID="ChatTrim" />
+        <CheckBox String="TXT_KEY_OPT_MUTE_CHAT" LeadingOffset="-10" WrapWidth="350" Anchor="R,C" ID="MuteChatCheckbox" ToolTip="TXT_KEY_OPT_MUTE_CHAT_TT" />
         <!-- LEKMOD (user, 2026-12-17/18): Accessibility: the Civilopedia's text colour and size -->
         <Box Size="380,14" Color="0,0,0,0" />
-        <Label ID="LekmodOptText26" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_GROUP_ACCESSIBILITY" />
+        <Label ID="OptText26" Anchor="L,C" Font="TwCenMT22" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_GROUP_ACCESSIBILITY" />
         <Image Anchor="L,C" Texture="HorizontalTrim.dds" Size="380.5" />
         <Container Anchor="R,C" Size="350,30">
-            <Label ID="LekmodOptText27" Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT" ToolTip="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT"/>
-            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_PEDIA_TEXT_TT" ID="LekmodPediaTextPullDown"/>
+            <Label ID="OptText27" Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_PEDIA_TEXT" ToolTip="TXT_KEY_OPT_PEDIA_TEXT_TT"/>
+            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_OPT_PEDIA_TEXT_TT" ID="PediaTextPullDown"/>
           </Container>
         <Container Anchor="R,C" Size="350,30">
-            <Label ID="LekmodOptText28" Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE" ToolTip="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_TT"/>
-            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_LEKMOD_OPT_PEDIA_SIZE_TT" ID="LekmodPediaSizePullDown"/>
+            <Label ID="OptText28" Anchor="L,C" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="TXT_KEY_OPT_PEDIA_SIZE" ToolTip="TXT_KEY_OPT_PEDIA_SIZE_TT"/>
+            <PullDown Anchor="R,C" Size="200,27" Style="GenericPullDown" ScrollThreshold="200" AutoSizePopUp="1" SpaceForScroll="0" ToolTip="TXT_KEY_OPT_PEDIA_SIZE_TT" ID="PediaSizePullDown"/>
           </Container>
       </Stack>
     </Container>
@@ -370,12 +370,12 @@
 
       <!-- Turn Notify Options -->
       <Grid Offset="40,100" Size="395,200" Color="White,128" Style="Grid9FrameButtons" >
-        <Label ID="LekmodOptText29" Anchor="C,T" Offset="0,5" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_OPTIONS" />
+        <Label ID="OptText29" Anchor="C,T" Offset="0,5" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_OPTIONS" />
         <Box Anchor="C,T" Offset="0,30" Size="375,160" Color="0,0,0,0">
           <Stack Anchor="L,T" Padding="0" StackGrowth="Bottom">
             <CheckBox Anchor="R,T" Offset="-32,0" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_STEAM_INVITE" LeadingOffset="0" WrapWidth="350" ID="TurnNotifySteamInviteCheckbox" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_STEAM_INVITE_TT" />
             <CheckBox Anchor="R,T" Offset="-32,0" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL" LeadingOffset="0" WrapWidth="350" ID="TurnNotifyEmailCheckbox" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_TT" />
-            <Label ID="LekmodOptText30" Anchor="L,T" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_ADDRESS" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_ADDRESS_TT" >
+            <Label ID="OptText30" Anchor="L,T" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_ADDRESS" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_ADDRESS_TT" >
               <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="184,24" Color="255,255,200,255" >
                 <Box Anchor="C,C"  Offset="0,0" Size="182,22" Color="0,0,0,255" >
                   <EditBox EditMode="1" Size="180,18" Anchor="C,C" ID="TurnNotifyEmailAddressEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
@@ -388,16 +388,16 @@
 
       <!-- Turn Notify Host Options -->
       <Grid Offset="440,100" Size="460,280" Color="White,128" Style="Grid9FrameButtons" >
-        <Label ID="LekmodOptText31" Anchor="C,T" Offset="0,5" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_HOST_OPTIONS" />
+        <Label ID="OptText31" Anchor="C,T" Offset="0,5" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_HOST_OPTIONS" />
         <Stack Anchor="L,T" Offset="10,30" Padding="10" StackGrowth="Bottom">
-          <Label ID="LekmodOptText32" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_ADDRESS" >
+          <Label ID="OptText32" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_EMAIL_ADDRESS" >
             <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="184,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="182,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" Size="180,18" Anchor="C,C" ID="TurnNotifySmtpEmailEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
               </Box>
             </Box>
           </Label>
-          <Label ID="LekmodOptText33" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_HOST" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_HOST_TT" >
+          <Label ID="OptText33" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_HOST" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_HOST_TT" >
             <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="184,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="182,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" Size="180,18" Anchor="C,C" ID="TurnNotifySmtpHostEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
@@ -406,7 +406,7 @@
           </Label>
           <Stack Anchor="C,C" Offset="30,0" Padding="0" StackGrowth="Right">
             <CheckBox Anchor="L,C" Offset="0,10" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_TLS" LeadingOffset="0" WrapWidth="350" ID="TurnNotifySmtpTLS" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_TLS_TT" />
-            <Label ID="LekmodOptText34" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PORT" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PORT_TT" >
+            <Label ID="OptText34" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PORT" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PORT_TT" >
               <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="34,24" Color="255,255,200,255" >
                 <Box Anchor="C,C"  Offset="0,0" Size="32,22" Color="0,0,0,255" >
                   <EditBox EditMode="1" Size="30,18" Anchor="C,C" ID="TurnNotifySmtpPortEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
@@ -414,14 +414,14 @@
               </Box>
             </Label>
           </Stack>
-          <Label ID="LekmodOptText35" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_USERNAME" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_USERNAME_TT" >
+          <Label ID="OptText35" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_USERNAME" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_USERNAME_TT" >
             <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="84,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="82,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" Size="80,18" Anchor="C,C" ID="TurnNotifySmtpUserEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
               </Box>
             </Box>
           </Label>
-          <Label ID="LekmodOptText36" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PASSWORD" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PASSWORD_TT" >
+          <Label ID="OptText36" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PASSWORD" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_PASSWORD_TT" >
             <Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="84,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="82,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" CallOnChar="1" Obscure="1" Size="80,18" Anchor="C,C" ID="TurnNotifySmtpPassEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
@@ -429,7 +429,7 @@
             </Box>
           </Label>
           <Stack Anchor="C,C" Offset="0,0" Padding="0" StackGrowth="Right">
-            <Label ID="LekmodOptText37" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_RETYPE_PASSWORD" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_RETYPE_PASSWORD_TT" />
+            <Label ID="OptText37" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_RETYPE_PASSWORD" ToolTip="TXT_KEY_OPSCREEN_TURN_NOTIFY_SMTP_RETYPE_PASSWORD_TT" />
             <Box Anchor="L,C" Offset="10,10" Size="84,24" Color="255,255,200,255" >
               <Box Anchor="C,C"  Offset="0,0" Size="82,22" Color="0,0,0,255" >
                 <EditBox EditMode="1" CallOnChar="1" Obscure="1" Size="80,18" Anchor="C,C" ID="TurnNotifySmtpPassRetypeEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
@@ -442,9 +442,9 @@
 
 			<!-- LAN Nick Name Option -->
 			<Grid Offset="40,350" Size="395,200" Color="White,128" Style="Grid9FrameButtons" >
-				<Label ID="LekmodOptText38" Anchor="C,T" Offset="0,5" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_MULTIPLAYER_LAN_GAME" />
+				<Label ID="OptText38" Anchor="C,T" Offset="0,5" WrapWidth="250" LeadingOffset="-10" String="TXT_KEY_MULTIPLAYER_LAN_GAME" />
 				<Stack Anchor="L,T" Offset="10,30" Padding="10" StackGrowth="Bottom">
-					<Label ID="LekmodOptText39" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_MP_NICK_NAME">
+					<Label ID="OptText39" Anchor="L,C" Offset="0,10" LeadingOffset="-10" WrapWidth="300" String="TXT_KEY_MP_NICK_NAME">
 						<Box Anchor="R,C" AnchorSide="o,i" Offset="10,0" Size="84,24" Color="255,255,200,255" >
 							<Box Anchor="C,C"  Offset="0,0" Size="82,22" Color="0,0,0,255" >
 								<EditBox EditMode="1" Size="80,18" Anchor="C,C" ID="LANNickNameEdit" Font="TwCenMT16" NumberInput="0" MaxLength="64" />
@@ -466,38 +466,38 @@
 			<Box Anchor="L,B" Size="300,1" Color="255,255,255,70"/>
 			<Box Anchor="L,T" Size="1,30" Color="255,255,255,70"/>
 			<Box Anchor="R,T" Size="1,30" Color="255,255,255,70"/>
-			<Label ID="LekmodHotkeySearchHint" Anchor="L,C" Offset="8,0" Font="TwCenMT18" String="TXT_KEY_LEKMOD_HOTKEY_SEARCH_HINT" Color0="255,255,255,90" />
-			<EditBox ID="LekmodHotkeySearch" Anchor="L,C" Offset="8,0" Size="284,24" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" MaxLength="40" CallOnChar="1" />
+			<Label ID="HotkeySearchHint" Anchor="L,C" Offset="8,0" Font="TwCenMT18" String="TXT_KEY_HOTKEY_SEARCH_HINT" Color0="255,255,255,90" />
+			<EditBox ID="HotkeySearch" Anchor="L,C" Offset="8,0" Size="284,24" Font="TwCenMT18" FontStyle="Shadow" Color0="Beige" Color1="0.0.0.160" MaxLength="40" CallOnChar="1" />
 		</Grid>
 		<!-- LEKMOD (user, 2026-12-18): rarely used actions only when ticked -->
-		<CheckBox ID="LekmodHotkeyShowAll" Anchor="R,T" Offset="45,84" String="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL" ToolTip="TXT_KEY_LEKMOD_HOTKEY_SHOW_ALL_TT" IsChecked="0" />
-		<Stack ID="LekmodHotkeyCatStack" Anchor="L,T" Offset="30,80" Padding="4" StackGrowth="Bottom" />
+		<CheckBox ID="HotkeyShowAll" Anchor="R,T" Offset="45,84" String="TXT_KEY_HOTKEY_SHOW_ALL" ToolTip="TXT_KEY_HOTKEY_SHOW_ALL_TT" IsChecked="0" />
+		<Stack ID="HotkeyCatStack" Anchor="L,T" Offset="30,80" Padding="4" StackGrowth="Bottom" />
 		<ScrollPanel Anchor="L,T" Size="680,429" Offset="250,118" Vertical="1" ID="ScrollPanel" >
 			<Stack ID="HotkeysStack" Anchor="L,T" Padding="0" StackGrowth="Bottom">
 			</Stack>
-			<ScrollBar  ID="LekmodHotkeyScrollBar" Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="392" />
+			<ScrollBar  ID="HotkeyScrollBar" Offset="0,18" Anchor="R,T" AnchorSide="O,I" Style="VertSlider" Length="392" />
 			<UpButton   Offset="0,0"  Anchor="R,T" AnchorSide="O,I" Style="ScrollBarUp" />
 			<DownButton Offset="0,1"  Anchor="R,B" AnchorSide="O,I" Style="ScrollBarDown" />
 		</ScrollPanel>
-		<GridButton ID="ResetAllHotkeysButton" Offset="50,15" Anchor="L,B" Size="200,32" Style="SmallButton" ToolTip="TXT_KEY_LEKMOD_HOTKEY_RESET_TT">
-			<Label ID="LekmodOptText40" Anchor="C,C" String="TXT_KEY_OPSCREEN_RESET_ALL_HOTKEYS" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+		<GridButton ID="ResetAllHotkeysButton" Offset="50,15" Anchor="L,B" Size="200,32" Style="SmallButton" ToolTip="TXT_KEY_HOTKEY_RESET_TT">
+			<Label ID="OptText40" Anchor="C,C" String="TXT_KEY_OPSCREEN_RESET_ALL_HOTKEYS" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 		</GridButton>
 		<!-- LEKMOD (user, 2026-12-18): replaces every key with Lekmod's set, after a confirmation; right above Reset All -->
-		<GridButton ID="LekmodHotkeyPresetButton" Offset="50,52" Anchor="L,B" Size="200,32" Style="SmallButton" ToolTip="TXT_KEY_LEKMOD_HOTKEY_PRESET_TT">
-			<Label ID="LekmodOptText60" Anchor="C,C" String="TXT_KEY_LEKMOD_HOTKEY_PRESET" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+		<GridButton ID="HotkeyPresetButton" Offset="50,52" Anchor="L,B" Size="200,32" Style="SmallButton" ToolTip="TXT_KEY_HOTKEY_PRESET_TT">
+			<Label ID="OptText60" Anchor="C,C" String="TXT_KEY_HOTKEY_PRESET" Font="TwCenMT20" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
 		</GridButton>
 	</Container>
 	
     <!-- Cancel Button  -->
     <Box Anchor="C,B" AnchorSide="I.I" Offset="0,54"   Size="910,56" Color="255,255,255,0" >
       <GridButton Anchor="L,B"  Style="SmallButton" Size="150,32"  Offset="14,0" StateOffsetIncrement="0,0" ID="CancelButton"  >
-        <Label ID="LekmodOptText41" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_CANCEL_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
+        <Label ID="OptText41" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_CANCEL_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
       </GridButton>
     </Box>
 
     <!-- Defaults Button -->
     <GridButton Anchor="C,B" Size="200,32" Offset="0,54" ID="DefaultButton" Style="SmallButton" ToolTip="TXT_KEY_OPSCREEN_DEFAULTS_BUTTON_TT">
-      <Label ID="LekmodOptText42" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_DEFAULTS_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
+      <Label ID="OptText42" Anchor="C,C"  Offset="0,0"  String="TXT_KEY_OPSCREEN_DEFAULTS_BUTTON" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"  />
     </GridButton>
 
     <!-- Accept Button  -->
@@ -517,7 +517,7 @@
 
       <!-- OK Button  -->
       <GridButton Style="BaseButton"  ID="GraphicsChangedOK" Size="300,30" Anchor="C,B" Offset="0,60"  Hidden="0">
-        <Label ID="LekmodOptText43" Anchor="C,C" Offset="0,0" String="TXT_KEY_OK_BUTTON" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" />
+        <Label ID="OptText43" Anchor="C,C" Offset="0,0" String="TXT_KEY_OK_BUTTON" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" />
       </GridButton>
     </Grid>
   </Box>
@@ -539,11 +539,11 @@
       <Stack Anchor="C,B" Offset="0,60" Padding="10" StackGrowth="Bottom" ID="ButtonStack">
         <!-- Yes Button  -->
         <GridButton Style="BaseButton"  ID="CountYes" Size="300,30" Anchor="C,T" Offset="0,0"  Hidden="0">
-          <Label ID="LekmodOptText44" Anchor="C,C" Offset="0,0" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" />
+          <Label ID="OptText44" Anchor="C,C" Offset="0,0" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" />
         </GridButton>
         <!-- No Button  -->
         <GridButton  Style="BaseButton" ID="CountNo" Size="300,30" Anchor="C,T" Offset="0,0"  Hidden="0">
-          <Label ID="LekmodOptText45" Anchor="C,C" Offset="0,0" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" />
+          <Label ID="OptText45" Anchor="C,C" Offset="0,0" ColorSet="Beige_Black" Font="TwCenMT20" FontStyle="Shadow" />
         </GridButton>
       </Stack>
     </Grid>
@@ -558,16 +558,16 @@
 			<Box Style="PopupRightSideTreatment"/>
 			<Box Style="PopupNotificationTopTreatment"/>
 
-			<Label ID="LekmodOptText46" Anchor="C,T"  Offset="0,74" WrapWidth="300" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_OPSCREEN_CONFIRM" />
+			<Label ID="OptText46" Anchor="C,T"  Offset="0,74" WrapWidth="300" Font="TwCenMT22" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="TXT_KEY_OPSCREEN_CONFIRM" />
 
 			<Stack Anchor="C,B" Offset="0,80" Padding="24" StackGrowth="Bottom" ID="ButtonStack">
 			  <!-- Yes Button -->
 			  <GridButton ID="ConfirmResetAllHotkeysYes" Style="SmallButton" Size="250,36" Anchor="C,T" Hidden="0">
-			    <Label ID="LekmodOptText47" Anchor="C,C" Offset="0,0" String="TXT_KEY_YES_BUTTON" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
+			    <Label ID="OptText47" Anchor="C,C" Offset="0,0" String="TXT_KEY_YES_BUTTON" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
 			  </GridButton>
 			  <!-- No Button -->
 			  <GridButton ID="ConfirmResetAllHotkeysNo" Style="SmallButton" Size="250,36" Anchor="C,T" Hidden="0">
-			    <Label ID="LekmodOptText48" Anchor="C,C" Offset="0,0" String="TXT_KEY_NO_BUTTON" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
+			    <Label ID="OptText48" Anchor="C,C" Offset="0,0" String="TXT_KEY_NO_BUTTON" ColorSet="Beige_Black" Font="TwCenMT22" FontStyle="Shadow" />
 			  </GridButton>
 			</Stack>
 		</Grid>
@@ -622,12 +622,12 @@
                 <Button Offset="210,72" Anchor="R,C" TextAnchorSide="Right" Font="TwCenMT22" Size="100,36" ConsumeMouse="1" ID="HotkeyEditClearButton">
 					<HideOnMouseOver>
 						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
-							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_LEKMOD_HOTKEY_CLEAR" />
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="Shadow" String="TXT_KEY_HOTKEY_CLEAR" />
 						</Stack>
 					</HideOnMouseOver>
                     <ShowOnMouseOver>
 						<Stack Anchor="R,C" Size="100,36" Offset="0,0" StackGrowth="Left" >
-							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="SoftShadow" String="TXT_KEY_LEKMOD_HOTKEY_CLEAR" />
+							<Label Anchor="R,C" Font="TwCenMT22" FontStyle="SoftShadow" String="TXT_KEY_HOTKEY_CLEAR" />
 						</Stack>
                     </ShowOnMouseOver>
                 </Button>
@@ -640,7 +640,7 @@
 			<Button ID="HotkeyEditButton" Anchor="L,C" Size="154,24" ConsumeMouse="1">
 				<Label ID="HotkeyEditFrontLabel" Size="150,18" Anchor="C,C" Font="TwCenMT16" />
 				<!-- LEKMOD: small red bar = another action uses the same key (its tooltip lists them) -->
-				<Box ID="LekmodConflictMark" Anchor="R,C" Offset="4,0" Size="4,14" Color="220,60,60,255" Hidden="1" />
+				<Box ID="ConflictMark" Anchor="R,C" Offset="4,0" Size="4,14" Color="220,60,60,255" Hidden="1" />
 			</Button>
 			<Image ID="HotkeyDescriptionIcon" Offset="153,0" Anchor="L,C" Size="45,45" />
 			<Image ID="HotkeyDescriptionIcon32" Offset="160,0" Anchor="L,C" Size="32,32" Hidden="1" />
@@ -661,7 +661,7 @@
 			<Image Offset="0,42" Anchor="C,T" Texture="bar300x2.dds" Size="300.1"/>
 		</Container>
 	</Instance>
-	<Instance Name="LekmodHotkeyCatEntry" >
+	<Instance Name="HotkeyCatEntry" >
 		<Button ID="Button" Anchor="L,T" Size="200,30" >
 			<!-- LEKMOD (user, 2026-12-18): the main menu's hover (its pulsing teal frame); the selected category keeps it -->
 			<ShowOnMouseOver>
@@ -679,9 +679,9 @@
 		</Button>
 	</Instance>
 	<!-- LEKMOD (user, 2026-12-18): faint header above a category's rarely used rows (only with "Show all") -->
-	<Instance Name="LekmodHotkeyObscureHeader" >
+	<Instance Name="HotkeyObscureHeader" >
 		<Container ID="Root" Anchor="L,T" Size="600,30" >
-			<Label Anchor="L,C" Offset="0,2" Font="TwCenMT16" String="TXT_KEY_LEKMOD_HOTKEY_RARELY_USED" Color0="255,255,200,110" />
+			<Label Anchor="L,C" Offset="0,2" Font="TwCenMT16" String="TXT_KEY_HOTKEY_RARELY_USED" Color0="255,255,200,110" />
 			<Box Anchor="L,C" Offset="100,2" Size="440,1" Color="255,255,200,45" />
 		</Container>
 	</Instance>

@@ -1114,7 +1114,7 @@ public:
 	int getCost() const;
 	int getCostIncreasePerImprovement() const;
 	int getTechPrereq() const;
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	int getPrereqBuildingClass() const;
 #endif
 	int getImprovement() const;
@@ -1140,12 +1140,12 @@ public:
 
 	bool IsWater() const;
 	bool IsCanBeEmbarked() const;
-#ifdef LEKMOD_BUILD_ALWAYS_VISIBLE
-	bool IsLekmodAlwaysVisible() const { return m_bLekmodAlwaysVisible; }
+#ifdef BUILD_ALWAYS_VISIBLE
+	bool IsAlwaysVisible() const { return m_bAlwaysVisible; }
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	int GetLekmodSpreadCost() const { return m_iLekmodSpreadCost; }
-	bool IsLekmodClaimAdjacent() const { return m_bLekmodClaimAdjacent; }
+#ifdef SPREAD_ABILITIES
+	int GetSpreadCost() const { return m_iSpreadCost; }
+	bool IsClaimAdjacent() const { return m_bClaimAdjacent; }
 #endif
 
 	// Arrays
@@ -1167,7 +1167,7 @@ protected:
 	int m_iCost;
 	int m_iCostIncreasePerImprovement;
 	int m_iTechPrereq;
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	int m_iPrereqBuildingClass;
 #endif
 	int m_iImprovement;
@@ -1177,12 +1177,12 @@ protected:
 
 	bool m_bKill;
 	bool m_bRepair;
-#ifdef LEKMOD_BUILD_ALWAYS_VISIBLE
-	bool m_bLekmodAlwaysVisible;
+#ifdef BUILD_ALWAYS_VISIBLE
+	bool m_bAlwaysVisible;
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	int m_iLekmodSpreadCost;
-	bool m_bLekmodClaimAdjacent;
+#ifdef SPREAD_ABILITIES
+	int m_iSpreadCost;
+	bool m_bClaimAdjacent;
 #endif
 	bool m_bRemoveRoute;
 #if defined(LEKMOD_WATER_WALK_IMPROVEMENT_RULES)
@@ -1286,9 +1286,9 @@ public:
 	bool isFaithEraTurn() const;
 	bool isFoodEraScale() const;
 	bool isFaithZeroOnly() const;
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 	bool isLekmodTrade() const;
-	bool isLekmodAncientTech() const;
+	bool isAncientTech() const;
 	const char* GetChooseDescriptionKey() const;
 #endif
 #endif
@@ -1352,9 +1352,9 @@ protected:
 	bool m_bFaithEraTurn;
 	bool m_bFoodEraScale;
 	bool m_bFaithZeroOnly;
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 	bool m_bLekmodTrade;
-	bool m_bLekmodAncientTech;
+	bool m_bAncientTech;
 	CvString m_strChooseDescriptionKey;
 #endif
 #endif
@@ -1489,7 +1489,7 @@ public:
 	int getHappiness() const;
 	int getWonderProductionMod() const;
 	EraTypes getWonderProductionModObsoleteEra() const;
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 	int getImprovementBuildTimeChange() const;
 	bool isImprovementIgnoresFreshWater() const;
 	TechTypes getFoundCityTech() const;
@@ -1586,7 +1586,7 @@ protected:
 	int m_iAIObjective;
 	int m_iHappiness;
 	int m_iWonderProductionMod;
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 	int m_iImprovementBuildTimeChange;
 	bool m_bImprovementIgnoresFreshWater;
 	TechTypes m_eFoundCityTech;
@@ -1717,8 +1717,8 @@ public:
 	int getMountainYieldChange(int i) const;
 #endif
 	int get3DAudioScriptFootstepIndex(int i) const;
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
-	struct LekmodYieldRule
+#ifdef NATURAL_WONDER_EFFECTS
+	struct YieldRule
 	{
 		int iBuildingClass;
 		int iImprovement;
@@ -1729,8 +1729,8 @@ public:
 	int getFirstFinderGoldPerEra() const;
 	int getHolyCityYieldChange(int i) const;
 	int getAdjacentCityYieldModifier(int i) const;
-	const std::vector<LekmodYieldRule>& getBuildingClassYieldRules() const;
-	const std::vector<LekmodYieldRule>& getAdjacentPlotYieldRules() const;
+	const std::vector<YieldRule>& getBuildingClassYieldRules() const;
+	const std::vector<YieldRule>& getAdjacentPlotYieldRules() const;
 	bool hasAdjacentPlotYieldRules() const;
 #endif
 
@@ -1797,12 +1797,12 @@ protected:
 #endif
 	int* m_pi3DAudioScriptFootstepIndex;
 	bool* m_pbTerrain;
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 	int m_iFirstFinderGoldPerEra;
 	int* m_piHolyCityYieldChange;
 	int* m_piAdjacentCityYieldModifier;
-	std::vector<LekmodYieldRule> m_aBuildingClassYieldRules;
-	std::vector<LekmodYieldRule> m_aAdjacentPlotYieldRules;
+	std::vector<YieldRule> m_aBuildingClassYieldRules;
+	std::vector<YieldRule> m_aAdjacentPlotYieldRules;
 #endif
 
 private:
@@ -2369,7 +2369,7 @@ public:
 	int getTradeRouteProductionBonusTimes100() const;
 	int getLeaguePercent() const;
 	int getWarmongerPercent() const;
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	// City-state bonuses per era (totals for friend / ally status)
 	int getCityStateFriendCapitalFoodTimes100() const;
 	int getCityStateFriendCityFoodTimes100() const;
@@ -2435,7 +2435,7 @@ protected:
 	int m_iTradeRouteProductionBonusTimes100;
 	int m_iLeaguePercent;
 	int m_iWarmongerPercent;
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	int m_iCityStateFriendCapitalFoodTimes100;
 	int m_iCityStateFriendCityFoodTimes100;
 	int m_iCityStateAllyCapitalFoodTimes100;

@@ -610,7 +610,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			}
 		}
 	}
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 	else if (!IsCombatUnit() && getDomainType() == DOMAIN_LAND)
 	{
 		// land civilians: promotions the traits give to land military units, if flagged for civilians (Inca: Altitude Training)
@@ -618,13 +618,13 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 		for (int iCivPromo = 0; iCivPromo < GC.getNumPromotionInfos(); iCivPromo++)
 		{
 			const PromotionTypes eCivPromo = (PromotionTypes)iCivPromo;
-			if (eMelee != NO_UNITCOMBAT && IsLekmodCivilianFor(eCivPromo) && kPlayer.GetPlayerTraits()->HasFreePromotionUnitCombat(eCivPromo, eMelee))
+			if (eMelee != NO_UNITCOMBAT && IsCivilianFor(eCivPromo) && kPlayer.GetPlayerTraits()->HasFreePromotionUnitCombat(eCivPromo, eMelee))
 				setHasPromotion(eCivPromo, true);
 		}
 	}
 #endif
 
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// Beliefs.NewUnitPromotion: new units get it while the capital has the belief; units keep it afterwards
 	{
 		CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
@@ -634,7 +634,7 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 			if (pkBelief == NULL || pkBelief->GetNewUnitPromotion() == -1)
 				continue;
 			bool bEligible = pkBelief->IsNewUnitPromotionAllLand() ? (getDomainType() == DOMAIN_LAND) : IsCombatUnit();
-			if (bEligible && kPlayer.LekmodCapitalHasBelief((BeliefTypes)iBelief))
+			if (bEligible && kPlayer.CapitalHasBelief((BeliefTypes)iBelief))
 				setHasPromotion((PromotionTypes)pkBelief->GetNewUnitPromotion(), true);
 		}
 	}
@@ -705,8 +705,8 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	}
 
 	// Strip off Ocean Impassable promotion because of trait?
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	if(kPlayer.GetPlayerTraits()->IsEmbarkedAllWater() || kPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_OCEAN_WITHOUT_ASTRONOMY) > 0)
+#ifdef CIV_TRAIT_FLAGS
+	if(kPlayer.GetPlayerTraits()->IsEmbarkedAllWater() || kPlayer.GetPlayerTraits()->GetTraitInt(LTI_OCEAN_WITHOUT_ASTRONOMY) > 0)
 #else
 	if(kPlayer.GetPlayerTraits()->IsEmbarkedAllWater())
 #endif
@@ -804,8 +804,8 @@ void CvUnit::initWithNameOffset(int iID, UnitTypes eUnit, int iNameOffset, UnitA
 	}
 	if (getUnitInfo().GetOneShotTourism() > 0)
 	{
-#ifdef LEKMOD_POLICY_REWORK
-		SetTourismBlastStrength(kPlayer.GetCulture()->GetTourismBlastStrength(getUnitInfo().GetOneShotTourism()) * (100 + kPlayer.GetLekmodMusicianBlastModifier()) / 100);
+#ifdef POLICY_REWORK
+		SetTourismBlastStrength(kPlayer.GetCulture()->GetTourismBlastStrength(getUnitInfo().GetOneShotTourism()) * (100 + kPlayer.GetMusicianBlastModifier()) / 100);
 #else
 		SetTourismBlastStrength(kPlayer.GetCulture()->GetTourismBlastStrength(getUnitInfo().GetOneShotTourism()));
 #endif
@@ -1185,7 +1185,7 @@ void CvUnit::reset(int iID, UnitTypes eUnit, PlayerTypes eOwner, bool bConstruct
 	m_iHealWhileEmbarkedCount = 0;
 	m_iExtraAttackVsFullHPCount = 0;
 	m_bExtraAttackVsFullHPUsed = false;
-	m_bLekmodAirportRebased = false;
+	m_bAirportRebased = false;
 	m_iMovesNearGeneralChange = 0;
 	m_iCanCrossMountainsCount = 0;
 	m_iCarpetBombingCount = 0;
@@ -1683,20 +1683,20 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 		}
 	}
 
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// killed by an enemy (not deleted, gifted or upgraded): Carroccios nearby heal the units next to them; only on the first kill call
 	if (ePlayer != NO_PLAYER && ePlayer != getOwner() && !m_bDeathDelay)
 	{
-		LekmodDoDeathHeal();
+		DoDeathHeal();
 	}
 #endif
 #ifdef ENHANCED_GRAPHS
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Thoughts and Prayers: Culture when another player kills one of your military units (not upgrades or disbanding)
-	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != getOwner() && GET_PLAYER(getOwner()).GetLekmodUnitDeathCulturePercent() != 0)
+	if (getUnitCombatType() != NO_UNITCOMBAT && ePlayer != NO_PLAYER && ePlayer != getOwner() && GET_PLAYER(getOwner()).GetUnitDeathCulturePercent() != 0)
 	{
 		const int iStrength = std::max(getUnitInfo().GetCombat(), getUnitInfo().GetRangedCombat());
-		const int iCulture = iStrength * GET_PLAYER(getOwner()).GetLekmodUnitDeathCulturePercent() / 100;
+		const int iCulture = iStrength * GET_PLAYER(getOwner()).GetUnitDeathCulturePercent() / 100;
 		if (iCulture > 0)
 			GET_PLAYER(getOwner()).changeJONSCulture(iCulture);
 	}
@@ -1896,11 +1896,11 @@ void CvUnit::kill(bool bDelay, PlayerTypes ePlayer /*= NO_PLAYER*/)
 	{
 		GET_PLAYER(getOwner()).ChangeUnhappinessFromUnits(-getUnitInfo().GetUnhappiness());
 	}
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// Carroccio: losing it (death, deletion, gift) costs Happiness for good; units unhappiness is in hundredths
-	if (getUnitInfo().GetLekmodDeathUnhappiness() != 0)
+	if (getUnitInfo().GetDeathUnhappiness() != 0)
 	{
-		GET_PLAYER(getOwner()).ChangeUnhappinessFromUnits(getUnitInfo().GetLekmodDeathUnhappiness() * 100);
+		GET_PLAYER(getOwner()).ChangeUnhappinessFromUnits(getUnitInfo().GetDeathUnhappiness() * 100);
 	}
 #endif
 
@@ -3171,8 +3171,8 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 		if(!(bMoveFlags & MOVEFLAG_ATTACK) && !(bMoveFlags & MOVEFLAG_DECLARE_WAR))
 #endif
 		{
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-			if(plot.isCity() && plot.getPlotCity()->getOwner() != getOwner() && !GC.getGame().LekmodMayStandInCity(getOwner(), plot.getPlotCity()))
+#ifdef SPECIAL_CITY_STATES
+			if(plot.isCity() && plot.getPlotCity()->getOwner() != getOwner() && !GC.getGame().MayStandInCity(getOwner(), plot.getPlotCity()))
 #else
 			if(plot.isCity() && plot.getPlotCity()->getOwner() != getOwner())
 #endif
@@ -3212,9 +3212,9 @@ bool CvUnit::canMoveInto(const CvPlot& plot, byte bMoveFlags) const
 		{
 			return false;
 		}
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 		// No attacks out of a canal tile (also when pillaged)
-		if (this->plot() != NULL && this->plot()->IsLekmodCanalTile())
+		if (this->plot() != NULL && this->plot()->IsCanalTile())
 		{
 			return false;
 		}
@@ -3619,9 +3619,9 @@ bool CvUnit::canMoveOrAttackIntoAttackOnly(const CvPlot& plot, byte bMoveFlags) 
 		{
 			return false;
 		}
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 		// No attacks out of a canal tile (also when pillaged)
-		if (this->plot() != NULL && this->plot()->IsLekmodCanalTile())
+		if (this->plot() != NULL && this->plot()->IsCanalTile())
 		{
 			return false;
 		}
@@ -3897,7 +3897,7 @@ bool CvUnit::IsAngerFreeUnit() const
 int CvUnit::getWoundedRatio(int iAssumeExtraDamage) const
 {
 	int woundedMultiplier = /*33*/ GC.getWOUNDED_DAMAGE_MULTIPLIER();
-	woundedMultiplier += GetLekmodWoundedDamageMod();
+	woundedMultiplier += GetWoundedDamageMod();
 	int iWoundedRatio = GC.getMAX_HIT_POINTS() - ((getDamage() + iAssumeExtraDamage) * woundedMultiplier / 100);
 	if (getDomainType() == DOMAIN_AIR)
 	{
@@ -3923,7 +3923,7 @@ int CvUnit::getCombatDamage(int iStrength, int iOpponentStrength, int iCurrentDa
 	else
 	{
 		// Mod (Policies, etc.)
-		iWoundedDamageMultiplier += GetLekmodWoundedDamageMod();
+		iWoundedDamageMultiplier += GetWoundedDamageMod();
 
 		iDamageRatio = GC.getMAX_HIT_POINTS() - (iCurrentDamage * iWoundedDamageMultiplier / 100);
 	}
@@ -4178,9 +4178,9 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 
 	if(bShouldDeductCost)
 		changeMoves(-iMoveCost);
-#ifdef LEKMOD_SWIFT_TRANSPORT_CARRY
+#ifdef SWIFT_TRANSPORT_CARRY
 	// Swift Transport: the owner's embarked land units on the ship's tile come along (user, 2026-10-21)
-	std::vector<CvUnit*> apLekmodCarried;
+	std::vector<CvUnit*> apCarried;
 	if (pOldPlot != NULL && getDomainType() == DOMAIN_SEA && IsEmbarkedUnitReceivesMovement() && targetPlot.isWater() && !targetPlot.isCity())
 	{
 		IDInfo* pLekmodNode = pOldPlot->headUnitNode();
@@ -4189,24 +4189,24 @@ void CvUnit::move(CvPlot& targetPlot, bool bShow)
 			CvUnit* pLoopUnit = ::getUnit(*pLekmodNode);
 			pLekmodNode = pOldPlot->nextUnitNode(pLekmodNode);
 			if (pLoopUnit != NULL && pLoopUnit != this && pLoopUnit->getOwner() == getOwner() && pLoopUnit->isEmbarked() && pLoopUnit->getDomainType() == DOMAIN_LAND && !pLoopUnit->isDelayedDeath()
-#ifdef LEKMOD_SPECS_2026_10_27
+#ifdef SPECS_2026_10_27
 				&& pLoopUnit->getMoves() > 0 // carried units pay their own way (user, 2026-10-27): without moves left they stay behind
 #endif
 				)
-				apLekmodCarried.push_back(pLoopUnit);
+				apCarried.push_back(pLoopUnit);
 		}
 	}
 #endif
 	setXY(targetPlot.getX(), targetPlot.getY(), true, true, bShow && targetPlot.isVisibleToWatchingHuman(), bShow);
-#ifdef LEKMOD_SWIFT_TRANSPORT_CARRY
-	for (uint iCarried = 0; iCarried < apLekmodCarried.size(); iCarried++)
+#ifdef SWIFT_TRANSPORT_CARRY
+	for (uint iCarried = 0; iCarried < apCarried.size(); iCarried++)
 	{
-		CvUnit* pCarried = apLekmodCarried[iCarried];
+		CvUnit* pCarried = apCarried[iCarried];
 		// only units that are still there and may stand on the new tile (stacking, ocean before Astronomy, enemies)
 		if (pCarried->plot() == pOldPlot && pCarried->canMoveInto(targetPlot, CvUnit::MOVEFLAG_DESTINATION))
 		{
 			pCarried->setXY(targetPlot.getX(), targetPlot.getY(), true, true, bShow && targetPlot.isVisibleToWatchingHuman(), bShow);
-#ifdef LEKMOD_SPECS_2026_10_27
+#ifdef SPECS_2026_10_27
 			// the same Movement the ship spent on this step
 			pCarried->changeMoves(-std::min(iMoveCost, pCarried->getMoves()));
 #endif
@@ -4457,7 +4457,7 @@ bool CvUnit::CanAutomate(AutomateTypes eAutomate, bool bTestVisibility) const
 		{
 			return false;
 		}
-#ifdef LEKMOD_NO_HUMAN_AUTO_EXPLORE
+#ifdef NO_HUMAN_AUTO_EXPLORE
 		if(isHuman())
 		{
 			return false;
@@ -4646,7 +4646,7 @@ bool CvUnit::canGift(bool bTestVisible, bool bTestTransport) const
 		UnitClassTypes eScoutClass = (UnitClassTypes) GC.getInfoTypeForString("UNITCLASS_SCOUT", true);
 		if (eScoutClass != NO_UNITCLASS && eScoutClass == getUnitClassType())
 			return false;
-#ifdef LEKMOD_SKIFF
+#ifdef SKIFF
 		// No Skiffs (naval scouts; the class includes their unique replacements)
 		UnitClassTypes eSkiffClass = (UnitClassTypes) GC.getInfoTypeForString("UNITCLASS_SKIFF", true);
 		if (eSkiffClass != NO_UNITCLASS && eSkiffClass == getUnitClassType())
@@ -4803,7 +4803,7 @@ bool CvUnit::CanDistanceGift(PlayerTypes eToPlayer) const
 		UnitClassTypes eScoutClass = (UnitClassTypes) GC.getInfoTypeForString("UNITCLASS_SCOUT", true);
 		if (eScoutClass != NO_UNITCLASS && eScoutClass == getUnitClassType())
 			return false;
-#ifdef LEKMOD_SKIFF
+#ifdef SKIFF
 		// No Skiffs (naval scouts; the class includes their unique replacements)
 		UnitClassTypes eSkiffClass = (UnitClassTypes) GC.getInfoTypeForString("UNITCLASS_SKIFF", true);
 		if (eSkiffClass != NO_UNITCLASS && eSkiffClass == getUnitClassType())
@@ -5528,7 +5528,7 @@ void CvUnit::setHasSubmergedOrSurfacedThisTurn(bool bValue)
 bool CvUnit::canRetrain(const CvPlot* pPlot, bool bTestVisible) const
 {
 	VALIDATE_OBJECT
-#if defined(LEKMOD_NO_RETRAIN)
+#if defined(NO_RETRAIN)
 	return false;
 #endif
 	if(bTestVisible)
@@ -6574,10 +6574,10 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 			if(pReligion)
 			{
 				iReligionMod = pReligion->m_Beliefs.GetFriendlyHealChange();
-				std::vector<BeliefTypes> aeLekmodExtra;
-				pClosestCity->GetCityReligions()->LekmodGetExtraPantheons(aeLekmodExtra);
-				for (uint iLX = 0; iLX < aeLekmodExtra.size(); iLX++)
-					iReligionMod += GC.GetGameBeliefs()->GetEntry(aeLekmodExtra[iLX])->GetFriendlyHealChange();
+				std::vector<BeliefTypes> aeExtra;
+				pClosestCity->GetCityReligions()->GetExtraPantheons(aeExtra);
+				for (uint iLX = 0; iLX < aeExtra.size(); iLX++)
+					iReligionMod += GC.GetGameBeliefs()->GetEntry(aeExtra[iLX])->GetFriendlyHealChange();
 				iExtraFriendlyHeal += iReligionMod;
 			}
 		}
@@ -6670,7 +6670,7 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 		}
 	}
 
-#ifdef LEKMOD_TERRITORY_HEAL
+#ifdef TERRITORY_HEAL
 	// Buildings that heal units on all of their city's tiles (Field Hospital), non-air units only
 	if (getDomainType() != DOMAIN_AIR)
 	{
@@ -6712,11 +6712,11 @@ int CvUnit::healRate(const CvPlot* pPlot) const
 	CvAssertMsg(iBaseHeal >= 0, "Base healing rate not expected to be negative!");
 
 	int iTotalHeal = iBaseHeal + iExtraHeal;
-#ifdef LEKMOD_SPREAD_ABILITIES
+#ifdef SPREAD_ABILITIES
 	// Blessed by the Dalai Lama: % more healing
-	const int iLekmodHealMod = GetLekmodHealRateMod();
-	if (iLekmodHealMod != 0)
-		iTotalHeal = iTotalHeal * (100 + iLekmodHealMod) / 100;
+	const int iHealMod = GetHealRateMod();
+	if (iHealMod != 0)
+		iTotalHeal = iTotalHeal * (100 + iHealMod) / 100;
 #endif
 
 	return iTotalHeal;
@@ -8119,9 +8119,9 @@ void CvUnit::SetHomeCity(int iNewCity)
 
 #endif
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_FAST_HAND_NUKE_REBASE
+#ifdef FAST_HAND_NUKE_REBASE
 // Fast hand: true during the second half of the turn timer (same test as paradrop / intercept, CAN_PARADROP_HALF_TIMER)
-static bool LekmodIsFastHandSecondHalf()
+static bool IsFastHandSecondHalf()
 {
 	CvGame& kGame = GC.getGame();
 	if (kGame.isOption(GAMEOPTION_END_TURN_TIMER_ENABLED) && (kGame.isOption("GAMEOPTION_FAST_HAND")) && kGame.getElapsedGameTurns() > 0 &&
@@ -8157,11 +8157,11 @@ bool CvUnit::canRebase(const CvPlot* /*pPlot*/) const
 		return false;
 	}
 
-#ifdef LEKMOD_FAST_HAND_NUKE_REBASE
+#ifdef FAST_HAND_NUKE_REBASE
 	// Nuclear units may not rebase in the second half of the turn timer (fast hand)
-	if (GetNukeDamageLevel() != -1 && LekmodIsFastHandSecondHalf()
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-		&& LekmodPatchLevel() >= 3 // a patch 3 rule
+	if (GetNukeDamageLevel() != -1 && IsFastHandSecondHalf()
+#ifdef PATCH_LEVEL_SWITCH
+		&& PatchLevel() >= 3 // a patch 3 rule
 #endif
 		)
 	{
@@ -8181,9 +8181,9 @@ bool CvUnit::canRebase(const CvPlot* /*pPlot*/) const
 		return false;
 	}
 
-#ifdef LEKMOD_AIRPORT_REBASE
+#ifdef AIRPORT_REBASE
 	// After an Airport-to-Airport rebase the plane may still act, but not rebase again this turn
-	if (IsLekmodAirportRebased())
+	if (IsAirportRebased())
 	{
 		return false;
 	}
@@ -8342,12 +8342,12 @@ bool CvUnit::rebase(int iX, int iY)
 	if(pTargetPlot == NULL)
 		return false;
 
-#ifdef LEKMOD_AIRPORT_REBASE
+#ifdef AIRPORT_REBASE
 	// Airport to Airport: the plane keeps its moves and can still act this turn (one such rebase per turn)
 	CvCity* pFromCity = oldPlot->getPlotCity();
 	CvCity* pToCity = pTargetPlot->getPlotCity();
-	if (pFromCity != NULL && pToCity != NULL && pFromCity->GetLekmodBuildingStat(6, true) > 0 && pToCity->GetLekmodBuildingStat(6, true) > 0)
-		SetLekmodAirportRebased(true);
+	if (pFromCity != NULL && pToCity != NULL && pFromCity->GetBuildingStat(6, true) > 0 && pToCity->GetBuildingStat(6, true) > 0)
+		SetAirportRebased(true);
 	else
 		finishMoves();
 #else
@@ -8979,8 +8979,8 @@ bool CvUnit::DoFoundReligion()
 					CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_FOUND_RELIGION");
 					pNotifications->Add(NOTIFICATION_FOUND_RELIGION, strBuffer, strSummary, pkPlot->getX(), pkPlot->getY(), -1, pkCity->GetID());
 				}
-#if defined(LEKMOD_POLICY_FREEZE_LATE_GRACE) && defined(LEKMOD_SAME_TURN_BELIEFS)
-				kOwner.LekmodTestLatePickGrace(true);
+#if defined(POLICY_FREEZE_LATE_GRACE) && defined(SAME_TURN_BELIEFS)
+				kOwner.TestLatePickGrace(true);
 #endif
 				kOwner.GetReligions()->SetFoundingReligion(true);
 #ifdef AUI_DLLNETMESSAGEHANDLER_FIX_RESPAWN_PROPHET_IF_BEATEN_TO_LAST_RELIGION
@@ -9143,8 +9143,8 @@ bool CvUnit::DoEnhanceReligion()
 					CvString strSummary = GetLocalizedText("TXT_KEY_NOTIFICATION_SUMMARY_ENHANCE_RELIGION");
 					pNotifications->Add(NOTIFICATION_ENHANCE_RELIGION, strBuffer, strSummary, pkPlot->getX(), pkPlot->getY(), -1, pkCity->GetID());
 				}
-#if defined(LEKMOD_POLICY_FREEZE_LATE_GRACE) && defined(LEKMOD_SAME_TURN_BELIEFS)
-				kOwner.LekmodTestLatePickGrace(true);
+#if defined(POLICY_FREEZE_LATE_GRACE) && defined(SAME_TURN_BELIEFS)
+				kOwner.TestLatePickGrace(true);
 #endif
 #ifdef AUI_RELIGION_FIX_SIMULTANEOUS_ENHANCE_OR_FOUND_CAUSING_MULTIPLE
 				kOwner.GetReligions()->SetFoundingReligion(true);
@@ -9210,9 +9210,9 @@ bool CvUnit::CanSpreadReligion(const CvPlot* pPlot) const
 	if(pCity == NULL)
 	{
 		pCity = pPlot->GetAdjacentCity();
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 		if(pCity == NULL)
-			pCity = LekmodGetJustWarSpreadCity(pPlot);
+			pCity = GetJustWarSpreadCity(pPlot);
 #endif
 		if(pCity == NULL)
 		{
@@ -9280,11 +9280,11 @@ bool CvUnit::DoSpreadReligion()
             int iFollowersBefore = pCity->GetCityReligions()->GetNumFollowers(eReligion);
             ReligionTypes eMajorityBefore = pCity->GetCityReligions()->GetReligiousMajority();
             #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
+#ifdef SPREAD_ABILITIES
 			const ReligionTypes eLekmodMajorityBefore = pCity->GetCityReligions()->GetReligiousMajority();
 #endif
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
-            if(IsGreatPerson() || GetLekmodMissionaryBeliefValue(0) > 0)
+#ifdef JUST_WAR_MISSIONARIES
+            if(IsGreatPerson() || GetMissionaryBeliefValue(0) > 0)
 #else
             if(IsGreatPerson())
 #endif
@@ -9308,12 +9308,12 @@ bool CvUnit::DoSpreadReligion()
 				kPlayer.DoYieldsFromConversion(this, pCity, iDeltaFollowers, bMajorityConversion, getX(), getY(), 0);
             }
             #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
+#ifdef SPREAD_ABILITIES
 			// Dalai Lama: Influence for converting a City-State
-			if (m_pUnitInfo->GetLekmodMinorConvertInfluence() != 0 && GET_PLAYER(pCity->getOwner()).isMinorCiv()
+			if (m_pUnitInfo->GetMinorConvertInfluence() != 0 && GET_PLAYER(pCity->getOwner()).isMinorCiv()
 				&& eLekmodMajorityBefore != eReligion && pCity->GetCityReligions()->GetReligiousMajority() == eReligion)
 			{
-				GET_PLAYER(pCity->getOwner()).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), m_pUnitInfo->GetLekmodMinorConvertInfluence());
+				GET_PLAYER(pCity->getOwner()).GetMinorCivAI()->ChangeFriendshipWithMajor(getOwner(), m_pUnitInfo->GetMinorConvertInfluence());
 			}
 #endif
 			GetReligionData()->SetSpreadsLeft(GetReligionData()->GetSpreadsLeft() - 1);
@@ -9541,9 +9541,9 @@ CvCity *CvUnit::GetSpreadReligionTargetCity() const
 		if(pCity == NULL)
 		{
 			pCity = pPlot->GetAdjacentCity();
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 			if(pCity == NULL)
-				pCity = LekmodGetJustWarSpreadCity(pPlot);
+				pCity = GetJustWarSpreadCity(pPlot);
 #endif
 			if(pCity == NULL)
 			{
@@ -9553,12 +9553,12 @@ CvCity *CvUnit::GetSpreadReligionTargetCity() const
 	}
 	return pCity;
 }
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 //	--------------------------------------------------------------------------------
 /// Just War missionaries also reach a city 2 tiles away (the first one found, in a fixed order); NULL for other units
-CvCity* CvUnit::LekmodGetJustWarSpreadCity(const CvPlot* pPlot) const
+CvCity* CvUnit::GetJustWarSpreadCity(const CvPlot* pPlot) const
 {
-	if (pPlot == NULL || GetLekmodMissionaryBeliefValue(0) <= 0)
+	if (pPlot == NULL || GetMissionaryBeliefValue(0) <= 0)
 		return NULL;
 	for (int iDX = -2; iDX <= 2; iDX++)
 	{
@@ -9574,9 +9574,9 @@ CvCity* CvUnit::LekmodGetJustWarSpreadCity(const CvPlot* pPlot) const
 #endif
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
+#ifdef JUST_WAR_MISSIONARIES
 //	--------------------------------------------------------------------------------
-int CvUnit::GetLekmodMissionaryBeliefValue(int iWhich) const
+int CvUnit::GetMissionaryBeliefValue(int iWhich) const
 {
 	// missionaries only: spreads religion, not a Great Person
 	if (IsGreatPerson() || m_pUnitInfo->GetReligionSpreads() <= 0)
@@ -9674,7 +9674,7 @@ int CvUnit::getDiscoverAmount()
 #ifdef DECREASE_BULB_AMOUNT_OVER_TIME
 			if (GC.getGame().isOption("GAMEOPTION_NO_SCIENTIST_SAVING"))
 			{
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 				// each turn held drops the oldest counted turn; policies slow this down (Command Economy: one turn every three turns)
 				const int iTurnsHeld = std::max(GC.getGame().getGameTurn() - GetScientistBirthTurn() - 1, 0);
 				const int iTurnsLost = iTurnsHeld * (100 + pPlayer->GetLekmodGreatScientistDecayModifier()) / 100;
@@ -10329,8 +10329,8 @@ bool CvUnit::repairFleet()
 		CvUnit *pUnit = pPlot->getUnitByIndex(iUnitLoop);
 		if (pUnit->getOwner() == getOwner() && (pUnit->isEmbarked() || pUnit->getDomainType() == DOMAIN_SEA))
 		{
-#ifdef LEKMOD_REPAIR_FLEET_HP
-			pUnit->changeDamage(-std::min(pUnit->getDamage(), LekmodRepairFleetHP()));
+#ifdef REPAIR_FLEET_HP
+			pUnit->changeDamage(-std::min(pUnit->getDamage(), RepairFleetHP()));
 #else
 			pUnit->changeDamage(-pUnit->getDamage());
 #endif
@@ -10349,8 +10349,8 @@ bool CvUnit::repairFleet()
 				CvUnit *pUnit = pAdjacentPlot->getUnitByIndex(iUnitLoop);
 				if (pUnit->getOwner() == getOwner() && (pUnit->isEmbarked() || pUnit->getDomainType() == DOMAIN_SEA))
 				{
-#ifdef LEKMOD_REPAIR_FLEET_HP
-					pUnit->changeDamage(-std::min(pUnit->getDamage(), LekmodRepairFleetHP()));
+#ifdef REPAIR_FLEET_HP
+					pUnit->changeDamage(-std::min(pUnit->getDamage(), RepairFleetHP()));
 #else
 					pUnit->changeDamage(-pUnit->getDamage());
 #endif
@@ -10905,12 +10905,12 @@ void CvUnit::PerformNeutralCultureBomb(int iRadius)
 
 
 
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 //	--------------------------------------------------------------------------------
 /// Retire (Carroccio): only in the owner's capital
-bool CvUnit::canLekmodRetire(const CvPlot* pPlot, bool bTestVisible) const
+bool CvUnit::canRetire(const CvPlot* pPlot, bool bTestVisible) const
 {
-	if (!m_pUnitInfo->IsLekmodRetireInCapital() || pPlot == NULL)
+	if (!m_pUnitInfo->IsRetireInCapital() || pPlot == NULL)
 		return false;
 	if (bTestVisible)
 		return true;
@@ -10921,10 +10921,10 @@ bool CvUnit::canLekmodRetire(const CvPlot* pPlot, bool bTestVisible) const
 /// Removes the unit without its death unhappiness (kill adds it, so it is taken back first)
 bool CvUnit::lekmodRetire()
 {
-	if (!canLekmodRetire(plot()))
+	if (!canRetire(plot()))
 		return false;
-	if (m_pUnitInfo->GetLekmodDeathUnhappiness() != 0)
-		GET_PLAYER(getOwner()).ChangeUnhappinessFromUnits(-m_pUnitInfo->GetLekmodDeathUnhappiness() * 100);
+	if (m_pUnitInfo->GetDeathUnhappiness() != 0)
+		GET_PLAYER(getOwner()).ChangeUnhappinessFromUnits(-m_pUnitInfo->GetDeathUnhappiness() * 100);
 	kill(true);
 	return true;
 }
@@ -10938,11 +10938,11 @@ bool CvUnit::canGoldenAge(const CvPlot* pPlot, bool bTestVisible) const
 		return false;
 	}
 
-#ifdef LEKMOD_SPREAD_ABILITIES
+#ifdef SPREAD_ABILITIES
 	// Dalai Lama: the golden age costs spreads instead of the unit
-	if (m_pUnitInfo->GetLekmodGoldenAgeSpreadCost() > 0)
+	if (m_pUnitInfo->GetGoldenAgeSpreadCost() > 0)
 	{
-		if (GetReligionData()->GetSpreadsLeft() < m_pUnitInfo->GetLekmodGoldenAgeSpreadCost())
+		if (GetReligionData()->GetSpreadsLeft() < m_pUnitInfo->GetGoldenAgeSpreadCost())
 			return false;
 	}
 	else
@@ -10995,10 +10995,10 @@ bool CvUnit::goldenAge()
 #endif
 	}
 
-#ifdef LEKMOD_SPREAD_ABILITIES
-	if (m_pUnitInfo->GetLekmodGoldenAgeSpreadCost() > 0)
+#ifdef SPREAD_ABILITIES
+	if (m_pUnitInfo->GetGoldenAgeSpreadCost() > 0)
 	{
-		LekmodUseSpreads(m_pUnitInfo->GetLekmodGoldenAgeSpreadCost());
+		UseSpreads(m_pUnitInfo->GetGoldenAgeSpreadCost());
 		return true;
 	}
 #endif
@@ -11096,9 +11096,9 @@ int CvUnit::getGivePoliciesCulture()
 		// Modify based on game speed
 		iValue *= GC.getGame().getGameSpeedInfo().getCulturePercent();
 		iValue /= 100;
-#if defined(LEKMOD_CIV_TRAIT_FLAGS) && defined(LEKMOD_POLICY_REWORK)
+#if defined(CIV_TRAIT_FLAGS) && defined(POLICY_REWORK)
 		// England: the first treatise gives double Culture
-		if (kPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_FIRST_WRITER_DOUBLE) > 0 && !kPlayer.IsLekmodCivFlag(LEKMOD_CIV_FLAG_FIRST_WRITER_USED))
+		if (kPlayer.GetPlayerTraits()->GetTraitInt(LTI_FIRST_WRITER_DOUBLE) > 0 && !kPlayer.IsCivFlag(CIV_FLAG_FIRST_WRITER_USED))
 			iValue *= 2;
 #endif
 	}
@@ -11122,16 +11122,16 @@ bool CvUnit::givePolicies()
 	if (iCultureBonus != 0)
 	{
 		kPlayer.changeJONSCulture(iCultureBonus);
-#if defined(LEKMOD_CIV_TRAIT_FLAGS) && defined(LEKMOD_POLICY_REWORK)
+#if defined(CIV_TRAIT_FLAGS) && defined(POLICY_REWORK)
 		// floating Culture over the writer for its owner; England's first treatise says it was doubled
 		if (getOwner() == GC.getGame().getActivePlayer())
 		{
-			const bool bLekmodDoubled = kPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_FIRST_WRITER_DOUBLE) > 0 && !kPlayer.IsLekmodCivFlag(LEKMOD_CIV_FLAG_FIRST_WRITER_USED);
-			CvString strFloat = GetLocalizedText(bLekmodDoubled ? "TXT_KEY_LEKMOD_TREATISE_FLOAT_DOUBLED" : "TXT_KEY_LEKMOD_TREATISE_FLOAT", iCultureBonus);
+			const bool bDoubled = kPlayer.GetPlayerTraits()->GetTraitInt(LTI_FIRST_WRITER_DOUBLE) > 0 && !kPlayer.IsCivFlag(CIV_FLAG_FIRST_WRITER_USED);
+			CvString strFloat = GetLocalizedText(bDoubled ? "TXT_KEY_TREATISE_FLOAT_DOUBLED" : "TXT_KEY_TREATISE_FLOAT", iCultureBonus);
 			DLLUI->AddPopupText(getX(), getY(), strFloat.c_str(), 0.0f);
 		}
 	if (iCultureBonus != 0)
-		kPlayer.SetLekmodCivFlag(LEKMOD_CIV_FLAG_FIRST_WRITER_USED);
+		kPlayer.SetCivFlag(CIV_FLAG_FIRST_WRITER_USED);
 #endif
 		// Refresh - we might get to pick a policy this turn
 #ifdef UPDATE_CULTURE_NOTIFICATION_DURING_TURN
@@ -11347,11 +11347,11 @@ bool CvUnit::canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible,
 		return false;
 	}
 
-#ifdef LEKMOD_SPREAD_ABILITIES
+#ifdef SPREAD_ABILITIES
 	// Dalai Lama: builds that cost spreads need enough of them, also after spreading
-	if (pkBuildInfo->GetLekmodSpreadCost() > 0)
+	if (pkBuildInfo->GetSpreadCost() > 0)
 	{
-		if (GetReligionData()->GetSpreadsLeft() < pkBuildInfo->GetLekmodSpreadCost())
+		if (GetReligionData()->GetSpreadsLeft() < pkBuildInfo->GetSpreadCost())
 			return false;
 	}
 	else
@@ -11543,11 +11543,11 @@ bool CvUnit::build(BuildTypes eBuild)
 				}
 			}
 
-#ifdef LEKMOD_SPREAD_ABILITIES
-			if (pkBuildInfo->IsLekmodClaimAdjacent())
+#ifdef SPREAD_ABILITIES
+			if (pkBuildInfo->IsClaimAdjacent())
 				PerformCultureBomb(1);
-			if (pkBuildInfo->GetLekmodSpreadCost() > 0)
-				LekmodUseSpreads(pkBuildInfo->GetLekmodSpreadCost());
+			if (pkBuildInfo->GetSpreadCost() > 0)
+				UseSpreads(pkBuildInfo->GetSpreadCost());
 #endif
 			if(pkBuildInfo->isKill())
 			{
@@ -11995,8 +11995,8 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 #endif
 		{
 			eResource = (ResourceTypes) iResourceLoop;
-#ifdef LEKMOD_POLICY_REWORK
-			iNumResourceNeeded = kPlayer.GetLekmodUnitResourceRequirement(eUpgradeUnitType, eResource);
+#ifdef POLICY_REWORK
+			iNumResourceNeeded = kPlayer.GetUnitResourceRequirement(eUpgradeUnitType, eResource);
 #else
 			iNumResourceNeeded = pUpgradeUnitInfo->GetResourceQuantityRequirement(eResource);
 #endif
@@ -12006,8 +12006,8 @@ bool CvUnit::CanUpgradeRightNow(bool bOnlyTestVisible) const
 				// Amount we have lying around
 				iNumOfThisResourceAvailable = kPlayer.getNumResourceAvailable(eResource);
 				// Amount this old unit is using
-#ifdef LEKMOD_POLICY_REWORK
-				iNumOfThisResourceAvailable += kPlayer.GetLekmodUnitResourceRequirement(getUnitType(), eResource);
+#ifdef POLICY_REWORK
+				iNumOfThisResourceAvailable += kPlayer.GetUnitResourceRequirement(getUnitType(), eResource);
 #else
 				iNumOfThisResourceAvailable += m_pUnitInfo->GetResourceQuantityRequirement(eResource);
 #endif
@@ -12521,8 +12521,8 @@ int CvUnit::baseMoves(DomainTypes eIntoDomain /* = NO_DOMAIN */) const
 	{
 		iMoves += pTraits->GetGoldenAgeMoveChange();
 	}
-#ifdef LEKMOD_JUST_WAR_MISSIONARIES
-	iMoves += GetLekmodMissionaryBeliefValue(1);
+#ifdef JUST_WAR_MISSIONARIES
+	iMoves += GetMissionaryBeliefValue(1);
 #endif
 	// Unit Combat Type
 	iMoves += pTraits->GetMovesChangeUnitCombat((UnitCombatTypes)(m_pUnitInfo->GetUnitCombatType()));
@@ -13158,8 +13158,8 @@ int CvUnit::GetUnhappinessCombatPenalty() const
 
 	if (kPlayer.IsEmpireUnhappy())
 	{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		iPenalty = (-1 * kPlayer.GetLekmodPenaltyExcessHappiness()) * GC.getVERY_UNHAPPY_COMBAT_PENALTY_PER_UNHAPPY();
+#ifdef CIV_TRAIT_FLAGS
+		iPenalty = (-1 * kPlayer.GetPenaltyExcessHappiness()) * GC.getVERY_UNHAPPY_COMBAT_PENALTY_PER_UNHAPPY();
 #else
 		iPenalty = (-1 * kPlayer.GetExcessHappiness()) * GC.getVERY_UNHAPPY_COMBAT_PENALTY_PER_UNHAPPY();
 #endif
@@ -13199,7 +13199,7 @@ int CvUnit::GetBaseCombatStrengthConsideringDamage() const
 	int iWoundedDamageMultiplier = /*33*/ GC.getWOUNDED_DAMAGE_MULTIPLIER();
 
 	// Mod (Policies, etc.) - lower means Units are less bothered by damage
-	iWoundedDamageMultiplier += GetLekmodWoundedDamageMod();
+	iWoundedDamageMultiplier += GetWoundedDamageMod();
 #if defined(LEKMOD_COMBAT_PREDICTOR_IMPROVEMENTS)
 	CvCombatInfo kCombatInfo;
 	kCombatInfo.setUnit(BATTLE_UNIT_ATTACKER, const_cast<CvUnit*>(this));
@@ -13234,9 +13234,9 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvUnit* pOtherUnit, const CvPlot
 	CvGameReligions* pReligions = GC.getGame().GetGameReligions();
 	ReligionTypes eFoundedReligion = pReligions->GetFounderBenefitsReligion(kPlayer.GetID());
 
-#ifdef LEKMOD_INFLUENCE_COMBAT_BONUS
+#ifdef INFLUENCE_COMBAT_BONUS
 	if (pOtherUnit != NULL)
-		iModifier += GetLekmodInfluenceCombatModifier(pOtherUnit->getOwner());
+		iModifier += GetInfluenceCombatModifier(pOtherUnit->getOwner());
 #endif
 
 	// If the empire is unhappy, then Units get a combat penalty
@@ -13506,11 +13506,11 @@ int CvUnit::GetMaxAttackStrength(const CvPlot* pFromPlot, const CvPlot* pToPlot,
 
 	int iTempModifier;
 	int iModifier = GetGenericMaxStrengthModifier(pDefender, pToPlot, /*bIgnoreFlanking*/ false);
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	// Promotion modifiers vs a unit combat type that apply only when attacking / only when defending
 	if (pDefender != NULL && pDefender->getUnitCombatType() != NO_UNITCOMBAT)
 	{
-		iTempModifier = GetLekmodUnitCombatAttackDefenseMod(pDefender->getUnitCombatType(), true);
+		iTempModifier = GetUnitCombatAttackDefenseMod(pDefender->getUnitCombatType(), true);
 		iModifier += iTempModifier;
 	}
 #endif
@@ -13780,11 +13780,11 @@ int CvUnit::GetMaxDefenseStrength(const CvPlot* pInPlot, const CvUnit* pAttacker
 
 	int iTempModifier;
 	int iModifier = GetGenericMaxStrengthModifier(pAttacker, pInPlot, /*bIgnoreUnitAdjacency*/ bFromRangedAttack);
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	// Promotion modifiers vs a unit combat type that apply only when attacking / only when defending
 	if (pAttacker != NULL && pAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 	{
-		iTempModifier = GetLekmodUnitCombatAttackDefenseMod(pAttacker->getUnitCombatType(), false);
+		iTempModifier = GetUnitCombatAttackDefenseMod(pAttacker->getUnitCombatType(), false);
 		iModifier += iTempModifier;
 	}
 #endif
@@ -14290,7 +14290,7 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 	if (bAttacking)
 	{
 		iModifier += getAttackModifier();
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 		// Blind Spot: ranged attack on an adjacent target
 		{
 			const CvPlot* pBlindSpotTarget = (pOtherUnit != NULL) ? pOtherUnit->plot() : ((pCity != NULL) ? pCity->plot() : NULL);
@@ -14300,7 +14300,7 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 			}
 		}
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 		// Sitting Ducks: attacking an embarked unit
 		if (pOtherUnit != NULL && pOtherUnit->isEmbarked())
 		{
@@ -14402,10 +14402,10 @@ int CvUnit::GetMaxRangedCombatStrength(const CvUnit* pOtherUnit, const CvCity* p
 #else
 //	--------------------------------------------------------------------------------
 /// What are the generic strength modifiers for this Unit?
-#ifdef LEKMOD_INFLUENCE_COMBAT_BONUS
+#ifdef INFLUENCE_COMBAT_BONUS
 //	--------------------------------------------------------------------------------
 /// +5% combat strength per influence level (Exotic 5% ... Dominant 25%) over the other (major) player; works both ways
-int CvUnit::GetLekmodInfluenceCombatModifier(PlayerTypes eOtherPlayer) const
+int CvUnit::GetInfluenceCombatModifier(PlayerTypes eOtherPlayer) const
 {
 	if (eOtherPlayer == NO_PLAYER || eOtherPlayer == getOwner() || isBarbarian())
 		return 0;
@@ -14460,32 +14460,32 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvCombatInfo& kInfo, CvCombatMod
 		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_GENERIC", iTempModifier);
 	}
 
-#ifdef LEKMOD_INFLUENCE_COMBAT_BONUS
+#ifdef INFLUENCE_COMBAT_BONUS
 	// +5% per level of our cultural influence over the other player
-	iTempModifier = GetLekmodInfluenceCombatModifier(eOtherPlayer);
+	iTempModifier = GetInfluenceCombatModifier(eOtherPlayer);
 	iModifier += iTempModifier;
 	if (kModifierList && iTempModifier)
 	{
-		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_INFLUENCE", iTempModifier);
+		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_INFLUENCE", iTempModifier);
 	}
 #endif
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	// Pariah: the chosen civ fights harder
-	iTempModifier = GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_TARGET_COMBAT, getOwner());
+	iTempModifier = GC.getGame().GetGameLeagues()->SumActive(LRC_TARGET_COMBAT, getOwner());
 	iModifier += iTempModifier;
 	if (kModifierList && iTempModifier)
 	{
-		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_PARIAH", iTempModifier);
+		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_PARIAH", iTempModifier);
 	}
 #endif
 
-#ifdef LEKMOD_FUTURE_TECH_BONUS
+#ifdef FUTURE_TECH_BONUS
 	// Future Tech: +X% combat strength per Future Tech researched
 	iTempModifier = kPlayer.GetFutureTechBonusModifier();
 	iModifier += iTempModifier;
 	if (kModifierList && iTempModifier)
 	{
-		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_FUTURE_TECH", iTempModifier);
+		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_FUTURE_TECH", iTempModifier);
 	}
 #endif
 	
@@ -14537,7 +14537,7 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvCombatInfo& kInfo, CvCombatMod
 	}
 
 	// Reverse Great General nearby
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	CvString strAuraSource;
 	iTempModifier = GetReverseGreatGeneralModifier(&strAuraSource);
 #else
@@ -14548,9 +14548,9 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvCombatInfo& kInfo, CvCombatMod
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 			if (!strAuraSource.empty())
-				GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_FEAR_AURA_SOURCE", iTempModifier, strAuraSource.c_str());
+				GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_FEAR_AURA_SOURCE", iTempModifier, strAuraSource.c_str());
 			else
 #endif
 			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_NEAR_REVERSE_GREAT_GENERAL", iTempModifier);
@@ -14882,30 +14882,30 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvCombatInfo& kInfo, CvCombatMod
 			}
 		}
 	}
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	// Israel: bonus against units with a higher base strength
 	if (pOtherUnit != NULL)
 	{
-		iTempModifier = GetLekmodStrongerEnemyMod(pOtherUnit);
+		iTempModifier = GetStrongerEnemyMod(pOtherUnit);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_STRONGER_ENEMY", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_STRONGER_ENEMY", iTempModifier);
 		}
 	}
 	// Gibborim: bonus when surrounded by enemies
 	{
 		int iNumEnemies = 0;
-		iTempModifier = GetLekmodAdjacentEnemiesMod(&iNumEnemies);
+		iTempModifier = GetAdjacentEnemiesMod(&iNumEnemies);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_ADJACENT_ENEMIES", iTempModifier, iNumEnemies);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_ADJACENT_ENEMIES", iTempModifier, iNumEnemies);
 		}
 	}
 	// Jerusalem: inside the territory of an enemy city that follows your religion
 	{
-		const int iReligiousMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetLekmodTraitInt(LTI_RELIGIOUS_ENEMY_TERRITORY_COMBAT);
+		const int iReligiousMod = GET_PLAYER(getOwner()).GetPlayerTraits()->GetTraitInt(LTI_RELIGIOUS_ENEMY_TERRITORY_COMBAT);
 		const CvPlot* pMyPlot = plot();
 		if (iReligiousMod != 0 && pMyPlot && pMyPlot->getOwner() != NO_PLAYER && GET_TEAM(getTeam()).isAtWar(GET_PLAYER(pMyPlot->getOwner()).getTeam()))
 		{
@@ -14917,64 +14917,64 @@ int CvUnit::GetGenericMaxStrengthModifier(const CvCombatInfo& kInfo, CvCombatMod
 				iModifier += iReligiousMod;
 				if (kModifierList)
 				{
-					GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_RELIGIOUS_TERRITORY", iReligiousMod);
+					GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_RELIGIOUS_TERRITORY", iReligiousMod);
 				}
 			}
 		}
 	}
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	// Carroccio: own units next to it fight better
-	iTempModifier = GetLekmodFriendlyAuraMod();
+	iTempModifier = GetFriendlyAuraMod();
 	iModifier += iTempModifier;
 	if (kModifierList && iTempModifier)
 	{
-		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_CARROCCIO", iTempModifier);
+		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_CARROCCIO", iTempModifier);
 	}
 #endif
 	// Gadrauht: bonus for adjacent melee/gunpowder units attacking a wounded unit
 	if (bIsAttacker && pOtherUnit != NULL)
 	{
-		iTempModifier = GetLekmodAuraVsWoundedMod(pOtherUnit);
+		iTempModifier = GetAuraVsWoundedMod(pOtherUnit);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_AURA_VS_WOUNDED", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_AURA_VS_WOUNDED", iTempModifier);
 		}
 	}
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// New Zealand: bonus against players who broke a Declaration of Friendship with a war
-	if (pOtherUnit != NULL && kPlayer.IsLekmodDoFBetrayer(pOtherUnit->getOwner()))
+	if (pOtherUnit != NULL && kPlayer.IsDoFBetrayer(pOtherUnit->getOwner()))
 	{
-		iTempModifier = kPlayer.GetPlayerTraits()->GetLekmodTraitInt(LTI_DOF_BETRAYAL_COMBAT);
+		iTempModifier = kPlayer.GetPlayerTraits()->GetTraitInt(LTI_DOF_BETRAYAL_COMBAT);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_DOF_BETRAYAL", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_DOF_BETRAYAL", iTempModifier);
 	}
 #endif
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
+#ifdef CIV_PROMOTION_EFFECTS_J
 	// Kris Swordsman (Ambition): bonus attacking a unit at full health
 	if (bIsAttacker)
 	{
-		iTempModifier = GetLekmodAttackFullHPMod(pOtherUnit);
+		iTempModifier = GetAttackFullHPMod(pOtherUnit);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_ATTACK_FULL_HP", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_ATTACK_FULL_HP", iTempModifier);
 	}
 	// Tunisian Privateer: bonus attacking a target on a Coast tile
 	if (bIsAttacker)
 	{
-		iTempModifier = GetLekmodCoastAttackMod(kInfo.getPlot());
+		iTempModifier = GetCoastAttackMod(kInfo.getPlot());
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_COAST_ATTACK", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_COAST_ATTACK", iTempModifier);
 	}
 #endif
 	// Mandekalu Cavalry: bonus far from own cities
-	iTempModifier = GetLekmodFarFromCityMod();
+	iTempModifier = GetFarFromCityMod();
 	iModifier += iTempModifier;
 	if (kModifierList && iTempModifier)
 	{
-		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_LEKMOD_COMBATMOD_FAR_FROM_CITY", iTempModifier);
+		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_FAR_FROM_CITY", iTempModifier);
 	}
 #endif
 	// Both are Known
@@ -15050,7 +15050,7 @@ int CvUnit::GetMaxAttackStrength(const CvCombatInfo& kInfo, CvCombatModifierList
 #endif
 	int iModifier = GetGenericMaxStrengthModifier(kInfo, kModifierList);
 	int iTempModifier = 0;
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 	// Blind Spot: ranged attack on an adjacent target
 	if (kInfo.getAttackIsRanged() && pFromPlot != NULL && pToPlot != NULL && plotDistance(pFromPlot->getX(), pFromPlot->getY(), pToPlot->getX(), pToPlot->getY()) == 1)
 	{
@@ -15058,11 +15058,11 @@ int CvUnit::GetMaxAttackStrength(const CvCombatInfo& kInfo, CvCombatModifierList
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_LEKMOD_ADJACENT_RANGED", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_ADJACENT_RANGED", iTempModifier);
 		}
 	}
 #endif
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 	// Sitting Ducks: attacking an embarked unit
 	if (pDefender != NULL && pDefender->isEmbarked())
 	{
@@ -15070,15 +15070,15 @@ int CvUnit::GetMaxAttackStrength(const CvCombatInfo& kInfo, CvCombatModifierList
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
-			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_LEKMOD_VS_EMBARKED", iTempModifier);
+			GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_COMBATMOD_VS_EMBARKED", iTempModifier);
 		}
 	}
 #endif
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	// Promotion modifiers vs a unit combat type that apply only when attacking / only when defending
 	if (pDefender != NULL && pDefender->getUnitCombatType() != NO_UNITCOMBAT)
 	{
-		iTempModifier = GetLekmodUnitCombatAttackDefenseMod(pDefender->getUnitCombatType(), true);
+		iTempModifier = GetUnitCombatAttackDefenseMod(pDefender->getUnitCombatType(), true);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
@@ -15103,7 +15103,7 @@ int CvUnit::GetMaxAttackStrength(const CvCombatInfo& kInfo, CvCombatModifierList
 		GC.getGame().BuildCombatModHelpText(*kModifierList, "TXT_KEY_ATTACKMOD_KAMIKAZE", iTempModifier);
 	}
 
-#ifdef LEKMOD_CLAUSEWITZ_MELEE_ONLY
+#ifdef CLAUSEWITZ_MELEE_ONLY
 	// Temporary attack bonus (Policies, e.g. Clausewitz's Legacy): melee attacks only (no ranged, bombing or air sweep)
 	if (GET_PLAYER(getOwner()).GetAttackBonusTurns() > 0 && !bRangedAttack && !kInfo.getAttackIsAirSweep())
 #else
@@ -15454,11 +15454,11 @@ int CvUnit::GetMaxDefenseStrength(const CvCombatInfo& kInfo, CvCombatModifierLis
 			iBaseCombat = iBaseRangedCombat;
 		}
 	}
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 	// ranged units defend against ranged attacks with their Ranged Strength, ships too (the base game kept ships on melee Strength)
 	else if (bRangedAttack && iBaseRangedCombat > 0
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-		&& (getDomainType() != DOMAIN_SEA || LekmodPatchLevel() >= 2) // ships: a patch 2 rule
+#ifdef PATCH_LEVEL_SWITCH
+		&& (getDomainType() != DOMAIN_SEA || PatchLevel() >= 2) // ships: a patch 2 rule
 #endif
 		)
 #else
@@ -15473,11 +15473,11 @@ int CvUnit::GetMaxDefenseStrength(const CvCombatInfo& kInfo, CvCombatModifierLis
 	int iTempModifier;
 	int iCombat = iBaseCombat;
 	int iModifier = GetGenericMaxStrengthModifier(kInfo, kModifierList);
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 	// Promotion modifiers vs a unit combat type that apply only when attacking / only when defending
 	if (pAttacker != NULL && pAttacker->getUnitCombatType() != NO_UNITCOMBAT)
 	{
-		iTempModifier = GetLekmodUnitCombatAttackDefenseMod(pAttacker->getUnitCombatType(), false);
+		iTempModifier = GetUnitCombatAttackDefenseMod(pAttacker->getUnitCombatType(), false);
 		iModifier += iTempModifier;
 		if (kModifierList && iTempModifier)
 		{
@@ -15736,8 +15736,8 @@ int CvUnit::GetEmbarkedUnitDefense() const
 	// Embarked defense = 40% of the unit's highest combat strength (melee or ranged)
 	const int iBaseCombat = m_iBaseCombat;
 	iRtnValue = std::max(iBaseCombat, GetBaseRangedCombatStrength()) * 40;
-#ifdef LEKMOD_PATCH_LEVEL_SWITCH
-	if (LekmodPatchLevel() < 2) // a patch 2 rule: before it, the era's fixed value (v35.4)
+#ifdef PATCH_LEVEL_SWITCH
+	if (PatchLevel() < 2) // a patch 2 rule: before it, the era's fixed value (v35.4)
 		iRtnValue = GC.getEraInfo(GET_PLAYER(m_eOwner).GetCurrentEra())->getEmbarkedUnitDefense() * 100;
 #endif
 
@@ -15787,8 +15787,8 @@ int CvUnit::GetBaseRangedCombatStrength(bool bRangedSupportFire) const
 	VALIDATE_OBJECT
 	if (bRangedSupportFire)
 	{
-#ifdef LEKMOD_SUPPORT_FIRE_PERCENT
-		return m_iBaseCombat * LEKMOD_SUPPORT_FIRE_PERCENT / 100;
+#ifdef SUPPORT_FIRE_PERCENT
+		return m_iBaseCombat * SUPPORT_FIRE_PERCENT / 100;
 #else
 		return m_iBaseCombat / 2;
 #endif
@@ -16027,7 +16027,7 @@ int CvUnit::GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bI
 
 	// Note, 0 is valid - means we don't do anything
 	int iWoundedDamageMultiplier = /*33*/ GC.getWOUNDED_DAMAGE_MULTIPLIER();
-	iWoundedDamageMultiplier += GetLekmodWoundedDamageMod();
+	iWoundedDamageMultiplier += GetWoundedDamageMod();
 
 
 	int iAttackerDamageRatio = GC.getMAX_HIT_POINTS() - ((getDamage() - iAssumeExtraDamage) * iWoundedDamageMultiplier / 100);
@@ -16079,9 +16079,9 @@ int CvUnit::GetRangeCombatDamage(const CvUnit* pDefender, CvCity* pCity, bool bI
 	else
 		iAttackerDamage = int(fAttackerDamage);
 
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	{
-		int iFarMod = GetLekmodFarRangedDamageMod(pDefender ? pDefender->plot() : (pCity ? pCity->plot() : NULL));
+		int iFarMod = GetFarRangedDamageMod(pDefender ? pDefender->plot() : (pCity ? pCity->plot() : NULL));
 		if (iFarMod != 0)
 			iAttackerDamage = iAttackerDamage * std::max(0, 100 + iFarMod) / 100;
 	}
@@ -16477,8 +16477,8 @@ bool CvUnit::isWaiting() const
 bool CvUnit::isFortifyable(bool bCanWaitForNextTurn) const
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
-	if (IsLekmodNoFortify())
+#ifdef CIV_PROMOTION_EFFECTS
+	if (IsNoFortify())
 		return false;
 #endif
 	// Can't fortify if you've already used any moves this turn
@@ -17524,8 +17524,8 @@ void CvUnit::ChangeInterceptionCombatModifier(int iValue)
 int CvUnit::GetInterceptionDefenseDamageModifier() const
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_MAX_INTERCEPTION_DAMAGE_REDUCTION
-	return std::max((int)-LEKMOD_MAX_INTERCEPTION_DAMAGE_REDUCTION, (int)m_iInterceptionDefenseDamageModifier);
+#ifdef MAX_INTERCEPTION_DAMAGE_REDUCTION
+	return std::max((int)-MAX_INTERCEPTION_DAMAGE_REDUCTION, (int)m_iInterceptionDefenseDamageModifier);
 #else
 	return m_iInterceptionDefenseDamageModifier;
 #endif
@@ -17765,10 +17765,10 @@ int CvUnit::unitClassDefenseModifier(UnitClassTypes eUnitClass) const
 
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 //	--------------------------------------------------------------------------------
 // Promotions with a naval penalty flag, collected once (game data is fixed after loading)
-static const std::vector<PromotionTypes>& LekmodNavalPenaltyPromotions()
+static const std::vector<PromotionTypes>& NavalPenaltyPromotions()
 {
 	static std::vector<PromotionTypes> s_aPromotions;
 	static bool s_bInit = false;
@@ -17786,8 +17786,8 @@ static const std::vector<PromotionTypes>& LekmodNavalPenaltyPromotions()
 	}
 	return s_aPromotions;
 }
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
-static const std::vector<PromotionTypes>& LekmodCivPromotions()
+#ifdef CIV_PROMOTION_EFFECTS
+static const std::vector<PromotionTypes>& CivPromotions()
 {
 	static std::vector<PromotionTypes> s_aPromotions;
 	static bool s_bInit = false;
@@ -17797,7 +17797,7 @@ static const std::vector<PromotionTypes>& LekmodCivPromotions()
 		for (int iPromotion = 0; iPromotion < GC.getNumPromotionInfos(); iPromotion++)
 		{
 			CvPromotionEntry* pkPromotion = GC.getPromotionInfo((PromotionTypes)iPromotion);
-			if (pkPromotion && pkPromotion->HasLekmodCivEffect())
+			if (pkPromotion && pkPromotion->HasCivEffect())
 				s_aPromotions.push_back((PromotionTypes)iPromotion);
 		}
 	}
@@ -17806,36 +17806,36 @@ static const std::vector<PromotionTypes>& LekmodCivPromotions()
 //	--------------------------------------------------------------------------------
 bool CvUnit::IsLekmodFightWellDamaged() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsLekmodFightWellDamaged())
 			return true;
 	return false;
 }
 //	--------------------------------------------------------------------------------
-bool CvUnit::IsLekmodNoFortify() const
+bool CvUnit::IsNoFortify() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
-		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsLekmodNoFortify())
+		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsNoFortify())
 			return true;
 	return false;
 }
-#ifdef LEKMOD_SPREAD_ABILITIES
+#ifdef SPREAD_ABILITIES
 //	--------------------------------------------------------------------------------
 /// % more healing from promotions (Dalai Lama's blessing)
-int CvUnit::GetLekmodHealRateMod() const
+int CvUnit::GetHealRateMod() const
 {
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 		if (isHasPromotion(aPromotions[i]))
-			iMod += GC.getPromotionInfo(aPromotions[i])->GetLekmodHealRateMod();
+			iMod += GC.getPromotionInfo(aPromotions[i])->GetHealRateMod();
 	return iMod;
 }
 //	--------------------------------------------------------------------------------
 /// Spend spreads on an ability; the unit is used up with its last spread
-void CvUnit::LekmodUseSpreads(int iSpreads)
+void CvUnit::UseSpreads(int iSpreads)
 {
 	const int iLeft = std::max(0, GetReligionData()->GetSpreadsLeft() - iSpreads);
 	GetReligionData()->SetSpreadsLeft(iLeft);
@@ -17848,9 +17848,9 @@ void CvUnit::LekmodUseSpreads(int iSpreads)
 }
 //	--------------------------------------------------------------------------------
 /// The unit on our tile that a blessing goes to: own, not air, not this one, without the promotion yet; the most damaged first
-CvUnit* CvUnit::LekmodGetBlessTarget() const
+CvUnit* CvUnit::GetBlessTarget() const
 {
-	const PromotionTypes ePromotion = (PromotionTypes)m_pUnitInfo->GetLekmodBlessPromotion();
+	const PromotionTypes ePromotion = (PromotionTypes)m_pUnitInfo->GetBlessPromotion();
 	CvPlot* pPlot = plot();
 	if (ePromotion == NO_PROMOTION || pPlot == NULL)
 		return NULL;
@@ -17869,37 +17869,37 @@ CvUnit* CvUnit::LekmodGetBlessTarget() const
 	return pBest;
 }
 //	--------------------------------------------------------------------------------
-bool CvUnit::canLekmodBless(const CvPlot* pPlot, bool bTestVisible) const
+bool CvUnit::canBless(const CvPlot* pPlot, bool bTestVisible) const
 {
-	if (m_pUnitInfo->GetLekmodBlessPromotion() == NO_PROMOTION || pPlot == NULL)
+	if (m_pUnitInfo->GetBlessPromotion() == NO_PROMOTION || pPlot == NULL)
 		return false;
 	if (bTestVisible)
 		return true;
-	if (GetReligionData()->GetSpreadsLeft() < m_pUnitInfo->GetLekmodBlessSpreadCost())
+	if (GetReligionData()->GetSpreadsLeft() < m_pUnitInfo->GetBlessSpreadCost())
 		return false;
-	return LekmodGetBlessTarget() != NULL;
+	return GetBlessTarget() != NULL;
 }
 //	--------------------------------------------------------------------------------
 bool CvUnit::lekmodBless()
 {
-	if (!canLekmodBless(plot()))
+	if (!canBless(plot()))
 		return false;
-	CvUnit* pTarget = LekmodGetBlessTarget();
+	CvUnit* pTarget = GetBlessTarget();
 	if (pTarget == NULL)
 		return false;
-	pTarget->setHasPromotion((PromotionTypes)m_pUnitInfo->GetLekmodBlessPromotion(), true);
+	pTarget->setHasPromotion((PromotionTypes)m_pUnitInfo->GetBlessPromotion(), true);
 	if (plot()->isActiveVisible(false))
 	{
-		Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_BLESS_FLOAT");
+		Localization::String strText = Localization::Lookup("TXT_KEY_BLESS_FLOAT");
 		DLLUI->AddPopupText(getX(), getY(), strText.toUTF8(), 0.0f);
 	}
-	LekmodUseSpreads(m_pUnitInfo->GetLekmodBlessSpreadCost());
+	UseSpreads(m_pUnitInfo->GetBlessSpreadCost());
 	return true;
 }
 #endif
 //	--------------------------------------------------------------------------------
 /// Bonus against a unit whose base strength (the higher of melee and ranged) is higher than ours
-int CvUnit::GetLekmodStrongerEnemyMod(const CvUnit* pOtherUnit) const
+int CvUnit::GetStrongerEnemyMod(const CvUnit* pOtherUnit) const
 {
 	if (pOtherUnit == NULL)
 		return 0;
@@ -17908,56 +17908,56 @@ int CvUnit::GetLekmodStrongerEnemyMod(const CvUnit* pOtherUnit) const
 	if (iTheirs <= iMine)
 		return 0;
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 		if (isHasPromotion(aPromotions[i]))
-			iMod += GC.getPromotionInfo(aPromotions[i])->GetLekmodStrongerEnemyMod();
+			iMod += GC.getPromotionInfo(aPromotions[i])->GetStrongerEnemyMod();
 	return iMod;
 }
 //	--------------------------------------------------------------------------------
 /// Bonus when enough enemy combat units stand next to this unit
-int CvUnit::GetLekmodAdjacentEnemiesMod(int* piNumEnemies) const
+int CvUnit::GetAdjacentEnemiesMod(int* piNumEnemies) const
 {
 	int iMod = 0;
 	int iNumEnemies = -1;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (!isHasPromotion(aPromotions[i]))
 			continue;
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-		if (pkPromotion->GetLekmodAdjacentEnemiesMod() == 0)
+		if (pkPromotion->GetAdjacentEnemiesMod() == 0)
 			continue;
 		if (iNumEnemies < 0)
 			iNumEnemies = GetNumEnemyUnitsAdjacent(NULL);
-		if (iNumEnemies >= std::max(1, pkPromotion->GetLekmodAdjacentEnemiesNeeded()))
-			iMod += pkPromotion->GetLekmodAdjacentEnemiesMod();
+		if (iNumEnemies >= std::max(1, pkPromotion->GetAdjacentEnemiesNeeded()))
+			iMod += pkPromotion->GetAdjacentEnemiesMod();
 	}
 	if (piNumEnemies)
 		*piNumEnemies = iNumEnemies;
 	return iMod;
 }
 //	--------------------------------------------------------------------------------
-int CvUnit::GetLekmodMovesAfterKill() const
+int CvUnit::GetMovesAfterKill() const
 {
 	int iMoves = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 		if (isHasPromotion(aPromotions[i]))
-			iMoves += GC.getPromotionInfo(aPromotions[i])->GetLekmodMovesAfterKill();
+			iMoves += GC.getPromotionInfo(aPromotions[i])->GetMovesAfterKill();
 	return iMoves;
 }
 //	--------------------------------------------------------------------------------
 /// Bonus when more than the promotion's distance away from the nearest city of the owner
 /// Bonus when attacking a wounded unit next to a friendly unit with the aura (Gadrauht); melee and gunpowder attackers only, no stacking
-int CvUnit::GetLekmodAuraVsWoundedMod(const CvUnit* pDefender) const
+int CvUnit::GetAuraVsWoundedMod(const CvUnit* pDefender) const
 {
 	if (pDefender == NULL || pDefender->getDamage() <= 0 || plot() == NULL)
 		return 0;
 	const UnitCombatTypes eCombat = (UnitCombatTypes)getUnitCombatType();
 	if (eCombat != (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_MELEE", true) && eCombat != (UnitCombatTypes)GC.getInfoTypeForString("UNITCOMBAT_GUN", true))
 		return 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	int iBest = 0;
 	for (int iDirection = 0; iDirection < NUM_DIRECTION_TYPES; iDirection++)
 	{
@@ -17969,21 +17969,21 @@ int CvUnit::GetLekmodAuraVsWoundedMod(const CvUnit* pDefender) const
 			const CvUnit* pAdjacentUnit = pAdjacentPlot->getUnitByIndex(iUnit);
 			if (pAdjacentUnit == NULL || pAdjacentUnit == this || pAdjacentUnit->getOwner() != getOwner())
 				continue;
-#ifdef LEKMOD_SPECS_2026_10_23
+#ifdef SPECS_2026_10_23
 			if (plotDistance(pAdjacentUnit->getX(), pAdjacentUnit->getY(), pDefender->getX(), pDefender->getY()) != 1)
 				continue;
 #endif
 			for (uint i = 0; i < aPromotions.size(); i++)
 				if (pAdjacentUnit->isHasPromotion(aPromotions[i]))
-					iBest = std::max(iBest, GC.getPromotionInfo(aPromotions[i])->GetLekmodAuraVsWoundedMod());
+					iBest = std::max(iBest, GC.getPromotionInfo(aPromotions[i])->GetAuraVsWoundedMod());
 		}
 	}
 	return iBest;
 }
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS_J
+#ifdef CIV_PROMOTION_EFFECTS_J
 //	--------------------------------------------------------------------------------
 /// % change of the move cost into this plot: flat land without a rough feature, or Coast
-int CvUnit::GetLekmodMoveCostMod(const CvPlot* pToPlot) const
+int CvUnit::GetMoveCostMod(const CvPlot* pToPlot) const
 {
 	if (pToPlot == NULL)
 		return 0;
@@ -17992,50 +17992,50 @@ int CvUnit::GetLekmodMoveCostMod(const CvPlot* pToPlot) const
 	if (!bFlat && !bCoast)
 		return 0;
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (!isHasPromotion(aPromotions[i]))
 			continue;
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-		iMod += bFlat ? pkPromotion->GetLekmodFlatMoveCostMod() : pkPromotion->GetLekmodCoastMoveCostMod();
+		iMod += bFlat ? pkPromotion->GetFlatMoveCostMod() : pkPromotion->GetCoastMoveCostMod();
 	}
 	return iMod;
 }
 //	--------------------------------------------------------------------------------
-int CvUnit::GetLekmodCoastAttackMod(const CvPlot* pTargetPlot) const
+int CvUnit::GetCoastAttackMod(const CvPlot* pTargetPlot) const
 {
 	if (pTargetPlot == NULL || !pTargetPlot->isShallowWater())
 		return 0;
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 		if (isHasPromotion(aPromotions[i]))
-			iMod += GC.getPromotionInfo(aPromotions[i])->GetLekmodCoastAttackMod();
+			iMod += GC.getPromotionInfo(aPromotions[i])->GetCoastAttackMod();
 	return iMod;
 }
 //	--------------------------------------------------------------------------------
 /// Bonus attacking a unit at full health
-int CvUnit::GetLekmodAttackFullHPMod(const CvUnit* pDefender) const
+int CvUnit::GetAttackFullHPMod(const CvUnit* pDefender) const
 {
 	if (pDefender == NULL || pDefender->getDamage() > 0)
 		return 0;
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 		if (isHasPromotion(aPromotions[i]))
-			iMod += GC.getPromotionInfo(aPromotions[i])->GetLekmodAttackFullHPMod();
+			iMod += GC.getPromotionInfo(aPromotions[i])->GetAttackFullHPMod();
 	return iMod;
 }
 //	--------------------------------------------------------------------------------
 /// Random promotions that are normally picked after the first combat are picked now (Kris Swordsman)
-void CvUnit::LekmodApplySpawnRandomPromotions()
+void CvUnit::ApplySpawnRandomPromotions()
 {
 	for (int iI = 0; iI < GC.getNumPromotionInfos(); iI++)
 	{
 		const PromotionTypes ePromotion = (PromotionTypes)iI;
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(ePromotion);
-		if (pkPromotion == NULL || !pkPromotion->HasPostCombatPromotions() || !pkPromotion->IsLekmodPostCombatOnSpawn() || !m_Promotions.HasPromotion(ePromotion))
+		if (pkPromotion == NULL || !pkPromotion->HasPostCombatPromotions() || !pkPromotion->IsPostCombatOnSpawn() || !m_Promotions.HasPromotion(ePromotion))
 			continue;
 		const PromotionTypes eNew = m_Promotions.ChangePromotionAfterCombat(ePromotion);
 		setHasPromotion(ePromotion, false);
@@ -18044,24 +18044,24 @@ void CvUnit::LekmodApplySpawnRandomPromotions()
 	}
 }
 //	--------------------------------------------------------------------------------
-bool CvUnit::IsLekmodAlwaysHealFriendly() const
+bool CvUnit::IsAlwaysHealFriendly() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
-		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsLekmodAlwaysHealFriendly())
+		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsAlwaysHealFriendly())
 			return true;
 	return false;
 }
 #ifdef LEKMOD_PORTUGAL
 //	--------------------------------------------------------------------------------
-/// Nau aura from another unit of our team: iKind 0 = on this tile or next to it, one has LekmodAdjacentAlwaysHeal (1/0);
-/// 1 = the largest LekmodSameTileEmbarkedHeal on this tile; 2 = on this tile, one has LekmodSameTileDisembark (1/0). Never for air units.
-int CvUnit::LekmodGetNauAura(int iKind) const
+/// Nau aura from another unit of our team: iKind 0 = on this tile or next to it, one has AdjacentAlwaysHeal (1/0);
+/// 1 = the largest SameTileEmbarkedHeal on this tile; 2 = on this tile, one has SameTileDisembark (1/0). Never for air units.
+int CvUnit::GetNauAura(int iKind) const
 {
 	CvPlot* pPlot = plot();
 	if (pPlot == NULL || getDomainType() == DOMAIN_AIR)
 		return 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	if (aPromotions.empty())
 		return 0;
 	int iBest = 0;
@@ -18085,15 +18085,15 @@ int CvUnit::LekmodGetNauAura(int iKind) const
 					const CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
 					int iValue = 0;
 					if (iKind == 0)
-						iValue = pkPromotion->IsLekmodAdjacentAlwaysHeal() ? 1 : 0;
+						iValue = pkPromotion->IsAdjacentAlwaysHeal() ? 1 : 0;
 					else if (iKind == 1)
-						iValue = pkPromotion->GetLekmodSameTileEmbarkedHeal();
+						iValue = pkPromotion->GetSameTileEmbarkedHeal();
 #ifdef IDEOLOGY_REWORK_2026_12
 					else if (iKind == 3)
 						iValue = pkPromotion->GetAdjacentLandUnitHeal();
 #endif
 					else
-						iValue = pkPromotion->IsLekmodSameTileDisembark() ? 1 : 0;
+						iValue = pkPromotion->IsSameTileDisembark() ? 1 : 0;
 					iBest = std::max(iBest, iValue);
 				}
 			}
@@ -18102,38 +18102,38 @@ int CvUnit::LekmodGetNauAura(int iKind) const
 	return iBest;
 }
 #endif
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 //	--------------------------------------------------------------------------------
-/// A land civilian that gets this promotion wherever land military units would (UnitPromotions.LekmodCiviliansToo)
-bool CvUnit::IsLekmodCivilianFor(PromotionTypes ePromotion) const
+/// A land civilian that gets this promotion wherever land military units would (UnitPromotions.CiviliansToo)
+bool CvUnit::IsCivilianFor(PromotionTypes ePromotion) const
 {
 	if (ePromotion == NO_PROMOTION || IsCombatUnit() || getDomainType() != DOMAIN_LAND)
 		return false;
 	CvPromotionEntry* pkPromotion = GC.getPromotionInfo(ePromotion);
-	return pkPromotion != NULL && pkPromotion->IsLekmodCiviliansToo();
+	return pkPromotion != NULL && pkPromotion->IsCiviliansToo();
 }
-bool CvUnit::IsLekmodExpandedZOC() const
+bool CvUnit::IsExpandedZOC() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
-		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsLekmodExpandedZOC())
+		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsExpandedZOC())
 			return true;
 	return false;
 }
 #endif
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 //	--------------------------------------------------------------------------------
 /// Bonus from an own unit with a friendly aura within its range, not on this unit's own tile (Carroccio: +10% on the 6 tiles around it); the strongest one counts
-int CvUnit::GetLekmodFriendlyAuraMod() const
+int CvUnit::GetFriendlyAuraMod() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	int iMaxRange = -1;
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-		if (pkPromotion->GetLekmodFriendlyAuraMod() != 0)
-			iMaxRange = std::max(iMaxRange, pkPromotion->GetLekmodFriendlyAuraRange());
+		if (pkPromotion->GetFriendlyAuraMod() != 0)
+			iMaxRange = std::max(iMaxRange, pkPromotion->GetFriendlyAuraRange());
 	}
 	if (iMaxRange < 0 || plot() == NULL)
 		return 0;
@@ -18156,8 +18156,8 @@ int CvUnit::GetLekmodFriendlyAuraMod() const
 				for (uint i = 0; i < aPromotions.size(); i++)
 				{
 					CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-					if (pkPromotion->GetLekmodFriendlyAuraMod() > iBest && iDistance <= pkPromotion->GetLekmodFriendlyAuraRange() && pLoopUnit->isHasPromotion(aPromotions[i]))
-						iBest = pkPromotion->GetLekmodFriendlyAuraMod();
+					if (pkPromotion->GetFriendlyAuraMod() > iBest && iDistance <= pkPromotion->GetFriendlyAuraRange() && pLoopUnit->isHasPromotion(aPromotions[i]))
+						iBest = pkPromotion->GetFriendlyAuraMod();
 				}
 			}
 		}
@@ -18165,15 +18165,15 @@ int CvUnit::GetLekmodFriendlyAuraMod() const
 	return iBest;
 }
 /// This unit is killed by an enemy: every own unit with a death-heal promotion within its range heals the own units next to it (Carroccio)
-void CvUnit::LekmodDoDeathHeal() const
+void CvUnit::DoDeathHeal() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	int iMaxRange = -1;
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-		if (pkPromotion->GetLekmodDeathHealHP() > 0)
-			iMaxRange = std::max(iMaxRange, pkPromotion->GetLekmodDeathHealRange());
+		if (pkPromotion->GetDeathHealHP() > 0)
+			iMaxRange = std::max(iMaxRange, pkPromotion->GetDeathHealRange());
 	}
 	if (iMaxRange < 0 || plot() == NULL)
 		return;
@@ -18197,10 +18197,10 @@ void CvUnit::LekmodDoDeathHeal() const
 				for (uint i = 0; i < aPromotions.size(); i++)
 				{
 					CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-					if (pkPromotion->GetLekmodDeathHealHP() > 0 && iDistance <= pkPromotion->GetLekmodDeathHealRange() && pLoopUnit->isHasPromotion(aPromotions[i]))
+					if (pkPromotion->GetDeathHealHP() > 0 && iDistance <= pkPromotion->GetDeathHealRange() && pLoopUnit->isHasPromotion(aPromotions[i]))
 					{
 						aHealers.push_back(pLoopUnit);
-						aiHeal.push_back(pkPromotion->GetLekmodDeathHealHP());
+						aiHeal.push_back(pkPromotion->GetDeathHealHP());
 						break;
 					}
 				}
@@ -18232,36 +18232,36 @@ void CvUnit::LekmodDoDeathHeal() const
 	}
 }
 /// Damage % for a ranged attack on pTargetPlot from the unit's tile (Cannon: -50% at 3 tiles)
-int CvUnit::GetLekmodFarRangedDamageMod(const CvPlot* pTargetPlot) const
+int CvUnit::GetFarRangedDamageMod(const CvPlot* pTargetPlot) const
 {
 	if (pTargetPlot == NULL)
 		return 0;
 	int iDistance = plotDistance(getX(), getY(), pTargetPlot->getX(), pTargetPlot->getY());
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (!isHasPromotion(aPromotions[i]))
 			continue;
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-		if (pkPromotion->GetLekmodFarRangedDamageMod() != 0 && iDistance >= pkPromotion->GetLekmodFarRangedDistance())
-			iMod += pkPromotion->GetLekmodFarRangedDamageMod();
+		if (pkPromotion->GetFarRangedDamageMod() != 0 && iDistance >= pkPromotion->GetFarRangedDistance())
+			iMod += pkPromotion->GetFarRangedDamageMod();
 	}
 	return iMod;
 }
 #endif
 //	--------------------------------------------------------------------------------
-int CvUnit::GetLekmodFarFromCityMod() const
+int CvUnit::GetFarFromCityMod() const
 {
 	int iMod = 0;
 	int iDistance = -1;
-	const std::vector<PromotionTypes>& aPromotions = LekmodCivPromotions();
+	const std::vector<PromotionTypes>& aPromotions = CivPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (!isHasPromotion(aPromotions[i]))
 			continue;
 		CvPromotionEntry* pkPromotion = GC.getPromotionInfo(aPromotions[i]);
-		if (pkPromotion->GetLekmodFarFromCityMod() == 0)
+		if (pkPromotion->GetFarFromCityMod() == 0)
 			continue;
 		if (iDistance < 0)
 		{
@@ -18270,17 +18270,17 @@ int CvUnit::GetLekmodFarFromCityMod() const
 			for (const CvCity* pLoopCity = GET_PLAYER(getOwner()).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(getOwner()).nextCity(&iLoop))
 				iDistance = std::min(iDistance, plotDistance(getX(), getY(), pLoopCity->getX(), pLoopCity->getY()));
 		}
-		if (iDistance > pkPromotion->GetLekmodFarFromCityDistance())
-			iMod += pkPromotion->GetLekmodFarFromCityMod();
+		if (iDistance > pkPromotion->GetFarFromCityDistance())
+			iMod += pkPromotion->GetFarFromCityMod();
 	}
 	return iMod;
 }
 #endif
 //	--------------------------------------------------------------------------------
 /// Player's wounded damage mod; promotions that fight at full strength cancel the wounded penalty
-int CvUnit::GetLekmodWoundedDamageMod() const
+int CvUnit::GetWoundedDamageMod() const
 {
-#ifdef LEKMOD_CIV_PROMOTION_EFFECTS
+#ifdef CIV_PROMOTION_EFFECTS
 	if (IsLekmodFightWellDamaged())
 		return -GC.getWOUNDED_DAMAGE_MULTIPLIER();
 #endif
@@ -18291,7 +18291,7 @@ int CvUnit::GetLekmodWoundedDamageMod() const
 int CvUnit::GetLekmodAdjacentRangedAttackMod() const
 {
 	int iMod = 0;
-	const std::vector<PromotionTypes>& aPromotions = LekmodNavalPenaltyPromotions();
+	const std::vector<PromotionTypes>& aPromotions = NavalPenaltyPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (isHasPromotion(aPromotions[i]))
@@ -18303,7 +18303,7 @@ int CvUnit::GetLekmodAdjacentRangedAttackMod() const
 /// Minimum Range: may not ranged attack adjacent targets
 bool CvUnit::IsLekmodNoAdjacentRangedAttack() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodNavalPenaltyPromotions();
+	const std::vector<PromotionTypes>& aPromotions = NavalPenaltyPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsNoAdjacentRangedAttack())
@@ -18315,7 +18315,7 @@ bool CvUnit::IsLekmodNoAdjacentRangedAttack() const
 /// Docked: may not attack while in a city
 bool CvUnit::IsLekmodNoAttackFromCity() const
 {
-	const std::vector<PromotionTypes>& aPromotions = LekmodNavalPenaltyPromotions();
+	const std::vector<PromotionTypes>& aPromotions = NavalPenaltyPromotions();
 	for (uint i = 0; i < aPromotions.size(); i++)
 	{
 		if (isHasPromotion(aPromotions[i]) && GC.getPromotionInfo(aPromotions[i])->IsNoAttackFromCity())
@@ -18325,7 +18325,7 @@ bool CvUnit::IsLekmodNoAttackFromCity() const
 }
 #endif
 
-#ifdef LEKMOD_ATTACK_VS_EMBARKED
+#ifdef ATTACK_VS_EMBARKED
 //	--------------------------------------------------------------------------------
 /// Sitting Ducks: % combat strength when attacking an embarked unit (promotions with AttackVsEmbarkedMod, collected once)
 int CvUnit::GetLekmodAttackVsEmbarkedMod() const
@@ -18371,10 +18371,10 @@ int CvUnit::GetLekmodNukeDamageFixed() const
 }
 #endif
 
-#ifdef LEKMOD_UNIT_COMBAT_ATTACK_DEFENSE_MODS
+#ifdef UNIT_COMBAT_ATTACK_DEFENSE_MODS
 //	--------------------------------------------------------------------------------
 /// Sum of the unit's promotions' UnitPromotions_UnitCombatMods.Attack (or .Defense) vs a unit combat type
-int CvUnit::GetLekmodUnitCombatAttackDefenseMod(UnitCombatTypes eUnitCombat, bool bAttack) const
+int CvUnit::GetUnitCombatAttackDefenseMod(UnitCombatTypes eUnitCombat, bool bAttack) const
 {
 	VALIDATE_OBJECT
 	int iModifier = 0;
@@ -19217,8 +19217,8 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 						{
 							setHasPromotion(ePromotion, true);
 						}
-#ifdef LEKMOD_POST_CHANGES
-						else if (IsLekmodCivilianFor(ePromotion))
+#ifdef POST_CHANGES
+						else if (IsCivilianFor(ePromotion))
 						{
 							setHasPromotion(ePromotion, true);
 						}
@@ -19298,7 +19298,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 					{
 						int iNumGold = GC.getGame().getHandicapInfo().getBarbCampGold();
 						iNumGold *= (100 + kPlayer.GetPlayerTraits()->GetPlunderModifier()) / 100;
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 						for (int iPolicy = 0; iPolicy < GC.getNumPolicyInfos(); iPolicy++)
 						{
 							CvPolicyEntry* pkPolicy = GC.getPolicyInfo((PolicyTypes)iPolicy);
@@ -19322,7 +19322,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 						CvBarbarians::DoBarbCampCleared(pNewPlot, getOwner());
 
 						kPlayer.GetTreasury()->ChangeGold(iNumGold);
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 						// Kin Forged in Blood: clearing a camp gives the capital population and the player Faith
 						{
 							CvBeliefXMLEntries* pkBeliefs = GC.GetGameBeliefs();
@@ -19331,7 +19331,7 @@ void CvUnit::setXY(int iX, int iY, bool bGroup, bool bUpdate, bool bShow, bool b
 								CvBeliefEntry* pkBelief = pkBeliefs->GetEntry(iBelief);
 								if (pkBelief == NULL || (pkBelief->GetCampClearCapitalPopulation() == 0 && pkBelief->GetCampClearFaith() == 0))
 									continue;
-								if (!kPlayer.LekmodCapitalHasBelief((BeliefTypes)iBelief))
+								if (!kPlayer.CapitalHasBelief((BeliefTypes)iBelief))
 									continue;
 								if (kPlayer.getCapitalCity() && pkBelief->GetCampClearCapitalPopulation() != 0)
 									kPlayer.getCapitalCity()->changePopulation(pkBelief->GetCampClearCapitalPopulation());
@@ -20184,8 +20184,8 @@ int CvUnit::getExperience() const
 void CvUnit::setExperience(int iNewValue, int iMax)
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_SPECS_2026_10_24
-	if (m_pUnitInfo->IsLekmodNoExperience())
+#ifdef SPECS_2026_10_24
+	if (m_pUnitInfo->IsNoExperience())
 	{
 		iNewValue = 0;
 	}
@@ -20216,8 +20216,8 @@ void CvUnit::setExperience(int iNewValue, int iMax)
 				Localization::String localizedText = Localization::Lookup("TXT_KEY_EXPERIENCE_POPUP");
 				localizedText << iExperienceChange;
 				float fDelay = GC.getPOST_COMBAT_TEXT_DELAY();
-#ifdef LEKMOD_SPECS_2026_10_27
-				fDelay = fDelay * LEKMOD_KILL_YIELD_TEXT_DELAY_PCT / 100.0f; // keeps XP before the faster kill yields
+#ifdef SPECS_2026_10_27
+				fDelay = fDelay * KILL_YIELD_TEXT_DELAY_PCT / 100.0f; // keeps XP before the faster kill yields
 #endif
 
 				int iX = m_iX;
@@ -20256,8 +20256,8 @@ void CvUnit::setExperience(int iNewValue, int iMax)
 void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInBorders, bool bUpdateGlobal)
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_SPECS_2026_10_24
-	if (m_pUnitInfo->IsLekmodNoExperience())
+#ifdef SPECS_2026_10_24
+	if (m_pUnitInfo->IsNoExperience())
 	{
 		return;
 	}
@@ -20324,9 +20324,9 @@ void CvUnit::changeExperience(int iChange, int iMax, bool bFromCombat, bool bInB
 #else
 		iUnitExperience += (iChange * kPlayer.getExpModifier()) / 100;
 #endif
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 		// War Games: more XP (less for air units)
-		iUnitExperience += (iChange * GC.getGame().GetGameLeagues()->LekmodSumActive(getDomainType() == DOMAIN_AIR ? LRC_AIR_EXPERIENCE : LRC_EXPERIENCE)) / 100;
+		iUnitExperience += (iChange * GC.getGame().GetGameLeagues()->SumActive(getDomainType() == DOMAIN_AIR ? LRC_AIR_EXPERIENCE : LRC_EXPERIENCE)) / 100;
 #endif
 		// Great General & Unit XP mod in borders
 		if (bInBorders && getDomainType() == DOMAIN_LAND)
@@ -20420,8 +20420,8 @@ void CvUnit::ReportGGPoints(int iPoints, bool bAdmiral)
 		}
 		// Pop it up just after the XP text
 		float fDelay = GC.getPOST_COMBAT_TEXT_DELAY() + 0.5f;
-#ifdef LEKMOD_SPECS_2026_10_27
-		fDelay = fDelay * LEKMOD_KILL_YIELD_TEXT_DELAY_PCT / 100.0f; // same order as before, sooner
+#ifdef SPECS_2026_10_27
+		fDelay = fDelay * KILL_YIELD_TEXT_DELAY_PCT / 100.0f; // same order as before, sooner
 #endif
 		DLLUI->AddPopupText(iX, iY, localizedText.toUTF8(), fDelay);
 	}
@@ -21914,11 +21914,11 @@ int CvUnit::GetLandUnitStackMovement() const
 #endif
 
 //	--------------------------------------------------------------------------------
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-/// Short name of a Fear Aura source for the combat preview: TXT_KEY_LEKMOD_AURA_SOURCE_<TYPE> if defined, else the description
-static CvString LekmodAuraSourceName(const char* szType, const char* szDescriptionKey)
+#ifdef GREAT_WORK_WONDER_EFFECTS
+/// Short name of a Fear Aura source for the combat preview: TXT_KEY_AURA_SOURCE_<TYPE> if defined, else the description
+static CvString AuraSourceName(const char* szType, const char* szDescriptionKey)
 {
-	CvString strKey = CvString::format("TXT_KEY_LEKMOD_AURA_SOURCE_%s", szType);
+	CvString strKey = CvString::format("TXT_KEY_AURA_SOURCE_%s", szType);
 	CvString strText = Localization::Lookup(strKey.c_str()).toUTF8();
 	if (strText.empty() || strText == strKey)
 		strText = Localization::Lookup(szDescriptionKey).toUTF8();
@@ -21932,7 +21932,7 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 #endif
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	int iBest = 0;
 	UnitTypes eBestUnit = NO_UNIT;
 #endif
@@ -21973,7 +21973,7 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 									int iRange = pLoopUnit->getNearbyEnemyCombatRange();
 									if(plotDistance(getX(), getY(), pLoopPlot->getX(), pLoopPlot->getY()) <= iRange)
 									{
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 										// only the strongest aura counts
 										if (iMod < iBest)
 										{
@@ -21994,10 +21994,10 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 		}
 	}
 
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	// Statue of Zeus: the same aura from an enemy city (Fear Aura and the wonder don't stack)
 	BuildingTypes eBestBuilding = NO_BUILDING;
-	int iCityMod = CvCity::LekmodNearbyEnemyCombatModifier(getOwner(), plot(), &eBestBuilding);
+	int iCityMod = CvCity::NearbyEnemyCombatModifier(getOwner(), plot(), &eBestBuilding);
 	if (iCityMod < iBest)
 	{
 		iBest = iCityMod;
@@ -22010,9 +22010,9 @@ int CvUnit::GetReverseGreatGeneralModifier()const
 	if (pSource != NULL)
 	{
 		if (eBestUnit != NO_UNIT)
-			*pSource = LekmodAuraSourceName(GC.getUnitInfo(eBestUnit)->GetType(), GC.getUnitInfo(eBestUnit)->GetDescriptionKey());
+			*pSource = AuraSourceName(GC.getUnitInfo(eBestUnit)->GetType(), GC.getUnitInfo(eBestUnit)->GetDescriptionKey());
 		else if (eBestBuilding != NO_BUILDING)
-			*pSource = LekmodAuraSourceName(GC.getBuildingInfo(eBestBuilding)->GetType(), GC.getBuildingInfo(eBestBuilding)->GetDescriptionKey());
+			*pSource = AuraSourceName(GC.getBuildingInfo(eBestBuilding)->GetType(), GC.getBuildingInfo(eBestBuilding)->GetDescriptionKey());
 	}
 	return iBest;
 #endif
@@ -22177,7 +22177,7 @@ bool CvUnit::IsDisembarkFlatCost() const
 {
 #ifdef LEKMOD_PORTUGAL
 	// Nau: land units on its tile disembark like Amphibious I
-	if (m_iDisembarkFlatCostCount <= 0 && getDomainType() == DOMAIN_LAND && plot() != NULL && plot()->isWater() && LekmodGetNauAura(2) > 0)
+	if (m_iDisembarkFlatCostCount <= 0 && getDomainType() == DOMAIN_LAND && plot() != NULL && plot()->isWater() && GetNauAura(2) > 0)
 		return true;
 #endif
 	return m_iDisembarkFlatCostCount > 0;
@@ -22194,7 +22194,7 @@ int CvUnit::GetMaxMovesAfterDomainChange() const
 {
 #ifdef LEKMOD_PORTUGAL
 	// Nau: at most 1 Movement left after disembarking from its tile (Amphibious I)
-	if (m_iMaxMovesAfterDomainChange < 1 && getDomainType() == DOMAIN_LAND && plot() != NULL && plot()->isWater() && LekmodGetNauAura(2) > 0)
+	if (m_iMaxMovesAfterDomainChange < 1 && getDomainType() == DOMAIN_LAND && plot() != NULL && plot()->isWater() && GetNauAura(2) > 0)
 		return 1;
 #endif
 	return m_iMaxMovesAfterDomainChange;
@@ -23416,7 +23416,7 @@ void CvUnit::setLeaderUnitType(UnitTypes leaderUnitType)
 const InvisibleTypes CvUnit::getInvisibleType() const
 {
 	VALIDATE_OBJECT
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// Beliefs.InvisibleMissionaries: missionaries of such a religion are hidden like submarines (seen from adjacent tiles)
 	if (m_eInvisibleType == NO_INVISIBLE && !IsGreatPerson() && m_pUnitInfo->GetReligionSpreads() > 0 && GetReligionData()->GetReligion() > RELIGION_PANTHEON)
 	{
@@ -24163,8 +24163,8 @@ bool CvUnit::canAcquirePromotion(PromotionTypes ePromotion) const
 		return false;
 	}
 
-#ifdef LEKMOD_SPECS_2026_10_23
-	if(getUnitInfo().IsLekmodBlockedPromotion(ePromotion))
+#ifdef SPECS_2026_10_23
+	if(getUnitInfo().IsBlockedPromotion(ePromotion))
 	{
 		return false;
 	}
@@ -25081,7 +25081,7 @@ void CvUnit::read(FDataStream& kStream)
 	kStream >> m_iHealWhileEmbarkedCount;
 	kStream >> m_iExtraAttackVsFullHPCount;
 	kStream >> m_bExtraAttackVsFullHPUsed;
-	kStream >> m_bLekmodAirportRebased;
+	kStream >> m_bAirportRebased;
 	kStream >> m_iMovesNearGeneralChange;
 	kStream >> m_iCitySplashDamage;
 	kStream >> m_iCanCrossMountainsCount;
@@ -25281,7 +25281,7 @@ void CvUnit::write(FDataStream& kStream) const
 	kStream << m_iHealWhileEmbarkedCount;
 	kStream << m_iExtraAttackVsFullHPCount;
 	kStream << m_bExtraAttackVsFullHPUsed;
-	kStream << m_bLekmodAirportRebased;
+	kStream << m_bAirportRebased;
 	kStream << m_iMovesNearGeneralChange;
 	kStream << m_iCitySplashDamage;
 	kStream << m_iCanCrossMountainsCount;
@@ -25411,9 +25411,9 @@ bool CvUnit::canRangeStrike() const
 		return false;
 	}
 #endif
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	// No attacks out of a canal tile (also when pillaged)
-	if (plot() != NULL && plot()->IsLekmodCanalTile())
+	if (plot() != NULL && plot()->IsCanalTile())
 	{
 		return false;
 	}
@@ -25487,7 +25487,7 @@ bool CvUnit::canEverRangeStrikeAt(int iX, int iY) const
 	{
 		return false;
 	}
-#ifdef LEKMOD_NAVAL_PENALTY_PROMOTIONS
+#ifdef NAVAL_PENALTY_PROMOTIONS
 	// Minimum Range: no ranged attacks on adjacent targets
 	if (plotDistance(pSourcePlot->getX(), pSourcePlot->getY(), pTargetPlot->getX(), pTargetPlot->getY()) <= 1 && IsLekmodNoAdjacentRangedAttack())
 	{

@@ -563,7 +563,7 @@ function AdjacentToSaltWater(x, y)
 				local type = testPlot:GetPlotType()
 				if type == PlotTypes.PLOT_OCEAN then -- Adjacent plot is water! Check if ocean or lake.
 					-- Lekmap: curated inland seas count like lakes, so coastal starts use the main ocean.
-					if testPlot:IsLake() == false and not (LekIsInlandSeaPlot and LekIsInlandSeaPlot(testPlot)) then -- Adjacent plot is salt water!
+					if testPlot:IsLake() == false and not (IsInlandSeaPlot and IsInlandSeaPlot(testPlot)) then -- Adjacent plot is salt water!
 						return true
 					end
 				end

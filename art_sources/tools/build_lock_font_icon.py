@@ -1,4 +1,4 @@
-"""A smaller padlock font icon for tooltip lines: [ICON_LEKMOD_LOCK].
+"""A smaller padlock font icon for tooltip lines: [ICON_LOCK].
 
 User, 2026-11-29: the base [ICON_LOCKED] looked oversized in the wonder tooltips' "Great Works placed here can't be
 moved out again" line; a hand-drawn smaller lock had the right size but looked different from the padlock on the

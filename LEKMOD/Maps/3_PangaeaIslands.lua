@@ -3,8 +3,8 @@
 -- Draft/place loop lives in Lekmap_IslandEngine.lua (GeneratePangaeaIslands).
 -- Coastal bonus islands and inland-sea spray are NOT here.
 ------------------------------------------------------------------------------
-if LekMapgenPrint then
-	LekMapgenPrint("### PangaeaIslands: loading ###");
+if MapgenPrint then
+	MapgenPrint("### PangaeaIslands: loading ###");
 elseif _lek_mapgen_logs == true then
 	print("### PangaeaIslands: loading ###");
 end

@@ -16,30 +16,30 @@
 	<style name="TradeRoute" type="HexContour" width=".2" texture="hex_contour2.dds"/>
 	<style name="GUHB" type="HexContour" width=".2" texture="hex_contour2.dds"/>
 	<!-- LEKMOD: the tagged target tile (Alt + click; InGame.lua) -->
-	<style name="LekmodTargetTile" type="HexContour" width=".25" texture="hex_contour2.dds"/>
+	<style name="TargetTile" type="HexContour" width=".25" texture="hex_contour2.dds"/>
 	<!-- LEKMOD: strike range of a selected air unit, outline only (InGame.lua); like FireRangeBorder -->
-	<style name="LekmodAirRangeOutline" type="SplineBorder" width="6" texture="spline_border_contour2.dds" color="255,0,0,200"/>
+	<style name="AirRangeOutline" type="SplineBorder" width="6" texture="spline_border_contour2.dds" color="255,0,0,200"/>
 
 	<!-- LEKMOD (user, 2026-11-29): city screen, tiles in the city's radius that this city doesn't work from (CityView.lua).
 	     A dark gray veil: a fill can only blend a color over the terrain, and gray pulls colors toward gray (less
 	     saturated) as well as darker; plain black only darkened them (looked off on bright terrain) -->
-	<style name="LekmodCityOtherTile" type="FilledHex" width="1" color="15,15,15,145"/>
+	<style name="CityOtherTile" type="FilledHex" width="1" color="15,15,15,145"/>
 	<!-- LEKMOD (2026-11-29, round 4): the tiles this city works from are lifted slightly (a faint warm white fill) instead of
 	     outlined: an outline ran beside the empire border and the hex grid (three lines; user). Round 3's outline style is
-	     kept for a quick switch back (CityView.lua LEKMOD_OWN_TILES_STYLE). -->
+	     kept for a quick switch back (CityView.lua OWN_TILES_STYLE). -->
 	<!-- round 9 (user): the city's free (unworked) tiles in off-white instead of EUI's cyan -->
 	<style name="LekmodVacantFill" type="FilledHex" width="1" color="255,250,230,35"/>
 	<style name="LekmodVacantOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="255,250,230,195"/>
-	<!-- round 12 (user): Lek Options colour choice for the city's tiles (CityView.lua LekmodTileStylePrefix); white = LekmodVacant* -->
-	<style name="LekmodTilesBlueFill" type="FilledHex" width="1" color="150,215,255,35"/>
-	<style name="LekmodTilesBlueOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="150,215,255,205"/>
+	<!-- round 12 (user): Lek Options colour choice for the city's tiles (CityView.lua TileStylePrefix); white = Vacant* -->
+	<style name="TilesBlueFill" type="FilledHex" width="1" color="150,215,255,35"/>
+	<style name="TilesBlueOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="150,215,255,205"/>
 	<!-- gold (after purple, brown and gray): the warm muted gold of the game's interface; no terrain has it -->
-	<style name="LekmodTilesGoldFill" type="FilledHex" width="1" color="255,215,125,30"/>
-	<style name="LekmodTilesGoldOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="255,215,125,210"/>
-	<style name="LekmodCityOwnTilesLift" type="FilledHex" width="1" color="255,250,225,45"/>
+	<style name="TilesGoldFill" type="FilledHex" width="1" color="255,215,125,30"/>
+	<style name="TilesGoldOutline" type="SplineBorder" width="6" texture="hex_contour1.dds" color="255,215,125,210"/>
+	<style name="CityOwnTilesLift" type="FilledHex" width="1" color="255,250,225,45"/>
 	<!-- round 6 (user's pick): fills have hard hex edges next to the soft empire border, so only one soft spline line around
 	     the city's own tiles, thinner than the empire border and in a colour no civ border has by default -->
-	<style name="LekmodCityOwnTiles" type="SplineBorder" width="4" texture="spline_border_contour2.dds" color="120,225,255,210"/>
+	<style name="CityOwnTiles" type="SplineBorder" width="4" texture="spline_border_contour2.dds" color="120,225,255,210"/>
 
 	<!-- HB Air Unit styles -->
 

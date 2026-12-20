@@ -622,12 +622,12 @@ function InitMinorCivList()
     	
     		-- LEKMOD (2026-11-29, user): all active quests as icons, built the same way as under the City-State's
     		-- city banner (the quest count check hid them: the banner doesn't use it and shows them)
-    		local sLekmodQuests = GetActiveQuestText(g_iPlayer, iPlayerLoop);
-    	    if( sLekmodQuests == "" or sLekmodQuests == Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE")
+    		local sQuests = GetActiveQuestText(g_iPlayer, iPlayerLoop);
+    	    if( sQuests == "" or sQuests == Locale.Lookup("TXT_KEY_CITY_STATE_QUEST_NONE")
     			or g_pTeam:IsAtWar(iOtherTeam)) then
     			controlTable.QuestIcon:SetHide( true );
     	    else
-    			local sIconText = sLekmodQuests;
+    			local sIconText = sQuests;
     			local sToolTipText = GetActiveQuestToolTip(g_iPlayer, iPlayerLoop);
     			
     			controlTable.QuestIcon:SetHide( false );

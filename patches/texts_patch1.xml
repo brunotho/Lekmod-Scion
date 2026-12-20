@@ -8,6 +8,9 @@
 		<Replace Tag="TXT_KEY_POLICY_ARISTOCRACY_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Aristocracy[ENDCOLOR][NEWLINE][ICON_BULLET]+15% [ICON_PRODUCTION] Production toward [COLOR_POSITIVE_TEXT]Wonders[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness for every 10 [ICON_CITIZEN] Citizens in a city</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_POLICY_ATOMIC_PROGRAM_HELP">
+			<Text>[COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_BEACHHEAD_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Beachhead[ENDCOLOR][NEWLINE]Gunpowder units get the Foreign Lands Bonus promotion (+20% [ICON_STRENGTH] Strength outside your territory).[NEWLINE]Land units get Amphibious (no combat penalty when attacking from the sea or across a river).[NEWLINE]Units can upgrade outside your territory.</Text>
 		</Replace>
@@ -70,9 +73,6 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_LEGALISM_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Legalism[ENDCOLOR][NEWLINE][ICON_BULLET]A free [COLOR_POSITIVE_TEXT]Culture building[ENDCOLOR] in your first 4 cities[NEWLINE][ICON_BULLET]+2 [ICON_CULTURE] Culture from [COLOR_POSITIVE_TEXT]National Wonders[ENDCOLOR]</Text>
-		</Replace>
-		<Replace Tag="TXT_KEY_POLICY_LEKMOD_ATOMIC_PROGRAM_HELP">
-			<Text>[COLOR_POSITIVE_TEXT]Atomic Program[ENDCOLOR][NEWLINE]Provides 2 [ICON_RES_URANIUM] Uranium.[NEWLINE]Nuclear Missiles and Nuclear Plants need 1 less [ICON_RES_URANIUM] Uranium.[NEWLINE]+20% [ICON_PRODUCTION] Production toward Nuclear Plants.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_POLICY_MANDATE_OF_HEAVEN_HELP">
 			<Text>[COLOR_POSITIVE_TEXT]Mandate of Heaven[ENDCOLOR][NEWLINE][ICON_BULLET]+1 [ICON_PRODUCTION] Production and +1 [ICON_PEACE] Faith from the [ICON_BUILDING_PALACE] Palace[NEWLINE][ICON_BULLET]+1 [ICON_HAPPINESS_1] Happiness from each [ICON_BUILDING_TEMPLE] Temple[NEWLINE][ICON_BULLET][COLOR_POSITIVE_TEXT]Religious units[ENDCOLOR] and [COLOR_POSITIVE_TEXT]buildings[ENDCOLOR] cost 20% less [ICON_PEACE] Faith</Text>

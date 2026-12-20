@@ -1,15 +1,15 @@
 -- edit:
 -- LEKMOD: a Non-Aggression Pact needs a diplomat of one side established in the other's capital
-function LekmodNoDiplomatBetween(iA, iB)
-	if (Players[iA].LekmodGetHostedDiplomats == nil) then
+function NoDiplomatBetween(iA, iB)
+	if (Players[iA].GetHostedDiplomats == nil) then
 		return false;
 	end
-	for _, entry in ipairs(Players[iA]:LekmodGetHostedDiplomats()) do
+	for _, entry in ipairs(Players[iA]:GetHostedDiplomats()) do
 		if (entry.OwnerID == iB and entry.Established) then
 			return false;
 		end
 	end
-	for _, entry in ipairs(Players[iB]:LekmodGetHostedDiplomats()) do
+	for _, entry in ipairs(Players[iB]:GetHostedDiplomats()) do
 		if (entry.OwnerID == iA and entry.Established) then
 			return false;
 		end
@@ -25,8 +25,8 @@ include( "IconSupport" );
 include( "InstanceManager" );
 include( "SupportFunctions"  );
 
--- LEKMOD: Switzerland hides its Gold from other players (Traits.LekmodHiddenGold)
-local function LekmodHidesGold( iPlayer )
+-- LEKMOD: Switzerland hides its Gold from other players (Traits.HiddenGold)
+local function HidesGold( iPlayer )
 	if iPlayer == nil or iPlayer < 0 or iPlayer == Game.GetActivePlayer() then return false end
 	local pPlayer = Players[iPlayer]
 	if pPlayer == nil then return false end
@@ -34,12 +34,12 @@ local function LekmodHidesGold( iPlayer )
 	if pLeader == nil then return false end
 	for row in GameInfo.Leader_Traits{ LeaderType = pLeader.Type } do
 		local pTrait = GameInfo.Traits[row.TraitType]
-		if pTrait ~= nil and pTrait.LekmodHiddenGold ~= nil and pTrait.LekmodHiddenGold > 0 then return true end
+		if pTrait ~= nil and pTrait.HiddenGold ~= nil and pTrait.HiddenGold > 0 then return true end
 	end
 	return false
 end
-local function LekmodGoldText( iPlayer, iValue )
-	if LekmodHidesGold( iPlayer ) then return Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HIDDEN_GOLD" ) end
+local function GoldText( iPlayer, iValue )
+	if HidesGold( iPlayer ) then return Locale.ConvertTextKey( "TXT_KEY_HIDDEN_GOLD" ) end
 	return iValue
 end
 
@@ -1207,7 +1207,7 @@ function ResetDisplay()
 
 	-- Them
     iGold = g_Deal:GetGoldAvailable(g_iThem, iItemToBeChanged);
-    strGoldString = LekmodGoldText(g_iThem, iGold) .. " " .. Locale.ConvertTextKey("TXT_KEY_DIPLO_GOLD");
+    strGoldString = GoldText(g_iThem, iGold) .. " " .. Locale.ConvertTextKey("TXT_KEY_DIPLO_GOLD");
     Controls.ThemPocketGold:SetText( strGoldString );
     
     bGoldTradeAllowed = g_Deal:IsPossibleToTradeItem(g_iThem, g_iUs, TradeableItems.TRADE_ITEM_GOLD, 1);	-- 1 here is 1 Gold, which is the minimum possible
@@ -1240,7 +1240,7 @@ function ResetDisplay()
 	    Controls.UsPocketGoldPerTurn:SetDisabled(false);
 	    Controls.UsPocketGoldPerTurn:GetTextControl():SetColorByName("Beige_Black");
     end
-    Controls.UsPocketGoldPerTurn:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_DIPLO_GPT_TT", GameDefines.GOLD_PER_TURN_DEAL_DURATION or g_iDealDuration));
+    Controls.UsPocketGoldPerTurn:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_DIPLO_GPT_TT", GameDefines.GOLD_PER_TURN_DEAL_DURATION or g_iDealDuration));
     
     -- Them
 	iGoldPerTurn = g_pThem:CalculateGoldRate();
@@ -1256,7 +1256,7 @@ function ResetDisplay()
 	    Controls.ThemPocketGoldPerTurn:SetDisabled(false);
 	    Controls.ThemPocketGoldPerTurn:GetTextControl():SetColorByName("Beige_Black");
     end
-    Controls.ThemPocketGoldPerTurn:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_LEKMOD_DIPLO_GPT_TT", GameDefines.GOLD_PER_TURN_DEAL_DURATION or g_iDealDuration));
+    Controls.ThemPocketGoldPerTurn:SetToolTipString(Locale.ConvertTextKey("TXT_KEY_DIPLO_GPT_TT", GameDefines.GOLD_PER_TURN_DEAL_DURATION or g_iDealDuration));
 
     ---------------------------------------------------------------------------------- 
     -- pocket Allow Embassy
@@ -1328,7 +1328,7 @@ function ResetDisplay()
 		if (not g_pUsTeam:IsOpenBordersTradingAllowed() and not g_pThemTeam:IsOpenBordersTradingAllowed()) then
 			strReason = " [COLOR_WARNING_TEXT]" .. Locale.ConvertTextKey("TXT_KEY_DIPLO_OPEN_BORDERS_NO_TECH" ) .. "[ENDCOLOR]";
 		elseif (g_pUsTeam:IsAllowsOpenBordersToTeam(g_iThemTeam) or g_pThemTeam:IsAllowsOpenBordersToTeam(g_iUsTeam)) then
-			strReason = " " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_ALREADY" );
+			strReason = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_ALREADY" );
 		end
 	end
 
@@ -1337,8 +1337,8 @@ function ResetDisplay()
 		pocket:GetTextControl():SetColorByName( bOpenBordersAllowed and "Beige_Black" or "Gray_Black" );
 		pocket:SetToolTipString( strTooltip .. strReason );
 	end
-	LekmodUpdateOpenBordersIndefPocket( Controls.UsPocketOpenBordersIndef, bOpenBordersAllowed, strReason );
-	LekmodUpdateOpenBordersIndefPocket( Controls.ThemPocketOpenBordersIndef, bOpenBordersAllowed, strReason );
+	UpdateOpenBordersIndefPocket( Controls.UsPocketOpenBordersIndef, bOpenBordersAllowed, strReason );
+	UpdateOpenBordersIndefPocket( Controls.ThemPocketOpenBordersIndef, bOpenBordersAllowed, strReason );
         
     ---------------------------------------------------------------------------------- 
     -- pocket Defensive Pact
@@ -1352,11 +1352,11 @@ function ResetDisplay()
 		
 		local strDisabledTT = "";
 
-		-- LEKMOD: the pact needs no tech and no embassy, only a diplomat (NEW_DEFENSIVE_PACT, LEKMOD_DIPLOMAT_RULES)
+		-- LEKMOD: the pact needs no tech and no embassy, only a diplomat (NEW_DEFENSIVE_PACT, DIPLOMAT_RULES)
 		if (g_pUsTeam:IsDefensivePact(g_iThemTeam)) then
 			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_DEF_PACT_EXISTS" );
-		elseif (LekmodNoDiplomatBetween ~= nil and LekmodNoDiplomatBetween(g_iUs, g_iThem)) then
-			strDisabledTT = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_NAP_NEEDS_DIPLOMAT" );
+		elseif (NoDiplomatBetween ~= nil and NoDiplomatBetween(g_iUs, g_iThem)) then
+			strDisabledTT = Locale.ConvertTextKey( "TXT_KEY_DIPLO_NAP_NEEDS_DIPLOMAT" );
 		else
 			strDisabledTT = " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_DEF_PACT_NO_AGREEMENT" );
 		end
@@ -1659,7 +1659,7 @@ function ResetDisplay()
             	if (not bCanTradeResource) then
             		if (pResource.ResourceUsage == 1) then
 		    			instance.Button:GetTextControl():SetColorByName("Gray_Black");
-		    			instance.Button:SetToolTipString((Game.IsOption("GAMEOPTION_DISABLE_STRATEGIC_TRADING") and Locale.ConvertTextKey("TXT_KEY_LEKMOD_DIPLO_STRATEGIC_NO_TRADE") or Locale.ConvertTextKey("TXT_KEY_DIPLO_ITEM_BOTH_HAVE_NOT_REASEARCHED_ONE_LINE", GameInfo.Technologies[pResource.TechReveal].Description)));
+		    			instance.Button:SetToolTipString((Game.IsOption("GAMEOPTION_DISABLE_STRATEGIC_TRADING") and Locale.ConvertTextKey("TXT_KEY_DIPLO_STRATEGIC_NO_TRADE") or Locale.ConvertTextKey("TXT_KEY_DIPLO_ITEM_BOTH_HAVE_NOT_REASEARCHED_ONE_LINE", GameInfo.Technologies[pResource.TechReveal].Description)));
             		else
 		    			instance.Button:GetTextControl():SetColorByName("Gray_Black");
 		    			instance.Button:SetToolTipString(GetDisabledLuxuryTradeTooltip(g_iUs, g_iThem, resType, pResource));
@@ -1742,7 +1742,7 @@ function ResetDisplay()
             	if (not bCanTradeResource) then
             		if (pResource.ResourceUsage == 1) then
 		    			instance.Button:GetTextControl():SetColorByName("Gray_Black");
-		    			instance.Button:SetToolTipString((Game.IsOption("GAMEOPTION_DISABLE_STRATEGIC_TRADING") and Locale.ConvertTextKey("TXT_KEY_LEKMOD_DIPLO_STRATEGIC_NO_TRADE") or Locale.ConvertTextKey("TXT_KEY_DIPLO_ITEM_BOTH_HAVE_NOT_REASEARCHED_ONE_LINE", GameInfo.Technologies[pResource.TechReveal].Description)));
+		    			instance.Button:SetToolTipString((Game.IsOption("GAMEOPTION_DISABLE_STRATEGIC_TRADING") and Locale.ConvertTextKey("TXT_KEY_DIPLO_STRATEGIC_NO_TRADE") or Locale.ConvertTextKey("TXT_KEY_DIPLO_ITEM_BOTH_HAVE_NOT_REASEARCHED_ONE_LINE", GameInfo.Technologies[pResource.TechReveal].Description)));
             		else
 		    			instance.Button:GetTextControl():SetColorByName("Gray_Black");
 		    			instance.Button:SetToolTipString(GetDisabledLuxuryTradeTooltip(g_iThem, g_iUs, resType, pResource));
@@ -2064,7 +2064,7 @@ function DisplayDeal()
                 
 				strString = Locale.ConvertTextKey("TXT_KEY_DIPLO_GOLD");
 				Controls.ThemTableGold:SetText( strString );
-				strTooltip = Locale.ConvertTextKey( "TXT_KEY_DIPLO_CURRENT_GOLD", LekmodGoldText(g_iThem, g_Deal:GetGoldAvailable(g_iThem, iItemToBeChanged)) );
+				strTooltip = Locale.ConvertTextKey( "TXT_KEY_DIPLO_CURRENT_GOLD", GoldText(g_iThem, g_Deal:GetGoldAvailable(g_iThem, iItemToBeChanged)) );
 				Controls.ThemTableGold:SetToolTipString( strTooltip );
             end
          
@@ -2268,8 +2268,8 @@ function DisplayDeal()
     until( itemType == nil )
     end
 	
-	LekmodSyncOpenBordersIndef();
-	LekmodSyncGoldPerTurnLong();
+	SyncOpenBordersIndef();
+	SyncGoldPerTurnLong();
 	DoUpdateButtons();
 
     ResizeStacks();
@@ -2356,7 +2356,7 @@ function PocketGoldHandler( isUs )
     else
 		iAmountAvailable = g_Deal:GetGoldAvailable(g_iThem, iItemToBeChanged);
 		-- LEKMOD: a hidden treasury (Switzerland) is never cut down to what they have (that showed it); the game checks it when the deal is completed
-		if (iAmount > iAmountAvailable and not LekmodHidesGold(g_iThem)) then
+		if (iAmount > iAmountAvailable and not HidesGold(g_iThem)) then
 			iAmount = iAmountAvailable;
 		end
         g_Deal:AddGoldTrade( g_iThem, iAmount );
@@ -2414,7 +2414,7 @@ function ChangeGoldAmount( string, control )
     else
 		
 		iAmountAvailable = g_Deal:GetGoldAvailable(g_iThem, TradeableItems.TRADE_ITEM_GOLD);
-		if (iGold > iAmountAvailable and not LekmodHidesGold(g_iThem)) then
+		if (iGold > iAmountAvailable and not HidesGold(g_iThem)) then
 			iGold = iAmountAvailable;
 			Controls.ThemGoldAmount:SetText(iGold);
 		end
@@ -2422,7 +2422,7 @@ function ChangeGoldAmount( string, control )
         g_Deal:ChangeGoldTrade( g_iThem, iGold );
         
         local iItemToBeChanged = -1;
-		local strTooltip = Locale.ConvertTextKey( "TXT_KEY_DIPLO_CURRENT_GOLD", LekmodGoldText(g_iThem, g_Deal:GetGoldAvailable(g_iThem, iItemToBeChanged)) );
+		local strTooltip = Locale.ConvertTextKey( "TXT_KEY_DIPLO_CURRENT_GOLD", GoldText(g_iThem, g_Deal:GetGoldAvailable(g_iThem, iItemToBeChanged)) );
 		Controls.ThemTableGold:SetToolTipString( strTooltip );
     end
 end
@@ -2509,7 +2509,7 @@ function ChangeGoldPerTurnAmount( string, control )
 			Controls.UsGoldPerTurnAmount:SetText(iGoldPerTurn);
 		end
 
-        g_Deal:ChangeGoldPerTurnTrade( g_iUs, iGoldPerTurn, LekmodGetGoldPerTurnDuration( g_iUs ) );
+        g_Deal:ChangeGoldPerTurnTrade( g_iUs, iGoldPerTurn, GetGoldPerTurnDuration( g_iUs ) );
 		
 		local strTooltip = Locale.ConvertTextKey( "TXT_KEY_DIPLO_CURRENT_GPT", g_pUs:CalculateGoldRate() - iGoldPerTurn );
 		Controls.UsTableGoldPerTurn:SetToolTipString( strTooltip );
@@ -2522,7 +2522,7 @@ function ChangeGoldPerTurnAmount( string, control )
 			Controls.ThemGoldPerTurnAmount:SetText(iGoldPerTurn);
 		end
 
-        g_Deal:ChangeGoldPerTurnTrade( g_iThem, iGoldPerTurn, LekmodGetGoldPerTurnDuration( g_iThem ) );
+        g_Deal:ChangeGoldPerTurnTrade( g_iThem, iGoldPerTurn, GetGoldPerTurnDuration( g_iThem ) );
 		
 		local strTooltip = Locale.ConvertTextKey( "TXT_KEY_DIPLO_CURRENT_GPT", g_pThem:CalculateGoldRate() - iGoldPerTurn );
 		Controls.ThemTableGoldPerTurn:SetToolTipString( strTooltip );
@@ -2597,16 +2597,16 @@ function TableDoFHandler( isUs )
 end
 
 -----------------------------------------------------------------------------------------------------------------------
--- LEKMOD_OPEN_BORDERS_INDEFINITE: separate trade items "Open Borders (10 turns)" and "Open Borders (until war)".
+-- OPEN_BORDERS_INDEFINITE: separate trade items "Open Borders (10 turns)" and "Open Borders (until war)".
 -- Both are TRADE_ITEM_OPEN_BORDERS; the until-war one has the duration OPEN_BORDERS_INDEFINITE_DURATION.
 -- Its buttons exist in SimpleDiploTrade.xml (trades between humans); screens without them show the 10-turn item only.
 -----------------------------------------------------------------------------------------------------------------------
-function LekmodIsOpenBordersIndefinite( duration )
+function IsOpenBordersIndefinite( duration )
 	return GameDefines.OPEN_BORDERS_INDEFINITE_DURATION ~= nil and duration ~= nil and duration >= GameDefines.OPEN_BORDERS_INDEFINITE_DURATION;
 end
 
 -- Duration of the open borders item that playerID gives in the current deal, or nil
-function LekmodGetOpenBordersDuration( playerID )
+function GetOpenBordersDuration( playerID )
 	local duration = nil;
 	g_Deal:ResetIterator();
 	repeat
@@ -2620,15 +2620,15 @@ function LekmodGetOpenBordersDuration( playerID )
 	return duration;
 end
 
-function LekmodUpdateOpenBordersIndefPocket( control, bAllowed, strSuffix )
+function UpdateOpenBordersIndefPocket( control, bAllowed, strSuffix )
 	if control == nil then return; end
 	control:SetDisabled( not bAllowed );
 	control:GetTextControl():SetColorByName( bAllowed and "Beige_Black" or "Gray_Black" );
-	control:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_INDEFINITE_TT" ) .. ( strSuffix or "" ) );
+	control:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_INDEFINITE_TT" ) .. ( strSuffix or "" ) );
 end
 
 -- End of DisplayDeal: put the until-war buttons in the right place
-function LekmodSyncOpenBordersIndef()
+function SyncOpenBordersIndef()
 	if Controls.UsPocketOpenBordersIndef == nil then return; end
 	local sides = { { "Us", g_iUs }, { "Them", g_iThem } };
 	for _, side in ipairs( sides ) do
@@ -2636,12 +2636,12 @@ function LekmodSyncOpenBordersIndef()
 		local pocketIndef = Controls[ side[1] .. "PocketOpenBordersIndef" ];
 		local tableTimed = Controls[ side[1] .. "TableOpenBorders" ];
 		local tableIndef = Controls[ side[1] .. "TableOpenBordersIndef" ];
-		local duration = LekmodGetOpenBordersDuration( side[2] );
+		local duration = GetOpenBordersDuration( side[2] );
 		if duration == nil then
 			pocketIndef:SetHide( pocket:IsHidden() );
 			tableIndef:SetHide( true );
 		else
-			local bIndef = LekmodIsOpenBordersIndefinite( duration );
+			local bIndef = IsOpenBordersIndefinite( duration );
 			pocketIndef:SetHide( true );
 			tableTimed:SetHide( bIndef );
 			tableIndef:SetHide( not bIndef );
@@ -2650,26 +2650,26 @@ function LekmodSyncOpenBordersIndef()
 end
 
 -- Open borders always go both ways (New Specs 27): add and remove both sides' items together
-function LekmodAddOpenBordersBothWays( iDuration )
+function AddOpenBordersBothWays( iDuration )
 	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iUs );
 	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iThem );
 	g_Deal:AddOpenBorders( g_iUs, iDuration );
 	g_Deal:AddOpenBorders( g_iThem, iDuration );
 end
 
-function LekmodRemoveOpenBordersBothWays()
+function RemoveOpenBordersBothWays()
 	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iUs );
 	g_Deal:RemoveByType( TradeableItems.TRADE_ITEM_OPEN_BORDERS, g_iThem );
 end
 
 function PocketOpenBordersIndefHandler( isUs )
-	LekmodAddOpenBordersBothWays( GameDefines.OPEN_BORDERS_INDEFINITE_DURATION );
+	AddOpenBordersBothWays( GameDefines.OPEN_BORDERS_INDEFINITE_DURATION );
 	DisplayDeal();
 	DoUIDealChangedByHuman();
 end
 
 function TableOpenBordersIndefHandler( isUs )
-	LekmodRemoveOpenBordersBothWays();
+	RemoveOpenBordersBothWays();
 	DoClearTable();
 	DisplayDeal();
 	DoUIDealChangedByHuman();
@@ -2687,7 +2687,7 @@ if Controls.UsPocketOpenBordersIndef ~= nil and GameDefines.OPEN_BORDERS_INDEFIN
 	Controls.UsTableOpenBordersIndef:SetHide( true );
 	Controls.ThemTableOpenBordersIndef:SetHide( true );
 	-- The 10-turn buttons say so, next to the until-war ones
-	local strTimed = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_OPEN_BORDERS_TIMED", GameDefines.OPEN_BORDERS_DURATION or 10 );
+	local strTimed = Locale.ConvertTextKey( "TXT_KEY_DIPLO_OPEN_BORDERS_TIMED", GameDefines.OPEN_BORDERS_DURATION or 10 );
 	Controls.UsPocketOpenBorders:SetText( strTimed );
 	Controls.ThemPocketOpenBorders:SetText( strTimed );
 	Controls.UsTableOpenBorders:SetText( strTimed );
@@ -2699,7 +2699,7 @@ end
 -----------------------------------------------------------------------------------------------------------------------
 function PocketOpenBordersHandler( isUs )
 
-    LekmodAddOpenBordersBothWays( g_iDealDuration );
+    AddOpenBordersBothWays( g_iDealDuration );
     DisplayDeal();
     DoUIDealChangedByHuman();
 end
@@ -2710,7 +2710,7 @@ Controls.ThemPocketOpenBorders:SetVoid1( 0 );
 
 function TableOpenBordersHandler( isUs )
 
-    LekmodRemoveOpenBordersBothWays();
+    RemoveOpenBordersBothWays();
     DoClearTable();
     DisplayDeal();
     DoUIDealChangedByHuman();
@@ -3700,12 +3700,12 @@ ResetDisplay();
 DisplayDeal();
 
 -----------------------------------------------------------------------------------------------------------------------
--- LEKMOD_GPT_DEAL_FIXED_DURATION: two Gold per Turn items, paid for GOLD_PER_TURN_DEAL_DURATION (10) or
+-- GPT_DEAL_FIXED_DURATION: two Gold per Turn items, paid for GOLD_PER_TURN_DEAL_DURATION (10) or
 -- GOLD_PER_TURN_DEAL_DURATION_LONG (20) turns. Both are TRADE_ITEM_GOLD_PER_TURN; the DLL keeps the long length only
 -- when asked for exactly that. The long buttons exist in SimpleDiploTrade.xml (trades between humans).
 -----------------------------------------------------------------------------------------------------------------------
 -- Duration of the Gold per Turn item that playerID gives in the current deal (the short length if there is none)
-function LekmodGetGoldPerTurnDuration( playerID )
+function GetGoldPerTurnDuration( playerID )
 	local duration = GameDefines.GOLD_PER_TURN_DEAL_DURATION or g_iDealDuration;
 	g_Deal:ResetIterator();
 	repeat
@@ -3720,7 +3720,7 @@ function LekmodGetGoldPerTurnDuration( playerID )
 end
 
 -- End of DisplayDeal: both pocket buttons name their length; the long one follows the short one's state
-function LekmodSyncGoldPerTurnLong()
+function SyncGoldPerTurnLong()
 	if Controls.UsPocketGoldPerTurnLong == nil or GameDefines.GOLD_PER_TURN_DEAL_DURATION_LONG == nil then return; end
 	local iShort = GameDefines.GOLD_PER_TURN_DEAL_DURATION or g_iDealDuration;
 	local iLong = GameDefines.GOLD_PER_TURN_DEAL_DURATION_LONG;
@@ -3729,13 +3729,13 @@ function LekmodSyncGoldPerTurnLong()
 		local pocket = Controls[ side[1] .. "PocketGoldPerTurn" ];
 		local pocketLong = Controls[ side[1] .. "PocketGoldPerTurnLong" ];
 		local strGold = side[3]:CalculateGoldRate() .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_GOLD_PER_TURN" );
-		pocket:SetText( strGold .. " " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_TURNS_SUFFIX", iShort ) );
-		pocketLong:SetText( strGold .. " " .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_TURNS_SUFFIX", iLong ) );
+		pocket:SetText( strGold .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_TURNS_SUFFIX", iShort ) );
+		pocketLong:SetText( strGold .. " " .. Locale.ConvertTextKey( "TXT_KEY_DIPLO_TURNS_SUFFIX", iLong ) );
 		local bDisabled = pocket:IsDisabled();
 		pocketLong:SetHide( pocket:IsHidden() );
 		pocketLong:SetDisabled( bDisabled );
 		pocketLong:GetTextControl():SetColorByName( bDisabled and "Gray_Black" or "Beige_Black" );
-		pocketLong:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_DIPLO_GPT_TT", iLong ) );
+		pocketLong:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_DIPLO_GPT_TT", iLong ) );
 	end
 end
 

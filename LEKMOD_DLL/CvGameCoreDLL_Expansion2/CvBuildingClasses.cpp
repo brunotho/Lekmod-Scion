@@ -91,7 +91,7 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iMinAreaSize(0),
 	m_iConquestProbability(0),
 	m_iHealRateChange(0),
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	m_iCityHealRate(0),
 	m_iAdjacentEnemyDamage(0),
 	m_iHillCityStrength(0),
@@ -99,74 +99,74 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_iCityAttackRangeChange(0),
 	m_iNukeUnitDamageFixed(0),
 	m_bAirportRebase(false),
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	m_iTradeRouteOriginYieldModifier(0),
-	m_iLekmodTradeRecipientGoldPerEra(0),
-	m_iLekmodInternalTradePerPartnerMod(0),
+	m_iTradeRecipientGoldPerEra(0),
+	m_iInternalTradePerPartnerMod(0),
 #endif
 #ifdef LEKMOD_PORTUGAL
-	m_iLekmodEffectsNeedClass1(NO_BUILDINGCLASS),
-	m_iLekmodEffectsNeedClass2(NO_BUILDINGCLASS),
-	m_iLekmodCapitalYieldType(NO_YIELD),
-	m_iLekmodCapitalYield(0),
-	m_iLekmodTradeToCapitalGoldPerEra(0),
-	m_iLekmodTradeFromCapitalFood(0),
+	m_iEffectsNeedClass1(NO_BUILDINGCLASS),
+	m_iEffectsNeedClass2(NO_BUILDINGCLASS),
+	m_iCapitalYieldType(NO_YIELD),
+	m_iCapitalYield(0),
+	m_iTradeToCapitalGoldPerEra(0),
+	m_iTradeFromCapitalFood(0),
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	m_iLekmodBuildingProductionPerCity(0),
-	m_iLekmodInstantSciencePerPop(0),
-	m_bLekmodYieldsOnCityTile(false),
+#ifdef POST_CHANGES
+	m_iBuildingProductionPerCity(0),
+	m_iInstantSciencePerPop(0),
+	m_bYieldsOnCityTile(false),
 #endif
-#ifdef LEKMOD_MINOR_TRAIT_BUILDINGS
+#ifdef MINOR_TRAIT_BUILDINGS
 	m_iLekmodMinorCivTrait(-1),
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	m_iLekmodSpecialMinorCiv(-1),
-	m_iLekmodSpecialEra(-1),
-	m_iLekmodGlobalGreatScientistRate(0),
-	m_iLekmodGlobalGreatArtsRate(0),
-	m_iLekmodRegionalLuxuryHappiness(0),
-	m_iLekmodCollectArtTurns(0),
-	m_iLekmodCollectArtEra(-1),
+#ifdef SPECIAL_CITY_STATES
+	m_iSpecialMinorCiv(-1),
+	m_iSpecialEra(-1),
+	m_iGlobalGreatScientistRate(0),
+	m_iGlobalGreatArtsRate(0),
+	m_iRegionalLuxuryHappiness(0),
+	m_iCollectArtTurns(0),
+	m_iCollectArtEra(-1),
 #endif
 #endif
 	m_bNearRiver(false),
 	m_bNoMaintenanceOnRiver(false),
 	m_iRevealResource(-1),
-	m_bLekmodWorshipHouse(false),
+	m_bWorshipHouse(false),
 	m_iLekmodGreatWorkYieldModifier(0),
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	m_iLekmodGreatWorkFilledGPRateModifier(0),
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_bLekmodLockedGreatWorkSlots(false),
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	m_iGreatWorkFilledGPRateModifier(0),
+#ifdef SPECS_2026_10_24
+	m_bLockedGreatWorkSlots(false),
 #endif
-	m_iLekmodGreatWorkFilledNearbyTourismMod(0),
-	m_iLekmodGreatWorkFilledNearbyTourismRange(0),
-	m_iLekmodNearbyMinorRestingInfluence(0),
-	m_iLekmodNearbyMinorRange(0),
+	m_iGreatWorkFilledNearbyTourismMod(0),
+	m_iGreatWorkFilledNearbyTourismRange(0),
+	m_iNearbyMinorRestingInfluence(0),
+	m_iNearbyMinorRange(0),
 	m_iLekmodNearbyEnemyCombatMod(0),
 	m_iLekmodNearbyEnemyCombatRange(0),
-	m_iLekmodClosestCoastalMinorInfluence(0),
-	m_bLekmodClosestCoastalMinorTradeQuest(false),
-	m_iLekmodGoldenAgePopulationChange(0),
+	m_iClosestCoastalMinorInfluence(0),
+	m_bClosestCoastalMinorTradeQuest(false),
+	m_iGoldenAgePopulationChange(0),
 #endif
-#ifdef LEKMOD_SPY_WONDERS
-	m_iLekmodEnemySpyStealSlower(0),
-	m_iLekmodEnemySpyStealTurns(0),
-	m_iLekmodGuardLevelChange(0),
-	m_bLekmodExecuteCaughtSpies(false),
-	m_bLekmodBlockForeignSpies(false),
-	m_bLekmodFastSpyEstablish(false),
-	m_bLekmodDemographicsBlackout(false),
-	m_iLekmodSpyReviveTurnsChange(0),
-	m_bLekmodStolenScienceGold(false),
-	m_iLekmodCoupGoldPerEra(0),
-#ifdef LEKMOD_CITY_VISION_BUILDINGS
-	m_iLekmodCityVisionChange(0),
+#ifdef SPY_WONDERS
+	m_iEnemySpyStealSlower(0),
+	m_iEnemySpyStealTurns(0),
+	m_iGuardLevelChange(0),
+	m_bExecuteCaughtSpies(false),
+	m_bBlockForeignSpies(false),
+	m_bFastSpyEstablish(false),
+	m_bDemographicsBlackout(false),
+	m_iSpyReviveTurnsChange(0),
+	m_bStolenScienceGold(false),
+	m_iCoupGoldPerEra(0),
+#ifdef CITY_VISION_BUILDINGS
+	m_iCityVisionChange(0),
 #endif
-	m_bLekmodExtraWorldLeaderVote(false),
+	m_bExtraWorldLeaderVote(false),
 #endif
-#ifdef LEKMOD_TERRITORY_HEAL
+#ifdef TERRITORY_HEAL
 	m_iTerritoryHealChange(0),
 #endif
 	m_iHappiness(0),
@@ -227,8 +227,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 #endif
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS)
 	m_iGreatWorkHappiness(0),
-#ifdef LEKMOD_POLICY_REWORK
-	m_bLekmodPolicyGranted(false),
+#ifdef POLICY_REWORK
+	m_bPolicyGranted(false),
 #endif
 #endif
 	m_iPreferredDisplayPosition(0),
@@ -297,8 +297,8 @@ CvBuildingEntry::CvBuildingEntry(void):
 	m_ppiEraEnhancedYieldChange(NULL),
 #endif
 	m_piUnitCombatFreeExperience(NULL),
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-	m_piLekmodGlobalUnitCombatFreeExperience(NULL),
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+	m_piGlobalUnitCombatFreeExperience(NULL),
 #endif
 	m_piUnitCombatProductionModifiers(NULL),
 #ifdef LEKMOD_v34
@@ -408,8 +408,8 @@ CvBuildingEntry::~CvBuildingEntry(void)
 	CvDatabaseUtility::SafeDelete2DArray(m_ppiEraEnhancedYieldChange);
 #endif
 	SAFE_DELETE_ARRAY(m_piUnitCombatFreeExperience);
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-	SAFE_DELETE_ARRAY(m_piLekmodGlobalUnitCombatFreeExperience);
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+	SAFE_DELETE_ARRAY(m_piGlobalUnitCombatFreeExperience);
 #endif
 	SAFE_DELETE_ARRAY(m_piUnitCombatProductionModifiers);
 #ifdef LEKMOD_v34
@@ -556,7 +556,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iNukeModifier = kResults.GetInt("NukeModifier");
 	m_iNukeExplosionRand = kResults.GetInt("NukeExplosionRand");
 	m_iHealRateChange = kResults.GetInt("HealRateChange");
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	m_iCityHealRate = kResults.GetInt("CityHealRate");
 	m_iAdjacentEnemyDamage = kResults.GetInt("AdjacentEnemyDamage");
 	m_iHillCityStrength = kResults.GetInt("HillCityStrength");
@@ -564,25 +564,25 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	m_iCityAttackRangeChange = kResults.GetInt("CityAttackRangeChange");
 	m_iNukeUnitDamageFixed = kResults.GetInt("NukeUnitDamageFixed");
 	m_bAirportRebase = kResults.GetBool("AirportRebase");
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	m_iTradeRouteOriginYieldModifier = kResults.GetInt("TradeRouteOriginYieldModifier");
-	m_iLekmodTradeRecipientGoldPerEra = kResults.GetInt("LekmodTradeRecipientGoldPerEra");
-	m_iLekmodInternalTradePerPartnerMod = kResults.GetInt("LekmodInternalTradePerPartnerMod");
+	m_iTradeRecipientGoldPerEra = kResults.GetInt("TradeRecipientGoldPerEra");
+	m_iInternalTradePerPartnerMod = kResults.GetInt("InternalTradePerPartnerMod");
 #endif
 #ifdef LEKMOD_PORTUGAL
-	m_iLekmodEffectsNeedClass1 = GC.getInfoTypeForString(kResults.GetText("LekmodEffectsNeedClass1"), true);
-	m_iLekmodEffectsNeedClass2 = GC.getInfoTypeForString(kResults.GetText("LekmodEffectsNeedClass2"), true);
-	m_iLekmodCapitalYieldType = GC.getInfoTypeForString(kResults.GetText("LekmodCapitalYieldType"), true);
-	m_iLekmodCapitalYield = kResults.GetInt("LekmodCapitalYield");
-	m_iLekmodTradeToCapitalGoldPerEra = kResults.GetInt("LekmodTradeToCapitalGoldPerEra");
-	m_iLekmodTradeFromCapitalFood = kResults.GetInt("LekmodTradeFromCapitalFood");
+	m_iEffectsNeedClass1 = GC.getInfoTypeForString(kResults.GetText("EffectsNeedClass1"), true);
+	m_iEffectsNeedClass2 = GC.getInfoTypeForString(kResults.GetText("EffectsNeedClass2"), true);
+	m_iCapitalYieldType = GC.getInfoTypeForString(kResults.GetText("CapitalYieldType"), true);
+	m_iCapitalYield = kResults.GetInt("CapitalYield");
+	m_iTradeToCapitalGoldPerEra = kResults.GetInt("TradeToCapitalGoldPerEra");
+	m_iTradeFromCapitalFood = kResults.GetInt("TradeFromCapitalFood");
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	m_iLekmodBuildingProductionPerCity = kResults.GetInt("LekmodBuildingProductionPerCity");
-	m_iLekmodInstantSciencePerPop = kResults.GetInt("LekmodInstantSciencePerPop");
-	m_bLekmodYieldsOnCityTile = kResults.GetBool("LekmodYieldsOnCityTile");
+#ifdef POST_CHANGES
+	m_iBuildingProductionPerCity = kResults.GetInt("BuildingProductionPerCity");
+	m_iInstantSciencePerPop = kResults.GetInt("InstantSciencePerPop");
+	m_bYieldsOnCityTile = kResults.GetBool("YieldsOnCityTile");
 #endif
-#ifdef LEKMOD_MINOR_TRAIT_BUILDINGS
+#ifdef MINOR_TRAIT_BUILDINGS
 	{
 		// MinorCivTraitTypes is a fixed enum: map the trait's type name to it
 		const char* szTrait = kResults.GetText("LekmodMinorCivTrait");
@@ -594,71 +594,71 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		else if (strTrait == "MINOR_CIV_TRAIT_MERCANTILE") m_iLekmodMinorCivTrait = MINOR_CIV_TRAIT_MERCANTILE;
 		else if (strTrait == "MINOR_CIV_TRAIT_RELIGIOUS") m_iLekmodMinorCivTrait = MINOR_CIV_TRAIT_RELIGIOUS;
 		else if (strTrait == "MINOR_CIV_TRAIT_SCIENTIFIC") m_iLekmodMinorCivTrait = MINOR_CIV_TRAIT_SCIENTIFIC;
-		// eras are resolved when first needed (GetLekmodEraLevel)
-		const char* aszCols[3] = { "LekmodEraLevel1", "LekmodEraLevel2", "LekmodEraLevel3" };
+		// eras are resolved when first needed (GetEraLevel)
+		const char* aszCols[3] = { "EraLevel1", "EraLevel2", "EraLevel3" };
 		for (int i = 0; i < 3; i++)
 		{
 			const char* szEra = kResults.GetText(aszCols[i]);
-			m_astrLekmodEraLevel[i] = szEra ? szEra : "";
+			m_astrEraLevel[i] = szEra ? szEra : "";
 		}
 	}
 #endif
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	{
-		const char* szText = kResults.GetText("LekmodSpecialMinorCiv");
-		m_iLekmodSpecialMinorCiv = (szText && szText[0]) ? GC.getInfoTypeForString(szText, true) : -1;
+		const char* szText = kResults.GetText("SpecialMinorCiv");
+		m_iSpecialMinorCiv = (szText && szText[0]) ? GC.getInfoTypeForString(szText, true) : -1;
 		szText = kResults.GetText("LekmodSpecialEra");
-		m_iLekmodSpecialEra = (szText && szText[0]) ? GC.getInfoTypeForString(szText, true) : -1;
+		m_iSpecialEra = (szText && szText[0]) ? GC.getInfoTypeForString(szText, true) : -1;
 		szText = kResults.GetText("LekmodCollectArtEra");
-		m_iLekmodCollectArtEra = (szText && szText[0]) ? GC.getInfoTypeForString(szText, true) : -1;
-		m_iLekmodGlobalGreatScientistRate = kResults.GetInt("LekmodGlobalGreatScientistRate");
-		m_iLekmodGlobalGreatArtsRate = kResults.GetInt("LekmodGlobalGreatArtsRate");
-		m_iLekmodRegionalLuxuryHappiness = kResults.GetInt("LekmodRegionalLuxuryHappiness");
-		m_iLekmodCollectArtTurns = kResults.GetInt("LekmodCollectArtTurns");
+		m_iCollectArtEra = (szText && szText[0]) ? GC.getInfoTypeForString(szText, true) : -1;
+		m_iGlobalGreatScientistRate = kResults.GetInt("LekmodGlobalGreatScientistRate");
+		m_iGlobalGreatArtsRate = kResults.GetInt("LekmodGlobalGreatArtsRate");
+		m_iRegionalLuxuryHappiness = kResults.GetInt("LekmodRegionalLuxuryHappiness");
+		m_iCollectArtTurns = kResults.GetInt("LekmodCollectArtTurns");
 	}
 #endif
 	m_bNearRiver = kResults.GetBool("NearRiver");
 	m_bNoMaintenanceOnRiver = kResults.GetBool("NoMaintenanceOnRiver");
 	m_iRevealResource = GC.getInfoTypeForString(kResults.GetText("RevealResource"), true);
-	m_bLekmodWorshipHouse = kResults.GetBool("WorshipHouse");
+	m_bWorshipHouse = kResults.GetBool("WorshipHouse");
 	m_iLekmodGreatWorkYieldModifier = kResults.GetInt("GreatWorkYieldModifier");
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	m_iLekmodGreatWorkFilledGPRateModifier = kResults.GetInt("GreatWorkFilledGPRateModifier");
-#ifdef LEKMOD_SPECS_2026_10_24
-	m_bLekmodLockedGreatWorkSlots = kResults.GetBool("LekmodLockedGreatWorkSlots");
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	m_iGreatWorkFilledGPRateModifier = kResults.GetInt("GreatWorkFilledGPRateModifier");
+#ifdef SPECS_2026_10_24
+	m_bLockedGreatWorkSlots = kResults.GetBool("LockedGreatWorkSlots");
 	{
-		const char* szFree = kResults.GetText("LekmodFreeBuildingThisCityType");
-		m_strLekmodFreeBuildingThisCityType = (szFree != NULL) ? szFree : "";
+		const char* szFree = kResults.GetText("FreeBuildingThisCityType");
+		m_strFreeBuildingThisCityType = (szFree != NULL) ? szFree : "";
 	}
 #endif
-	m_iLekmodGreatWorkFilledNearbyTourismMod = kResults.GetInt("GreatWorkFilledNearbyTourismMod");
-	m_iLekmodGreatWorkFilledNearbyTourismRange = kResults.GetInt("GreatWorkFilledNearbyTourismRange");
-	m_iLekmodNearbyMinorRestingInfluence = kResults.GetInt("NearbyMinorRestingInfluence");
-	m_iLekmodNearbyMinorRange = kResults.GetInt("NearbyMinorRange");
+	m_iGreatWorkFilledNearbyTourismMod = kResults.GetInt("GreatWorkFilledNearbyTourismMod");
+	m_iGreatWorkFilledNearbyTourismRange = kResults.GetInt("GreatWorkFilledNearbyTourismRange");
+	m_iNearbyMinorRestingInfluence = kResults.GetInt("NearbyMinorRestingInfluence");
+	m_iNearbyMinorRange = kResults.GetInt("NearbyMinorRange");
 	m_iLekmodNearbyEnemyCombatMod = kResults.GetInt("NearbyEnemyCombatMod");
 	m_iLekmodNearbyEnemyCombatRange = kResults.GetInt("NearbyEnemyCombatRange");
-	m_iLekmodClosestCoastalMinorInfluence = kResults.GetInt("ClosestCoastalMinorInfluence");
-	m_bLekmodClosestCoastalMinorTradeQuest = kResults.GetBool("ClosestCoastalMinorTradeQuest");
-	m_iLekmodGoldenAgePopulationChange = kResults.GetInt("GoldenAgePopulationChange");
+	m_iClosestCoastalMinorInfluence = kResults.GetInt("ClosestCoastalMinorInfluence");
+	m_bClosestCoastalMinorTradeQuest = kResults.GetBool("ClosestCoastalMinorTradeQuest");
+	m_iGoldenAgePopulationChange = kResults.GetInt("GoldenAgePopulationChange");
 #endif
-#ifdef LEKMOD_SPY_WONDERS
-	m_iLekmodEnemySpyStealSlower = kResults.GetInt("EnemySpyStealSlower");
-	m_iLekmodEnemySpyStealTurns = kResults.GetInt("EnemySpyStealTurns");
-	m_iLekmodGuardLevelChange = kResults.GetInt("GuardLevelChange");
-	m_bLekmodExecuteCaughtSpies = kResults.GetBool("ExecuteCaughtSpies");
-	m_bLekmodBlockForeignSpies = kResults.GetBool("BlockForeignSpies");
-	m_bLekmodFastSpyEstablish = kResults.GetBool("FastSpyEstablish");
-	m_bLekmodDemographicsBlackout = kResults.GetBool("DemographicsBlackout");
-	m_iLekmodSpyReviveTurnsChange = kResults.GetInt("SpyReviveTurnsChange");
-	m_bLekmodStolenScienceGold = kResults.GetBool("StolenScienceGold");
-	m_iLekmodCoupGoldPerEra = kResults.GetInt("CoupGoldPerEra");
-#ifdef LEKMOD_CITY_VISION_BUILDINGS
-	m_iLekmodCityVisionChange = kResults.GetInt("CityVisionChange");
+#ifdef SPY_WONDERS
+	m_iEnemySpyStealSlower = kResults.GetInt("EnemySpyStealSlower");
+	m_iEnemySpyStealTurns = kResults.GetInt("EnemySpyStealTurns");
+	m_iGuardLevelChange = kResults.GetInt("GuardLevelChange");
+	m_bExecuteCaughtSpies = kResults.GetBool("ExecuteCaughtSpies");
+	m_bBlockForeignSpies = kResults.GetBool("BlockForeignSpies");
+	m_bFastSpyEstablish = kResults.GetBool("FastSpyEstablish");
+	m_bDemographicsBlackout = kResults.GetBool("DemographicsBlackout");
+	m_iSpyReviveTurnsChange = kResults.GetInt("SpyReviveTurnsChange");
+	m_bStolenScienceGold = kResults.GetBool("StolenScienceGold");
+	m_iCoupGoldPerEra = kResults.GetInt("CoupGoldPerEra");
+#ifdef CITY_VISION_BUILDINGS
+	m_iCityVisionChange = kResults.GetInt("CityVisionChange");
 #endif
-	m_bLekmodExtraWorldLeaderVote = kResults.GetBool("ExtraWorldLeaderVote");
+	m_bExtraWorldLeaderVote = kResults.GetBool("ExtraWorldLeaderVote");
 #endif
-#ifdef LEKMOD_TERRITORY_HEAL
+#ifdef TERRITORY_HEAL
 	m_iTerritoryHealChange = kResults.GetInt("TerritoryHealChange");
 #endif
 	m_iHappiness = kResults.GetInt("Happiness");
@@ -734,8 +734,8 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 #endif
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS)
 	m_iGreatWorkHappiness = kResults.GetInt("GreatWorkHappiness");
-#ifdef LEKMOD_POLICY_REWORK
-	m_bLekmodPolicyGranted = kResults.GetBool("LekmodPolicyGranted");
+#ifdef POLICY_REWORK
+	m_bPolicyGranted = kResults.GetBool("PolicyGranted");
 #endif
 #endif
 	m_iPreferredDisplayPosition = kResults.GetInt("DisplayPosition");
@@ -903,8 +903,8 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 	//kUtility.PopulateArrayByValue(m_piProductionTraits, "Traits", "Building_ProductionTraits", "TraitType", "BuildingType", szBuildingType, "Trait");
 
 	kUtility.PopulateArrayByValue(m_piUnitCombatFreeExperience, "UnitCombatInfos", "Building_UnitCombatFreeExperiences", "UnitCombatType", "BuildingType", szBuildingType, "Experience");
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-	kUtility.PopulateArrayByValue(m_piLekmodGlobalUnitCombatFreeExperience, "UnitCombatInfos", "Building_LekmodGlobalUnitCombatFreeExperiences", "UnitCombatType", "BuildingType", szBuildingType, "Experience");
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+	kUtility.PopulateArrayByValue(m_piGlobalUnitCombatFreeExperience, "UnitCombatInfos", "Building_GlobalUnitCombatFreeExperiences", "UnitCombatType", "BuildingType", szBuildingType, "Experience");
 #endif
 	kUtility.PopulateArrayByValue(m_piUnitCombatProductionModifiers, "UnitCombatInfos", "Building_UnitCombatProductionModifiers", "UnitCombatType", "BuildingType", szBuildingType, "Modifier");
 	kUtility.PopulateArrayByValue(m_piDomainFreeExperience, "Domains", "Building_DomainFreeExperiences", "DomainType", "BuildingType", szBuildingType, "Experience", 0, NUM_DOMAIN_TYPES);
@@ -939,7 +939,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 				"SELECT Yields.ID as YieldID, COALESCE(GreatWorkClasses.ID, -1) as GreatWorkClassID, YieldChange, HoldingYield "
 				"FROM Building_GreatWorkYieldChanges "
 				"INNER JOIN Yields on Yields.Type = YieldType "
-#ifdef LEKMOD_GREAT_WORK_YIELD_MODIFIER
+#ifdef GREAT_WORK_YIELD_MODIFIER
 				"LEFT JOIN GreatWorkClasses on GreatWorkClasses.Type = GreatWorkClassType "
 #else
 				"INNER JOIN GreatWorkClasses on GreatWorkClasses.Type = GreatWorkClassType "
@@ -954,7 +954,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			const int GreatWorkClassID = pResults->GetInt(1);
 			const int YieldChange = pResults->GetInt(2);
 			const int HoldingYield = pResults->GetInt(3);
-#ifdef LEKMOD_GREAT_WORK_YIELD_MODIFIER
+#ifdef GREAT_WORK_YIELD_MODIFIER
 			m_piBuildingGreatWorkYieldChange[YieldID] += HoldingYield;
 			if (GreatWorkClassID == NO_GREAT_WORK_CLASS)
 				m_piCityGreatWorkYieldChange[YieldID] += YieldChange;
@@ -1286,9 +1286,9 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		}
 	}
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
 	{
-		m_aLekmodTechTerrainYields.clear();
+		m_aTechTerrainYields.clear();
 		std::string strKey("Building_TechTerrainYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
@@ -1303,79 +1303,79 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			LekmodBuildingTechTerrainYield kEntry;
+			BuildingTechTerrainYield kEntry;
 			kEntry.m_eTech = (TechTypes)pResults->GetInt(0);
 			kEntry.m_eTerrain = (TerrainTypes)pResults->GetInt(1);
 			kEntry.m_eYield = (YieldTypes)pResults->GetInt(2);
 			kEntry.m_iYield = pResults->GetInt(3);
-			m_aLekmodTechTerrainYields.push_back(kEntry);
+			m_aTechTerrainYields.push_back(kEntry);
 		}
 	}
 #endif
-#ifdef LEKMOD_BUILDING_START_TURN_MOVES
-	m_iLekmodStartTurnMovesMountedCivilian = kResults.GetInt("StartTurnMovesMountedCivilian");
+#ifdef BUILDING_START_TURN_MOVES
+	m_iStartTurnMovesMountedCivilian = kResults.GetInt("StartTurnMovesMountedCivilian");
 #endif
-#ifdef LEKMOD_CIV_ONLY_BUILDINGS
-	m_iLekmodRequiredCivilization = GC.getInfoTypeForString(kResults.GetText("RequiredCivilization"), true);
-	m_iLekmodPrereqTechOr = GC.getInfoTypeForString(kResults.GetText("LekmodPrereqTechOr"), true);
+#ifdef CIV_ONLY_BUILDINGS
+	m_iRequiredCivilization = GC.getInfoTypeForString(kResults.GetText("RequiredCivilization"), true);
+	m_iPrereqTechOr = GC.getInfoTypeForString(kResults.GetText("PrereqTechOr"), true);
 #endif
-#ifdef LEKMOD_BUILDING_FILLED_SLOT_TOURISM
-	m_iLekmodGreatWorkFilledTourismModifier = kResults.GetInt("GreatWorkFilledTourismModifier");
+#ifdef BUILDING_FILLED_SLOT_TOURISM
+	m_iGreatWorkFilledTourismModifier = kResults.GetInt("GreatWorkFilledTourismModifier");
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	m_bLekmodFreePlotPurchase = kResults.GetBool("FreePlotPurchase");
+#ifdef CIV_TRAIT_FLAGS
+	m_bFreePlotPurchase = kResults.GetBool("FreePlotPurchase");
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
+#ifdef CITY_TIMED_BUILDINGS
 	{
-		m_aLekmodLocalSpecialistYields.clear();
-		std::string strKey("Building_LekmodLocalSpecialistYields");
+		m_aLocalSpecialistYields.clear();
+		std::string strKey("Building_LocalSpecialistYields");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "select Specialists.ID, Yields.ID, Yield from Building_LekmodLocalSpecialistYields "
+			pResults = kUtility.PrepareResults(strKey, "select Specialists.ID, Yields.ID, Yield from Building_LocalSpecialistYields "
 				"inner join Specialists on Specialists.Type = SpecialistType inner join Yields on Yields.Type = YieldType where BuildingType = ?");
 		}
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
-			m_aLekmodLocalSpecialistYields.push_back(std::make_pair(pResults->GetInt(0), std::make_pair(pResults->GetInt(1), pResults->GetInt(2))));
+			m_aLocalSpecialistYields.push_back(std::make_pair(pResults->GetInt(0), std::make_pair(pResults->GetInt(1), pResults->GetInt(2))));
 		pResults->Reset();
 	}
-	m_bLekmodSpreadCapitalReligionOnBuild = kResults.GetBool("LekmodSpreadCapitalReligionOnBuild");
-	m_iLekmodStartTurnMovesAround = kResults.GetInt("LekmodStartTurnMovesAround");
-	m_iLekmodIsolatedPlotCultureCostMod = kResults.GetInt("LekmodIsolatedPlotCultureCostMod");
-	m_iLekmodIsolatedRange = kResults.GetInt("LekmodIsolatedRange");
-	m_iLekmodTimedBuilding = GC.getInfoTypeForString(kResults.GetText("LekmodTimedBuilding"), true);
-	m_iLekmodTimedBuildingTurns = kResults.GetInt("LekmodTimedBuildingTurns");
-	m_iLekmodWLTKDTurnsOnBuild = kResults.GetInt("LekmodWLTKDTurnsOnBuild");
-	m_iLekmodFreeFoundedReligionMissionaries = kResults.GetInt("LekmodFreeFoundedReligionMissionaries");
-	m_iLekmodTrainedUnitStackBuilding = GC.getInfoTypeForString(kResults.GetText("LekmodTrainedUnitStackBuilding"), true);
-	m_iLekmodTrainedUnitStackMax = kResults.GetInt("LekmodTrainedUnitStackMax");
+	m_bSpreadCapitalReligionOnBuild = kResults.GetBool("SpreadCapitalReligionOnBuild");
+	m_iStartTurnMovesAround = kResults.GetInt("StartTurnMovesAround");
+	m_iIsolatedPlotCultureCostMod = kResults.GetInt("IsolatedPlotCultureCostMod");
+	m_iIsolatedRange = kResults.GetInt("IsolatedRange");
+	m_iTimedBuilding = GC.getInfoTypeForString(kResults.GetText("TimedBuilding"), true);
+	m_iTimedBuildingTurns = kResults.GetInt("TimedBuildingTurns");
+	m_iWLTKDTurnsOnBuild = kResults.GetInt("WLTKDTurnsOnBuild");
+	m_iFreeFoundedReligionMissionaries = kResults.GetInt("FreeFoundedReligionMissionaries");
+	m_iTrainedUnitStackBuilding = GC.getInfoTypeForString(kResults.GetText("TrainedUnitStackBuilding"), true);
+	m_iTrainedUnitStackMax = kResults.GetInt("TrainedUnitStackMax");
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
+#ifdef BUILDING_PLOT_YIELDS
 	{
-		m_aLekmodPlotYields.clear();
-		std::string strKey("Building_LekmodPlotYields");
+		m_aPlotYields.clear();
+		std::string strKey("Building_PlotYields");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
 		{
 			pResults = kUtility.PrepareResults(strKey,
 				"select Yields.ID, Yield, coalesce(Terrains.ID, -1), coalesce(Features.ID, -1), coalesce(Resources.ID, -1), AdjacentLake, "
 				"coalesce(CityTerrains.ID, -1), coalesce(CityFeatures.ID, -1), CityAdjacentCount, "
-				"coalesce(ResourceClasses.ID, -1), Building_LekmodPlotYields.RequiresImprovement "
-				"from Building_LekmodPlotYields "
+				"coalesce(ResourceClasses.ID, -1), Building_PlotYields.RequiresImprovement "
+				"from Building_PlotYields "
 				"inner join Yields on Yields.Type = YieldType "
 				"left join Terrains on Terrains.Type = TerrainType "
 				"left join Features on Features.Type = FeatureType "
 				"left join Resources on Resources.Type = ResourceType "
 				"left join Terrains as CityTerrains on CityTerrains.Type = CityAdjacentTerrainType "
 				"left join Features as CityFeatures on CityFeatures.Type = CityAdjacentFeatureType "
-				"left join ResourceClasses on ResourceClasses.Type = Building_LekmodPlotYields.ResourceClassType "
+				"left join ResourceClasses on ResourceClasses.Type = Building_PlotYields.ResourceClassType "
 				"where BuildingType = ?");
 		}
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			LekmodBuildingPlotYield kEntry;
+			BuildingPlotYield kEntry;
 			kEntry.m_eYield = (YieldTypes)pResults->GetInt(0);
 			kEntry.m_iYield = pResults->GetInt(1);
 			kEntry.m_eTerrain = (TerrainTypes)pResults->GetInt(2);
@@ -1387,14 +1387,14 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			kEntry.m_iCityAdjacentCount = std::max(1, pResults->GetInt(8));
 			kEntry.m_eResourceClass = (ResourceClassTypes)pResults->GetInt(9);
 			kEntry.m_bRequiresImprovement = pResults->GetInt(10) != 0;
-			m_aLekmodPlotYields.push_back(kEntry);
+			m_aPlotYields.push_back(kEntry);
 		}
 	}
 #endif
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
+#ifdef CONDITIONAL_BUILDING_YIELDS
 	{
-		m_aLekmodConditionalYields.clear();
-		std::string strKey("Building_LekmodConditionalYields");
+		m_aConditionalYields.clear();
+		std::string strKey("Building_ConditionalYields");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
 		{
@@ -1402,7 +1402,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 				"select Yields.ID, Yield, coalesce(BuildingClasses.ID, -1), RequiresCoastal, RequiresFreshWater, ConnectedToCapital, RequiresCapital, PerConnectedCity, "
 				"coalesce(Terrains.ID, -1), coalesce(Features.ID, -1), AdjacentCount, OtherOwnCitiesRange, OtherOwnCitiesNeeded, PerForeignMajorCityRange, "
 				"PerSameBuildingRange, NoSameBuildingRange, PerPopulation, coalesce(Domains.ID, -1), coalesce(Eras.ID, -1), coalesce(TechEras.ID, -1), BordersForeignTerritory, BordersForeignCityOtherReligion "
-				"from Building_LekmodConditionalYields "
+				"from Building_ConditionalYields "
 				"inner join Yields on Yields.Type = YieldType "
 				"left join BuildingClasses on BuildingClasses.Type = RequiresBuildingClass "
 				"left join Terrains on Terrains.Type = AdjacentTerrainType "
@@ -1415,7 +1415,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			LekmodBuildingConditionalYield kEntry;
+			BuildingConditionalYield kEntry;
 			kEntry.m_eYield = (YieldTypes)pResults->GetInt(0);
 			kEntry.m_iYield = pResults->GetInt(1);
 			kEntry.m_eRequiredClass = (BuildingClassTypes)pResults->GetInt(2);
@@ -1438,13 +1438,13 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			kEntry.m_eAllTechsOfEra = (EraTypes)pResults->GetInt(19);
 			kEntry.m_bBordersForeign = pResults->GetInt(20) != 0;
 			kEntry.m_bBordersForeignCityOtherReligion = pResults->GetInt(21) != 0;
-			m_aLekmodConditionalYields.push_back(kEntry);
+			m_aConditionalYields.push_back(kEntry);
 		}
 	}
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
 	{
-		m_aLekmodAdjacentCityYields.clear();
+		m_aAdjacentCityYields.clear();
 		std::string strKey("Building_AdjacentCityPlotYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
@@ -1464,7 +1464,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			LekmodBuildingAdjacentYield kEntry;
+			BuildingAdjacentYield kEntry;
 			kEntry.m_eImprovement = (ImprovementTypes)pResults->GetInt(0);
 			kEntry.m_eResource = (ResourceTypes)pResults->GetInt(1);
 			kEntry.m_eTerrain = (TerrainTypes)pResults->GetInt(2);
@@ -1473,13 +1473,13 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			kEntry.m_iYield = pResults->GetInt(5);
 			kEntry.m_bLake = pResults->GetBool(6);
 			kEntry.m_eCityAdjacentImprovement = (ImprovementTypes)pResults->GetInt(7);
-			m_aLekmodAdjacentCityYields.push_back(kEntry);
+			m_aAdjacentCityYields.push_back(kEntry);
 		}
 	}
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 	{
-		m_aLekmodGreatWorkFilledYields.clear();
+		m_aGreatWorkFilledYields.clear();
 		std::string strKey("Building_GreatWorkFilledYields");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
@@ -1492,7 +1492,7 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			LekmodGreatWorkFilledYield kEntry;
+			GreatWorkFilledYield kEntry;
 			kEntry.m_eYield = (YieldTypes)pResults->GetInt(0);
 			kEntry.m_iYield = pResults->GetInt(1);
 			kEntry.m_bPerSlot = pResults->GetBool(2);
@@ -1500,11 +1500,11 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 			kEntry.m_bCityTile = pResults->GetBool(4);
 			kEntry.m_bGlobal = pResults->GetBool(5);
 			kEntry.m_bModifier = pResults->GetBool(6);
-			m_aLekmodGreatWorkFilledYields.push_back(kEntry);
+			m_aGreatWorkFilledYields.push_back(kEntry);
 		}
 	}
 	{
-		m_aLekmodEraHappiness.clear();
+		m_aEraHappiness.clear();
 		std::string strKey("Building_EraHappiness");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
@@ -1517,11 +1517,11 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			m_aLekmodEraHappiness.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
+			m_aEraHappiness.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
 		}
 	}
 	{
-		m_aLekmodFreshWaterImprovementYields.clear();
+		m_aFreshWaterImprovementYields.clear();
 		std::string strKey("Building_FreshWaterImprovementYieldChanges");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if(pResults == NULL)
@@ -1535,11 +1535,11 @@ bool CvBuildingEntry::CacheResults(Database::Results& kResults, CvDatabaseUtilit
 		pResults->Bind(1, szBuildingType);
 		while(pResults->Step())
 		{
-			LekmodFreshWaterImprovementYield kEntry;
+			FreshWaterImprovementYield kEntry;
 			kEntry.m_eImprovement = (ImprovementTypes)pResults->GetInt(0);
 			kEntry.m_eYield = (YieldTypes)pResults->GetInt(1);
 			kEntry.m_iYield = pResults->GetInt(2);
-			m_aLekmodFreshWaterImprovementYields.push_back(kEntry);
+			m_aFreshWaterImprovementYields.push_back(kEntry);
 		}
 	}
 #endif
@@ -2210,7 +2210,7 @@ int CvBuildingEntry::GetHealRateChange() const
 	return m_iHealRateChange;
 }
 
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 /// The city heals this many HP per turn (highest of its buildings; replaces the base rate when higher)
 int CvBuildingEntry::GetCityHealRate() const
 {
@@ -2252,7 +2252,7 @@ bool CvBuildingEntry::IsAirportRebase() const
 {
 	return m_bAirportRebase;
 }
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 
 /// % more of every yield the owner gets from trade routes starting in this city (Canal Project)
 int CvBuildingEntry::GetTradeRouteOriginYieldModifier() const
@@ -2261,79 +2261,79 @@ int CvBuildingEntry::GetTradeRouteOriginYieldModifier() const
 }
 
 /// Gold per era (Ancient = 1) for the receiver of each foreign trade route from this city (Hanse)
-int CvBuildingEntry::GetLekmodTradeRecipientGoldPerEra() const
+int CvBuildingEntry::GetTradeRecipientGoldPerEra() const
 {
-	return m_iLekmodTradeRecipientGoldPerEra;
+	return m_iTradeRecipientGoldPerEra;
 }
 
 /// % more yield on internal trade routes from this city per unique foreign partner of such cities (Hanse)
-int CvBuildingEntry::GetLekmodInternalTradePerPartnerMod() const
+int CvBuildingEntry::GetInternalTradePerPartnerMod() const
 {
-	return m_iLekmodInternalTradePerPartnerMod;
+	return m_iInternalTradePerPartnerMod;
 }
 #endif
 #ifdef LEKMOD_PORTUGAL
 /// The building's Lekmod plot yields and trade effects need one of these classes in the city (-1 = none needed; Feitoria: Courthouse or Crown Office)
-int CvBuildingEntry::GetLekmodEffectsNeedClass1() const
+int CvBuildingEntry::GetEffectsNeedClass1() const
 {
-	return m_iLekmodEffectsNeedClass1;
+	return m_iEffectsNeedClass1;
 }
-int CvBuildingEntry::GetLekmodEffectsNeedClass2() const
+int CvBuildingEntry::GetEffectsNeedClass2() const
 {
-	return m_iLekmodEffectsNeedClass2;
+	return m_iEffectsNeedClass2;
 }
 /// Yield in the owner's capital for each of these buildings (Feitoria: +1 Gold)
-int CvBuildingEntry::GetLekmodCapitalYieldType() const
+int CvBuildingEntry::GetCapitalYieldType() const
 {
-	return m_iLekmodCapitalYieldType;
+	return m_iCapitalYieldType;
 }
-int CvBuildingEntry::GetLekmodCapitalYield() const
+int CvBuildingEntry::GetCapitalYield() const
 {
-	return m_iLekmodCapitalYield;
+	return m_iCapitalYield;
 }
 /// Internal trade routes from this city to the capital: Gold per era (Ancient = 1) for this city (Feitoria)
-int CvBuildingEntry::GetLekmodTradeToCapitalGoldPerEra() const
+int CvBuildingEntry::GetTradeToCapitalGoldPerEra() const
 {
-	return m_iLekmodTradeToCapitalGoldPerEra;
+	return m_iTradeToCapitalGoldPerEra;
 }
 /// Trade routes from the capital to this city: Food for this city (Feitoria)
-int CvBuildingEntry::GetLekmodTradeFromCapitalFood() const
+int CvBuildingEntry::GetTradeFromCapitalFood() const
 {
-	return m_iLekmodTradeFromCapitalFood;
+	return m_iTradeFromCapitalFood;
 }
 #endif
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 /// % Production towards buildings in this city per city of the owner (Ziggurat)
-int CvBuildingEntry::GetLekmodBuildingProductionPerCity() const
+int CvBuildingEntry::GetBuildingProductionPerCity() const
 {
-	return m_iLekmodBuildingProductionPerCity;
+	return m_iBuildingProductionPerCity;
 }
 /// One-time Science on completion: this much per citizen of the city (Ziggurat)
-int CvBuildingEntry::GetLekmodInstantSciencePerPop() const
+int CvBuildingEntry::GetInstantSciencePerPop() const
 {
-	return m_iLekmodInstantSciencePerPop;
+	return m_iInstantSciencePerPop;
 }
-/// Buildings.LekmodYieldsOnCityTile: the building's conditional yields (Food to Faith) show on the city's own tile, not as building yields
-bool CvBuildingEntry::IsLekmodYieldsOnCityTile() const
+/// Buildings.YieldsOnCityTile: the building's conditional yields (Food to Faith) show on the city's own tile, not as building yields
+bool CvBuildingEntry::IsYieldsOnCityTile() const
 {
-	return m_bLekmodYieldsOnCityTile;
+	return m_bYieldsOnCityTile;
 }
 #endif
-#ifdef LEKMOD_MINOR_TRAIT_BUILDINGS
+#ifdef MINOR_TRAIT_BUILDINGS
 /// Buildings.LekmodMinorCivTrait: City-States of this trait (MinorCivTraitTypes) get the building; -1 none
 int CvBuildingEntry::GetLekmodMinorCivTrait() const
 {
 	return m_iLekmodMinorCivTrait;
 }
-/// How many copies a city of an owner in eEra holds: the number of LekmodEraLevel1/2/3 eras reached
-int CvBuildingEntry::GetLekmodEraLevel(EraTypes eEra) const
+/// How many copies a city of an owner in eEra holds: the number of EraLevel1/2/3 eras reached
+int CvBuildingEntry::GetEraLevel(EraTypes eEra) const
 {
 	int iLevel = 0;
 	for (int i = 0; i < 3; i++)
 	{
-		if (m_astrLekmodEraLevel[i].empty())
+		if (m_astrEraLevel[i].empty())
 			continue;
-		const int iEra = GC.getInfoTypeForString(m_astrLekmodEraLevel[i].c_str(), true);
+		const int iEra = GC.getInfoTypeForString(m_astrEraLevel[i].c_str(), true);
 		if (iEra != -1 && (int)eEra >= iEra)
 			iLevel++;
 	}
@@ -2360,7 +2360,7 @@ int CvBuildingEntry::GetRevealResource() const
 }
 #endif
 
-#ifdef LEKMOD_TERRITORY_HEAL
+#ifdef TERRITORY_HEAL
 /// Extra healing for the owner's non-air units on any tile of the city (Field Hospital)
 int CvBuildingEntry::GetTerritoryHealChange() const
 {
@@ -2643,7 +2643,7 @@ int CvBuildingEntry::GetExtraLeagueVotes() const
 {
 	return m_iExtraLeagueVotes;
 }
-/// More World Congress votes once the congress era is Atomic or later (LEKMOD_CONGRESS_CYCLE)
+/// More World Congress votes once the congress era is Atomic or later (CONGRESS_CYCLE)
 int CvBuildingEntry::GetExtraLeagueVotesAtomic() const
 {
 	return m_iExtraLeagueVotesAtomic;
@@ -2657,11 +2657,11 @@ int CvBuildingEntry::GetGarrisonStrengthBonus() const
 #endif
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS)
 /// How much happiness does this building provide to Great Works inside it
-#ifdef LEKMOD_POLICY_REWORK
-/// Given and taken away by Policy_BuildingClassFreeBuildings (CvCity::LekmodUpdatePolicyFreeBuildings)
-bool CvBuildingEntry::IsLekmodPolicyGranted() const
+#ifdef POLICY_REWORK
+/// Given and taken away by Policy_BuildingClassFreeBuildings (CvCity::UpdatePolicyFreeBuildings)
+bool CvBuildingEntry::IsPolicyGranted() const
 {
-	return m_bLekmodPolicyGranted;
+	return m_bPolicyGranted;
 }
 #endif
 int CvBuildingEntry::GetGreatWorkHappiness() const
@@ -3116,12 +3116,12 @@ int CvBuildingEntry::GetUnitCombatFreeExperience(int i) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_piUnitCombatFreeExperience ? m_piUnitCombatFreeExperience[i] : -1;
 }
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-int CvBuildingEntry::GetLekmodGlobalUnitCombatFreeExperience(int i) const
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+int CvBuildingEntry::GetGlobalUnitCombatFreeExperience(int i) const
 {
 	CvAssertMsg(i < GC.getNumUnitCombatClassInfos(), "Index out of bounds");
 	CvAssertMsg(i > -1, "Index out of bounds");
-	return m_piLekmodGlobalUnitCombatFreeExperience ? m_piLekmodGlobalUnitCombatFreeExperience[i] : 0;
+	return m_piGlobalUnitCombatFreeExperience ? m_piGlobalUnitCombatFreeExperience[i] : 0;
 }
 #endif
 
@@ -3599,129 +3599,129 @@ const std::vector<BuildingFreeTerrainYields>& CvBuildingEntry::GetFreeTerrainYie
 	return m_aFreeTerrainYields;
 }
 #endif
-#ifdef LEKMOD_BUILDING_FILLED_SLOT_TOURISM
+#ifdef BUILDING_FILLED_SLOT_TOURISM
 /// % Tourism in the city while all of this building's Great Work slots are filled (Dance Hall)
-#ifdef LEKMOD_SPECS_2026_10_24
-/// Buildings.LekmodFreeBuildingThisCityType: this exact building comes free in the city (it replaces the city's building of its class);
+#ifdef SPECS_2026_10_24
+/// Buildings.FreeBuildingThisCityType: this exact building comes free in the city (it replaces the city's building of its class);
 /// resolved when first asked, since buildings can name buildings that load after them
-BuildingTypes CvBuildingEntry::GetLekmodFreeBuildingThisCityType() const
+BuildingTypes CvBuildingEntry::GetFreeBuildingThisCityType() const
 {
-	if (m_strLekmodFreeBuildingThisCityType.empty())
+	if (m_strFreeBuildingThisCityType.empty())
 		return NO_BUILDING;
-	return (BuildingTypes)GC.getInfoTypeForString(m_strLekmodFreeBuildingThisCityType.c_str(), true);
+	return (BuildingTypes)GC.getInfoTypeForString(m_strFreeBuildingThisCityType.c_str(), true);
 }
 #endif
-int CvBuildingEntry::GetLekmodGreatWorkFilledTourismModifier() const
+int CvBuildingEntry::GetGreatWorkFilledTourismModifier() const
 {
-	return m_iLekmodGreatWorkFilledTourismModifier;
+	return m_iGreatWorkFilledTourismModifier;
 }
 #endif
-#ifdef LEKMOD_CIV_ONLY_BUILDINGS
+#ifdef CIV_ONLY_BUILDINGS
 /// Only this civilization can build it (-1: everyone)
 int CvBuildingEntry::GetLekmodRequiredCivilization() const
 {
-	return m_iLekmodRequiredCivilization;
+	return m_iRequiredCivilization;
 }
 
 /// Alternative tech: the building is also available with this tech instead of its PrereqTech (-1 = none)
-int CvBuildingEntry::GetLekmodPrereqTechOr() const
+int CvBuildingEntry::GetPrereqTechOr() const
 {
-	return m_iLekmodPrereqTechOr;
+	return m_iPrereqTechOr;
 }
 #endif
-#ifdef LEKMOD_BUILDING_START_TURN_MOVES
+#ifdef BUILDING_START_TURN_MOVES
 /// Extra moves for mounted units and civilians starting the turn in the city (Yam Route)
-int CvBuildingEntry::GetLekmodStartTurnMovesMountedCivilian() const
+int CvBuildingEntry::GetStartTurnMovesMountedCivilian() const
 {
-	return m_iLekmodStartTurnMovesMountedCivilian;
+	return m_iStartTurnMovesMountedCivilian;
 }
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
-/// Yields on the city's tiles with conditions (Building_LekmodPlotYields)
-const std::vector<LekmodBuildingPlotYield>& CvBuildingEntry::GetLekmodPlotYields() const
+#ifdef BUILDING_PLOT_YIELDS
+/// Yields on the city's tiles with conditions (Building_PlotYields)
+const std::vector<BuildingPlotYield>& CvBuildingEntry::GetPlotYields() const
 {
-	return m_aLekmodPlotYields;
+	return m_aPlotYields;
 }
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-/// Yields of specialists in this city only (Building_LekmodLocalSpecialistYields: Timurids' Twin Courts)
-const std::vector<std::pair<int, std::pair<int, int> > >& CvBuildingEntry::GetLekmodLocalSpecialistYields() const
+#ifdef CITY_TIMED_BUILDINGS
+/// Yields of specialists in this city only (Building_LocalSpecialistYields: Timurids' Twin Courts)
+const std::vector<std::pair<int, std::pair<int, int> > >& CvBuildingEntry::GetLocalSpecialistYields() const
 {
-	return m_aLekmodLocalSpecialistYields;
+	return m_aLocalSpecialistYields;
 }
 /// When built, spread the capital's religion here like a Great Prophet (Outremer)
-bool CvBuildingEntry::IsLekmodSpreadCapitalReligionOnBuild() const
+bool CvBuildingEntry::IsSpreadCapitalReligionOnBuild() const
 {
-	return m_bLekmodSpreadCapitalReligionOnBuild;
+	return m_bSpreadCapitalReligionOnBuild;
 }
 /// Units starting the turn in or next to the city get extra moves (Outremer's 1-turn dummy)
-int CvBuildingEntry::GetLekmodStartTurnMovesAround() const
+int CvBuildingEntry::GetStartTurnMovesAround() const
 {
-	return m_iLekmodStartTurnMovesAround;
+	return m_iStartTurnMovesAround;
 }
-/// % plot culture cost while no other building of this class of the owner is within GetLekmodIsolatedRange() (Serai)
-int CvBuildingEntry::GetLekmodIsolatedPlotCultureCostMod() const
+/// % plot culture cost while no other building of this class of the owner is within GetIsolatedRange() (Serai)
+int CvBuildingEntry::GetIsolatedPlotCultureCostMod() const
 {
-	return m_iLekmodIsolatedPlotCultureCostMod;
+	return m_iIsolatedPlotCultureCostMod;
 }
-int CvBuildingEntry::GetLekmodIsolatedRange() const
+int CvBuildingEntry::GetIsolatedRange() const
 {
-	return m_iLekmodIsolatedRange;
+	return m_iIsolatedRange;
 }
 /// A dummy building the city gets for GetLekmodTimedBuildingTurns() (standard speed) turns after this one is built (Jongmyo: Jaegye)
-int CvBuildingEntry::GetLekmodTimedBuilding() const
+int CvBuildingEntry::GetTimedBuilding() const
 {
-	return m_iLekmodTimedBuilding;
+	return m_iTimedBuilding;
 }
 int CvBuildingEntry::GetLekmodTimedBuildingTurns() const
 {
-	return m_iLekmodTimedBuildingTurns;
+	return m_iTimedBuildingTurns;
 }
 /// We Love the King Day turns (standard speed) when built (Mahamatras' Office)
-int CvBuildingEntry::GetLekmodFreeFoundedReligionMissionaries() const
+int CvBuildingEntry::GetFreeFoundedReligionMissionaries() const
 {
-	return m_iLekmodFreeFoundedReligionMissionaries;
+	return m_iFreeFoundedReligionMissionaries;
 }
-int CvBuildingEntry::GetLekmodWLTKDTurnsOnBuild() const
+int CvBuildingEntry::GetWLTKDTurnsOnBuild() const
 {
-	return m_iLekmodWLTKDTurnsOnBuild;
+	return m_iWLTKDTurnsOnBuild;
 }
-/// One more of this dummy building per military unit trained in the city, up to GetLekmodTrainedUnitStackMax() (Dojo)
-int CvBuildingEntry::GetLekmodTrainedUnitStackBuilding() const
+/// One more of this dummy building per military unit trained in the city, up to GetTrainedUnitStackMax() (Dojo)
+int CvBuildingEntry::GetTrainedUnitStackBuilding() const
 {
-	return m_iLekmodTrainedUnitStackBuilding;
+	return m_iTrainedUnitStackBuilding;
 }
-int CvBuildingEntry::GetLekmodTrainedUnitStackMax() const
+int CvBuildingEntry::GetTrainedUnitStackMax() const
 {
-	return m_iLekmodTrainedUnitStackMax;
+	return m_iTrainedUnitStackMax;
 }
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 /// The city's next tile purchase is free; the building is removed after it (Goths)
-bool CvBuildingEntry::IsLekmodFreePlotPurchase() const
+bool CvBuildingEntry::IsFreePlotPurchase() const
 {
-	return m_bLekmodFreePlotPurchase;
+	return m_bFreePlotPurchase;
 }
 #endif
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-/// City yields with conditions (Building_LekmodConditionalYields)
-const std::vector<LekmodBuildingConditionalYield>& CvBuildingEntry::GetLekmodConditionalYields() const
+#ifdef CONDITIONAL_BUILDING_YIELDS
+/// City yields with conditions (Building_ConditionalYields)
+const std::vector<BuildingConditionalYield>& CvBuildingEntry::GetConditionalYields() const
 {
-	return m_aLekmodConditionalYields;
+	return m_aConditionalYields;
 }
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
 /// Yields on plots next to the city (Building_AdjacentCityPlotYieldChanges)
-const std::vector<LekmodBuildingAdjacentYield>& CvBuildingEntry::GetLekmodAdjacentCityYields() const
+const std::vector<BuildingAdjacentYield>& CvBuildingEntry::GetAdjacentCityYields() const
 {
-	return m_aLekmodAdjacentCityYields;
+	return m_aAdjacentCityYields;
 }
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
 /// Terrain yields that need a tech (Building_TechTerrainYieldChanges)
-const std::vector<LekmodBuildingTechTerrainYield>& CvBuildingEntry::GetLekmodTechTerrainYields() const
+const std::vector<BuildingTechTerrainYield>& CvBuildingEntry::GetTechTerrainYields() const
 {
-	return m_aLekmodTechTerrainYields;
+	return m_aTechTerrainYields;
 }
 #endif
 #ifdef LEKMOD_BUILDING_GP_EXPEND_YIELD
@@ -4358,7 +4358,7 @@ int CvCityBuildings::GetTotalBaseBuildingMaintenance() const
 		if(pkBuildingInfo)
 		{
 			if(GetNumBuilding(eBuilding))
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 				if (!(pkBuildingInfo->IsNoMaintenanceOnRiver() && m_pCity->plot()->isRiver()))
 #endif
 				iTotalCost += (pkBuildingInfo->GetGoldMaintenance() * GetNumBuilding(eBuilding));
@@ -4538,7 +4538,7 @@ void CvCityBuildings::SetNumRealBuildingTimed(BuildingTypes eIndex, int iNewValu
 
 		// Maintenance cost
 		if(buildingEntry->GetGoldMaintenance() != 0)
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 		if (!(buildingEntry->IsNoMaintenanceOnRiver() && m_pCity->plot()->isRiver()))
 #endif
 		{
@@ -4727,9 +4727,9 @@ void CvCityBuildings::SetNumRealBuildingTimed(BuildingTypes eIndex, int iNewValu
 		//Test for any achievements being unlocked.
 		pPlayer->GetPlayerAchievements().FinishedBuilding(m_pCity, eIndex);
 	}
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	if (iChangeNumRealBuilding != 0)
-		m_pCity->LekmodUpdatePolicyFreeBuildings();
+		m_pCity->UpdatePolicyFreeBuildings();
 #endif
 }
 
@@ -4899,7 +4899,7 @@ void CvCityBuildings::SetBuildingGreatWork(BuildingClassTypes eBuildingClass, in
 				}
 			}
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 			if (m_pCity != NULL && m_pCity->plot() != NULL)
 				m_pCity->plot()->updateYield();
 #endif
@@ -4923,7 +4923,7 @@ void CvCityBuildings::SetBuildingGreatWork(BuildingClassTypes eBuildingClass, in
 #endif
 	}
 
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 	if (m_pCity != NULL && m_pCity->plot() != NULL)
 		m_pCity->plot()->updateYield();
 #endif
@@ -5155,8 +5155,8 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWork
 bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWorkSlot, BuildingClassTypes *eBuildingClass, int *iSlot) const
 #endif
 {
-#ifdef LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST
-	// Locked slots (Buildings.LekmodLockedGreatWorkSlots) only when no other slot is free: pass 0 skips them, pass 1 takes only them
+#ifdef LOCKED_GREAT_WORK_SLOTS_LAST
+	// Locked slots (Buildings.LockedGreatWorkSlots) only when no other slot is free: pass 0 skips them, pass 1 takes only them
 	for (int iLekmodPass = 0; iLekmodPass < 2; iLekmodPass++)
 #endif
 	if (eBuildingClass && iSlot)
@@ -5181,8 +5181,8 @@ bool CvCityBuildings::GetNextAvailableGreatWorkSlot(GreatWorkSlotType eGreatWork
 			{
 				if (GetNumBuilding(eBuilding) > 0)
 				{
-#ifdef LEKMOD_LOCKED_GREAT_WORK_SLOTS_LAST
-					if (GC.getBuildingInfo(eBuilding)->IsLekmodLockedGreatWorkSlots() != (iLekmodPass == 1))
+#ifdef LOCKED_GREAT_WORK_SLOTS_LAST
+					if (GC.getBuildingInfo(eBuilding)->IsLockedGreatWorkSlots() != (iLekmodPass == 1))
 						continue;
 #endif
 #ifdef AUI_WARNING_FIXES
@@ -5265,7 +5265,7 @@ int CvCityBuildings::GetThemingBonuses() const
 	return iBonus;
 }
 #else
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 int CvCityBuildings::GetYieldFromGreatWorks(YieldTypes eIndex) const
 {
 	return GetYieldFromGreatWorksTimes100(eIndex) / 100;
@@ -5297,10 +5297,10 @@ int CvCityBuildings::GetYieldFromGreatWorks(YieldTypes eIndex) const
 			iTotalYield += thisWork;
 		}
 	}
-#if defined(LEKMOD_GREAT_WORK_YIELD_MODIFIER) && defined(LEKMOD_GREAT_WORK_FRACTIONS)
+#if defined(GREAT_WORK_YIELD_MODIFIER) && defined(GREAT_WORK_FRACTIONS)
 	// the works' yields are hundredths (GetYieldFromGreatWorks truncates them once for the whole city)
 	return iTotalYield;
-#elif defined(LEKMOD_GREAT_WORK_YIELD_MODIFIER)
+#elif defined(GREAT_WORK_YIELD_MODIFIER)
 	// the works' yields are hundredths: truncate once for the whole city
 	return iTotalYield / 100;
 #else
@@ -5387,11 +5387,11 @@ void CvCityBuildings::rebuildGreatWorkYields(GreatWorkClass eClass)
 					workYield += GET_PLAYER(m_pCity->getOwner()).GetGreatWorkClassYieldChange(work->m_eClassType, eYield);
 					workYield += pkBuildingInfo->GetBuildingGreatWorkYieldChange(eYield);
 					workYield += GetCityGreatWorkClassYieldChanges(work->m_eClassType, eYield);
-#ifdef LEKMOD_GREAT_WORK_YIELD_MODIFIER
+#ifdef GREAT_WORK_YIELD_MODIFIER
 					// hundredths, with the holding building's modifier (Museum +50%)
 					workYield *= 100 + pkBuildingInfo->GetGreatWorkYieldModifier()
-#ifdef LEKMOD_POLICY_REWORK
-						+ GET_PLAYER(m_pCity->getOwner()).GetLekmodPolicyGreatWorkYieldModifier()
+#ifdef POLICY_REWORK
+						+ GET_PLAYER(m_pCity->getOwner()).GetPolicyGreatWorkYieldModifier()
 #endif
 						;
 #endif
@@ -5428,16 +5428,16 @@ void CvCityBuildings::calculateHappinessFromGreatWorks()
 				if (!pkBuildingInfo)
 					continue;
 				int buildingHappiness = pkBuildingInfo->GetGreatWorkHappiness();
-#ifdef LEKMOD_POLICY_REWORK
-				buildingHappiness += GET_PLAYER(m_pCity->getOwner()).GetLekmodPolicyGreatWorkHappiness();
+#ifdef POLICY_REWORK
+				buildingHappiness += GET_PLAYER(m_pCity->getOwner()).GetPolicyGreatWorkHappiness();
 #endif
 				iTotalHappiness += buildingHappiness;
 			}
 		}
 	}
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// policies: % on great works, Happiness included (Fine Arts +50%); rounded down for the whole city
-	iTotalHappiness = iTotalHappiness * (100 + GET_PLAYER(m_pCity->getOwner()).GetLekmodPolicyGreatWorkYieldModifier()) / 100;
+	iTotalHappiness = iTotalHappiness * (100 + GET_PLAYER(m_pCity->getOwner()).GetPolicyGreatWorkYieldModifier()) / 100;
 #endif
 	m_iHappinessFromGreatWorks = iTotalHappiness;
 	GET_PLAYER(m_pCity->getOwner()).DoUpdateHappiness();

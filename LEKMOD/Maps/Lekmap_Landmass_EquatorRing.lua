@@ -46,8 +46,8 @@ local function lekRingSampleHalf(baseHalf, maxHalf)
 	return math.floor(baseHalf + (maxHalf - baseHalf) * u + 0.5);
 end
 
-function LekLandmass_EquatorRing_Build(self, env)
-	if LekPipelineFlow then LekPipelineFlow("EquatorRing_Build_entry"); end
+function Landmass_EquatorRing_Build(self, env)
+	if PipelineFlow then PipelineFlow("EquatorRing_Build_entry"); end
 	local iW = self.iNumPlotsX;
 	local iH = self.iNumPlotsY;
 	local water_percent = env.water_percent;
@@ -264,8 +264,8 @@ function LekLandmass_EquatorRing_Build(self, env)
 	end
 
 	-- No Y-recenter: polar reaches from extent rolls should stick.
-	if LekPipelineFlow then
-		LekPipelineFlow("EquatorRing_Build_ok",
+	if PipelineFlow then
+		PipelineFlow("EquatorRing_Build_ok",
 			"baseHalf=" .. tostring(baseHalf)
 			.. " chunks=" .. tostring(nSamp)
 			.. " rareEdge=" .. (allowRareEdge and "1" or "0")
@@ -289,13 +289,13 @@ end
 -- After HB GenerateRegions division: replace regionData with staggered 3×2 brick AABBs
 -- (6 civs only). Fertility is measured inside each fixed brick; it does not choose cuts.
 -- Hooked via AssignStartingPlots:CustomOverride so MeasureTerrainInRegions sees bricks.
-function LekLandmass_EquatorRing_ApplyBrickRegions(startDb)
-	if not (LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()) then
+function Landmass_EquatorRing_ApplyBrickRegions(startDb)
+	if not (Landmass_IsEquatorRing and Landmass_IsEquatorRing()) then
 		return false;
 	end
 	if not startDb or (startDb.iNumCivs or 0) ~= 6 then
-		if LekPipelineFlow then
-			LekPipelineFlow("brick_regions_skip", "civs=" .. tostring(startDb and startDb.iNumCivs or "?"));
+		if PipelineFlow then
+			PipelineFlow("brick_regions_skip", "civs=" .. tostring(startDb and startDb.iNumCivs or "?"));
 		end
 		return false;
 	end
@@ -303,7 +303,7 @@ function LekLandmass_EquatorRing_ApplyBrickRegions(startDb)
 	local iW, iH = Map.GetGridSize();
 	local biggest = Map.FindBiggestArea(false);
 	if biggest == nil then
-		if LekPipelineFlow then LekPipelineFlow("brick_regions_fail", "no_biggest_area"); end
+		if PipelineFlow then PipelineFlow("brick_regions_fail", "no_biggest_area"); end
 		return false;
 	end
 	local areaID = biggest:GetID();
@@ -340,7 +340,7 @@ function LekLandmass_EquatorRing_ApplyBrickRegions(startDb)
 		end
 	end
 	if yMax < yMin then
-		if LekPipelineFlow then LekPipelineFlow("brick_regions_fail", "no_land_y"); end
+		if PipelineFlow then PipelineFlow("brick_regions_fail", "no_land_y"); end
 		return false;
 	end
 
@@ -399,8 +399,8 @@ function LekLandmass_EquatorRing_ApplyBrickRegions(startDb)
 	end
 
 	startDb.regionData = bricks;
-	if LekPipelineFlow then
-		LekPipelineFlow("brick_regions_applied",
+	if PipelineFlow then
+		PipelineFlow("brick_regions_applied",
 			"n=6 y=" .. tostring(yMin) .. "-" .. tostring(yMax)
 			.. " offset=" .. tostring(offset)
 			.. " w=" .. tostring(widths[1]) .. "," .. tostring(widths[2]) .. "," .. tostring(widths[3])
@@ -412,8 +412,8 @@ end
 -- Sparse enclosed ocean seeds for RoundInlandSeas (0–2 bodies). Ring belt is solid, so
 -- without this RoundInlandSeas finds no inlandSet and no-ops. Compact does not call this.
 -- Seeds stay >= MIN_GAP hex from open (polar) ocean so RoundInlandSeas can thicken them.
-function LekLandmass_EquatorRing_SeedInlandSeas(self)
-	if not (LekLandmass_IsEquatorRing and LekLandmass_IsEquatorRing()) then
+function Landmass_EquatorRing_SeedInlandSeas(self)
+	if not (Landmass_IsEquatorRing and Landmass_IsEquatorRing()) then
 		return 0;
 	end
 	if not self or not self.plotTypes or not GetHexNeighbor then
@@ -453,7 +453,7 @@ function LekLandmass_EquatorRing_SeedInlandSeas(self)
 		targetN = 2;
 	end
 	if targetN == 0 then
-		if LekPipelineFlow then LekPipelineFlow("ring_inland_seed", "n=0 (rolled none)"); end
+		if PipelineFlow then PipelineFlow("ring_inland_seed", "n=0 (rolled none)"); end
 		return 0;
 	end
 
@@ -613,9 +613,9 @@ function LekLandmass_EquatorRing_SeedInlandSeas(self)
 		end
 	end
 
-	if LekPipelineFlow then
+	if PipelineFlow then
 		local sizeStr = (#sizes > 0) and table.concat(sizes, ",") or "-";
-		LekPipelineFlow("ring_inland_seed",
+		PipelineFlow("ring_inland_seed",
 			"target=" .. tostring(targetN)
 			.. " placed=" .. tostring(#centers)
 			.. " sizes=" .. sizeStr);

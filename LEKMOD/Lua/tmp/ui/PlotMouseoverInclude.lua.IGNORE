@@ -245,9 +245,9 @@ function GetResourceString(plot, bLongForm)
 			end
 		end
 
-		-- LEKMOD: improvement, production and settle-on details (the short form gets them from PlotHelpText via LekmodResourceDetailsString)
+		-- LEKMOD: improvement, production and settle-on details (the short form gets them from PlotHelpText via ResourceDetailsString)
 		if (bLongForm) then
-			improvementStr = improvementStr .. LekmodResourceDetailsString(plot);
+			improvementStr = improvementStr .. ResourceDetailsString(plot);
 		end
 	end
 
@@ -258,7 +258,7 @@ end
 -- LEKMOD: details of the plot's resource, each part starting with [NEWLINE]:
 -- for an unimproved resource, which improvement connects it, how long a Worker needs and the yields it would give;
 -- then its special effects (production bonus, effects for a city founded on it)
-function LekmodResourceDetailsString(plot)
+function ResourceDetailsString(plot)
 	local iActiveTeam = Game.GetActiveTeam();
 	local resourceType = plot:GetResourceType(iActiveTeam);
 	if (resourceType < 0) then
@@ -267,11 +267,11 @@ function LekmodResourceDetailsString(plot)
 	local pResource = GameInfo.Resources[resourceType];
 	local str = "";
 	if (not plot:IsCity() and plot:GetRevealedImprovementType(iActiveTeam, false) < 0) then
-		str = str .. LekmodResourceImprovementString(plot, pResource);
+		str = str .. ResourceImprovementString(plot, pResource);
 	end
-	str = str .. LekmodResourceLocalEffectsString(pResource);
+	str = str .. ResourceLocalEffectsString(pResource);
 	if (not plot:IsCity()) then
-		local settle = LekmodResourceSettleEffectsString(pResource);
+		local settle = ResourceSettleEffectsString(pResource);
 		-- an empty line between the improvement/effect lines and the settle-on lines (separate topics)
 		if (settle ~= "" and str ~= "") then
 			settle = "[NEWLINE]" .. settle;
@@ -282,7 +282,7 @@ function LekmodResourceDetailsString(plot)
 end
 
 -- LEKMOD: is unitType the player's own version of its unit class (unique units replace the default)?
-function LekmodIsPlayersUnit(pPlayer, unitType)
+function IsPlayersUnit(pPlayer, unitType)
 	local pUnit = GameInfo.Units[unitType];
 	if (pUnit == nil) then
 		return false;
@@ -298,14 +298,14 @@ end
 
 -- LEKMOD: the build the player would use for an improvement: one that keeps the unit (Worker, Nelayan) gives the turns;
 -- a build that uses the unit up at once (Skiff, Work Boat) is named as the quick alternative (returned second, with its unit)
-function LekmodPickBuildForPlayer(pImprovement, pPlayer)
+function PickBuildForPlayer(pImprovement, pPlayer)
 	local pKeep = nil;
 	local pFirst = nil;
 	local pInstant, strInstantUnit, iInstantRank = nil, nil, 99;
 	for pBuild in GameInfo.Builds{ ImprovementType = pImprovement.Type } do
 		pFirst = pFirst or pBuild;
 		for row in GameInfo.Unit_Builds{ BuildType = pBuild.Type } do
-			if (LekmodIsPlayersUnit(pPlayer, row.UnitType)) then
+			if (IsPlayersUnit(pPlayer, row.UnitType)) then
 				if (pBuild.Kill) then
 					-- prefer the Skiff (or its replacement) over the Work Boat
 					local iRank = (GameInfo.Units[row.UnitType].Class == "UNITCLASS_SKIFF") and 1 or 2;
@@ -324,7 +324,7 @@ function LekmodPickBuildForPlayer(pImprovement, pPlayer)
 	return pKeep, pInstant, strInstantUnit;
 end
 
-function LekmodResourceImprovementString(plot, pResource)
+function ResourceImprovementString(plot, pResource)
 	local iActivePlayer = Game.GetActivePlayer();
 	local pPlayer = Players[iActivePlayer];
 	if (pPlayer == nil) then
@@ -334,7 +334,7 @@ function LekmodResourceImprovementString(plot, pResource)
 		local pImprovement = GameInfo.Improvements[row.ImprovementType];
 		local pBuild, pInstantBuild, strInstantUnit = nil, nil, nil;
 		if (pImprovement ~= nil) then
-			pBuild, pInstantBuild, strInstantUnit = LekmodPickBuildForPlayer(pImprovement, pPlayer);
+			pBuild, pInstantBuild, strInstantUnit = PickBuildForPlayer(pImprovement, pPlayer);
 		end
 		if (pBuild ~= nil and plot:CanHaveImprovement(pImprovement.ID, Game.GetActiveTeam())) then
 			-- Turns for one Worker (base work rate and the player's worker speed modifier). GetBuildTime is already
@@ -352,9 +352,9 @@ function LekmodResourceImprovementString(plot, pResource)
 			end
 			local strHeader;
 			if (pInstantBuild ~= nil and iTurns > 1) then
-				strHeader = Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_RESOURCE_IMPROVEMENT_QUICK", pImprovement.Description, iTurns, strInstantUnit);
+				strHeader = Locale.ConvertTextKey("TXT_KEY_PLOTROLL_RESOURCE_IMPROVEMENT_QUICK", pImprovement.Description, iTurns, strInstantUnit);
 			else
-				strHeader = Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_RESOURCE_IMPROVEMENT", pImprovement.Description, iTurns);
+				strHeader = Locale.ConvertTextKey("TXT_KEY_PLOTROLL_RESOURCE_IMPROVEMENT", pImprovement.Description, iTurns);
 			end
 			return "[NEWLINE]" .. strHeader .. "[NEWLINE]" .. strYields;
 		end
@@ -363,47 +363,47 @@ function LekmodResourceImprovementString(plot, pResource)
 end
 
 -- LEKMOD: production bonus for a city that has the resource improved (Resources.LocalProductionMod)
-function LekmodResourceLocalEffectsString(pResource)
+function ResourceLocalEffectsString(pResource)
 	if (pResource.LocalProductionMod == nil or pResource.LocalProductionMod == 0) then
 		return "";
 	end
 	if (pResource.ProductionModUnitCombat ~= nil and GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat] ~= nil) then
-		return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_LOCAL_PRODUCTION_UNITCOMBAT", pResource.LocalProductionMod, GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat].Description);
+		return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_LOCAL_PRODUCTION_UNITCOMBAT", pResource.LocalProductionMod, GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat].Description);
 	end
-	return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_LOCAL_PRODUCTION", pResource.LocalProductionMod);
+	return "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_LOCAL_PRODUCTION", pResource.LocalProductionMod);
 end
 
 -- LEKMOD: special effects for a city founded on the resource (Resources.FoundCity* and CityCenter* columns)
-function LekmodResourceSettleEffectsString(pResource)
+function ResourceSettleEffectsString(pResource)
 	local str = "";
 	local strTech = "";
 	if (pResource.FoundCityTech ~= nil and GameInfo.Technologies[pResource.FoundCityTech] ~= nil) then
-		strTech = " " .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_WITH_TECH", GameInfo.Technologies[pResource.FoundCityTech].Description);
+		strTech = " " .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_WITH_TECH", GameInfo.Technologies[pResource.FoundCityTech].Description);
 	end
 	if (pResource.FoundCityPopulation ~= nil and pResource.FoundCityPopulation ~= 0) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_POPULATION", pResource.FoundCityPopulation) .. strTech;
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_POPULATION", pResource.FoundCityPopulation) .. strTech;
 	end
 	if (pResource.FoundCityFood ~= nil and pResource.FoundCityFood ~= 0) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_FOOD", pResource.FoundCityFood) .. strTech;
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_FOOD", pResource.FoundCityFood) .. strTech;
 	end
 	if (pResource.FoundCityBuildingClass ~= nil and GameInfo.BuildingClasses[pResource.FoundCityBuildingClass] ~= nil) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_BUILDING", GameInfo.BuildingClasses[pResource.FoundCityBuildingClass].Description) .. strTech;
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_BUILDING", GameInfo.BuildingClasses[pResource.FoundCityBuildingClass].Description) .. strTech;
 	end
 	if (pResource.CityCenterUnitCombat ~= nil and GameInfo.UnitCombatInfos[pResource.CityCenterUnitCombat] ~= nil) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterUnitCombatProductionMod, GameInfo.UnitCombatInfos[pResource.CityCenterUnitCombat].Description);
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterUnitCombatProductionMod, GameInfo.UnitCombatInfos[pResource.CityCenterUnitCombat].Description);
 	end
 	if (pResource.CityCenterWonderProductionMod ~= nil and pResource.CityCenterWonderProductionMod ~= 0) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_WONDERS", pResource.CityCenterWonderProductionMod);
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_WONDERS", pResource.CityCenterWonderProductionMod);
 	end
 	if (pResource.CityCenterProductionMod ~= nil and pResource.CityCenterProductionMod ~= 0) then
 		if (pResource.ProductionModUnitCombat ~= nil and GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat] ~= nil) then
-			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterProductionMod, GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat].Description);
+			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterProductionMod, GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat].Description);
 		else
-			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_PRODUCTION", pResource.CityCenterProductionMod);
+			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_PRODUCTION", pResource.CityCenterProductionMod);
 		end
 	end
 	if (str ~= "") then
-		str = "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_EFFECTS") .. str;
+		str = "[NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_EFFECTS") .. str;
 	end
 	return str;
 end

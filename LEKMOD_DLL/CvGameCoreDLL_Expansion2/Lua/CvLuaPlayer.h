@@ -91,8 +91,8 @@ protected:
 	static int lReceiveGoody(lua_State* L);
 	static int lDoGoody(lua_State* L);
 	static int lCanGetGoody(lua_State* L);
-#if defined(LEKMOD_RUIN_CHOICE)
-	static int lGetLekmodRuinOffers(lua_State* L);
+#if defined(RUIN_CHOICE)
+	static int lGetRuinOffers(lua_State* L);
 #endif
 	static int lCanFound(lua_State* L);
 	static int lFound(lua_State* L);
@@ -264,7 +264,7 @@ protected:
 	static int lGetTourismModifierWith(lua_State* L);
 	static int lGetTourismModifierWithTooltip(lua_State* L);
 	static int lGetPublicOpinionType(lua_State* L);
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 	static int lLekmodGetDissatisfactionLevel(lua_State* L);
 #endif
 	static int lGetPublicOpinionPreferredIdeology(lua_State* L);
@@ -574,8 +574,8 @@ protected:
 	static int lIsPlayerHasOpenBorders(lua_State* L);
 	static int lIsPlayerHasOpenBordersAutomatically(lua_State* L);
 	static int lGetFriendshipChangePerTurnTimes100(lua_State* L);
-#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
-	static int lLekmodGetInfluenceRateParts(lua_State* L);
+#ifdef CS_INFLUENCE_BREAKDOWN
+	static int lGetInfluenceRateParts(lua_State* L);
 #endif
 	static int lGetMinorCivFriendshipWithMajor(lua_State* L);
 #ifdef NQ_SHOW_BASE_INFLUENCE_WHILE_AT_WAR_IN_CS_TOOLTIP
@@ -629,7 +629,7 @@ protected:
 	static int lGetCurrentSpawnEstimate(lua_State* L);
 	static int lGetCurrentScienceFriendshipBonusTimes100(lua_State* L);
 	static int lIsPeaceBlocked(lua_State* L);
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	static int lGetMinorCivWaryLevel(lua_State* L);
 	static int lGetMinorCivAlienatedLevel(lua_State* L);
 	static int lGetMinorCivWarDeclarations(lua_State* L);
@@ -1002,31 +1002,31 @@ protected:
 	static int lIsAllowPuppetPurchasing(lua_State* L);
 #endif
 
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-	static int lLekmodGetPromotionTemplate(lua_State* L);
-	static int lLekmodGetCityPromotionTemplate(lua_State* L);
+#ifdef PROMOTION_TEMPLATES
+	static int lGetPromotionTemplate(lua_State* L);
+	static int lGetCityPromotionTemplate(lua_State* L);
 #endif
 	//Espionage Methods
 	static int lGetEspionageCityStatus(lua_State* L);
 	static int lGetNumSpies(lua_State* L);
 	static int lGetNumUnassignedSpies(lua_State* L);
 	static int lGetEspionageSpies(lua_State* L);
-#ifdef LEKMOD_SPY_REWORK
-	static int lLekmodGetCaughtSpies(lua_State* L);
-#ifdef LEKMOD_DIPLOMAT_RULES
-	static int lLekmodGetHostedDiplomats(lua_State* L);
-	static int lLekmodGetDiplomatBanTurns(lua_State* L);
+#ifdef SPY_REWORK
+	static int lGetCaughtSpies(lua_State* L);
+#ifdef DIPLOMAT_RULES
+	static int lGetHostedDiplomats(lua_State* L);
+	static int lGetDiplomatBanTurns(lua_State* L);
 #endif
-	static int lLekmodGetSpyStealInfo(lua_State* L);
-#ifdef LEKMOD_SPECS_2026_10_24
-	static int lLekmodHasIdeologyCostPenalty(lua_State* L);
+	static int lGetSpyStealInfo(lua_State* L);
+#ifdef SPECS_2026_10_24
+	static int lHasIdeologyCostPenalty(lua_State* L);
 #endif
-	static int lLekmodGetCoupInfo(lua_State* L);
-	static int lLekmodGetDiplomatLevelIn(lua_State* L);
-	static int lLekmodGetSweepCost(lua_State* L);
-	static int lLekmodCanSweep(lua_State* L);
-	static int lLekmodGetSpyMaintenance(lua_State* L);
-	static int lLekmodGetDiplomatScience(lua_State* L);
+	static int lGetCoupInfo(lua_State* L);
+	static int lGetDiplomatLevelIn(lua_State* L);
+	static int lGetSweepCost(lua_State* L);
+	static int lCanSweep(lua_State* L);
+	static int lGetSpyMaintenance(lua_State* L);
+	static int lGetDiplomatScience(lua_State* L);
 #endif
 #if defined(IDEOLOGY_REWORK_2026_12)
 	static int lGetBrainDrainScience(lua_State* L);
@@ -1059,21 +1059,21 @@ protected:
 	static int lGetNumInternationalTradeRoutesUsed(lua_State* L);
 	static int lGetNumInternationalTradeRoutesAvailable(lua_State* L);
 	static int lGetPotentialInternationalTradeRouteDestinations(lua_State* L);
-#ifdef LEKMOD_CANAL_RULES
-	static int lLekmodGetTradeRangePreview(lua_State* L);
+#ifdef CANAL_RULES
+	static int lGetTradeRangePreview(lua_State* L);
 	static int lLekmodIsPolicyPickPending(lua_State* L);
 	static int lLekmodIsBeliefPickPending(lua_State* L);
 	static int lLekmodIsFreeChoicePending(lua_State* L);
-	static int lLekmodWillFreezeYields(lua_State* L);
-	static int lLekmodGetTributeInfluence(lua_State* L);
+	static int lWillFreezeYields(lua_State* L);
+	static int lGetTributeInfluence(lua_State* L);
 #ifdef LEKMOD_PORTUGAL
 	static int lLekmodIsTradePartnerUsed(lua_State* L);
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-	static int lLekmodGetQuestOverTime(lua_State* L);
+#ifdef CS_QUESTS_OVER_TIME
+	static int lGetQuestOverTime(lua_State* L);
 #endif
-	static int lLekmodGetGreatWorkBuyState(lua_State* L);
-	static int lLekmodGetGreatWorkPrice(lua_State* L);
-	static int lLekmodHasFirstTradeRouteBonus(lua_State* L);
+	static int lGetGreatWorkBuyState(lua_State* L);
+	static int lGetGreatWorkPrice(lua_State* L);
+	static int lHasFirstTradeRouteBonus(lua_State* L);
 #endif
 #endif
 #if !defined(TRADE_REFACTOR)
@@ -1106,7 +1106,7 @@ protected:
 	static int lGetTradeConnectionTraitValueModifier(lua_State* L);
 	static int lGetTradeConnectionDomainValueModifier(lua_State* L);
 	static int lGetTradeConnectionRiverValueModifier(lua_State* L);
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	static int lGetTradeConnectionOriginBuildingValueModifier(lua_State* L);
 #endif
 	// Sum of All

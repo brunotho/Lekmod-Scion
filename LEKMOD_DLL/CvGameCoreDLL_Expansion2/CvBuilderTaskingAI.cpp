@@ -178,7 +178,7 @@ void CvBuilderTaskingAI::Write(FDataStream& kStream)
 }
 
 /// Update
-#ifdef LEKMOD_MINOR_CIV_RING_ROADS
+#ifdef MINOR_CIV_RING_ROADS
 /// City-states road the land tiles around their cities, at the lowest priority of all worker jobs:
 /// the plots are flagged with route value 1, unless the normal road planning already flagged them this turn
 void CvBuilderTaskingAI::UpdateMinorCivFirstRingRoutePlots(void)
@@ -218,7 +218,7 @@ void CvBuilderTaskingAI::UpdateMinorCivFirstRingRoutePlots(void)
 void CvBuilderTaskingAI::Update(void)
 {
 	UpdateRoutePlots();
-#ifdef LEKMOD_MINOR_CIV_RING_ROADS
+#ifdef MINOR_CIV_RING_ROADS
 	UpdateMinorCivFirstRingRoutePlots();
 #endif
 	m_iNumCities = m_pPlayer->getNumCities();

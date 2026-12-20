@@ -4,7 +4,7 @@
   <!-- LEKMOD (2026-11-28, New Specs 21): the main menu as one row of buttons along the bottom, the logo at the top, so the
        background painting shows; layout taken from the Snowve mod's main menu (with permission). The dark gradient behind
        the row is LekmodMainMenuDarken.dds (art_sources/tools/build_menu_darken.py). New Multiplayer / Load Multiplayer
-       start the multiplayer menu's buttons directly (LuaEvents.LekmodMainMenuMultiplayer in MultiplayerSelect.lua);
+       start the multiplayer menu's buttons directly (LuaEvents.MainMenuMultiplayer in MultiplayerSelect.lua);
        LAN, hotseat and Pitboss are under Other > "Multiplayer: Other Modes". MultiplayerButton stays (hidden) for the Lua. -->
   <Image Anchor="C,B" Offset="0,0" Size="3840,320" Texture="LekmodMainMenuDarken.dds" ID="LekmodMainMenuDarken" />
 
@@ -20,22 +20,22 @@
       <Label Anchor="C,C" String="TXT_KEY_MODDING_SINGLE_PLAYER" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
       <Box Anchor="C,T" Color="247,217,148,255" Size="150,1" />
     </GridButton>
-    <GridButton Anchor="C,T" ID="LekmodMPNewButton" Size="160,45" Style="ZoomButton" >
+    <GridButton Anchor="C,T" ID="MPNewButton" Size="160,45" Style="ZoomButton" >
       <ShowOnMouseOver>
         <AlphaAnim Anchor="L,T" Size="160,48" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1.5" AlphaEnd="1">
           <Grid Size="160,48" Offset="0,-2" Padding="0,0" Style="Grid9FrameTurnsHL" />
         </AlphaAnim>
       </ShowOnMouseOver>
-      <Label Anchor="C,C" String="{TXT_KEY_LEKMOD_MAINMENU_MP_NEW:upper}" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+      <Label Anchor="C,C" String="{TXT_KEY_MAINMENU_MP_NEW:upper}" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
       <Box Anchor="C,T" Color="247,217,148,255" Size="150,1" />
     </GridButton>
-    <GridButton Anchor="C,T" ID="LekmodMPLoadButton" Size="160,45" Style="ZoomButton" >
+    <GridButton Anchor="C,T" ID="MPLoadButton" Size="160,45" Style="ZoomButton" >
       <ShowOnMouseOver>
         <AlphaAnim Anchor="L,T" Size="160,48" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="1.5" AlphaEnd="1">
           <Grid Size="160,48" Offset="0,-2" Padding="0,0" Style="Grid9FrameTurnsHL" />
         </AlphaAnim>
       </ShowOnMouseOver>
-      <Label Anchor="C,C" String="{TXT_KEY_LEKMOD_MAINMENU_MP_LOAD:upper}" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
+      <Label Anchor="C,C" String="{TXT_KEY_MAINMENU_MP_LOAD:upper}" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" />
       <Box Anchor="C,T" Color="247,217,148,255" Size="150,1" />
     </GridButton>
     <GridButton Anchor="C,T" ID="MultiplayerButton" Size="160,45" Style="ZoomButton" Hidden="1" >
@@ -87,12 +87,12 @@
 
   <!-- Version Information  -->
   <Label Anchor="C,B" Offset="0,32" String="InvalidVersionNumber" Font="TwCenMT16" ID="VersionNumber" Hidden="1"/><!-- LEKMOD (2026-11-29): the game build number is hidden (user) -->
-  <!-- LEKMOD (2026-11-28): the version line with a Changelog link next to it (as Snowve's links); LekmodFitVersionRow sizes them -->
-  <Stack Anchor="C,B" Offset="0,36" StackGrowth="Right" Padding="30" ID="LekmodVersionRow">
+  <!-- LEKMOD (2026-11-28): the version line with a Changelog link next to it (as Snowve's links); FitVersionRow sizes them -->
+  <Stack Anchor="C,B" Offset="0,36" StackGrowth="Right" Padding="30" ID="VersionRow">
     <Button Anchor="L,C" Size="720,24" ID="LekmodVersionButton" ConsumeMouse="1">
       <Label Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="LekmodVersionLabel" String="Running Lekmod"/>
     </Button>
-    <TextButton Anchor="L,C" String="TXT_KEY_LEKMOD_MAINMENU_CHANGELOG" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" ID="LekmodChangelogLink"/>
+    <TextButton Anchor="L,C" String="TXT_KEY_MAINMENU_CHANGELOG" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" MouseOverStyle="SoftShadow" ID="ChangelogLink"/>
   </Stack>
   <Button Anchor="R,B" Size="128,128" TextureOffset="384,128" ToolTip="TXT_KEY_TOUCH_HELP" Texture="Civ5_TouchIconAtlas_128.dds" NoStateChange="1" ID="TouchHelpButton" Hidden="1" />
 

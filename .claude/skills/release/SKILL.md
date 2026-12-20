@@ -38,7 +38,7 @@ Drop every changelog line starting with `  | `, run `ruby website/freeze_refs.rb
 ## 4. Check and package
 - `python tools/release.py check <new>` must print ok.
 - `python tools/release.py package <new> --patch <P>` -> `dist/Lekmod Scion <new>.zip`.
-- Look inside the zip (Python `zipfile`): `LEKMOD_PATCH_LEVEL` value = P (last one in `Override/CIV5Units.xml`); `Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` md5 = `patches/menu_background_patch<P>.dds`; DLL md5 = `LEKMOD/CvGameCore_Expansion2.dll`; `SCION v<new>` 4 times in the texts; two or three texts changed since the last release are in it (from `git log <old tag>..HEAD`).
+- Look inside the zip (Python `zipfile`): `PATCH_LEVEL` value = P (last one in `Override/CIV5Units.xml`); `Art/Lekmod (v 1)/UI/lekmod_menu_background.dds` md5 = `patches/menu_background_patch<P>.dds`; DLL md5 = `LEKMOD/CvGameCore_Expansion2.dll`; `SCION v<new>` 4 times in the texts; two or three texts changed since the last release are in it (from `git log <old tag>..HEAD`).
 
 ## 5. Push and publish
 - `git push origin dev dev:main` (never to `upstream`).

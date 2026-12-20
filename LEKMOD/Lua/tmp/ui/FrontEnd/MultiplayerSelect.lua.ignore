@@ -15,19 +15,19 @@ local displayNetworkModes = false;	-- Are we displaying the network mode buttons
 -------------------------------------------------
 -- LEKMOD: Multiplayer opens on New Game / Load Game only. The base buttons (Standard with the online
 -- game list, Hot Seat, Pitboss) open from Main Menu > Other > "Multiplayer: Other Modes" (LuaEvent below).
-local g_bLekmodSimple = not bIsModding;
-local g_bLekmodOpenedFull = false;
-function LekmodShowSimpleMenu(bSimple)
-	g_bLekmodSimple = bSimple and not bIsModding;
-	Controls.LekmodNewGameButton:SetHide(not g_bLekmodSimple);
-	Controls.LekmodLoadGameButton:SetHide(not g_bLekmodSimple);
-	Controls.StandardButton:SetHide(g_bLekmodSimple);
-	Controls.HotSeatButton:SetHide(g_bLekmodSimple);
-	Controls.PitbossButton:SetHide(g_bLekmodSimple);
+local g_bSimple = not bIsModding;
+local g_bOpenedFull = false;
+function ShowSimpleMenu(bSimple)
+	g_bSimple = bSimple and not bIsModding;
+	Controls.NewGameButton:SetHide(not g_bSimple);
+	Controls.LekmodLoadGameButton:SetHide(not g_bSimple);
+	Controls.StandardButton:SetHide(g_bSimple);
+	Controls.HotSeatButton:SetHide(g_bSimple);
+	Controls.PitbossButton:SetHide(g_bSimple);
 	Controls.InternetButton:SetHide(true);
 	Controls.LANButton:SetHide(true);
 	displayNetworkModes = false;
-	if g_bLekmodSimple then
+	if g_bSimple then
 		Controls.Title:LocalizeAndSetText("{TXT_KEY_MULTIPLAYER:upper}");
 	elseif bIsModding then
 		Controls.Title:LocalizeAndSetText("{TXT_KEY_MODS_SELECT_MULTIPLAYER_TYPE:upper}");
@@ -38,15 +38,15 @@ end
 
 -- The map: Lekmap Scion's Fractal Pangaea script, found by its file name wherever the map folder is.
 -- Older Lekmap versions (other names) are never picked, so players can't start on the wrong one by accident.
-local LEKMOD_MAP_SCRIPT_NAME = "lekmapscion_fractalpangaea";
+local MAP_SCRIPT_NAME = "lekmapscion_fractalpangaea";
 -- Since 2026-11-27 the map ships with the mod and the DLL copies it into Assets\Maps\Lekmap Scion: that copy wins over
 -- an old standalone download with the same file name (before, the first one in the game's list was taken).
-function LekmodFindDefaultMapScript()
+function FindDefaultMapScript()
 	local found = nil;
 	for row in GameInfo.MapScripts{SupportsMultiplayer = 1} do
 		local fileName = string.lower(row.FileName or "");
 		local base = string.match(fileName, "([^\\/]+)%.lua$");
-		if base == LEKMOD_MAP_SCRIPT_NAME then
+		if base == MAP_SCRIPT_NAME then
 			if string.find(fileName, "maps[\\/]lekmap scion[\\/]") ~= nil then
 				return row.FileName;
 			end
@@ -59,7 +59,7 @@ function LekmodFindDefaultMapScript()
 	return found;
 end
 
-local function LekmodPrepareInternetGame()
+local function PrepareInternetGame()
 	UI.SetMultiplayerLobbyMode(MultiplayerLobbyMode.LOBBYMODE_STANDARD_INTERNET);
 	PreGame.SetInternetGame( true );
 	PreGame.SetGameType(GameTypes.GAME_NETWORK_MULTIPLAYER);
@@ -67,9 +67,9 @@ local function LekmodPrepareInternetGame()
 	ResetMultiplayerOptions();
 end
 
-function LekmodNewGameClick()
-	LekmodPrepareInternetGame();
-	local mapScript = LekmodFindDefaultMapScript();
+function NewGameClick()
+	PrepareInternetGame();
+	local mapScript = FindDefaultMapScript();
 	if mapScript ~= nil then
 		PreGame.SetRandomMapScript(false);
 		PreGame.SetMapScript(mapScript);
@@ -89,48 +89,48 @@ function LekmodNewGameClick()
 	local worldInfo = GameInfo.Worlds[ PreGame.GetWorldSize() ];
 	Matchmaking.HostInternetGame( strGameName, worldInfo.DefaultPlayers );
 end
-Controls.LekmodNewGameButton:RegisterCallback( Mouse.eLClick, LekmodNewGameClick );
+Controls.NewGameButton:RegisterCallback( Mouse.eLClick, NewGameClick );
 
 function LekmodLoadGameClick()
-	LekmodPrepareInternetGame();
+	PrepareInternetGame();
 	UIManager:QueuePopup( Controls.LekmodLoadGameScreen, PopupPriority.MPLoadGameScreen );
 end
 Controls.LekmodLoadGameButton:RegisterCallback( Mouse.eLClick, LekmodLoadGameClick );
 
 -- Main Menu > Other > "Multiplayer: Other Modes" opens this screen with the base buttons
 if not bIsModding then
-	LuaEvents.LekmodOpenMultiplayerOtherModes.Add( function()
-		g_bLekmodOpenedFull = true;
+	LuaEvents.OpenMultiplayerOtherModes.Add( function()
+		g_bOpenedFull = true;
 		if ContextPtr:IsHidden() then
 			UIManager:QueuePopup( ContextPtr, PopupPriority.MultiplayerSelectScreen );
 		else
-			LekmodShowSimpleMenu(false);
+			ShowSimpleMenu(false);
 		end
 	end );
 end
 
 -- Main Menu > New Multiplayer / Load Multiplayer: open this screen and press New Game / Load Game at once
 -- (after the show handler's reset, so the start is the same as clicking the button here)
-local g_LekmodPendingAction = nil;
+local g_PendingAction = nil;
 if not bIsModding then
-	LuaEvents.LekmodMainMenuMultiplayer.Add( function( action )
-		g_bLekmodOpenedFull = false;
-		g_LekmodPendingAction = action;
+	LuaEvents.MainMenuMultiplayer.Add( function( action )
+		g_bOpenedFull = false;
+		g_PendingAction = action;
 		if ContextPtr:IsHidden() then
 			UIManager:QueuePopup( ContextPtr, PopupPriority.MultiplayerSelectScreen );
 		else
-			LekmodRunPendingAction();
+			RunPendingAction();
 		end
 	end );
 end
-function LekmodRunPendingAction()
-	local action = g_LekmodPendingAction;
-	g_LekmodPendingAction = nil;
+function RunPendingAction()
+	local action = g_PendingAction;
+	g_PendingAction = nil;
 	if action == nil or not Network.IsConnectedToSteam() then
 		return;
 	end
 	if action == "new" then
-		LekmodNewGameClick();
+		NewGameClick();
 	elseif action == "load" then
 		LekmodLoadGameClick();
 	end
@@ -239,7 +239,7 @@ function BackButtonClick()
 	if(displayNetworkModes) then
 		ToggleNetworkModeDisplay(false);
 	else
-		g_bLekmodOpenedFull = false;
+		g_bOpenedFull = false;
 		PreGame.SetInternetGame( false );
 		PreGame.SetGameType( GAME_SINGLE_PLAYER );
 		PreGame.ResetSlots();
@@ -278,7 +278,7 @@ function ShowHideHandler( bIsHide )
 	if( not Network.IsConnectedToSteam() ) then
 		Controls.InternetButton:SetDisabled( true );
 		Controls.InternetButton:LocalizeAndSetToolTip("TXT_KEY_STEAM_CONNECTED_NO");
-		for _, button in ipairs({ Controls.LekmodNewGameButton, Controls.LekmodLoadGameButton }) do
+		for _, button in ipairs({ Controls.NewGameButton, Controls.LekmodLoadGameButton }) do
 			button:SetDisabled( true );
 			button:LocalizeAndSetToolTip("TXT_KEY_STEAM_CONNECTED_NO");
 		end
@@ -286,7 +286,7 @@ function ShowHideHandler( bIsHide )
 
 	if not bIsHide then
 		
-		LekmodShowSimpleMenu(not g_bLekmodOpenedFull);
+		ShowSimpleMenu(not g_bOpenedFull);
 		
 		if Network.HasReconnectCache() then
 			Controls.ReconnectButton:SetHide( false);
@@ -307,8 +307,8 @@ function ShowHideHandler( bIsHide )
 				UIManager:SetUICursor( 0 );
 			end
 		end
-		if g_LekmodPendingAction ~= nil then
-			LekmodRunPendingAction();
+		if g_PendingAction ~= nil then
+			RunPendingAction();
 		end
 	end
 end

@@ -236,12 +236,12 @@ public:
 
 	int getProduction() const;
 	int getProductionTimes100() const;
-#ifdef LEKMOD_WONDER_TIE_RULES
-	int LekmodGetLastProductionTurn() const
+#ifdef WONDER_TIE_RULES
+	int GetLastProductionTurn() const
 	{
-		return m_iLekmodLastProductionTurn;
+		return m_iLastProductionTurn;
 	}
-	int m_iLekmodLastProductionTurn; // not saved: game turn of this city's last production pass
+	int m_iLastProductionTurn; // not saved: game turn of this city's last production pass
 #endif
 	int getProductionNeeded() const;
 	int getProductionNeeded(UnitTypes eUnit) const;
@@ -279,8 +279,8 @@ public:
 
 	int getProductionModifier(_In_opt_ CvString* toolTipSink = NULL) const;
 	int getGeneralProductionModifiers(_In_opt_ CvString* toolTipSink = NULL) const;
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
-	int GetLekmodResourceProductionMod(UnitCombatTypes eOnlyCombat, CvString* toolTipSink) const;
+#ifdef RESOURCE_CITY_EFFECTS
+	int GetResourceProductionMod(UnitCombatTypes eOnlyCombat, CvString* toolTipSink) const;
 #endif
 	int getProductionModifier(UnitTypes eUnit, _In_opt_ CvString* toolTipSink = NULL) const;
 	int getProductionModifier(BuildingTypes eBuilding, _In_opt_ CvString* toolTipSink = NULL) const;
@@ -314,8 +314,8 @@ public:
 
 	void processResource(ResourceTypes eResource, int iChange);
 	void processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst, bool bObsolete = false, bool bApplyingAllCitiesBonus = false);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	void LekmodCollectArtGreatWork(BuildingTypes eBuilding, int iTurns);
+#ifdef SPECIAL_CITY_STATES
+	void CollectArtGreatWork(BuildingTypes eBuilding, int iTurns);
 #endif
 	void processProcess(ProcessTypes eProcess, int iChange);
 	void processSpecialist(SpecialistTypes eSpecialist, int iChange);
@@ -410,8 +410,8 @@ public:
 
 	int getPopulation() const;
 	void setPopulation(int iNewValue, bool bReassignPop = true);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	void LekmodDoGrowthImprovement(int iOldHighest, int iNewPopulation);
+#ifdef CIV_TRAIT_FLAGS
+	void DoGrowthImprovement(int iOldHighest, int iNewPopulation);
 #endif
 	void changePopulation(int iChange, bool bReassignPop = true);
 
@@ -693,19 +693,19 @@ public:
 
 	// Base Yield
 	int getBaseYieldRate(YieldTypes eIndex) const;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	int GetLekmodBaseYieldBeforeTraitDelta(YieldTypes eIndex) const;
-	int GetLekmodTraitYieldDelta(YieldTypes eIndex, int iOtherBase) const;
+#ifdef CIV_TRAIT_FLAGS
+	int GetBaseYieldBeforeTraitDelta(YieldTypes eIndex) const;
+	int GetTraitYieldDelta(YieldTypes eIndex, int iOtherBase) const;
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	int GetLekmodLocalSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const;
+#ifdef CITY_TIMED_BUILDINGS
+	int GetLocalSpecialistYield(SpecialistTypes eSpecialist, YieldTypes eYield) const;
 #endif
-#ifdef LEKMOD_MARITIME_FOOD_CITY_YIELD
+#ifdef MARITIME_FOOD_CITY_YIELD
 	int GetYieldFromMinorCivsTimes100(YieldTypes eIndex) const;
 #endif
 
 	int GetBaseYieldRateFromGreatWorks(YieldTypes eIndex) const; // NQMP GJS - Artistic Genius fix to add science to Great Works
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 	int GetBaseYieldRateFromGreatWorksTimes100(YieldTypes eIndex) const;
 #endif
 
@@ -746,16 +746,16 @@ public:
 	// END Base Yield
 #if defined(LEKMOD_GARRISON_YIELD_EFFECTS)
 	int GetBaseYieldRateFromGarrison(YieldTypes eIndex) const;
-#ifdef LEKMOD_POLICY_REWORK
-	int GetLekmodPolicyGarrisonYield(YieldTypes eIndex) const;
-	int GetLekmodNonCapitalSettlerModifier() const;
-	int GetLekmodEarlierIdeologyGold() const;
-	int GetLekmodPolicyBuildingCityYield(YieldTypes eYield) const;
-	int GetLekmodPolicyBuildingCityHappiness() const;
-	int GetLekmodPolicyBuildingTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const;
-	void LekmodUpdatePolicyFreeBuildings();
+#ifdef POLICY_REWORK
+	int GetPolicyGarrisonYield(YieldTypes eIndex) const;
+	int GetNonCapitalSettlerModifier() const;
+	int GetEarlierIdeologyGold() const;
+	int GetPolicyBuildingCityYield(YieldTypes eYield) const;
+	int GetPolicyBuildingCityHappiness() const;
+	int GetPolicyBuildingTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const;
+	void UpdatePolicyFreeBuildings();
 #endif
-#if defined(LEKMOD_POLICY_GARRISON_ATTACH_TURN)
+#if defined(POLICY_GARRISON_ATTACH_TURN)
 	bool IsPolicyGarrisonAttached() const;
 #endif
 
@@ -763,8 +763,8 @@ public:
 	void ChangeGarrisonYieldBonus(YieldTypes eYield, int iAmount);
 #endif
 	int GetYieldPerPopTimes100(YieldTypes eIndex) const;
-#ifdef LEKMOD_BUILDING_YIELD_DISPLAY
-	int LekmodGetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes eYield) const;
+#ifdef BUILDING_YIELD_DISPLAY
+	int GetBuildingYieldTimes100(BuildingTypes eBuilding, YieldTypes eYield) const;
 #endif
 	void ChangeYieldPerPopTimes100(YieldTypes eIndex, int iChange);
 
@@ -881,79 +881,79 @@ public:
 	void setMadeAttack(bool bNewValue);
 
 	bool canRangeStrike() const;
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	// sum (or highest) of a defense-building column over the city's buildings: 0 heal, 1 adjacent damage, 2 hill, 3 mountain, 4 range
-	int GetLekmodBuildingStat(int iStat, bool bMax) const;
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	int GetLekmodGreatWorksInBuilding(BuildingTypes eBuilding) const;
-	bool IsLekmodGreatWorkSlotsFilled(BuildingTypes eBuilding) const;
-	int GetLekmodFilledGreatWorkYield(YieldTypes eYield) const;
-#ifdef LEKMOD_SPECS_2026_10_24
-	int GetLekmodFilledGreatWorkYieldOfKind(YieldTypes eYield, int iKind) const;
-	bool LekmodHoldsLockedGreatWork(int iGreatWorkIndex) const;
-	bool IsLekmodGreatWorkSlotLocked(BuildingClassTypes eBuildingClass, int iSlot) const;
+	int GetBuildingStat(int iStat, bool bMax) const;
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	int GetGreatWorksInBuilding(BuildingTypes eBuilding) const;
+	bool IsGreatWorkSlotsFilled(BuildingTypes eBuilding) const;
+	int GetFilledGreatWorkYield(YieldTypes eYield) const;
+#ifdef SPECS_2026_10_24
+	int GetFilledGreatWorkYieldOfKind(YieldTypes eYield, int iKind) const;
+	bool HoldsLockedGreatWork(int iGreatWorkIndex) const;
+	bool IsGreatWorkSlotLocked(BuildingClassTypes eBuildingClass, int iSlot) const;
 #endif
-	int GetLekmodFilledGPRateModifier() const;
-	int GetLekmodEraHappiness() const;
-	PlayerTypes LekmodGetClosestCoastalMinor() const;
-	int GetLekmodFreshWaterImprovementYield(ImprovementTypes eImprovement, YieldTypes eYield) const;
-	void LekmodOnGoldenAgeStart();
+	int GetFilledGPRateModifier() const;
+	int GetEraHappiness() const;
+	PlayerTypes GetClosestCoastalMinor() const;
+	int GetFreshWaterImprovementYield(ImprovementTypes eImprovement, YieldTypes eYield) const;
+	void OnGoldenAgeStart();
 	static int LekmodNearbyMinorRestingInfluence(PlayerTypes eMajor, const CvCity* pMinorCapital);
-	static int LekmodNearbyEnemyCombatModifier(PlayerTypes eUnitOwner, const CvPlot* pPlot, BuildingTypes* peSource = NULL);
-	static int LekmodNearbyBordersTourismModifier(PlayerTypes eFrom, PlayerTypes eTo);
+	static int NearbyEnemyCombatModifier(PlayerTypes eUnitOwner, const CvPlot* pPlot, BuildingTypes* peSource = NULL);
+	static int NearbyBordersTourismModifier(PlayerTypes eFrom, PlayerTypes eTo);
 #endif
-	int GetLekmodAttackRange() const;
-	int GetLekmodHealPerTurn() const;
+	int GetAttackRange() const;
+	int GetHealPerTurn() const;
 	int GetV354HealPerTurn();
 #endif
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
-	bool LekmodCityHasBelief(BeliefTypes eBelief) const;
-	void LekmodOnStarvation();
-	void LekmodOnGrowth();
-	int LekmodCapitalYieldFromExpands(YieldTypes eYield) const;
+#ifdef CAPITAL_PANTHEON_EFFECTS
+	bool CityHasBelief(BeliefTypes eBelief) const;
+	void OnStarvation();
+	void OnGrowth();
+	int CapitalYieldFromExpands(YieldTypes eYield) const;
 #endif
-#ifdef LEKMOD_BELIEF_EXTRA_TABLES
-	int GetLekmodBeliefCityConditionYield(const class CvReligion* pReligion, BeliefTypes eSecondaryPantheon, YieldTypes eYield) const;
+#ifdef BELIEF_EXTRA_TABLES
+	int GetBeliefCityConditionYield(const class CvReligion* pReligion, BeliefTypes eSecondaryPantheon, YieldTypes eYield) const;
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	void LekmodProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer);
-	void LekmodSpawnFoundedReligionMissionaries(int iCount);
+#ifdef CIV_TRAIT_FLAGS
+	void ProphetSpread(ReligionTypes eReligion, PlayerTypes eResponsiblePlayer);
+	void SpawnFoundedReligionMissionaries(int iCount);
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	void LekmodOnBuildingAdded(const CvBuildingEntry* pkBuilding);
-	void LekmodDoTimedBuildings();
+#ifdef CITY_TIMED_BUILDINGS
+	void OnBuildingAdded(const CvBuildingEntry* pkBuilding);
+	void DoTimedBuildings();
 	int LekmodGetTimedBuildingTurns(BuildingTypes eBuilding) const;
-	void LekmodNotifyTimedBuilding(BuildingTypes eTimed, int iTurns) const;
-	void LekmodOnUnitTrained(const CvUnit* pUnit);
+	void NotifyTimedBuilding(BuildingTypes eTimed, int iTurns) const;
+	void OnUnitTrained(const CvUnit* pUnit);
 #endif
-#ifdef LEKMOD_LIBERATE_THREAT_RANGE
-	bool LekmodIsUnderThreat() const;
+#ifdef LIBERATE_THREAT_RANGE
+	bool IsUnderThreat() const;
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	int GetLekmodForestCityCount() const;
-	BuildingTypes GetLekmodFreePlotPurchaseBuilding() const;
+#ifdef CIV_TRAIT_FLAGS
+	int GetForestCityCount() const;
+	BuildingTypes GetFreePlotPurchaseBuilding() const;
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
-	int GetLekmodBuildingPlotYield(const CvPlot* pPlot, YieldTypes eYield) const;
-#ifdef LEKMOD_POST_CHANGES
-	void LekmodShowOverflowGold(int iLostProductionTimes100, int iGoldTimes100);
+#ifdef BUILDING_PLOT_YIELDS
+	int GetBuildingPlotYield(const CvPlot* pPlot, YieldTypes eYield) const;
+#ifdef POST_CHANGES
+	void ShowOverflowGold(int iLostProductionTimes100, int iGoldTimes100);
 #endif
 #ifdef LEKMOD_PORTUGAL
-	bool LekmodIsBuildingEffectActive(const CvBuildingEntry& kBuilding) const;
-	void LekmodRefreshFeitoriaEffects(const CvBuildingEntry& kChanged);
+	bool IsBuildingEffectActive(const CvBuildingEntry& kBuilding) const;
+	void RefreshFeitoriaEffects(const CvBuildingEntry& kChanged);
 #endif
-	static bool LekmodHasBuildingPlotYields(const CvPlayer& kPlayer);
+	static bool HasBuildingPlotYields(const CvPlayer& kPlayer);
 #endif
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-	int GetLekmodConditionalBuildingYield(YieldTypes eYield, bool bCityTile = false, BuildingTypes eOnlyBuilding = NO_BUILDING) const;
-	bool LekmodHasCityTileBuildingYields() const;
+#ifdef CONDITIONAL_BUILDING_YIELDS
+	int GetConditionalBuildingYield(YieldTypes eYield, bool bCityTile = false, BuildingTypes eOnlyBuilding = NO_BUILDING) const;
+	bool HasCityTileBuildingYields() const;
 	bool LekmodHasBuildingClass(BuildingClassTypes eClass) const;
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-	int GetLekmodAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const;
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
+	int GetAdjacentCityPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const;
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-	int GetLekmodTechTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const;
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
+	int GetTechTerrainYield(const CvPlot* pPlot, YieldTypes eYield) const;
 #endif
 	bool CanRangeStrikeNow() const;
 	bool IsHasBuildingThatAllowsRangeStrike() const;
@@ -1178,8 +1178,8 @@ protected:
 #if defined(LEKMOD_BUILDING_EXCESS_GROWTH)
 	FAutoVariable<int, CvCity> m_iExcessGrowthModifier;
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	std::vector<std::pair<int, int> > m_aLekmodTimedBuildings; // building, turns left
+#ifdef CITY_TIMED_BUILDINGS
+	std::vector<std::pair<int, int> > m_aTimedBuildings; // building, turns left
 #endif
 	FAutoVariable<int, CvCity> m_iOverflowProduction;
 	FAutoVariable<int, CvCity> m_iFeatureProduction;

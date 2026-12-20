@@ -375,8 +375,8 @@ void CvDllNetMessageHandler::ResponseFoundPantheon(PlayerTypes ePlayer, BeliefTy
 				ReligionTypes eReligion = GET_PLAYER(ePlayer).GetReligions()->GetReligionCreatedByPlayer();
 #else
 			CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
-#ifdef LEKMOD_SAME_TURN_BELIEFS
-			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion() && !pkGameReligions->LekmodIsBeliefTaken(eBelief, ePlayer))
+#ifdef SAME_TURN_BELIEFS
+			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion() && !pkGameReligions->IsBeliefTaken(eBelief, ePlayer))
 #else
 			if (!pkGameReligions->HasAddedReformationBelief(ePlayer) && kPlayer.GetReligions()->HasCreatedReligion())
 #endif
@@ -658,7 +658,7 @@ void CvDllNetMessageHandler::ResponseLeagueProposeEnact(LeagueTypes eLeague, Res
 
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			// CvLeague::AssignSecondProposalPrivilege calls for proposals itself
 			if (false)
 #else
@@ -718,7 +718,7 @@ void CvDllNetMessageHandler::ResponseLeagueProposeRepeal(LeagueTypes eLeague, in
 
 		for (int iI = 0; iI < MAX_PLAYERS; iI++)
 		{
-#ifdef LEKMOD_CONGRESS_CYCLE
+#ifdef CONGRESS_CYCLE
 			// CvLeague::AssignSecondProposalPrivilege calls for proposals itself
 			if (false)
 #else
@@ -796,12 +796,12 @@ void CvDllNetMessageHandler::ResponseSetSwappableGreatWork(PlayerTypes ePlayer, 
 		}
 		else
 		{
-#ifdef LEKMOD_SPECS_2026_10_24
+#ifdef SPECS_2026_10_24
 			// a Great Work in a locked wonder slot can't be offered for a swap
 			{
 				int iLoop;
 				for (CvCity* pLoopCity = GET_PLAYER(ePlayer).firstCity(&iLoop); pLoopCity != NULL; pLoopCity = GET_PLAYER(ePlayer).nextCity(&iLoop))
-					if (pLoopCity->LekmodHoldsLockedGreatWork(iWorkIndex))
+					if (pLoopCity->HoldsLockedGreatWork(iWorkIndex))
 						return;
 			}
 #endif
@@ -896,68 +896,68 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 	case -6:
 		pkMPVotingSystem->DoVote((int)eMinor, ePlayer, false);
 		return;
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// -20 / -21: Execute / Evict a caught spy (eMinor = entry); -22: sweep (eMinor = city ID); -23: full-tech toggle (eMinor = spy index)
 	case -20:
-		GET_PLAYER(ePlayer).GetEspionage()->LekmodResolveCaughtSpy((int)eMinor, true);
+		GET_PLAYER(ePlayer).GetEspionage()->ResolveCaughtSpy((int)eMinor, true);
 		GC.GetEngineUserInterface()->setDirty(EspionageScreen_DIRTY_BIT, true);
 		return;
 	case -21:
-		GET_PLAYER(ePlayer).GetEspionage()->LekmodResolveCaughtSpy((int)eMinor, false);
+		GET_PLAYER(ePlayer).GetEspionage()->ResolveCaughtSpy((int)eMinor, false);
 		GC.GetEngineUserInterface()->setDirty(EspionageScreen_DIRTY_BIT, true);
 		return;
 	case -22:
-		GET_PLAYER(ePlayer).GetEspionage()->LekmodDoSweep(GET_PLAYER(ePlayer).getCity((int)eMinor));
+		GET_PLAYER(ePlayer).GetEspionage()->DoSweep(GET_PLAYER(ePlayer).getCity((int)eMinor));
 		GC.GetEngineUserInterface()->setDirty(EspionageScreen_DIRTY_BIT, true);
 		return;
 	case -23:
-		GET_PLAYER(ePlayer).GetEspionage()->LekmodToggleFullTech((uint)eMinor);
+		GET_PLAYER(ePlayer).GetEspionage()->ToggleFullTech((uint)eMinor);
 		GC.GetEngineUserInterface()->setDirty(EspionageScreen_DIRTY_BIT, true);
 		return;
-#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
+#ifdef POLICY_FREEZE_LATE_GRACE
 	case -33: // a policy became affordable in the last seconds of the turn: no policy freeze this turn
-		GET_PLAYER(ePlayer).LekmodSetLatePickGrace(false, true);
+		GET_PLAYER(ePlayer).SetLatePickGrace(false, true);
 		return;
 	case -34: // a belief pick opened in the last seconds of the turn: no belief freeze this turn
-		GET_PLAYER(ePlayer).LekmodSetLatePickGrace(true, true);
+		GET_PLAYER(ePlayer).SetLatePickGrace(true, true);
 		return;
 #endif
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 	case -29: // the host expels a diplomat from its capital (eMinor = the diplomat's owner)
-		GET_PLAYER(ePlayer).GetEspionage()->LekmodExpelDiplomat((PlayerTypes)eMinor);
+		GET_PLAYER(ePlayer).GetEspionage()->ExpelDiplomat((PlayerTypes)eMinor);
 		GC.GetEngineUserInterface()->setDirty(EspionageScreen_DIRTY_BIT, true);
 		GC.GetEngineUserInterface()->setDirty(LeagueScreen_DIRTY_BIT, true);
 		return;
 #endif
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	case -24: // Mexico: tribute for Influence (eMinor = the City-State)
 		if (eMinor >= MAX_MAJOR_CIVS && eMinor < MAX_CIV_PLAYERS && GET_PLAYER(eMinor).isMinorCiv())
-			GET_PLAYER(eMinor).GetMinorCivAI()->LekmodDoMajorTributeInfluence(ePlayer);
+			GET_PLAYER(eMinor).GetMinorCivAI()->DoMajorTributeInfluence(ePlayer);
 		return;
 #endif
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 	case -25: // Cultured City-State: buy its great work (eMinor = the City-State)
 		if (eMinor >= MAX_MAJOR_CIVS && eMinor < MAX_CIV_PLAYERS && GET_PLAYER(eMinor).isMinorCiv())
-			GET_PLAYER(eMinor).GetMinorCivAI()->LekmodDoBuyGreatWork(ePlayer);
+			GET_PLAYER(eMinor).GetMinorCivAI()->DoBuyGreatWork(ePlayer);
 		return;
 #endif
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	case -26: // special City-State auction: a sealed Gold bid (eMinor = Gold * 4 + auction)
-		GC.getGame().LekmodPlaceBid(ePlayer, ((int)eMinor) % 4, ((int)eMinor) / 4);
+		GC.getGame().PlaceBid(ePlayer, ((int)eMinor) % 4, ((int)eMinor) / 4);
 		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 		return;
 	case -28: // Cambridge: offer a Great Work (eMinor = its index); the Gold message (-26) follows and closes the offer
-		if (GC.getGame().LekmodOfferGreatWork(ePlayer, (int)eMinor))
+		if (GC.getGame().OfferGreatWork(ePlayer, (int)eMinor))
 			GC.GetEngineUserInterface()->setDirty(GreatWorksScreen_DIRTY_BIT, true);
 		GC.GetEngineUserInterface()->setDirty(GameData_DIRTY_BIT, true);
 		return;
 	case -27: // Berlin: the heir uses Clausewitz's Legacy (eMinor = Berlin's city ID)
-		if (GC.getGame().LekmodUseBerlinLegacy(ePlayer, (int)eMinor))
+		if (GC.getGame().UseBerlinLegacy(ePlayer, (int)eMinor))
 			GC.GetEngineUserInterface()->setDirty(CityInfo_DIRTY_BIT, true);
 		return;
 #endif
-#ifdef LEKMOD_PROMOTION_TEMPLATES
+#ifdef PROMOTION_TEMPLATES
 	case -30: // promotion template entry: eMinor = ((combat * SLOTS + slot) * FIELDS + field) * 1024 + value + 1
 		{
 			const int iData = (int)eMinor;
@@ -965,10 +965,10 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 				return;
 			const int iValue = (iData % 1024) - 1;
 			const int iKey = iData / 1024;
-			const int iField = iKey % LEKMOD_PROMOTION_TEMPLATE_FIELDS;
-			const int iSlot = (iKey / LEKMOD_PROMOTION_TEMPLATE_FIELDS) % LEKMOD_PROMOTION_TEMPLATE_SLOTS;
-			const int iCombat = iKey / (LEKMOD_PROMOTION_TEMPLATE_FIELDS * LEKMOD_PROMOTION_TEMPLATE_SLOTS);
-			GET_PLAYER(ePlayer).LekmodSetPromotionTemplateEntry(iCombat, iSlot, iField, iValue);
+			const int iField = iKey % PROMOTION_TEMPLATE_FIELDS;
+			const int iSlot = (iKey / PROMOTION_TEMPLATE_FIELDS) % PROMOTION_TEMPLATE_SLOTS;
+			const int iCombat = iKey / (PROMOTION_TEMPLATE_FIELDS * PROMOTION_TEMPLATE_SLOTS);
+			GET_PLAYER(ePlayer).SetPromotionTemplateEntry(iCombat, iSlot, iField, iValue);
 		}
 		return;
 	case -31: // apply promotion template slot 1 to a unit (eMinor = unit ID)
@@ -976,7 +976,7 @@ void CvDllNetMessageHandler::ResponseGiftUnit(PlayerTypes ePlayer, PlayerTypes e
 		{
 			CvUnit* pUnit = GET_PLAYER(ePlayer).getUnit((int)eMinor);
 			if (pUnit != NULL)
-				GET_PLAYER(ePlayer).LekmodApplyPromotionTemplate(pUnit, (iUnitID == -31) ? 0 : 1);
+				GET_PLAYER(ePlayer).ApplyPromotionTemplate(pUnit, (iUnitID == -31) ? 0 : 1);
 		}
 		return;
 	case -35: // a city's template under Auto for one unit combat type: eMinor = (city ID * 64 + combat) * 2 + slot (0/1)
@@ -1150,12 +1150,12 @@ void CvDllNetMessageHandler::ResponseLaunchSpaceship(PlayerTypes ePlayer, Victor
 //------------------------------------------------------------------------------
 void CvDllNetMessageHandler::ResponseLiberatePlayer(PlayerTypes ePlayer, PlayerTypes eLiberatedPlayer, int iCityID)
 {
-#ifdef LEKMOD_LIBERATE_THREAT_RANGE
+#ifdef LIBERATE_THREAT_RANGE
 	// the city screen's Liberate button (a city held since an earlier turn): not while an enemy is close; the choice right
 	// after a capture (same turn) is always allowed
 	{
 		CvCity* pLekmodCity = GET_PLAYER(ePlayer).getCity(iCityID);
-		if (pLekmodCity != NULL && pLekmodCity->getGameTurnAcquired() < GC.getGame().getGameTurn() && pLekmodCity->LekmodIsUnderThreat())
+		if (pLekmodCity != NULL && pLekmodCity->getGameTurnAcquired() < GC.getGame().getGameTurn() && pLekmodCity->IsUnderThreat())
 			return;
 	}
 #endif
@@ -1385,11 +1385,11 @@ void CvDllNetMessageHandler::ResponseGoodyChoice(PlayerTypes ePlayer, int iPlotX
 {
 	CvPlayerAI& kPlayer = GET_PLAYER(ePlayer);
 	CvPlot* pPlot = GC.getMap().plot(iPlotX, iPlotY);
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 	// Only one of the offers rolled for this ruin can be chosen
 	if(pPlot != NULL)
 	{
-		kPlayer.LekmodChooseRuinOffer(pPlot->GetPlotIndex(), eGoody);
+		kPlayer.ChooseRuinOffer(pPlot->GetPlotIndex(), eGoody);
 	}
 #else
 	CvUnit* pUnit = kPlayer.getUnit(iUnitID);
@@ -1490,12 +1490,12 @@ void CvDllNetMessageHandler::ResponseResearch(PlayerTypes ePlayer, TechTypes eTe
 				{
 					if (kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() > 0)
 					{
-#ifdef LEKMOD_SPY_WONDERS
-						const int iLekmodStolen = std::min(kPlayer.GetPlayerTechs()->GetResearchCost(eTech) - kTeam.GetTeamTechs()->GetResearchProgress(eTech), kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom][kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() - 1]);
-						kTeam.GetTeamTechs()->ChangeResearchProgress(eTech, iLekmodStolen, ePlayer);
+#ifdef SPY_WONDERS
+						const int iStolen = std::min(kPlayer.GetPlayerTechs()->GetResearchCost(eTech) - kTeam.GetTeamTechs()->GetResearchProgress(eTech), kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom][kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() - 1]);
+						kTeam.GetTeamTechs()->ChangeResearchProgress(eTech, iStolen, ePlayer);
 						// MI6: the same amount as Gold (the player picked the tech; the automatic pick is in CvPlayerEspionage::DoTurn)
-						if (iLekmodStolen > 0 && CvPlayerEspionage::LekmodPlayerBuildingValue(ePlayer, CvPlayerEspionage::LSB_STOLEN_SCIENCE_GOLD) > 0)
-							kPlayer.GetTreasury()->ChangeGold(iLekmodStolen);
+						if (iStolen > 0 && CvPlayerEspionage::PlayerBuildingValue(ePlayer, CvPlayerEspionage::LSB_STOLEN_SCIENCE_GOLD) > 0)
+							kPlayer.GetTreasury()->ChangeGold(iStolen);
 #else
 						kTeam.GetTeamTechs()->ChangeResearchProgress(eTech, std::min(kPlayer.GetPlayerTechs()->GetResearchCost(eTech) - kTeam.GetTeamTechs()->GetResearchProgress(eTech), kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom][kPlayer.GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() - 1]), ePlayer);
 #endif

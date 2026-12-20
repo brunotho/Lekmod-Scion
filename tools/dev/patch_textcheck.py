@@ -31,7 +31,10 @@ def main():
                     gone.setdefault(name, ty)
     # only texts something in the build still shows: keys named by rows of the build, and our own UI keys
     used = {v for rows in built.values() for r in rows for v in r.values() if v.startswith("TXT_KEY_")}
-    used |= {t for t in texts if t.startswith("TXT_KEY_LEKMOD_")}
+    # our own keys (not in v35.4; they used to be recognised by a TXT_KEY_LEKMOD_ prefix, renamed 2026-12-20)
+    v354 = {r["Tag"] for r in xmldb.load(xmldb.read_rev(xmldb.V354, pl.TEXTS)).get("Language_en_US", [])}
+    rowkeys = {v for rows in cur.values() for r in rows for v in r.values() if v.startswith("TXT_KEY_")}
+    used |= {t for t in texts if (t not in v354 and t not in rowkeys) or t.startswith("TXT_KEY_LEKMOD_")}
     hits = {}
     for name, ty in gone.items():
         pat = re.compile(r"(?<![A-Za-z])" + re.escape(name) + r"(?![A-Za-z])")

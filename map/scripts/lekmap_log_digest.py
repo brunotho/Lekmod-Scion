@@ -29,7 +29,7 @@ def split_rolls(lines: List[str]) -> List[List[str]]:
     blocks: List[List[str]] = []
     cur: List[str] = []
     for line in lines:
-        if "### LekMapGen GenerateMap_lua_entry" in line and cur:
+        if "### MapGen GenerateMap_lua_entry" in line and cur:
             blocks.append(cur)
             cur = [line]
         else:
@@ -51,44 +51,44 @@ def first_match(pat: re.Pattern, block: List[str]) -> re.Match | None:
     return None
 
 
-RE_TUPLE_SEARCH = re.compile(r"### LekGlobalSix tupleSearch runId=\S+ status=(\S+)")
+RE_TUPLE_SEARCH = re.compile(r"### GlobalSix tupleSearch runId=\S+ status=(\S+)")
 RE_MAP_LAYOUT_ATTEMPT = re.compile(r"map_layout_attempt=(\d+)")
 RE_SOLVER = re.compile(
-    r"### LekGlobalSixChooseLocations runId=\S+.*?solver_return=(\w+)"
+    r"### GlobalSixChooseLocations runId=\S+.*?solver_return=(\w+)"
 )
 RE_BIAS = re.compile(
-    r"### LekGlobalSix tupleBiasFeasibility runId=\S+ .*?decision=(\S+) reason=(\S+)"
+    r"### GlobalSix tupleBiasFeasibility runId=\S+ .*?decision=(\S+) reason=(\S+)"
 )
 RE_BIAS_SKIP_DETAIL = re.compile(r"detail=(\S+)")
 RE_PHASE_END = re.compile(
-    r"### LekGlobalSix tuplePhase end runId=\S+ .*?status=(\S+)(?: .*?last_fail=(\S+))?"
+    r"### GlobalSix tuplePhase end runId=\S+ .*?status=(\S+)(?: .*?last_fail=(\S+))?"
 )
 RE_LAST_FAIL = re.compile(r"last_fail=(\S+)")
-RE_OK_DIAG = re.compile(r"### LekGlobalSix_OK diag runId=\S+ .*?first_fail=(\S+)")
-RE_REGEN = re.compile(r"### LekGlobalSix mapRegen request runId=\S+ .*?reason=(\S+)")
+RE_OK_DIAG = re.compile(r"### GlobalSix_OK diag runId=\S+ .*?first_fail=(\S+)")
+RE_REGEN = re.compile(r"### GlobalSix mapRegen request runId=\S+ .*?reason=(\S+)")
 RE_MIN_ELIG = re.compile(r"minEligRegionsAmongPlayers=(\d+)")
-RE_LAYOUT_RESULT = re.compile(r"### LekGlobalSix mapRegen layout_result .*?outcome=(\S+)")
+RE_LAYOUT_RESULT = re.compile(r"### GlobalSix mapRegen layout_result .*?outcome=(\S+)")
 RE_REGEN_SUMMARY = re.compile(
-    r"### LekGlobalSix mapRegen summary total_layouts_tried=(\d+) final_outcome=(\S+)"
+    r"### GlobalSix mapRegen summary total_layouts_tried=(\d+) final_outcome=(\S+)"
 )
 RE_ISLAND_RUNONCE_TOTAL = re.compile(r"runOnce_total_dt=([0-9.+-eE]+)")
 RE_ISLAND_GEN_TOTAL = re.compile(r"generatePangaeaIslands_total_dt=([0-9.+-eE]+)")
 RE_PANGAEA_ISLANDS_SEG = re.compile(r"generatePangaeaIslands_dt=([0-9.+-eE]+)")
 RE_ISLANDS_OK0 = re.compile(r"islandsOk=0")
 RE_TUPLE_FAIL_COMBO = re.compile(
-    r"### LekGlobalSix tupleFailCombo runId=\S+ phaseIndex=(\d+) name=(\S+) "
+    r"### GlobalSix tupleFailCombo runId=\S+ phaseIndex=(\d+) name=(\S+) "
     r"failComplete=(\d+) leafEvals=(\d+) comboHist_top=(.*?)\s+anyHist=(.+)"
 )
 RE_COASTAL_SALT_DISK = re.compile(
-    r"### LekGlobalSix coastalSaltDiskPoolDiag runId=\S+ phase=(\S+) .*?"
+    r"### GlobalSix coastalSaltDiskPoolDiag runId=\S+ phase=(\S+) .*?"
     r"rejected_from_pool_by_disk=(\d+) .*?poolCells_total=(\d+)"
 )
 RE_TUPLE_RELAX_GATE = re.compile(
-    r"### LekGlobalSix tupleRelaxGate hard_only runId=\S+ map_layout_attempt=(\d+) "
+    r"### GlobalSix tupleRelaxGate hard_only runId=\S+ map_layout_attempt=(\d+) "
     r"relax_min_layout=(\d+)"
 )
 RE_TUPLE_PHASES_FOR_LAYOUT = re.compile(
-    r"### LekGlobalSix tuplePhasesForLayout runId=\S+ map_layout_attempt=(\d+) "
+    r"### GlobalSix tuplePhasesForLayout runId=\S+ map_layout_attempt=(\d+) "
     r"slice=(\S+) phaseNames=(.+?)\s+nPhases=(\d+)"
 )
 RE_G6_CAUSE = re.compile(
@@ -136,7 +136,7 @@ def digest_block(block: List[str]) -> dict:
         "g6_cause": None,
     }
     for line in block:
-        if "### LekGlobalSix tupleSearch" not in line:
+        if "### GlobalSix tupleSearch" not in line:
             continue
         mt = RE_TUPLE_SEARCH.search(line)
         if mt:
@@ -210,7 +210,7 @@ def digest_block(block: List[str]) -> dict:
                 "relax_phase": mg6.group(7) or "",
             }
     for line in block:
-        if "### LekGlobalSix tuplePhase end" in line:
+        if "### GlobalSix tuplePhase end" in line:
             mp = RE_PHASE_END.search(line)
             if mp:
                 r["phase_end_status"].append(mp.group(1))
@@ -265,7 +265,7 @@ def scan_mapgen_timing(lines: List[str]) -> dict:
         "pangaea_islands_ok0": 0,
     }
     for ln in lines:
-        if "### LekIslandProbe" in ln:
+        if "### IslandProbe" in ln:
             if "runOnce_total_dt=" in ln:
                 r["island_runOnce_lines"] += 1
                 m = RE_ISLAND_RUNONCE_TOTAL.search(ln)
@@ -284,7 +284,7 @@ def scan_mapgen_timing(lines: List[str]) -> dict:
                 v = float(mtot.group(1))
                 if r["island_full_dt_max"] is None or v > r["island_full_dt_max"]:
                     r["island_full_dt_max"] = v
-        if "### LekPangaeaPlotTypesProbe" in ln and "generatePangaeaIslands_dt=" in ln:
+        if "### PangaeaPlotTypesProbe" in ln and "generatePangaeaIslands_dt=" in ln:
             m = RE_PANGAEA_ISLANDS_SEG.search(ln)
             if m:
                 v = float(m.group(1))
@@ -430,7 +430,7 @@ def main() -> int:
     print(f"file: {path}")
     print(
         "scopes: tuple/solver/combo/salt/relax_gate = only lines inside mapgen blocks that contain "
-        '"ChooseLocations begin" (one block per ### LekMapGen GenerateMap_lua_entry … next entry); '
+        '"ChooseLocations begin" (one block per ### MapGen GenerateMap_lua_entry … next entry); '
         "island timing + mapRegen layout_result = entire file."
     )
     print(f"rolls (ChooseLocations blocks): {rolls_with_tuple}")
@@ -446,16 +446,16 @@ def main() -> int:
     )
     print("island / pangaea timing (whole file)")
     print(
-        f"  LekIslandProbe runOnce lines={mg['island_runOnce_lines']} "
+        f"  IslandProbe runOnce lines={mg['island_runOnce_lines']} "
         f"max_runOnce_total_dt={mg['island_runOnce_dt_max']}"
     )
     print(
-        f"  LekIslandProbe max_generatePangaeaIslands_total_dt={mg['island_full_dt_max']} "
+        f"  IslandProbe max_generatePangaeaIslands_total_dt={mg['island_full_dt_max']} "
         f"exit: exhaust={mg['island_exit_budget_exhaust']} met={mg['island_exit_budget_met']} "
         f"no_retry={mg['island_exit_no_retry']}"
     )
     print(
-        f"  LekPangaeaPlotTypesProbe max_generatePangaeaIslands_dt={mg['pangaea_gen_islands_dt_max']} "
+        f"  PangaeaPlotTypesProbe max_generatePangaeaIslands_dt={mg['pangaea_gen_islands_dt_max']} "
         f"lines_with_islandsOk=0={mg['pangaea_islands_ok0']}"
     )
     if coastal_salt_file_lines:
@@ -506,7 +506,7 @@ def main() -> int:
         dump("tupleBiasFeasibility reason", bias_reason)
         dump("tuplePhase end status", phase_status)
         dump("tuplePhase last_fail (when present)", last_fail)
-        dump("LekGlobalSix_OK first_fail", ok_first)
+        dump("GlobalSix_OK first_fail", ok_first)
         dump("mapRegen request reason", regen_reason)
         if min_elig_hist:
             print("minEligRegionsAmongPlayers (min over tupleBias lines per roll)")

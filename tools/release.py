@@ -118,7 +118,7 @@ def package(version, patch=4):
                    cwd=REPO, check=True)
     if patch < 4:
         # topic patch split (user, 2026-11-30): swap in the Override files of patch <patch> (later topics back to
-        # v35.4, Defines.LEKMOD_PATCH_LEVEL for the DLL), built from the clean tree by tools/dev/patch_layers.py
+        # v35.4, Defines.PATCH_LEVEL for the DLL), built from the clean tree by tools/dev/patch_layers.py
         import tempfile, zipfile
         tmp = tempfile.mkdtemp(prefix="lekpatch")
         subprocess.run([sys.executable, os.path.join(REPO, "tools", "dev", "patch_layers.py"), "build", str(patch), tmp],

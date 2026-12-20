@@ -149,21 +149,21 @@ CvTraitEntry::CvTraitEntry() :
 #ifdef LEKMOD_TRAIT_CIVILIAN_EMBARK_ONE_MOVE
     m_bCiviliansEmbarkOneMove(false),
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	m_eLekmodFreeUnitPrereqTech2(NO_TECH),
-	m_bLekmodNoPledgeProtection(false),
-	m_bLekmodTributeKeepsPledge(false),
-	m_iLekmodUnhappinessCap(0),
-	m_iLekmodGoldModifierAtPeace(0),
-	m_bLekmodGoldenAgeHappinessYields(false),
-	m_bLekmodGoldenAgeGreatPeople(false),
-	m_bLekmodGoldenAgeWLTKD(false),
-	m_iLekmodExcessHappinessGAModifier(0),
-	m_bLekmodFasterInHillsCiviliansOnly(false),
-	m_iLekmodEarlyBuildingImprovement(-1),
-	m_iLekmodEarlyBuildingProductionMod(0),
+#ifdef CIV_TRAIT_FLAGS
+	m_eFreeUnitPrereqTech2(NO_TECH),
+	m_bNoPledgeProtection(false),
+	m_bTributeKeepsPledge(false),
+	m_iUnhappinessCap(0),
+	m_iGoldModifierAtPeace(0),
+	m_bGoldenAgeHappinessYields(false),
+	m_bGoldenAgeGreatPeople(false),
+	m_bGoldenAgeWLTKD(false),
+	m_iExcessHappinessGAModifier(0),
+	m_bFasterInHillsCiviliansOnly(false),
+	m_iEarlyBuildingImprovement(-1),
+	m_iEarlyBuildingProductionMod(0),
 	m_iLekmodEarlyBuildingEra(-1),
-	m_iLekmodClosestMinorAnchor(0),
+	m_iClosestMinorAnchor(0),
 #endif
 	m_bNoHillsImprovementMaintenance(false),
 	m_bTechBoostFromCapitalScienceBuildings(false),
@@ -984,118 +984,118 @@ bool CvTraitEntry::IsEmbarkedToLandFlatCost() const
 }
 
 /// Accessor:: civilian units embarking cost 1 MP
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 /// The free unit also needs this tech (whichever of the two comes second grants it)
-TechTypes CvTraitEntry::GetLekmodFreeUnitPrereqTech2() const
+TechTypes CvTraitEntry::GetFreeUnitPrereqTech2() const
 {
-	return m_eLekmodFreeUnitPrereqTech2;
+	return m_eFreeUnitPrereqTech2;
 }
 /// May not pledge to protect City-States
-bool CvTraitEntry::IsLekmodNoPledgeProtection() const
+bool CvTraitEntry::IsNoPledgeProtection() const
 {
-	return m_bLekmodNoPledgeProtection;
+	return m_bNoPledgeProtection;
 }
 /// Demanding tribute does not break our own pledge
-bool CvTraitEntry::IsLekmodTributeKeepsPledge() const
+bool CvTraitEntry::IsTributeKeepsPledge() const
 {
-	return m_bLekmodTributeKeepsPledge;
+	return m_bTributeKeepsPledge;
 }
 /// Penalties act as if unhappiness were at most this (Cuba: 9)
-int CvTraitEntry::GetLekmodUnhappinessCap() const
+int CvTraitEntry::GetUnhappinessCap() const
 {
-	return m_iLekmodUnhappinessCap;
+	return m_iUnhappinessCap;
 }
 /// % Gold in every city while not at war with another major civ (Zulu)
-int CvTraitEntry::GetLekmodGoldModifierAtPeace() const
+int CvTraitEntry::GetGoldModifierAtPeace() const
 {
-	return m_iLekmodGoldModifierAtPeace;
+	return m_iGoldModifierAtPeace;
 }
 /// Promotions for units trained in a city next to the terrain (-1: any city)
-const std::vector<std::pair<int, int> >& CvTraitEntry::GetLekmodTrainedPromotions() const
+const std::vector<std::pair<int, int> >& CvTraitEntry::GetTrainedPromotions() const
 {
-	return m_aLekmodTrainedPromotions;
+	return m_aTrainedPromotions;
 }
 /// Golden ages: Culture and Gold equal to excess Happiness (Brazil)
-bool CvTraitEntry::IsLekmodGoldenAgeHappinessYields() const
+bool CvTraitEntry::IsGoldenAgeHappinessYields() const
 {
-	return m_bLekmodGoldenAgeHappinessYields;
+	return m_bGoldenAgeHappinessYields;
 }
 /// Golden age end: a Great Musician, then a Great Writer, alternating (Brazil)
-bool CvTraitEntry::IsLekmodGoldenAgeGreatPeople() const
+bool CvTraitEntry::IsGoldenAgeGreatPeople() const
 {
-	return m_bLekmodGoldenAgeGreatPeople;
+	return m_bGoldenAgeGreatPeople;
 }
 /// Golden age start: every city gets a full We Love the King Day (Brazil)
-bool CvTraitEntry::IsLekmodGoldenAgeWLTKD() const
+bool CvTraitEntry::IsGoldenAgeWLTKD() const
 {
-	return m_bLekmodGoldenAgeWLTKD;
+	return m_bGoldenAgeWLTKD;
 }
 /// % extra Golden Age points from excess Happiness (Mughals: 100 = double)
-int CvTraitEntry::GetLekmodExcessHappinessGAModifier() const
+int CvTraitEntry::GetExcessHappinessGAModifier() const
 {
-	return m_iLekmodExcessHappinessGAModifier;
+	return m_iExcessHappinessGAModifier;
 }
-/// Per building class: other tech and/or no needed buildings (Trait_LekmodBuildingClassOverrides: Oman)
-const std::vector<CvTraitEntry::LekmodBuildingClassOverride>& CvTraitEntry::GetLekmodBuildingClassOverrides() const
+/// Per building class: other tech and/or no needed buildings (Trait_BuildingClassOverrides: Oman)
+const std::vector<CvTraitEntry::BuildingClassOverride>& CvTraitEntry::GetBuildingClassOverrides() const
 {
-	return m_aLekmodBuildingClassOverrides;
+	return m_aBuildingClassOverrides;
 }
-/// Free units when a tech is reached (Trait_LekmodFreeUnits: unit class, tech)
-const std::vector<std::pair<int, int> >& CvTraitEntry::GetLekmodFreeUnits() const
+/// Free units when a tech is reached (Trait_FreeUnits: unit class, tech)
+const std::vector<std::pair<int, int> >& CvTraitEntry::GetFreeUnits() const
 {
-	return m_aLekmodFreeUnits;
+	return m_aFreeUnits;
 }
 #ifdef LEKMOD_PORTUGAL
-/// One-time bonus for the first trade route to each civilization or City-State, by era (Trait_LekmodFirstTradeRouteBonuses: Portugal)
-const std::vector<CvTraitEntry::LekmodFirstTradeRouteBonus>& CvTraitEntry::GetLekmodFirstTradeRouteBonuses() const
+/// One-time bonus for the first trade route to each civilization or City-State, by era (Trait_FirstTradeRouteBonuses: Portugal)
+const std::vector<CvTraitEntry::FirstTradeRouteBonus>& CvTraitEntry::GetLekmodFirstTradeRouteBonuses() const
 {
-	return m_aLekmodFirstTradeRouteBonuses;
+	return m_aFirstTradeRouteBonuses;
 }
 #endif
-/// Traits.Lekmod* integer / type column (see LekmodTraitInt)
-int CvTraitEntry::GetLekmodTraitInt(LekmodTraitInt eCol) const
+/// Traits.Lekmod* integer / type column (see TraitInt)
+int CvTraitEntry::GetTraitInt(TraitInt eCol) const
 {
-	return m_aiLekmodTraitInts[eCol];
+	return m_aiTraitInts[eCol];
 }
 /// Only civilians ignore the hill movement cost (Inca; military units get Altitude Training instead)
-bool CvTraitEntry::IsLekmodFasterInHillsCiviliansOnly() const
+bool CvTraitEntry::IsFasterInHillsCiviliansOnly() const
 {
-	return m_bLekmodFasterInHillsCiviliansOnly;
+	return m_bFasterInHillsCiviliansOnly;
 }
-/// Cities with this improvement get LekmodEarlyBuildingProductionMod % towards buildings from before LekmodEarlyBuildingEra (Inca)
-int CvTraitEntry::GetLekmodEarlyBuildingImprovement() const
+/// Cities with this improvement get EarlyBuildingProductionMod % towards buildings from before EarlyBuildingEra (Inca)
+int CvTraitEntry::GetEarlyBuildingImprovement() const
 {
-	return m_iLekmodEarlyBuildingImprovement;
+	return m_iEarlyBuildingImprovement;
 }
-int CvTraitEntry::GetLekmodEarlyBuildingProductionMod() const
+int CvTraitEntry::GetEarlyBuildingProductionMod() const
 {
-	return m_iLekmodEarlyBuildingProductionMod;
+	return m_iEarlyBuildingProductionMod;
 }
 int CvTraitEntry::GetLekmodEarlyBuildingEra() const
 {
 	return m_iLekmodEarlyBuildingEra;
 }
 /// Extra resting Influence with the closest City-State you are at peace with (Siam)
-int CvTraitEntry::GetLekmodClosestMinorAnchor() const
+int CvTraitEntry::GetClosestMinorAnchor() const
 {
-	return m_iLekmodClosestMinorAnchor;
+	return m_iClosestMinorAnchor;
 }
 /// Extra city strength (hundredths) from buildings of the class (Normandy)
-const std::vector<std::pair<int, int> >& CvTraitEntry::GetLekmodBuildingClassDefense() const
+const std::vector<std::pair<int, int> >& CvTraitEntry::GetBuildingClassDefense() const
 {
-	return m_aLekmodBuildingClassDefense;
+	return m_aBuildingClassDefense;
 }
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
-/// Tile yields with conditions (Trait_LekmodPlotYields)
-const std::vector<CvTraitEntry::LekmodPlotYield>& CvTraitEntry::GetLekmodPlotYields() const
+#ifdef TRAIT_PLOT_YIELDS
+/// Tile yields with conditions (Trait_PlotYields)
+const std::vector<CvTraitEntry::PlotYield>& CvTraitEntry::GetPlotYields() const
 {
-	return m_aLekmodPlotYields;
+	return m_aPlotYields;
 }
 #endif
 /// XP for units trained in a city with a building of the class
-const std::vector<std::pair<int, int> >& CvTraitEntry::GetLekmodBuildingClassFreeExperience() const
+const std::vector<std::pair<int, int> >& CvTraitEntry::GetBuildingClassFreeExperience() const
 {
-	return m_aLekmodBuildingClassFreeExperience;
+	return m_aBuildingClassFreeExperience;
 }
 #endif
 bool CvTraitEntry::IsCiviliansEmbarkOneMove() const
@@ -2015,39 +2015,39 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 #ifdef LEKMOD_TRAIT_CIVILIAN_EMBARK_ONE_MOVE
     m_bCiviliansEmbarkOneMove = kResults.GetBool("CiviliansEmbarkOneMove");
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	m_eLekmodFreeUnitPrereqTech2 = (TechTypes)GC.getInfoTypeForString(kResults.GetText("FreeUnitPrereqTech2"), true);
-	m_bLekmodNoPledgeProtection = kResults.GetBool("NoPledgeProtection");
-	m_bLekmodTributeKeepsPledge = kResults.GetBool("TributeKeepsPledge");
-	m_iLekmodUnhappinessCap = kResults.GetInt("LekmodUnhappinessCap");
-	m_iLekmodGoldModifierAtPeace = kResults.GetInt("LekmodGoldModifierAtPeace");
-	m_bLekmodGoldenAgeHappinessYields = kResults.GetBool("LekmodGoldenAgeHappinessYields");
-	m_bLekmodGoldenAgeGreatPeople = kResults.GetBool("LekmodGoldenAgeGreatPeople");
-	m_bLekmodGoldenAgeWLTKD = kResults.GetBool("LekmodGoldenAgeWLTKD");
-	m_iLekmodExcessHappinessGAModifier = kResults.GetInt("LekmodExcessHappinessGAModifier");
+#ifdef CIV_TRAIT_FLAGS
+	m_eFreeUnitPrereqTech2 = (TechTypes)GC.getInfoTypeForString(kResults.GetText("FreeUnitPrereqTech2"), true);
+	m_bNoPledgeProtection = kResults.GetBool("NoPledgeProtection");
+	m_bTributeKeepsPledge = kResults.GetBool("TributeKeepsPledge");
+	m_iUnhappinessCap = kResults.GetInt("UnhappinessCap");
+	m_iGoldModifierAtPeace = kResults.GetInt("GoldModifierAtPeace");
+	m_bGoldenAgeHappinessYields = kResults.GetBool("GoldenAgeHappinessYields");
+	m_bGoldenAgeGreatPeople = kResults.GetBool("GoldenAgeGreatPeople");
+	m_bGoldenAgeWLTKD = kResults.GetBool("GoldenAgeWLTKD");
+	m_iExcessHappinessGAModifier = kResults.GetInt("ExcessHappinessGAModifier");
 	{
-		// Traits.Lekmod* columns by name (see LekmodTraitInt)
-		static const char* s_aszNames[NUM_LEKMOD_TRAIT_INTS] = { "LekmodChopFaithCost", "LekmodNoRouteFeature", "LekmodForestCityEra",
-			"LekmodForestCityProductionMod", "LekmodForestCityCount", "LekmodForestCityFaithPerForest", "LekmodNaturalWonderFinderGoldPerEra",
-			"LekmodFoundCityRevealRadius", "LekmodFoundCityFreeUnitClass", "LekmodExpansionProduction", "LekmodCapitalProductionPerExpansion",
-			"LekmodStartMovesImprovement", "LekmodStartMovesImprovementChange", "LekmodNoTechBuild", "LekmodStartMovesRouteWorker",
-			"LekmodStartTurnFounderMoves", "LekmodStartMeleePromotion", "LekmodSecondCityBuilding", "LekmodOceanWithoutAstronomy",
-			"LekmodFoundClaimResource", "LekmodFoundClaimResourceRange", "LekmodTradeRouteReligionSpread", "LekmodReligiousEnemyTerritoryCombat",
-			"LekmodFirstCityBuilding", "LekmodFirstWriterDouble", "LekmodGreatArtsRateModifier", "LekmodMeetMinorGold",
-			"LekmodFirstPledgeAnchor", "LekmodDesertFoundClaim", "LekmodDesertFoundBuilding", "LekmodFoundOnImprovement",
-			"LekmodFoundOnImprovementPop", "LekmodFoundOnImprovementGold", "LekmodFoundOnImprovementUnitClass",
-			"LekmodFoundOnImprovementBuildingClass1", "LekmodFoundOnImprovementBuildingClass2", "LekmodFastRouteImprovement",
-			"LekmodFirstCoastalCityBuilding", "LekmodFirstCoastalCityReveal", "LekmodFoundReligionFaith", "LekmodFoundResource",
-			"LekmodFoundResourceTech", "LekmodFoundResourceBuildingClass", "LekmodGrowthImprovement", "LekmodGrowthImprovementPop",
-			"LekmodGrowthImprovementRange", "LekmodGrowthImprovementCapitalRange", "LekmodFirstUnitClassDouble", "LekmodTributeInfluence",
-			"LekmodMinorUUFriendPurchase", "LekmodEarlyMilitaryPurchaseDiscount", "LekmodEarlyMilitaryPurchaseEra", "LekmodForeignFaithConquestHalf",
-			"LekmodDoFOwnBonus", "LekmodDoFPartnerBonus", "LekmodDoFBetrayalCombat", "LekmodNoStartWar",
-			"LekmodRingImprovement", "LekmodRingImprovementCulture", "LekmodImprovementHillsOnly", "LekmodBuildingFreeUnitBuilding", "LekmodBuildingFreeUnitClass",
-			"LekmodDesertFoundFood", "LekmodDesertFoundFoodTech", "LekmodFoundWaterResource", "LekmodFoundWaterResourceCities",
-			"LekmodStrategicTrade", "LekmodTechRevealTech", "LekmodTechRevealResource", "LekmodTechRevealCapitalAmount",
-			"LekmodEraBonusEra", "LekmodEraLuxuryGold", "LekmodEraGoldMod", "LekmodFreeResourceOnCityTile", "LekmodCycleGroupSkipOne",
-			"LekmodPassedProposalExtraVotes", "LekmodNoUnitCostAtPeace", "LekmodAllPantheons", "LekmodKeepFeatureOnBuild", "LekmodHiddenGold" };
-		static const bool s_abType[NUM_LEKMOD_TRAIT_INTS] = { false, true, true, false, false, false, false, false, true, false, false, true, false,
+		// Traits.Lekmod* columns by name (see TraitInt)
+		static const char* s_aszNames[NUM_TRAIT_INTS] = { "ChopFaithCost", "NoRouteFeature", "ForestCityEra",
+			"ForestCityProductionMod", "ForestCityCount", "ForestCityFaithPerForest", "NaturalWonderFinderGoldPerEra",
+			"FoundCityRevealRadius", "FoundCityFreeUnitClass", "ExpansionProduction", "CapitalProductionPerExpansion",
+			"StartMovesImprovement", "StartMovesImprovementChange", "NoTechBuild", "StartMovesRouteWorker",
+			"StartTurnFounderMoves", "StartMeleePromotion", "SecondCityBuilding", "OceanWithoutAstronomy",
+			"FoundClaimResource", "FoundClaimResourceRange", "TradeRouteReligionSpread", "ReligiousEnemyTerritoryCombat",
+			"FirstCityBuilding", "LekmodFirstWriterDouble", "LekmodGreatArtsRateModifier", "LekmodMeetMinorGold",
+			"LekmodFirstPledgeAnchor", "DesertFoundClaim", "DesertFoundBuilding", "FoundOnImprovement",
+			"FoundOnImprovementPop", "FoundOnImprovementGold", "FoundOnImprovementUnitClass",
+			"FoundOnImprovementBuildingClass1", "FoundOnImprovementBuildingClass2", "FastRouteImprovement",
+			"FirstCoastalCityBuilding", "FirstCoastalCityReveal", "FoundReligionFaith", "FoundResource",
+			"FoundResourceTech", "FoundResourceBuildingClass", "GrowthImprovement", "GrowthImprovementPop",
+			"GrowthImprovementRange", "GrowthImprovementCapitalRange", "FirstUnitClassDouble", "TributeInfluence",
+			"MinorUUFriendPurchase", "EarlyMilitaryPurchaseDiscount", "EarlyMilitaryPurchaseEra", "ForeignFaithConquestHalf",
+			"DoFOwnBonus", "DoFPartnerBonus", "DoFBetrayalCombat", "LekmodNoStartWar",
+			"RingImprovement", "RingImprovementCulture", "ImprovementHillsOnly", "BuildingFreeUnitBuilding", "BuildingFreeUnitClass",
+			"DesertFoundFood", "DesertFoundFoodTech", "FoundWaterResource", "FoundWaterResourceCities",
+			"StrategicTrade", "TechRevealTech", "TechRevealResource", "TechRevealCapitalAmount",
+			"EraBonusEra", "EraLuxuryGold", "EraGoldMod", "FreeResourceOnCityTile", "CycleGroupSkipOne",
+			"PassedProposalExtraVotes", "NoUnitCostAtPeace", "AllPantheons", "KeepFeatureOnBuild", "HiddenGold" };
+		static const bool s_abType[NUM_TRAIT_INTS] = { false, true, true, false, false, false, false, false, true, false, false, true, false,
 			true, false, false, true, true, false, true, false, false, false, true, false, false, false, false,
 			false, true, true, false, false, true, true, true, true,
 			true, false, false, true, true, true,
@@ -2059,14 +2059,14 @@ bool CvTraitEntry::CacheResults(Database::Results& kResults, CvDatabaseUtility& 
 			false, true, true, false,
 			true, false, false, false, false,
 			false, false, false, true, false };
-		for (int i = 0; i < NUM_LEKMOD_TRAIT_INTS; i++)
-			m_aiLekmodTraitInts[i] = s_abType[i] ? GC.getInfoTypeForString(kResults.GetText(s_aszNames[i]), true) : kResults.GetInt(s_aszNames[i]);
+		for (int i = 0; i < NUM_TRAIT_INTS; i++)
+			m_aiTraitInts[i] = s_abType[i] ? GC.getInfoTypeForString(kResults.GetText(s_aszNames[i]), true) : kResults.GetInt(s_aszNames[i]);
 	}
-	m_bLekmodFasterInHillsCiviliansOnly = kResults.GetBool("LekmodFasterInHillsCiviliansOnly");
-	m_iLekmodEarlyBuildingImprovement = GC.getInfoTypeForString(kResults.GetText("LekmodEarlyBuildingImprovement"), true);
-	m_iLekmodEarlyBuildingProductionMod = kResults.GetInt("LekmodEarlyBuildingProductionMod");
-	m_iLekmodEarlyBuildingEra = GC.getInfoTypeForString(kResults.GetText("LekmodEarlyBuildingEra"), true);
-	m_iLekmodClosestMinorAnchor = kResults.GetInt("LekmodClosestMinorAnchor");
+	m_bFasterInHillsCiviliansOnly = kResults.GetBool("FasterInHillsCiviliansOnly");
+	m_iEarlyBuildingImprovement = GC.getInfoTypeForString(kResults.GetText("EarlyBuildingImprovement"), true);
+	m_iEarlyBuildingProductionMod = kResults.GetInt("EarlyBuildingProductionMod");
+	m_iLekmodEarlyBuildingEra = GC.getInfoTypeForString(kResults.GetText("EarlyBuildingEra"), true);
+	m_iClosestMinorAnchor = kResults.GetInt("ClosestMinorAnchor");
 #endif
 	m_bNoHillsImprovementMaintenance = kResults.GetBool("NoHillsImprovementMaintenance");
 	m_bTechBoostFromCapitalScienceBuildings = kResults.GetBool("TechBoostFromCapitalScienceBuildings");
@@ -3107,19 +3107,19 @@ inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner joi
 	}
 #endif
 
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
+#ifdef TRAIT_PLOT_YIELDS
 	{
-		m_aLekmodPlotYields.clear();
-		std::string strKey("Trait_LekmodPlotYields");
+		m_aPlotYields.clear();
+		std::string strKey("Trait_PlotYields");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
 			pResults = kUtility.PrepareResults(strKey,
 				"SELECT Yields.ID, Yield, coalesce(Terrains.ID, -1), coalesce(Features.ID, -1), coalesce(ResourceClasses.ID, -1), coalesce(Improvements.ID, -1), "
-				"coalesce(Technologies.ID, -1), coalesce(BuildingClasses.ID, -1), Trait_LekmodPlotYields.NoImprovement, Trait_LekmodPlotYields.AdjacentNaturalWonder, "
-				"Trait_LekmodPlotYields.AdjacentOwnCity, Trait_LekmodPlotYields.RequiresPantheon, Trait_LekmodPlotYields.RequiresReligion, Trait_LekmodPlotYields.NaturalWonder, "
-				"Trait_LekmodPlotYields.River "
-				"FROM Trait_LekmodPlotYields "
+				"coalesce(Technologies.ID, -1), coalesce(BuildingClasses.ID, -1), Trait_PlotYields.NoImprovement, Trait_PlotYields.AdjacentNaturalWonder, "
+				"Trait_PlotYields.AdjacentOwnCity, Trait_PlotYields.RequiresPantheon, Trait_PlotYields.RequiresReligion, Trait_PlotYields.NaturalWonder, "
+				"Trait_PlotYields.River "
+				"FROM Trait_PlotYields "
 				"INNER JOIN Yields ON Yields.Type = YieldType "
 				"LEFT JOIN Terrains ON Terrains.Type = TerrainType "
 				"LEFT JOIN Features ON Features.Type = FeatureType "
@@ -3132,7 +3132,7 @@ inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner joi
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
 		{
-			LekmodPlotYield kRow;
+			PlotYield kRow;
 			kRow.m_eYield = pResults->GetInt(0);
 			kRow.m_iYield = pResults->GetInt(1);
 			kRow.m_eTerrain = pResults->GetInt(2);
@@ -3148,122 +3148,122 @@ inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner joi
 			kRow.m_bReligion = pResults->GetInt(12) != 0;
 			kRow.m_bNaturalWonder = pResults->GetInt(13) != 0;
 			kRow.m_bRiver = pResults->GetInt(14) != 0;
-			m_aLekmodPlotYields.push_back(kRow);
+			m_aPlotYields.push_back(kRow);
 		}
 		pResults->Reset();
 	}
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	{
-		m_aLekmodBuildingClassOverrides.clear();
-		std::string strKey("Trait_LekmodBuildingClassOverrides");
+		m_aBuildingClassOverrides.clear();
+		std::string strKey("Trait_BuildingClassOverrides");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "SELECT BuildingClasses.ID, coalesce(Technologies.ID, -1), NoClassesNeeded, NoPolicyNeeded FROM Trait_LekmodBuildingClassOverrides "
+			pResults = kUtility.PrepareResults(strKey, "SELECT BuildingClasses.ID, coalesce(Technologies.ID, -1), NoClassesNeeded, NoPolicyNeeded FROM Trait_BuildingClassOverrides "
 				"INNER JOIN BuildingClasses ON BuildingClasses.Type = BuildingClassType LEFT JOIN Technologies ON Technologies.Type = PrereqTech WHERE TraitType = ?");
 		}
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
 		{
-			LekmodBuildingClassOverride kRow;
+			BuildingClassOverride kRow;
 			kRow.m_eClass = pResults->GetInt(0);
 			kRow.m_eTech = pResults->GetInt(1);
 			kRow.m_bNoClassesNeeded = pResults->GetInt(2) != 0;
 			kRow.m_bNoPolicyNeeded = pResults->GetInt(3) != 0;
-			m_aLekmodBuildingClassOverrides.push_back(kRow);
+			m_aBuildingClassOverrides.push_back(kRow);
 		}
 		pResults->Reset();
 	}
 	{
-		m_aLekmodFreeUnits.clear();
-		std::string strKey("Trait_LekmodFreeUnits");
+		m_aFreeUnits.clear();
+		std::string strKey("Trait_FreeUnits");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "SELECT UnitClasses.ID, Technologies.ID FROM Trait_LekmodFreeUnits "
+			pResults = kUtility.PrepareResults(strKey, "SELECT UnitClasses.ID, Technologies.ID FROM Trait_FreeUnits "
 				"INNER JOIN UnitClasses ON UnitClasses.Type = UnitClassType INNER JOIN Technologies ON Technologies.Type = TechType WHERE TraitType = ?");
 		}
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
-			m_aLekmodFreeUnits.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
+			m_aFreeUnits.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
 		pResults->Reset();
 	}
 #ifdef LEKMOD_PORTUGAL
 	{
-		m_aLekmodFirstTradeRouteBonuses.clear();
-		std::string strKey("Trait_LekmodFirstTradeRouteBonuses");
+		m_aFirstTradeRouteBonuses.clear();
+		std::string strKey("Trait_FirstTradeRouteBonuses");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "SELECT Eras.ID, coalesce(Yields.ID, -1), Trait_LekmodFirstTradeRouteBonuses.Yield, "
-				"Trait_LekmodFirstTradeRouteBonuses.GreatWorks FROM Trait_LekmodFirstTradeRouteBonuses "
-				"INNER JOIN Eras ON Eras.Type = Trait_LekmodFirstTradeRouteBonuses.EraType "
-				"LEFT JOIN Yields ON Yields.Type = Trait_LekmodFirstTradeRouteBonuses.YieldType "
-				"WHERE Trait_LekmodFirstTradeRouteBonuses.TraitType = ?");
+			pResults = kUtility.PrepareResults(strKey, "SELECT Eras.ID, coalesce(Yields.ID, -1), Trait_FirstTradeRouteBonuses.Yield, "
+				"Trait_FirstTradeRouteBonuses.GreatWorks FROM Trait_FirstTradeRouteBonuses "
+				"INNER JOIN Eras ON Eras.Type = Trait_FirstTradeRouteBonuses.EraType "
+				"LEFT JOIN Yields ON Yields.Type = Trait_FirstTradeRouteBonuses.YieldType "
+				"WHERE Trait_FirstTradeRouteBonuses.TraitType = ?");
 		}
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
 		{
-			LekmodFirstTradeRouteBonus kRow;
+			FirstTradeRouteBonus kRow;
 			kRow.m_eEra = pResults->GetInt(0);
 			kRow.m_eYield = pResults->GetInt(1);
 			kRow.m_iYield = pResults->GetInt(2);
 			kRow.m_iGreatWorks = pResults->GetInt(3);
-			m_aLekmodFirstTradeRouteBonuses.push_back(kRow);
+			m_aFirstTradeRouteBonuses.push_back(kRow);
 		}
 		pResults->Reset();
 	}
 #endif
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	{
-		m_aLekmodBuildingClassDefense.clear();
-		std::string strKey("Trait_LekmodBuildingClassDefense");
+		m_aBuildingClassDefense.clear();
+		std::string strKey("Trait_BuildingClassDefense");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
-			pResults = kUtility.PrepareResults(strKey, "SELECT BuildingClasses.ID, Defense FROM Trait_LekmodBuildingClassDefense "
+			pResults = kUtility.PrepareResults(strKey, "SELECT BuildingClasses.ID, Defense FROM Trait_BuildingClassDefense "
 				"INNER JOIN BuildingClasses ON BuildingClasses.Type = BuildingClassType WHERE TraitType = ?");
 		}
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
-			m_aLekmodBuildingClassDefense.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
+			m_aBuildingClassDefense.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
 		pResults->Reset();
 	}
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	{
-		m_aLekmodTrainedPromotions.clear();
-		std::string strKey("Trait_LekmodTrainedPromotions");
+		m_aTrainedPromotions.clear();
+		std::string strKey("Trait_TrainedPromotions");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
 			pResults = kUtility.PrepareResults(strKey,
-				"SELECT UnitPromotions.ID, coalesce(Terrains.ID, -1) FROM Trait_LekmodTrainedPromotions "
+				"SELECT UnitPromotions.ID, coalesce(Terrains.ID, -1) FROM Trait_TrainedPromotions "
 				"INNER JOIN UnitPromotions ON UnitPromotions.Type = PromotionType "
 				"LEFT JOIN Terrains ON Terrains.Type = AdjacentTerrainType "
 				"WHERE TraitType = ?");
 		}
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
-			m_aLekmodTrainedPromotions.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
+			m_aTrainedPromotions.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
 		pResults->Reset();
 	}
 	{
-		m_aLekmodBuildingClassFreeExperience.clear();
-		std::string strKey("Trait_LekmodBuildingClassFreeExperience");
+		m_aBuildingClassFreeExperience.clear();
+		std::string strKey("Trait_BuildingClassFreeExperience");
 		Database::Results* pResults = kUtility.GetResults(strKey);
 		if (pResults == NULL)
 		{
 			pResults = kUtility.PrepareResults(strKey,
-				"SELECT BuildingClasses.ID, Experience FROM Trait_LekmodBuildingClassFreeExperience "
+				"SELECT BuildingClasses.ID, Experience FROM Trait_BuildingClassFreeExperience "
 				"INNER JOIN BuildingClasses ON BuildingClasses.Type = BuildingClassType "
 				"WHERE TraitType = ?");
 		}
 		pResults->Bind(1, szTraitType);
 		while (pResults->Step())
-			m_aLekmodBuildingClassFreeExperience.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
+			m_aBuildingClassFreeExperience.push_back(std::make_pair(pResults->GetInt(0), pResults->GetInt(1)));
 		pResults->Reset();
 	}
 #endif
@@ -3416,7 +3416,7 @@ inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner joi
 		{
 			const char* szSQL =
 				"SELECT Resources.ID, ResourceQuantity, COALESCE(Technologies.ID, -1), "
-				"NumCities, City, Found, Tech, UniqueArea, ClaimPlot, ResourceGroup, Priority, CycleGroup, Trait_FreeResourceCities.LekmodCoastalQuantity "
+				"NumCities, City, Found, Tech, UniqueArea, ClaimPlot, ResourceGroup, Priority, CycleGroup, Trait_FreeResourceCities.CoastalQuantity "
 				"FROM Trait_FreeResourceCities "
 				"INNER JOIN Resources ON Resources.Type = ResourceType "
 				"LEFT JOIN Technologies ON Technologies.Type = TechType "
@@ -3443,7 +3443,7 @@ inner join BuildingClasses on BuildingClasses.Type = BuildingClassType inner joi
 			temp.m_iGroup = pResults->GetInt(9);
 			temp.m_iPriority = pResults->GetInt(10);
 			temp.m_bCycleGroup = pResults->GetBool(11);
-			temp.m_iLekmodCoastalQuantity = pResults->GetInt(12);
+			temp.m_iCoastalQuantity = pResults->GetInt(12);
 
 			if (temp.m_eResource != NO_RESOURCE && temp.m_iResourceQuantity > 0)
 			{
@@ -5548,51 +5548,51 @@ TechTypes CvPlayerTraits::GetCapitalFreeBuildingPrereqTech() const
 }
 
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-bool CvPlayerTraits::IsLekmodNoPledgeProtection() const
+#ifdef CIV_TRAIT_FLAGS
+bool CvPlayerTraits::IsNoPledgeProtection() const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsLekmodNoPledgeProtection())
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsNoPledgeProtection())
 			return true;
 	}
 	return false;
 }
-bool CvPlayerTraits::IsLekmodTributeKeepsPledge() const
+bool CvPlayerTraits::IsTributeKeepsPledge() const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsLekmodTributeKeepsPledge())
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsTributeKeepsPledge())
 			return true;
 	}
 	return false;
 }
-int CvPlayerTraits::GetLekmodUnhappinessCap() const
+int CvPlayerTraits::GetUnhappinessCap() const
 {
 	int iCap = 0;
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetLekmodUnhappinessCap() > 0)
-			iCap = (iCap == 0) ? pkTraitInfo->GetLekmodUnhappinessCap() : std::min(iCap, pkTraitInfo->GetLekmodUnhappinessCap());
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetUnhappinessCap() > 0)
+			iCap = (iCap == 0) ? pkTraitInfo->GetUnhappinessCap() : std::min(iCap, pkTraitInfo->GetUnhappinessCap());
 	}
 	return iCap;
 }
-int CvPlayerTraits::GetLekmodGoldModifierAtPeace() const
+int CvPlayerTraits::GetGoldModifierAtPeace() const
 {
 	int iMod = 0;
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
-			iMod += pkTraitInfo->GetLekmodGoldModifierAtPeace();
+			iMod += pkTraitInfo->GetGoldModifierAtPeace();
 	}
 	return iMod;
 }
 /// Trait promotions for a unit trained in pCity (Chile Stargazing, Tibet Altitude next to mountains)
-void CvPlayerTraits::LekmodApplyTrainedUnitEffects(const CvCity* pCity, CvUnit* pUnit) const
+void CvPlayerTraits::ApplyTrainedUnitEffects(const CvCity* pCity, CvUnit* pUnit) const
 {
 	if(pCity == NULL || pUnit == NULL)
 		return;
@@ -5601,7 +5601,7 @@ void CvPlayerTraits::LekmodApplyTrainedUnitEffects(const CvCity* pCity, CvUnit* 
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetLekmodTrainedPromotions();
+		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetTrainedPromotions();
 		for(uint j = 0; j < aRows.size(); j++)
 		{
 			const PromotionTypes ePromotion = (PromotionTypes)aRows[j].first;
@@ -5620,73 +5620,73 @@ void CvPlayerTraits::LekmodApplyTrainedUnitEffects(const CvCity* pCity, CvUnit* 
 			}
 			if(pUnit->IsCombatUnit() || pUnit->getDomainType() == DOMAIN_SEA || pUnit->getDomainType() == DOMAIN_AIR)
 				pUnit->setHasPromotion(ePromotion, true);
-#ifdef LEKMOD_POST_CHANGES
-			else if(pUnit->IsLekmodCivilianFor(ePromotion))
+#ifdef POST_CHANGES
+			else if(pUnit->IsCivilianFor(ePromotion))
 				pUnit->setHasPromotion(ePromotion, true);
 #endif
 		}
 	}
 }
-bool CvPlayerTraits::IsLekmodTraitFlag(int iFlag) const
+bool CvPlayerTraits::IsTraitFlag(int iFlag) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		if((iFlag == 0 && pkTraitInfo->IsLekmodGoldenAgeHappinessYields()) || (iFlag == 1 && pkTraitInfo->IsLekmodGoldenAgeGreatPeople())
-			|| (iFlag == 2 && pkTraitInfo->IsLekmodGoldenAgeWLTKD()))
+		if((iFlag == 0 && pkTraitInfo->IsGoldenAgeHappinessYields()) || (iFlag == 1 && pkTraitInfo->IsGoldenAgeGreatPeople())
+			|| (iFlag == 2 && pkTraitInfo->IsGoldenAgeWLTKD()))
 			return true;
 	}
 	return false;
 }
-int CvPlayerTraits::GetLekmodExcessHappinessGAModifier() const
+int CvPlayerTraits::GetExcessHappinessGAModifier() const
 {
 	int iMod = 0;
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
-			iMod += pkTraitInfo->GetLekmodExcessHappinessGAModifier();
+			iMod += pkTraitInfo->GetExcessHappinessGAModifier();
 	}
 	return iMod;
 }
-int CvPlayerTraits::GetLekmodBuildingClassTech(BuildingClassTypes eClass) const
+int CvPlayerTraits::GetBuildingClassTech(BuildingClassTypes eClass) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<CvTraitEntry::LekmodBuildingClassOverride>& aRows = pkTraitInfo->GetLekmodBuildingClassOverrides();
+		const std::vector<CvTraitEntry::BuildingClassOverride>& aRows = pkTraitInfo->GetBuildingClassOverrides();
 		for(uint j = 0; j < aRows.size(); j++)
 			if(aRows[j].m_eClass == (int)eClass && aRows[j].m_eTech != -1)
 				return aRows[j].m_eTech;
 	}
 	return -1;
 }
-bool CvPlayerTraits::IsLekmodBuildingNoClassesNeeded(BuildingClassTypes eClass) const
+bool CvPlayerTraits::IsBuildingNoClassesNeeded(BuildingClassTypes eClass) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<CvTraitEntry::LekmodBuildingClassOverride>& aRows = pkTraitInfo->GetLekmodBuildingClassOverrides();
+		const std::vector<CvTraitEntry::BuildingClassOverride>& aRows = pkTraitInfo->GetBuildingClassOverrides();
 		for(uint j = 0; j < aRows.size(); j++)
 			if(aRows[j].m_eClass == (int)eClass && aRows[j].m_bNoClassesNeeded)
 				return true;
 	}
 	return false;
 }
-bool CvPlayerTraits::IsLekmodBuildingNoPolicyNeeded(BuildingClassTypes eClass) const
+bool CvPlayerTraits::IsBuildingNoPolicyNeeded(BuildingClassTypes eClass) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<CvTraitEntry::LekmodBuildingClassOverride>& aRows = pkTraitInfo->GetLekmodBuildingClassOverrides();
+		const std::vector<CvTraitEntry::BuildingClassOverride>& aRows = pkTraitInfo->GetBuildingClassOverrides();
 		for(uint j = 0; j < aRows.size(); j++)
 			if(aRows[j].m_eClass == (int)eClass && aRows[j].m_bNoPolicyNeeded)
 				return true;
@@ -5694,7 +5694,7 @@ bool CvPlayerTraits::IsLekmodBuildingNoPolicyNeeded(BuildingClassTypes eClass) c
 	return false;
 }
 #ifdef LEKMOD_PORTUGAL
-bool CvPlayerTraits::LekmodHasFirstTradeRouteBonuses() const
+bool CvPlayerTraits::HasFirstTradeRouteBonuses() const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
@@ -5704,66 +5704,66 @@ bool CvPlayerTraits::LekmodHasFirstTradeRouteBonuses() const
 	}
 	return false;
 }
-void CvPlayerTraits::LekmodGetFirstTradeRouteBonuses(EraTypes eEra, std::vector<CvTraitEntry::LekmodFirstTradeRouteBonus>& aBonuses) const
+void CvPlayerTraits::LekmodGetFirstTradeRouteBonuses(EraTypes eEra, std::vector<CvTraitEntry::FirstTradeRouteBonus>& aBonuses) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<CvTraitEntry::LekmodFirstTradeRouteBonus>& aRows = pkTraitInfo->GetLekmodFirstTradeRouteBonuses();
+		const std::vector<CvTraitEntry::FirstTradeRouteBonus>& aRows = pkTraitInfo->GetLekmodFirstTradeRouteBonuses();
 		for(uint j = 0; j < aRows.size(); j++)
 			if(aRows[j].m_eEra == (int)eEra)
 				aBonuses.push_back(aRows[j]);
 	}
 }
 #endif
-void CvPlayerTraits::LekmodGetFreeUnitsForTech(TechTypes eTech, std::vector<int>& aiUnitClasses) const
+void CvPlayerTraits::GetFreeUnitsForTech(TechTypes eTech, std::vector<int>& aiUnitClasses) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetLekmodFreeUnits();
+		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetFreeUnits();
 		for(uint j = 0; j < aRows.size(); j++)
 			if(aRows[j].second == (int)eTech)
 				aiUnitClasses.push_back(aRows[j].first);
 	}
 }
-int CvPlayerTraits::GetLekmodTraitInt(LekmodTraitInt eCol) const
+int CvPlayerTraits::GetTraitInt(TraitInt eCol) const
 {
 	int iValue = 0;
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
-			iValue += pkTraitInfo->GetLekmodTraitInt(eCol);
+			iValue += pkTraitInfo->GetTraitInt(eCol);
 	}
 	return iValue;
 }
-int CvPlayerTraits::GetLekmodTraitType(LekmodTraitInt eCol) const
+int CvPlayerTraits::GetTraitType(TraitInt eCol) const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetLekmodTraitInt(eCol) != -1)
-			return pkTraitInfo->GetLekmodTraitInt(eCol);
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetTraitInt(eCol) != -1)
+			return pkTraitInfo->GetTraitInt(eCol);
 	}
 	return -1;
 }
-bool CvPlayerTraits::IsLekmodFasterInHillsCiviliansOnly() const
+bool CvPlayerTraits::IsFasterInHillsCiviliansOnly() const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsLekmodFasterInHillsCiviliansOnly())
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->IsFasterInHillsCiviliansOnly())
 			return true;
 	}
 	return false;
 }
-/// % Production towards eBuilding in pCity from LekmodEarlyBuilding* (non-wonder buildings whose tech is before the era; needs the improvement on a city tile)
-int CvPlayerTraits::GetLekmodEarlyBuildingProductionMod(const CvCity* pCity, BuildingTypes eBuilding) const
+/// % Production towards eBuilding in pCity from EarlyBuilding* (non-wonder buildings whose tech is before the era; needs the improvement on a city tile)
+int CvPlayerTraits::GetEarlyBuildingProductionMod(const CvCity* pCity, BuildingTypes eBuilding) const
 {
 	CvBuildingEntry* pkBuilding = GC.getBuildingInfo(eBuilding);
 	if(pCity == NULL || pkBuilding == NULL)
@@ -5777,11 +5777,11 @@ int CvPlayerTraits::GetLekmodEarlyBuildingProductionMod(const CvCity* pCity, Bui
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) || pkTraitInfo->GetLekmodEarlyBuildingProductionMod() == 0)
+		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) || pkTraitInfo->GetEarlyBuildingProductionMod() == 0)
 			continue;
 		if(pkTraitInfo->GetLekmodEarlyBuildingEra() != -1 && iBuildingEra >= pkTraitInfo->GetLekmodEarlyBuildingEra())
 			continue;
-		const ImprovementTypes eImprovement = (ImprovementTypes)pkTraitInfo->GetLekmodEarlyBuildingImprovement();
+		const ImprovementTypes eImprovement = (ImprovementTypes)pkTraitInfo->GetEarlyBuildingImprovement();
 		if(eImprovement != NO_IMPROVEMENT)
 		{
 			bool bFound = false;
@@ -5795,22 +5795,22 @@ int CvPlayerTraits::GetLekmodEarlyBuildingProductionMod(const CvCity* pCity, Bui
 			if(!bFound)
 				continue;
 		}
-		iMod += pkTraitInfo->GetLekmodEarlyBuildingProductionMod();
+		iMod += pkTraitInfo->GetEarlyBuildingProductionMod();
 	}
 	return iMod;
 }
-int CvPlayerTraits::GetLekmodClosestMinorAnchor() const
+int CvPlayerTraits::GetClosestMinorAnchor() const
 {
 	int iValue = 0;
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
-			iValue += pkTraitInfo->GetLekmodClosestMinorAnchor();
+			iValue += pkTraitInfo->GetClosestMinorAnchor();
 	}
 	return iValue;
 }
-int CvPlayerTraits::GetLekmodBuildingClassDefense(BuildingClassTypes eClass) const
+int CvPlayerTraits::GetBuildingClassDefense(BuildingClassTypes eClass) const
 {
 	int iValue = 0;
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
@@ -5818,26 +5818,26 @@ int CvPlayerTraits::GetLekmodBuildingClassDefense(BuildingClassTypes eClass) con
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetLekmodBuildingClassDefense();
+		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetBuildingClassDefense();
 		for(uint j = 0; j < aRows.size(); j++)
 			if(aRows[j].first == (int)eClass)
 				iValue += aRows[j].second;
 	}
 	return iValue;
 }
-#ifdef LEKMOD_TRAIT_PLOT_YIELDS
-bool CvPlayerTraits::HasLekmodPlotYields() const
+#ifdef TRAIT_PLOT_YIELDS
+bool CvPlayerTraits::HasPlotYields() const
 {
 	for(uint iI = 0; iI < m_vPotentiallyActiveLeaderTraits.size(); iI++)
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
-		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && !pkTraitInfo->GetLekmodPlotYields().empty())
+		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && !pkTraitInfo->GetPlotYields().empty())
 			return true;
 	}
 	return false;
 }
-/// Tile yield from the player's traits (Trait_LekmodPlotYields); all conditions of a row must hold
-int CvPlayerTraits::GetLekmodTraitPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const
+/// Tile yield from the player's traits (Trait_PlotYields); all conditions of a row must hold
+int CvPlayerTraits::GetTraitPlotYield(const CvPlot* pPlot, YieldTypes eYield, ImprovementTypes eImprovement) const
 {
 	if(pPlot == NULL)
 		return 0;
@@ -5847,10 +5847,10 @@ int CvPlayerTraits::GetLekmodTraitPlotYield(const CvPlot* pPlot, YieldTypes eYie
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<CvTraitEntry::LekmodPlotYield>& aRows = pkTraitInfo->GetLekmodPlotYields();
+		const std::vector<CvTraitEntry::PlotYield>& aRows = pkTraitInfo->GetPlotYields();
 		for(uint j = 0; j < aRows.size(); j++)
 		{
-			const CvTraitEntry::LekmodPlotYield& kRow = aRows[j];
+			const CvTraitEntry::PlotYield& kRow = aRows[j];
 			if(kRow.m_eYield != eYield)
 				continue;
 			if(kRow.m_eTerrain != -1 && !pPlot->LekmodIsTerrain((TerrainTypes)kRow.m_eTerrain))
@@ -5905,7 +5905,7 @@ int CvPlayerTraits::GetLekmodTraitPlotYield(const CvPlot* pPlot, YieldTypes eYie
 }
 #endif
 /// Trait XP for units trained in pCity from building classes there (Macedonia)
-int CvPlayerTraits::GetLekmodTrainedUnitExperience(const CvCity* pCity) const
+int CvPlayerTraits::GetTrainedUnitExperience(const CvCity* pCity) const
 {
 	if(pCity == NULL)
 		return 0;
@@ -5915,10 +5915,10 @@ int CvPlayerTraits::GetLekmodTrainedUnitExperience(const CvCity* pCity) const
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo == NULL || !HasTrait(m_vPotentiallyActiveLeaderTraits[iI]))
 			continue;
-		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetLekmodBuildingClassFreeExperience();
+		const std::vector<std::pair<int, int> >& aRows = pkTraitInfo->GetBuildingClassFreeExperience();
 		for(uint j = 0; j < aRows.size(); j++)
 		{
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
+#ifdef CONDITIONAL_BUILDING_YIELDS
 			if(pCity->LekmodHasBuildingClass((BuildingClassTypes)aRows[j].first))
 				iXP += aRows[j].second;
 #endif
@@ -5927,7 +5927,7 @@ int CvPlayerTraits::GetLekmodTrainedUnitExperience(const CvCity* pCity) const
 	return iXP;
 }
 /// Free trait unit uiIndex is due when eTech arrives; with a second prerequisite tech both must be known
-bool CvPlayerTraits::LekmodFreeUnitMatches(uint uiIndex, TechTypes eTech) const
+bool CvPlayerTraits::FreeUnitMatches(uint uiIndex, TechTypes eTech) const
 {
 	const FreeTraitUnit& kUnit = m_aFreeTraitUnits[uiIndex];
 	TechTypes eSecond = NO_TECH;
@@ -5935,9 +5935,9 @@ bool CvPlayerTraits::LekmodFreeUnitMatches(uint uiIndex, TechTypes eTech) const
 	{
 		CvTraitEntry* pkTraitInfo = GC.getTraitInfo(m_vPotentiallyActiveLeaderTraits[iI]);
 		if(pkTraitInfo && HasTrait(m_vPotentiallyActiveLeaderTraits[iI]) && pkTraitInfo->GetFreeUnitClassType() == (int)kUnit.m_iFreeUnit
-			&& pkTraitInfo->GetFreeUnitPrereqTech() == kUnit.m_ePrereqTech && pkTraitInfo->GetLekmodFreeUnitPrereqTech2() != NO_TECH)
+			&& pkTraitInfo->GetFreeUnitPrereqTech() == kUnit.m_ePrereqTech && pkTraitInfo->GetFreeUnitPrereqTech2() != NO_TECH)
 		{
-			eSecond = pkTraitInfo->GetLekmodFreeUnitPrereqTech2();
+			eSecond = pkTraitInfo->GetFreeUnitPrereqTech2();
 			break;
 		}
 	}
@@ -5957,8 +5957,8 @@ int CvPlayerTraits::GetFirstFreeUnit(TechTypes eTech)
 
 	while(m_uiFreeUnitIndex < m_aFreeTraitUnits.size())
 	{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		if(LekmodFreeUnitMatches(m_uiFreeUnitIndex, eTech))
+#ifdef CIV_TRAIT_FLAGS
+		if(FreeUnitMatches(m_uiFreeUnitIndex, eTech))
 #else
 		if(eTech == m_aFreeTraitUnits[m_uiFreeUnitIndex].m_ePrereqTech)
 #endif
@@ -5979,8 +5979,8 @@ int CvPlayerTraits::GetNextFreeUnit()
 
 	while(m_uiFreeUnitIndex < m_aFreeTraitUnits.size())
 	{
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-		if(LekmodFreeUnitMatches(m_uiFreeUnitIndex, m_eFreeUnitPrereqTech))
+#ifdef CIV_TRAIT_FLAGS
+		if(FreeUnitMatches(m_uiFreeUnitIndex, m_eFreeUnitPrereqTech))
 #else
 		if(m_eFreeUnitPrereqTech == m_aFreeTraitUnits[m_uiFreeUnitIndex].m_ePrereqTech)
 #endif
@@ -6317,7 +6317,7 @@ void CvPlayerTraits::ComputeMayaDate()
 {
 	float fCalendarStart = CALENDAR_START;
 	int iYear = GC.getGame().getGameTurnYear();
-#ifdef LEKMOD_POST_CHANGES
+#ifdef POST_CHANGES
 	// Quick speed got a new calendar (POST list); the Maya Long Count keeps the old quick calendar so its
 	// great people still arrive on the same turns as before (turn-based, not year-based)
 	if (GC.getGame().getGameSpeedType() == (GameSpeedTypes)GC.getInfoTypeForString("GAMESPEED_QUICK", true))

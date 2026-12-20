@@ -80,5 +80,5 @@ Shore/small + a few rares; no wrap / EW-gap / polarMerge. Roll and trim odds if 
 
 - Landmask: `Lekmap_Landmass_EquatorRing.lua`
 - Canvas branch: `GetMapInitData` in `Lekmap_PangaeaPipeline.lua` (`width - 12` if equator_ring)
-- Brick regions: `LekLandmass_EquatorRing_ApplyBrickRegions` + `CustomOverride` in pipeline
+- Brick regions: `Landmass_EquatorRing_ApplyBrickRegions` + `CustomOverride` in pipeline
 - Flow log: `~/Library/Application Support/Sid Meier's Civilization 5/Logs/LekmapPipelineFlow.log`

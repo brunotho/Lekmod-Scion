@@ -32,11 +32,11 @@ struct BuildingFreeTerrainYields
 	int m_iMinTerrainRequired;
 	int m_iYieldChange;
 };
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-// Building_LekmodConditionalYields: one row = a city yield with optional conditions (-1 / 0 = no condition)
-struct LekmodBuildingConditionalYield
+#ifdef CONDITIONAL_BUILDING_YIELDS
+// Building_ConditionalYields: one row = a city yield with optional conditions (-1 / 0 = no condition)
+struct BuildingConditionalYield
 {
-	LekmodBuildingConditionalYield() : m_eYield(NO_YIELD), m_iYield(0), m_eRequiredClass(NO_BUILDINGCLASS), m_bCoastal(false), m_bFreshWater(false),
+	BuildingConditionalYield() : m_eYield(NO_YIELD), m_iYield(0), m_eRequiredClass(NO_BUILDINGCLASS), m_bCoastal(false), m_bFreshWater(false),
 		m_bConnected(false), m_bCapital(false), m_bPerConnectedCity(false), m_eAdjacentTerrain(NO_TERRAIN), m_eAdjacentFeature(NO_FEATURE),
 		m_iAdjacentCount(1), m_iOwnCitiesRange(0), m_iOwnCitiesNeeded(0), m_iPerForeignCityRange(0), m_iPerSameBuildingRange(0),
 		m_iNoSameBuildingRange(0), m_iPerPopulation(0), m_eIncomingDomain(NO_DOMAIN), m_eEra(NO_ERA), m_eAllTechsOfEra(NO_ERA), m_bBordersForeign(false), m_bBordersForeignCityOtherReligion(false) {};
@@ -64,12 +64,12 @@ struct LekmodBuildingConditionalYield
 	bool m_bBordersForeignCityOtherReligion;
 };
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
-// Building_LekmodPlotYields: yield on the city's tiles; plot conditions (terrain, feature, resource, next to a lake) and a city
+#ifdef BUILDING_PLOT_YIELDS
+// Building_PlotYields: yield on the city's tiles; plot conditions (terrain, feature, resource, next to a lake) and a city
 // condition (at least CityAdjacentCount tiles next to the city with the terrain/feature); -1 = no condition
-struct LekmodBuildingPlotYield
+struct BuildingPlotYield
 {
-	LekmodBuildingPlotYield() : m_eYield(NO_YIELD), m_iYield(0), m_eTerrain(NO_TERRAIN), m_eFeature(NO_FEATURE), m_eResource(NO_RESOURCE),
+	BuildingPlotYield() : m_eYield(NO_YIELD), m_iYield(0), m_eTerrain(NO_TERRAIN), m_eFeature(NO_FEATURE), m_eResource(NO_RESOURCE),
 		m_bAdjacentLake(false), m_eCityAdjacentTerrain(NO_TERRAIN), m_eCityAdjacentFeature(NO_FEATURE), m_iCityAdjacentCount(1),
 		m_eResourceClass(NO_RESOURCECLASS), m_bRequiresImprovement(false) {};
 	YieldTypes m_eYield;
@@ -85,11 +85,11 @@ struct LekmodBuildingPlotYield
 	bool m_bRequiresImprovement;
 };
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
 // Building_AdjacentCityPlotYieldChanges: yield on plots next to the city; each condition is optional (-1 = any)
-struct LekmodBuildingAdjacentYield
+struct BuildingAdjacentYield
 {
-	LekmodBuildingAdjacentYield() : m_eImprovement(NO_IMPROVEMENT), m_eResource(NO_RESOURCE), m_eTerrain(NO_TERRAIN), m_eFeature(NO_FEATURE), m_eYield(NO_YIELD), m_iYield(0), m_bLake(false), m_eCityAdjacentImprovement(NO_IMPROVEMENT) {};
+	BuildingAdjacentYield() : m_eImprovement(NO_IMPROVEMENT), m_eResource(NO_RESOURCE), m_eTerrain(NO_TERRAIN), m_eFeature(NO_FEATURE), m_eYield(NO_YIELD), m_iYield(0), m_bLake(false), m_eCityAdjacentImprovement(NO_IMPROVEMENT) {};
 	ImprovementTypes m_eImprovement;
 	ResourceTypes m_eResource;
 	TerrainTypes m_eTerrain;
@@ -100,22 +100,22 @@ struct LekmodBuildingAdjacentYield
 	ImprovementTypes m_eCityAdjacentImprovement;	// an unpillaged one must be next to the city (Vietnam: Festival)
 };
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
 // Building_TechTerrainYieldChanges: worked tiles of a terrain yield more once the owner knows the tech (Lighthouse: Coast +1 Production with Construction)
-struct LekmodBuildingTechTerrainYield
+struct BuildingTechTerrainYield
 {
-	LekmodBuildingTechTerrainYield() : m_eTech(NO_TECH), m_eTerrain(NO_TERRAIN), m_eYield(NO_YIELD), m_iYield(0) {};
+	BuildingTechTerrainYield() : m_eTech(NO_TECH), m_eTerrain(NO_TERRAIN), m_eYield(NO_YIELD), m_iYield(0) {};
 	TechTypes m_eTech;
 	TerrainTypes m_eTerrain;
 	YieldTypes m_eYield;
 	int m_iYield;
 };
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
+#ifdef GREAT_WORK_WONDER_EFFECTS
 // Building_GreatWorkFilledYields: city yields once all great work slots of the building are filled (or per filled slot), optionally x (era + 1)
-struct LekmodGreatWorkFilledYield
+struct GreatWorkFilledYield
 {
-	LekmodGreatWorkFilledYield() : m_eYield(NO_YIELD), m_iYield(0), m_bPerSlot(false), m_bPerEra(false), m_bCityTile(false), m_bGlobal(false), m_bModifier(false) {};
+	GreatWorkFilledYield() : m_eYield(NO_YIELD), m_iYield(0), m_bPerSlot(false), m_bPerEra(false), m_bCityTile(false), m_bGlobal(false), m_bModifier(false) {};
 	YieldTypes m_eYield;
 	int m_iYield;
 	bool m_bPerSlot;
@@ -125,9 +125,9 @@ struct LekmodGreatWorkFilledYield
 	bool m_bModifier;	// % yield modifier in the city (Alhambra)
 };
 // Building_FreshWaterImprovementYieldChanges: improved tiles with fresh water worked by the city yield more (Angkor Wat: farms +1 Faith)
-struct LekmodFreshWaterImprovementYield
+struct FreshWaterImprovementYield
 {
-	LekmodFreshWaterImprovementYield() : m_eImprovement(NO_IMPROVEMENT), m_eYield(NO_YIELD), m_iYield(0) {};
+	FreshWaterImprovementYield() : m_eImprovement(NO_IMPROVEMENT), m_eYield(NO_YIELD), m_iYield(0) {};
 	ImprovementTypes m_eImprovement;
 	YieldTypes m_eYield;
 	int m_iYield;
@@ -290,7 +290,7 @@ public:
 	int GetMinAreaSize() const;
 	int GetConquestProbability() const;
 	int GetHealRateChange() const;
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	int GetCityHealRate() const;
 	int GetAdjacentEnemyDamage() const;
 	int GetHillCityStrength() const;
@@ -298,86 +298,86 @@ public:
 	int GetCityAttackRangeChange() const;
 	int GetNukeUnitDamageFixed() const;
 	bool IsAirportRebase() const;
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	int GetTradeRouteOriginYieldModifier() const;
-	int GetLekmodTradeRecipientGoldPerEra() const;
-	int GetLekmodInternalTradePerPartnerMod() const;
+	int GetTradeRecipientGoldPerEra() const;
+	int GetInternalTradePerPartnerMod() const;
 #endif
 #ifdef LEKMOD_PORTUGAL
-	int GetLekmodEffectsNeedClass1() const;
-	int GetLekmodEffectsNeedClass2() const;
-	int GetLekmodCapitalYieldType() const;
-	int GetLekmodCapitalYield() const;
-	int GetLekmodTradeToCapitalGoldPerEra() const;
-	int GetLekmodTradeFromCapitalFood() const;
+	int GetEffectsNeedClass1() const;
+	int GetEffectsNeedClass2() const;
+	int GetCapitalYieldType() const;
+	int GetCapitalYield() const;
+	int GetTradeToCapitalGoldPerEra() const;
+	int GetTradeFromCapitalFood() const;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	int GetLekmodBuildingProductionPerCity() const;
-	int GetLekmodInstantSciencePerPop() const;
-	bool IsLekmodYieldsOnCityTile() const;
-#ifdef LEKMOD_MINOR_TRAIT_BUILDINGS
+#ifdef POST_CHANGES
+	int GetBuildingProductionPerCity() const;
+	int GetInstantSciencePerPop() const;
+	bool IsYieldsOnCityTile() const;
+#ifdef MINOR_TRAIT_BUILDINGS
 	int GetLekmodMinorCivTrait() const;
-	int GetLekmodEraLevel(EraTypes eEra) const;
+	int GetEraLevel(EraTypes eEra) const;
 #endif
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+#ifdef SPECIAL_CITY_STATES
 	// Special City-State buildings (the city of one special City-State gets it; kept on capture)
-	int GetLekmodSpecialMinorCiv() const { return m_iLekmodSpecialMinorCiv; }
-	int GetLekmodSpecialEra() const { return m_iLekmodSpecialEra; }
-	int GetLekmodGlobalGreatScientistRate() const { return m_iLekmodGlobalGreatScientistRate; }
-	int GetLekmodGlobalGreatArtsRate() const { return m_iLekmodGlobalGreatArtsRate; }
-	int GetLekmodRegionalLuxuryHappiness() const { return m_iLekmodRegionalLuxuryHappiness; }
-	int GetLekmodCollectArtTurns() const { return m_iLekmodCollectArtTurns; }
-	int GetLekmodCollectArtEra() const { return m_iLekmodCollectArtEra; }
+	int GetSpecialMinorCiv() const { return m_iSpecialMinorCiv; }
+	int GetSpecialEra() const { return m_iSpecialEra; }
+	int GetGlobalGreatScientistRate() const { return m_iGlobalGreatScientistRate; }
+	int GetGlobalGreatArtsRate() const { return m_iGlobalGreatArtsRate; }
+	int GetRegionalLuxuryHappiness() const { return m_iRegionalLuxuryHappiness; }
+	int GetCollectArtTurns() const { return m_iCollectArtTurns; }
+	int GetCollectArtEra() const { return m_iCollectArtEra; }
 #endif
 #endif
 	bool IsNearRiver() const;
 	bool IsNoMaintenanceOnRiver() const;
 	int GetRevealResource() const;
-	bool IsWorshipHouse() const { return m_bLekmodWorshipHouse; }
+	bool IsWorshipHouse() const { return m_bWorshipHouse; }
 	int GetGreatWorkYieldModifier() const { return m_iLekmodGreatWorkYieldModifier; }
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	const std::vector<LekmodGreatWorkFilledYield>& GetLekmodGreatWorkFilledYields() const { return m_aLekmodGreatWorkFilledYields; }
-	const std::vector<std::pair<int, int> >& GetLekmodEraHappiness() const { return m_aLekmodEraHappiness; }
-	int GetGreatWorkFilledGPRateModifier() const { return m_iLekmodGreatWorkFilledGPRateModifier; }
-#ifdef LEKMOD_SPECS_2026_10_24
-	bool IsLekmodLockedGreatWorkSlots() const { return m_bLekmodLockedGreatWorkSlots; }
-	BuildingTypes GetLekmodFreeBuildingThisCityType() const;
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	const std::vector<GreatWorkFilledYield>& GetGreatWorkFilledYields() const { return m_aGreatWorkFilledYields; }
+	const std::vector<std::pair<int, int> >& GetEraHappiness() const { return m_aEraHappiness; }
+	int GetGreatWorkFilledGPRateModifier() const { return m_iGreatWorkFilledGPRateModifier; }
+#ifdef SPECS_2026_10_24
+	bool IsLockedGreatWorkSlots() const { return m_bLockedGreatWorkSlots; }
+	BuildingTypes GetFreeBuildingThisCityType() const;
 #endif
-	int GetGreatWorkFilledNearbyTourismMod() const { return m_iLekmodGreatWorkFilledNearbyTourismMod; }
-	int GetGreatWorkFilledNearbyTourismRange() const { return m_iLekmodGreatWorkFilledNearbyTourismRange; }
-	int GetNearbyMinorRestingInfluence() const { return m_iLekmodNearbyMinorRestingInfluence; }
-	int GetNearbyMinorRange() const { return m_iLekmodNearbyMinorRange; }
+	int GetGreatWorkFilledNearbyTourismMod() const { return m_iGreatWorkFilledNearbyTourismMod; }
+	int GetGreatWorkFilledNearbyTourismRange() const { return m_iGreatWorkFilledNearbyTourismRange; }
+	int GetNearbyMinorRestingInfluence() const { return m_iNearbyMinorRestingInfluence; }
+	int GetNearbyMinorRange() const { return m_iNearbyMinorRange; }
 	int GetNearbyEnemyCombatMod() const { return m_iLekmodNearbyEnemyCombatMod; }
 	int GetNearbyEnemyCombatRange() const { return m_iLekmodNearbyEnemyCombatRange; }
-	int GetClosestCoastalMinorInfluence() const { return m_iLekmodClosestCoastalMinorInfluence; }
-	bool IsClosestCoastalMinorTradeQuest() const { return m_bLekmodClosestCoastalMinorTradeQuest; }
-	int GetGoldenAgePopulationChange() const { return m_iLekmodGoldenAgePopulationChange; }
-#ifdef LEKMOD_SPY_WONDERS
-	int GetEnemySpyStealSlower() const { return m_iLekmodEnemySpyStealSlower; }
-	int GetEnemySpyStealTurns() const { return m_iLekmodEnemySpyStealTurns; }
-	int GetGuardLevelChange() const { return m_iLekmodGuardLevelChange; }
-	bool IsExecuteCaughtSpies() const { return m_bLekmodExecuteCaughtSpies; }
-	bool IsBlockForeignSpies() const { return m_bLekmodBlockForeignSpies; }
-	bool IsFastSpyEstablish() const { return m_bLekmodFastSpyEstablish; }
-	bool IsDemographicsBlackout() const { return m_bLekmodDemographicsBlackout; }
-	int GetSpyReviveTurnsChange() const { return m_iLekmodSpyReviveTurnsChange; }
-	bool IsStolenScienceGold() const { return m_bLekmodStolenScienceGold; }
-	int GetCoupGoldPerEra() const { return m_iLekmodCoupGoldPerEra; }
-#ifdef LEKMOD_CITY_VISION_BUILDINGS
-	int GetCityVisionChange() const { return m_iLekmodCityVisionChange; }
+	int GetClosestCoastalMinorInfluence() const { return m_iClosestCoastalMinorInfluence; }
+	bool IsClosestCoastalMinorTradeQuest() const { return m_bClosestCoastalMinorTradeQuest; }
+	int GetGoldenAgePopulationChange() const { return m_iGoldenAgePopulationChange; }
+#ifdef SPY_WONDERS
+	int GetEnemySpyStealSlower() const { return m_iEnemySpyStealSlower; }
+	int GetEnemySpyStealTurns() const { return m_iEnemySpyStealTurns; }
+	int GetGuardLevelChange() const { return m_iGuardLevelChange; }
+	bool IsExecuteCaughtSpies() const { return m_bExecuteCaughtSpies; }
+	bool IsBlockForeignSpies() const { return m_bBlockForeignSpies; }
+	bool IsFastSpyEstablish() const { return m_bFastSpyEstablish; }
+	bool IsDemographicsBlackout() const { return m_bDemographicsBlackout; }
+	int GetSpyReviveTurnsChange() const { return m_iSpyReviveTurnsChange; }
+	bool IsStolenScienceGold() const { return m_bStolenScienceGold; }
+	int GetCoupGoldPerEra() const { return m_iCoupGoldPerEra; }
+#ifdef CITY_VISION_BUILDINGS
+	int GetCityVisionChange() const { return m_iCityVisionChange; }
 #endif
-	bool IsExtraWorldLeaderVote() const { return m_bLekmodExtraWorldLeaderVote; }
+	bool IsExtraWorldLeaderVote() const { return m_bExtraWorldLeaderVote; }
 #endif
-	const std::vector<LekmodFreshWaterImprovementYield>& GetLekmodFreshWaterImprovementYields() const { return m_aLekmodFreshWaterImprovementYields; }
-	bool HasLekmodWonderEffects() const
+	const std::vector<FreshWaterImprovementYield>& GetFreshWaterImprovementYields() const { return m_aFreshWaterImprovementYields; }
+	bool HasWonderEffects() const
 	{
-		return !m_aLekmodGreatWorkFilledYields.empty() || !m_aLekmodEraHappiness.empty() || m_iLekmodGreatWorkFilledGPRateModifier != 0
-			|| m_iLekmodGoldenAgePopulationChange != 0 || !m_aLekmodFreshWaterImprovementYields.empty()
-			|| m_iLekmodGreatWorkFilledNearbyTourismMod != 0 || m_iLekmodNearbyMinorRestingInfluence != 0 || m_iLekmodNearbyEnemyCombatMod != 0;
+		return !m_aGreatWorkFilledYields.empty() || !m_aEraHappiness.empty() || m_iGreatWorkFilledGPRateModifier != 0
+			|| m_iGoldenAgePopulationChange != 0 || !m_aFreshWaterImprovementYields.empty()
+			|| m_iGreatWorkFilledNearbyTourismMod != 0 || m_iNearbyMinorRestingInfluence != 0 || m_iLekmodNearbyEnemyCombatMod != 0;
 	}
 #endif
-#ifdef LEKMOD_TERRITORY_HEAL
+#ifdef TERRITORY_HEAL
 	int GetTerritoryHealChange() const;
 #endif
 	int GetHappiness() const;
@@ -437,8 +437,8 @@ public:
 #endif
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS)
 	int GetGreatWorkHappiness() const;
-#ifdef LEKMOD_POLICY_REWORK
-	bool IsLekmodPolicyGranted() const;
+#ifdef POLICY_REWORK
+	bool IsPolicyGranted() const;
 #endif
 #endif
 	int GetPreferredDisplayPosition() const;
@@ -523,8 +523,8 @@ public:
 	int GetSpecialistCount(int i) const;
 	int GetFreeSpecialistCount(int i) const;
 	int GetUnitCombatFreeExperience(int i) const;
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-	int GetLekmodGlobalUnitCombatFreeExperience(int i) const;
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+	int GetGlobalUnitCombatFreeExperience(int i) const;
 #endif
 	int GetUnitCombatProductionModifier(int i) const;
 #ifdef LEKMOD_v34
@@ -581,43 +581,43 @@ public:
 #endif
 #if defined(LEKMOD_NEARBY_TERRAIN_FREE_YIELDS)
 	const std::vector<BuildingFreeTerrainYields>& GetFreeTerrainYields() const;
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-	const std::vector<LekmodBuildingTechTerrainYield>& GetLekmodTechTerrainYields() const;
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
+	const std::vector<BuildingTechTerrainYield>& GetTechTerrainYields() const;
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-	const std::vector<LekmodBuildingAdjacentYield>& GetLekmodAdjacentCityYields() const;
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
+	const std::vector<BuildingAdjacentYield>& GetAdjacentCityYields() const;
 #endif
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-	const std::vector<LekmodBuildingConditionalYield>& GetLekmodConditionalYields() const;
+#ifdef CONDITIONAL_BUILDING_YIELDS
+	const std::vector<BuildingConditionalYield>& GetConditionalYields() const;
 #endif
-#ifdef LEKMOD_BUILDING_START_TURN_MOVES
-	int GetLekmodStartTurnMovesMountedCivilian() const;
+#ifdef BUILDING_START_TURN_MOVES
+	int GetStartTurnMovesMountedCivilian() const;
 #endif
-#ifdef LEKMOD_CIV_ONLY_BUILDINGS
+#ifdef CIV_ONLY_BUILDINGS
 	int GetLekmodRequiredCivilization() const;
-	int GetLekmodPrereqTechOr() const;
+	int GetPrereqTechOr() const;
 #endif
-#ifdef LEKMOD_BUILDING_FILLED_SLOT_TOURISM
-	int GetLekmodGreatWorkFilledTourismModifier() const;
+#ifdef BUILDING_FILLED_SLOT_TOURISM
+	int GetGreatWorkFilledTourismModifier() const;
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
-	const std::vector<LekmodBuildingPlotYield>& GetLekmodPlotYields() const;
+#ifdef BUILDING_PLOT_YIELDS
+	const std::vector<BuildingPlotYield>& GetPlotYields() const;
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	bool IsLekmodFreePlotPurchase() const;
+#ifdef CIV_TRAIT_FLAGS
+	bool IsFreePlotPurchase() const;
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	const std::vector<std::pair<int, std::pair<int, int> > >& GetLekmodLocalSpecialistYields() const; // specialist, (yield, value)
-	bool IsLekmodSpreadCapitalReligionOnBuild() const;
-	int GetLekmodStartTurnMovesAround() const;
-	int GetLekmodIsolatedPlotCultureCostMod() const;
-	int GetLekmodIsolatedRange() const;
-	int GetLekmodTimedBuilding() const;
+#ifdef CITY_TIMED_BUILDINGS
+	const std::vector<std::pair<int, std::pair<int, int> > >& GetLocalSpecialistYields() const; // specialist, (yield, value)
+	bool IsSpreadCapitalReligionOnBuild() const;
+	int GetStartTurnMovesAround() const;
+	int GetIsolatedPlotCultureCostMod() const;
+	int GetIsolatedRange() const;
+	int GetTimedBuilding() const;
 	int GetLekmodTimedBuildingTurns() const;
-	int GetLekmodWLTKDTurnsOnBuild() const;
-	int GetLekmodFreeFoundedReligionMissionaries() const;
-	int GetLekmodTrainedUnitStackBuilding() const;
-	int GetLekmodTrainedUnitStackMax() const;
+	int GetWLTKDTurnsOnBuild() const;
+	int GetFreeFoundedReligionMissionaries() const;
+	int GetTrainedUnitStackBuilding() const;
+	int GetTrainedUnitStackMax() const;
 #endif
 #endif
 
@@ -737,7 +737,7 @@ private:
 	int m_iMinAreaSize;
 	int m_iConquestProbability;
 	int m_iHealRateChange;
-#ifdef LEKMOD_DEFENSE_BUILDINGS
+#ifdef DEFENSE_BUILDINGS
 	int m_iCityHealRate;
 	int m_iAdjacentEnemyDamage;
 	int m_iHillCityStrength;
@@ -745,79 +745,79 @@ private:
 	int m_iCityAttackRangeChange;
 	int m_iNukeUnitDamageFixed;
 	bool m_bAirportRebase;
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	int m_iTradeRouteOriginYieldModifier;
-	int m_iLekmodTradeRecipientGoldPerEra;
-	int m_iLekmodInternalTradePerPartnerMod;
+	int m_iTradeRecipientGoldPerEra;
+	int m_iInternalTradePerPartnerMod;
 #endif
 #ifdef LEKMOD_PORTUGAL
-	int m_iLekmodEffectsNeedClass1;
-	int m_iLekmodEffectsNeedClass2;
-	int m_iLekmodCapitalYieldType;
-	int m_iLekmodCapitalYield;
-	int m_iLekmodTradeToCapitalGoldPerEra;
-	int m_iLekmodTradeFromCapitalFood;
+	int m_iEffectsNeedClass1;
+	int m_iEffectsNeedClass2;
+	int m_iCapitalYieldType;
+	int m_iCapitalYield;
+	int m_iTradeToCapitalGoldPerEra;
+	int m_iTradeFromCapitalFood;
 #endif
-#ifdef LEKMOD_POST_CHANGES
-	int m_iLekmodBuildingProductionPerCity;
-	int m_iLekmodInstantSciencePerPop;
-	bool m_bLekmodYieldsOnCityTile;
+#ifdef POST_CHANGES
+	int m_iBuildingProductionPerCity;
+	int m_iInstantSciencePerPop;
+	bool m_bYieldsOnCityTile;
 #endif
-#ifdef LEKMOD_MINOR_TRAIT_BUILDINGS
+#ifdef MINOR_TRAIT_BUILDINGS
 	int m_iLekmodMinorCivTrait;
-	CvString m_astrLekmodEraLevel[3];
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	int m_iLekmodSpecialMinorCiv;
-	int m_iLekmodSpecialEra;
-	int m_iLekmodGlobalGreatScientistRate;
-	int m_iLekmodGlobalGreatArtsRate;
-	int m_iLekmodRegionalLuxuryHappiness;
-	int m_iLekmodCollectArtTurns;
-	int m_iLekmodCollectArtEra;
+	CvString m_astrEraLevel[3];
+#ifdef SPECIAL_CITY_STATES
+	int m_iSpecialMinorCiv;
+	int m_iSpecialEra;
+	int m_iGlobalGreatScientistRate;
+	int m_iGlobalGreatArtsRate;
+	int m_iRegionalLuxuryHappiness;
+	int m_iCollectArtTurns;
+	int m_iCollectArtEra;
 #endif
 #endif
 	bool m_bNearRiver;
 	bool m_bNoMaintenanceOnRiver;
 	int m_iRevealResource;
-	bool m_bLekmodWorshipHouse;
+	bool m_bWorshipHouse;
 	int m_iLekmodGreatWorkYieldModifier;
 #endif
-#ifdef LEKMOD_GREAT_WORK_WONDER_EFFECTS
-	std::vector<LekmodGreatWorkFilledYield> m_aLekmodGreatWorkFilledYields;
-	std::vector<std::pair<int, int> > m_aLekmodEraHappiness;
-	int m_iLekmodGreatWorkFilledGPRateModifier;
-#ifdef LEKMOD_SPECS_2026_10_24
-	bool m_bLekmodLockedGreatWorkSlots;
-	CvString m_strLekmodFreeBuildingThisCityType;
+#ifdef GREAT_WORK_WONDER_EFFECTS
+	std::vector<GreatWorkFilledYield> m_aGreatWorkFilledYields;
+	std::vector<std::pair<int, int> > m_aEraHappiness;
+	int m_iGreatWorkFilledGPRateModifier;
+#ifdef SPECS_2026_10_24
+	bool m_bLockedGreatWorkSlots;
+	CvString m_strFreeBuildingThisCityType;
 #endif
-	int m_iLekmodGreatWorkFilledNearbyTourismMod;
-	int m_iLekmodGreatWorkFilledNearbyTourismRange;
-	int m_iLekmodNearbyMinorRestingInfluence;
-	int m_iLekmodNearbyMinorRange;
+	int m_iGreatWorkFilledNearbyTourismMod;
+	int m_iGreatWorkFilledNearbyTourismRange;
+	int m_iNearbyMinorRestingInfluence;
+	int m_iNearbyMinorRange;
 	int m_iLekmodNearbyEnemyCombatMod;
 	int m_iLekmodNearbyEnemyCombatRange;
-	int m_iLekmodClosestCoastalMinorInfluence;
-	bool m_bLekmodClosestCoastalMinorTradeQuest;
-	int m_iLekmodGoldenAgePopulationChange;
-	std::vector<LekmodFreshWaterImprovementYield> m_aLekmodFreshWaterImprovementYields;
+	int m_iClosestCoastalMinorInfluence;
+	bool m_bClosestCoastalMinorTradeQuest;
+	int m_iGoldenAgePopulationChange;
+	std::vector<FreshWaterImprovementYield> m_aFreshWaterImprovementYields;
 #endif
-#ifdef LEKMOD_SPY_WONDERS
-	int m_iLekmodEnemySpyStealSlower;
-	int m_iLekmodEnemySpyStealTurns;
-	int m_iLekmodGuardLevelChange;
-	bool m_bLekmodExecuteCaughtSpies;
-	bool m_bLekmodBlockForeignSpies;
-	bool m_bLekmodFastSpyEstablish;
-	bool m_bLekmodDemographicsBlackout;
-	int m_iLekmodSpyReviveTurnsChange; // MI6: dead spies return this many turns sooner (negative)
-	bool m_bLekmodStolenScienceGold; // MI6: stolen Science also paid out as Gold
-	int m_iLekmodCoupGoldPerEra; // MI6: Gold x (era + 1) for the first successful coup in each City-State
-#ifdef LEKMOD_CITY_VISION_BUILDINGS
-	int m_iLekmodCityVisionChange; // the city sees this many tiles further, ignoring terrain (Tunisia's Castle)
+#ifdef SPY_WONDERS
+	int m_iEnemySpyStealSlower;
+	int m_iEnemySpyStealTurns;
+	int m_iGuardLevelChange;
+	bool m_bExecuteCaughtSpies;
+	bool m_bBlockForeignSpies;
+	bool m_bFastSpyEstablish;
+	bool m_bDemographicsBlackout;
+	int m_iSpyReviveTurnsChange; // MI6: dead spies return this many turns sooner (negative)
+	bool m_bStolenScienceGold; // MI6: stolen Science also paid out as Gold
+	int m_iCoupGoldPerEra; // MI6: Gold x (era + 1) for the first successful coup in each City-State
+#ifdef CITY_VISION_BUILDINGS
+	int m_iCityVisionChange; // the city sees this many tiles further, ignoring terrain (Tunisia's Castle)
 #endif
-	bool m_bLekmodExtraWorldLeaderVote;
+	bool m_bExtraWorldLeaderVote;
 #endif
-#ifdef LEKMOD_TERRITORY_HEAL
+#ifdef TERRITORY_HEAL
 	int m_iTerritoryHealChange;
 #endif
 	int m_iHappiness;
@@ -878,8 +878,8 @@ private:
 #endif
 #if defined(LEKMOD_GREAT_WORK_YIELD_EFFECTS)
 	int m_iGreatWorkHappiness;
-#ifdef LEKMOD_POLICY_REWORK
-	bool m_bLekmodPolicyGranted;
+#ifdef POLICY_REWORK
+	bool m_bPolicyGranted;
 #endif
 #endif
 	int m_iPreferredDisplayPosition;
@@ -960,8 +960,8 @@ private:
 	int** m_ppiEraEnhancedYieldChange;
 #endif
 	int* m_piUnitCombatFreeExperience;
-#ifdef LEKMOD_GLOBAL_UNITCOMBAT_XP_BUILDINGS
-	int* m_piLekmodGlobalUnitCombatFreeExperience;
+#ifdef GLOBAL_UNITCOMBAT_XP_BUILDINGS
+	int* m_piGlobalUnitCombatFreeExperience;
 #endif
 	int* m_piUnitCombatProductionModifiers;
 #ifdef LEKMOD_v34
@@ -1008,43 +1008,43 @@ private:
 #if defined(LEKMOD_NEARBY_TERRAIN_FREE_YIELDS)
 	std::vector<BuildingFreeTerrainYields> m_aFreeTerrainYields;
 #endif
-#ifdef LEKMOD_BUILDING_TECH_TERRAIN_YIELDS
-	std::vector<LekmodBuildingTechTerrainYield> m_aLekmodTechTerrainYields;
+#ifdef BUILDING_TECH_TERRAIN_YIELDS
+	std::vector<BuildingTechTerrainYield> m_aTechTerrainYields;
 #endif
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-	std::vector<LekmodBuildingAdjacentYield> m_aLekmodAdjacentCityYields;
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
+	std::vector<BuildingAdjacentYield> m_aAdjacentCityYields;
 #endif
-#ifdef LEKMOD_CONDITIONAL_BUILDING_YIELDS
-	std::vector<LekmodBuildingConditionalYield> m_aLekmodConditionalYields;
+#ifdef CONDITIONAL_BUILDING_YIELDS
+	std::vector<BuildingConditionalYield> m_aConditionalYields;
 #endif
-#ifdef LEKMOD_BUILDING_START_TURN_MOVES
-	int m_iLekmodStartTurnMovesMountedCivilian;
+#ifdef BUILDING_START_TURN_MOVES
+	int m_iStartTurnMovesMountedCivilian;
 #endif
-#ifdef LEKMOD_CIV_ONLY_BUILDINGS
-	int m_iLekmodRequiredCivilization;
-	int m_iLekmodPrereqTechOr;
+#ifdef CIV_ONLY_BUILDINGS
+	int m_iRequiredCivilization;
+	int m_iPrereqTechOr;
 #endif
-#ifdef LEKMOD_BUILDING_FILLED_SLOT_TOURISM
-	int m_iLekmodGreatWorkFilledTourismModifier;
+#ifdef BUILDING_FILLED_SLOT_TOURISM
+	int m_iGreatWorkFilledTourismModifier;
 #endif
-#ifdef LEKMOD_BUILDING_PLOT_YIELDS
-	std::vector<LekmodBuildingPlotYield> m_aLekmodPlotYields;
+#ifdef BUILDING_PLOT_YIELDS
+	std::vector<BuildingPlotYield> m_aPlotYields;
 #endif
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	bool m_bLekmodFreePlotPurchase;
+#ifdef CIV_TRAIT_FLAGS
+	bool m_bFreePlotPurchase;
 #endif
-#ifdef LEKMOD_CITY_TIMED_BUILDINGS
-	std::vector<std::pair<int, std::pair<int, int> > > m_aLekmodLocalSpecialistYields;
-	bool m_bLekmodSpreadCapitalReligionOnBuild;
-	int m_iLekmodStartTurnMovesAround;
-	int m_iLekmodIsolatedPlotCultureCostMod;
-	int m_iLekmodIsolatedRange;
-	int m_iLekmodTimedBuilding;
-	int m_iLekmodTimedBuildingTurns;
-	int m_iLekmodWLTKDTurnsOnBuild;
-	int m_iLekmodFreeFoundedReligionMissionaries;
-	int m_iLekmodTrainedUnitStackBuilding;
-	int m_iLekmodTrainedUnitStackMax;
+#ifdef CITY_TIMED_BUILDINGS
+	std::vector<std::pair<int, std::pair<int, int> > > m_aLocalSpecialistYields;
+	bool m_bSpreadCapitalReligionOnBuild;
+	int m_iStartTurnMovesAround;
+	int m_iIsolatedPlotCultureCostMod;
+	int m_iIsolatedRange;
+	int m_iTimedBuilding;
+	int m_iTimedBuildingTurns;
+	int m_iWLTKDTurnsOnBuild;
+	int m_iFreeFoundedReligionMissionaries;
+	int m_iTrainedUnitStackBuilding;
+	int m_iTrainedUnitStackMax;
 #endif
 	int** m_ppaiFeatureYieldChange;
 	std::map<int, std::map<int, int>> m_ppiResourceYieldChangeGlobal;
@@ -1200,7 +1200,7 @@ public:
 #endif
 
 	int GetYieldFromGreatWorks(YieldTypes eIndex) const; // NQMP GJS - Artistic Genius fix to add science to Great Works
-#ifdef LEKMOD_GREAT_WORK_FRACTIONS
+#ifdef GREAT_WORK_FRACTIONS
 	int GetYieldFromGreatWorksTimes100(YieldTypes eIndex) const;
 #endif
 	int GetCultureFromGreatWorks() const;

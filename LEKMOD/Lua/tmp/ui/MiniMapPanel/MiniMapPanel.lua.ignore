@@ -271,7 +271,7 @@ function UpdateOptionsPanel()
 	Controls.ShowGrid:SetCheck( mapOptions.ShowGrid );
 	Controls.ShowYield:SetCheck( mapOptions.ShowYield );
 	Controls.ShowResources:SetCheck( mapOptions.ShowResources );
-	LekmodUpdateOptionLabels();
+	UpdateOptionLabels();
 	Controls.StrategicStack:SetHide( not InStrategicView() );
 	
 	Controls.ShowFeatures:SetCheck( mapOptions.SVShowFeatures );
@@ -549,22 +549,22 @@ end
 -- LEKMOD (2026-11-05): the game's own hotkeys go by the key's place on a US keyboard, not by the letter printed on it.
 -- With a German (QWERTZ) or French (AZERTY) keyboard (Options > Lek Options > Keyboard) the labels show the letter
 -- printed on the key that works.
-local g_LekmodLayoutKeys = {
+local g_LayoutKeys = {
 	[1] = { Y = "Z", Z = "Y" },                                -- QWERTZ
 	[2] = { A = "Q", Q = "A", W = "Z", Z = "W", M = "," },     -- AZERTY
 };
-function LekmodLayoutKey( key )
+function LayoutKey( key )
 	if key == nil or g_LekmodOptions == nil then
 		return key;
 	end
-	local map = g_LekmodLayoutKeys[tonumber( g_LekmodOptions.GetValue( "LEK_KeyboardLayout" ) ) or 0];
+	local map = g_LayoutKeys[tonumber( g_LekmodOptions.GetValue( "KeyboardLayout" ) ) or 0];
 	if map == nil then
 		return key;
 	end
 	return map[string.upper( tostring( key ) )] or key;
 end
 
-local function LekmodControlKey( controlType )
+local function ControlKey( controlType )
 	local row = GameInfo.Controls[controlType];
 	if row == nil or type(row.HotKey) ~= "string" or row.HotKey == "" then
 		return "";
@@ -573,62 +573,62 @@ local function LekmodControlKey( controlType )
 	if desc == nil or type(desc) ~= "string" or desc == "" then
 		return "";
 	end
-	desc = string.gsub( desc, "([^%+%s]+)$", function( key ) return LekmodLayoutKey( key ); end );
+	desc = string.gsub( desc, "([^%+%s]+)$", function( key ) return LayoutKey( key ); end );
 	return " (" .. desc .. ")";
 end
 -- check boxes have no SetText: the label is their text button
-local function LekmodSetCheckLabel( control, text )
+local function SetCheckLabel( control, text )
 	if control ~= nil and control.GetTextButton ~= nil then
 		control:GetTextButton():SetText( text );
 	end
 end
-function LekmodUpdateOptionLabels()
-	LekmodSetCheckLabel( Controls.ShowYield, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_YIELD_ICONS" ) .. LekmodControlKey( "CONTROL_YIELDS" ) );
-	LekmodSetCheckLabel( Controls.ShowResources, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_RESOURCE_ICONS" ) .. LekmodControlKey( "CONTROL_RESOURCE_ALL" ) );
-	LekmodSetCheckLabel( Controls.ShowGrid, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_HEX_GRID" ) .. LekmodControlKey( "CONTROL_TOGGLE_HEX_GRID" ) );
-	if LekmodUpdatePromoTemplatesCheck ~= nil then LekmodUpdatePromoTemplatesCheck(); end
+function UpdateOptionLabels()
+	SetCheckLabel( Controls.ShowYield, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_YIELD_ICONS" ) .. ControlKey( "CONTROL_YIELDS" ) );
+	SetCheckLabel( Controls.ShowResources, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_RESOURCE_ICONS" ) .. ControlKey( "CONTROL_RESOURCE_ALL" ) );
+	SetCheckLabel( Controls.ShowGrid, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_HEX_GRID" ) .. ControlKey( "CONTROL_TOGGLE_HEX_GRID" ) );
+	if UpdatePromoTemplatesCheck ~= nil then UpdatePromoTemplatesCheck(); end
 	if Controls.LekmodFlagPromotions ~= nil then
-		LekmodSetCheckLabel( Controls.LekmodFlagPromotions, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAP_OPTIONS_FLAG_PROMOTIONS" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_FLAG_PROMOTIONS" ) .. ")" );
+		SetCheckLabel( Controls.LekmodFlagPromotions, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_FLAG_PROMOTIONS" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_HOTKEY_FLAG_PROMOTIONS" ) .. ")" );
 		Controls.LekmodFlagPromotions:SetCheck( g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 );
-		LekmodFlagPromotionsBaseUi();
+		FlagPromotionsBaseUi();
 	end
 end
 -- greyed while Lek Options "Base UI" is ticked
-function LekmodFlagPromotionsBaseUi()
-	local bBase = g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "LEK_UiBaseUI" ) ~= 0;
+function FlagPromotionsBaseUi()
+	local bBase = g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "UiBaseUI" ) ~= 0;
 	Controls.LekmodFlagPromotions:SetDisabled( bBase );
 	Controls.LekmodFlagPromotions:SetAlpha( bBase and 0.5 or 1 );
 end
 
--- LEKMOD (2026-11-05): promotion templates kept open (option LEK_PromoTemplatesShown; Shift+T in LekmodPromotionTemplates.lua)
-function LekmodUpdatePromoTemplatesCheck()
-	if Controls.LekmodPromoTemplates ~= nil then
-		LekmodSetCheckLabel( Controls.LekmodPromoTemplates, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_MAP_OPTIONS_PROMO_TEMPLATES" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_HOTKEY_PROMO_TEMPLATES" ) .. ")" );
-		Controls.LekmodPromoTemplates:SetCheck( g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "LEK_PromoTemplatesShown" ) == 1 );
+-- LEKMOD (2026-11-05): promotion templates kept open (option PromoTemplatesShown; Shift+T in LekmodPromotionTemplates.lua)
+function UpdatePromoTemplatesCheck()
+	if Controls.PromoTemplates ~= nil then
+		SetCheckLabel( Controls.PromoTemplates, Locale.ConvertTextKey( "TXT_KEY_MAP_OPTIONS_PROMO_TEMPLATES" ) .. " (" .. Locale.ConvertTextKey( "TXT_KEY_HOTKEY_PROMO_TEMPLATES" ) .. ")" );
+		Controls.PromoTemplates:SetCheck( g_LekmodOptions ~= nil and g_LekmodOptions.GetValue( "PromoTemplatesShown" ) == 1 );
 	end
 end
-if Controls.LekmodPromoTemplates ~= nil then
-	Controls.LekmodPromoTemplates:RegisterCheckHandler( function( bIsChecked )
+if Controls.PromoTemplates ~= nil then
+	Controls.PromoTemplates:RegisterCheckHandler( function( bIsChecked )
 		if g_LekmodOptions ~= nil then
-			g_LekmodOptions.SetValue( "LEK_PromoTemplatesShown", bIsChecked and 1 or 0 );
+			g_LekmodOptions.SetValue( "PromoTemplatesShown", bIsChecked and 1 or 0 );
 		end
-		LuaEvents.LekmodPromoTemplatesShownChanged();
+		LuaEvents.PromoTemplatesShownChanged();
 	end );
 end
-LuaEvents.LekmodPromoTemplatesShownChanged.Add( LekmodUpdatePromoTemplatesCheck );
+LuaEvents.PromoTemplatesShownChanged.Add( UpdatePromoTemplatesCheck );
 if Controls.LekmodFlagPromotions ~= nil then
 	Controls.LekmodFlagPromotions:RegisterCheckHandler( function( bIsChecked )
 		if g_LekmodOptions ~= nil then
 			g_LekmodOptions.SetValue( "LEK_FlagPromotions", bIsChecked and 1 or 0 );
 		end
-		LuaEvents.LekmodFlagPromotionsChanged();
+		LuaEvents.FlagPromotionsChanged();
 	end );
 end
 -- Alt+P (InGame.lua) or Lek Options changed it
-LuaEvents.LekmodFlagPromotionsChanged.Add( function()
+LuaEvents.FlagPromotionsChanged.Add( function()
 	if Controls.LekmodFlagPromotions ~= nil then
 		Controls.LekmodFlagPromotions:SetCheck( g_LekmodOptions == nil or g_LekmodOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 );
-		LekmodFlagPromotionsBaseUi();
+		FlagPromotionsBaseUi();
 	end
 end );
 
@@ -778,7 +778,7 @@ function OnStreamerViewShow()
 	Controls.StreamerPanel:SetHide(false);
 	Controls.StreamerViewButtonOpen:SetHide(true);
 	Controls.StreamerViewButtonClose:SetHide(false);
-	if LekmodUpdateFreezeWarning then LekmodUpdateFreezeWarning(); end
+	if UpdateFreezeWarning then UpdateFreezeWarning(); end
 end
 Controls.StreamerViewButtonOpen:RegisterCallback( Mouse.eLClick, OnStreamerViewShow );
 
@@ -788,7 +788,7 @@ function OnStreamerViewHide()
 	Controls.StreamerPanel:SetHide(true);
 	Controls.StreamerViewButtonOpen:SetHide(false);
 	Controls.StreamerViewButtonClose:SetHide(true);
-	if LekmodUpdateFreezeWarning then LekmodUpdateFreezeWarning(); end
+	if UpdateFreezeWarning then UpdateFreezeWarning(); end
 end
 Controls.StreamerViewButtonClose:RegisterCallback( Mouse.eLClick, OnStreamerViewHide );
 
@@ -815,9 +815,9 @@ UpdateStreamerView();
 -- technology or free Great Person waiting): bottom centre, just above the streamer panel with a gap, or in its place
 -- while it is closed; the streamer panel's style, light pulse. A click opens the first choice that has a screen.
 ----------------------------------------------------------------
-local g_LekmodFreezeClick = nil;
-LEKMOD_FREEZE_ABOVE_TIMER_Y = 200;
-function LekmodTurnTimerShown()
+local g_FreezeClick = nil;
+FREEZE_ABOVE_TIMER_Y = 200;
+function TurnTimerShown()
 	if not Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED ) then
 		return false;
 	end
@@ -826,48 +826,48 @@ function LekmodTurnTimerShown()
 end
 -- (user, 2026-12-13) the last 30 seconds of a timed turn, as this machine counts them: the note pulses and turns from
 -- its dark box towards red as the time runs out
-LEKMOD_FREEZE_URGENT_SECONDS = 30;
-function LekmodUpdateFreezeUrgency( fPercentComplete )
+FREEZE_URGENT_SECONDS = 30;
+function UpdateFreezeUrgency( fPercentComplete )
 	local fLeft = nil;
 	if fPercentComplete ~= nil and getEndTurnTimerLength ~= nil and Game.IsOption( GameOptionTypes.GAMEOPTION_END_TURN_TIMER_ENABLED )
 		and not Game.IsTurnTimerPaused() then
 		fLeft = getEndTurnTimerLength() * ( 1 - fPercentComplete );
 	end
-	if fLeft == nil or fLeft > LEKMOD_FREEZE_URGENT_SECONDS or Controls.LekmodFreezeWarning:IsHidden() then
-		Controls.LekmodFreezeWarningUrgent:SetHide( true );
+	if fLeft == nil or fLeft > FREEZE_URGENT_SECONDS or Controls.FreezeWarning:IsHidden() then
+		Controls.FreezeWarningUrgent:SetHide( true );
 		return;
 	end
-	local u = 1 - math.max( 0, fLeft ) / LEKMOD_FREEZE_URGENT_SECONDS;   -- 0 at 30 s left, 1 at 0 s
-	Controls.LekmodFreezeWarningRed:SetAlpha( 0.4 + 0.6 * u );
-	if Controls.LekmodFreezeWarningUrgent:IsHidden() then
+	local u = 1 - math.max( 0, fLeft ) / FREEZE_URGENT_SECONDS;   -- 0 at 30 s left, 1 at 0 s
+	Controls.FreezeWarningRed:SetAlpha( 0.4 + 0.6 * u );
+	if Controls.FreezeWarningUrgent:IsHidden() then
 		-- one rhythm: restart the text's pulse together with the red one
-		Controls.LekmodFreezeWarningUrgent:SetHide( false );
-		Controls.LekmodFreezeWarningUrgent:SetToBeginning();
-		Controls.LekmodFreezeWarningUrgent:Play();
-		Controls.LekmodFreezeWarningAnim:SetToBeginning();
-		Controls.LekmodFreezeWarningAnim:Play();
+		Controls.FreezeWarningUrgent:SetHide( false );
+		Controls.FreezeWarningUrgent:SetToBeginning();
+		Controls.FreezeWarningUrgent:Play();
+		Controls.FreezeWarningAnim:SetToBeginning();
+		Controls.FreezeWarningAnim:Play();
 	end
 end
-Events.EndTurnTimerUpdate.Add( LekmodUpdateFreezeUrgency );
-function LekmodUpdateFreezeWarning()
-	if Controls.LekmodFreezeWarning == nil then
+Events.EndTurnTimerUpdate.Add( UpdateFreezeUrgency );
+function UpdateFreezeWarning()
+	if Controls.FreezeWarning == nil then
 		return;
 	end
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer == nil or pPlayer.LekmodWillFreezeYields == nil or not pPlayer:LekmodWillFreezeYields() then
-		Controls.LekmodFreezeWarning:SetHide( true );
+	if pPlayer == nil or pPlayer.WillFreezeYields == nil or not pPlayer:WillFreezeYields() then
+		Controls.FreezeWarning:SetHide( true );
 		return;
 	end
 	local reasons = {};
-	g_LekmodFreezeClick = nil;
+	g_FreezeClick = nil;
 	local function add( key, click )
 		table.insert( reasons, Locale.ConvertTextKey( key ) );
-		if g_LekmodFreezeClick == nil then
-			g_LekmodFreezeClick = click;
+		if g_FreezeClick == nil then
+			g_FreezeClick = click;
 		end
 	end
 	if pPlayer:LekmodIsPolicyPickPending() then
-		add( "TXT_KEY_LEKMOD_FREEZE_REASON_POLICY", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSEPOLICY } );
+		add( "TXT_KEY_FREEZE_REASON_POLICY", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSEPOLICY } );
 	end
 	if pPlayer:LekmodIsBeliefPickPending() then
 		-- only the pantheon has a screen of its own; religions are founded and enhanced with a Great Prophet
@@ -875,30 +875,30 @@ function LekmodUpdateFreezeWarning()
 		if pPlayer:CanCreatePantheon( true ) then
 			click = { Type = ButtonPopupTypes.BUTTONPOPUP_FOUND_PANTHEON, Data1 = pPlayer:GetID(), Data2 = 1 };
 		end
-		add( "TXT_KEY_LEKMOD_FREEZE_REASON_BELIEF", click );
+		add( "TXT_KEY_FREEZE_REASON_BELIEF", click );
 	end
 	if pPlayer.LekmodIsFreeChoicePending ~= nil and pPlayer:LekmodIsFreeChoicePending() then
 		if pPlayer:GetNumFreeTechs() > 0 then
-			add( "TXT_KEY_LEKMOD_FREEZE_REASON_TECH", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSETECH, Data1 = pPlayer:GetID(), Data2 = pPlayer:GetNumFreeTechs(), Data3 = -1 } );
+			add( "TXT_KEY_FREEZE_REASON_TECH", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSETECH, Data1 = pPlayer:GetID(), Data2 = pPlayer:GetNumFreeTechs(), Data3 = -1 } );
 		end
 		if pPlayer:GetNumFreeGreatPeople() > 0 then
-			add( "TXT_KEY_LEKMOD_FREEZE_REASON_GREAT_PERSON", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON, Data1 = pPlayer:GetID() } );
+			add( "TXT_KEY_FREEZE_REASON_GREAT_PERSON", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSE_FREE_GREAT_PERSON, Data1 = pPlayer:GetID() } );
 		end
 		if pPlayer:GetNumMayaBoosts() > 0 then
-			add( "TXT_KEY_LEKMOD_FREEZE_REASON_GREAT_PERSON", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSE_MAYA_BONUS, Data1 = pPlayer:GetID() } );
+			add( "TXT_KEY_FREEZE_REASON_GREAT_PERSON", { Type = ButtonPopupTypes.BUTTONPOPUP_CHOOSE_MAYA_BONUS, Data1 = pPlayer:GetID() } );
 		end
 	end
 	if #reasons == 0 then
-		Controls.LekmodFreezeWarning:SetHide( true );
+		Controls.FreezeWarning:SetHide( true );
 		return;
 	end
-	Controls.LekmodFreezeWarningText:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING", table.concat( reasons, ", " ) ) );
-	local w = Controls.LekmodFreezeWarningText:GetSizeX() + 40;
-	Controls.LekmodFreezeWarning:SetSizeX( w );
-	Controls.LekmodFreezeWarningBox:SetSizeX( w );
-	Controls.LekmodFreezeWarningAnim:SetSizeX( w );
-	Controls.LekmodFreezeWarningUrgent:SetSizeX( w );
-	Controls.LekmodFreezeWarningRed:SetSizeX( w );
+	Controls.FreezeWarningText:SetText( Locale.ConvertTextKey( "TXT_KEY_FREEZE_WARNING", table.concat( reasons, ", " ) ) );
+	local w = Controls.FreezeWarningText:GetSizeX() + 40;
+	Controls.FreezeWarning:SetSizeX( w );
+	Controls.FreezeWarningBox:SetSizeX( w );
+	Controls.FreezeWarningAnim:SetSizeX( w );
+	Controls.FreezeWarningUrgent:SetSizeX( w );
+	Controls.FreezeWarningRed:SetSizeX( w );
 	-- bottom-anchored offsets count upwards from the bottom edge: in the streamer panel's place while it is closed,
 	-- else above it with a 6 px gap (its own offset + its height + 6)
 	local _, iPanelY = Controls.StreamerPanel:GetOffsetVal();
@@ -909,24 +909,24 @@ function LekmodUpdateFreezeWarning()
 	-- (user, 2026-12-13) a multiplayer turn timer sits bottom centre too (MPTurnPanel, the same place whether the
 	-- streamer panel is open or not): the note goes right above it. Its ring's top is ~202 px above the screen's
 	-- bottom edge (measured in a 1920x1200 screenshot, 2026-12-11; the UI doesn't scale); this offset leaves ~5 px.
-	if LekmodTurnTimerShown() then
-		y = math.max( y, LEKMOD_FREEZE_ABOVE_TIMER_Y );
+	if TurnTimerShown() then
+		y = math.max( y, FREEZE_ABOVE_TIMER_Y );
 	end
-	Controls.LekmodFreezeWarning:SetOffsetVal( 0, y );
-	local tt = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING_TT" );
-	if g_LekmodFreezeClick then
-		tt = tt .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_FREEZE_WARNING_CLICK" );
+	Controls.FreezeWarning:SetOffsetVal( 0, y );
+	local tt = Locale.ConvertTextKey( "TXT_KEY_FREEZE_WARNING_TT" );
+	if g_FreezeClick then
+		tt = tt .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_FREEZE_WARNING_CLICK" );
 	end
-	Controls.LekmodFreezeWarning:SetToolTipString( tt );
-	Controls.LekmodFreezeWarning:SetHide( false );
+	Controls.FreezeWarning:SetToolTipString( tt );
+	Controls.FreezeWarning:SetHide( false );
 end
-Controls.LekmodFreezeWarning:RegisterCallback( Mouse.eLClick, function()
-	if g_LekmodFreezeClick then
-		Events.SerialEventGameMessagePopup( g_LekmodFreezeClick );
+Controls.FreezeWarning:RegisterCallback( Mouse.eLClick, function()
+	if g_FreezeClick then
+		Events.SerialEventGameMessagePopup( g_FreezeClick );
 	end
 end );
 -- (not on SerialEventCityInfoDirty: that one fires for every city change of any player)
-Events.SerialEventGameDataDirty.Add( LekmodUpdateFreezeWarning );
-Events.ActivePlayerTurnStart.Add( LekmodUpdateFreezeWarning );
-Events.SerialEventEndTurnDirty.Add( LekmodUpdateFreezeWarning );
-LekmodUpdateFreezeWarning();
+Events.SerialEventGameDataDirty.Add( UpdateFreezeWarning );
+Events.ActivePlayerTurnStart.Add( UpdateFreezeWarning );
+Events.SerialEventEndTurnDirty.Add( UpdateFreezeWarning );
+UpdateFreezeWarning();

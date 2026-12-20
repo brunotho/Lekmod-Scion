@@ -11,7 +11,7 @@
 --
 -- Visibility: the panel opens by itself when the selected unit can pick a promotion and its type has no Auto
 -- template (the X closes it for that unit until its state changes). "Always show" (Shift+T, or Map Options >
--- Promotion templates; option LEK_PromoTemplatesShown) keeps it open, also without a selected unit.
+-- Promotion templates; option PromoTemplatesShown) keeps it open, also without a selected unit.
 include( "IconSupport" );
 include( "InstanceManager" );
 
@@ -54,7 +54,7 @@ local function SetValue( key, value )
 end
 
 -- the template's promotion rows (GameInfo.UnitPromotions), unknown types dropped
-function LekmodPTLoad( combatType, slot )
+function PTLoad( combatType, slot )
 	local list = {};
 	local s = GetValue( combatType .. "_" .. slot );
 	if type( s ) == "string" then
@@ -70,13 +70,13 @@ end
 local g_AutoOn = {};   -- combat type -> Auto on in this game (read from the game at load, then kept here)
 local function AnyTemplate( combatType )
 	for slot = 1, NUM_SLOTS do
-		if #LekmodPTLoad( combatType, slot ) > 0 then
+		if #PTLoad( combatType, slot ) > 0 then
 			return true;
 		end
 	end
 	return false;
 end
-function LekmodPTAutoOn( combatType )
+function PTAutoOn( combatType )
 	return g_AutoOn[combatType] == true and AnyTemplate( combatType );
 end
 local function SaveTemplate( combatType, slot, list )
@@ -91,14 +91,14 @@ local function SaveTemplate( combatType, slot, list )
 end
 
 -- "Always show" option
-function LekmodPTAlwaysShown()
-	return g_Options ~= nil and g_Options.GetValue( "LEK_PromoTemplatesShown" ) == 1;
+function PTAlwaysShown()
+	return g_Options ~= nil and g_Options.GetValue( "PromoTemplatesShown" ) == 1;
 end
 local function SetAlwaysShown( bOn )
 	if g_Options ~= nil then
-		g_Options.SetValue( "LEK_PromoTemplatesShown", bOn and 1 or 0 );
+		g_Options.SetValue( "PromoTemplatesShown", bOn and 1 or 0 );
 	end
-	LuaEvents.LekmodPromoTemplatesShownChanged();
+	LuaEvents.PromoTemplatesShownChanged();
 end
 
 ----------------------------------------------------------------
@@ -108,9 +108,9 @@ local function SendEntry( combatID, slot0, field, value )
 	local data = ((combatID * NUM_SLOTS + slot0) * 5 + field) * 1024 + value + 1;
 	Network.SendGiftUnit( data, -30 );
 end
-function LekmodPTSync()
+function PTSync()
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer == nil or pPlayer.LekmodGetPromotionTemplate == nil or not pPlayer:IsHuman() then
+	if pPlayer == nil or pPlayer.GetPromotionTemplate == nil or not pPlayer:IsHuman() then
 		return;
 	end
 	if Network.HasSentNetTurnComplete() then
@@ -119,10 +119,10 @@ function LekmodPTSync()
 	end
 	g_PendingSync = false;
 	for combat in GameInfo.UnitCombatInfos() do
-		local autoSlot = LekmodPTAutoOn( combat.Type ) and 1 or 0;
+		local autoSlot = PTAutoOn( combat.Type ) and 1 or 0;
 		for slot = 1, NUM_SLOTS do
-			local list = LekmodPTLoad( combat.Type, slot );
-			local cur = { pPlayer:LekmodGetPromotionTemplate( combat.ID, slot - 1 ) };
+			local list = PTLoad( combat.Type, slot );
+			local cur = { pPlayer:GetPromotionTemplate( combat.ID, slot - 1 ) };
 			for field = 1, MAX_PROMOS do
 				local want = (list[field] ~= nil) and list[field].ID or -1;
 				if cur[field] ~= want then
@@ -137,10 +137,10 @@ function LekmodPTSync()
 		end
 	end
 	-- cities moved to the other template while the turn was ended
-	if pPlayer.LekmodGetCityPromotionTemplate ~= nil then
+	if pPlayer.GetCityPromotionTemplate ~= nil then
 		for key, slot in pairs( g_CityPending ) do
 			local cityID, combatID = math.floor( key / 64 ), key % 64;
-			if pPlayer:GetCityByID( cityID ) ~= nil and pPlayer:LekmodGetCityPromotionTemplate( cityID, combatID ) ~= slot then
+			if pPlayer:GetCityByID( cityID ) ~= nil and pPlayer:GetCityPromotionTemplate( cityID, combatID ) ~= slot then
 				Network.SendGiftUnit( key * 2 + slot - 1, -35 );
 			end
 		end
@@ -188,7 +188,7 @@ local function OrPrereqs( promo )
 	return list;
 end
 -- can the promotion follow when the unit has (or the template already takes) the promotions in have[type]?
-function LekmodPTPrereqsMet( promo, have )
+function PTPrereqsMet( promo, have )
 	-- (no PromotionPrereq column in Lekmod either; see OrPrereqs)
 	local ors = OrPrereqs( promo );
 	if #ors == 0 then
@@ -225,7 +225,7 @@ local function NaiveHave( combat )
 end
 -- the combat type's promotions a fresh unit can ever reach (civ-only lines such as Prussia's need a free promotion
 -- other units never have)
-function LekmodPTReachable( combat, have )
+function PTReachable( combat, have )
 	local all = CombatPromotions( combat.Type );
 	local reach = {};
 	local lookup = setmetatable( {}, { __index = function( t, k ) return have[k] or reach[k]; end } );
@@ -233,7 +233,7 @@ function LekmodPTReachable( combat, have )
 	while bChanged do
 		bChanged = false;
 		for _, promo in ipairs( all ) do
-			if not reach[promo.Type] and LekmodPTPrereqsMet( promo, lookup ) then
+			if not reach[promo.Type] and PTPrereqsMet( promo, lookup ) then
 				reach[promo.Type] = true;
 				bChanged = true;
 			end
@@ -267,8 +267,8 @@ end
 -- unit type dropdown
 ----------------------------------------------------------------
 -- short names for this panel (user 2026-12-04: no "Units" everywhere); the game's own names elsewhere stay
-function LekmodPTCombatName( combat )
-	local key = "TXT_KEY_LEKMOD_PT_" .. combat.Type;
+function PTCombatName( combat )
+	local key = "TXT_KEY_PT_" .. combat.Type;
 	if Locale.HasTextKey( key ) then
 		return Locale.ConvertTextKey( key );
 	end
@@ -279,8 +279,8 @@ local function BuildTypePullDown()
 	pd:ClearEntries();
 	local entries = {};
 	for combat in GameInfo.UnitCombatInfos() do
-		if #LekmodPTReachable( combat, {} ) > 0 then
-			table.insert( entries, { ID = combat.ID, Name = LekmodPTCombatName( combat ) } );
+		if #PTReachable( combat, {} ) > 0 then
+			table.insert( entries, { ID = combat.ID, Name = PTCombatName( combat ) } );
 		end
 	end
 	table.sort( entries, function( a, b ) return Locale.Compare( a.Name, b.Name ) == -1; end );
@@ -296,7 +296,7 @@ Controls.TypePullDown:RegisterSelectionCallback( function( v1, v2 )
 	local combat = GameInfo.UnitCombatInfos[v1];
 	if combat ~= nil then
 		g_ViewCombat = combat;
-		LekmodPTRefresh();
+		PTRefresh();
 	end
 end );
 
@@ -307,20 +307,20 @@ end );
 g_RepositionPending = false;
 g_PollUnit = nil;
 g_PollStart = 0;
-function LekmodPTOnUpdate()
+function PTOnUpdate()
 	if g_RepositionPending then
 		g_RepositionPending = false;
-		LekmodPTPosition();
+		PTPosition();
 	end
 	if g_PollUnit ~= nil then
 		local u = Players[Game.GetActivePlayer()]:GetUnitByID( g_PollUnit );
 		if u == nil or not u:IsPromotionReady() or os.clock() - g_PollStart > 3 then
 			g_PollUnit = nil;
-			LekmodPTRefresh();   -- sets g_RepositionPending again: handled next frame
+			PTRefresh();   -- sets g_RepositionPending again: handled next frame
 		end
 	end
 	if g_CityZonesShown then
-		LekmodPTDragUpdate();
+		PTDragUpdate();
 	end
 	if not g_RepositionPending and g_PollUnit == nil and not g_CityZonesShown then
 		ContextPtr:ClearUpdate();
@@ -341,9 +341,9 @@ local function LookUp( path )
 	pcall( function() control = ContextPtr:LookUpControl( path ); end );
 	return control;
 end
-function LekmodPTPosition()
+function PTPosition()
 	local box = LookUp( "/InGame/WorldView/UnitPanel/WorkerActionPanel" );
-	local info = LookUp( "/InGame/WorldView/UnitPanel/LekmodUnitInfoFrame" );
+	local info = LookUp( "/InGame/WorldView/UnitPanel/UnitInfoFrame" );
 	local x, top = 72, 169;   -- small UI values, if the unit panel can't be read (EUI keeps its own layout)
 	if box ~= nil then
 		x = box:GetOffsetX();
@@ -355,10 +355,10 @@ function LekmodPTPosition()
 	end
 	-- our visible bottom = the visible top below it + the gap
 	Controls.Panel:SetOffsetVal( x, top + PANEL_GAP - PANEL_INSET );
-	LekmodPTPlaceCityFrame();
+	PTPlaceCityFrame();
 end
 
-function LekmodPTRefresh()
+function PTRefresh()
 	if not Controls.Builder:IsHidden() then
 		return;   -- the builder keeps its unit type until it closes
 	end
@@ -380,8 +380,8 @@ function LekmodPTRefresh()
 	if g_DismissUnit ~= unitID or g_DismissReady ~= bReady then
 		g_DismissUnit = nil;
 	end
-	local bAutoOpen = bReady and not LekmodPTAutoOn( unitCombat.Type ) and g_DismissUnit == nil;
-	local bShown = (LekmodPTAlwaysShown() or bAutoOpen) and not UI.IsCityScreenUp() and g_ViewCombat ~= nil;
+	local bAutoOpen = bReady and not PTAutoOn( unitCombat.Type ) and g_DismissUnit == nil;
+	local bShown = (PTAlwaysShown() or bAutoOpen) and not UI.IsCityScreenUp() and g_ViewCombat ~= nil;
 	Controls.Panel:SetHide( not bShown );
 	if not bShown then
 		g_CityZonesShown = false;
@@ -390,16 +390,16 @@ function LekmodPTRefresh()
 	end
 
 	local combat = g_ViewCombat;
-	local combatName = LekmodPTCombatName( combat );
+	local combatName = PTCombatName( combat );
 	Controls.TypePullDown:GetButton():SetText( combatName );
 	-- the template buttons work on the selected unit when it is of the shown type and can pick a promotion
 	local bCanApply = bReady and unitCombat.ID == combat.ID;
-	local bAuto = LekmodPTAutoOn( combat.Type );
+	local bAuto = PTAutoOn( combat.Type );
 	Controls.Auto:SetCheck( bAuto );
 	Controls.AutoBox:SetHide( not AnyTemplate( combat.Type ) );
-	Controls.AutoClick:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_AUTO_TT", combatName ) );
+	Controls.AutoClick:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_PT_AUTO_TT", combatName ) );
 	for slot = 1, NUM_SLOTS do
-		local list = LekmodPTLoad( combat.Type, slot );
+		local list = PTLoad( combat.Type, slot );
 		local im = g_IconIM[slot];
 		im:ResetInstances();
 		local apply = Controls["Apply" .. slot];
@@ -410,7 +410,7 @@ function LekmodPTRefresh()
 		if bEmpty then
 			apply:SetDisabled( false );
 			apply:SetAlpha( 1 );
-			apply:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_NEW_TT", combatName ) );
+			apply:SetToolTipString( Locale.ConvertTextKey( "TXT_KEY_PT_NEW_TT", combatName ) );
 		else
 			for _, promo in ipairs( list ) do
 				local inst = im:GetInstance();
@@ -418,9 +418,9 @@ function LekmodPTRefresh()
 			end
 			Controls["Icons" .. slot]:CalculateSize();
 			Controls["Icons" .. slot]:ReprocessAnchoring();
-			local tt = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_APPLY_TT", slot, PromoNames( list ) );
+			local tt = Locale.ConvertTextKey( "TXT_KEY_PT_APPLY_TT", slot, PromoNames( list ) );
 			if not bCanApply then
-				tt = tt .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_NOT_READY", combatName );
+				tt = tt .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_PT_NOT_READY", combatName );
 			end
 			apply:SetToolTipString( tt );
 			apply:SetDisabled( not bCanApply );
@@ -429,53 +429,53 @@ function LekmodPTRefresh()
 	end
 	Controls.PanelStack:CalculateSize();
 	Controls.PanelStack:ReprocessAnchoring();
-	LekmodPTPosition();
-	LekmodPTLayoutCities( bAuto );
+	PTPosition();
+	PTLayoutCities( bAuto );
 	-- the unit panel resizes its action box on the same events: place the panel again on the next frame
 	g_RepositionPending = true;
-	ContextPtr:SetUpdate( LekmodPTOnUpdate );
+	ContextPtr:SetUpdate( PTOnUpdate );
 end
 
 -- Shift+1 / Shift+2: the selected unit's own type, also while the panel is closed or shows another type
 local function ApplyTemplate( slot )
 	local unit = SelectedUnit();
 	local combat = UnitCombat( unit );
-	if combat == nil or #LekmodPTLoad( combat.Type, slot ) == 0 or not unit:IsPromotionReady() then
+	if combat == nil or #PTLoad( combat.Type, slot ) == 0 or not unit:IsPromotionReady() then
 		return false;
 	end
-	if Players[Game.GetActivePlayer()].LekmodGetPromotionTemplate == nil then
+	if Players[Game.GetActivePlayer()].GetPromotionTemplate == nil then
 		return false;
 	end
-	LekmodPTSync();   -- the game must have this PC's version of the template first (sends nothing when it already has)
+	PTSync();   -- the game must have this PC's version of the template first (sends nothing when it already has)
 	Network.SendGiftUnit( unit:GetID(), (slot == 1) and -31 or -32 );
 	-- the promotions arrive with the network message, and no screen event tells this panel when they did: check every
 	-- frame for up to 3 seconds and refresh (the panel closes once the unit has no promotion left to pick)
 	g_PollUnit = unit:GetID();
 	g_PollStart = os.clock();
-	ContextPtr:SetUpdate( LekmodPTOnUpdate );
+	ContextPtr:SetUpdate( PTOnUpdate );
 	return true;
 end
 
 local function OnApply( slot )
 	if g_ViewCombat == nil then return; end
-	if #LekmodPTLoad( g_ViewCombat.Type, slot ) == 0 then
-		LekmodPTOpenBuilder( slot );
+	if #PTLoad( g_ViewCombat.Type, slot ) == 0 then
+		PTOpenBuilder( slot );
 	else
 		ApplyTemplate( slot );
 	end
 end
 local function OnAuto()
 	if g_ViewCombat == nil or not AnyTemplate( g_ViewCombat.Type ) then return; end
-	g_AutoOn[g_ViewCombat.Type] = not LekmodPTAutoOn( g_ViewCombat.Type );
-	LekmodPTSync();
-	LekmodPTRefresh();
+	g_AutoOn[g_ViewCombat.Type] = not PTAutoOn( g_ViewCombat.Type );
+	PTSync();
+	PTRefresh();
 end
 Controls.AutoClick:RegisterCallback( Mouse.eLClick, OnAuto );
 local function OnDelete( slot )
 	if g_ViewCombat == nil then return; end
 	SaveTemplate( g_ViewCombat.Type, slot, {} );
-	LekmodPTSync();
-	LekmodPTRefresh();
+	PTSync();
+	PTRefresh();
 end
 for slot = 1, NUM_SLOTS do
 	local s = slot;
@@ -485,29 +485,29 @@ end
 
 -- the X: switches "Always show" off and closes the automatic panel for this unit
 local function ClosePanel()
-	if LekmodPTAlwaysShown() then
+	if PTAlwaysShown() then
 		SetAlwaysShown( false );
 	end
 	local unit = SelectedUnit();
 	g_DismissUnit = (unit ~= nil) and unit:GetID() or nil;
 	g_DismissReady = (unit ~= nil) and UnitCombat( unit ) ~= nil and unit:IsPromotionReady();
-	LekmodPTRefresh();
+	PTRefresh();
 end
 Controls.CloseButton:RegisterCallback( Mouse.eLClick, ClosePanel );
 
 -- Shift+T and Map Options: "Always show" on/off
 local function ToggleAlwaysShown()
-	local bOn = not LekmodPTAlwaysShown();
+	local bOn = not PTAlwaysShown();
 	SetAlwaysShown( bOn );
 	if not bOn then
 		local unit = SelectedUnit();
 		g_DismissUnit = (unit ~= nil) and unit:GetID() or nil;
 		g_DismissReady = (unit ~= nil) and UnitCombat( unit ) ~= nil and unit:IsPromotionReady();
 	end
-	LekmodPTRefresh();
+	PTRefresh();
 end
-LuaEvents.LekmodPromoTemplatesShownChanged.Add( function() LekmodPTRefresh(); end );
-LuaEvents.LekmodPromoTemplatesToggle.Add( ToggleAlwaysShown );   -- Shift+T (InGame.lua InputHandler)
+LuaEvents.PromoTemplatesShownChanged.Add( function() PTRefresh(); end );
+LuaEvents.PromoTemplatesToggle.Add( ToggleAlwaysShown );   -- Shift+T (InGame.lua InputHandler)
 
 ----------------------------------------------------------------
 -- Auto: the cities on template 1 and 2, in a frame right of the panel (like the city screen's production column).
@@ -537,7 +537,7 @@ local g_FrameBelow = PANEL_SEP_FROM_BOTTOM;   -- the city frame's height below i
 
 -- right of the panel, its line level with the panel's line between template 1 and 2: template 1's rows grow upward,
 -- template 2's downward
-function LekmodPTPlaceCityFrame()
+function PTPlaceCityFrame()
 	Controls.CityFrame:SetOffsetVal( Controls.Panel:GetOffsetX() + Controls.Panel:GetSizeX() + FRAME_GAP,
 		Controls.Panel:GetOffsetY() - (g_FrameBelow - PANEL_SEP_FROM_BOTTOM) );
 end
@@ -553,10 +553,10 @@ local function CityTemplate( pPlayer, cityID )
 	if g_CityPending[CityKey( cityID )] ~= nil then
 		return g_CityPending[CityKey( cityID )];
 	end
-	if pPlayer.LekmodGetCityPromotionTemplate == nil or g_ViewCombat == nil then
+	if pPlayer.GetCityPromotionTemplate == nil or g_ViewCombat == nil then
 		return 1;
 	end
-	return pPlayer:LekmodGetCityPromotionTemplate( cityID, g_ViewCombat.ID );
+	return pPlayer:GetCityPromotionTemplate( cityID, g_ViewCombat.ID );
 end
 
 local function SetCityTemplate( cityID, slot )
@@ -584,7 +584,7 @@ local function SetPlateName( inst, name )
 end
 
 -- is the left button held down on one of the city columns?
-function LekmodPTDragging()
+function PTDragging()
 	for c = 1, CITY_SLIDERS do
 		local slider = Controls["CitySlider" .. c];
 		if not slider:IsHidden() and slider:IsTrackingLeftMouseButton() then
@@ -596,7 +596,7 @@ end
 
 -- the held city moves into this template's area (called from MouseEnter of a plate or an area)
 local function DragInto( zone )
-	if g_DragCity == nil or not LekmodPTDragging() then
+	if g_DragCity == nil or not PTDragging() then
 		return false;
 	end
 	local plate = g_Plates[g_DragCity];
@@ -604,13 +604,13 @@ local function DragInto( zone )
 		return true;
 	end
 	SetCityTemplate( g_DragCity, zone );
-	LekmodPTLayoutCities( true );
+	PTLayoutCities( true );
 	return true;
 end
 
-function LekmodPTLayoutCities( bAuto )
+function PTLayoutCities( bAuto )
 	local pPlayer = Players[Game.GetActivePlayer()];
-	local bShow = bAuto and pPlayer ~= nil and pPlayer.LekmodGetCityPromotionTemplate ~= nil;
+	local bShow = bAuto and pPlayer ~= nil and pPlayer.GetCityPromotionTemplate ~= nil;
 	Controls.CityFrame:SetHide( not bShow );
 	g_CityZonesShown = bShow;
 	g_PlateIM[1]:ResetInstances();
@@ -627,7 +627,7 @@ function LekmodPTLayoutCities( bAuto )
 		if not pCity:IsPuppet() then
 			local id = pCity:GetID();
 			local key = CityKey( id );
-			if g_CityPending[key] ~= nil and g_ViewCombat ~= nil and not Network.HasSentNetTurnComplete() and pPlayer:LekmodGetCityPromotionTemplate( id, g_ViewCombat.ID ) == g_CityPending[key] then
+			if g_CityPending[key] ~= nil and g_ViewCombat ~= nil and not Network.HasSentNetTurnComplete() and pPlayer:GetCityPromotionTemplate( id, g_ViewCombat.ID ) == g_CityPending[key] then
 				g_CityPending[key] = nil;
 			end
 			table.insert( lists[CityTemplate( pPlayer, id )], { city = pCity, turn = pCity:GetGameTurnFounded(), id = id } );
@@ -689,10 +689,10 @@ function LekmodPTLayoutCities( bAuto )
 
 	Controls.CityFrame:SetSizeVal( innerW + 2 * PAD_X, frameH );
 	g_FrameBelow = frameH - sepY;
-	LekmodPTPlaceCityFrame();
+	PTPlaceCityFrame();
 
 	-- the drag trackers: one per column, over both areas
-	local tip = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PT_CITIES_TT" );
+	local tip = Locale.ConvertTextKey( "TXT_KEY_PT_CITIES_TT" );
 	for c = 1, CITY_SLIDERS do
 		local slider = Controls["CitySlider" .. c];
 		slider:SetHide( c > cols );
@@ -703,7 +703,7 @@ function LekmodPTLayoutCities( bAuto )
 			slider:SetToolTipString( tip );
 		end
 	end
-	ContextPtr:SetUpdate( LekmodPTOnUpdate );
+	ContextPtr:SetUpdate( PTOnUpdate );
 end
 
 Controls.Area1:RegisterCallback( Mouse.eMouseEnter, function() DragInto( 1 ); end );
@@ -711,9 +711,9 @@ Controls.Area2:RegisterCallback( Mouse.eMouseEnter, function() DragInto( 2 ); en
 
 -- every frame while the frame shows: the held city looks picked up (as the city screen's queue)
 local g_GrabShown = nil;
-function LekmodPTDragUpdate()
+function PTDragUpdate()
 	local show = nil;
-	if g_DragCity ~= nil and LekmodPTDragging() and g_Plates[g_DragCity] ~= nil then
+	if g_DragCity ~= nil and PTDragging() and g_Plates[g_DragCity] ~= nil then
 		show = g_DragCity;
 	end
 	for id, plate in pairs( g_Plates ) do
@@ -725,7 +725,7 @@ end
 ----------------------------------------------------------------
 -- the builder (always from a fresh unit's point of view)
 ----------------------------------------------------------------
-function LekmodPTBuilderRefresh()
+function PTBuilderRefresh()
 	for i = 1, MAX_PROMOS do
 		local img = Controls["Seq" .. i];
 		local promo = g_BuilderSeq[i];
@@ -748,14 +748,14 @@ function LekmodPTBuilderRefresh()
 	local bFull = (#g_BuilderSeq >= MAX_PROMOS);
 
 	g_PickIM:ResetInstances();
-	local list = LekmodPTReachable( g_ViewCombat, base );
+	local list = PTReachable( g_ViewCombat, base );
 	for i, promo in ipairs( list ) do
 		local inst = g_PickIM:GetInstance();
 		local col = (i - 1) % PICK_COLUMNS;
 		local row = math.floor( (i - 1) / PICK_COLUMNS );
 		inst.Button:SetOffsetVal( col * PICK_SIZE, row * PICK_SIZE );
 		IconHookup( promo.PortraitIndex, 45, promo.IconAtlas, inst.Icon );
-		local bOk = not bFull and not inSeq[promo.ID] and LekmodPTPrereqsMet( promo, have );
+		local bOk = not bFull and not inSeq[promo.ID] and PTPrereqsMet( promo, have );
 		inst.Button:SetDisabled( not bOk );
 		inst.Icon:SetAlpha( bOk and 1 or 0.3 );
 		local tt = Locale.ConvertTextKey( promo.Description );
@@ -767,7 +767,7 @@ function LekmodPTBuilderRefresh()
 		inst.Button:RegisterCallback( Mouse.eLClick, function()
 			if #g_BuilderSeq < MAX_PROMOS then
 				table.insert( g_BuilderSeq, p );
-				LekmodPTBuilderRefresh();
+				PTBuilderRefresh();
 			end
 		end );
 	end
@@ -778,28 +778,28 @@ function LekmodPTBuilderRefresh()
 	Controls.SaveButton:SetDisabled( #g_BuilderSeq == 0 );
 end
 
-function LekmodPTOpenBuilder( slot )
+function PTOpenBuilder( slot )
 	if g_ViewCombat == nil then return; end
 	g_BuilderSlot = slot;
 	g_BuilderSeq = {};
-	Controls.BuilderTitle:LocalizeAndSetText( "TXT_KEY_LEKMOD_PT_BUILDER_TITLE", LekmodPTCombatName( g_ViewCombat ) );
+	Controls.BuilderTitle:LocalizeAndSetText( "TXT_KEY_PT_BUILDER_TITLE", PTCombatName( g_ViewCombat ) );
 	Controls.Builder:SetHide( false );
-	LekmodPTBuilderRefresh();
+	PTBuilderRefresh();
 end
 local function CloseBuilder()
 	Controls.Builder:SetHide( true );
 	g_BuilderSlot = nil;
 	g_BuilderSeq = {};
-	LekmodPTRefresh();
+	PTRefresh();
 end
 Controls.UndoButton:RegisterCallback( Mouse.eLClick, function()
 	table.remove( g_BuilderSeq );
-	LekmodPTBuilderRefresh();
+	PTBuilderRefresh();
 end );
 Controls.SaveButton:RegisterCallback( Mouse.eLClick, function()
 	if g_ViewCombat ~= nil and g_BuilderSlot ~= nil and #g_BuilderSeq > 0 then
 		SaveTemplate( g_ViewCombat.Type, g_BuilderSlot, g_BuilderSeq );
-		LekmodPTSync();
+		PTSync();
 	end
 	CloseBuilder();
 end );
@@ -830,28 +830,28 @@ end );
 BuildTypePullDown();
 -- "Always show" never carries over: every game starts with the panel closed (user, 2026-11-05)
 SetAlwaysShown( false );
-Events.SerialEventUnitInfoDirty.Add( LekmodPTRefresh );
-Events.UnitSelectionChanged.Add( function() LekmodPTRefresh(); end );
-Events.SerialEventEnterCityScreen.Add( LekmodPTRefresh );
-Events.SerialEventCityCreated.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
-Events.SerialEventCityDestroyed.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
-Events.SerialEventCityCaptured.Add( function() if g_CityZonesShown then LekmodPTRefresh(); end end );
-Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and not LekmodPTDragging() then LekmodPTRefresh(); end end );
-Events.SerialEventExitCityScreen.Add( LekmodPTRefresh );
+Events.SerialEventUnitInfoDirty.Add( PTRefresh );
+Events.UnitSelectionChanged.Add( function() PTRefresh(); end );
+Events.SerialEventEnterCityScreen.Add( PTRefresh );
+Events.SerialEventCityCreated.Add( function() if g_CityZonesShown then PTRefresh(); end end );
+Events.SerialEventCityDestroyed.Add( function() if g_CityZonesShown then PTRefresh(); end end );
+Events.SerialEventCityCaptured.Add( function() if g_CityZonesShown then PTRefresh(); end end );
+Events.SerialEventCityInfoDirty.Add( function() if g_CityZonesShown and not PTDragging() then PTRefresh(); end end );
+Events.SerialEventExitCityScreen.Add( PTRefresh );
 Events.ActivePlayerTurnStart.Add( function()
-	LekmodPTSync();
-	LekmodPTRefresh();
+	PTSync();
+	PTRefresh();
 end );
 Events.GameplaySetActivePlayer.Add( function()
 	CloseBuilder();
-	LekmodPTSync();
+	PTSync();
 end );
 Events.LoadScreenClose.Add( function()
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if pPlayer ~= nil and pPlayer.LekmodGetPromotionTemplate ~= nil then
+	if pPlayer ~= nil and pPlayer.GetPromotionTemplate ~= nil then
 		for combat in GameInfo.UnitCombatInfos() do
 			for slot = 1, NUM_SLOTS do
-				local values = { pPlayer:LekmodGetPromotionTemplate( combat.ID, slot - 1 ) };
+				local values = { pPlayer:GetPromotionTemplate( combat.ID, slot - 1 ) };
 				if values[MAX_PROMOS + 1] == 1 then
 					g_AutoOn[combat.Type] = true;
 				end
@@ -859,6 +859,6 @@ Events.LoadScreenClose.Add( function()
 		end
 	end
 	SetAlwaysShown( false );
-	LekmodPTSync();
-	LekmodPTRefresh();
+	PTSync();
+	PTRefresh();
 end );

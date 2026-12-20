@@ -78,11 +78,11 @@ const MissionTypes getMISSION_SURFACE();
 #if defined(LEKMOD_RETRAIN_MISSION)
 const MissionTypes getMISSION_RETRAIN();
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-const MissionTypes getMISSION_LEKMOD_BLESS();
+#ifdef SPREAD_ABILITIES
+const MissionTypes getMISSION_BLESS();
 #endif
-#ifdef LEKMOD_SPECS_2026_10_24
-const MissionTypes getMISSION_LEKMOD_RETIRE();
+#ifdef SPECS_2026_10_24
+const MissionTypes getMISSION_RETIRE();
 #endif
 const unsigned int getNUM_MISSION_TYPES();
 

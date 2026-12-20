@@ -113,7 +113,7 @@ So: **vanilla does not** finish “assign players to regions” **before** your 
 | **Player count** | **Six only** for this path. |
 | **`GAMEOPTION_DISABLE_START_BIAS`** | **Vanilla path only** — no new global solver. |
 | **Legacy code hygiene (Lane A)** | Prefer **commenting out** superseded **vanilla-era** branches over deleting them, so diffs stay reviewable and rollback is easy. |
-| **Interim `LekVirtualSix` / heuristics** | Treated as **pre-spec** exploration; **remove or disable** when the global-`OK` solver is wired — do **not** treat **32× shuffle / inland-salt tiebreak** as the target contract. |
+| **Interim `VirtualSix` / heuristics** | Treated as **pre-spec** exploration; **remove or disable** when the global-`OK` solver is wired — do **not** treat **32× shuffle / inland-salt tiebreak** as the target contract. |
 
 **Cleanup landed (repo):** Default map script sets **`_lek_enable_virtual_six_retries = false`**, **`_lek_disable_virtual_six = true`**, **`_lek_flatten_region_start_tiers = false`**, **`_lek_global_six_solver = false`**. **`EvaluateCandidatePlot`** map-center / salt **`finalScore`** tweaks are **commented out** in `4a`; virtual-six helpers remain for dev re-enable.
 
@@ -160,7 +160,7 @@ The six **`startingPlots[r]`** must be compatible with **`BalanceAndAssign`**’
 
 ### Log / code quick ref (`s1`…`s6`)
 
-Authority: **`4a_HBAssignStartingPlots.lua`** (`LekGlobalSix_OK_RunAll`); logs tag **`s1`…`s6`** = same order. *(Spec table below once said **`d₂ ≤ 15`**; current code constant is often **`16`** — trust **`tuplePhase … s2max=`** and **`s2_secondNearest_leNN`** in the live log.)*
+Authority: **`4a_HBAssignStartingPlots.lua`** (`GlobalSix_OK_RunAll`); logs tag **`s1`…`s6`** = same order. *(Spec table below once said **`d₂ ≤ 15`**; current code constant is often **`16`** — trust **`tuplePhase … s2max=`** and **`s2_secondNearest_leNN`** in the live log.)*
 
 | Tag | One line |
 |-----|----------|
@@ -193,7 +193,7 @@ Authority: **`4a_HBAssignStartingPlots.lua`** (`LekGlobalSix_OK_RunAll`); logs t
 | **B — Scattered guards** | Multiple **`if solver`** checks inside **`FindStart`**, virtual six, drafts, etc. | Can reuse small bits of legacy path. | Easy to **miss a branch**; hard to prove **every** route respects flags and **fallback**. |
 | **C — Map script only** | Hook lives in **`LekmapPangaeaFractal…lua`** (or one map file): set flags / call a thin override so **other** map types never see the solver. | **Isolates** Pangaea experiments. | **Duplicate** if a second map script wants the same solver; core **`4a`** may still need a **callable entry** API. |
 
-**Chosen:** **A** — hook **`ChooseLocations`** + **`LekGlobalSixChooseLocations`** (see **revision log** for `file:line`).
+**Chosen:** **A** — hook **`ChooseLocations`** + **`GlobalSixChooseLocations`** (see **revision log** for `file:line`).
 
 ---
 
@@ -203,8 +203,8 @@ Authority: **`4a_HBAssignStartingPlots.lua`** (`LekGlobalSix_OK_RunAll`); logs t
 
 | Item | Where / what |
 |------|----------------|
-| **Virtual-six retry block** | **`4a_HBAssignStartingPlots.lua`** — **`ChooseLocations`** branch **`iNumCivs == 6`**, `_lek_enable_virtual_six_retries`, snapshot/restore, **`LEK_VIRTUAL_SIX_ATTEMPTS`**, tie-break **`LekVirtualSixInlandOceanUndesirable`**. **Remove** the block (or replace with `assert(not …)` in dev only) so only **global solver** + **one vanilla fallback** path remain. |
-| **Virtual-six helpers** | **`LekVirtualSixInlandOceanUndesirable`**, comments at **`LEK_VIRTUAL_SIX_ATTEMPTS`**. Drop if unused after block removal; keep **`LekRunOneStartPlacementPass`** if vanilla fallback still calls it. |
+| **Virtual-six retry block** | **`4a_HBAssignStartingPlots.lua`** — **`ChooseLocations`** branch **`iNumCivs == 6`**, `_lek_enable_virtual_six_retries`, snapshot/restore, **`VIRTUAL_SIX_ATTEMPTS`**, tie-break **`VirtualSixInlandOceanUndesirable`**. **Remove** the block (or replace with `assert(not …)` in dev only) so only **global solver** + **one vanilla fallback** path remain. |
+| **Virtual-six helpers** | **`VirtualSixInlandOceanUndesirable`**, comments at **`VIRTUAL_SIX_ATTEMPTS`**. Drop if unused after block removal; keep **`RunOneStartPlacementPass`** if vanilla fallback still calls it. |
 | **Flags** | **`_lek_enable_virtual_six_retries`**, **`_lek_disable_virtual_six`**: delete from **`LekmapPangaeaFractalv5.3.lua`** (and **`Create` / self** if mirrored) once branches are gone. |
 | **Commented `EvaluateCandidatePlot` steering** | Map-center / salt **`finalScore`** blocks (~`L3134`, ~`L3413`): delete **if** you no longer want Lane A **history** in-file; otherwise leave commented until tuning is fully in **`OK()`** only. |
 | **Spec / map script comments** | Remove stale “until solver lands” lines after cleanup; set **`_lek_global_six_solver = true`** by default when ready. |
@@ -231,5 +231,5 @@ Authority: **`4a_HBAssignStartingPlots.lua`** (`LekGlobalSix_OK_RunAll`); logs t
 | 2026-03-30 | **v0.8:** **FAQ table** — **civ/player bias** only in **`BalanceAndAssign`**; step 1 = **`regionTypes[r]`** only. |
 | 2026-03-30 | **v0.9:** **Plain language cheat sheet** after intro; light plain phrasing in strategy/scope. |
 | 2026-03-31 | **v0.10:** **Pinned** — OK §5 feasibility via **shared** B&A predicate/matching core; **no** duplicate full B&A implementation (**§ Pinned — OK §5 feasibility**). |
-| 2026-03-31 | **v0.11:** **Hook A** — **`LekGlobalSixChooseLocations`** stub **`4a_HBAssignStartingPlots.lua` ~4541** (`return false`); **`ChooseLocations`** hook **`self._lek_global_six_solver`** + **`GAMEOPTION_DISABLE_START_BIAS`** **~4571–4575**; **`findStarts`** **`LekGlobalSixChooseLocations`** **~146**. **§ Post-wiring cleanup** for ejecting virtual-six / flags after solver replaces patches. |
-| 2026-03-31 | **Implementation note:** **`LekGlobalSix_OK_LogDiagnostics`** — legacy six-tuple vs **`OK` §1–§3** in log **`### LekGlobalSix_OK diag`** when **`_lek_global_six_solver=true`**; **`AssignStartingPlots.*(self)`** dispatch (methods not on **`findStarts`** except **`LogDiagnostics`**). §4–§6 + full **`OK()`** search still to do. |
+| 2026-03-31 | **v0.11:** **Hook A** — **`GlobalSixChooseLocations`** stub **`4a_HBAssignStartingPlots.lua` ~4541** (`return false`); **`ChooseLocations`** hook **`self._lek_global_six_solver`** + **`GAMEOPTION_DISABLE_START_BIAS`** **~4571–4575**; **`findStarts`** **`GlobalSixChooseLocations`** **~146**. **§ Post-wiring cleanup** for ejecting virtual-six / flags after solver replaces patches. |
+| 2026-03-31 | **Implementation note:** **`GlobalSix_OK_LogDiagnostics`** — legacy six-tuple vs **`OK` §1–§3** in log **`### GlobalSix_OK diag`** when **`_lek_global_six_solver=true`**; **`AssignStartingPlots.*(self)`** dispatch (methods not on **`findStarts`** except **`LogDiagnostics`**). §4–§6 + full **`OK()`** search still to do. |

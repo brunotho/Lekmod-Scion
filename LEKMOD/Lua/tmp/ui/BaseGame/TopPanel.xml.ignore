@@ -23,20 +23,20 @@
 
     <!-- LEKMOD (2026-11-27): one click opens Research Info, the Unit List or the Great Person List (top-left panels).
          The icon is an Image inside the Button: a Button's own Texture is read as a sprite sheet and showed an empty
-         frame on mouse-over. Lek Options can hide them (LEK_TopBarPanelButtons). -->
-    <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="LekmodTopTechButton" ToolTip="TXT_KEY_IC_RESEARCH">
+         frame on mouse-over. Lek Options can hide them (TopBarPanelButtons). -->
+    <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="TopTechButton" ToolTip="TXT_KEY_IC_RESEARCH">
       <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarTech24.dds" />
       <ShowOnMouseOver>
         <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarTechHL24.dds" />
       </ShowOnMouseOver>
     </Button>
-    <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="LekmodTopUnitsButton" ToolTip="TXT_KEY_IC_UNIT">
+    <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="TopUnitsButton" ToolTip="TXT_KEY_IC_UNIT">
       <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarUnits24.dds" />
       <ShowOnMouseOver>
         <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarUnitsHL24.dds" />
       </ShowOnMouseOver>
     </Button>
-    <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="LekmodTopGPButton" ToolTip="TXT_KEY_IC_GP">
+    <Button Anchor="C,T" Offset="0,-3" Size="24,24" ID="TopGPButton" ToolTip="TXT_KEY_IC_GP">
       <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarGP24.dds" />
       <ShowOnMouseOver>
         <Image Anchor="C,C" Size="24,24" Texture="LekmodTopBarGPHL24.dds" />
@@ -54,9 +54,9 @@
     <TextButton Anchor="C,C"  String="TXT_KEY_MENU_CAPS"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="MenuButton" ToolTip="TXT_KEY_MENU_TOOLTIP" />
     <Image Anchor="C,C" TextureOffset="5,0" Texture="assets\UI\Art\WorldView\Divider.dds" Size="5.16"  />
     <!-- LEKMOD (2026-11-28): Options straight from the top bar (also still in the menu) -->
-    <TextButton Anchor="C,C"  String="TXT_KEY_LEKMOD_TOPPANEL_OPTIONS"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="LekmodOptionsButton" ToolTip="TXT_KEY_LEKMOD_TOPPANEL_OPTIONS_TT" />
+    <TextButton Anchor="C,C"  String="TXT_KEY_TOPPANEL_OPTIONS"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="LekmodOptionsButton" ToolTip="TXT_KEY_TOPPANEL_OPTIONS_TT" />
     <Image Anchor="C,C" TextureOffset="5,0" Texture="assets\UI\Art\WorldView\Divider.dds" Size="5.16"  />
-    <TextButton Anchor="C,C"  String="{TXT_KEY_LEKMOD_TOPPANEL_CIVILOPEDIA:upper}"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="CivilopediaButton" ToolTip="TXT_KEY_CIVILOPEDIA_TOOLTIP" />
+    <TextButton Anchor="C,C"  String="{TXT_KEY_TOPPANEL_CIVILOPEDIA:upper}"   Font="TwCenMT20" NormalState="Beige_Black"  MouseOver="White_Black" ButtonDown="Beige_Black_Alpha" ID="CivilopediaButton" ToolTip="TXT_KEY_CIVILOPEDIA_TOOLTIP" />
     <Image Anchor="C,C" TextureOffset="5,0" Texture="assets\UI\Art\WorldView\Divider.dds" Size="5.16"  />
 		<Label Anchor="C,C" String="Date: 2100 AD"  ID="CurrentDate"/>
 		<Label Anchor="C,C" String="Turn: 1"  ID="CurrentTurn"/>

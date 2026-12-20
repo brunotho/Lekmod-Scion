@@ -103,12 +103,12 @@ Controls.CloseButton:RegisterCallback( Mouse.eLClick, OnClose );
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
 -- LEKMOD: Portugal (Descobrimentos): the one-time bonus for the first route to this civilization / City-State, or a marker if it was used
-function LekmodFirstRouteBonusText(pPlayer, iTarget)
-	if pPlayer.LekmodHasFirstTradeRouteBonus == nil or iTarget == pPlayer:GetID() or not pPlayer:LekmodHasFirstTradeRouteBonus() then
+function FirstRouteBonusText(pPlayer, iTarget)
+	if pPlayer.HasFirstTradeRouteBonus == nil or iTarget == pPlayer:GetID() or not pPlayer:HasFirstTradeRouteBonus() then
 		return nil;
 	end
 	if pPlayer:LekmodIsTradePartnerUsed(iTarget) then
-		return Locale.ConvertTextKey("TXT_KEY_LEKMOD_FIRST_ROUTE_USED");
+		return Locale.ConvertTextKey("TXT_KEY_FIRST_ROUTE_USED");
 	end
 	local era = GameInfo.Eras[pPlayer:GetCurrentEra()];
 	local leader = GameInfo.Leaders[pPlayer:GetLeaderType()];
@@ -117,9 +117,9 @@ function LekmodFirstRouteBonusText(pPlayer, iTarget)
 	end
 	local parts = {};
 	for leaderTrait in GameInfo.Leader_Traits{LeaderType = leader.Type} do
-		for row in GameInfo.Trait_LekmodFirstTradeRouteBonuses{TraitType = leaderTrait.TraitType, EraType = era.Type} do
+		for row in GameInfo.Trait_FirstTradeRouteBonuses{TraitType = leaderTrait.TraitType, EraType = era.Type} do
 			if row.GreatWorks > 0 then
-				table.insert(parts, Locale.ConvertTextKey("TXT_KEY_LEKMOD_FIRST_ROUTE_GREAT_WORKS", row.GreatWorks));
+				table.insert(parts, Locale.ConvertTextKey("TXT_KEY_FIRST_ROUTE_GREAT_WORKS", row.GreatWorks));
 			end
 			local yieldInfo = row.YieldType and GameInfo.Yields[row.YieldType];
 			if yieldInfo ~= nil and row.Yield ~= 0 then
@@ -131,7 +131,7 @@ function LekmodFirstRouteBonusText(pPlayer, iTarget)
 		return nil;
 	end
 	-- one bonus per line: the row is narrow
-	return Locale.ConvertTextKey("TXT_KEY_LEKMOD_FIRST_ROUTE_AVAILABLE", "[NEWLINE]  " .. table.concat(parts, "[NEWLINE]  "));
+	return Locale.ConvertTextKey("TXT_KEY_FIRST_ROUTE_AVAILABLE", "[NEWLINE]  " .. table.concat(parts, "[NEWLINE]  "));
 end
 
 function RefreshData()
@@ -238,7 +238,7 @@ function RefreshData()
 		end
 		
 		tradeRoute.Bonuses = strOutput;
-		local strFirstRoute = LekmodFirstRouteBonusText(pPlayer, iTargetOwner);
+		local strFirstRoute = FirstRouteBonusText(pPlayer, iTargetOwner);
 		if strFirstRoute ~= nil then
 			tradeRoute.Bonuses = tradeRoute.Bonuses .. "[NEWLINE]" .. strFirstRoute;
 		end
@@ -256,9 +256,9 @@ function RefreshData()
 	end
 
 	-- LEKMOD: cities that would be in range with a range building this city doesn't have yet (greyed, not selectable)
-	if pPlayer.LekmodGetTradeRangePreview then
+	if pPlayer.GetTradeRangePreview then
 		local previewByPlot = {};
-		for _, v in ipairs(pPlayer:LekmodGetTradeRangePreview(pUnit)) do
+		for _, v in ipairs(pPlayer:GetTradeRangePreview(pUnit)) do
 			local key = v.X .. ":" .. v.Y;
 			local buildingInfo = GameInfo.Buildings[v.BuildingType];
 			local entry = previewByPlot[key];
@@ -291,8 +291,8 @@ function RefreshData()
 			end
 		end
 		for _, entry in pairs(previewByPlot) do
-			local text = Locale.ConvertTextKey("TXT_KEY_LEKMOD_TRADE_ROUTE_IN_RANGE_WITH", table.concat(entry.BuildingNames, ", "));
-			entry.Bonuses = "[COLOR_LEKMOD_INACTIVE]" .. text .. "[ENDCOLOR]";
+			local text = Locale.ConvertTextKey("TXT_KEY_TRADE_ROUTE_IN_RANGE_WITH", table.concat(entry.BuildingNames, ", "));
+			entry.Bonuses = "[COLOR_INACTIVE]" .. text .. "[ENDCOLOR]";
 			entry.ToolTip = text;
 		end
 	end
@@ -398,7 +398,7 @@ function DisplayData()
 		local itemInstance = g_ItemManagers[tradeRoute.Category]:GetInstance();
 		
 		if tradeRoute.Preview then
-			itemInstance.CityName:SetText("[COLOR_LEKMOD_INACTIVE]" .. tradeRoute.CityName .. "[ENDCOLOR]");
+			itemInstance.CityName:SetText("[COLOR_INACTIVE]" .. tradeRoute.CityName .. "[ENDCOLOR]");
 		else
 			itemInstance.CityName:SetText(tradeRoute.CityName);
 		end

@@ -471,8 +471,8 @@ public:
 	bool IsAllowsWalkWater() const;
 
 	bool IsAllowsSailLand() const;
-#ifdef LEKMOD_CANAL_RULES
-	bool IsLekmodCanalTile() const;
+#ifdef CANAL_RULES
+	bool IsCanalTile() const;
 #endif
 
 #if defined(LEKMOD_WATER_WALK_IMPROVEMENT_RULES)
@@ -521,7 +521,7 @@ public:
 	void setNumResource(int iNum);
 	void changeNumResource(int iChange);
 	int getNumResourceForPlayer(PlayerTypes ePlayer) const;
-#ifdef LEKMOD_IMPROVEMENT_STRATEGIC_EXTRACTION
+#ifdef IMPROVEMENT_STRATEGIC_EXTRACTION
 	// eImprovement: the improvement that connects the resource (setImprovementType removes the old one's resources after the swap)
 	int getNumResourceForPlayer(PlayerTypes ePlayer, ImprovementTypes eImprovement) const;
 #endif
@@ -622,16 +622,16 @@ public:
 	int calculateImprovementAdjacentYieldChange(YieldTypes eYield, ImprovementTypes eImprovement, PlayerTypes ePlayer, int iYield) const;
 #endif
 	int calculateYield(YieldTypes eIndex, bool bDisplay = false);
-#ifdef LEKMOD_BUILDING_ADJACENT_CITY_YIELDS
-	int GetLekmodAdjacentCityBuildingYield(YieldTypes eYield, PlayerTypes ePlayer, ImprovementTypes eImprovement) const;
-	void LekmodRefreshAdjacentCities();
+#ifdef BUILDING_ADJACENT_CITY_YIELDS
+	int GetAdjacentCityBuildingYield(YieldTypes eYield, PlayerTypes ePlayer, ImprovementTypes eImprovement) const;
+	void RefreshAdjacentCities();
 #endif
 	bool hasYield() const;
 	void updateYield();
 
 	int getYieldWithBuild(BuildTypes eBuild, YieldTypes eYield, bool bWithUpgrade, PlayerTypes ePlayer) const;
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
-	int GetLekmodAdjacentFeatureYield(YieldTypes eYield, ImprovementTypes eImprovement, FeatureTypes eFeature) const;
+#ifdef NATURAL_WONDER_EFFECTS
+	int GetAdjacentFeatureYield(YieldTypes eYield, ImprovementTypes eImprovement, FeatureTypes eFeature) const;
 #endif
 
 	int countNumAirUnits(TeamTypes eTeam) const;

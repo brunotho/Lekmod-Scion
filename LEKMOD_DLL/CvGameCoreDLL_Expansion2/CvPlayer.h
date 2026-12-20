@@ -244,120 +244,120 @@ public:
 	bool canReceiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit) const;
 	void receiveGoody(CvPlot* pPlot, GoodyTypes eGoody, CvUnit* pUnit);
 	void doGoody(CvPlot* pPlot, CvUnit* pUnit);
-#if defined(LEKMOD_BARBARIAN_KILL_YIELDS_END_TURN)
-	bool LekmodNoBarbarianKillYields() const;
-#ifdef LEKMOD_POLICY_REWORK
-	int GetLekmodBuildingClassPurchaseMod(BuildingClassTypes eClass) const;
-	int GetLekmodImprovementExtractionMod(ImprovementTypes eImprovement) const;
-	void LekmodApplyPolicyExtraction(PolicyTypes ePolicy);
-	int GetLekmodEarlierIdeologyCount() const;
+#if defined(BARBARIAN_KILL_YIELDS_END_TURN)
+	bool NoBarbarianKillYields() const;
+#ifdef POLICY_REWORK
+	int GetBuildingClassPurchaseMod(BuildingClassTypes eClass) const;
+	int GetImprovementExtractionMod(ImprovementTypes eImprovement) const;
+	void ApplyPolicyExtraction(PolicyTypes ePolicy);
+	int GetEarlierIdeologyCount() const;
 	int GetLekmodTempScienceModifier() const;
-	int GetLekmodIdeologyTurn() const { return m_iLekmodIdeologyTurn; }
-	int GetLekmodAllyCSVisionRange() const;
-	bool LekmodHasPolicyBuildingTerrainYields() const;
-	void LekmodDoPolicyNewCityEffects(CvCity* pCity);
+	int GetIdeologyTurn() const { return m_iIdeologyTurn; }
+	int GetAllyCSVisionRange() const;
+	bool HasPolicyBuildingTerrainYields() const;
+	void DoPolicyNewCityEffects(CvCity* pCity);
 	int GetLekmodResistanceTimeModifier() const;
-	int GetLekmodPolicyGreatWorkYieldModifier() const;
-	void LekmodRebuildPolicyCache() const;
-	void LekmodSetPolicyCacheDirty();
-	int GetLekmodResourceRequirementChange(bool bUnit, int iClass, ResourceTypes eResource) const;
-	int GetLekmodUnitResourceRequirement(UnitTypes eUnit, ResourceTypes eResource) const;
-	int GetLekmodBuildingResourceRequirement(BuildingTypes eBuilding, ResourceTypes eResource) const;
-	int GetLekmodResourceRequirementRefund(ResourceTypes eResource) const;
-	int GetLekmodImprovementYieldModifier(ImprovementTypes eImprovement) const;
-	int GetLekmodTourismModFromAlliedCS() const;
+	int GetPolicyGreatWorkYieldModifier() const;
+	void RebuildPolicyCache() const;
+	void SetPolicyCacheDirty();
+	int GetResourceRequirementChange(bool bUnit, int iClass, ResourceTypes eResource) const;
+	int GetUnitResourceRequirement(UnitTypes eUnit, ResourceTypes eResource) const;
+	int GetBuildingResourceRequirement(BuildingTypes eBuilding, ResourceTypes eResource) const;
+	int GetResourceRequirementRefund(ResourceTypes eResource) const;
+	int GetImprovementYieldModifier(ImprovementTypes eImprovement) const;
+	int GetTourismModFromAlliedCS() const;
 	int GetLekmodGreatScientistDecayModifier() const;
-	bool IsLekmodNoExternalTrade() const;
-	int GetLekmodPolicyGreatWorkHappiness() const;
+	bool IsNoExternalTrade() const;
+	int GetPolicyGreatWorkHappiness() const;
 	int GetLekmodTourismPerCapturedWonder() const;
 	int GetLekmodCaptureGoldModifier() const;
 	int GetLekmodSpoilsOfWarModifier() const;
 	int GetLekmodResourceQuantityModifier(ResourceTypes eResource) const;
-	int GetLekmodUnitDeathCulturePercent() const;
-	int GetLekmodMusicianBlastModifier() const;
-	int GetLekmodAlliedCSVotes() const;
-	const std::vector<int>& GetLekmodFreeBuildingRows() const;
-	int GetLekmodPolicyImprovementYield(const CvPlot* pPlot, ImprovementTypes eImprovement, YieldTypes eYield) const;
-	void LekmodDoPolicyWaterUnits(PolicyTypes ePolicy);
-#ifdef LEKMOD_SPECS_2026_10_29
-	void LekmodGrantPolicyBuildings(CvCity* pCity, bool bConquest);
-	void LekmodDoPolicyExplorationReveal(PolicyTypes ePolicy);
+	int GetUnitDeathCulturePercent() const;
+	int GetMusicianBlastModifier() const;
+	int GetAlliedCSVotes() const;
+	const std::vector<int>& GetFreeBuildingRows() const;
+	int GetPolicyImprovementYield(const CvPlot* pPlot, ImprovementTypes eImprovement, YieldTypes eYield) const;
+	void DoPolicyWaterUnits(PolicyTypes ePolicy);
+#ifdef SPECS_2026_10_29
+	void GrantPolicyBuildings(CvCity* pCity, bool bConquest);
+	void DoPolicyExplorationReveal(PolicyTypes ePolicy);
 #endif
 	int GetLekmodBuildingClassHappinessUntilIdeology(BuildingClassTypes eClass) const;
-	int GetLekmodAllyUUPurchaseMod() const;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	int GetLekmodEarlyMilitaryPurchaseDiscount(UnitTypes eUnit) const;
-	void LekmodApplyFounderStartMoves(CvUnit* pUnit);
-	bool IsLekmodForeignFaithConquestHalf(const CvCity* pCity) const;
+	int GetAllyUUPurchaseMod() const;
+#ifdef CIV_TRAIT_FLAGS
+	int GetEarlyMilitaryPurchaseDiscount(UnitTypes eUnit) const;
+	void ApplyFounderStartMoves(CvUnit* pUnit);
+	bool IsForeignFaithConquestHalf(const CvCity* pCity) const;
 #endif
-	bool LekmodIsAllyMilitaristicUU(UnitTypes eUnit) const;
-#ifdef LEKMOD_POST_CHANGES
-	bool LekmodHasCapturedMilitaristicUU(UnitTypes eUnit, const CvCity* pOnlyCity = NULL) const;
-#ifdef LEKMOD_SPECS_2026_11_18
-	bool LekmodCanTrainReplacedUnit(UnitTypes eUnit) const;
+	bool IsAllyMilitaristicUU(UnitTypes eUnit) const;
+#ifdef POST_CHANGES
+	bool HasCapturedMilitaristicUU(UnitTypes eUnit, const CvCity* pOnlyCity = NULL) const;
+#ifdef SPECS_2026_11_18
+	bool CanTrainReplacedUnit(UnitTypes eUnit) const;
 #endif
-	bool LekmodKeepsFeatureOnBuild(FeatureTypes eFeature) const;
+	bool KeepsFeatureOnBuild(FeatureTypes eFeature) const;
 #endif
-	bool LekmodCanGoldPurchaseGreatPerson(UnitTypes eUnit) const;
-	int GetLekmodGreatPersonGoldCost() const;
-	int GetLekmodExternalTradeRangeModifier() const;
-	int GetLekmodPolicyFreeBuildingMaintenance() const;
-	void ChangeLekmodGoldGreatPeoplePurchased(int iChange);
-	bool IsLekmodCivFlag(int iFlag) const { return (m_iLekmodCivFlags & iFlag) != 0; }
-	void SetLekmodCivFlag(int iFlag) { m_iLekmodCivFlags |= iFlag; }
-	int GetLekmodFirstPledgeMinor() const { return m_iLekmodFirstPledgeMinor; }
-	void SetLekmodFirstPledgeMinor(int iMinor) { m_iLekmodFirstPledgeMinor = iMinor; }
-	bool IsLekmodCoupGoldUsed(PlayerTypes eMinor) const { const int i = (int)eMinor - MAX_MAJOR_CIVS; if (i < 0 || i >= 64) return true; return ((i < 32 ? m_iLekmodCoupGoldUsed0 : m_iLekmodCoupGoldUsed1) & (1 << (i % 32))) != 0; }
-	bool IsLekmodDoFBetrayer(PlayerTypes ePlayer) const { return ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS && (m_iLekmodDoFBetrayers & (1 << (int)ePlayer)) != 0; }
-	void SetLekmodDoFBetrayer(PlayerTypes ePlayer) { if (ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS) m_iLekmodDoFBetrayers |= (1 << (int)ePlayer); }
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-	int LekmodGetPromotionTemplateEntry(int iCombat, int iSlot, int iField) const;
-	void LekmodSetPromotionTemplateEntry(int iCombat, int iSlot, int iField, int iValue);
-	bool LekmodApplyPromotionTemplate(CvUnit* pUnit, int iSlot);
-	void LekmodApplyAutoPromotionTemplate(CvUnit* pUnit, const CvCity* pCity = NULL);
-	int LekmodGetCityPromotionTemplate(int iCityID, int iCombat) const;
+	bool CanGoldPurchaseGreatPerson(UnitTypes eUnit) const;
+	int GetGreatPersonGoldCost() const;
+	int GetExternalTradeRangeModifier() const;
+	int GetPolicyFreeBuildingMaintenance() const;
+	void ChangeGoldGreatPeoplePurchased(int iChange);
+	bool IsCivFlag(int iFlag) const { return (m_iCivFlags & iFlag) != 0; }
+	void SetCivFlag(int iFlag) { m_iCivFlags |= iFlag; }
+	int GetFirstPledgeMinor() const { return m_iFirstPledgeMinor; }
+	void SetFirstPledgeMinor(int iMinor) { m_iFirstPledgeMinor = iMinor; }
+	bool IsCoupGoldUsed(PlayerTypes eMinor) const { const int i = (int)eMinor - MAX_MAJOR_CIVS; if (i < 0 || i >= 64) return true; return ((i < 32 ? m_iCoupGoldUsed0 : m_iCoupGoldUsed1) & (1 << (i % 32))) != 0; }
+	bool IsDoFBetrayer(PlayerTypes ePlayer) const { return ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS && (m_iDoFBetrayers & (1 << (int)ePlayer)) != 0; }
+	void SetDoFBetrayer(PlayerTypes ePlayer) { if (ePlayer >= 0 && ePlayer < MAX_MAJOR_CIVS) m_iDoFBetrayers |= (1 << (int)ePlayer); }
+#ifdef PROMOTION_TEMPLATES
+	int GetPromotionTemplateEntry(int iCombat, int iSlot, int iField) const;
+	void SetPromotionTemplateEntry(int iCombat, int iSlot, int iField, int iValue);
+	bool ApplyPromotionTemplate(CvUnit* pUnit, int iSlot);
+	void ApplyAutoPromotionTemplate(CvUnit* pUnit, const CvCity* pCity = NULL);
+	int GetCityPromotionTemplate(int iCityID, int iCombat) const;
 	void LekmodSetCityPromotionTemplate(int iCityID, int iCombat, int iSlot);
 #endif
 #ifdef LEKMOD_PORTUGAL
-	bool IsLekmodTradePartnerUsed(PlayerTypes ePlayer) const { const int i = (int)ePlayer; if (i < 0 || i >= 64) return true; return ((i < 32 ? m_iLekmodTradePartnerUsed0 : m_iLekmodTradePartnerUsed1) & (1 << (i % 32))) != 0; }
-	void SetLekmodTradePartnerUsed(PlayerTypes ePlayer) { const int i = (int)ePlayer; if (i < 0 || i >= 64) return; if (i < 32) m_iLekmodTradePartnerUsed0 |= (1 << i); else m_iLekmodTradePartnerUsed1 |= (1 << (i - 32)); }
-	void LekmodDoFirstTradeRouteBonus(PlayerTypes eDestPlayer, CvCity* pOriginCity);
-	int GetLekmodCapitalBuildingYield(YieldTypes eYield);
+	bool IsLekmodTradePartnerUsed(PlayerTypes ePlayer) const { const int i = (int)ePlayer; if (i < 0 || i >= 64) return true; return ((i < 32 ? m_iTradePartnerUsed0 : m_iTradePartnerUsed1) & (1 << (i % 32))) != 0; }
+	void SetTradePartnerUsed(PlayerTypes ePlayer) { const int i = (int)ePlayer; if (i < 0 || i >= 64) return; if (i < 32) m_iTradePartnerUsed0 |= (1 << i); else m_iTradePartnerUsed1 |= (1 << (i - 32)); }
+	void DoFirstTradeRouteBonus(PlayerTypes eDestPlayer, CvCity* pOriginCity);
+	int GetCapitalBuildingYield(YieldTypes eYield);
 #endif
-	void SetLekmodCoupGoldUsed(PlayerTypes eMinor) { const int i = (int)eMinor - MAX_MAJOR_CIVS; if (i < 0 || i >= 64) return; if (i < 32) m_iLekmodCoupGoldUsed0 |= (1 << i); else m_iLekmodCoupGoldUsed1 |= (1 << (i - 32)); }
-	void SetLekmodIdeologyTurn(int iTurn) { m_iLekmodIdeologyTurn = iTurn; }
+	void SetCoupGoldUsed(PlayerTypes eMinor) { const int i = (int)eMinor - MAX_MAJOR_CIVS; if (i < 0 || i >= 64) return; if (i < 32) m_iCoupGoldUsed0 |= (1 << i); else m_iCoupGoldUsed1 |= (1 << (i - 32)); }
+	void SetIdeologyTurn(int iTurn) { m_iIdeologyTurn = iTurn; }
 #endif
 #endif
-#if defined(LEKMOD_RUIN_CHOICE)
-	int LekmodGoodyRand(int iRange, const char* szLog);
-	int LekmodGetRuinTradeAmount(int iKind, bool bGain, int iRoll, int iGainForPay = -1) const;
-	bool LekmodCanPayRuinTrade(int iPay, int iAmount) const;
-	bool LekmodCanGainRuinTrade(int iGain, CvPlot* pPlot, CvUnit* pUnit) const;
-	void LekmodGetUnseenCityStates(CvPlot* pPlot, std::vector<PlayerTypes>& aeCityStates) const;
-	void LekmodGetRuinTradePairs(CvPlot* pPlot, CvUnit* pUnit, int iRoll, std::vector<int>& aiPairs) const;
-	TechTypes LekmodGetRuinAncientTech(int iRoll) const;
-	void LekmodRevealNearestCityStates(CvPlot* pPlot, int iNum);
-	CvString LekmodGetRuinTradeText(int iPay, int iGain, int iRoll) const;
-	CvString LekmodGetRuinOfferText(GoodyTypes eGoody, int iRoll, int iPay, int iGain, CvUnit* pUnit) const;
-#ifdef LEKMOD_SPECS_2026_10_24
-	UnitTypes LekmodGetRuinUpgradeUnit(const CvUnit* pUnit, int iRoll) const;
+#if defined(RUIN_CHOICE)
+	int GoodyRand(int iRange, const char* szLog);
+	int GetRuinTradeAmount(int iKind, bool bGain, int iRoll, int iGainForPay = -1) const;
+	bool CanPayRuinTrade(int iPay, int iAmount) const;
+	bool CanGainRuinTrade(int iGain, CvPlot* pPlot, CvUnit* pUnit) const;
+	void GetUnseenCityStates(CvPlot* pPlot, std::vector<PlayerTypes>& aeCityStates) const;
+	void GetRuinTradePairs(CvPlot* pPlot, CvUnit* pUnit, int iRoll, std::vector<int>& aiPairs) const;
+	TechTypes GetRuinAncientTech(int iRoll) const;
+	void RevealNearestCityStates(CvPlot* pPlot, int iNum);
+	CvString GetRuinTradeText(int iPay, int iGain, int iRoll) const;
+	CvString GetRuinOfferText(GoodyTypes eGoody, int iRoll, int iPay, int iGain, CvUnit* pUnit) const;
+#ifdef SPECS_2026_10_24
+	UnitTypes GetRuinUpgradeUnit(const CvUnit* pUnit, int iRoll) const;
 #endif
-	int LekmodFindPendingRuin(int iPlotIndex) const;
-	int LekmodGetNumPendingRuinOffers(int iPlotIndex) const;
-	GoodyTypes LekmodGetPendingRuinOffer(int iPlotIndex, int iOffer, CvString& strText) const;
-	void LekmodApplyRuinRecord(int iRecord, int iChosen);
-	void LekmodCreateRuinOffers(CvPlot* pPlot, CvUnit* pUnit, const std::vector<GoodyTypes>& avValidGoodies);
-	void LekmodChooseRuinOffer(int iPlotIndex, GoodyTypes eGoody);
-	void LekmodResolvePendingRuins();
+	int FindPendingRuin(int iPlotIndex) const;
+	int GetNumPendingRuinOffers(int iPlotIndex) const;
+	GoodyTypes GetPendingRuinOffer(int iPlotIndex, int iOffer, CvString& strText) const;
+	void ApplyRuinRecord(int iRecord, int iChosen);
+	void CreateRuinOffers(CvPlot* pPlot, CvUnit* pUnit, const std::vector<GoodyTypes>& avValidGoodies);
+	void ChooseRuinOffer(int iPlotIndex, GoodyTypes eGoody);
+	void ResolvePendingRuins();
 #endif
-#ifdef LEKMOD_MINOR_TRAIT_BUILDINGS
-	void LekmodDoMinorTraitBuildings();
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	void LekmodDoSpecialCityStateBuildings();
-	int LekmodSpecialCSGreatPersonRate(bool bArts) const;
-	int LekmodSpecialCSAllyBuildingCount(BuildingTypes eBuilding) const;
-	int LekmodSpecialCSAllySpaceProductionModifier() const;
-	int LekmodRegionalLuxuryHappinessChange(ResourceTypes eResource) const;
+#ifdef MINOR_TRAIT_BUILDINGS
+	void DoMinorTraitBuildings();
+#ifdef SPECIAL_CITY_STATES
+	void DoSpecialCityStateBuildings();
+	int SpecialCSGreatPersonRate(bool bArts) const;
+	int SpecialCSAllyBuildingCount(BuildingTypes eBuilding) const;
+	int SpecialCSAllySpaceProductionModifier() const;
+	int RegionalLuxuryHappinessChange(ResourceTypes eResource) const;
 #endif
 #endif
 
@@ -401,11 +401,11 @@ public:
 	int GetBuildingClassYieldChange(BuildingClassTypes eBuildingClass, YieldTypes eYieldType);
 
 	bool canBuild(const CvPlot* pPlot, BuildTypes eBuild, bool bTestEra = false, bool bTestVisible = false, bool bTestGold = true, bool bTestPlotOwner = true) const;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	bool LekmodHasEarlyBuildTech(BuildTypes eBuild) const;
+#ifdef CIV_TRAIT_FLAGS
+	bool HasEarlyBuildTech(BuildTypes eBuild) const;
 #endif
-#ifdef LEKMOD_IMPROVEMENT_NO_FEATURE
-	bool IsLekmodImprovementReplaced(ImprovementTypes eImprovement) const;
+#ifdef IMPROVEMENT_NO_FEATURE
+	bool IsImprovementReplaced(ImprovementTypes eImprovement) const;
 #endif
 #ifdef LEKMOD_NEW_ANCIENT_RUIN_REWARDS
 	bool canBuildNoTech(const CvPlot* pPlot, BuildTypes eBuild, bool bTestVisible = false, bool bTestGold = true, bool bTestPlotOwner = true) const;
@@ -690,8 +690,8 @@ public:
 #endif
 #if defined(UPDATE_CULTURE_NOTIFICATION_DURING_TURN)
 	void TestMidTurnPolicyNotification();
-#ifdef LEKMOD_MIDTURN_IDEOLOGY_NOTIFICATION
-	void LekmodTestMidTurnIdeologyNotification();
+#ifdef MIDTURN_IDEOLOGY_NOTIFICATION
+	void TestMidTurnIdeologyNotification();
 #endif
 #endif
 	void TestMidTurnPopGrowth(CvCity* pCity, bool bAlwaysShowNotification);
@@ -703,8 +703,8 @@ public:
 #endif
 #ifdef NQ_GREAT_WORK_ON_UNIQUE_CONQUEST
 	void DoGreatWorkFromCityConquer(CvCity* pConqueredCity);
-#ifdef LEKMOD_POLICY_REWORK
-	void LekmodGrantGreatWorks(CvCity* pNearCity, int iCount);
+#ifdef POLICY_REWORK
+	void GrantGreatWorks(CvCity* pNearCity, int iCount);
 	int GetLekmodBuildingClassGreatWorks(BuildingClassTypes eClass) const;
 #ifdef IDEOLOGY_REWORK_2026_12
 	bool HasActivePolicy(PolicyTypes ePolicy) const;
@@ -715,12 +715,12 @@ public:
 	PlayerTypes GetBrainDrainTarget() const;
 	int GetBrainDrainScienceTimes100() const;
 #endif
-	bool m_bLekmodGreatWorkFromPolicy;
+	bool m_bGreatWorkFromPolicy;
 #ifdef LEKMOD_PORTUGAL
-	bool m_bLekmodGreatWorkFromTrade;
+	bool m_bGreatWorkFromTrade;
 #endif
-#ifdef LEKMOD_CS_BUYOUT_GREAT_WORK
-	bool m_bLekmodGreatWorkFromAcquire;
+#ifdef CS_BUYOUT_GREAT_WORK
+	bool m_bGreatWorkFromAcquire;
 #endif
 #endif
 #endif
@@ -746,8 +746,8 @@ public:
 	void SetHappiness(int iNewValue);
 
 	int GetExcessHappiness() const;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	int GetLekmodPenaltyExcessHappiness(int iExtra = 0) const;
+#ifdef CIV_TRAIT_FLAGS
+	int GetPenaltyExcessHappiness(int iExtra = 0) const;
 #endif
 	bool IsEmpireUnhappy() const;
 	bool IsEmpireVeryUnhappy() const;
@@ -1720,9 +1720,9 @@ public:
 	const CvCity* nextCity(int* pIterIdx, bool bRev=false) const;
 	CvCity* nextCity(int* pIterIdx, bool bRev=false);
 	int getNumCities() const;
-#ifdef LEKMOD_CAPITAL_PANTHEON_EFFECTS
+#ifdef CAPITAL_PANTHEON_EFFECTS
 	// does the capital's religion (or its secondary pantheon) have this belief? (Kin Forged in Blood, Salt and Stars)
-	bool LekmodCapitalHasBelief(BeliefTypes eBelief) const;
+	bool CapitalHasBelief(BeliefTypes eBelief) const;
 #endif
 	CvCity* getCity(int iID);
 	const CvCity* getCity(int iID) const;
@@ -1973,20 +1973,20 @@ public:
 
 #ifdef PENALTY_FOR_DELAYING_POLICIES
 	bool IsDelayedPolicy() const;
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 	bool IsLekmodPolicyPickPending();
-	bool IsLekmodYieldsFrozen() const;
-#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
-	void LekmodTestLatePickGrace(bool bBelief);
-	void LekmodSetLatePickGrace(bool bBelief, bool bValue);
+	bool IsYieldsFrozen() const;
+#ifdef POLICY_FREEZE_LATE_GRACE
+	void TestLatePickGrace(bool bBelief);
+	void SetLatePickGrace(bool bBelief, bool bValue);
 #endif
-#ifdef LEKMOD_SAME_TURN_BELIEFS
+#ifdef SAME_TURN_BELIEFS
 	bool IsLekmodBeliefPickPending();
 #endif
-#ifdef LEKMOD_FREE_CHOICE_FREEZE
+#ifdef FREE_CHOICE_FREEZE
 	bool IsLekmodFreeChoicePending();
 #endif
-	bool LekmodWillFreezeYields();
+	bool WillFreezeYields();
 #endif
 	void setIsDelayedPolicy(bool bValue);
 #endif
@@ -2516,35 +2516,35 @@ protected:
 	FAutoVariable<std::vector<int>, CvPlayer> m_aiIncomingUnitCountdowns;
 	FAutoVariable<std::vector<int>, CvPlayer> m_aiMinorFriendshipAnchors; // DEPRECATED
 	std::vector<int> m_aiSiphonLuxuryCount;
-#if defined(LEKMOD_RUIN_CHOICE)
-	std::vector<int> m_aiLekmodPendingRuins; // per ruin: plot index, unit ID, number of offers, then (goody, roll, pay, gain) per offer
-	int m_iLekmodLastRuinGoody;
-#ifdef LEKMOD_POST_CHANGES
-	int m_iLekmodRecentRuinMasks; // yield masks of the last 3 ruin rewards (8 bits each, newest lowest); m_iLekmodLastRuinGoody packs their goody types + 1
+#if defined(RUIN_CHOICE)
+	std::vector<int> m_aiPendingRuins; // per ruin: plot index, unit ID, number of offers, then (goody, roll, pay, gain) per offer
+	int m_iLastRuinGoody;
+#ifdef POST_CHANGES
+	int m_iRecentRuinMasks; // yield masks of the last 3 ruin rewards (8 bits each, newest lowest); m_iLastRuinGoody packs their goody types + 1
 #endif
-	int m_iLekmodGoodyForcedRoll; // only set while an offer is applied
-	int m_iLekmodGoodyPay;
-	int m_iLekmodGoodyGain;
+	int m_iGoodyForcedRoll; // only set while an offer is applied
+	int m_iGoodyPay;
+	int m_iGoodyGain;
 #endif
-#ifdef LEKMOD_POLICY_REWORK
-	int m_iLekmodIdeologyTurn; // first turn an ideology was adopted, -1 = none
-	int m_iLekmodEarlierIdeologyPolicyTurn; // turn a policy with Policy_BuildingClassGoldPerEarlierIdeology was adopted, -1 = none
-	int m_iLekmodTempScienceMod;
-	int m_iLekmodTempScienceEndTurn; // the temporary Science applies while the game turn is lower
-	PolicyTypes m_eLekmodExtractionIgnorePolicy; // not saved: only set inside LekmodApplyPolicyExtraction
-	int m_iLekmodGoldGreatPeoplePurchased; // Great People bought with Gold (Policy_GoldPurchaseUnitClasses)
-	int m_iLekmodCivFlags; // one-time civ events (LEKMOD_CIV_FLAG_*)
-	int m_iLekmodFirstPledgeMinor; // first City-State pledged to (Tonga): -1 none yet, -2 lost (that pledge ended)
-	int m_iLekmodCoupGoldUsed0; // MI6 coup Gold already paid: bit per City-State (minor index 0-31)
-	int m_iLekmodCoupGoldUsed1; // minor index 32-63
-#ifdef LEKMOD_PROMOTION_TEMPLATES
-	std::vector<int> m_aiLekmodPromoTemplates; // (combat * SLOTS + slot) * FIELDS + field: 4 promotions (-1 = empty), then Auto 0/1
-	std::vector<int> m_aiLekmodPromoTemplateCities2; // (city ID, unit combat) pairs whose new units get template 2 under Auto (all others: template 1); saved after a -2 marker
+#ifdef POLICY_REWORK
+	int m_iIdeologyTurn; // first turn an ideology was adopted, -1 = none
+	int m_iEarlierIdeologyPolicyTurn; // turn a policy with Policy_BuildingClassGoldPerEarlierIdeology was adopted, -1 = none
+	int m_iTempScienceMod;
+	int m_iTempScienceEndTurn; // the temporary Science applies while the game turn is lower
+	PolicyTypes m_eExtractionIgnorePolicy; // not saved: only set inside ApplyPolicyExtraction
+	int m_iGoldGreatPeoplePurchased; // Great People bought with Gold (Policy_GoldPurchaseUnitClasses)
+	int m_iCivFlags; // one-time civ events (CIV_FLAG_*)
+	int m_iFirstPledgeMinor; // first City-State pledged to (Tonga): -1 none yet, -2 lost (that pledge ended)
+	int m_iCoupGoldUsed0; // MI6 coup Gold already paid: bit per City-State (minor index 0-31)
+	int m_iCoupGoldUsed1; // minor index 32-63
+#ifdef PROMOTION_TEMPLATES
+	std::vector<int> m_aiPromoTemplates; // (combat * SLOTS + slot) * FIELDS + field: 4 promotions (-1 = empty), then Auto 0/1
+	std::vector<int> m_aiPromoTemplateCities2; // (city ID, unit combat) pairs whose new units get template 2 under Auto (all others: template 1); saved after a -2 marker
 #endif
-	int m_iLekmodDoFBetrayers; // New Zealand: bit per major player who declared war on us during a Declaration of Friendship
+	int m_iDoFBetrayers; // New Zealand: bit per major player who declared war on us during a Declaration of Friendship
 #ifdef LEKMOD_PORTUGAL
-	int m_iLekmodTradePartnerUsed0; // Portugal: bit per player (0-31) that already got our first trade route (bonus used)
-	int m_iLekmodTradePartnerUsed1; // ... players 32-63
+	int m_iTradePartnerUsed0; // Portugal: bit per player (0-31) that already got our first trade route (bonus used)
+	int m_iTradePartnerUsed1; // ... players 32-63
 #endif
 #endif
 	std::vector<int> m_aiGreatWorkYieldChange;
@@ -2764,30 +2764,30 @@ protected:
 #endif
 #ifdef PENALTY_FOR_DELAYING_POLICIES
 	bool m_bIsDelayedPolicy;
-#ifdef LEKMOD_POLICY_PICK_FREEZE
-	bool m_bLekmodYieldsFrozen;
-#ifdef LEKMOD_POLICY_FREEZE_LATE_GRACE
-	bool m_bLekmodLatePolicyGrace;
-	bool m_bLekmodLateBeliefGrace;
+#ifdef POLICY_PICK_FREEZE
+	bool m_bYieldsFrozen;
+#ifdef POLICY_FREEZE_LATE_GRACE
+	bool m_bLatePolicyGrace;
+	bool m_bLateBeliefGrace;
 #endif
 #endif
-#ifdef LEKMOD_POLICY_REWORK
-	mutable bool m_bLekmodPolicyCacheDirty;
-	mutable std::vector<int> m_aiLekmodResReqRows;
-	mutable std::vector<int> m_aiLekmodImprovementYieldMods;
+#ifdef POLICY_REWORK
+	mutable bool m_bPolicyCacheDirty;
+	mutable std::vector<int> m_aiResReqRows;
+	mutable std::vector<int> m_aiImprovementYieldMods;
 	mutable int m_iLekmodTourismModPerAlliedCS;
-	mutable bool m_bLekmodNoExternalTrade;
-	mutable std::vector<int> m_aiLekmodFreeBuildingRows;
-	mutable std::vector<int> m_aiLekmodGPAdjRows;
-	mutable std::vector<int> m_aiLekmodImpEraRows;
+	mutable bool m_bNoExternalTrade;
+	mutable std::vector<int> m_aiFreeBuildingRows;
+	mutable std::vector<int> m_aiGPAdjRows;
+	mutable std::vector<int> m_aiImpEraRows;
 	mutable int m_iLekmodGreatWorkHappiness;
-	mutable int m_iLekmodUnitDeathCulture;
-	mutable int m_iLekmodMusicianBlastMod;
-	mutable bool m_bLekmodVotesPerTwoCS;
+	mutable int m_iUnitDeathCulture;
+	mutable int m_iMusicianBlastMod;
+	mutable bool m_bVotesPerTwoCS;
 	mutable int m_iLekmodTourismPerCapturedWonder;
-	mutable int m_iLekmodCaptureGoldMod;
-	mutable int m_iLekmodSpoilsMod;
-	mutable std::vector<int> m_aiLekmodResQtyRows;
+	mutable int m_iCaptureGoldMod;
+	mutable int m_iSpoilsMod;
+	mutable std::vector<int> m_aiResQtyRows;
 #endif
 #endif
 };

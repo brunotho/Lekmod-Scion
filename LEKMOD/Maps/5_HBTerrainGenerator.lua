@@ -10,8 +10,8 @@
 ----------------------------------------------------------------------------------
 TerrainGenerator = {};
 ----------------------------------------------------------------------------------
-LEK_SNOW_SHIFT_CHANCE = 20;	-- % of maps whose snow band reaches further on one side (user, 2026-10-27)
-LEK_SNOW_SHIFT_ROWS = { {2, 35}, {3, 30}, {4, 20}, {5, 15} };	-- {extra rows, % of those maps}
+SNOW_SHIFT_CHANCE = 20;	-- % of maps whose snow band reaches further on one side (user, 2026-10-27)
+SNOW_SHIFT_ROWS = { {2, 35}, {3, 30}, {4, 20}, {5, 15} };	-- {extra rows, % of those maps}
 function TerrainGenerator.Create(args)
 	--[[ Civ4's truncated "Climate" setting has been abandoned. Civ5 has returned to 
 	Civ3-style map options for World Age, Temperature, and Rainfall. Control over the 
@@ -45,7 +45,7 @@ function TerrainGenerator.Create(args)
 
 	local fSnowLatitude  = args.fSnowLatitude  or 0.90;
 	
-	local tundra_level = LekMapGetCustomOption(10)
+	local tundra_level = MapGetCustomOption(10)
 
 	local fTundraLatitude = args.fTundraLatitude or 0.59;
 
@@ -92,18 +92,18 @@ function TerrainGenerator.Create(args)
 	local gridWidth, gridHeight = Map.GetGridSize();
 	local world_info = GameInfo.Worlds[Map.GetWorldSize()];
 
-	-- Lekmap (user, 2026-10-27): on LEK_SNOW_SHIFT_CHANCE % of maps one hemisphere's snow band reaches a few rows
+	-- Lekmap (user, 2026-10-27): on SNOW_SHIFT_CHANCE % of maps one hemisphere's snow band reaches a few rows
 	-- further towards the equator; the other bands of that hemisphere shrink in proportion (see GetLatitudeAtPlot).
 	local lekSnowShiftRows, lekSnowShiftNorth = 0, false;
-	if Map.Rand(100, "Lek snow band shift") < LEK_SNOW_SHIFT_CHANCE then
+	if Map.Rand(100, "Lek snow band shift") < SNOW_SHIFT_CHANCE then
 		local r, acc = Map.Rand(100, "Lek snow band rows"), 0;
-		for _, opt in ipairs(LEK_SNOW_SHIFT_ROWS) do
+		for _, opt in ipairs(SNOW_SHIFT_ROWS) do
 			acc = acc + opt[2];
 			if r < acc then lekSnowShiftRows = opt[1]; break; end
 		end
 		lekSnowShiftNorth = Map.Rand(2, "Lek snow band side") == 0;
 	end
-	print("### LekSnowBand shiftRows=" .. lekSnowShiftRows .. (lekSnowShiftRows > 0 and (lekSnowShiftNorth and " north" or " south") or ""));
+	print("### SnowBand shiftRows=" .. lekSnowShiftRows .. (lekSnowShiftRows > 0 and (lekSnowShiftNorth and " north" or " south") or ""));
 
 	local data = {
 	

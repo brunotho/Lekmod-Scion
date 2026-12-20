@@ -140,9 +140,9 @@ public:
 	CivilizationTypes getActiveCivilizationType();
 
 	bool isNetworkMultiPlayer() const;
-#ifdef LEKMOD_SPECS_2026_11_18
-	bool LekmodIsVictoryBlocked(TeamTypes eTeam) const;
-	bool LekmodIsCitadelTurnEndLocked(const CvUnit* pUnit);
+#ifdef SPECS_2026_11_18
+	bool IsVictoryBlocked(TeamTypes eTeam) const;
+	bool IsCitadelTurnEndLocked(const CvUnit* pUnit);
 #endif
 	bool isGameMultiPlayer() const;
 	bool isTeamGame() const;
@@ -447,58 +447,58 @@ public:
 
 	int getBuildingClassCreatedCount(BuildingClassTypes eIndex);
 	bool isBuildingClassMaxedOut(BuildingClassTypes eIndex, int iExtra = 0);
-#ifdef LEKMOD_WONDER_TIE_RULES
+#ifdef WONDER_TIE_RULES
 	// Same-turn world wonders: the window is open while cities process their turn production
-	static void LekmodSetWonderTieWindow(bool bOpen);
-	static bool LekmodIsWonderTieWindow();
-	bool LekmodIsWonderTiedThisTurn(BuildingTypes eBuilding, const CvCity* pCity);
-#ifdef LEKMOD_SPECIAL_CITY_STATES
+	static void SetWonderTieWindow(bool bOpen);
+	static bool IsWonderTieWindow();
+	bool IsWonderTiedThisTurn(BuildingTypes eBuilding, const CvCity* pCity);
+#ifdef SPECIAL_CITY_STATES
 	// Era windows of the special City-States: the average era of the living major civs (rounded down)
-	EraTypes LekmodGetSpecialCityStateEra() const;
+	EraTypes GetSpecialCityStateEra() const;
 	// Luxuries the map assigned to the players' regions (the map script reports them while it places resources):
 	// pairs (resource, player whose start region got it; -1 unknown). A luxury can belong to several regions.
-	void LekmodSetRegionalLuxury(ResourceTypes eResource, PlayerTypes ePlayer);
-	bool LekmodIsRegionalLuxury(ResourceTypes eResource) const;
-	bool LekmodIsRegionalLuxuryOf(ResourceTypes eResource, PlayerTypes ePlayer) const;
-	std::vector<int> m_aiLekmodRegionalLuxuries;
+	void SetRegionalLuxury(ResourceTypes eResource, PlayerTypes ePlayer);
+	bool IsRegionalLuxury(ResourceTypes eResource) const;
+	bool IsRegionalLuxuryOf(ResourceTypes eResource, PlayerTypes ePlayer) const;
+	std::vector<int> m_aiRegionalLuxuries;
 	// Auctions of the special City-States (St. Petersburg, Shanghai, Sparta; Cambridge reserved): sealed Gold bids during one turn,
-	// resolved at the start of the next. Saved as one flat list: LEKMOD_AUCTION_STRIDE ints per auction (see LekmodAuctionField).
-	enum LekmodAuctionKind { LEKMOD_AUCTION_GREAT_WORKS, LEKMOD_AUCTION_EXHIBITION, LEKMOD_AUCTION_VETERAN_GENERAL, LEKMOD_AUCTION_CAMBRIDGE, NUM_LEKMOD_AUCTIONS };
-	enum LekmodAuctionField { LAF_STATE, LAF_MINOR, LAF_OPEN_TURN, LAF_WINNER, LAF_END_TURN, LAF_BIDS, LAF_INFLUENCE = LAF_BIDS + MAX_MAJOR_CIVS, LEKMOD_AUCTION_STRIDE = LAF_INFLUENCE + MAX_MAJOR_CIVS };
-	enum LekmodAuctionState { LAS_NONE, LAS_OPEN, LAS_DONE };
-	std::vector<int> m_aiLekmodAuctions;
+	// resolved at the start of the next. Saved as one flat list: AUCTION_STRIDE ints per auction (see AuctionField).
+	enum AuctionKind { AUCTION_GREAT_WORKS, AUCTION_EXHIBITION, AUCTION_VETERAN_GENERAL, AUCTION_CAMBRIDGE, NUM_AUCTIONS };
+	enum AuctionField { LAF_STATE, LAF_MINOR, LAF_OPEN_TURN, LAF_WINNER, LAF_END_TURN, LAF_BIDS, LAF_INFLUENCE = LAF_BIDS + MAX_MAJOR_CIVS, AUCTION_STRIDE = LAF_INFLUENCE + MAX_MAJOR_CIVS };
+	enum AuctionState { LAS_NONE, LAS_OPEN, LAS_DONE };
+	std::vector<int> m_aiAuctions;
 	int& LekmodAuction(int iAuction, int iField);
-	static int LekmodAuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirstEra, EraTypes& eLastEra);
-	void LekmodDoAuctions();
-	bool LekmodPlaceBid(PlayerTypes ePlayer, int iAuction, int iGold);
-	bool LekmodGiveGreatWork(PlayerTypes ePlayer);
+	static int AuctionKindForMinor(MinorCivTypes eMinorType, EraTypes& eFirstEra, EraTypes& eLastEra);
+	void DoAuctions();
+	bool PlaceBid(PlayerTypes ePlayer, int iAuction, int iGold);
+	bool GiveGreatWork(PlayerTypes ePlayer);
 	// Cambridge: Great Works offered (pairs player, Great Work index), held like Gold; while the payout is pending the winner is Cambridge's ally
-	std::vector<int> m_aiLekmodCambridgeWorks;
-	int LekmodCambridgeNumWorks(PlayerTypes ePlayer) const;
-	bool LekmodOfferGreatWork(PlayerTypes ePlayer, int iWork);
-	void LekmodReturnCambridgeWorks(PlayerTypes ePlayer, bool bReturn);
-	PlayerTypes LekmodCambridgeAlly(PlayerTypes eMinor);
-	void LekmodSetCambridgeLock(bool bOn);
-	bool LekmodMayStandInCity(PlayerTypes eUnitOwner, const CvCity* pCity);
-	void LekmodEjectCambridgeGuests();
-	void LekmodAuctionNotify(PlayerTypes eOnly, int iMinor, const char* szMessage, const char* szSummary);
+	std::vector<int> m_aiCambridgeWorks;
+	int CambridgeNumWorks(PlayerTypes ePlayer) const;
+	bool OfferGreatWork(PlayerTypes ePlayer, int iWork);
+	void ReturnCambridgeWorks(PlayerTypes ePlayer, bool bReturn);
+	PlayerTypes CambridgeAlly(PlayerTypes eMinor);
+	void SetCambridgeLock(bool bOn);
+	bool MayStandInCity(PlayerTypes eUnitOwner, const CvCity* pCity);
+	void EjectCambridgeGuests();
+	void AuctionNotify(PlayerTypes eOnly, int iMinor, const char* szMessage, const char* szSummary);
 	// Berlin: Clausewitz's Legacy (saved: LBF_* fields)
-	enum LekmodBerlinField { LBF_STATE, LBF_DEADLINE, LBF_HEIR, LBF_RETRY_TURN, LBF_COOLDOWN_END, NUM_LEKMOD_BERLIN_FIELDS };
-	enum LekmodBerlinState { LBS_WAITING, LBS_ANNOUNCED, LBS_HEIR };
-	std::vector<int> m_aiLekmodBerlin;
+	enum BerlinField { LBF_STATE, LBF_DEADLINE, LBF_HEIR, LBF_RETRY_TURN, LBF_COOLDOWN_END, NUM_BERLIN_FIELDS };
+	enum BerlinState { LBS_WAITING, LBS_ANNOUNCED, LBS_HEIR };
+	std::vector<int> m_aiBerlin;
 	int& LekmodBerlin(int iField);
-	PlayerTypes LekmodBerlinMinor() const;
-	CvCity* LekmodBerlinCity() const;
-	void LekmodDoBerlin();
-	bool LekmodUseBerlinLegacy(PlayerTypes ePlayer, int iCityID);
+	PlayerTypes BerlinMinor() const;
+	CvCity* BerlinCity() const;
+	void DoBerlin();
+	bool UseBerlinLegacy(PlayerTypes ePlayer, int iCityID);
 #endif
-	void LekmodMarkWonderTie(BuildingClassTypes eClass);
-	bool LekmodIsWonderTieMarkedThisTurn(BuildingClassTypes eClass);
-	static void LekmodResetWonderTieData();
-	static std::vector<int> s_aiLekmodWonderMaxedTurn;
-	static std::vector<int> s_aiLekmodWonderTieTurn;
-	static std::vector<int> s_aiLekmodCityProductionTurn;
-	static bool s_bLekmodWonderTieWindow;
+	void MarkWonderTie(BuildingClassTypes eClass);
+	bool IsWonderTieMarkedThisTurn(BuildingClassTypes eClass);
+	static void ResetWonderTieData();
+	static std::vector<int> s_aiWonderMaxedTurn;
+	static std::vector<int> s_aiWonderTieTurn;
+	static std::vector<int> s_aiCityProductionTurn;
+	static bool s_bWonderTieWindow;
 #endif
 	void incrementBuildingClassCreatedCount(BuildingClassTypes eIndex);
 
@@ -636,8 +636,8 @@ public:
 
 	// Victory Stuff
 	void DoTestConquestVictory();
-#ifdef LEKMOD_CAPITAL_INFLUENCE_VICTORY
-	int LekmodGetCapitalInfluenceVictory(TeamTypes eTeam) const;
+#ifdef CAPITAL_INFLUENCE_VICTORY
+	int GetCapitalInfluenceVictory(TeamTypes eTeam) const;
 #endif
 
 	PlayerTypes GetBestWondersPlayer();

@@ -5,7 +5,7 @@
         <Container ID="CivilianFlags" />
         <Container ID="MilitaryFlags" />
         <Container ID="GarrisonFlags" />
-        <Container ID="AirCraftFlags" /> <!-- LEKMOD: aircraft flags always shown (LekmodLayoutAir), drawn above ground unit flags -->
+        <Container ID="AirCraftFlags" /> <!-- LEKMOD: aircraft flags always shown (LayoutAir), drawn above ground unit flags -->
         <Container ID="CityContainer" />
     <!--/AlphaAnim-->
 
@@ -174,7 +174,7 @@
                 <Label ID="IsHealing" Anchor="L,T" Offset="10,10" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="[ICON_FLOWER]" Hidden="1" />
                 <Label ID="IsOutOfAttacks" Anchor="L,B" Offset="10,10" Font="TwCenMT18" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" String="[ICON_WAR]" Hidden="1" />
                 <!-- LEKMOD: chosen promotions of your own units under the flag (option LEK_FlagPromotions) -->
-                <Container ID="LekmodPromoStack" Anchor="C,B" AnchorSide="I,O" Offset="-6,-10" Size="128,32" Hidden="1" >
+                <Container ID="PromoStack" Anchor="C,B" AnchorSide="I,O" Offset="-6,-10" Size="128,32" Hidden="1" >
                     <Image ID="LekmodPromo1" Anchor="L,T" Size="32,32" Hidden="1" />
                     <Image ID="LekmodPromo2" Anchor="L,T" Size="32,32" Hidden="1" />
                     <Image ID="LekmodPromo3" Anchor="L,T" Size="32,32" Hidden="1" />

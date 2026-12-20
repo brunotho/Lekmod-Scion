@@ -60,9 +60,9 @@ Controls.CreditsButton:RegisterCallback( Mouse.eLClick, CreditsClicked );
 -- LEKMOD: Multiplayer: Other Modes (Standard with the online game list, Hot Seat, Pitboss)
 -- opens the Multiplayer screen with the base buttons (MultiplayerSelect listens)
 -------------------------------------------------
-Controls.LekmodMultiplayerModesButton:RegisterCallback( Mouse.eLClick, function()
+Controls.MultiplayerModesButton:RegisterCallback( Mouse.eLClick, function()
 	UIManager:DequeuePopup( ContextPtr );
-	LuaEvents.LekmodOpenMultiplayerOtherModes();
+	LuaEvents.OpenMultiplayerOtherModes();
 end);
 
 -------------------------------------------------

@@ -8,27 +8,27 @@ def once(old, new):
     assert b.count(old) == 1, old
     b = b.replace(old, new)
 
-once('\t\t<Column name="LekmodStartMeleePromotion" type="text" reference="UnitPromotions(Type)" default="NULL"/>\n',
-     '\t\t<Column name="LekmodStartMeleePromotion" type="text" reference="UnitPromotions(Type)" default="NULL"/>\n'
-     '\t\t<Column name="LekmodSecondCityBuilding" type="text" reference="Buildings(Type)" default="NULL"/>\n'
-     '\t\t<Column name="LekmodOceanWithoutAstronomy" type="integer" default="0"/>\n'
-     '\t\t<Column name="LekmodFoundClaimResource" type="text" reference="Resources(Type)" default="NULL"/>\n'
-     '\t\t<Column name="LekmodFoundClaimResourceRange" type="integer" default="0"/>\n'
-     '\t\t<Column name="LekmodTradeRouteReligionSpread" type="integer" default="0"/>\n'
-     '\t\t<Column name="LekmodReligiousEnemyTerritoryCombat" type="integer" default="0"/>\n')
-once('    \t<Column name="LekmodTrainedUnitStackMax" type="integer" default="0"/>',
-     '    \t<Column name="LekmodTrainedUnitStackMax" type="integer" default="0"/>\n'
-     '    \t<Column name="LekmodSpreadCapitalReligionOnBuild" type="boolean" default="false"/>\n'
-     '    \t<Column name="LekmodStartTurnMovesAround" type="integer" default="0"/>\n'
-     '    \t<Column name="LekmodIsolatedPlotCultureCostMod" type="integer" default="0"/>\n'
-     '    \t<Column name="LekmodIsolatedRange" type="integer" default="0"/>')
-once('\t<Table name="Trait_LekmodBuildingClassDefense">\n', """	<Table name="Building_LekmodLocalSpecialistYields">
+once('\t\t<Column name="StartMeleePromotion" type="text" reference="UnitPromotions(Type)" default="NULL"/>\n',
+     '\t\t<Column name="StartMeleePromotion" type="text" reference="UnitPromotions(Type)" default="NULL"/>\n'
+     '\t\t<Column name="SecondCityBuilding" type="text" reference="Buildings(Type)" default="NULL"/>\n'
+     '\t\t<Column name="OceanWithoutAstronomy" type="integer" default="0"/>\n'
+     '\t\t<Column name="FoundClaimResource" type="text" reference="Resources(Type)" default="NULL"/>\n'
+     '\t\t<Column name="FoundClaimResourceRange" type="integer" default="0"/>\n'
+     '\t\t<Column name="TradeRouteReligionSpread" type="integer" default="0"/>\n'
+     '\t\t<Column name="ReligiousEnemyTerritoryCombat" type="integer" default="0"/>\n')
+once('    \t<Column name="TrainedUnitStackMax" type="integer" default="0"/>',
+     '    \t<Column name="TrainedUnitStackMax" type="integer" default="0"/>\n'
+     '    \t<Column name="SpreadCapitalReligionOnBuild" type="boolean" default="false"/>\n'
+     '    \t<Column name="StartTurnMovesAround" type="integer" default="0"/>\n'
+     '    \t<Column name="IsolatedPlotCultureCostMod" type="integer" default="0"/>\n'
+     '    \t<Column name="IsolatedRange" type="integer" default="0"/>')
+once('\t<Table name="Trait_BuildingClassDefense">\n', """	<Table name="Building_LocalSpecialistYields">
 		<Column name="BuildingType" type="text" reference="Buildings(Type)"/>
 		<Column name="SpecialistType" type="text" reference="Specialists(Type)"/>
 		<Column name="YieldType" type="text" reference="Yields(Type)"/>
 		<Column name="Yield" type="integer" default="0"/>
 	</Table>
-	<Table name="Trait_LekmodBuildingClassDefense">
+	<Table name="Trait_BuildingClassDefense">
 """)
 
 
@@ -36,8 +36,8 @@ WONDERS = """PYRAMID GREAT_LIBRARY STONEHENGE HANGING_GARDEN COLOSSUS GREAT_LIGH
 MACHU_PICHU CHICHEN_ITZA KREMLIN FORBIDDEN_PALACE SISTINE_CHAPEL HIMEJI_CASTLE PORCELAIN_TOWER TAJ_MAHAL BIG_BEN BRANDENBURG_GATE LOUVRE
 EIFFEL_TOWER STATUE_OF_LIBERTY CRISTO_REDENTOR PENTAGON SYDNEY_OPERA_HOUSE STATUE_ZEUS TEMPLE_ARTEMIS MAUSOLEUM_HALICARNASSUS ALHAMBRA
 CN_TOWER HUBBLE LEANING_TOWER MOSQUE_OF_DJENNE NEUSCHWANSTEIN PETRA TERRACOTTA_ARMY GREAT_FIREWALL UFFIZI GLOBE_THEATER BROADWAY RED_FORT
-PRORA_RESORT BOROBUDUR PARTHENON INTERNATIONAL_SPACE_STATION ALTHING LAKE_WONDER ARSENAL_OF_VENICE TOWER_OF_BELEM LEKMOD_MINISTRY_OF_TRUTH
-LEKMOD_EXTRAORDINARY_SESSION""".split()
+PRORA_RESORT BOROBUDUR PARTHENON INTERNATIONAL_SPACE_STATION ALTHING LAKE_WONDER ARSENAL_OF_VENICE TOWER_OF_BELEM MINISTRY_OF_TRUTH
+EXTRAORDINARY_SESSION""".split()
 CULTURE_SPEC = ("SPECIALIST_WRITER", "SPECIALIST_ARTIST", "SPECIALIST_MUSICIAN")
 GP_IMPROVEMENTS = ("SACRED_GROVE", "DOCK", "ACADEMY", "CONCERT", "CUSTOMS_HOUSE", "MANUFACTORY", "CITADEL", "LANDMARK", "HOLY_SITE")
 
@@ -47,23 +47,23 @@ for t in ("Building_YieldModifiers", "Building_YieldChanges"):
     B.append(f"\t<{t}>\n\t\t<Delete BuildingType=\"BUILDING_ULUG\"/>\n\t</{t}>\n")
 B.append(upd("Buildings", {"Type": "BUILDING_ULUG"}, {"Defense": 0, "BuildingProductionModifier": 10, "NeverCapture": "false", "ConquestProb": 100}))
 B.append(rows("Building_GreatWorkYieldChanges", *[{"BuildingType": "BUILDING_ULUG", "YieldType": y, "YieldChange": 1} for y in ("YIELD_CULTURE", "YIELD_GOLD")],
-    {"BuildingType": "BUILDING_LEKMOD_TIMURID_SECOND_COURT", "YieldType": "YIELD_SCIENCE", "YieldChange": 1}))
-B.append(dummy(295, 198, "BUILDING_LEKMOD_TIMURID_SECOND_COURT", "BUILDINGCLASS_LEKMOD_TIMURID_SECOND_COURT", "TXT_KEY_BUILDING_LEKMOD_TIMURID_SECOND_COURT",
+    {"BuildingType": "BUILDING_TIMURID_SECOND_COURT", "YieldType": "YIELD_SCIENCE", "YieldChange": 1}))
+B.append(dummy(295, 198, "BUILDING_TIMURID_SECOND_COURT", "BUILDINGCLASS_TIMURID_SECOND_COURT", "TXT_KEY_BUILDING_TIMURID_SECOND_COURT",
     NeverCapture="false", ConquestProb=100))
-B.append(rows("Building_LekmodLocalSpecialistYields",
+B.append(rows("Building_LocalSpecialistYields",
     *[{"BuildingType": "BUILDING_ULUG", "SpecialistType": s, "YieldType": y, "Yield": 1} for s in CULTURE_SPEC for y in ("YIELD_CULTURE", "YIELD_GOLD")],
-    *[{"BuildingType": "BUILDING_LEKMOD_TIMURID_SECOND_COURT", "SpecialistType": s, "YieldType": "YIELD_SCIENCE", "Yield": 1} for s in CULTURE_SPEC]))
-B.append(rows("Building_ImprovementYieldChanges", *[{"BuildingType": "BUILDING_LEKMOD_TIMURID_SECOND_COURT", "ImprovementType": "IMPROVEMENT_" + i,
+    *[{"BuildingType": "BUILDING_TIMURID_SECOND_COURT", "SpecialistType": s, "YieldType": "YIELD_SCIENCE", "Yield": 1} for s in CULTURE_SPEC]))
+B.append(rows("Building_ImprovementYieldChanges", *[{"BuildingType": "BUILDING_TIMURID_SECOND_COURT", "ImprovementType": "IMPROVEMENT_" + i,
     "YieldType": "YIELD_SCIENCE", "Yield": 2} for i in GP_IMPROVEMENTS]))
-B.append(rows("Building_LekmodConditionalYields", *[{"BuildingType": "BUILDING_LEKMOD_TIMURID_SECOND_COURT", "YieldType": "YIELD_SCIENCE", "Yield": 2,
+B.append(rows("Building_ConditionalYields", *[{"BuildingType": "BUILDING_TIMURID_SECOND_COURT", "YieldType": "YIELD_SCIENCE", "Yield": 2,
     "RequiresBuildingClass": "BUILDINGCLASS_" + w} for w in WONDERS]))
-B.append(upd("Traits", {"Type": "TRAIT_ULUG"}, {"LekmodSecondCityBuilding": "BUILDING_LEKMOD_TIMURID_SECOND_COURT"}))
+B.append(upd("Traits", {"Type": "TRAIT_ULUG"}, {"SecondCityBuilding": "BUILDING_TIMURID_SECOND_COURT"}))
 B.append("\t<!-- Timurids: Serai -15% tile culture cost (faster border growth) while no other Serai is within 5 tiles -->\n")
-B.append(upd("Buildings", {"Type": "BUILDING_SERAI"}, {"LekmodIsolatedPlotCultureCostMod": -15, "LekmodIsolatedRange": 5}))
+B.append(upd("Buildings", {"Type": "BUILDING_SERAI"}, {"IsolatedPlotCultureCostMod": -15, "IsolatedRange": 5}))
 
 B.append("\t<!-- Denmark (new UA): land units Amphibious I and free pillaging; naval and embarked units may enter Ocean before Astronomy; new cities claim Fish within 2 tiles -->\n")
 B.append(upd("Traits", {"Type": "TRAIT_VIKING_FURY"}, {"ExtraEmbarkMoves": 0, "EmbarkedToLandFlatCost": "false", "CiviliansEmbarkOneMove": "false",
-    "LekmodOceanWithoutAstronomy": 1, "LekmodFoundClaimResource": "RESOURCE_FISH", "LekmodFoundClaimResourceRange": 2}))
+    "OceanWithoutAstronomy": 1, "FoundClaimResource": "RESOURCE_FISH", "FoundClaimResourceRange": 2}))
 B.append("\t<Trait_FreePromotionUnitCombats>\n\t\t<Delete TraitType=\"TRAIT_VIKING_FURY\"/>\n\t</Trait_FreePromotionUnitCombats>\n")
 B.append(rows("Trait_FreePromotionUnitCombats", *[{"TraitType": "TRAIT_VIKING_FURY", "UnitCombatType": "UNITCOMBAT_" + c, "PromotionType": p}
     for c in LAND for p in ("PROMOTION_AMPHIBIOUS_1", "PROMOTION_FREE_PILLAGE_MOVES")]))
@@ -71,13 +71,13 @@ B.append(rows("Trait_FreePromotionUnitCombats", *[{"TraitType": "TRAIT_VIKING_FU
 B.append("\t<!-- Arabia (new UA): 2x Oil kept; trade routes to own cities and City-States spread the origin's religion like a prophet; Oasis +2 Faith with Calendar -->\n")
 for t in ("Trait_BuildImprovementBuildTimeOverride", "Trait_BuildingClassYieldChanges"):
     B.append(f"\t<{t}>\n\t\t<Delete TraitType=\"TRAIT_LAND_TRADE_GOLD\"/>\n\t</{t}>\n")
-B.append(upd("Traits", {"Type": "TRAIT_LAND_TRADE_GOLD"}, {"LekmodTradeRouteReligionSpread": 1}))
-B.append(rows("Trait_LekmodPlotYields", {"TraitType": "TRAIT_LAND_TRADE_GOLD", "YieldType": "YIELD_FAITH", "Yield": 2, "FeatureType": "FEATURE_OASIS", "TechType": "TECH_CALENDAR"}))
+B.append(upd("Traits", {"Type": "TRAIT_LAND_TRADE_GOLD"}, {"TradeRouteReligionSpread": 1}))
+B.append(rows("Trait_PlotYields", {"TraitType": "TRAIT_LAND_TRADE_GOLD", "YieldType": "YIELD_FAITH", "Yield": 2, "FeatureType": "FEATURE_OASIS", "TechType": "TECH_CALENDAR"}))
 
 B.append("\t<!-- Jerusalem: +15% combat inside enemy cities' territory that follow your religion; Outremer spreads the capital's religion when built and gives +2 moves for one turn to units in or next to the city -->\n")
-B.append(upd("Traits", {"Type": "TRAIT_HOLYLAND"}, {"LekmodReligiousEnemyTerritoryCombat": 15}))
-B.append(dummy(296, 199, "BUILDING_LEKMOD_OUTREMER_MUSTER", "BUILDINGCLASS_LEKMOD_OUTREMER_MUSTER", "TXT_KEY_BUILDING_OUTREMER", LekmodStartTurnMovesAround=2))
-B.append(upd("Buildings", {"Type": "BUILDING_OUTREMER"}, {"LekmodSpreadCapitalReligionOnBuild": "true", "FreeBuildingThisCity": "BUILDINGCLASS_LEKMOD_OUTREMER_MUSTER"}))
+B.append(upd("Traits", {"Type": "TRAIT_HOLYLAND"}, {"ReligiousEnemyTerritoryCombat": 15}))
+B.append(dummy(296, 199, "BUILDING_OUTREMER_MUSTER", "BUILDINGCLASS_OUTREMER_MUSTER", "TXT_KEY_BUILDING_OUTREMER", StartTurnMovesAround=2))
+B.append(upd("Buildings", {"Type": "BUILDING_OUTREMER"}, {"SpreadCapitalReligionOnBuild": "true", "FreeBuildingThisCity": "BUILDINGCLASS_OUTREMER_MUSTER"}))
 i = b.rindex("</GameData>")
 b = b[:i] + "".join(B) + b[i:]
 open(P, "wb").write(b.encode("utf-8"))
@@ -86,8 +86,8 @@ print("xml ok")
 T = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/CIV5Units_Mongol.xml"
 t = open(T, "rb").read().decode("utf-8")
 NEW = {
-    "TXT_KEY_BUILDING_LEKMOD_TIMURID_SECOND_COURT": "Second Court",
-    "TXT_KEY_LEKMOD_COMBATMOD_RELIGIOUS_TERRITORY": "In enemy lands of your faith: {1_Num}%",
+    "TXT_KEY_BUILDING_TIMURID_SECOND_COURT": "Second Court",
+    "TXT_KEY_COMBATMOD_RELIGIOUS_TERRITORY": "In enemy lands of your faith: {1_Num}%",
 }
 REPLACE = {
     "TXT_KEY_TRAIT_ULUG": "Twin Courts.[NEWLINE][NEWLINE]In the [ICON_CAPITAL] Capital: Great Works and Writer, Artist and Musician specialists yield +1 [ICON_CULTURE] Culture and +1 [ICON_GOLD] Gold; +10% [ICON_PRODUCTION] Production towards buildings.[NEWLINE][NEWLINE]In your second city: Great Works and Writer, Artist and Musician specialists yield +1 [ICON_RESEARCH] Science; Great Person improvements and World Wonders +2 [ICON_RESEARCH] Science.[NEWLINE][NEWLINE]Both courts stay with their cities, also when they are captured.",

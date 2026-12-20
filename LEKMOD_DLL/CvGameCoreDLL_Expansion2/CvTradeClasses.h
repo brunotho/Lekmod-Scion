@@ -147,7 +147,7 @@ public:
 
 	void ClearAllCityTradeRoutes (CvPlot* pPlot); // called when a city is captured or traded
 	void ClearAllCivTradeRoutes (PlayerTypes ePlayer); // called from world congress code
-	void LekmodCancelAllRoutesOfPlayer(PlayerTypes ePlayer);
+	void CancelAllRoutesOfPlayer(PlayerTypes ePlayer);
 	void ClearAllCityStateTradeRoutes (void); // called from world congress code
 #ifdef NQM_TEAM_TRADE_ROUTES_CANCELLED_NOT_DESTROYED_FOR_WAR_DEFENDER_ON_DOW
 	void CancelTradeBetweenTeams(TeamTypes eTeam1, TeamTypes eTeam2, bool bReturnUnits = false);
@@ -272,9 +272,9 @@ public:
 	int GetTradeConnectionTraitValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer);
 	int GetTradeConnectionDomainValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield);
 	int GetTradeConnectionRiverValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer);
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	int GetTradeConnectionOriginBuildingValueModifierTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer);
-	int LekmodGetHansePartnerCount(PlayerTypes ePlayer);
+	int GetHansePartnerCount(PlayerTypes ePlayer);
 #endif
 	// Sum of All
 	int GetTradeConnectionValueTimes100(const TradeConnection& kTradeConnection, YieldTypes eYield, bool bAsOriginPlayer, bool bIncludeModifiers = true);
@@ -408,12 +408,12 @@ public:
 	TradeConnectionWasPlunderedList m_aTradeConnectionWasPlundered;
 
 	CvPlayer* m_pPlayer;
-#ifdef LEKMOD_CANAL_RULES
+#ifdef CANAL_RULES
 public:
 	// extra range % used only while the UI asks what a not-yet-built building would add (not saved)
-	void SetLekmodRangePreviewModifier(int iValue) { m_iLekmodRangePreviewModifier = iValue; }
+	void SetRangePreviewModifier(int iValue) { m_iRangePreviewModifier = iValue; }
 protected:
-	int m_iLekmodRangePreviewModifier;
+	int m_iRangePreviewModifier;
 #endif
 };
 

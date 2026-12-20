@@ -58,11 +58,11 @@ local g_ProgressBarStates = {
 		IconOffset = {x = 45,y = 0},
 		ProgressBarTexture = "MeterBarGreatEspionageBlue.dds",
 	},
-	-- LEKMOD: diplomats: progress to the next level (icon: level-up arrow, see LekmodSetActivityIcon)
+	-- LEKMOD: diplomats: progress to the next level (icon: level-up arrow, see SetActivityIcon)
 	TXT_KEY_SPY_STATE_SCHMOOZING = {
 		IconOffset = {x = 45,y = 0},
 		ProgressBarTexture = "MeterBarGreatPersonGold.dds",
-		LekmodLevelUpIcon = true,
+		LevelUpIcon = true,
 	},
 }
 	
@@ -266,7 +266,7 @@ function InputHandler( uiMsg, wParam, lParam )
 	            OnClose();
 	        else
 				Controls.ChooseConfirm:SetHide(true);
-				LekmodResetConfirmYes();
+				ResetConfirmYes();
            	end
 			return true;
         end
@@ -292,7 +292,7 @@ end
 
 function ShowHideHandler( bIsHide, bInitState )
 	if (not bIsHide) then
-		g_LekmodCaughtDismissed = false; -- LEKMOD: ask again about caught spies
+		g_CaughtDismissed = false; -- LEKMOD: ask again about caught spies
 	end
     if( not bInitState ) then
         if( not bIsHide ) then
@@ -327,7 +327,7 @@ function TabSelect(tab)
 	Refresh();
 end
 Controls.TabButtonOverview:RegisterCallback( Mouse.eLClick, function() TabSelect("Overview"); end);
-Controls.TabButtonIntrigue:RegisterCallback( Mouse.eLClick, function() TabSelect("Intrigue"); if (Controls.LekmodRulesText ~= nil) then LekmodShowRules("AGENTS"); end end ); -- LEKMOD: Rules tab opens on the agents page
+Controls.TabButtonIntrigue:RegisterCallback( Mouse.eLClick, function() TabSelect("Intrigue"); if (Controls.RulesText ~= nil) then ShowRules("AGENTS"); end end ); -- LEKMOD: Rules tab opens on the agents page
 
 -------------------------------------------------------------------------------
 -------------------------------------------------------------------------------
@@ -374,7 +374,7 @@ function RelocateAgent(agentID, city)
 	for i,v in ipairs(agents) do
 		if(v.AgentID == g_SelectedAgentID) then
 			agent = v;
-			LekmodAdjustAgent(activePlayer, agent);
+			AdjustAgent(activePlayer, agent);
 		end	
 	end
 	
@@ -479,7 +479,7 @@ function RelocateAgent(agentID, city)
 		print(agent.AgentActivity);
 	end
 	
-	strActivityTT = LekmodAgentActivityTT(activePlayer, agent, city) or strActivityTT; -- LEKMOD
+	strActivityTT = AgentActivityTT(activePlayer, agent, city) or strActivityTT; -- LEKMOD
 	Controls.AgentActivity:SetToolTipString(strActivityTT);
 	Controls.AgentActivityProgressFrame:SetHide(bHideActivityInfo);
 	Controls.AgentActivityProgressFrame:SetToolTipString(strActivityTT);
@@ -494,7 +494,7 @@ function RelocateAgent(agentID, city)
 	if(not bHideActivityInfo) then
 		
 		local progressBarState = progressBarStates[agent.State];
-		LekmodSetActivityIcon(Controls.AgentActivityIcon, progressBarState);
+		SetActivityIcon(Controls.AgentActivityIcon, progressBarState);
 		
 		if (progressBarState.ProgressBarTexture) then
 			Controls.AgentActivityProgress:SetHide(false);
@@ -550,7 +550,7 @@ function RefreshAgents()
 	Controls.NoMoreSpiesLabel:SetHide(bHasAgents);
 	
 	for i,v in ipairs(agents) do
-		LekmodAdjustAgent(pActivePlayer, v);
+		AdjustAgent(pActivePlayer, v);
 		if (v.State == "TXT_KEY_SPY_STATE_SURVEILLANCE" and v.TurnsLeft < 0) then
 			v.AgentActivity = Locale.Lookup("TXT_KEY_SPY_STATE_ESTABLISHED_SURVEILLANCE");
 		else
@@ -690,7 +690,7 @@ function RefreshAgents()
 				print(v.AgentActivity);
 			end
 			
-			strActivityTT = LekmodAgentActivityTT(pActivePlayer, v, city) or strActivityTT; -- LEKMOD
+			strActivityTT = AgentActivityTT(pActivePlayer, v, city) or strActivityTT; -- LEKMOD
 			agentEntry.AgentActivity:SetToolTipString(strActivityTT);
 			agentEntry.AgentActivityProgressFrame:SetHide(bHideActivityInfo);
 			agentEntry.AgentActivityProgressFrame:SetToolTipString(strActivityTT);
@@ -704,7 +704,7 @@ function RefreshAgents()
 			if(not bHideActivityInfo) then
 				
 				local progressBarState = progressBarStates[v.State];
-				LekmodSetActivityIcon(agentEntry.AgentActivityIcon, progressBarState);
+				SetActivityIcon(agentEntry.AgentActivityIcon, progressBarState);
 				
 				if (progressBarState.ProgressBarTexture) then
 					agentEntry.AgentActivityProgress:SetHide(false);
@@ -807,13 +807,13 @@ function RefreshAgents()
 				end
 			
 				-- LEKMOD: coup chance bar with its breakdown
-				agentEntry.LekmodCoupBar:SetHide(true);
-				if (pActivePlayer.LekmodGetCoupInfo ~= nil and not bCoupDisabled) then
-					local iChance, strBreakdown = LekmodCoupInfoText(pActivePlayer, v.AgentID);
-					agentEntry.LekmodCoupBar:SetHide(false);
-					agentEntry.LekmodCoupBarFill:SetSizeX(math.floor(96 * iChance / 100));
-					agentEntry.LekmodCoupBarLabel:SetText(iChance .. "%");
-					agentEntry.LekmodCoupBar:SetToolTipString(strBreakdown);
+				agentEntry.CoupBar:SetHide(true);
+				if (pActivePlayer.GetCoupInfo ~= nil and not bCoupDisabled) then
+					local iChance, strBreakdown = CoupInfoText(pActivePlayer, v.AgentID);
+					agentEntry.CoupBar:SetHide(false);
+					agentEntry.CoupBarFill:SetSizeX(math.floor(96 * iChance / 100));
+					agentEntry.CoupBarLabel:SetText(iChance .. "%");
+					agentEntry.CoupBar:SetToolTipString(strBreakdown);
 					agentEntry.StageCoupButton:SetToolTipString(Locale.Lookup("TXT_KEY_EO_SPY_COUP_ENABLED_TT", v.Rank, v.Name, city:GetNameKey(), Players[iCityAlly]:GetCivilizationAdjectiveKey(), iChance, v.Rank, v.Name, city:GetNameKey(), Players[iCityAlly]:GetCivilizationShortDescriptionKey(), v.Rank, v.Name, city:GetNameKey()) .. "[NEWLINE][NEWLINE]" .. strBreakdown);
 				end
 				agentEntry.ViewCityButton:SetHide(true);
@@ -844,45 +844,45 @@ function RefreshAgents()
 				
 				agentEntry.ViewCityButton:SetHide(false);
 				agentEntry.StageCoupButton:SetHide(true);
-				agentEntry.LekmodCoupBar:SetHide(true);		
+				agentEntry.CoupBar:SetHide(true);		
 			end
 			
 			-- LEKMOD: level 3+ spies: full-tech steal toggle (stealing) and sweep (guarding a city)
-			agentEntry.LekmodFullTechButton:SetHide(true);
-			agentEntry.LekmodSweepButton:SetHide(true);
-			if (pActivePlayer.LekmodGetSpyStealInfo ~= nil and city ~= nil and not v.IsDiplomat and v.State ~= "TXT_KEY_SPY_STATE_DEAD") then
-				local info = pActivePlayer:LekmodGetSpyStealInfo(v.AgentID);
+			agentEntry.FullTechButton:SetHide(true);
+			agentEntry.SweepButton:SetHide(true);
+			if (pActivePlayer.GetSpyStealInfo ~= nil and city ~= nil and not v.IsDiplomat and v.State ~= "TXT_KEY_SPY_STATE_DEAD") then
+				local info = pActivePlayer:GetSpyStealInfo(v.AgentID);
 				if (info.Level >= 3 and city:GetOwner() ~= Game.GetActivePlayer() and not Players[city:GetOwner()]:IsMinorCiv()) then
-					agentEntry.LekmodFullTechButton:SetHide(false);
+					agentEntry.FullTechButton:SetHide(false);
 					-- show the player's latest click at once; the game state catches up when the command arrives
 					local bFullTech = info.FullTech;
-					if (g_LekmodFullTechPending[v.AgentID] ~= nil) then
-						if (g_LekmodFullTechPending[v.AgentID] == info.FullTech) then
-							g_LekmodFullTechPending[v.AgentID] = nil;
+					if (g_FullTechPending[v.AgentID] ~= nil) then
+						if (g_FullTechPending[v.AgentID] == info.FullTech) then
+							g_FullTechPending[v.AgentID] = nil;
 						else
-							bFullTech = g_LekmodFullTechPending[v.AgentID];
+							bFullTech = g_FullTechPending[v.AgentID];
 						end
 					end
-					LekmodSetFullTechText(agentEntry.LekmodFullTechButton, bFullTech);
-					agentEntry.LekmodFullTechButton:SetToolTipString(LekmodHangingIndent(Locale.Lookup("TXT_KEY_LEKMOD_EO_FULL_TECH_TT", LekmodFullTechChance(info), info.Catch)));
-					local button = agentEntry.LekmodFullTechButton;
+					SetFullTechText(agentEntry.FullTechButton, bFullTech);
+					agentEntry.FullTechButton:SetToolTipString(HangingIndent(Locale.Lookup("TXT_KEY_EO_FULL_TECH_TT", FullTechChance(info), info.Catch)));
+					local button = agentEntry.FullTechButton;
 					button:RegisterCallback(Mouse.eLClick, function()
 						bFullTech = not bFullTech;
-						g_LekmodFullTechPending[v.AgentID] = bFullTech;
-						LekmodSetFullTechText(button, bFullTech);
+						g_FullTechPending[v.AgentID] = bFullTech;
+						SetFullTechText(button, bFullTech);
 						Network.SendGiftUnit(v.AgentID, -23);
 					end);
 				elseif (info.Level >= 3 and city:GetOwner() == Game.GetActivePlayer()) then
-					local iCost = pActivePlayer:LekmodGetSweepCost(city:GetID());
-					agentEntry.LekmodSweepButton:SetHide(false);
-					agentEntry.LekmodSweepButton:SetDisabled(not pActivePlayer:LekmodCanSweep(city:GetID()));
-					agentEntry.LekmodSweepButton:LocalizeAndSetToolTip("TXT_KEY_LEKMOD_EO_SWEEP_TT", iCost, city:GetName());
-					agentEntry.LekmodSweepButton:RegisterCallback(Mouse.eLClick, function()
+					local iCost = pActivePlayer:GetSweepCost(city:GetID());
+					agentEntry.SweepButton:SetHide(false);
+					agentEntry.SweepButton:SetDisabled(not pActivePlayer:CanSweep(city:GetID()));
+					agentEntry.SweepButton:LocalizeAndSetToolTip("TXT_KEY_EO_SWEEP_TT", iCost, city:GetName());
+					agentEntry.SweepButton:RegisterCallback(Mouse.eLClick, function()
 						g_ConfirmAction = function()
 							Network.SendGiftUnit(city:GetID(), -22);
 						end
 						g_DenyAction = nil;
-						Controls.ConfirmText:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_SWEEP_QUESTION", iCost, city:GetName());
+						Controls.ConfirmText:LocalizeAndSetText("TXT_KEY_EO_SWEEP_QUESTION", iCost, city:GetName());
 						Controls.ConfirmContent:CalculateSize();
 						local width, height = Controls.ConfirmContent:GetSizeVal();
 						Controls.ConfirmFrame:SetSizeVal(width + 60, height + 120);
@@ -1475,7 +1475,7 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 				bCheckDiplomat = true;
 			end
 			-- LEKMOD: no diplomats in other civilizations' capitals while Blackout (World Congress) is active
-			if (bCheckDiplomat and Game.LekmodIsBlackout ~= nil and Game.LekmodIsBlackout()) then
+			if (bCheckDiplomat and Game.IsBlackout ~= nil and Game.IsBlackout()) then
 				bCheckDiplomat = false;
 			end
 			-- LEKMOD: diplomats can also be posted in City-States
@@ -1490,13 +1490,13 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 			local strNoDiplomat = nil;
 			if (bCheckDiplomat and not Players[v.PlayerID]:IsMinorCiv()) then
 				local iBanTurns = 0;
-				if (pActivePlayer.LekmodGetDiplomatBanTurns ~= nil) then
-					iBanTurns = pActivePlayer:LekmodGetDiplomatBanTurns(v.PlayerID);
+				if (pActivePlayer.GetDiplomatBanTurns ~= nil) then
+					iBanTurns = pActivePlayer:GetDiplomatBanTurns(v.PlayerID);
 				end
 				if (not Teams[city:GetTeam()]:IsAllowsOpenBordersToTeam(Game.GetActiveTeam())) then
-					strNoDiplomat = Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_NEEDS_OPEN_BORDERS_TT");
+					strNoDiplomat = Locale.Lookup("TXT_KEY_EO_DIPLOMAT_NEEDS_OPEN_BORDERS_TT");
 				elseif (iBanTurns > 0) then
-					strNoDiplomat = Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_BANNED_TT", Players[v.PlayerID]:GetCivilizationShortDescriptionKey(), iBanTurns);
+					strNoDiplomat = Locale.Lookup("TXT_KEY_EO_DIPLOMAT_BANNED_TT", Players[v.PlayerID]:GetCivilizationShortDescriptionKey(), iBanTurns);
 				end
 			end
 
@@ -1550,40 +1550,40 @@ function RefreshTheirCities(selectedAgentIndex, selectedAgentCurrentCityPlayerID
 end
 
 -- LEKMOD: coup chance and its parts
-function LekmodCoupInfoText(pPlayer, iAgentID)
-	local c = pPlayer:LekmodGetCoupInfo(iAgentID);
+function CoupInfoText(pPlayer, iAgentID)
+	local c = pPlayer:GetCoupInfo(iAgentID);
 	local function dec(x100)
 		return (string.gsub(string.format("%.2f", x100 / 100), "%.?0+$", ""));
 	end
 	local strMult;
 	if (c.AllyLevel == 0) then
-		strMult = Locale.Lookup("TXT_KEY_LEKMOD_EO_COUP_MULT_HALVED", dec(c.Multiplier), dec(c.MyValue), c.MyLevel);
+		strMult = Locale.Lookup("TXT_KEY_EO_COUP_MULT_HALVED", dec(c.Multiplier), dec(c.MyValue), c.MyLevel);
 	else
-		strMult = Locale.Lookup("TXT_KEY_LEKMOD_EO_COUP_MULT", dec(c.Multiplier), dec(c.AllyValue), c.AllyLevel, dec(c.MyValue), c.MyLevel);
+		strMult = Locale.Lookup("TXT_KEY_EO_COUP_MULT", dec(c.Multiplier), dec(c.AllyValue), c.AllyLevel, dec(c.MyValue), c.MyLevel);
 	end
 	local strPolicy = "";
 	if (c.Policy ~= 0) then
-		strPolicy = "[NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_COUP_POLICY", c.Policy);
+		strPolicy = "[NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_COUP_POLICY", c.Policy);
 	end
 	local strText = Locale.Lookup("TXT_KEY_LEKMOD_EO_COUP_TT", c.Chance, c.AllyInfluence - c.MyInfluence, c.AllyInfluence, c.MyInfluence)
-		.. "[NEWLINE]" .. strMult .. strPolicy .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_COUP_FORMULA");
+		.. "[NEWLINE]" .. strMult .. strPolicy .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_COUP_FORMULA");
 	return c.Chance, strText;
 end
 
 -- LEKMOD: wrap long [ICON_BULLET] lines ourselves so the wrapped part starts under the text, not under the bullet
 -- (same estimate as SocialPolicyPopup: tooltip font widths measured from a screenshot, 2026-10-11; the game wraps tooltips at about 300 px)
-local LEKMOD_BULLET_LINE_PIXELS = 275;
-local LEKMOD_BULLET_INDENT = "     ";	-- 5 spaces = about the bullet icon plus its gap (22 px)
-local LEKMOD_CHAR_PIXELS = { [" "] = 4, ["i"] = 3, ["l"] = 3, ["j"] = 3, ["."] = 3, [","] = 3, [";"] = 3, [":"] = 3, ["'"] = 3, ["!"] = 3, ["|"] = 3,
+local BULLET_LINE_PIXELS = 275;
+local BULLET_INDENT = "     ";	-- 5 spaces = about the bullet icon plus its gap (22 px)
+local CHAR_PIXELS = { [" "] = 4, ["i"] = 3, ["l"] = 3, ["j"] = 3, ["."] = 3, [","] = 3, [";"] = 3, [":"] = 3, ["'"] = 3, ["!"] = 3, ["|"] = 3,
 	["f"] = 4, ["t"] = 4, ["r"] = 4, ["("] = 4, [")"] = 4, ["I"] = 4, ["m"] = 10, ["w"] = 9, ["M"] = 11, ["W"] = 11, ["%"] = 9 };
-local function LekmodVisibleLength(s)
+local function VisibleLength(s)
 	s = string.gsub(s, "%[COLOR_[%w_]+%]", "");
 	s = string.gsub(s, "%[ENDCOLOR%]", "");
 	local iWidth = 0;
 	s = string.gsub(s, "%[ICON_[%w_]+%]", function() iWidth = iWidth + 22; return ""; end);
 	for i = 1, string.len(s) do
 		local c = string.sub(s, i, i);
-		local w = LEKMOD_CHAR_PIXELS[c];
+		local w = CHAR_PIXELS[c];
 		if w == nil then
 			w = (string.find(c, "%u") ~= nil) and 8 or 6.5;
 		end
@@ -1591,8 +1591,8 @@ local function LekmodVisibleLength(s)
 	end
 	return iWidth * 1.18;
 end
-function LekmodHangingIndent(text, iPixels)
-	iPixels = iPixels or LEKMOD_BULLET_LINE_PIXELS;
+function HangingIndent(text, iPixels)
+	iPixels = iPixels or BULLET_LINE_PIXELS;
 	if text == nil or string.find(text, "[ICON_BULLET]", 1, true) == nil then
 		return text;
 	end
@@ -1603,13 +1603,13 @@ function LekmodHangingIndent(text, iPixels)
 		if i == nil then break; end
 		local line = string.sub(rest, 1, i - 1);
 		rest = string.sub(rest, i + 9);
-		if string.find(line, "[ICON_BULLET]", 1, true) == 1 and LekmodVisibleLength(line) > iPixels then
+		if string.find(line, "[ICON_BULLET]", 1, true) == 1 and VisibleLength(line) > iPixels then
 			local current = "";
 			for word in string.gmatch(line, "%S+") do
 				local candidate = (current == "") and word or (current .. " " .. word);
-				if current ~= "" and LekmodVisibleLength(candidate) > iPixels then
+				if current ~= "" and VisibleLength(candidate) > iPixels then
 					table.insert(out, current);
-					current = LEKMOD_BULLET_INDENT .. word;
+					current = BULLET_INDENT .. word;
 				else
 					current = candidate;
 				end
@@ -1623,8 +1623,8 @@ function LekmodHangingIndent(text, iPixels)
 end
 
 -- LEKMOD: the activity icon left of the progress bar; diplomats show a level-up arrow (art_sources/tools/build_levelup_icon.py)
-function LekmodSetActivityIcon(control, progressBarState)
-	if (progressBarState.LekmodLevelUpIcon) then
+function SetActivityIcon(control, progressBarState)
+	if (progressBarState.LevelUpIcon) then
 		control:SetTexture("lekmod_esp_levelup45.dds");
 		control:SetTextureOffsetVal(0, 0);
 	else
@@ -1635,17 +1635,17 @@ end
 
 -- LEKMOD: full tech chance as far as the player can know it (same as the DLL steal roll, with the visible catch chance):
 -- (100% - catch chance) x (stealing spy level - 1) / 4
-function LekmodFullTechChance(info)
+function FullTechChance(info)
 	return math.floor(info.Chance * math.max(0, math.min(4, info.Strength - 1)) / 4);
 end
 
 -- LEKMOD: full tech toggle: the shown state follows each click at once
-g_LekmodFullTechPending = {};
-function LekmodSetFullTechText(button, bFullTech)
+g_FullTechPending = {};
+function SetFullTechText(button, bFullTech)
 	if (bFullTech) then
-		button:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_FULL_TECH_ON");
+		button:LocalizeAndSetText("TXT_KEY_EO_FULL_TECH_ON");
 	else
-		button:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_FULL_TECH_OFF");
+		button:LocalizeAndSetText("TXT_KEY_EO_FULL_TECH_OFF");
 	end
 end
 
@@ -1655,67 +1655,67 @@ local function LekmodDec(x100)
 end
 
 -- LEKMOD: turns the city owner's buildings add to every steal (Kremlin, Great Firewall), listed with the defense
-local function LekmodTurnsLines(info)
+local function TurnsLines(info)
 	local str = "";
 	if (info.ExtraTurnsParts ~= nil) then
 		for _, part in ipairs(info.ExtraTurnsParts) do
-			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_TURNS_PART", part.Value, Locale.Lookup(part.Key));
+			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_TURNS_PART", part.Value, Locale.Lookup(part.Key));
 		end
 	end
 	return str;
 end
-local function LekmodPartLines(parts)
+local function PartLines(parts)
 	local str = "";
 	for _, part in ipairs(parts) do
-		str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_PART_LINE", part.Value, Locale.Lookup(part.Key));
+		str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_PART_LINE", part.Value, Locale.Lookup(part.Key));
 	end
 	if (#parts == 0) then
-		str = "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_PART_NONE");
+		str = "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_PART_NONE");
 	end
 	return str;
 end
 
--- catch chance of a spy with this strength (same as the DLL CvPlayerEspionage::LekmodGetCatchChance):
+-- catch chance of a spy with this strength (same as the DLL CvPlayerEspionage::GetCatchChance):
 -- 10% per defense building + a guard part from guard level - spy strength (-4 or less .. +4 or more), at most 100%
-local LEKMOD_GUARD_PART_BY_GAP = { 0, 5, 10, 20, 33, 50, 67, 83, 100 };
-local function LekmodGuardPart(iGuardLevel, iStrength)
+local GUARD_PART_BY_GAP = { 0, 5, 10, 20, 33, 50, 67, 83, 100 };
+local function GuardPart(iGuardLevel, iStrength)
 	if (iGuardLevel <= 0) then
 		return 0;
 	end
 	local iGap = math.max(-4, math.min(4, iGuardLevel - iStrength));
-	return LEKMOD_GUARD_PART_BY_GAP[iGap + 5];
+	return GUARD_PART_BY_GAP[iGap + 5];
 end
 local function LekmodCatch(iFromBuildings, iGuardLevel, iStrength)
-	return math.min(100, iFromBuildings + LekmodGuardPart(iGuardLevel, iStrength));
+	return math.min(100, iFromBuildings + GuardPart(iGuardLevel, iStrength));
 end
 
-function LekmodStealInfoText(info)
+function StealInfoText(info)
 	local str;
 	if (info.FullTech) then
-		str = Locale.Lookup("TXT_KEY_LEKMOD_EO_STEAL_FULL_TECH_LINE", info.Turns, LekmodFullTechChance(info));
+		str = Locale.Lookup("TXT_KEY_EO_STEAL_FULL_TECH_LINE", info.Turns, FullTechChance(info));
 	else
-		str = Locale.Lookup("TXT_KEY_LEKMOD_EO_STEAL_LINE", info.Turns, info.StealAmount);
+		str = Locale.Lookup("TXT_KEY_EO_STEAL_LINE", info.Turns, info.StealAmount);
 	end
 	str = "[NEWLINE][NEWLINE]" .. str;
 	-- Iron Curtain, Kremlin, Great Firewall, Diplomatic Transparency
 	if (info.Slower ~= nil and info.Slower > 0) then
-		str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_STEAL_SLOWER", info.Slower);
+		str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_STEAL_SLOWER", info.Slower);
 		for _, part in ipairs(info.SlowerParts) do
-			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_SLOWER_PART", part.Value, Locale.Lookup(part.Key));
+			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_SLOWER_PART", part.Value, Locale.Lookup(part.Key));
 		end
 	end
-	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_CAUGHT_HEADER");
-	str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_CAUGHT_BUILDINGS", info.CatchFromBuildings, info.DefenseBuildings);
-	str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_CAUGHT_GUARD",
-		LekmodGuardPart(1, info.Strength), LekmodGuardPart(5, info.Strength));
-	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_YOUR_STRENGTH", info.Strength) .. LekmodPartLines(info.StrengthParts);
-	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_THEIR_DEFENSE", info.Defense) .. LekmodPartLines(info.DefenseParts) .. LekmodTurnsLines(info);
-	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_STEAL_RULE");
+	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_CAUGHT_HEADER");
+	str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_CAUGHT_BUILDINGS", info.CatchFromBuildings, info.DefenseBuildings);
+	str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_CAUGHT_GUARD",
+		GuardPart(1, info.Strength), GuardPart(5, info.Strength));
+	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_YOUR_STRENGTH", info.Strength) .. PartLines(info.StrengthParts);
+	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_THEIR_DEFENSE", info.Defense) .. PartLines(info.DefenseParts) .. TurnsLines(info);
+	str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_STEAL_RULE");
 	return str;
 end
 
-function LekmodAdjustAgent(pPlayer, agent)
-	if (pPlayer.LekmodGetSpyStealInfo == nil) then
+function AdjustAgent(pPlayer, agent)
+	if (pPlayer.GetSpyStealInfo == nil) then
 		return;
 	end
 	if (agent.State == "TXT_KEY_SPY_STATE_RIGGING_ELECTION") then
@@ -1723,7 +1723,7 @@ function LekmodAdjustAgent(pPlayer, agent)
 		agent.PercentComplete = 100;
 		agent.TurnsLeft = -1;
 	elseif (agent.State == "TXT_KEY_SPY_STATE_SCHMOOZING") then
-		local info = pPlayer:LekmodGetSpyStealInfo(agent.AgentID);
+		local info = pPlayer:GetSpyStealInfo(agent.AgentID);
 		if (info.Level < 5) then
 			agent.PercentComplete = math.floor(info.TurnsInCity * 100 / 25);
 			agent.TurnsLeft = math.max(1, 25 - info.TurnsInCity);
@@ -1734,9 +1734,9 @@ function LekmodAdjustAgent(pPlayer, agent)
 	end
 end
 
-local function LekmodAgentActivityRaw(pPlayer, agent, city)
+local function AgentActivityRaw(pPlayer, agent, city)
 	local state = agent.State;
-	local info = pPlayer:LekmodGetSpyStealInfo(agent.AgentID);
+	local info = pPlayer:GetSpyStealInfo(agent.AgentID);
 	local strCity = "";
 	if (city ~= nil) then
 		strCity = city:GetName();
@@ -1745,100 +1745,100 @@ local function LekmodAgentActivityRaw(pPlayer, agent, city)
 		if (city == nil) then
 			return nil;
 		elseif (info.MinorCiv) then
-			return Locale.Lookup("TXT_KEY_LEKMOD_EO_SETTLING_CS_TT", agent.Rank, agent.Name, strCity);
+			return Locale.Lookup("TXT_KEY_EO_SETTLING_CS_TT", agent.Rank, agent.Name, strCity);
 		elseif (state == "TXT_KEY_SPY_STATE_SURVEILLANCE" and agent.TurnsLeft >= 0) then
-			return Locale.Lookup("TXT_KEY_LEKMOD_EO_SETTLING_TT", agent.Rank, agent.Name, strCity) .. LekmodStealInfoText(info);
+			return Locale.Lookup("TXT_KEY_EO_SETTLING_TT", agent.Rank, agent.Name, strCity) .. StealInfoText(info);
 		elseif (state == "TXT_KEY_SPY_STATE_SURVEILLANCE") then
-			return Locale.Lookup("TXT_KEY_LEKMOD_EO_NOTHING_TO_STEAL_TT", agent.Rank, agent.Name, strCity) .. LekmodStealInfoText(info);
+			return Locale.Lookup("TXT_KEY_EO_NOTHING_TO_STEAL_TT", agent.Rank, agent.Name, strCity) .. StealInfoText(info);
 		end
-		return Locale.Lookup("TXT_KEY_LEKMOD_EO_STEALING_TT", agent.Rank, agent.Name, strCity) .. LekmodStealInfoText(info);
+		return Locale.Lookup("TXT_KEY_EO_STEALING_TT", agent.Rank, agent.Name, strCity) .. StealInfoText(info);
 	elseif (state == "TXT_KEY_SPY_STATE_RIGGING_ELECTION") then
 		return Locale.Lookup("TXT_KEY_EO_SPY_RIGGING_ELECTIONS_TT", agent.Rank, agent.Name, strCity, LekmodDec(20 * info.Level));
 	elseif (state == "TXT_KEY_SPY_STATE_COUNTER_INTEL") then
-		local str = Locale.Lookup("TXT_KEY_LEKMOD_EO_COUNTER_INTEL_TT", agent.Rank, agent.Name, strCity);
+		local str = Locale.Lookup("TXT_KEY_EO_COUNTER_INTEL_TT", agent.Rank, agent.Name, strCity);
 		for s = 1, 5 do
-			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_GUARD_CATCH_LINE", s, LekmodCatch(info.CatchFromBuildings, info.GuardLevel, s));
+			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_GUARD_CATCH_LINE", s, LekmodCatch(info.CatchFromBuildings, info.GuardLevel, s));
 		end
 		if (info.CatchFromBuildings > 0) then
-			str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_GUARD_BUILDINGS_PART", info.CatchFromBuildings);
-			str = str .. "[NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_GUARD_HIDDEN");
+			str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_GUARD_BUILDINGS_PART", info.CatchFromBuildings);
+			str = str .. "[NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_GUARD_HIDDEN");
 		else
-			str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_GUARD_HIDDEN");
+			str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_GUARD_HIDDEN");
 		end
-		str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_YOUR_DEFENSE", info.Defense) .. LekmodPartLines(info.DefenseParts) .. LekmodTurnsLines(info);
+		str = str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_YOUR_DEFENSE", info.Defense) .. PartLines(info.DefenseParts) .. TurnsLines(info);
 		if (info.Level >= 3) then
-			return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_SWEEP_READY");
+			return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_SWEEP_READY");
 		end
-		return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_SWEEP_LATER");
+		return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_SWEEP_LATER");
 	elseif (state == "TXT_KEY_SPY_STATE_MAKING_INTRODUCTIONS") then
 		return Locale.Lookup("TXT_KEY_SPY_STATE_MAKING_INTRODUCTIONS_TT", agent.Rank, agent.Name, strCity);
 	elseif (state == "TXT_KEY_SPY_STATE_SCHMOOZING") then
 		local str;
 		if (info.MinorCiv) then
-			str = Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_CS_TT", agent.Rank, agent.Name, strCity, LekmodDec(33 * info.Level), 50 * info.Level);
+			str = Locale.Lookup("TXT_KEY_EO_DIPLOMAT_CS_TT", agent.Rank, agent.Name, strCity, LekmodDec(33 * info.Level), 50 * info.Level);
 		else
-			str = Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_CAPITAL_TT", agent.Rank, agent.Name, strCity);
+			str = Locale.Lookup("TXT_KEY_EO_DIPLOMAT_CAPITAL_TT", agent.Rank, agent.Name, strCity);
 			if (not info.TechGap) then
-				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_NO_TECH");
+				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_NO_TECH");
 			else
-				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_SCIENCE_LINE", LekmodDec(info.DiplomatScience), 2 * info.Level, strCity);
+				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_SCIENCE_LINE", LekmodDec(info.DiplomatScience), 2 * info.Level, strCity);
 				if (info.AtWar) then
-					str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_AT_WAR");
+					str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_AT_WAR");
 				end
 			end
-			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_GOLD_LINE", 15 * info.Level, strCity);
+			str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_GOLD_LINE", 15 * info.Level, strCity);
 			if (info.Level >= 3) then
-				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_SPY_BONUS");
+				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_SPY_BONUS");
 			else
-				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_SPY_BONUS_LATER");
+				str = str .. "[NEWLINE][ICON_BULLET] " .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_SPY_BONUS_LATER");
 			end
 		end
 		if (info.Level < 5) then
-			return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_LEVEL_TT", math.max(1, 25 - info.TurnsInCity));
+			return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_LEVEL_TT", math.max(1, 25 - info.TurnsInCity));
 		end
-		return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_DIPLOMAT_MAX_LEVEL");
+		return str .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_DIPLOMAT_MAX_LEVEL");
 	end
 	return nil;
 end
 
-function LekmodAgentActivityTT(pPlayer, agent, city)
-	if (pPlayer.LekmodGetSpyStealInfo == nil or agent == nil) then
+function AgentActivityTT(pPlayer, agent, city)
+	if (pPlayer.GetSpyStealInfo == nil or agent == nil) then
 		return nil;
 	end
-	return LekmodHangingIndent(LekmodAgentActivityRaw(pPlayer, agent, city));
+	return HangingIndent(AgentActivityRaw(pPlayer, agent, city));
 end
 
 -- LEKMOD: the second tab shows the rules instead of the (AI-only) intrigue messages.
 -- It opens on the agents page; the spy and diplomat icons (top right) switch to their pages.
-local LEKMOD_RULES_LINE_PIXELS = 700;	-- the rules label wraps at 780 px; our own wrap stays below it
-local g_LekmodRulesPage = "AGENTS";
-function LekmodShowRules(page)
+local RULES_LINE_PIXELS = 700;	-- the rules label wraps at 780 px; our own wrap stays below it
+local g_RulesPage = "AGENTS";
+function ShowRules(page)
 	if (page ~= nil) then
-		g_LekmodRulesPage = page;
+		g_RulesPage = page;
 	end
 	Controls.IntrigueMessageHeaders:SetHide(true);
 	Controls.IntrigueMessageScrollPanel:SetHide(true);
 	Controls.NoIntrigueAvailable:SetHide(true);
 	-- an empty last line keeps a gap between the text and the bottom edge
-	Controls.LekmodRulesText:SetText(LekmodHangingIndent(Locale.Lookup("TXT_KEY_LEKMOD_EO_RULES_" .. g_LekmodRulesPage), LEKMOD_RULES_LINE_PIXELS) .. "[NEWLINE] ");
-	Controls.LekmodRulesStack:CalculateSize();
-	Controls.LekmodRulesStack:ReprocessAnchoring();
-	Controls.LekmodRulesScroll:CalculateInternalSize();
-	Controls.LekmodRulesScroll:SetScrollValue(0);
+	Controls.RulesText:SetText(HangingIndent(Locale.Lookup("TXT_KEY_EO_RULES_" .. g_RulesPage), RULES_LINE_PIXELS) .. "[NEWLINE] ");
+	Controls.RulesStack:CalculateSize();
+	Controls.RulesStack:ReprocessAnchoring();
+	Controls.RulesScroll:CalculateInternalSize();
+	Controls.RulesScroll:SetScrollValue(0);
 end
-if (Controls.LekmodRulesSpyButton ~= nil) then
-	Controls.LekmodRulesSpyButton:RegisterCallback(Mouse.eLClick, function() LekmodShowRules("SPIES"); end);
-	Controls.LekmodRulesDiplomatButton:RegisterCallback(Mouse.eLClick, function() LekmodShowRules("DIPLOMATS"); end);
+if (Controls.RulesSpyButton ~= nil) then
+	Controls.RulesSpyButton:RegisterCallback(Mouse.eLClick, function() ShowRules("SPIES"); end);
+	Controls.RulesDiplomatButton:RegisterCallback(Mouse.eLClick, function() ShowRules("DIPLOMATS"); end);
 end
 
 -- LEKMOD: enemy spies we caught: Execute / Evict / decide later (Execute when the turn ends)
-g_LekmodCaughtDismissed = false;
-function LekmodPromptCaughtSpy()
+g_CaughtDismissed = false;
+function PromptCaughtSpy()
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if (g_LekmodCaughtDismissed or pPlayer.LekmodGetCaughtSpies == nil) then
+	if (g_CaughtDismissed or pPlayer.GetCaughtSpies == nil) then
 		return;
 	end
-	local caught = pPlayer:LekmodGetCaughtSpies();
+	local caught = pPlayer:GetCaughtSpies();
 	if (#caught == 0) then
 		return;
 	end
@@ -1851,24 +1851,24 @@ function LekmodPromptCaughtSpy()
 		Network.SendGiftUnit(entry.Entry, -21);
 		Controls.LekmodLater:SetHide(true);
 	end
-	Controls.ConfirmText:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_CAUGHT_QUESTION", Players[entry.OwnerID]:GetCivilizationAdjectiveKey(), entry.Name, entry.CityName);
+	Controls.ConfirmText:LocalizeAndSetText("TXT_KEY_EO_CAUGHT_QUESTION", Players[entry.OwnerID]:GetCivilizationAdjectiveKey(), entry.Name, entry.CityName);
 	Controls.LekmodLater:SetHide(false);
 	Controls.ConfirmContent:CalculateSize();
 	local width, height = Controls.ConfirmContent:GetSizeVal();
 	Controls.ConfirmFrame:SetSizeVal(width + 60, height + 120);
 	Controls.ChooseConfirm:SetHide(false);
-	Controls.YesString:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_EXECUTE");
-	Controls.NoString:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_EVICT");
+	Controls.YesString:LocalizeAndSetText("TXT_KEY_EO_EXECUTE");
+	Controls.NoString:LocalizeAndSetText("TXT_KEY_EO_EVICT");
 end
 Controls.LekmodLater:RegisterCallback(Mouse.eLClick, function()
-	g_LekmodCaughtDismissed = true;
+	g_CaughtDismissed = true;
 	Controls.LekmodLater:SetHide(true);
 	Controls.ChooseConfirm:SetHide(true);
-	LekmodResetConfirmYes();
+	ResetConfirmYes();
 end);
 
 -- LEKMOD: other civilizations' diplomats in our capital (+1 Delegate each); the button asks about each in turn: Expel / Keep
-function LekmodPromptExpel(diplomats, index)
+function PromptExpel(diplomats, index)
 	local entry = diplomats[index];
 	if (entry == nil) then
 		return;
@@ -1878,36 +1878,36 @@ function LekmodPromptExpel(diplomats, index)
 		Network.SendGiftUnit(entry.OwnerID, -29);
 	end
 	g_DenyAction = function()
-		LekmodPromptExpel(diplomats, index + 1);
+		PromptExpel(diplomats, index + 1);
 	end
-	Controls.ConfirmText:SetText(Locale.Lookup("TXT_KEY_LEKMOD_EO_EXPEL_QUESTION", adjective, entry.Name) .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_EXPEL_TT"));
+	Controls.ConfirmText:SetText(Locale.Lookup("TXT_KEY_EO_EXPEL_QUESTION", adjective, entry.Name) .. "[NEWLINE][NEWLINE]" .. Locale.Lookup("TXT_KEY_EO_EXPEL_TT"));
 	Controls.ConfirmContent:CalculateSize();
 	local width, height = Controls.ConfirmContent:GetSizeVal();
 	Controls.ConfirmFrame:SetSizeVal(width + 60, height + 120);
 	Controls.ChooseConfirm:SetHide(false);
-	Controls.YesString:LocalizeAndSetText("TXT_KEY_LEKMOD_EO_EXPEL");
+	Controls.YesString:LocalizeAndSetText("TXT_KEY_EO_EXPEL");
 	Controls.NoString:LocalizeAndSetText("TXT_KEY_NO_BUTTON");
 end
 
-function LekmodRefreshHostedDiplomats()
-	if (Controls.LekmodHostedButton == nil) then
+function RefreshHostedDiplomats()
+	if (Controls.HostedButton == nil) then
 		return;
 	end
 	local pPlayer = Players[Game.GetActivePlayer()];
-	if (pPlayer.LekmodGetHostedDiplomats == nil) then
-		Controls.LekmodHostedButton:SetHide(true);
+	if (pPlayer.GetHostedDiplomats == nil) then
+		Controls.HostedButton:SetHide(true);
 		return;
 	end
-	local diplomats = pPlayer:LekmodGetHostedDiplomats();
-	Controls.LekmodHostedButton:SetHide(#diplomats == 0);
-	Controls.LekmodHostedLabel:SetText(Locale.Lookup("TXT_KEY_LEKMOD_EO_HOSTED_DIPLOMATS") .. ": " .. #diplomats);
-	local tips = { Locale.Lookup("TXT_KEY_LEKMOD_EO_HOSTED_DIPLOMATS_TT"), "" };
+	local diplomats = pPlayer:GetHostedDiplomats();
+	Controls.HostedButton:SetHide(#diplomats == 0);
+	Controls.HostedLabel:SetText(Locale.Lookup("TXT_KEY_EO_HOSTED_DIPLOMATS") .. ": " .. #diplomats);
+	local tips = { Locale.Lookup("TXT_KEY_EO_HOSTED_DIPLOMATS_TT"), "" };
 	for _, entry in ipairs(diplomats) do
-		table.insert(tips, "[ICON_BULLET]" .. Locale.Lookup("TXT_KEY_LEKMOD_EO_HOSTED_DIPLOMAT_LINE", Players[entry.OwnerID]:GetCivilizationAdjectiveKey(), entry.Name, entry.Level));
+		table.insert(tips, "[ICON_BULLET]" .. Locale.Lookup("TXT_KEY_EO_HOSTED_DIPLOMAT_LINE", Players[entry.OwnerID]:GetCivilizationAdjectiveKey(), entry.Name, entry.Level));
 	end
-	Controls.LekmodHostedButton:SetToolTipString(table.concat(tips, "[NEWLINE]"));
-	Controls.LekmodHostedButton:RegisterCallback(Mouse.eLClick, function()
-		LekmodPromptExpel(diplomats, 1);
+	Controls.HostedButton:SetToolTipString(table.concat(tips, "[NEWLINE]"));
+	Controls.HostedButton:RegisterCallback(Mouse.eLClick, function()
+		PromptExpel(diplomats, 1);
 	end);
 end
 
@@ -1936,21 +1936,21 @@ function Refresh()
 		RefreshMyCities();
 		RefreshTheirCities();
 		RefreshIntrigue();
-		LekmodPromptCaughtSpy();
+		PromptCaughtSpy();
 	end
-	LekmodRefreshHostedDiplomats();
+	RefreshHostedDiplomats();
 end
 Events.SerialEventEspionageScreenDirty.Add(Refresh);
 
 -- LEKMOD: the diplomat choice may grey out the Yes button; every other confirmation gets it back
-function LekmodResetConfirmYes()
+function ResetConfirmYes()
 	Controls.Yes:SetDisabled(false);
 	Controls.YesString:SetAlpha(1);
 end
 
 function OnYes( )
 	Controls.ChooseConfirm:SetHide(true);
-	LekmodResetConfirmYes();
+	ResetConfirmYes();
 
 	if(g_ConfirmAction ~= nil) then
 		g_ConfirmAction();
@@ -1960,7 +1960,7 @@ Controls.Yes:RegisterCallback( Mouse.eLClick, OnYes );
 
 function OnNo( )
 	Controls.ChooseConfirm:SetHide(true);
-	LekmodResetConfirmYes();
+	ResetConfirmYes();
 	Controls.LekmodLater:SetHide(true);
 	if (g_DenyAction ~= nil) then
 		g_DenyAction();
@@ -1971,8 +1971,8 @@ Controls.No:RegisterCallback( Mouse.eLClick, OnNo );
 
 ----------------------------------------------------------------
 function RefreshIntrigue()
-	if (Controls.LekmodRulesText ~= nil) then
-		LekmodShowRules(); -- LEKMOD
+	if (Controls.RulesText ~= nil) then
+		ShowRules(); -- LEKMOD
 		return;
 	end
 	local pActivePlayer = Players[Game.GetActivePlayer()];

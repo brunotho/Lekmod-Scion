@@ -38,13 +38,13 @@ CvEspionageSpy::CvEspionageSpy()
 	, m_eSpyState(NUM_SPY_STATES)
 	, m_iReviveCounter(0)
 	, m_bIsDiplomat(false)
-#ifdef LEKMOD_SPY_REWORK
-	, m_iLekmodTurnsInCity(0)
-	, m_iLekmodSightRadius(0)
-	, m_bLekmodFullTech(false)
-	, m_iLekmodSightX(-1)
-	, m_iLekmodSightY(-1)
-	, m_iLekmodSightShareMask(0)
+#ifdef SPY_REWORK
+	, m_iTurnsInCity(0)
+	, m_iSightRadius(0)
+	, m_bFullTech(false)
+	, m_iSightX(-1)
+	, m_iSightY(-1)
+	, m_iSightShareMask(0)
 #endif
 	, m_bEvaluateReassignment(true)
 {
@@ -79,31 +79,31 @@ FDataStream& operator>>(FDataStream& loadFrom, CvEspionageSpy& writeTo)
 	
 	loadFrom >> writeTo.m_bEvaluateReassignment;
 	writeTo.m_bEvaluateReassignment = true;
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	if (uiVersion >= 2)
-		loadFrom >> writeTo.m_iLekmodTurnsInCity;
+		loadFrom >> writeTo.m_iTurnsInCity;
 	else
-		writeTo.m_iLekmodTurnsInCity = 0;
+		writeTo.m_iTurnsInCity = 0;
 	if (uiVersion >= 3)
 	{
-		loadFrom >> writeTo.m_iLekmodSightRadius;
-		loadFrom >> writeTo.m_iLekmodSightX;
-		loadFrom >> writeTo.m_iLekmodSightY;
+		loadFrom >> writeTo.m_iSightRadius;
+		loadFrom >> writeTo.m_iSightX;
+		loadFrom >> writeTo.m_iSightY;
 	}
 	else
 	{
-		writeTo.m_iLekmodSightRadius = 0;
-		writeTo.m_iLekmodSightX = -1;
-		writeTo.m_iLekmodSightY = -1;
+		writeTo.m_iSightRadius = 0;
+		writeTo.m_iSightX = -1;
+		writeTo.m_iSightY = -1;
 	}
 	if (uiVersion >= 4)
-		loadFrom >> writeTo.m_bLekmodFullTech;
+		loadFrom >> writeTo.m_bFullTech;
 	else
-		writeTo.m_bLekmodFullTech = false;
+		writeTo.m_bFullTech = false;
 	if (uiVersion >= 5)
-		loadFrom >> writeTo.m_iLekmodSightShareMask;
+		loadFrom >> writeTo.m_iSightShareMask;
 	else
-		writeTo.m_iLekmodSightShareMask = 0;
+		writeTo.m_iSightShareMask = 0;
 #endif
 
 	return loadFrom;
@@ -112,7 +112,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvEspionageSpy& writeTo)
 /// Serialization write
 FDataStream& operator<<(FDataStream& saveTo, const CvEspionageSpy& readFrom)
 {
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	uint uiVersion = 5;
 #else
 	uint uiVersion = 1;
@@ -127,13 +127,13 @@ FDataStream& operator<<(FDataStream& saveTo, const CvEspionageSpy& readFrom)
 	saveTo << readFrom.m_iReviveCounter;
 	saveTo << readFrom.m_bIsDiplomat;
 	saveTo << readFrom.m_bEvaluateReassignment;
-#ifdef LEKMOD_SPY_REWORK
-	saveTo << readFrom.m_iLekmodTurnsInCity;
-	saveTo << readFrom.m_iLekmodSightRadius;
-	saveTo << readFrom.m_iLekmodSightX;
-	saveTo << readFrom.m_iLekmodSightY;
-	saveTo << readFrom.m_bLekmodFullTech;
-	saveTo << readFrom.m_iLekmodSightShareMask;
+#ifdef SPY_REWORK
+	saveTo << readFrom.m_iTurnsInCity;
+	saveTo << readFrom.m_iSightRadius;
+	saveTo << readFrom.m_iSightX;
+	saveTo << readFrom.m_iSightY;
+	saveTo << readFrom.m_bFullTech;
+	saveTo << readFrom.m_iSightShareMask;
 #endif
 
 	return saveTo;
@@ -230,13 +230,13 @@ void CvPlayerEspionage::Reset()
 #ifdef ESPIONAGE_SYSTEM_REWORK
 	m_aaPlayerScienceToStealList.clear();
 #endif
-#ifdef LEKMOD_SPY_REWORK
-	m_aLekmodCaught.clear();
+#ifdef SPY_REWORK
+	m_aCaught.clear();
 #endif
 	for(uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
 	{
-#ifdef LEKMOD_DIPLOMAT_RULES
-		m_aiLekmodExpelBanUntil[ui] = -1;
+#ifdef DIPLOMAT_RULES
+		m_aiExpelBanUntil[ui] = -1;
 #endif
 		m_aiMaxTechCost[ui] = -1;
 		m_aHeistLocations[ui].clear();
@@ -248,11 +248,11 @@ void CvPlayerEspionage::Reset()
 void CvPlayerEspionage::DoTurn()
 {
 	AI_PERF_FORMAT("AI-perf.csv", ("CvPlayerEspionage::DoTurn, Turn %03d, %s", GC.getGame().getElapsedGameTurns(), m_pPlayer->getCivilizationShortDescription()) );
-#ifdef LEKMOD_SPY_REWORK
-	LekmodResolveOldCaughtSpies();
+#ifdef SPY_REWORK
+	ResolveOldCaughtSpies();
 #endif
-#ifdef LEKMOD_SPY_WONDERS
-	LekmodEvictBlockedAgents();
+#ifdef SPY_WONDERS
+	EvictBlockedAgents();
 #endif
 	ProcessSpyMessages();
 
@@ -283,12 +283,12 @@ void CvPlayerEspionage::DoTurn()
 				{
 					if (m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() > 0)
 					{
-#ifdef LEKMOD_SPY_WONDERS
-						const int iLekmodStolen = std::min(m_pPlayer->GetPlayerTechs()->GetResearchCost(eTech) - kTeam.GetTeamTechs()->GetResearchProgress(eTech), m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom][m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() - 1]);
-						kTeam.GetTeamTechs()->ChangeResearchProgress(eTech, iLekmodStolen, m_pPlayer->GetID());
+#ifdef SPY_WONDERS
+						const int iStolen = std::min(m_pPlayer->GetPlayerTechs()->GetResearchCost(eTech) - kTeam.GetTeamTechs()->GetResearchProgress(eTech), m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom][m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() - 1]);
+						kTeam.GetTeamTechs()->ChangeResearchProgress(eTech, iStolen, m_pPlayer->GetID());
 						// MI6: the same amount as Gold
-						if (iLekmodStolen > 0 && LekmodPlayerBuildingValue(m_pPlayer->GetID(), LSB_STOLEN_SCIENCE_GOLD) > 0)
-							m_pPlayer->GetTreasury()->ChangeGold(iLekmodStolen);
+						if (iStolen > 0 && PlayerBuildingValue(m_pPlayer->GetID(), LSB_STOLEN_SCIENCE_GOLD) > 0)
+							m_pPlayer->GetTreasury()->ChangeGold(iStolen);
 #else
 						kTeam.GetTeamTechs()->ChangeResearchProgress(eTech, std::min(m_pPlayer->GetPlayerTechs()->GetResearchCost(eTech) - kTeam.GetTeamTechs()->GetResearchProgress(eTech), m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom][m_pPlayer->GetEspionage()->m_aaPlayerScienceToStealList[ePlayerToStealFrom].size() - 1]), m_pPlayer->GetID());
 #endif
@@ -405,9 +405,9 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 		if(pCityEspionage->HasReachedGoal(ePlayer))
 		{
 			pCityEspionage->ResetProgress(ePlayer);
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 			// Buildings.FastSpyEstablish (Ministry of Truth): spies and diplomats are established on arrival
-			if (pCity->getTeam() != m_pPlayer->getTeam() && LekmodPlayerBuildingValue(ePlayer, LSB_FAST_ESTABLISH) > 0)
+			if (pCity->getTeam() != m_pPlayer->getTeam() && PlayerBuildingValue(ePlayer, LSB_FAST_ESTABLISH) > 0)
 			{
 				if (pSpy->m_bIsDiplomat)
 				{
@@ -528,7 +528,7 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 #ifndef BUILD_STEALABLE_TECH_LIST_ONCE_PER_TURN
 		BuildStealableTechList(eCityOwner);
 #endif
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		// the steal interval follows strength and defense every turn
 		pCityEspionage->m_aiGoal[ePlayer] = CalcRequired(SPY_STATE_GATHERING_INTEL, pCity, uiSpyIndex);
 #endif
@@ -598,15 +598,15 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 			kHeistLocation.m_iY = pCity->getY();
 			m_aHeistLocations[eCityOwner].push_back(kHeistLocation);
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 			// One steal attempt: the normal steal always lands; a full-tech attempt succeeds with
 			// (100% - catch chance) x (stealing spy level - 1) / 4: level 3 half of it, level 4 three quarters, level 5+ all of it.
 			// Either way the spy is caught with the city's catch chance (buildings + hidden guard).
 			{
-				const int iStrength = LekmodGetSpyStrength(uiSpyIndex, pCity);
-				const int iCatch = LekmodGetCatchChance(pCity, iStrength);
-				const bool bFullTech = pSpy->m_bLekmodFullTech && (int)pSpy->m_eRank >= 2;
-				pSpy->m_bLekmodFullTech = false;
+				const int iStrength = GetSpyStrength(uiSpyIndex, pCity);
+				const int iCatch = GetCatchChance(pCity, iStrength);
+				const bool bFullTech = pSpy->m_bFullTech && (int)pSpy->m_eRank >= 2;
+				pSpy->m_bFullTech = false;
 				const int iFullTechChance = (100 - iCatch) * std::max(0, std::min(4, iStrength - 1)) / 4;
 				const bool bStole = !bFullTech || GC.getGame().getJonRandNum(100, "Lekmod spy full tech roll") < iFullTechChance;
 				const bool bCaught = iCatch > 0 && GC.getGame().getJonRandNum(100, "Lekmod spy catch roll") < iCatch;
@@ -620,7 +620,7 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 				{
 					// 8 turns of the city's Science, used toward a technology the player picks; a full-tech steal
 					// stores an amount larger than any tech, so the picked technology is completed (user, 2026-10-13)
-					const int iAmount = bFullTech ? LEKMOD_SPY_FULL_TECH_SCIENCE : std::max(1, pCity->getYieldRateTimes100(YIELD_SCIENCE, false) * 8 / 100);
+					const int iAmount = bFullTech ? SPY_FULL_TECH_SCIENCE : std::max(1, pCity->getYieldRateTimes100(YIELD_SCIENCE, false) * 8 / 100);
 					m_aiNumTechsToStealList[eCityOwner] = m_aiNumTechsToStealList[eCityOwner] + 1;
 					m_aaPlayerScienceToStealList[eCityOwner].push_back(iAmount);
 					pCityEspionage->m_aiNumTimesCityRobbed[eCityOwner]++;
@@ -648,8 +648,8 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 					CvNotifications* pNotifications = m_pPlayer->GetNotifications();
 					if (pNotifications)
 					{
-						Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_SPY_FULL_TECH_FAILED_S");
-						Localization::String strNotification = Localization::Lookup("TXT_KEY_LEKMOD_SPY_FULL_TECH_FAILED");
+						Localization::String strSummary = Localization::Lookup("TXT_KEY_SPY_FULL_TECH_FAILED_S");
+						Localization::String strNotification = Localization::Lookup("TXT_KEY_SPY_FULL_TECH_FAILED");
 						strNotification << GetSpyRankName(pSpy->m_eRank);
 						strNotification << m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName);
 						strNotification << pCity->getNameKey();
@@ -660,7 +660,7 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 				pCityEspionage->SetActivity(ePlayer, 0, iLekmodRate, CalcRequired(SPY_STATE_GATHERING_INTEL, pCity, uiSpyIndex));
 				if (bCaught)
 				{
-					LekmodSpyCaught(uiSpyIndex, pCity, /*bExecute*/ true);
+					SpyCaught(uiSpyIndex, pCity, /*bExecute*/ true);
 				}
 				break;
 			}
@@ -1075,25 +1075,25 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 		if(pSpy->m_eSpyState != SPY_STATE_DEAD)
 		{
 			UncoverIntrigue(uiSpyIndex);
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 			// diplomats gain a level every 25 turns in the same city
-			pSpy->m_iLekmodTurnsInCity++;
-			if (pSpy->m_iLekmodTurnsInCity >= 25)
+			pSpy->m_iTurnsInCity++;
+			if (pSpy->m_iTurnsInCity >= 25)
 			{
-				pSpy->m_iLekmodTurnsInCity = 0;
+				pSpy->m_iTurnsInCity = 0;
 				LevelUpSpy(uiSpyIndex);
 			}
 #endif
 		}
 		break;
 	case SPY_STATE_DEAD:
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		if (pSpy->m_iReviveCounter < 0)
 			return; // captured, waiting for the defender's choice
 #endif
 		pSpy->m_iReviveCounter++;
-#ifdef LEKMOD_SPY_WONDERS
-		if(pSpy->m_iReviveCounter >= std::max(1, iSpyTurnsToRevive + LekmodPlayerBuildingValue(m_pPlayer->GetID(), LSB_REVIVE_TURNS)))
+#ifdef SPY_WONDERS
+		if(pSpy->m_iReviveCounter >= std::max(1, iSpyTurnsToRevive + PlayerBuildingValue(m_pPlayer->GetID(), LSB_REVIVE_TURNS)))
 #else
 		if(pSpy->m_iReviveCounter >= iSpyTurnsToRevive)
 #endif
@@ -1138,10 +1138,10 @@ void CvPlayerEspionage::ProcessSpy(uint uiSpyIndex)
 		break;
 	}
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// vision follows strength - defense every turn
 	if (pSpy->m_eSpyState != SPY_STATE_DEAD)
-		LekmodUpdateSight(uiSpyIndex);
+		UpdateSight(uiSpyIndex);
 	if (false)
 #endif
 	// if we just established surveillance in the city, turn the lights on
@@ -1508,26 +1508,26 @@ bool CvPlayerEspionage::CanMoveSpyTo(CvCity* pCity, uint uiSpyIndex, bool bAsDip
 		return false;
 	}
 
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 	// Great Firewall: no foreign spies or diplomats; Blackout: no diplomats with other civs
-	if (pCity->getOwner() != ePlayerID && LekmodCityBlocksSpies(pCity))
+	if (pCity->getOwner() != ePlayerID && CityBlocksSpies(pCity))
 	{
 		return false;
 	}
-	if (bAsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv() && GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BLACKOUT) != 0)
+	if (bAsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv() && GC.getGame().GetGameLeagues()->SumActive(LRC_BLACKOUT) != 0)
 	{
 		return false;
 	}
 #endif
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 	// diplomats with another civ: its open borders, no Breakdown of International Relations, no recent expulsion
 	if (bAsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv() && pCity->getOwner() != ePlayerID)
 	{
 		if (!GET_TEAM(pCity->getTeam()).IsAllowsOpenBordersToTeam(m_pPlayer->getTeam()))
 			return false;
-		if (GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BREAKDOWN) != 0)
+		if (GC.getGame().GetGameLeagues()->SumActive(LRC_BREAKDOWN) != 0)
 			return false;
-		if (LekmodGetExpelBanTurns(pCity->getOwner()) > 0)
+		if (GetExpelBanTurns(pCity->getOwner()) > 0)
 			return false;
 	}
 #endif
@@ -1597,8 +1597,8 @@ bool CvPlayerEspionage::MoveSpyTo(CvCity* pCity, uint uiSpyIndex, bool bAsDiplom
 		int iRate = CalcPerTurn(SPY_STATE_TRAVELLING, pCity, uiSpyIndex);
 		int iGoal = CalcRequired(SPY_STATE_TRAVELLING, pCity, uiSpyIndex);
 		pCityEspionage->SetActivity(m_pPlayer->GetID(), 0, iRate, iGoal);
-#ifdef LEKMOD_SPY_REWORK
-		m_aSpyList[uiSpyIndex].m_iLekmodTurnsInCity = 0;
+#ifdef SPY_REWORK
+		m_aSpyList[uiSpyIndex].m_iTurnsInCity = 0;
 		// diplomats are established at once with civs that grant us open borders
 		if (bAsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv() && GET_TEAM(pCity->getTeam()).IsAllowsOpenBordersToTeam(m_pPlayer->getTeam()))
 		{
@@ -1690,8 +1690,8 @@ bool CvPlayerEspionage::ExtractSpyFromCity(uint uiSpyIndex)
 	}
 
 	// turn off visibility of city
-#ifdef LEKMOD_SPY_REWORK
-	LekmodRemoveSight(uiSpyIndex);
+#ifdef SPY_REWORK
+	RemoveSight(uiSpyIndex);
 	if (false)
 #else
 	if(bHadSurveillance)
@@ -1794,23 +1794,23 @@ void CvPlayerEspionage::CacheSpyStats()
 }
 #endif
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 /// Spy strength in a city: level + 1 for a level 3+ diplomat in that empire + tourism influence levels over them
 /// + 1 with Industrial Espionage (+ Underground Sect)
-int CvPlayerEspionage::LekmodGetSpyStrength(uint uiSpyIndex, CvCity* pCity, LekmodParts* pParts)
+int CvPlayerEspionage::GetSpyStrength(uint uiSpyIndex, CvCity* pCity, LekmodParts* pParts)
 {
 	if (uiSpyIndex >= m_aSpyList.size() || pCity == NULL)
 		return 1;
 	int iStrength = (int)m_aSpyList[uiSpyIndex].m_eRank + 1;
 	if (pParts)
-		pParts->push_back(std::make_pair("TXT_KEY_LEKMOD_EO_PART_LEVEL", iStrength));
+		pParts->push_back(std::make_pair("TXT_KEY_EO_PART_LEVEL", iStrength));
 	const PlayerTypes eOwner = pCity->getOwner();
 	if (!GET_PLAYER(eOwner).isMinorCiv())
 	{
 		const int iInfluence = std::max(0, (int)m_pPlayer->GetCulture()->GetInfluenceLevel(eOwner));
 		iStrength += iInfluence;
 		if (pParts && iInfluence > 0)
-			pParts->push_back(std::make_pair("TXT_KEY_LEKMOD_EO_PART_YOUR_INFLUENCE", iInfluence));
+			pParts->push_back(std::make_pair("TXT_KEY_EO_PART_YOUR_INFLUENCE", iInfluence));
 		for (uint i = 0; i < m_aSpyList.size(); i++)
 		{
 			if (i == uiSpyIndex || !m_aSpyList[i].m_bIsDiplomat || (int)m_aSpyList[i].m_eRank < 2)
@@ -1822,7 +1822,7 @@ int CvPlayerEspionage::LekmodGetSpyStrength(uint uiSpyIndex, CvCity* pCity, Lekm
 			{
 				iStrength++;
 				if (pParts)
-					pParts->push_back(std::make_pair("TXT_KEY_LEKMOD_EO_PART_DIPLOMAT", 1));
+					pParts->push_back(std::make_pair("TXT_KEY_EO_PART_DIPLOMAT", 1));
 				break;
 			}
 		}
@@ -1831,7 +1831,7 @@ int CvPlayerEspionage::LekmodGetSpyStrength(uint uiSpyIndex, CvCity* pCity, Lekm
 	{
 		iStrength++;
 		if (pParts)
-			pParts->push_back(std::make_pair("TXT_KEY_LEKMOD_EO_PART_POLICY", 1));
+			pParts->push_back(std::make_pair("TXT_KEY_EO_PART_POLICY", 1));
 	}
 #ifdef UNDERGROUND_SECT_REWORK
 	iStrength += m_pPlayer->GetReligions()->GetSpyPressure();
@@ -1839,7 +1839,7 @@ int CvPlayerEspionage::LekmodGetSpyStrength(uint uiSpyIndex, CvCity* pCity, Lekm
 	return iStrength;
 }
 
-static bool LekmodCityHasBuildingClass(CvCity* pCity, const char* szClass)
+static bool CityHasBuildingClass(CvCity* pCity, const char* szClass)
 {
 	const BuildingClassTypes eClass = (BuildingClassTypes)GC.getInfoTypeForString(szClass, true);
 	if (eClass == NO_BUILDINGCLASS)
@@ -1850,7 +1850,7 @@ static bool LekmodCityHasBuildingClass(CvCity* pCity, const char* szClass)
 /// Visible defense of a city against the spies of eSpyOwner (sets the steal timer and the vision radius):
 /// +1 Constabulary, +1 Police Station, +1 Intelligence Agency, + the owner's tourism influence levels over eSpyOwner.
 /// A guarding spy is not part of it: it only raises the catch chance and stays hidden from the attacker.
-int CvPlayerEspionage::LekmodGetCityDefense(CvCity* pCity, PlayerTypes eSpyOwner, LekmodParts* pParts)
+int CvPlayerEspionage::GetCityDefense(CvCity* pCity, PlayerTypes eSpyOwner, LekmodParts* pParts)
 {
 	if (pCity == NULL)
 		return 0;
@@ -1859,7 +1859,7 @@ int CvPlayerEspionage::LekmodGetCityDefense(CvCity* pCity, PlayerTypes eSpyOwner
 	const char* aszDefenseClasses[3] = { "BUILDINGCLASS_CONSTABLE", "BUILDINGCLASS_POLICE_STATION", "BUILDINGCLASS_INTELLIGENCE_AGENCY" };
 	for (int iClass = 0; iClass < 3; iClass++)
 	{
-		if (!LekmodCityHasBuildingClass(pCity, aszDefenseClasses[iClass]))
+		if (!CityHasBuildingClass(pCity, aszDefenseClasses[iClass]))
 			continue;
 		iDefense++;
 		if (pParts)
@@ -1876,13 +1876,13 @@ int CvPlayerEspionage::LekmodGetCityDefense(CvCity* pCity, PlayerTypes eSpyOwner
 		const int iInfluence = std::max(0, (int)GET_PLAYER(eOwner).GetCulture()->GetInfluenceLevel(eSpyOwner));
 		iDefense += iInfluence;
 		if (pParts && iInfluence > 0)
-			pParts->push_back(std::make_pair("TXT_KEY_LEKMOD_EO_PART_THEIR_INFLUENCE", iInfluence));
+			pParts->push_back(std::make_pair("TXT_KEY_EO_PART_THEIR_INFLUENCE", iInfluence));
 	}
 	return iDefense;
 }
 
 /// Turns per steal from strength - defense: 15/13/11/9/7 at 1/2/3/4/5+, +5 turns per point below 1
-int CvPlayerEspionage::LekmodGetStealInterval(int iStrength, int iDefense)
+int CvPlayerEspionage::GetStealInterval(int iStrength, int iDefense)
 {
 	const int iNet = iStrength - iDefense;
 	if (iNet >= 5)
@@ -1896,7 +1896,7 @@ int CvPlayerEspionage::LekmodGetStealInterval(int iStrength, int iDefense)
 /// Intelligence Agency (public) + a guard part from guard level - spy strength (hidden from the attacker), at most 100%.
 /// Guard part for a gap of -4 or less .. +4 or more: 0 / 5 / 10 / 20 / 33 / 50 / 67 / 83 / 100%
 /// (level 5 guard vs a strength 1 spy is a sure catch; a strength 5 spy vs a level 1 guard is never caught by the guard).
-int CvPlayerEspionage::LekmodGetCatchChance(CvCity* pCity, int iStrength, int* piFromBuildings, int* piGuardLevel)
+int CvPlayerEspionage::GetCatchChance(CvCity* pCity, int iStrength, int* piFromBuildings, int* piGuardLevel)
 {
 	if (pCity == NULL)
 		return 0;
@@ -1904,7 +1904,7 @@ int CvPlayerEspionage::LekmodGetCatchChance(CvCity* pCity, int iStrength, int* p
 	const char* aszDefenseClasses[3] = { "BUILDINGCLASS_CONSTABLE", "BUILDINGCLASS_POLICE_STATION", "BUILDINGCLASS_INTELLIGENCE_AGENCY" };
 	for (int iClass = 0; iClass < 3; iClass++)
 	{
-		if (LekmodCityHasBuildingClass(pCity, aszDefenseClasses[iClass]))
+		if (CityHasBuildingClass(pCity, aszDefenseClasses[iClass]))
 			iBuildings++;
 	}
 	int iGuardLevel = 0;
@@ -1915,9 +1915,9 @@ int CvPlayerEspionage::LekmodGetCatchChance(CvCity* pCity, int iStrength, int* p
 		const int iIndex = pOwnerEspionage->GetSpyIndexInCity(pCity);
 		if (iIndex >= 0)
 			iGuardLevel = (int)pOwnerEspionage->m_aSpyList[iIndex].m_eRank + 1;
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 		if (iIndex >= 0)
-			iGuardLevel += LekmodPlayerBuildingValue(pCity->getOwner(), LSB_GUARD_LEVEL);
+			iGuardLevel += PlayerBuildingValue(pCity->getOwner(), LSB_GUARD_LEVEL);
 #endif
 	}
 	if (piFromBuildings)
@@ -1931,7 +1931,7 @@ int CvPlayerEspionage::LekmodGetCatchChance(CvCity* pCity, int iStrength, int* p
 }
 
 /// A caught spy (this player's): a human defender decides Execute or Evict (Execute when its turn ends); AIs execute at once
-void CvPlayerEspionage::LekmodSpyCaught(uint uiSpyIndex, CvCity* pCity, bool bExecute)
+void CvPlayerEspionage::SpyCaught(uint uiSpyIndex, CvCity* pCity, bool bExecute)
 {
 	CvEspionageSpy* pSpy = &(m_aSpyList[uiSpyIndex]);
 	const PlayerTypes eCityOwner = pCity->getOwner();
@@ -1946,11 +1946,11 @@ void CvPlayerEspionage::LekmodSpyCaught(uint uiSpyIndex, CvCity* pCity, bool bEx
 			pDefending->LevelUpSpy(iDefendingSpy);
 	}
 
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 	if (pDefending != NULL)
-		pDefending->LekmodInterrogate(m_pPlayer->GetID());
+		pDefending->Interrogate(m_pPlayer->GetID());
 	// Buildings.ExecuteCaughtSpies (Kremlin): no Execute/Evict choice
-	if (LekmodPlayerBuildingValue(eCityOwner, LSB_EXECUTE_CAUGHT) > 0)
+	if (PlayerBuildingValue(eCityOwner, LSB_EXECUTE_CAUGHT) > 0)
 		bExecute = true;
 	else
 #endif
@@ -1960,28 +1960,28 @@ void CvPlayerEspionage::LekmodSpyCaught(uint uiSpyIndex, CvCity* pCity, bool bEx
 		ExtractSpyFromCity(uiSpyIndex);
 		pSpy->m_eSpyState = SPY_STATE_DEAD;
 		pSpy->m_iReviveCounter = -1000;
-		LekmodCaughtSpy kEntry;
+		CaughtSpy kEntry;
 		kEntry.m_iSpyOwner = m_pPlayer->GetID();
 		kEntry.m_iSpyIndex = uiSpyIndex;
 		kEntry.m_iCityX = pCity->getX();
 		kEntry.m_iCityY = pCity->getY();
 		kEntry.m_iTurn = GC.getGame().getGameTurn();
-		pDefending->m_aLekmodCaught.push_back(kEntry);
+		pDefending->m_aCaught.push_back(kEntry);
 
 		CvNotifications* pDefNotifications = GET_PLAYER(eCityOwner).GetNotifications();
 		if (pDefNotifications)
 		{
-			Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_SPY_CAUGHT_S");
-			Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_SPY_CAUGHT");
+			Localization::String strSummary = Localization::Lookup("TXT_KEY_SPY_CAUGHT_S");
+			Localization::String strText = Localization::Lookup("TXT_KEY_SPY_CAUGHT");
 			strText << m_pPlayer->getCivilizationInfo().getShortDescriptionKey() << m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName) << pCity->getNameKey();
 			pDefNotifications->Add(NOTIFICATION_SPY_KILLED_A_SPY, strText.toUTF8(), strSummary.toUTF8(), pCity->getX(), pCity->getY(), -1);
 		}
 		CvNotifications* pNotifications = m_pPlayer->GetNotifications();
 		if (pNotifications)
 		{
-			Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_SPY_CAPTURED_S");
+			Localization::String strSummary = Localization::Lookup("TXT_KEY_SPY_CAPTURED_S");
 			strSummary << m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName);
-			Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_SPY_CAPTURED");
+			Localization::String strText = Localization::Lookup("TXT_KEY_SPY_CAPTURED");
 			strText << m_pPlayer->getCivilizationInfo().getSpyNames(pSpy->m_iName) << pCity->getNameKey() << GET_PLAYER(eCityOwner).getCivilizationInfo().getShortDescriptionKey();
 			pNotifications->Add(NOTIFICATION_SPY_WAS_KILLED, strText.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
 		}
@@ -1989,11 +1989,11 @@ void CvPlayerEspionage::LekmodSpyCaught(uint uiSpyIndex, CvCity* pCity, bool bEx
 	}
 
 	ExtractSpyFromCity(uiSpyIndex);
-	LekmodFinishCaughtSpy(uiSpyIndex, eCityOwner, pCity->getX(), pCity->getY(), bExecute);
+	FinishCaughtSpy(uiSpyIndex, eCityOwner, pCity->getX(), pCity->getY(), bExecute);
 }
 
 /// The verdict on one of this player's caught spies: executed (dies, a new spy comes later) or evicted (back home, keeps its level)
-void CvPlayerEspionage::LekmodFinishCaughtSpy(uint uiSpyIndex, PlayerTypes eCityOwner, int iCityX, int iCityY, bool bExecute)
+void CvPlayerEspionage::FinishCaughtSpy(uint uiSpyIndex, PlayerTypes eCityOwner, int iCityX, int iCityY, bool bExecute)
 {
 	if (uiSpyIndex >= m_aSpyList.size())
 		return;
@@ -2043,51 +2043,51 @@ void CvPlayerEspionage::LekmodFinishCaughtSpy(uint uiSpyIndex, PlayerTypes eCity
 	}
 }
 
-/// The defender's choice for a spy it caught (entry in m_aLekmodCaught)
-void CvPlayerEspionage::LekmodResolveCaughtSpy(int iEntry, bool bExecute)
+/// The defender's choice for a spy it caught (entry in m_aCaught)
+void CvPlayerEspionage::ResolveCaughtSpy(int iEntry, bool bExecute)
 {
-	if (iEntry < 0 || iEntry >= (int)m_aLekmodCaught.size())
+	if (iEntry < 0 || iEntry >= (int)m_aCaught.size())
 		return;
-	const LekmodCaughtSpy kEntry = m_aLekmodCaught[iEntry];
-	m_aLekmodCaught.erase(m_aLekmodCaught.begin() + iEntry);
+	const CaughtSpy kEntry = m_aCaught[iEntry];
+	m_aCaught.erase(m_aCaught.begin() + iEntry);
 	if (kEntry.m_iSpyOwner >= 0 && kEntry.m_iSpyOwner < MAX_MAJOR_CIVS)
-		GET_PLAYER((PlayerTypes)kEntry.m_iSpyOwner).GetEspionage()->LekmodFinishCaughtSpy(kEntry.m_iSpyIndex, m_pPlayer->GetID(), kEntry.m_iCityX, kEntry.m_iCityY, bExecute);
+		GET_PLAYER((PlayerTypes)kEntry.m_iSpyOwner).GetEspionage()->FinishCaughtSpy(kEntry.m_iSpyIndex, m_pPlayer->GetID(), kEntry.m_iCityX, kEntry.m_iCityY, bExecute);
 }
 
 /// Spies caught in an earlier turn without a choice are executed
-void CvPlayerEspionage::LekmodResolveOldCaughtSpies()
+void CvPlayerEspionage::ResolveOldCaughtSpies()
 {
 	const int iTurn = GC.getGame().getGameTurn();
-	for (int i = (int)m_aLekmodCaught.size() - 1; i >= 0; i--)
+	for (int i = (int)m_aCaught.size() - 1; i >= 0; i--)
 	{
-		if (m_aLekmodCaught[i].m_iTurn < iTurn)
-			LekmodResolveCaughtSpy(i, /*bExecute*/ true);
+		if (m_aCaught[i].m_iTurn < iTurn)
+			ResolveCaughtSpy(i, /*bExecute*/ true);
 	}
 }
 
 /// Sweep: a level 3+ spy guarding the city looks for enemy spies, for the city's last 5 turns of Science in Gold
-bool CvPlayerEspionage::LekmodCanSweep(CvCity* pCity)
+bool CvPlayerEspionage::CanSweep(CvCity* pCity)
 {
 	if (pCity == NULL || pCity->getOwner() != m_pPlayer->GetID())
 		return false;
 	const int iIndex = GetSpyIndexInCity(pCity);
 	if (iIndex < 0 || m_aSpyList[iIndex].m_bIsDiplomat || (int)m_aSpyList[iIndex].m_eRank < 2 || m_aSpyList[iIndex].m_eSpyState != SPY_STATE_COUNTER_INTEL)
 		return false;
-	return m_pPlayer->GetTreasury()->GetGold() >= LekmodGetSweepCost(pCity);
+	return m_pPlayer->GetTreasury()->GetGold() >= GetSweepCost(pCity);
 }
 
-int CvPlayerEspionage::LekmodGetSweepCost(CvCity* pCity)
+int CvPlayerEspionage::GetSweepCost(CvCity* pCity)
 {
 	if (pCity == NULL)
 		return 0;
 	return std::max(1, pCity->getYieldRateTimes100(YIELD_SCIENCE, false) * 5 / 100);
 }
 
-bool CvPlayerEspionage::LekmodDoSweep(CvCity* pCity)
+bool CvPlayerEspionage::DoSweep(CvCity* pCity)
 {
-	if (!LekmodCanSweep(pCity))
+	if (!CanSweep(pCity))
 		return false;
-	m_pPlayer->GetTreasury()->ChangeGold(-LekmodGetSweepCost(pCity));
+	m_pPlayer->GetTreasury()->ChangeGold(-GetSweepCost(pCity));
 	int iFound = 0;
 	for (int iOther = 0; iOther < MAX_MAJOR_CIVS; iOther++)
 	{
@@ -2095,22 +2095,22 @@ bool CvPlayerEspionage::LekmodDoSweep(CvCity* pCity)
 		if (eOther == m_pPlayer->GetID() || !GET_PLAYER(eOther).isAlive())
 			continue;
 		CvPlayerEspionage* pOther = GET_PLAYER(eOther).GetEspionage();
-		if (pOther->LekmodGetSpyLevelIn(pCity) <= 0)
+		if (pOther->GetSpyLevelIn(pCity) <= 0)
 			continue;
 		const int iSpyIndex = pOther->GetSpyIndexInCity(pCity);
 		if (iSpyIndex < 0)
 			continue;
-		const int iCatch = LekmodGetCatchChance(pCity, pOther->LekmodGetSpyStrength(iSpyIndex, pCity));
+		const int iCatch = GetCatchChance(pCity, pOther->GetSpyStrength(iSpyIndex, pCity));
 		if (GC.getGame().getJonRandNum(100, "Lekmod sweep roll") < iCatch)
 		{
-			pOther->LekmodSpyCaught(iSpyIndex, pCity, /*bExecute*/ true);
+			pOther->SpyCaught(iSpyIndex, pCity, /*bExecute*/ true);
 			iFound++;
 		}
 	}
 	CvNotifications* pNotifications = m_pPlayer->GetNotifications();
 	if (pNotifications && iFound == 0)
 	{
-		Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_SWEEP_NOTHING");
+		Localization::String strText = Localization::Lookup("TXT_KEY_SWEEP_NOTHING");
 		strText << pCity->getNameKey();
 		pNotifications->Add(NOTIFICATION_GENERIC, strText.toUTF8(), strText.toUTF8(), pCity->getX(), pCity->getY(), -1);
 	}
@@ -2118,20 +2118,20 @@ bool CvPlayerEspionage::LekmodDoSweep(CvCity* pCity)
 }
 
 /// Level 3+ spies: the next steal goes for a whole technology (chance / 4)
-void CvPlayerEspionage::LekmodToggleFullTech(uint uiSpyIndex)
+void CvPlayerEspionage::ToggleFullTech(uint uiSpyIndex)
 {
 	if (uiSpyIndex >= m_aSpyList.size())
 		return;
-	if ((int)m_aSpyList[uiSpyIndex].m_eRank < 2 && !m_aSpyList[uiSpyIndex].m_bLekmodFullTech)
+	if ((int)m_aSpyList[uiSpyIndex].m_eRank < 2 && !m_aSpyList[uiSpyIndex].m_bFullTech)
 		return;
-	m_aSpyList[uiSpyIndex].m_bLekmodFullTech = !m_aSpyList[uiSpyIndex].m_bLekmodFullTech;
+	m_aSpyList[uiSpyIndex].m_bFullTech = !m_aSpyList[uiSpyIndex].m_bFullTech;
 }
 #endif
 
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 /// A spy column summed over ePlayer's buildings (flags count 1 per building): Buildings.EnemySpyStealSlower, GuardLevelChange,
 /// ExecuteCaughtSpies, FastSpyEstablish, DemographicsBlackout
-int CvPlayerEspionage::LekmodPlayerBuildingValue(PlayerTypes ePlayer, LekmodSpyBuildingStat eStat)
+int CvPlayerEspionage::PlayerBuildingValue(PlayerTypes ePlayer, SpyBuildingStat eStat)
 {
 	if (ePlayer < 0 || ePlayer >= MAX_MAJOR_CIVS)
 		return 0;
@@ -2161,7 +2161,7 @@ int CvPlayerEspionage::LekmodPlayerBuildingValue(PlayerTypes ePlayer, LekmodSpyB
 }
 
 /// The city has a building that keeps foreign spies and diplomats out (Great Firewall)
-bool CvPlayerEspionage::LekmodCityBlocksSpies(CvCity* pCity)
+bool CvPlayerEspionage::CityBlocksSpies(CvCity* pCity)
 {
 	if (pCity == NULL)
 		return false;
@@ -2176,7 +2176,7 @@ bool CvPlayerEspionage::LekmodCityBlocksSpies(CvCity* pCity)
 
 /// % longer per steal in pCity: the owner's policies (Iron Curtain) and buildings (Kremlin, Great Firewall) + active proposals
 /// (Diplomatic Transparency), added together
-int CvPlayerEspionage::LekmodGetStealSlower(CvCity* pCity, LekmodParts* pParts)
+int CvPlayerEspionage::GetStealSlower(CvCity* pCity, LekmodParts* pParts)
 {
 	if (pCity == NULL)
 		return 0;
@@ -2210,19 +2210,19 @@ int CvPlayerEspionage::LekmodGetStealSlower(CvCity* pCity, LekmodParts* pParts)
 				pParts->push_back(std::make_pair(pkBuilding->GetDescriptionKey(), iValue));
 		}
 	}
-	const int iCongress = GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_STEAL_SLOWER);
+	const int iCongress = GC.getGame().GetGameLeagues()->SumActive(LRC_STEAL_SLOWER);
 	if (iCongress != 0)
 	{
 		iTotal += iCongress;
 		if (pParts)
-			pParts->push_back(std::make_pair("TXT_KEY_RESOLUTION_LEKMOD_DIPLOMATIC_TRANSPARENCY", iCongress)); // the only proposal with LekmodStealSlower
+			pParts->push_back(std::make_pair("TXT_KEY_RESOLUTION_DIPLOMATIC_TRANSPARENCY", iCongress)); // the only proposal with StealSlower
 	}
 	return std::max(0, iTotal);
 }
 
 /// Turns added to every steal in pCity by the owner's buildings (Buildings.EnemySpyStealTurns: Kremlin 5, Great Firewall 4),
 /// shown with the city's defense to both sides (2026-10-29: they were % like Iron Curtain before)
-int CvPlayerEspionage::LekmodGetStealExtraTurns(CvCity* pCity, LekmodParts* pParts)
+int CvPlayerEspionage::GetStealExtraTurns(CvCity* pCity, LekmodParts* pParts)
 {
 	if (pCity == NULL)
 		return 0;
@@ -2246,16 +2246,16 @@ int CvPlayerEspionage::LekmodGetStealExtraTurns(CvCity* pCity, LekmodParts* pPar
 }
 
 /// Turns per steal x100 for this spy in pCity: the interval from strength and defense, x (100 + slower)%
-int CvPlayerEspionage::LekmodGetStealTurnsTimes100(uint uiSpyIndex, CvCity* pCity)
+int CvPlayerEspionage::GetStealTurnsTimes100(uint uiSpyIndex, CvCity* pCity)
 {
-	const int iStrength = LekmodGetSpyStrength(uiSpyIndex, pCity);
-	return (LekmodGetStealInterval(iStrength, LekmodGetCityDefense(pCity, m_pPlayer->GetID())) + LekmodGetStealExtraTurns(pCity)) * (100 + LekmodGetStealSlower(pCity));
+	const int iStrength = GetSpyStrength(uiSpyIndex, pCity);
+	return (GetStealInterval(iStrength, GetCityDefense(pCity, m_pPlayer->GetID())) + GetStealExtraTurns(pCity)) * (100 + GetStealSlower(pCity));
 }
 
 /// Our spies and diplomats leave cities that keep them out (Great Firewall), and our diplomats leave other civs while Blackout is active
-void CvPlayerEspionage::LekmodEvictBlockedAgents()
+void CvPlayerEspionage::EvictBlockedAgents()
 {
-	const bool bBlackout = GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BLACKOUT) != 0;
+	const bool bBlackout = GC.getGame().GetGameLeagues()->SumActive(LRC_BLACKOUT) != 0;
 	for (uint i = 0; i < m_aSpyList.size(); i++)
 	{
 		const CvSpyState eState = m_aSpyList[i].m_eSpyState;
@@ -2264,9 +2264,9 @@ void CvPlayerEspionage::LekmodEvictBlockedAgents()
 		CvCity* pCity = GetCityWithSpy(i);
 		if (pCity == NULL || pCity->getOwner() == m_pPlayer->GetID())
 			continue;
-		const bool bFirewall = LekmodCityBlocksSpies(pCity);
-#ifdef LEKMOD_DIPLOMAT_RULES
-		const bool bBreakdown = m_aSpyList[i].m_bIsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv() && GC.getGame().GetGameLeagues()->LekmodSumActive(LRC_BREAKDOWN) != 0;
+		const bool bFirewall = CityBlocksSpies(pCity);
+#ifdef DIPLOMAT_RULES
+		const bool bBreakdown = m_aSpyList[i].m_bIsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv() && GC.getGame().GetGameLeagues()->SumActive(LRC_BREAKDOWN) != 0;
 		const bool bNoDiplomats = (bBlackout || bBreakdown) && m_aSpyList[i].m_bIsDiplomat && !GET_PLAYER(pCity->getOwner()).isMinorCiv();
 #else
 		const bool bBreakdown = false;
@@ -2281,9 +2281,9 @@ void CvPlayerEspionage::LekmodEvictBlockedAgents()
 		CvNotifications* pNotifications = m_pPlayer->GetNotifications();
 		if (pNotifications)
 		{
-			Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_SPY_SENT_HOME_S");
+			Localization::String strSummary = Localization::Lookup("TXT_KEY_SPY_SENT_HOME_S");
 			strSummary << m_pPlayer->getCivilizationInfo().getSpyNames(iName);
-			Localization::String strText = Localization::Lookup(bFirewall ? "TXT_KEY_LEKMOD_SPY_SENT_HOME_FIREWALL" : (bBreakdown ? "TXT_KEY_LEKMOD_SPY_SENT_HOME_BREAKDOWN" : "TXT_KEY_LEKMOD_SPY_SENT_HOME_BLACKOUT"));
+			Localization::String strText = Localization::Lookup(bFirewall ? "TXT_KEY_SPY_SENT_HOME_FIREWALL" : (bBreakdown ? "TXT_KEY_SPY_SENT_HOME_BREAKDOWN" : "TXT_KEY_SPY_SENT_HOME_BLACKOUT"));
 			strText << GetSpyRankName(eRank) << m_pPlayer->getCivilizationInfo().getSpyNames(iName) << pCity->getNameKey();
 			pNotifications->Add(NOTIFICATION_SPY_EVICTED, strText.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
 		}
@@ -2292,7 +2292,7 @@ void CvPlayerEspionage::LekmodEvictBlockedAgents()
 
 /// Policies.StealTechOnSpyCatch (Advanced Interrogation): we caught a spy of eSpyOwner and learn a random technology
 /// they know and we could research
-void CvPlayerEspionage::LekmodInterrogate(PlayerTypes eSpyOwner)
+void CvPlayerEspionage::Interrogate(PlayerTypes eSpyOwner)
 {
 	if (eSpyOwner == NO_PLAYER || eSpyOwner == m_pPlayer->GetID())
 		return;
@@ -2322,17 +2322,17 @@ void CvPlayerEspionage::LekmodInterrogate(PlayerTypes eSpyOwner)
 	CvTechEntry* pkTech = GC.getTechInfo(eTech);
 	if (pNotifications && pkTech)
 	{
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_INTERROGATION_S");
-		Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_INTERROGATION");
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_INTERROGATION_S");
+		Localization::String strText = Localization::Lookup("TXT_KEY_INTERROGATION");
 		strText << pkTech->GetDescriptionKey() << GET_PLAYER(eSpyOwner).getCivilizationInfo().getShortDescriptionKey();
 		pNotifications->Add(NOTIFICATION_TECH_AWARD, strText.toUTF8(), strSummary.toUTF8(), -1, -1, eTech);
 	}
 }
 #endif
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 /// Level of this player's established diplomat in the city (0 if none)
-int CvPlayerEspionage::LekmodGetDiplomatLevelIn(CvCity* pCity)
+int CvPlayerEspionage::GetDiplomatLevelIn(CvCity* pCity)
 {
 	if (pCity == NULL)
 		return 0;
@@ -2343,7 +2343,7 @@ int CvPlayerEspionage::LekmodGetDiplomatLevelIn(CvCity* pCity)
 }
 
 /// Level of this player's established spy (not a diplomat) in the city (0 if none or still travelling)
-int CvPlayerEspionage::LekmodGetSpyLevelIn(CvCity* pCity)
+int CvPlayerEspionage::GetSpyLevelIn(CvCity* pCity)
 {
 	if (pCity == NULL)
 		return 0;
@@ -2357,20 +2357,20 @@ int CvPlayerEspionage::LekmodGetSpyLevelIn(CvCity* pCity)
 }
 
 /// Science per turn from diplomats in other civs' capitals: 2% x level of the capital's Science, halved at war
-int CvPlayerEspionage::LekmodGetDiplomatScienceTimes100()
+int CvPlayerEspionage::GetDiplomatScienceTimes100()
 {
 	int iScience = 0;
 	for (uint i = 0; i < m_aSpyList.size(); i++)
 	{
 		if (!m_aSpyList[i].m_bIsDiplomat || m_aSpyList[i].m_eSpyState != SPY_STATE_SCHMOOZE)
 			continue;
-		iScience += LekmodGetDiplomatScienceTimes100(i);
+		iScience += GetDiplomatScienceTimes100(i);
 	}
 	return iScience;
 }
 
 /// eOther's team knows a technology our team doesn't
-bool CvPlayerEspionage::LekmodTheyKnowTechWeLack(PlayerTypes eOther)
+bool CvPlayerEspionage::TheyKnowTechWeLack(PlayerTypes eOther)
 {
 	if (eOther == NO_PLAYER)
 		return false;
@@ -2385,14 +2385,14 @@ bool CvPlayerEspionage::LekmodTheyKnowTechWeLack(PlayerTypes eOther)
 }
 
 /// Science per turn (x100) from one diplomat: 2% x level of the capital's Science, halved at war
-int CvPlayerEspionage::LekmodGetDiplomatScienceTimes100(uint uiSpyIndex)
+int CvPlayerEspionage::GetDiplomatScienceTimes100(uint uiSpyIndex)
 {
 	if (uiSpyIndex >= m_aSpyList.size() || !m_aSpyList[uiSpyIndex].m_bIsDiplomat || m_aSpyList[uiSpyIndex].m_eSpyState != SPY_STATE_SCHMOOZE)
 		return 0;
 	CvCity* pCity = GetCityWithSpy(uiSpyIndex);
 	if (pCity == NULL || GET_PLAYER(pCity->getOwner()).isMinorCiv())
 		return 0;
-	if (!LekmodTheyKnowTechWeLack(pCity->getOwner()))
+	if (!TheyKnowTechWeLack(pCity->getOwner()))
 		return 0;
 	int iValue = pCity->getYieldRateTimes100(YIELD_SCIENCE, false) * 2 * ((int)m_aSpyList[uiSpyIndex].m_eRank + 1) / 100;
 	if (GET_TEAM(m_pPlayer->getTeam()).isAtWar(pCity->getTeam()))
@@ -2401,9 +2401,9 @@ int CvPlayerEspionage::LekmodGetDiplomatScienceTimes100(uint uiSpyIndex)
 }
 #endif
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 /// Gold per turn for spies placed in a city (diplomats are free): 3 per era from the Renaissance (3/6/9/12/15)
-int CvPlayerEspionage::LekmodGetSpyMaintenance()
+int CvPlayerEspionage::GetSpyMaintenance()
 {
 	const int iRenaissance = GC.getInfoTypeForString("ERA_RENAISSANCE", true);
 	const int iPerSpy = 3 * std::max(1, (int)m_pPlayer->GetCurrentEra() - iRenaissance + 1);
@@ -2420,7 +2420,7 @@ int CvPlayerEspionage::LekmodGetSpyMaintenance()
 
 /// Vision around the city: radius = strength - defense (0 = none), for established spies and diplomats in other civs' cities.
 /// Level 3+ spies in a third civ's city share this vision with every civ that has a diplomat with us while we have one with them.
-void CvPlayerEspionage::LekmodUpdateSight(uint uiSpyIndex)
+void CvPlayerEspionage::UpdateSight(uint uiSpyIndex)
 {
 	if (uiSpyIndex >= m_aSpyList.size())
 		return;
@@ -2432,7 +2432,7 @@ void CvPlayerEspionage::LekmodUpdateSight(uint uiSpyIndex)
 	{
 		const bool bEstablished = kSpy.m_bIsDiplomat ? (kSpy.m_eSpyState == SPY_STATE_SCHMOOZE) : HasEstablishedSurveillance(uiSpyIndex);
 		if (bEstablished)
-			iRadius = std::max(0, LekmodGetSpyStrength(uiSpyIndex, pCity) - LekmodGetCityDefense(pCity, m_pPlayer->GetID()));
+			iRadius = std::max(0, GetSpyStrength(uiSpyIndex, pCity) - GetCityDefense(pCity, m_pPlayer->GetID()));
 		if (iRadius > 0 && !kSpy.m_bIsDiplomat && (int)kSpy.m_eRank >= 2 && !GET_PLAYER(pCity->getOwner()).isMinorCiv())
 		{
 			for (int iPlayer = 0; iPlayer < MAX_MAJOR_CIVS; iPlayer++)
@@ -2443,20 +2443,20 @@ void CvPlayerEspionage::LekmodUpdateSight(uint uiSpyIndex)
 					continue;
 				if ((int)kPartner.getTeam() >= 31 || kPartner.GetEspionage() == NULL)
 					continue;
-				if (LekmodHasDiplomatWith(ePartner) && kPartner.GetEspionage()->LekmodHasDiplomatWith(m_pPlayer->GetID()))
+				if (HasDiplomatWith(ePartner) && kPartner.GetEspionage()->HasDiplomatWith(m_pPlayer->GetID()))
 					iShareMask |= (1 << (int)kPartner.getTeam());
 			}
 		}
 	}
-	if (iRadius == kSpy.m_iLekmodSightRadius && iShareMask == kSpy.m_iLekmodSightShareMask && (iRadius == 0 || (pCity != NULL && kSpy.m_iLekmodSightX == pCity->getX() && kSpy.m_iLekmodSightY == pCity->getY())))
+	if (iRadius == kSpy.m_iSightRadius && iShareMask == kSpy.m_iSightShareMask && (iRadius == 0 || (pCity != NULL && kSpy.m_iSightX == pCity->getX() && kSpy.m_iSightY == pCity->getY())))
 		return;
-	LekmodRemoveSight(uiSpyIndex);
+	RemoveSight(uiSpyIndex);
 	if (iRadius > 0 && pCity != NULL)
 	{
-		kSpy.m_iLekmodSightRadius = iRadius;
-		kSpy.m_iLekmodSightShareMask = iShareMask;
-		kSpy.m_iLekmodSightX = pCity->getX();
-		kSpy.m_iLekmodSightY = pCity->getY();
+		kSpy.m_iSightRadius = iRadius;
+		kSpy.m_iSightShareMask = iShareMask;
+		kSpy.m_iSightX = pCity->getX();
+		kSpy.m_iSightY = pCity->getY();
 		pCity->plot()->changeAdjacentSight(m_pPlayer->getTeam(), iRadius, true, NO_INVISIBLE, NO_DIRECTION, false);
 		for (int iTeam = 0; iTeam < 31; iTeam++)
 		{
@@ -2467,33 +2467,33 @@ void CvPlayerEspionage::LekmodUpdateSight(uint uiSpyIndex)
 }
 
 /// Removes the vision a spy currently gives (ours and the shared one)
-void CvPlayerEspionage::LekmodRemoveSight(uint uiSpyIndex)
+void CvPlayerEspionage::RemoveSight(uint uiSpyIndex)
 {
 	if (uiSpyIndex >= m_aSpyList.size())
 		return;
 	CvEspionageSpy& kSpy = m_aSpyList[uiSpyIndex];
-	if (kSpy.m_iLekmodSightRadius > 0)
+	if (kSpy.m_iSightRadius > 0)
 	{
-		CvPlot* pOldPlot = GC.getMap().plot(kSpy.m_iLekmodSightX, kSpy.m_iLekmodSightY);
+		CvPlot* pOldPlot = GC.getMap().plot(kSpy.m_iSightX, kSpy.m_iSightY);
 		if (pOldPlot != NULL)
 		{
-			pOldPlot->changeAdjacentSight(m_pPlayer->getTeam(), kSpy.m_iLekmodSightRadius, false, NO_INVISIBLE, NO_DIRECTION, false);
+			pOldPlot->changeAdjacentSight(m_pPlayer->getTeam(), kSpy.m_iSightRadius, false, NO_INVISIBLE, NO_DIRECTION, false);
 			for (int iTeam = 0; iTeam < 31; iTeam++)
 			{
-				if (kSpy.m_iLekmodSightShareMask & (1 << iTeam))
-					pOldPlot->changeAdjacentSight((TeamTypes)iTeam, kSpy.m_iLekmodSightRadius, false, NO_INVISIBLE, NO_DIRECTION, false);
+				if (kSpy.m_iSightShareMask & (1 << iTeam))
+					pOldPlot->changeAdjacentSight((TeamTypes)iTeam, kSpy.m_iSightRadius, false, NO_INVISIBLE, NO_DIRECTION, false);
 			}
 		}
 	}
-	kSpy.m_iLekmodSightRadius = 0;
-	kSpy.m_iLekmodSightShareMask = 0;
+	kSpy.m_iSightRadius = 0;
+	kSpy.m_iSightShareMask = 0;
 }
 
 /// An established diplomat of ours sits in this player's capital
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 /// This player (the host) expels eDiplomatOwner's diplomat from its capital: it goes home, loses its progress and 1 level (not below
-/// the first), and eDiplomatOwner can't send a diplomat here for LEKMOD_DIPLOMAT_EXPEL_BAN_TURNS turns
-bool CvPlayerEspionage::LekmodExpelDiplomat(PlayerTypes eDiplomatOwner)
+/// the first), and eDiplomatOwner can't send a diplomat here for DIPLOMAT_EXPEL_BAN_TURNS turns
+bool CvPlayerEspionage::ExpelDiplomat(PlayerTypes eDiplomatOwner)
 {
 	if (eDiplomatOwner < 0 || eDiplomatOwner >= MAX_MAJOR_CIVS || eDiplomatOwner == m_pPlayer->GetID())
 		return false;
@@ -2507,43 +2507,43 @@ bool CvPlayerEspionage::LekmodExpelDiplomat(PlayerTypes eDiplomatOwner)
 
 	CvEspionageSpy& kSpy = pOwnerEspionage->m_aSpyList[iSpyIndex];
 	pOwnerEspionage->ExtractSpyFromCity(iSpyIndex);
-	kSpy.m_iLekmodTurnsInCity = 0;
+	kSpy.m_iTurnsInCity = 0;
 	if ((int)kSpy.m_eRank > 0)
 		kSpy.m_eRank = (CvSpyRank)((int)kSpy.m_eRank - 1);
 	kSpy.m_bEvaluateReassignment = true;
-	pOwnerEspionage->m_aiLekmodExpelBanUntil[m_pPlayer->GetID()] = GC.getGame().getGameTurn() + LEKMOD_DIPLOMAT_EXPEL_BAN_TURNS;
+	pOwnerEspionage->m_aiExpelBanUntil[m_pPlayer->GetID()] = GC.getGame().getGameTurn() + DIPLOMAT_EXPEL_BAN_TURNS;
 
 	const char* szSpyName = GET_PLAYER(eDiplomatOwner).getCivilizationInfo().getSpyNames(kSpy.m_iName);
 	CvNotifications* pOwnerNotifications = GET_PLAYER(eDiplomatOwner).GetNotifications();
 	if (pOwnerNotifications)
 	{
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_DIPLOMAT_EXPELLED_S");
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_DIPLOMAT_EXPELLED_S");
 		strSummary << szSpyName;
-		Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_DIPLOMAT_EXPELLED");
-		strText << szSpyName << m_pPlayer->getCivilizationShortDescriptionKey() << LEKMOD_DIPLOMAT_EXPEL_BAN_TURNS;
+		Localization::String strText = Localization::Lookup("TXT_KEY_DIPLOMAT_EXPELLED");
+		strText << szSpyName << m_pPlayer->getCivilizationShortDescriptionKey() << DIPLOMAT_EXPEL_BAN_TURNS;
 		pOwnerNotifications->Add(NOTIFICATION_SPY_EVICTED, strText.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
 	}
 	CvNotifications* pNotifications = m_pPlayer->GetNotifications();
 	if (pNotifications)
 	{
-		Localization::String strSummary = Localization::Lookup("TXT_KEY_LEKMOD_DIPLOMAT_YOU_EXPELLED_S");
-		Localization::String strText = Localization::Lookup("TXT_KEY_LEKMOD_DIPLOMAT_YOU_EXPELLED");
-		strText << szSpyName << GET_PLAYER(eDiplomatOwner).getCivilizationAdjectiveKey() << LEKMOD_DIPLOMAT_EXPEL_BAN_TURNS;
+		Localization::String strSummary = Localization::Lookup("TXT_KEY_DIPLOMAT_YOU_EXPELLED_S");
+		Localization::String strText = Localization::Lookup("TXT_KEY_DIPLOMAT_YOU_EXPELLED");
+		strText << szSpyName << GET_PLAYER(eDiplomatOwner).getCivilizationAdjectiveKey() << DIPLOMAT_EXPEL_BAN_TURNS;
 		pNotifications->Add(NOTIFICATION_SPY_EVICTED, strText.toUTF8(), strSummary.toUTF8(), -1, -1, -1);
 	}
 	return true;
 }
 
 /// Turns left before this player may send a diplomat to eHost again after an expulsion (0 = may)
-int CvPlayerEspionage::LekmodGetExpelBanTurns(PlayerTypes eHost) const
+int CvPlayerEspionage::GetExpelBanTurns(PlayerTypes eHost) const
 {
 	if (eHost < 0 || eHost >= MAX_MAJOR_CIVS)
 		return 0;
-	return MAX(0, m_aiLekmodExpelBanUntil[eHost] - GC.getGame().getGameTurn());
+	return MAX(0, m_aiExpelBanUntil[eHost] - GC.getGame().getGameTurn());
 }
 #endif
 
-bool CvPlayerEspionage::LekmodHasDiplomatWith(PlayerTypes eOther)
+bool CvPlayerEspionage::HasDiplomatWith(PlayerTypes eOther)
 {
 	for (uint i = 0; i < m_aSpyList.size(); i++)
 	{
@@ -2575,7 +2575,7 @@ int CvPlayerEspionage::CalcPerTurn(int iSpyState, CvCity* pCity, int iSpyIndex)
 	break;
 	case SPY_STATE_GATHERING_INTEL:
 	{
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		// progress counts turns; the goal is the steal interval
 		return 100;
 #endif
@@ -2697,15 +2697,15 @@ int CvPlayerEspionage::CalcRequired(int iSpyState, CvCity* pCity, int iSpyIndex)
 	break;
 	case SPY_STATE_GATHERING_INTEL:
 	{
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 		if (pCity)
 		{
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 			if (iSpyIndex >= 0)
-				return LekmodGetStealTurnsTimes100((uint)iSpyIndex, pCity);
+				return GetStealTurnsTimes100((uint)iSpyIndex, pCity);
 #endif
-			const int iStrength = (iSpyIndex >= 0) ? LekmodGetSpyStrength((uint)iSpyIndex, pCity) : 1;
-			return LekmodGetStealInterval(iStrength, LekmodGetCityDefense(pCity, m_pPlayer->GetID())) * 100;
+			const int iStrength = (iSpyIndex >= 0) ? GetSpyStrength((uint)iSpyIndex, pCity) : 1;
+			return GetStealInterval(iStrength, GetCityDefense(pCity, m_pPlayer->GetID())) * 100;
 		}
 #endif
 		if(pCity)
@@ -2758,7 +2758,7 @@ const char* CvPlayerEspionage::GetSpyRankName(int iRank) const
 		break;
 	case SPY_RANK_SPECIAL_AGENT:
 		return "TXT_KEY_SPY_RANK_2";
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	case SPY_RANK_LEVEL_4:
 		return "TXT_KEY_SPY_RANK_3";
 	case SPY_RANK_LEVEL_5:
@@ -2962,8 +2962,8 @@ bool CvPlayerEspionage::CanStageCoup(uint uiSpyIndex)
 /// GetCoupChangeOfSuccess - What is the % chance of success that a spy will be able to pull off a coup?
 int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 {
-#ifdef LEKMOD_SPY_REWORK
-	memset(&m_kLekmodCoupInfo, 0, sizeof(m_kLekmodCoupInfo));
+#ifdef SPY_REWORK
+	memset(&m_kCoupInfo, 0, sizeof(m_kCoupInfo));
 #endif
 	// if you can't stage a coup, then the likelihood is zero!
 	if(!CanStageCoup(uiSpyIndex))
@@ -3073,7 +3073,7 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 		break;
 	}	
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// levels 4 and 5 have their own values (NQM_PRUNING dropped them, so they counted like level 1); above level 5 counts as level 5
 	{
 		const float afLevelValue[5] = { fSpyLevelDeltaZero, fSpyLevelDeltaOne, fSpyLevelDeltaTwo, GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_THREE(), GC.getESPIONAGE_COUP_SPY_LEVEL_DELTA_FOUR() };
@@ -3093,18 +3093,18 @@ int CvPlayerEspionage::GetCoupChanceOfSuccess(uint uiSpyIndex)
 	iResultPercentage += m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_COUP_CHANCE_MODIFIER);
 #endif
 
-#ifdef LEKMOD_SPY_REWORK
-	m_kLekmodCoupInfo.iAllyInfluence = iAllyInfluence / 100;
-	m_kLekmodCoupInfo.iMyInfluence = iMyInfluence / 100;
-	m_kLekmodCoupInfo.iMyLevel = std::min(5, iMySpyRank + 1);
-	m_kLekmodCoupInfo.iAllyLevel = bNoAllySpy ? 0 : std::min(5, iAllySpyRank + 1);
-	m_kLekmodCoupInfo.iMyValueTimes100 = (int)(fMySpyValue * 100 + 0.5f);
-	m_kLekmodCoupInfo.iAllyValueTimes100 = (int)(fAllySpyValue * 100 + 0.5f);
-	m_kLekmodCoupInfo.iMultiplierTimes100 = (int)(fSpyMultipier * 100 + (fSpyMultipier >= 0 ? 0.5f : -0.5f));
+#ifdef SPY_REWORK
+	m_kCoupInfo.iAllyInfluence = iAllyInfluence / 100;
+	m_kCoupInfo.iMyInfluence = iMyInfluence / 100;
+	m_kCoupInfo.iMyLevel = std::min(5, iMySpyRank + 1);
+	m_kCoupInfo.iAllyLevel = bNoAllySpy ? 0 : std::min(5, iAllySpyRank + 1);
+	m_kCoupInfo.iMyValueTimes100 = (int)(fMySpyValue * 100 + 0.5f);
+	m_kCoupInfo.iAllyValueTimes100 = (int)(fAllySpyValue * 100 + 0.5f);
+	m_kCoupInfo.iMultiplierTimes100 = (int)(fSpyMultipier * 100 + (fSpyMultipier >= 0 ? 0.5f : -0.5f));
 #ifdef NQ_COUP_CHANCE_MODIFIER_FROM_POLICIES
-	m_kLekmodCoupInfo.iPolicy = m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_COUP_CHANCE_MODIFIER);
+	m_kCoupInfo.iPolicy = m_pPlayer->GetPlayerPolicies()->GetNumericModifier(POLICYMOD_COUP_CHANCE_MODIFIER);
 #endif
-	m_kLekmodCoupInfo.iUncapped = iResultPercentage;
+	m_kCoupInfo.iUncapped = iResultPercentage;
 #endif
 	if(iResultPercentage > 85)
 	{
@@ -3209,13 +3209,13 @@ bool CvPlayerEspionage::AttemptCoup(uint uiSpyIndex)
 		}
 
 		bAttemptSuccess = true;
-#ifdef LEKMOD_SPY_WONDERS
+#ifdef SPY_WONDERS
 		// MI6: Gold x (era + 1) for the first successful coup in each City-State
 		{
-			const int iCoupGold = LekmodPlayerBuildingValue(m_pPlayer->GetID(), LSB_COUP_GOLD_PER_ERA);
-			if (iCoupGold > 0 && !m_pPlayer->IsLekmodCoupGoldUsed(eCityOwner))
+			const int iCoupGold = PlayerBuildingValue(m_pPlayer->GetID(), LSB_COUP_GOLD_PER_ERA);
+			if (iCoupGold > 0 && !m_pPlayer->IsCoupGoldUsed(eCityOwner))
 			{
-				m_pPlayer->SetLekmodCoupGoldUsed(eCityOwner);
+				m_pPlayer->SetCoupGoldUsed(eCityOwner);
 				m_pPlayer->GetTreasury()->ChangeGold(iCoupGold * (GET_TEAM(m_pPlayer->getTeam()).GetCurrentEra() + 1));
 			}
 		}
@@ -3347,7 +3347,7 @@ bool CvPlayerEspionage::AttemptCoup(uint uiSpyIndex)
 		}
 		pNotifications->Add(eNotification, strNotification.toUTF8(), strSummary.toUTF8(), pCity->getX(), pCity->getY(), -1);
 	}
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// a successful coup levels the spy up (after the notification, which names the old level)
 	if(bAttemptSuccess)
 		LevelUpSpy(uiSpyIndex);
@@ -5088,8 +5088,8 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerEspionage& writeTo)
 	uint uiVersion;
 	loadFrom >> uiVersion;
 	{ FILogFile* pDbg = LOGFILEMGR.GetLog("LoadDebug.log", FILogFile::kDontTimeStamp); pDbg->Msg("  [CvPlayerEspionage::Read] uiVersion=%u (expected 0)", uiVersion); }
-#ifdef LEKMOD_SPY_REWORK
-	writeTo.m_aLekmodCaught.clear();
+#ifdef SPY_REWORK
+	writeTo.m_aCaught.clear();
 #endif
 
 	int iNumSpies;
@@ -5228,26 +5228,26 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerEspionage& writeTo)
 		writeTo.m_aIntrigueNotificationMessages.push_back(kMessage);
 	}
 
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	if (uiVersion >= 1)
 	{
 		int iNumCaught = 0;
 		loadFrom >> iNumCaught;
 		for (int i = 0; i < iNumCaught; i++)
 		{
-			CvPlayerEspionage::LekmodCaughtSpy kEntry;
+			CvPlayerEspionage::CaughtSpy kEntry;
 			loadFrom >> kEntry.m_iSpyOwner;
 			loadFrom >> kEntry.m_iSpyIndex;
 			loadFrom >> kEntry.m_iCityX;
 			loadFrom >> kEntry.m_iCityY;
 			loadFrom >> kEntry.m_iTurn;
-			writeTo.m_aLekmodCaught.push_back(kEntry);
+			writeTo.m_aCaught.push_back(kEntry);
 		}
 	}
 #endif
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 	for (uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
-		writeTo.m_aiLekmodExpelBanUntil[ui] = -1;
+		writeTo.m_aiExpelBanUntil[ui] = -1;
 	if (uiVersion >= 2)
 	{
 		int iNum = 0;
@@ -5257,7 +5257,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerEspionage& writeTo)
 			int iTurn;
 			loadFrom >> iTurn;
 			if (i < MAX_MAJOR_CIVS)
-				writeTo.m_aiLekmodExpelBanUntil[i] = iTurn;
+				writeTo.m_aiExpelBanUntil[i] = iTurn;
 		}
 	}
 #endif
@@ -5272,7 +5272,7 @@ FDataStream& operator>>(FDataStream& loadFrom, CvPlayerEspionage& writeTo)
 /// Serialization write
 FDataStream& operator<<(FDataStream& saveTo, const CvPlayerEspionage& readFrom)
 {
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	uint uiVersion = 2;
 #else
 	uint uiVersion = 0;
@@ -5388,21 +5388,21 @@ FDataStream& operator<<(FDataStream& saveTo, const CvPlayerEspionage& readFrom)
 #endif
 	}
 
-#ifdef LEKMOD_SPY_REWORK
-	saveTo << (int)readFrom.m_aLekmodCaught.size();
-	for (uint i = 0; i < readFrom.m_aLekmodCaught.size(); i++)
+#ifdef SPY_REWORK
+	saveTo << (int)readFrom.m_aCaught.size();
+	for (uint i = 0; i < readFrom.m_aCaught.size(); i++)
 	{
-		saveTo << readFrom.m_aLekmodCaught[i].m_iSpyOwner;
-		saveTo << readFrom.m_aLekmodCaught[i].m_iSpyIndex;
-		saveTo << readFrom.m_aLekmodCaught[i].m_iCityX;
-		saveTo << readFrom.m_aLekmodCaught[i].m_iCityY;
-		saveTo << readFrom.m_aLekmodCaught[i].m_iTurn;
+		saveTo << readFrom.m_aCaught[i].m_iSpyOwner;
+		saveTo << readFrom.m_aCaught[i].m_iSpyIndex;
+		saveTo << readFrom.m_aCaught[i].m_iCityX;
+		saveTo << readFrom.m_aCaught[i].m_iCityY;
+		saveTo << readFrom.m_aCaught[i].m_iTurn;
 	}
 #endif
-#ifdef LEKMOD_DIPLOMAT_RULES
+#ifdef DIPLOMAT_RULES
 	saveTo << (int)MAX_MAJOR_CIVS;
 	for (uint ui = 0; ui < MAX_MAJOR_CIVS; ui++)
-		saveTo << readFrom.m_aiLekmodExpelBanUntil[ui];
+		saveTo << readFrom.m_aiExpelBanUntil[ui];
 #endif
 	{ FILogFile* pDbg = LOGFILEMGR.GetLog("SaveDebug.log", FILogFile::kDontTimeStamp);
 	  pDbg->Msg("  [CvPlayerEspionage::Write END] spies=%d spyNames=%d stealableTechCivs=%d numTechsToStealCivs=%d heistCivs=%d spyMsgs=%d intrigueMsgs=%d",

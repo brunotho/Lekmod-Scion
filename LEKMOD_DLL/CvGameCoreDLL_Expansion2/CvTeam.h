@@ -54,8 +54,8 @@ public:
 	bool canChangeWarPeace(TeamTypes eTeam) const;
 	bool canDeclareWar(TeamTypes eTeam) const;
 	void declareWar(TeamTypes eTeam, bool bDefensivePact = false);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	bool LekmodHasNoStartWarPlayer() const;
+#ifdef CIV_TRAIT_FLAGS
+	bool HasNoStartWarPlayer() const;
 #endif
 	void makePeace(TeamTypes eTeam, bool bBumpUnits = true, bool bSuppressNotification = false);
 
@@ -410,9 +410,9 @@ public:
 
 	void setForceRevealedResource(ResourceTypes eResource, bool bRevealed);
 	bool isForceRevealedResource(ResourceTypes eResource) const;
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// the team may connect / improve this resource: its TechCityTrade, or a member's early tech for it (UAE: Oil with Archaeology)
-	bool LekmodHasResourceTradeTech(ResourceTypes eResource) const;
+	bool HasResourceTradeTech(ResourceTypes eResource) const;
 #endif
 
 	bool IsResourceObsolete(ResourceTypes eResource);

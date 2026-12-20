@@ -196,40 +196,40 @@
        screen, in the base production window's look (user: top-bound list, base rows and headers): one frame from below the
        city info to the bottom of the screen, flush with the city info on the left, the list at the top (scroll bar always shown on the left, as the base window's strip), the
        production line, the current item and the queue at the bottom (drag a queue entry to move it, as in EUI).
-       Replaces the bottom-left production panel while on; positioned by LekmodLayoutProdColumn in CityView.lua. -->
-  <Grid ID="LekmodProdColumn" Size="412,600" Anchor="L,T" Offset="-16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
-    <Box Anchor="L,T" Offset="42,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="LekmodSelectBox">
-      <ScrollPanel Anchor="L,T" Offset="0,0" Size="340,300" Vertical="1" ID="LekmodSelectScroll">
-        <ScrollBar Offset="-3,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="LekmodSelectScrollBar"/>
+       Replaces the bottom-left production panel while on; positioned by LayoutProdColumn in CityView.lua. -->
+  <Grid ID="ProdColumn" Size="412,600" Anchor="L,T" Offset="-16,400" Padding="0,0" Style="Grid9DetailSix140" ConsumeMouse="1" Hidden="1">
+    <Box Anchor="L,T" Offset="42,46" Size="340,300" Color="White.0" ConsumeMouse="1" ID="SelectBox">
+      <ScrollPanel Anchor="L,T" Offset="0,0" Size="340,300" Vertical="1" ID="SelectScroll">
+        <ScrollBar Offset="-3,18" Style="VertSlider" Anchor="L,T" AnchorSide="O.I" Length="264" ID="SelectScrollBar"/>
         <UpButton Offset="-3,0" Style="ScrollBarUp" Anchor="L,T" AnchorSide="O.I"/>
         <DownButton Offset="-3,0" Style="ScrollBarDown" Anchor="L,B" AnchorSide="O.I"/>
-        <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelectStacks">
-          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelUnitsHeader">
-            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelUnitsLabel"/>
+        <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="SelectStacks">
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="SelUnitsHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="SelUnitsLabel"/>
           </Button>
-          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelUnitsStack"/>
-          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelBuildingsHeader">
-            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelBuildingsLabel"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="SelUnitsStack"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="SelBuildingsHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="SelBuildingsLabel"/>
           </Button>
-          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelBuildingsStack"/>
-          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelWondersHeader">
-            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelWondersLabel"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="SelBuildingsStack"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="SelWondersHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="SelWondersLabel"/>
           </Button>
-          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelWondersStack"/>
-          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelOtherHeader">
-            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelOtherLabel"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="SelWondersStack"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="SelOtherHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="SelOtherLabel"/>
           </Button>
-          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelOtherStack"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="SelOtherStack"/>
           <!-- LEKMOD (New Specs 28, 2026-12-12): items hidden from the list; open = Hide / Unhide buttons on every row -->
-          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="LekmodSelHiddenHeader">
-            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="LekmodSelHiddenLabel"/>
+          <Button Anchor="L,T" Size="342,27" Offset="1,0" Texture="CivilopediaButtons272x27.dds" ID="SelHiddenHeader">
+            <Label Anchor="L,C" Offset="0,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha" ID="SelHiddenLabel"/>
           </Button>
-          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="LekmodSelHiddenStack"/>
+          <Stack Anchor="L,T" StackGrowth="Bottom" Padding="0" ID="SelHiddenStack"/>
         </Stack>
       </ScrollPanel>
     </Box>
-    <Stack ID="LekmodProdStack" Anchor="L,B" Offset="42,46" StackGrowth="Top">
-      <Stack ID="LekmodQueueStack" Anchor="L,B" StackGrowth="Bottom"/>
+    <Stack ID="ProdStack" Anchor="L,B" Offset="42,46" StackGrowth="Top">
+      <Stack ID="QueueStack" Anchor="L,B" StackGrowth="Bottom"/>
       <Button ID="LekmodPQbox" Anchor="L,B" Size="340,42">
         <Box ID="LekmodPQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="0,0,0,0" Hidden="1">
           <Grid Anchor="L,T" Offset="-1,-2" Size="340,45" Padding="0,0" Style="Grid9FrameTurnsHL"/>
@@ -243,8 +243,8 @@
         <Button ID="LekmodPQremove" Anchor="L,C" Offset="0,0" Size="32,32" Texture="IconFrame32Delete.dds" ToolTip="TXT_KEY_CITYVIEW_Q_X_TEXT"/>
         <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
       </Button>
-      <Button ID="LekmodProdHeader" Anchor="L,B" Offset="-22,0" Size="364,27" Texture="CivilopediaButtons272x27.dds">
-        <Label ID="LekmodProdHeaderLabel" Anchor="L,C" Offset="22,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
+      <Button ID="ProdHeader" Anchor="L,B" Offset="-22,0" Size="364,27" Texture="CivilopediaButtons272x27.dds">
+        <Label ID="ProdHeaderLabel" Anchor="L,C" Offset="22,0" Font="TwCenMT20" FontStyle="Shadow" ColorSet="Beige_Black_Alpha"/>
       </Button>
     </Stack>
     <!-- drag tracker over the current item and the queue (as EUI's QueueSlider) -->
@@ -253,7 +253,7 @@
     </Slider>
   </Grid>
   <!-- LEKMOD: production list rows, as the base production window's ProdButton, plus Gold / Faith price buttons -->
-  <Instance Name="LekmodSelectInstance">
+  <Instance Name="SelectInstance">
     <Button ID="Button" Anchor="L,T" Size="340,42">
       <ShowOnMouseOver>
         <AlphaAnim Anchor="C,C" Offset="10,0" Size="340,45" Pause="0" Cycle="Bounce" Speed="1" AlphaStart="2" AlphaEnd="1">
@@ -271,7 +271,7 @@
       <Image Anchor="C,B" Offset="0,0" Texture="bar340x2.dds" Size="340,1"/>
     </Button>
   </Instance>
-  <Instance Name="LekmodQueueInstance">
+  <Instance Name="QueueInstance">
     <Button ID="PQbox" Anchor="L,T" Size="340,42">
       <Box ID="PQgrab" Anchor="L,T" Offset="1,1" Size="338,40" Color="0,0,0,0" Hidden="1">
         <Grid Anchor="L,T" Offset="-1,-2" Size="340,45" Padding="0,0" Style="Grid9FrameTurnsHL"/>
@@ -290,7 +290,7 @@
     <Button NoStateChange="1" Anchor="L,C" Color="White.0" Offset="0,0" Size="254,64" ID="BuildingButton" ToolTip="Placeholder Tooltip">
       <Label Anchor="R,T" Offset="64,8" TruncateWidth="185" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Building Name" ID="BuildingName"/>
       <!-- LEKMOD (2026-11-29): what the building adds to the city's yields (Lek Options "City screen: specialists") -->
-      <Label Anchor="L,B" Offset="6,8" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="LekmodBuildingYields"/>
+      <Label Anchor="L,B" Offset="6,8" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="BuildingYields"/>
       <Image Anchor="R,C" Size="64,64" Offset="0,-2" Texture="64x64FrameButtons.dds">
         <Image Anchor="C,C" Texture="WonderAtlas512.dds" Size="64,64" ID="BuildingImage"/>
         <Stack Anchor="L,B" AnchorSide="O.I" StackGrowth="Left">
@@ -358,8 +358,8 @@
         <Label Anchor="C,C" Offset="0,-1" ID="ResourceDemandedString" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
       </Grid>
       <!-- LEKMOD: Korea's Jaegye (timed building of the Jongmyo Shrine) under the luxury / We Love the King Day box -->
-      <Grid Anchor="C,T" Style="WindowGrid" Size="300,26" ID="LekmodJaegyeBox" Hidden="1">
-        <Label Anchor="C,C" Offset="0,-1" ID="LekmodJaegyeString" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
+      <Grid Anchor="C,T" Style="WindowGrid" Size="300,26" ID="JaegyeBox" Hidden="1">
+        <Label Anchor="C,C" Offset="0,-1" ID="JaegyeString" ColorSet="Beige_Black_Alpha" Font="TwCenMT16" FontStyle="Shadow"/>
       </Grid>
       <Stack ID="IconsStack" Anchor="C,T" Size="0,0" Offset="0,0" StackGrowth="Right" Padding="0" Hidden="0">
         <Label ID="RazingIcon" Anchor="C,C" Offset="0,0" String="[ICON_RAZING]" Hidden="1"/>
@@ -408,7 +408,7 @@
     </Image>
     <Label Anchor="C,C" Offset="0,-2" String="TXT_KEY_CITYVIEW_BUY_TILE" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT18" FontStyle="Shadow" ID="BuyPlotText"/>
   </GridButton>
-  <!-- LEKMOD_SPECIAL_CITY_STATES: the Berlin and Liberate buttons are in Lua/LekmodCityButtons.xml (since 2026-12-17) -->
+  <!-- SPECIAL_CITY_STATES: the Berlin and Liberate buttons are in Lua/LekmodCityButtons.xml (since 2026-12-17) -->
   <!-- RAZE CITY BUTTON -->
   <GridButton Anchor="C,B" Size="160,45" Offset="0,200" ID="RazeCityButton" Style="BaseButton" ToolTip="TXT_KEY_CITYVIEW_RAZE_BUTTON_TT" Hidden="1">
     <Label Anchor="C,C" Offset="0,-2" String="TXT_KEY_CITYVIEW_RAZE_BUTTON_TEXT" Color0="255.255.200.255" Color1="0.0.0.128" Color2="255.255.200.255" Font="TwCenMT24" FontStyle="SoftShadow"/>

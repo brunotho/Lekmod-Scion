@@ -211,7 +211,7 @@ local g_UnitFlagClass =
             o.m_Instance.HealthBarButton:SetDisabled( false );
             o.m_Instance.HealthBarButton:SetConsumeMouseOver( true );
             
-            LekmodUpdateAttackedIcon( o );
+            UpdateAttackedIcon( o );
             -- o.m_Instance.IsHealing:SetHide((pUnit:GetMoves() < pUnit:MaxMoves() and not pUnit:IsHasPromotion(31))or not (pUnit:GetDamage() > 0))
             o.m_Instance.IsHealing:SetHide(true)
             -- o.m_Instance.IsNoCapture:SetHide(not (pUnit:GetDropRange() > 0) or pUnit:IsOutOfAttacks() or not pUnit:IsNoCapture())
@@ -247,7 +247,7 @@ local g_UnitFlagClass =
         o:SetFogState( fogState );
         o:UpdateFlagOffset();
         o:UpdateVisibility();
-        LekmodUpdateFlagPromotions( o );
+        UpdateFlagPromotions( o );
     
     
         ---------------------------------------------------------
@@ -751,7 +751,7 @@ local g_UnitFlagClass =
         
 		local pUnit = Players[ self.m_PlayerID ]:GetUnitByID( self.m_UnitID );
 		if( pUnit ~= nil ) then
-			LekmodLayoutAir( pUnit:GetPlot() );
+			LayoutAir( pUnit:GetPlot() );
 		end
         if( pUnit == nil or pUnit:CargoSpace() <= 0 ) then
             return;
@@ -939,9 +939,9 @@ local g_UnitFlagClass =
         
         local offset = Vector2( 0, 0 );
 
-        -- LEKMOD: aircraft sit in an arc above their base (LekmodLayoutAir)
-        if( self.m_IsAirCraft and LekmodEuiStyle() ) then
-            LekmodLayoutAir( plot );
+        -- LEKMOD: aircraft sit in an arc above their base (LayoutAir)
+        if( self.m_IsAirCraft and EuiStyle() ) then
+            LayoutAir( plot );
             return;
         end
         	            
@@ -1127,7 +1127,7 @@ Events.UnitMoveQueueChanged.Add( OnUnitMoveQueueChanged );
 -------------------------------------------------
 -------------------------------------------------
 function UpdateCityCargo( pPlot )
-    LekmodLayoutAir( pPlot );
+    LayoutAir( pPlot );
     --if( not pPlot:IsCity() ) then
         --return;
     --end
@@ -1301,10 +1301,10 @@ end
 -- or above the carrier that holds them, each with its health and clickable. (Base game: hidden, only a count
 -- above the city banner / carrier flag with a pull-down list; the count and list stay.)
 --------------------------------------------------------------------------------
-local LEKMOD_AIR_ARC_RADIUS_BASE = 100;     -- around the tile centre (above the city banner and its unit flags, which reach about 65 px up)
-local LEKMOD_AIR_ARC_RADIUS_CARRIER = 45;   -- around the carrier's flag
+local AIR_ARC_RADIUS_BASE = 100;     -- around the tile centre (above the city banner and its unit flags, which reach about 65 px up)
+local AIR_ARC_RADIUS_CARRIER = 45;   -- around the carrier's flag
 
-local function LekmodArcPoint( i, n, radius, cx, cy )
+local function ArcPoint( i, n, radius, cx, cy )
     local step = math.min( 0.5, 2.7 / n );
     local start = -step * (n + 1) / 2 - math.pi / 2;
     return cx + math.cos( step * i + start ) * radius, cy + math.sin( step * i + start ) * radius;
@@ -1312,38 +1312,38 @@ end
 
 -- LEKMOD (2026-11-27): Lek Options "EUI-style interface" (on unless switched off). Off = the base game: aircraft
 -- flags hidden (only the count above the city banner / carrier and its list), a selected one at the usual offset.
-local g_LekmodEuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_EuiStyleOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
 -- LEKMOD (2026-11-28): one Lek Options setting per EUI-style piece (on unless switched off); a setting never saved
 -- falls back to the old single "EUI-style interface" setting
 -- LEKMOD (2026-11-29, multiplayer stutter): each GetValue is a database read, asked on every flag update of any
--- player's unit; the answers are kept until the options are saved (LekmodEuiStyleChanged)
-local g_LekmodUiOptionCache = {};
-function LekmodUiOption( key )
-	local cached = g_LekmodUiOptionCache[key];
+-- player's unit; the answers are kept until the options are saved (EuiStyleChanged)
+local g_UiOptionCache = {};
+function UiOption( key )
+	local cached = g_UiOptionCache[key];
 	if cached ~= nil then
 		return cached;
 	end
 	local bOn;
 	-- Lek Options "Base UI" (user, 2026-11-28): while ticked, every interface piece counts as off (their own ticks are kept)
-	if g_LekmodEuiStyleOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
+	if g_EuiStyleOptions.GetValue( "UiBaseUI" ) ~= 0 then
 		bOn = false;
 	else
-		local v = g_LekmodEuiStyleOptions.GetValue( key );
+		local v = g_EuiStyleOptions.GetValue( key );
 		if v == nil then
-			v = g_LekmodEuiStyleOptions.GetValue( "LEK_EuiStyleUI" );
+			v = g_EuiStyleOptions.GetValue( "EuiStyleUI" );
 		end
 		bOn = v ~= 0;
 	end
-	g_LekmodUiOptionCache[key] = bOn;
+	g_UiOptionCache[key] = bOn;
 	return bOn;
 end
-function LekmodEuiStyle()
-    return LekmodUiOption( "LEK_UiAircraftArc" );
+function EuiStyle()
+    return UiOption( "UiAircraftArc" );
 end
-function LekmodApplyEuiStyle()
-    g_LekmodUiOptionCache = {};
-    g_LekmodFlagPromotionsOn = nil;
-    Controls.AirCraftFlags:SetHide( not LekmodEuiStyle() );
+function ApplyEuiStyle()
+    g_UiOptionCache = {};
+    g_FlagPromotionsOn = nil;
+    Controls.AirCraftFlags:SetHide( not EuiStyle() );
     for _, list in pairs( g_MasterList ) do
         for _, flag in pairs( list ) do
             if( flag.m_IsAirCraft and flag.m_Instance ~= nil ) then
@@ -1352,11 +1352,11 @@ function LekmodApplyEuiStyle()
         end
     end
 end
-LuaEvents.LekmodEuiStyleChanged.Add( LekmodApplyEuiStyle );
+LuaEvents.EuiStyleChanged.Add( ApplyEuiStyle );
 
 -- recompute the arc offsets of every aircraft on this plot (grouped by their base: the tile or each carrier)
-function LekmodLayoutAir( pPlot )
-    if( pPlot == nil or not LekmodEuiStyle() ) then
+function LayoutAir( pPlot )
+    if( pPlot == nil or not EuiStyle() ) then
         return;
     end
     local groups = {};      -- key: "tile" or carrier "owner:id"
@@ -1382,9 +1382,9 @@ function LekmodLayoutAir( pPlot )
     end
     for _, key in ipairs( order ) do
         local g = groups[ key ];
-        local cx, cy, radius = 0, 0, LEKMOD_AIR_ARC_RADIUS_BASE;
+        local cx, cy, radius = 0, 0, AIR_ARC_RADIUS_BASE;
         if( g.transport ~= nil ) then
-            radius = LEKMOD_AIR_ARC_RADIUS_CARRIER;
+            radius = AIR_ARC_RADIUS_CARRIER;
             local tlist = g_MasterList[ g.transport:GetOwner() ];
             local tflag = tlist and tlist[ g.transport:GetID() ];
             if( tflag ~= nil and tflag.m_Instance ~= nil ) then
@@ -1393,9 +1393,9 @@ function LekmodLayoutAir( pPlot )
         end
         local n = #g.flags;
         for i, flag in ipairs( g.flags ) do
-            local x, y = LekmodArcPoint( i, n, radius, cx, cy );
-            flag.m_LekmodAirOffset = Vector2( x, y );
-            flag.m_Instance.FlagShadow:SetOffset( flag.m_LekmodAirOffset );
+            local x, y = ArcPoint( i, n, radius, cx, cy );
+            flag.m_AirOffset = Vector2( x, y );
+            flag.m_Instance.FlagShadow:SetOffset( flag.m_AirOffset );
         end
     end
 end
@@ -1482,9 +1482,9 @@ function OnHexFogEvent( hexPos, fogState, bWholeMap )
 
 		-- Do the city flags
 		local bInvisible = fogState ~= WhiteFog;
-		-- LEKMOD: recount the aircraft of every city before showing the flags (see LekmodRefreshAllCityCargo)
+		-- LEKMOD: recount the aircraft of every city before showing the flags (see RefreshAllCityCargo)
 		if( not bInvisible ) then
-			LekmodRefreshAllCityCargo();
+			RefreshAllCityCargo();
 		end
 		for cityIndex, pCityFlag in pairs(g_CityFlags) do
 			pCityFlag.Anchor:SetHide( bInvisible );
@@ -1544,7 +1544,7 @@ Events.HexFOWStateChanged.Add( OnHexFogEvent );
 -- rebased into (or out of) a city while it was in the fog left a missing or stale count until
 -- another plane moved there in view. Runs at the start of every turn and when the whole map's fog changes.
 ------------------------------------------------------------
-function LekmodRefreshAllCityCargo()
+function RefreshAllCityCargo()
     local iActiveTeam = Game.GetActiveTeam();
     for iPlayer = 0, GameDefines.MAX_PLAYERS - 1 do
         local pPlayer = Players[ iPlayer ];
@@ -1559,7 +1559,7 @@ function LekmodRefreshAllCityCargo()
         end
     end
 end
-Events.ActivePlayerTurnStart.Add( LekmodRefreshAllCityCargo );
+Events.ActivePlayerTurnStart.Add( RefreshAllCityCargo );
 
 
 
@@ -1629,7 +1629,7 @@ function OnDimEvent( playerID, unitID, bDim )
         	then
                 local pUnit = Players[ playerID ]:GetUnitByID( unitID )
                 if pUnit then
-                    LekmodUpdateAttackedIcon( flag );
+                    UpdateAttackedIcon( flag );
                     -- flag.m_Instance.IsHealing:SetHide((pUnit:GetMoves() < pUnit:MaxMoves() and not pUnit:IsHasPromotion(31)) or not (pUnit:GetDamage() > 0))
                     flag.m_Instance.IsHealing:SetHide(true)
                     -- flag.m_Instance.IsNoCapture:SetHide(not (pUnit:GetDropRange() > 0) or pUnit:IsOutOfAttacks() or not pUnit:IsNoCapture())
@@ -1933,7 +1933,7 @@ Events.GameplaySetActivePlayer.Add(OnActivePlayerChanged);
 -------------------------------------------------
 -- LEKMOD: crossed swords on your own units that attacked this turn and can still move
 -------------------------------------------------
-function LekmodUpdateAttackedIcon( flag )
+function UpdateAttackedIcon( flag )
     if( flag == nil or flag.m_Instance == nil or flag.m_Instance.IsOutOfAttacks == nil ) then
         return;
     end
@@ -1946,21 +1946,21 @@ function LekmodUpdateAttackedIcon( flag )
     end
     flag.m_Instance.IsOutOfAttacks:SetHide( not bShow );
     -- the promotion row sits closer to the flag when the crossed swords aren't there
-    if LekmodUpdateFlagPromotions ~= nil then
-        LekmodUpdateFlagPromotions( flag );
+    if UpdateFlagPromotions ~= nil then
+        UpdateFlagPromotions( flag );
     end
 end
 
-function LekmodUpdateAllAttackedIcons()
+function UpdateAllAttackedIcons()
     local playerTable = g_MasterList[ Game.GetActivePlayer() ];
     if( playerTable ~= nil ) then
         for _, flag in pairs( playerTable ) do
-            LekmodUpdateAttackedIcon( flag );
+            UpdateAttackedIcon( flag );
         end
     end
 end
-Events.SerialEventUnitInfoDirty.Add( LekmodUpdateAllAttackedIcons );
-Events.ActivePlayerTurnStart.Add( LekmodUpdateAllAttackedIcons );
+Events.SerialEventUnitInfoDirty.Add( UpdateAllAttackedIcons );
+Events.ActivePlayerTurnStart.Add( UpdateAllAttackedIcons );
 
 -------------------------------------------------
 -- LEKMOD (2026-10-22): the promotions you picked for your own units, as small icons under their flag.
@@ -1968,38 +1968,38 @@ Events.ActivePlayerTurnStart.Add( LekmodUpdateAllAttackedIcons );
 -- the unit type doesn't start with. 32 px icons like the unit list, side by side without gaps; from 5 on they
 -- overlap so the row stays as wide as 4 icons (user, 2026-10-22: 20 px drawn icons were too small).
 -------------------------------------------------
-local LEKMOD_FLAG_PROMO_SIZE = 32;
-local LEKMOD_FLAG_PROMO_ROW = 4;
-local LEKMOD_FLAG_PROMO_MAX = 8;
+local FLAG_PROMO_SIZE = 32;
+local FLAG_PROMO_ROW = 4;
+local FLAG_PROMO_MAX = 8;
 -- the row's offset under the flag: -10 with the crossed swords (attacked this turn) shown, LIFT px higher without
 -- them, which roughly halves the gap to the flag (user, 2026-10-23)
-local LEKMOD_FLAG_PROMO_Y = -10;
-local LEKMOD_FLAG_PROMO_LIFT = 3;
-local g_LekmodExpandedZOC = GameInfo.UnitPromotions["PROMOTION_LEKMOD_EXPANDED_ZOC"];
-local g_LekmodFlagOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-local g_LekmodFlagPickable = nil;
-local g_LekmodFlagFreeByUnit = {};
+local FLAG_PROMO_Y = -10;
+local FLAG_PROMO_LIFT = 3;
+local g_ExpandedZOC = GameInfo.UnitPromotions["PROMOTION_EXPANDED_ZOC"];
+local g_FlagOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_FlagPickable = nil;
+local g_FlagFreeByUnit = {};
 
-function LekmodFlagChosenPromotions( unit )
-    if g_LekmodFlagPickable == nil then
-        g_LekmodFlagPickable = {};
+function FlagChosenPromotions( unit )
+    if g_FlagPickable == nil then
+        g_FlagPickable = {};
         for promo in GameInfo.UnitPromotions() do
             if not promo.CannotBeChosen and promo.IconAtlas ~= nil then
-                table.insert( g_LekmodFlagPickable, promo );
+                table.insert( g_FlagPickable, promo );
             end
         end
     end
     local unitType = GameInfo.Units[unit:GetUnitType()].Type;
-    local free = g_LekmodFlagFreeByUnit[unitType];
+    local free = g_FlagFreeByUnit[unitType];
     if free == nil then
         free = {};
         for row in GameInfo.Unit_FreePromotions{ UnitType = unitType } do
             free[row.PromotionType] = true;
         end
-        g_LekmodFlagFreeByUnit[unitType] = free;
+        g_FlagFreeByUnit[unitType] = free;
     end
     local list = {};
-    for _, promo in ipairs( g_LekmodFlagPickable ) do
+    for _, promo in ipairs( g_FlagPickable ) do
         if not free[promo.Type] and unit:IsHasPromotion( promo.ID ) then
             table.insert( list, promo );
         end
@@ -2007,34 +2007,34 @@ function LekmodFlagChosenPromotions( unit )
     return list;
 end
 
-function LekmodUpdateFlagPromotions( flag )
-    if( flag == nil or flag.m_Instance == nil or flag.m_Instance.LekmodPromoStack == nil ) then
+function UpdateFlagPromotions( flag )
+    if( flag == nil or flag.m_Instance == nil or flag.m_Instance.PromoStack == nil ) then
         return;
     end
     local list = {};
-    -- read once until the option changes (LekmodFlagPromotionsChanged / LekmodEuiStyleChanged clear it)
-    if( g_LekmodFlagPromotionsOn == nil ) then
-        g_LekmodFlagPromotionsOn = g_LekmodFlagOptions == nil or ( g_LekmodFlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_LekmodFlagOptions.GetValue( "LEK_UiBaseUI" ) == 0 );
+    -- read once until the option changes (FlagPromotionsChanged / EuiStyleChanged clear it)
+    if( g_FlagPromotionsOn == nil ) then
+        g_FlagPromotionsOn = g_FlagOptions == nil or ( g_FlagOptions.GetValue( "LEK_FlagPromotions" ) ~= 0 and g_FlagOptions.GetValue( "UiBaseUI" ) == 0 );
     end
-    local bOn = g_LekmodFlagPromotionsOn;
+    local bOn = g_FlagPromotionsOn;
     if( bOn and flag.m_PlayerID == Game.GetActivePlayer() ) then
         local pUnit = Players[ flag.m_PlayerID ]:GetUnitByID( flag.m_UnitID );
         if( pUnit ~= nil and pUnit:IsCombatUnit() ) then
-            list = LekmodFlagChosenPromotions( pUnit );
+            list = FlagChosenPromotions( pUnit );
         end
-    elseif( bOn and g_LekmodExpandedZOC ~= nil ) then
+    elseif( bOn and g_ExpandedZOC ~= nil ) then
         -- other players' units show only Expanded ZOC, the one picked promotion that changes how you move near them
         local pUnit = Players[ flag.m_PlayerID ]:GetUnitByID( flag.m_UnitID );
-        if( pUnit ~= nil and pUnit:IsHasPromotion( g_LekmodExpandedZOC.ID ) ) then
-            list = { g_LekmodExpandedZOC };
+        if( pUnit ~= nil and pUnit:IsHasPromotion( g_ExpandedZOC.ID ) ) then
+            list = { g_ExpandedZOC };
         end
     end
-    local n = math.min( #list, LEKMOD_FLAG_PROMO_MAX );
-    local step = LEKMOD_FLAG_PROMO_SIZE;
-    if( n > LEKMOD_FLAG_PROMO_ROW ) then
-        step = math.floor( (LEKMOD_FLAG_PROMO_ROW - 1) * LEKMOD_FLAG_PROMO_SIZE / (n - 1) );
+    local n = math.min( #list, FLAG_PROMO_MAX );
+    local step = FLAG_PROMO_SIZE;
+    if( n > FLAG_PROMO_ROW ) then
+        step = math.floor( (FLAG_PROMO_ROW - 1) * FLAG_PROMO_SIZE / (n - 1) );
     end
-    for i = 1, LEKMOD_FLAG_PROMO_MAX do
+    for i = 1, FLAG_PROMO_MAX do
         local image = flag.m_Instance["LekmodPromo" .. i];
         local promo = list[i];
         if( image ~= nil ) then
@@ -2046,29 +2046,29 @@ function LekmodUpdateFlagPromotions( flag )
         end
     end
     if( n > 0 ) then
-        flag.m_Instance.LekmodPromoStack:SetSizeVal( (n - 1) * step + LEKMOD_FLAG_PROMO_SIZE, LEKMOD_FLAG_PROMO_SIZE );
+        flag.m_Instance.PromoStack:SetSizeVal( (n - 1) * step + FLAG_PROMO_SIZE, FLAG_PROMO_SIZE );
     end
     local bSwords = flag.m_Instance.IsOutOfAttacks ~= nil and not flag.m_Instance.IsOutOfAttacks:IsHidden();
-    flag.m_Instance.LekmodPromoStack:SetOffsetVal( -6, bSwords and LEKMOD_FLAG_PROMO_Y or (LEKMOD_FLAG_PROMO_Y - LEKMOD_FLAG_PROMO_LIFT) );
-    flag.m_Instance.LekmodPromoStack:SetHide( n == 0 );
-    flag.m_Instance.LekmodPromoStack:ReprocessAnchoring();
+    flag.m_Instance.PromoStack:SetOffsetVal( -6, bSwords and FLAG_PROMO_Y or (FLAG_PROMO_Y - FLAG_PROMO_LIFT) );
+    flag.m_Instance.PromoStack:SetHide( n == 0 );
+    flag.m_Instance.PromoStack:ReprocessAnchoring();
 end
 
-function LekmodUpdateAllFlagPromotions()
+function UpdateAllFlagPromotions()
     -- every player's flags: other players' units can show Expanded ZOC
     for _, playerTable in pairs( g_MasterList ) do
         for _, flag in pairs( playerTable ) do
-            LekmodUpdateFlagPromotions( flag );
+            UpdateFlagPromotions( flag );
         end
     end
 end
-Events.SerialEventUnitInfoDirty.Add( LekmodUpdateAllFlagPromotions );
-Events.ActivePlayerTurnStart.Add( LekmodUpdateAllFlagPromotions );
+Events.SerialEventUnitInfoDirty.Add( UpdateAllFlagPromotions );
+Events.ActivePlayerTurnStart.Add( UpdateAllFlagPromotions );
 -- the option was switched (Lek Options, map options panel or Alt+P)
-LuaEvents.LekmodFlagPromotionsChanged.Add( function()
-    g_LekmodFlagPromotionsOn = nil;
-    LekmodUpdateAllFlagPromotions();
+LuaEvents.FlagPromotionsChanged.Add( function()
+    g_FlagPromotionsOn = nil;
+    UpdateAllFlagPromotions();
 end );
 
 -- LEKMOD: apply the EUI-style setting at load
-Controls.AirCraftFlags:SetHide( not LekmodEuiStyle() );
+Controls.AirCraftFlags:SetHide( not EuiStyle() );

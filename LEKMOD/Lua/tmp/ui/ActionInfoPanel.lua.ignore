@@ -196,11 +196,11 @@ end
 -- it reads "Next turn (no yields)" (nothing else to do, a choice waiting); then a click (or Enter, InGame.lua) splits
 -- the button in place into "Proceed (no yields)" and "Back" (first a box above the button, which covered the
 -- notifications that need solving; user). "Back" brings the button back; only Proceed ends the turn (or the turn
--- timer running out). Proceed ignores clicks for LEKMOD_FREEZE_CONFIRM_DELAY seconds, so a double click on the button
+-- timer running out). Proceed ignores clicks for FREEZE_CONFIRM_DELAY seconds, so a double click on the button
 -- doesn't end the turn.
 -------------------------------------------------
-function LekmodIsFreezeEndTurn( player )
-	if player == nil or player.LekmodWillFreezeYields == nil or not player:LekmodWillFreezeYields() then
+function IsFreezeEndTurn( player )
+	if player == nil or player.WillFreezeYields == nil or not player:WillFreezeYields() then
 		return false;
 	end
 	if not player:IsTurnActive() or Game.IsProcessingMessages() then
@@ -215,63 +215,63 @@ function LekmodIsFreezeEndTurn( player )
 	return not HasPendingSoftPrompt();
 end
 
-LEKMOD_FREEZE_CONFIRM_DELAY = 0.6;
-LEKMOD_FREEZE_FILL_WIDTH = 208;
-local g_LekmodConfirmShownFor = nil;	-- seconds since the split button appeared (nil = not shown)
-local g_LekmodFillFlash = 0;			-- seconds left of the flash after a too-early click
-function LekmodShowFreezeConfirm()
-	if not Controls.LekmodFreezeConfirm:IsHidden() then
+FREEZE_CONFIRM_DELAY = 0.6;
+FREEZE_FILL_WIDTH = 208;
+local g_ConfirmShownFor = nil;	-- seconds since the split button appeared (nil = not shown)
+local g_FillFlash = 0;			-- seconds left of the flash after a too-early click
+function ShowFreezeConfirm()
+	if not Controls.FreezeConfirm:IsHidden() then
 		return;
 	end
-	g_LekmodConfirmShownFor = 0;
-	g_LekmodFillFlash = 0;
-	Controls.LekmodFreezeConfirmYesText:SetAlpha( 0.5 );
-	Controls.LekmodFreezeConfirmFill:SetSizeX( 0 );
-	Controls.LekmodFreezeConfirmFill:SetHide( false );
-	Controls.LekmodFreezeConfirmReady:SetHide( true );
-	Controls.LekmodFreezeConfirm:SetHide( false );
+	g_ConfirmShownFor = 0;
+	g_FillFlash = 0;
+	Controls.FreezeConfirmYesText:SetAlpha( 0.5 );
+	Controls.FreezeConfirmFill:SetSizeX( 0 );
+	Controls.FreezeConfirmFill:SetHide( false );
+	Controls.FreezeConfirmReady:SetHide( true );
+	Controls.FreezeConfirm:SetHide( false );
 	Controls.EndTurnButton:SetHide( true );
 end
 
-function LekmodHideFreezeConfirm()
-	g_LekmodConfirmShownFor = nil;
-	Controls.LekmodFreezeConfirm:SetHide( true );
+function HideFreezeConfirm()
+	g_ConfirmShownFor = nil;
+	Controls.FreezeConfirm:SetHide( true );
 	Controls.EndTurnButton:SetHide( false );
 end
 
-function LekmodIsFreezeConfirmArmed()
-	return g_LekmodConfirmShownFor ~= nil and g_LekmodConfirmShownFor >= LEKMOD_FREEZE_CONFIRM_DELAY;
+function IsFreezeConfirmArmed()
+	return g_ConfirmShownFor ~= nil and g_ConfirmShownFor >= FREEZE_CONFIRM_DELAY;
 end
 
-function LekmodUpdateFreezeConfirm( fDeltaTime )
-	if g_LekmodConfirmShownFor == nil or g_LekmodConfirmShownFor >= LEKMOD_FREEZE_CONFIRM_DELAY then
+function UpdateFreezeConfirm( fDeltaTime )
+	if g_ConfirmShownFor == nil or g_ConfirmShownFor >= FREEZE_CONFIRM_DELAY then
 		return;
 	end
-	g_LekmodConfirmShownFor = g_LekmodConfirmShownFor + fDeltaTime;
-	g_LekmodFillFlash = math.max( 0, g_LekmodFillFlash - fDeltaTime );
-	local f = math.min( 1, g_LekmodConfirmShownFor / LEKMOD_FREEZE_CONFIRM_DELAY );
-	Controls.LekmodFreezeConfirmFill:SetSizeX( math.floor( LEKMOD_FREEZE_FILL_WIDTH * f ) );
+	g_ConfirmShownFor = g_ConfirmShownFor + fDeltaTime;
+	g_FillFlash = math.max( 0, g_FillFlash - fDeltaTime );
+	local f = math.min( 1, g_ConfirmShownFor / FREEZE_CONFIRM_DELAY );
+	Controls.FreezeConfirmFill:SetSizeX( math.floor( FREEZE_FILL_WIDTH * f ) );
 	-- brighter while a too-early click flashes it
-	Controls.LekmodFreezeConfirmFill:SetColorVal( 1, 1, 200/255, (g_LekmodFillFlash > 0) and 0.45 or 0.16 );
+	Controls.FreezeConfirmFill:SetColorVal( 1, 1, 200/255, (g_FillFlash > 0) and 0.45 or 0.16 );
 	if f >= 1 then
-		Controls.LekmodFreezeConfirmFill:SetHide( true );
-		Controls.LekmodFreezeConfirmYesText:SetAlpha( 1 );
-		Controls.LekmodFreezeConfirmReady:SetHide( false );
-		Controls.LekmodFreezeConfirmReady:SetToBeginning();
-		Controls.LekmodFreezeConfirmReady:Play();
+		Controls.FreezeConfirmFill:SetHide( true );
+		Controls.FreezeConfirmYesText:SetAlpha( 1 );
+		Controls.FreezeConfirmReady:SetHide( false );
+		Controls.FreezeConfirmReady:SetToBeginning();
+		Controls.FreezeConfirmReady:Play();
 	end
 end
 
-Controls.LekmodFreezeConfirmNo:RegisterCallback( Mouse.eLClick, LekmodHideFreezeConfirm );
-Controls.LekmodFreezeConfirmYes:RegisterCallback( Mouse.eLClick, function()
-	if not LekmodIsFreezeConfirmArmed() then
-		g_LekmodFillFlash = 0.15;	-- too early (a double click on the end turn button): flash the fill, do nothing
+Controls.FreezeConfirmNo:RegisterCallback( Mouse.eLClick, HideFreezeConfirm );
+Controls.FreezeConfirmYes:RegisterCallback( Mouse.eLClick, function()
+	if not IsFreezeConfirmArmed() then
+		g_FillFlash = 0.15;	-- too early (a double click on the end turn button): flash the fill, do nothing
 		return;
 	end
-	LekmodHideFreezeConfirm();
+	HideFreezeConfirm();
 	local player = Players[Game.GetActivePlayer()];
 	-- the state may have changed while the box was open (a choice made, a unit woken up): then the button decides again
-	if not LekmodIsFreezeEndTurn( player ) or not UI.CanEndTurn() then
+	if not IsFreezeEndTurn( player ) or not UI.CanEndTurn() then
 		OnEndTurnClicked();
 		return;
 	end
@@ -279,9 +279,9 @@ Controls.LekmodFreezeConfirmYes:RegisterCallback( Mouse.eLClick, function()
 end );
 
 -- Enter / Shift+Enter (InGame.lua): true when the key must not end the turn (the box is opened instead)
-LuaEvents.LekmodEndTurnKey.Add( function( result )
-	if LekmodIsFreezeEndTurn( Players[Game.GetActivePlayer()] ) then
-		LekmodShowFreezeConfirm();
+LuaEvents.EndTurnKey.Add( function( result )
+	if IsFreezeEndTurn( Players[Game.GetActivePlayer()] ) then
+		ShowFreezeConfirm();
 		result.bHandled = true;
 	end
 end );
@@ -399,8 +399,8 @@ function OnEndTurnClicked()
 
 		-- LEKMOD (user, 2026-12-13): the button reads "Next turn (no yields)": ask first; only "Next turn (no yields)" in
 		-- that box (or the turn timer) ends the turn
-		if LekmodIsFreezeEndTurn( player ) then
-			LekmodShowFreezeConfirm();
+		if IsFreezeEndTurn( player ) then
+			ShowFreezeConfirm();
 			return;
 		end
 
@@ -489,7 +489,7 @@ end
 Controls.EndTurnButton:RegisterCallback( Mouse.eRClick, OnEndTurnRightClicked );
 
 function setEndTurnWaiting()
-	LekmodHideFreezeConfirm();
+	HideFreezeConfirm();
 	-- If the active player has sent the AllComplete message, disable the button
 	if Network.HasSentNetTurnAllComplete() and PreGame.IsMultiplayerGame() then
 		Controls.EndTurnButton:SetDisabled( true );
@@ -749,10 +749,10 @@ function OnEndTurnDirty()
 			strEndTurnMessage = waitForPlayersString;
 			strButtonToolTip = waitForPlayersTooltipString;
 			buttonDisabled = true;
-		elseif player.LekmodWillFreezeYields ~= nil and player:LekmodWillFreezeYields() then
+		elseif player.WillFreezeYields ~= nil and player:WillFreezeYields() then
 			-- LEKMOD (user, 2026-11-29): ending the turn now freezes the yields (a pick is waiting; warning below the top bar)
-			strEndTurnMessage = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_END_TURN_FREEZE" );
-			strButtonToolTip = Locale.ConvertTextKey( "TXT_KEY_LEKMOD_END_TURN_FREEZE_TT" );
+			strEndTurnMessage = Locale.ConvertTextKey( "TXT_KEY_END_TURN_FREEZE" );
+			strButtonToolTip = Locale.ConvertTextKey( "TXT_KEY_END_TURN_FREEZE_TT" );
 			buttonDisabled = false;
 			iFlashingState = FLASHING_END_TURN;
 		else
@@ -775,8 +775,8 @@ function OnEndTurnDirty()
 
 	SetEndTurnFlashing(iFlashingState);
 	-- LEKMOD: the confirmation box only stays while the button still reads "Next turn (no yields)"
-	if not LekmodIsFreezeEndTurn( player ) then
-		LekmodHideFreezeConfirm();
+	if not IsFreezeEndTurn( player ) then
+		HideFreezeConfirm();
 	end
 end
 Events.SerialEventEndTurnDirty.Add( OnEndTurnDirty );
@@ -786,7 +786,7 @@ Events.SerialEventGameDataDirty.Add( OnEndTurnDirty );
 OnEndTurnDirty();
 
 function OnSoftPromptUpdate(fDeltaTime)
-	LekmodUpdateFreezeConfirm( fDeltaTime );
+	UpdateFreezeConfirm( fDeltaTime );
 	g_EndTurnPromptRefreshTimer = g_EndTurnPromptRefreshTimer + fDeltaTime;
 	if g_EndTurnPromptRefreshTimer < 0.25 then
 		return;

@@ -3702,7 +3702,7 @@ CvBuildInfo::CvBuildInfo() :
 	m_iCost(0),
 	m_iCostIncreasePerImprovement(0),
 	m_iTechPrereq(NO_TECH),
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	m_iPrereqBuildingClass(NO_BUILDINGCLASS),
 #endif
 	m_iImprovement(NO_IMPROVEMENT),
@@ -3719,12 +3719,12 @@ CvBuildInfo::CvBuildInfo() :
 	m_bSpecificCivRequired(false),
 	m_eRequiredCivilization(NO_CIVILIZATION),
 //
-#ifdef LEKMOD_BUILD_ALWAYS_VISIBLE
-	m_bLekmodAlwaysVisible(false),
+#ifdef BUILD_ALWAYS_VISIBLE
+	m_bAlwaysVisible(false),
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	m_iLekmodSpreadCost(0),
-	m_bLekmodClaimAdjacent(false),
+#ifdef SPREAD_ABILITIES
+	m_iSpreadCost(0),
+	m_bClaimAdjacent(false),
 #endif
 	m_bWater(false),
 	m_bCanBeEmbarked(false),
@@ -3772,7 +3772,7 @@ int CvBuildInfo::getTechPrereq() const
 {
 	return m_iTechPrereq;
 }
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 //------------------------------------------------------------------------------
 /// The player must own a building of this class (Canal Project for the Great Engineer canal)
 int CvBuildInfo::getPrereqBuildingClass() const
@@ -3917,12 +3917,12 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 	m_bRemoveWaterCrossing = kResults.GetBool("RemoveWaterCrossing");
 #endif
 	m_bWater = kResults.GetBool("Water");
-#ifdef LEKMOD_BUILD_ALWAYS_VISIBLE
-	m_bLekmodAlwaysVisible = kResults.GetBool("LekmodAlwaysVisible");
+#ifdef BUILD_ALWAYS_VISIBLE
+	m_bAlwaysVisible = kResults.GetBool("AlwaysVisible");
 #endif
-#ifdef LEKMOD_SPREAD_ABILITIES
-	m_iLekmodSpreadCost = kResults.GetInt("LekmodSpreadCost");
-	m_bLekmodClaimAdjacent = kResults.GetBool("LekmodClaimAdjacent");
+#ifdef SPREAD_ABILITIES
+	m_iSpreadCost = kResults.GetInt("SpreadCost");
+	m_bClaimAdjacent = kResults.GetBool("ClaimAdjacent");
 #endif
 	m_bCanBeEmbarked = kResults.GetBool("CanBeEmbarked");
 	//EAP: Adding Civ req to builds as well
@@ -3937,7 +3937,7 @@ bool CvBuildInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& k
 
 	const char* szPrereqTech = kResults.GetText("PrereqTech");
 	m_iTechPrereq = GC.getInfoTypeForString(szPrereqTech, true);
-#ifdef LEKMOD_CANAL_PROJECT
+#ifdef CANAL_PROJECT
 	const char* szPrereqBuildingClass = kResults.GetText("PrereqBuildingClass");
 	m_iPrereqBuildingClass = GC.getInfoTypeForString(szPrereqBuildingClass, true);
 #endif
@@ -4114,9 +4114,9 @@ CvGoodyInfo::CvGoodyInfo() : CvBaseInfo()
 	, m_iGoldEraFactor(0)
 	, m_bEraBarbarianSpawn(false)
 	, m_bScienceEraRuin(false)
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 	, m_bLekmodTrade(false)
-	, m_bLekmodAncientTech(false)
+	, m_bAncientTech(false)
 #endif
 	, m_bCultureEraTurn(false)
 	, m_bFaithEraTurn(false)
@@ -4341,14 +4341,14 @@ bool CvGoodyInfo::isFaithZeroOnly() const
 {
 	return m_bFaithZeroOnly;
 }
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 bool CvGoodyInfo::isLekmodTrade() const
 {
 	return m_bLekmodTrade;
 }
-bool CvGoodyInfo::isLekmodAncientTech() const
+bool CvGoodyInfo::isAncientTech() const
 {
-	return m_bLekmodAncientTech;
+	return m_bAncientTech;
 }
 const char* CvGoodyInfo::GetChooseDescriptionKey() const
 {
@@ -4439,9 +4439,9 @@ bool CvGoodyInfo::CacheResults(Database::Results& results, CvDatabaseUtility& kU
 	m_bFaithEraTurn = results.GetBool("FaithEraTurn");
 	m_bFoodEraScale = results.GetBool("FoodEraScale");
 	m_bFaithZeroOnly = results.GetBool("FaithZeroOnly");
-#if defined(LEKMOD_RUIN_CHOICE)
+#if defined(RUIN_CHOICE)
 	m_bLekmodTrade = results.GetBool("LekmodTrade");
-	m_bLekmodAncientTech = results.GetBool("LekmodAncientTech");
+	m_bAncientTech = results.GetBool("AncientTech");
 	const char* szChooseDescription = results.GetText("ChooseDescription");
 	m_strChooseDescriptionKey = (szChooseDescription != NULL) ? szChooseDescription : "";
 #endif
@@ -4734,7 +4734,7 @@ CvResourceInfo::CvResourceInfo() :
 	m_iHappiness(0),
 	m_iWonderProductionMod(0),
 	m_eWonderProductionModObsoleteEra(NO_ERA),
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 	m_iImprovementBuildTimeChange(0),
 	m_bImprovementIgnoresFreshWater(false),
 	m_eFoundCityTech(NO_TECH),
@@ -4883,7 +4883,7 @@ EraTypes CvResourceInfo::getWonderProductionModObsoleteEra() const
 {
 	return m_eWonderProductionModObsoleteEra;
 }
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 //------------------------------------------------------------------------------
 int CvResourceInfo::getImprovementBuildTimeChange() const
 {
@@ -5309,7 +5309,7 @@ bool CvResourceInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility
 
 	const char* szEraType = kResults.GetText("WonderProductionModObsoleteEra");
 	m_eWonderProductionModObsoleteEra = (EraTypes)GC.getInfoTypeForString(szEraType, true);
-#ifdef LEKMOD_RESOURCE_CITY_EFFECTS
+#ifdef RESOURCE_CITY_EFFECTS
 	m_iImprovementBuildTimeChange = kResults.GetInt("ImprovementBuildTimeChange");
 	m_bImprovementIgnoresFreshWater = kResults.GetBool("ImprovementIgnoresFreshWater");
 	m_eFoundCityTech = (TechTypes)GC.getInfoTypeForString(kResults.GetText("FoundCityTech"), true);
@@ -5570,7 +5570,7 @@ CvFeatureInfo::CvFeatureInfo() :
 #endif
 	m_pi3DAudioScriptFootstepIndex(NULL),
 	m_pbTerrain(NULL),
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 	m_iFirstFinderGoldPerEra(0),
 	m_piHolyCityYieldChange(NULL),
 	m_piAdjacentCityYieldModifier(NULL),
@@ -5589,7 +5589,7 @@ CvFeatureInfo::~CvFeatureInfo()
 #endif
 	SAFE_DELETE_ARRAY(m_pi3DAudioScriptFootstepIndex);
 	SAFE_DELETE_ARRAY(m_pbTerrain);
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 	SAFE_DELETE_ARRAY(m_piHolyCityYieldChange);
 	SAFE_DELETE_ARRAY(m_piAdjacentCityYieldModifier);
 #endif
@@ -5813,7 +5813,7 @@ int CvFeatureInfo::get3DAudioScriptFootstepIndex(int i) const
 	CvAssertMsg(i > -1, "Index out of bounds");
 	return m_pi3DAudioScriptFootstepIndex ? m_pi3DAudioScriptFootstepIndex[i] : -1;
 }
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 //------------------------------------------------------------------------------
 int CvFeatureInfo::getFirstFinderGoldPerEra() const
 {
@@ -5834,12 +5834,12 @@ int CvFeatureInfo::getAdjacentCityYieldModifier(int i) const
 	return m_piAdjacentCityYieldModifier ? m_piAdjacentCityYieldModifier[i] : 0;
 }
 //------------------------------------------------------------------------------
-const std::vector<CvFeatureInfo::LekmodYieldRule>& CvFeatureInfo::getBuildingClassYieldRules() const
+const std::vector<CvFeatureInfo::YieldRule>& CvFeatureInfo::getBuildingClassYieldRules() const
 {
 	return m_aBuildingClassYieldRules;
 }
 //------------------------------------------------------------------------------
-const std::vector<CvFeatureInfo::LekmodYieldRule>& CvFeatureInfo::getAdjacentPlotYieldRules() const
+const std::vector<CvFeatureInfo::YieldRule>& CvFeatureInfo::getAdjacentPlotYieldRules() const
 {
 	return m_aAdjacentPlotYieldRules;
 }
@@ -5968,7 +5968,7 @@ bool CvFeatureInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 
 	kUtility.PopulateArrayByExistence(m_pbTerrain, "Terrains", "Feature_TerrainBooleans", "TerrainType", "FeatureType", szFeatureType);
 
-#ifdef LEKMOD_NATURAL_WONDER_EFFECTS
+#ifdef NATURAL_WONDER_EFFECTS
 	m_iFirstFinderGoldPerEra = kResults.GetInt("FirstFinderGoldPerEra");
 	kUtility.SetYields(m_piHolyCityYieldChange, "Feature_HolyCityYieldChanges", "FeatureType", szFeatureType);
 	kUtility.SetYields(m_piAdjacentCityYieldModifier, "Feature_AdjacentCityYieldModifiers", "FeatureType", szFeatureType);
@@ -5983,7 +5983,7 @@ bool CvFeatureInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		pResults->Bind(1, szFeatureType, -1, false);
 		while(pResults->Step())
 		{
-			LekmodYieldRule kRule;
+			YieldRule kRule;
 			kRule.iBuildingClass = pResults->GetInt(0);
 			kRule.iImprovement = -1;
 			kRule.iFeature = -1;
@@ -6004,7 +6004,7 @@ bool CvFeatureInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility&
 		pResults->Bind(1, szFeatureType, -1, false);
 		while(pResults->Step())
 		{
-			LekmodYieldRule kRule;
+			YieldRule kRule;
 			kRule.iBuildingClass = -1;
 			kRule.iImprovement = pResults->GetInt(0);
 			kRule.iFeature = pResults->GetInt(1);
@@ -7310,7 +7310,7 @@ CvEraInfo::CvEraInfo() :
 	m_iTradeRouteProductionBonusTimes100(0),
 	m_iLeaguePercent(0),
 	m_iWarmongerPercent(0),
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	m_iCityStateFriendCapitalFoodTimes100(0),
 	m_iCityStateFriendCityFoodTimes100(0),
 	m_iCityStateAllyCapitalFoodTimes100(0),
@@ -7485,7 +7485,7 @@ int CvEraInfo::getLeaguePercent() const
 }
 
 //------------------------------------------------------------------------------
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 int CvEraInfo::getCityStateFriendCapitalFoodTimes100() const
 {
 	return m_iCityStateFriendCapitalFoodTimes100;
@@ -7626,7 +7626,7 @@ bool CvEraInfo::CacheResults(Database::Results& kResults, CvDatabaseUtility& kUt
 	m_iTradeRouteProductionBonusTimes100 = kResults.GetInt("TradeRouteProductionBonusTimes100");
 	m_iLeaguePercent			= kResults.GetInt("LeaguePercent");
 	m_iWarmongerPercent			= kResults.GetInt("WarmongerPercent");
-#ifdef LEKMOD_CITY_STATE_ERA_BONUSES
+#ifdef CITY_STATE_ERA_BONUSES
 	m_iCityStateFriendCapitalFoodTimes100 = kResults.GetInt("CityStateFriendCapitalFoodTimes100");
 	m_iCityStateFriendCityFoodTimes100 = kResults.GetInt("CityStateFriendCityFoodTimes100");
 	m_iCityStateAllyCapitalFoodTimes100 = kResults.GetInt("CityStateAllyCapitalFoodTimes100");

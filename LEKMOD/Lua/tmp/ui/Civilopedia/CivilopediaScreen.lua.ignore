@@ -49,15 +49,15 @@ local CategoryResources = 13;
 local CategoryImprovements = 14;
 local CategoryBeliefs = 15;
 local CategoryWorldCongress = 16;
-local CategoryLekmodNQ = 17; -- LEKMOD: the NQ tab
+local CategoryNQ = 17; -- LEKMOD: the NQ tab
 local numCategories = 17;
 
 -- LEKMOD: the tab order in CivilopediaScreen.xml (the NQ tab is second); also the order of the home page list
 -- (user, 2026-11-30: no Home tab any more; the Civilopedia opens on the NQ rules, every way home leads there)
-local g_LekmodTabOrder = { CategoryLekmodNQ, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
-local g_LekmodTabSlot = {};
-for slot, category in ipairs(g_LekmodTabOrder) do
-	g_LekmodTabSlot[category] = slot;
+local g_TabOrder = { CategoryNQ, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 };
+local g_TabSlot = {};
+for slot, category in ipairs(g_TabOrder) do
+	g_TabSlot[category] = slot;
 end
 
 local selectedCategory = CategoryHomePage;
@@ -105,29 +105,29 @@ local g_RequiredPromotionsManager = InstanceManager:new( "RequiredPromotionInsta
 local g_RequiredPoliciesManager = InstanceManager:new( "RequiredPolicyInstance", "RequiredPolicyButton", Controls.RequiredPoliciesInnerFrame );
 local g_FreeFormTextManager = InstanceManager:new( "FreeFormTextInstance", "FFTextFrame", Controls.FFTextStack );
 local g_BBTextManager = InstanceManager:new( "BBTextInstance", "BBTextFrame", Controls.BBTextStack );
-local g_LekmodFullTextManager = InstanceManager:new( "LekmodFullTextInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: NQ tab
-local g_LekmodEssentialsManager = InstanceManager:new( "LekmodEssentialsInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: home page sections
--- LEKMOD (user, 2026-12-17/18): Lek Options > Accessibility. LEK_PediaTextColor: 0 white (the game's Beige
+local g_FullTextManager = InstanceManager:new( "FullTextInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: NQ tab
+local g_EssentialsManager = InstanceManager:new( "EssentialsInstance", "BBTextFrame", Controls.BBTextStack ); -- LEKMOD: home page sections
+-- LEKMOD (user, 2026-12-17/18): Lek Options > Accessibility. PediaTextColor: 0 white (the game's Beige
 -- 255,255,200), 1 gray, 2 rose (2026-12-18); it applies to every beige text of this screen (articles, headings, lists, titles).
--- LEK_PediaTextSize: 0 normal, 1 large (the body text 6 points up: 18 to 24, the largest font the game has). Fixed labels are set when the screen opens,
+-- PediaTextSize: 0 normal, 1 large (the body text 6 points up: 18 to 24, the largest font the game has). Fixed labels are set when the screen opens,
 -- labels of instances when an instance is handed out. The label lists come from the XML (every label with the
--- Beige colour; the ones without an ID got LekmodText<n> / LekmodInstText<n>, 2026-12-18): a new beige label
+-- Beige colour; the ones without an ID got LekmodText<n> / InstText<n>, 2026-12-18): a new beige label
 -- needs its ID in one of them.
-local g_LekmodPediaOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-local g_LekmodPediaTextColors = {
+local g_PediaOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_PediaTextColors = {
 	[0] = { x = 1, y = 1, z = 200/255, w = 1 },
 	[1] = { x = 218/255, y = 206/255, z = 166/255, w = 1 },
 	[2] = { x = 232/255, y = 190/255, z = 190/255, w = 1 },   -- rose (user, 2026-12-18)
 };
-g_LekmodPediaTextColor = g_LekmodPediaTextColors[0];
-g_LekmodPediaLargeText = false;
-local g_LekmodPediaFixedLabels = {
+g_PediaTextColor = g_PediaTextColors[0];
+g_PediaLargeText = false;
+local g_PediaFixedLabels = {
 	"LekmodText1", "CategoryLabel", "LekmodText2", "LekmodText3", "LekmodText4", "ArticleID", "SubtitleLabel",
 	"LekmodText5", "GameInfoLabel", "HomePageBlurbLabel", "LekmodText6", "QuoteLabel", "LekmodText7", "AbilitiesLabel",
 	"LekmodText8", "SilentQuoteLabel", "LekmodText9", "StrategyLabel", "LekmodText10", "HistoryLabel", "LekmodText11",
 	"SummaryLabel", "LekmodText12", "ExtendedLabel", "LekmodText13", "DNotesLabel", "LekmodText14", "LekmodText15",
-	"WideTextBlockLabel", "LekmodText16", "LekmodNQRulesCardTitle", "LekmodNQChangelogCardTitle",
-	"LekmodNQBugCardTitle", "LekmodText17", "CostLabel", "LekmodText18", "LivedLabel", "LekmodText19", "TitlesLabel",
+	"WideTextBlockLabel", "LekmodText16", "NQRulesCardTitle", "NQChangelogCardTitle",
+	"NQBugCardTitle", "LekmodText17", "CostLabel", "LekmodText18", "LivedLabel", "LekmodText19", "TitlesLabel",
 	"LekmodText20", "MaintenanceLabel", "LekmodText21", "HappinessLabel", "LekmodText22", "UnmoddedHappinessLabel",
 	"LekmodText23", "CultureLabel", "LekmodText24", "FaithLabel", "LekmodText25", "DefenseLabel", "LekmodText26",
 	"FoodLabel", "LekmodText27", "GoldChangeLabel", "LekmodText28", "GoldLabel", "LekmodText29", "ScienceLabel",
@@ -142,32 +142,32 @@ local g_LekmodPediaFixedLabels = {
 	"LekmodText66", "LekmodText67", "LekmodText68", "ResourcesFoundLabel", "LekmodText69", "LekmodText70",
 	"LekmodText71", "LekmodText72", "LekmodText73", "SearchNotFoundText", "LekmodText74"
 };
-local g_LekmodPediaInstanceLabels = {
+local g_PediaInstanceLabels = {
 	"BBTextHeader", "BBTextLabel", "FFTextHeader", "FFTextLabel", "ListHeadingLabel", "ListItemLabel", "ResultName",
 	"ResultText"
 };
 -- body text: its normal font size
-local g_LekmodPediaBodyFonts = { WideTextBlockLabel = 18, SummaryLabel = 18, StrategyLabel = 18, SilentQuoteLabel = 18,
+local g_PediaBodyFonts = { WideTextBlockLabel = 18, SummaryLabel = 18, StrategyLabel = 18, SilentQuoteLabel = 18,
 	QuoteLabel = 18, HomePageBlurbLabel = 18, HistoryLabel = 18, GameInfoLabel = 18, ExtendedLabel = 18, DNotesLabel = 18,
 	AbilitiesLabel = 18, FFTextLabel = 18, BBTextLabel = 18, ResultText = 16 };
-function LekmodStylePediaLabel( name, label )
-	label:SetColor( g_LekmodPediaTextColor, 0 );
-	local size = g_LekmodPediaBodyFonts[name];
+function StylePediaLabel( name, label )
+	label:SetColor( g_PediaTextColor, 0 );
+	local size = g_PediaBodyFonts[name];
 	if size ~= nil then
-		label:SetFontByName( "TwCenMT" .. (g_LekmodPediaLargeText and (size + 6) or size) );	-- 24 is the largest font
+		label:SetFontByName( "TwCenMT" .. (g_PediaLargeText and (size + 6) or size) );	-- 24 is the largest font
 	end
 end
-function LekmodReadPediaTextColor()
+function ReadPediaTextColor()
 	local iColor, iSize = 0, 0;
 	pcall( function()
-		iColor = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextColor" ) ) or 0;
-		iSize = tonumber( g_LekmodPediaOptions.GetValue( "LEK_PediaTextSize" ) ) or 0;
+		iColor = tonumber( g_PediaOptions.GetValue( "PediaTextColor" ) ) or 0;
+		iSize = tonumber( g_PediaOptions.GetValue( "PediaTextSize" ) ) or 0;
 	end );
-	g_LekmodPediaTextColor = g_LekmodPediaTextColors[iColor] or g_LekmodPediaTextColors[0];
-	g_LekmodPediaLargeText = (iSize ~= 0);
-	for _, id in ipairs( g_LekmodPediaFixedLabels ) do
+	g_PediaTextColor = g_PediaTextColors[iColor] or g_PediaTextColors[0];
+	g_PediaLargeText = (iSize ~= 0);
+	for _, id in ipairs( g_PediaFixedLabels ) do
 		if Controls[id] ~= nil then
-			LekmodStylePediaLabel( id, Controls[id] );
+			StylePediaLabel( id, Controls[id] );
 		end
 	end
 end
@@ -176,15 +176,15 @@ local LekmodGetInstance = InstanceManager.GetInstance;
 InstanceManager.GetInstance = function( self, ... )
 	local instance = LekmodGetInstance( self, ... );
 	if instance ~= nil then
-		for _, name in ipairs( g_LekmodPediaInstanceLabels ) do
+		for _, name in ipairs( g_PediaInstanceLabels ) do
 			if instance[name] ~= nil then
-				LekmodStylePediaLabel( name, instance[name] );
+				StylePediaLabel( name, instance[name] );
 			end
 		end
 	end
 	return instance;
 end
-LekmodReadPediaTextColor();
+ReadPediaTextColor();
 
 local g_LeadersManager = InstanceManager:new( "LeaderInstance", "LeaderButton", Controls.LeadersInnerFrame );
 local g_UniqueUnitsManager = InstanceManager:new( "UniqueUnitInstance", "UniqueUnitButton", Controls.UniqueUnitsInnerFrame );
@@ -220,28 +220,28 @@ Controls.ScrollPanel:CalculateInternalSize();
 Controls.LeftScrollPanel:CalculateInternalSize();
 
 -- LEKMOD: the NQ tab has no article list; its page uses the list's space too
-function LekmodSetFullWidth( bFull, bHome )
-	Controls.LekmodListGlow:SetHide( bFull );
-	Controls.LekmodListDivider:SetHide( bFull );
+function SetFullWidth( bFull, bHome )
+	Controls.ListGlow:SetHide( bFull );
+	Controls.ListDivider:SetHide( bFull );
 	Controls.LeftScrollPanel:SetHide( bFull );
 	Controls.NarrowStack:SetOffsetVal( bFull and 24 or 304, 0 );
 	-- the home page and the NQ tab have no picture (user, 2026-10-24) and no second title under the frame's title bar
 	-- (user, 2026-11-29): their boxes start at the top
-	Controls.LekmodArticleTitle:SetHide( bFull );
+	Controls.ArticleTitle:SetHide( bFull );
 	Controls.SuperWideStack:SetOffsetVal( bFull and 20 or 320, bFull and 12 or 260 );
 end
 
 function SetSelectedCategory( thisCategory )
 	print("SetSelectedCategory("..tostring(thisCategory)..")");
 	if thisCategory == CategoryHomePage then
-		thisCategory = CategoryLekmodNQ; -- LEKMOD (user, 2026-11-30): no Home tab
+		thisCategory = CategoryNQ; -- LEKMOD (user, 2026-11-30): no Home tab
 	end
 	-- LEKMOD: the home page (Essentials, user 2026-10-23) and the NQ tab have no article list
-	LekmodSetFullWidth( thisCategory == CategoryLekmodNQ or thisCategory == CategoryHomePage, thisCategory == CategoryHomePage );
+	SetFullWidth( thisCategory == CategoryNQ or thisCategory == CategoryHomePage, thisCategory == CategoryHomePage );
 	if selectedCategory ~= thisCategory then
 		selectedCategory = thisCategory;
 		-- set up tab
-		Controls.SelectedCategoryTab:SetOffsetVal(47 * (g_LekmodTabSlot[selectedCategory] - 1), -10);
+		Controls.SelectedCategoryTab:SetOffsetVal(47 * (g_TabSlot[selectedCategory] - 1), -10);
 		Controls.SelectedCategoryTab:SetTexture( CivilopediaCategory[selectedCategory].buttonTexture );
 		-- set up label for category
 		Controls.CategoryLabel:SetText( CivilopediaCategory[selectedCategory].labelString );
@@ -269,12 +269,12 @@ end
 -- LEKMOD (user, 2026-12-17): the NQ tab's three links, opened in the Steam overlay (the rules live in the No Quitters
 -- Google Doc, so they are always current; the changelog and the bug form on the website). Only http: links: the game
 -- refuses https ("This schema is not permitted", Lua.log 2026-12-18); Google forwards to https itself.)
-g_LekmodNQLinks = {
-	{ "LekmodNQRulesCard", "TXT_KEY_LEKMOD_PEDIA_NQ_RULES", "http://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
-	{ "LekmodNQChangelogCard", "TXT_KEY_LEKMOD_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
-	{ "LekmodNQBugCard", "TXT_KEY_LEKMOD_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
+g_NQLinks = {
+	{ "NQRulesCard", "TXT_KEY_PEDIA_NQ_RULES", "http://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
+	{ "NQChangelogCard", "TXT_KEY_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
+	{ "NQBugCard", "TXT_KEY_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
 };
-for _, link in ipairs( g_LekmodNQLinks ) do
+for _, link in ipairs( g_NQLinks ) do
 	local id, key, url = link[1], link[2], link[3];
 	if Controls[id] ~= nil then
 		Controls[id .. "Title"]:LocalizeAndSetText( key );
@@ -289,8 +289,8 @@ for _, link in ipairs( g_LekmodNQLinks ) do
 end
 
 -- LEKMOD (New Specs 28, 2026-12-12): the last tab opens the website's bug report form
-if Controls.LekmodReportBugTab ~= nil then
-	Controls.LekmodReportBugTab:RegisterCallback( Mouse.eLClick, function()
+if Controls.ReportBugTab ~= nil then
+	Controls.ReportBugTab:RegisterCallback( Mouse.eLClick, function()
 		pcall( function() Steam.ActivateGameOverlayToWebPage( "http://brunotho.github.io/Lekmod-Scion/report.html" ); end );
 	end );
 end
@@ -324,7 +324,7 @@ CivilopediaCategory[CategoryResources].buttonTexture = "Assets/UI/Art/Civilopedi
 CivilopediaCategory[CategoryImprovements].buttonTexture = "Assets/UI/Art/Civilopedia/CivilopediaTopButtonsImprovements.dds";
 CivilopediaCategory[CategoryBeliefs].buttonTexture = "CivilopediaTopButtonsReligion.dds";
 CivilopediaCategory[CategoryWorldCongress].buttonTexture = "CivilopediaTopButtonsWorldCongress.dds";
-CivilopediaCategory[CategoryLekmodNQ].buttonTexture = "LekmodPediaTabNQ.dds";
+CivilopediaCategory[CategoryNQ].buttonTexture = "LekmodPediaTabNQ.dds";
 
 CivilopediaCategory[CategoryHomePage].labelString = Locale.ConvertTextKey( "TXT_KEY_PEDIA_CATEGORY_1_LABEL" );
 CivilopediaCategory[CategoryGameConcepts].labelString = Locale.ConvertTextKey( "TXT_KEY_PEDIA_CATEGORY_2_LABEL" );
@@ -342,7 +342,7 @@ CivilopediaCategory[CategoryResources].labelString = Locale.ConvertTextKey( "TXT
 CivilopediaCategory[CategoryImprovements].labelString = Locale.ConvertTextKey( "TXT_KEY_PEDIA_CATEGORY_14_LABEL" );
 CivilopediaCategory[CategoryBeliefs].labelString = Locale.Lookup("TXT_KEY_PEDIA_CATEGORY_15_LABEL");
 CivilopediaCategory[CategoryWorldCongress].labelString = Locale.Lookup("TXT_KEY_PEDIA_CATEGORY_16_LABEL");
-CivilopediaCategory[CategoryLekmodNQ].labelString = Locale.Lookup("TXT_KEY_PEDIA_CATEGORY_17_LABEL");
+CivilopediaCategory[CategoryNQ].labelString = Locale.Lookup("TXT_KEY_PEDIA_CATEGORY_17_LABEL");
 
 CivilopediaCategory[CategoryHomePage].PopulateList = function()
 	sortedList[CategoryHomePage] = {};
@@ -351,7 +351,7 @@ CivilopediaCategory[CategoryHomePage].PopulateList = function()
 	local tableid = 1;		
 	
 		-- for each major category (LEKMOD: in tab order)
- 		for _, i in ipairs(g_LekmodTabOrder) do
+ 		for _, i in ipairs(g_TabOrder) do
 
 			-- add an entry to a list (localized name, tag, etc.)
  			local article = {};
@@ -1089,7 +1089,7 @@ CivilopediaCategory[CategoryPolicies].PopulateList = function()
 			for _, v in ipairs(list) do
 				if (v.lekmodLevel or 0) > 0 and v.lekmodLevel ~= lastLevel then
 					lastLevel = v.lekmodLevel;
-					table.insert(withTiers, { lekmodTierHeader = true, entryName = Locale.ConvertTextKey("TXT_KEY_LEKMOD_PEDIA_IDEOLOGY_TIER", lastLevel) });
+					table.insert(withTiers, { lekmodTierHeader = true, entryName = Locale.ConvertTextKey("TXT_KEY_PEDIA_IDEOLOGY_TIER", lastLevel) });
 				end
 				table.insert(withTiers, v);
 			end
@@ -1101,7 +1101,7 @@ CivilopediaCategory[CategoryPolicies].PopulateList = function()
 end
 
 -- LEKMOD: a "Tier N" line in the ideology lists; clicking it does nothing
-function LekmodShowPolicyTierHeader( thisListInstance, v )
+function ShowPolicyTierHeader( thisListInstance, v )
 	thisListInstance.ListItemLabel:SetText( "[COLOR_CYAN]" .. v.entryName .. "[ENDCOLOR]" );
 	thisListInstance.ListItemButton:SetVoids( -1, 0 );
 	thisListInstance.ListItemButton:RegisterCallback( Mouse.eLClick, function() end );
@@ -1613,8 +1613,8 @@ end
 
 CivilopediaCategory[CategoryHomePage].DisplayHomePage = function()
 	-- LEKMOD (user, 2026-11-30): the Essentials home page is gone; home is the NQ rules page
-	if CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage ~= nil then
-		CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage();
+	if CivilopediaCategory[CategoryNQ].DisplayHomePage ~= nil then
+		CivilopediaCategory[CategoryNQ].DisplayHomePage();
 		return;
 	end
 
@@ -1623,34 +1623,34 @@ CivilopediaCategory[CategoryHomePage].DisplayHomePage = function()
 	
 	-- LEKMOD (2026-10-24, user): no picture; the intro is a full-width box at the top
 	Controls.PortraitFrame:SetHide( true );
-	LekmodSetFullWidth( true, true );
+	SetFullWidth( true, true );
 
 	g_BBTextManager:ResetInstances();
 	
 	-- LEKMOD (2026-10-22): the home page shows the Essentials of the latest version (website Essentials page, copied
 	-- into the text file by tools/sync_pedia_essentials.py), one box per section; 2026-10-23 (user): headers in the
 	-- website's accent colour and the largest font, no base-game help box
-	g_LekmodEssentialsManager:ResetInstances();
-	local introInstance = g_LekmodEssentialsManager:GetInstance();
+	g_EssentialsManager:ResetInstances();
+	local introInstance = g_EssentialsManager:GetInstance();
 	if introInstance then
 		introInstance.BBTextHeader:SetText( "" );
-		introInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_ESSENTIALS_INTRO" ) );
+		introInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_PEDIA_ESSENTIALS_INTRO" ) );
 		local introHeight = introInstance.BBTextLabel:GetSize().y;
 		introInstance.BBTextInnerFrame:SetSize( { x = 940; y = introHeight + textPaddingFromInnerFrame; } );
 		introInstance.BBTextFrame:SetSize( { x = 936; y = introHeight + textPaddingFromInnerFrame - offsetsBetweenFrames; } );
 		introInstance.BBTextFrame:SetHide( false );
 	end
 	for iSection = 1, 50 do
-		local strHeaderKey = "TXT_KEY_LEKMOD_PEDIA_ESSENTIALS_" .. iSection .. "_HEADER";
+		local strHeaderKey = "TXT_KEY_PEDIA_ESSENTIALS_" .. iSection .. "_HEADER";
 		local strHeader = Locale.ConvertTextKey( strHeaderKey );
 		if strHeader == nil or strHeader == strHeaderKey then
 			break;
 		end
-		local sectionInstance = g_LekmodEssentialsManager:GetInstance();
+		local sectionInstance = g_EssentialsManager:GetInstance();
 		if sectionInstance then
-			sectionInstance.BBTextHeader:SetText( "[COLOR_LEKMOD_ACCENT]" .. strHeader .. "[ENDCOLOR]" );
+			sectionInstance.BBTextHeader:SetText( "[COLOR_ACCENT]" .. strHeader .. "[ENDCOLOR]" );
 			-- full width like the NQ tab (the home page hides the article list)
-			sectionInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_ESSENTIALS_" .. iSection .. "_TEXT" ) );
+			sectionInstance.BBTextLabel:SetText( Locale.ConvertTextKey( "TXT_KEY_PEDIA_ESSENTIALS_" .. iSection .. "_TEXT" ) );
 			local textHeight = sectionInstance.BBTextLabel:GetSize().y;
 			sectionInstance.BBTextInnerFrame:SetSize( { x = 940; y = textHeight + textPaddingFromInnerFrame; } );
 			sectionInstance.BBTextFrame:SetSize( { x = 936; y = textHeight + textPaddingFromInnerFrame - offsetsBetweenFrames; } );
@@ -2070,41 +2070,41 @@ end;
 
 -- LEKMOD (2026-11-27): the Religion tab's first page is a belief search: it lists the pantheons and beliefs whose
 -- name or effect text contains the search text (all of them while it is empty); a click opens the article.
-local g_LekmodBeliefResultManager = InstanceManager:new( "LekmodBeliefResultInstance", "ResultButton", Controls.BBTextStack );
-local g_LekmodBeliefIndex = nil;
-local function LekmodPlainText( s )
+local g_BeliefResultManager = InstanceManager:new( "BeliefResultInstance", "ResultButton", Controls.BBTextStack );
+local g_BeliefIndex = nil;
+local function PlainText( s )
 	s = string.gsub( s or "", "%[NEWLINE%]", " " );
 	s = string.gsub( s, "%[[^%]]*%]", "" );
 	return s;
 end
-local function LekmodBeliefIndex()
-	if g_LekmodBeliefIndex == nil then
-		g_LekmodBeliefIndex = {};
-		local kinds = { { "Pantheon", "TXT_KEY_LEKMOD_PEDIA_BELIEF_PANTHEON" }, { "Founder", "TXT_KEY_LEKMOD_PEDIA_BELIEF_FOUNDER" },
-			{ "Follower", "TXT_KEY_LEKMOD_PEDIA_BELIEF_FOLLOWER" }, { "Enhancer", "TXT_KEY_LEKMOD_PEDIA_BELIEF_ENHANCER" },
-			{ "Reformation", "TXT_KEY_LEKMOD_PEDIA_BELIEF_REFORMATION" } };
+local function BeliefIndex()
+	if g_BeliefIndex == nil then
+		g_BeliefIndex = {};
+		local kinds = { { "Pantheon", "TXT_KEY_PEDIA_BELIEF_PANTHEON" }, { "Founder", "TXT_KEY_PEDIA_BELIEF_FOUNDER" },
+			{ "Follower", "TXT_KEY_PEDIA_BELIEF_FOLLOWER" }, { "Enhancer", "TXT_KEY_PEDIA_BELIEF_ENHANCER" },
+			{ "Reformation", "TXT_KEY_PEDIA_BELIEF_REFORMATION" } };
 		for order, kind in ipairs( kinds ) do
 			local entries = {};
 			for belief in GameInfo.Beliefs{ [kind[1]] = 1 } do
 				local name = Locale.ConvertTextKey( belief.ShortDescription );
 				local text = Locale.ConvertTextKey( belief.Description );
 				table.insert( entries, { id = belief.ID, name = name, kind = Locale.ConvertTextKey( kind[2] ), text = text,
-					search = Locale.ToLower( name .. " " .. LekmodPlainText( text ) ) } );
+					search = Locale.ToLower( name .. " " .. PlainText( text ) ) } );
 			end
 			table.sort( entries, function( a, b ) return Locale.Compare( a.name, b.name ) < 0; end );
 			for _, e in ipairs( entries ) do
-				table.insert( g_LekmodBeliefIndex, e );
+				table.insert( g_BeliefIndex, e );
 			end
 		end
 	end
-	return g_LekmodBeliefIndex;
+	return g_BeliefIndex;
 end
-function LekmodRefreshBeliefSearch()
-	g_LekmodBeliefResultManager:ResetInstances();
-	local query = Locale.ToLower( Controls.LekmodPediaBeliefSearch:GetText() or "" );
-	for _, e in ipairs( LekmodBeliefIndex() ) do
+function RefreshBeliefSearch()
+	g_BeliefResultManager:ResetInstances();
+	local query = Locale.ToLower( Controls.PediaBeliefSearch:GetText() or "" );
+	for _, e in ipairs( BeliefIndex() ) do
 		if query == "" or string.find( e.search, query, 1, true ) ~= nil then
-			local inst = g_LekmodBeliefResultManager:GetInstance();
+			local inst = g_BeliefResultManager:GetInstance();
 			inst.ResultName:SetText( e.name .. "  [COLOR_GREY](" .. e.kind .. ")[ENDCOLOR]" );
 			inst.ResultText:SetText( e.text );
 			local h = inst.ResultText:GetSizeY() + 46;
@@ -2121,9 +2121,9 @@ function LekmodRefreshBeliefSearch()
 	Controls.BBTextStack:CalculateSize();
 	ResizeEtc();
 end
-Controls.LekmodPediaBeliefSearch:RegisterCallback( function()
-	if selectedCategory == CategoryBeliefs and not Controls.LekmodBeliefSearchFrame:IsHidden() then
-		LekmodRefreshBeliefSearch();
+Controls.PediaBeliefSearch:RegisterCallback( function()
+	if selectedCategory == CategoryBeliefs and not Controls.BeliefSearchFrame:IsHidden() then
+		RefreshBeliefSearch();
 	end
 end );
 
@@ -2134,9 +2134,9 @@ CivilopediaCategory[CategoryBeliefs].DisplayHomePage = function()
 	-- (the picture's 260 px were an empty gap) and the previous page's text blocks go (user, 2026-11-29)
 	g_BBTextManager:ResetInstances();
 	Controls.SuperWideStack:SetOffsetVal( 320, 76 );
-	Controls.LekmodBeliefSearchFrame:SetHide( false );
-	LekmodRefreshBeliefSearch();
-	Controls.LekmodPediaBeliefSearch:TakeFocus();
+	Controls.BeliefSearchFrame:SetHide( false );
+	RefreshBeliefSearch();
+	Controls.PediaBeliefSearch:TakeFocus();
 	if true then
 		return;
 	end
@@ -2188,17 +2188,17 @@ end;
 
 -- LEKMOD: the NQ tab: the No Quitters rule set (a Google Doc, copied into the text file by tools/sync_pedia_nq.py),
 -- one box per section; no article list
-CivilopediaCategory[CategoryLekmodNQ].DisplayHomePage = function()
+CivilopediaCategory[CategoryNQ].DisplayHomePage = function()
 	ClearArticle();
-	Controls.ArticleID:SetText( Locale.ConvertTextKey( "TXT_KEY_LEKMOD_PEDIA_NQ_TITLE" ));
+	Controls.ArticleID:SetText( Locale.ConvertTextKey( "TXT_KEY_PEDIA_NQ_TITLE" ));
 
 	-- LEKMOD (user, 2026-12-17): a start page with three links (rules, changelog, bug report); no picture, full width
 	Controls.PortraitFrame:SetHide( true );
-	LekmodSetFullWidth( true, false );
+	SetFullWidth( true, false );
 
 	g_BBTextManager:ResetInstances();
-	g_LekmodFullTextManager:ResetInstances();
-	Controls.LekmodNQLinks:SetHide( false );
+	g_FullTextManager:ResetInstances();
+	Controls.NQLinks:SetHide( false );
 	Controls.BBTextStack:SetHide( false );
 	ResizeEtc();
 end;
@@ -2373,7 +2373,7 @@ CivilopediaCategory[CategoryHomePage].SelectArticle = function( pageID, shouldAd
 			SetSelectedCategory(pageID);
 		end
 		CivilopediaCategory[pageID].DisplayHomePage();
-	elseif pageID == CategoryWorldCongress or pageID == CategoryLekmodNQ then
+	elseif pageID == CategoryWorldCongress or pageID == CategoryNQ then
 		if selectedCategory ~= pageID then
 			SetSelectedCategory(pageID);
 		end
@@ -2387,28 +2387,28 @@ CivilopediaCategory[CategoryHomePage].SelectArticle = function( pageID, shouldAd
 end
 
 -- LEKMOD: start biases of a civilization (the data the map script uses), as text for UA tooltips
-function LekmodStartBiasText( civType )
+function StartBiasText( civType )
 	if civType == nil then return ""; end
 	local prefer = {};
 	local avoid = {};
 	for row in GameInfo.Civilization_Start_Along_Ocean{ CivilizationType = civType } do
-		if row.StartAlongOcean then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS_COAST" ) ); end
+		if row.StartAlongOcean then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_BIAS_COAST" ) ); end
 	end
 	for row in GameInfo.Civilization_Start_Along_River{ CivilizationType = civType } do
-		if row.StartAlongRiver then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS_RIVER" ) ); end
+		if row.StartAlongRiver then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_BIAS_RIVER" ) ); end
 	end
 	for row in GameInfo.Civilization_Start_Region_Priority{ CivilizationType = civType } do
-		table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_" .. row.RegionType ) );
+		table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_" .. row.RegionType ) );
 	end
 	for row in GameInfo.Civilization_Start_Region_Avoid{ CivilizationType = civType } do
-		table.insert( avoid, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_" .. row.RegionType ) );
+		table.insert( avoid, Locale.ConvertTextKey( "TXT_KEY_START_" .. row.RegionType ) );
 	end
 	local text = "";
 	if #prefer > 0 then
-		text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS", table.concat( prefer, ", " ) );
+		text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_START_BIAS", table.concat( prefer, ", " ) );
 	end
 	if #avoid > 0 then
-		text = text .. ( #prefer > 0 and "[NEWLINE]" or "[NEWLINE][NEWLINE]" ) .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_AVOID", table.concat( avoid, ", " ) );
+		text = text .. ( #prefer > 0 and "[NEWLINE]" or "[NEWLINE][NEWLINE]" ) .. Locale.ConvertTextKey( "TXT_KEY_START_AVOID", table.concat( avoid, ", " ) );
 	end
 	return text;
 end
@@ -3183,14 +3183,14 @@ CivilopediaCategory[CategoryPromotions].SelectArticle = function( promotionID, s
 	
 		-- LEKMOD (2026-11-29): Lekmod keeps the "one of these" prerequisites in UnitPromotions_PromotionPrereqOrs
 		-- (LEKMOD_RELOCATE_PROMOTION_PREREQ_ORS); the PromotionPrereqOr1-6 columns this read don't exist, so the box was always empty
-		if g_LekmodPromoOrPrereqs == nil then
-			g_LekmodPromoOrPrereqs = {};
+		if g_PromoOrPrereqs == nil then
+			g_PromoOrPrereqs = {};
 			for row in DB.Query( "SELECT PromotionType, PrerequisitePromotion FROM UnitPromotions_PromotionPrereqOrs" ) do
-				g_LekmodPromoOrPrereqs[row.PromotionType] = g_LekmodPromoOrPrereqs[row.PromotionType] or {};
-				table.insert( g_LekmodPromoOrPrereqs[row.PromotionType], row.PrerequisitePromotion );
+				g_PromoOrPrereqs[row.PromotionType] = g_PromoOrPrereqs[row.PromotionType] or {};
+				table.insert( g_PromoOrPrereqs[row.PromotionType], row.PrerequisitePromotion );
 			end
 		end
-		for _, reqType in ipairs( g_LekmodPromoOrPrereqs[thisPromotion.Type] or {} ) do
+		for _, reqType in ipairs( g_PromoOrPrereqs[thisPromotion.Type] or {} ) do
 			local thisReq = GameInfo.UnitPromotions[reqType];
 			if thisReq then
 				local thisRequiredPromotionInstance = g_RequiredPromotionsManager:GetInstance();
@@ -3210,7 +3210,7 @@ CivilopediaCategory[CategoryPromotions].SelectArticle = function( promotionID, s
 		-- update the game info
 		if thisPromotion.Help then
 			-- LEKMOD: say whether the promotion survives upgrading the unit
-			local strUpgrade = Locale.ConvertTextKey( thisPromotion.LostWithUpgrade and "TXT_KEY_LEKMOD_PROMOTION_LOST_ON_UPGRADE" or "TXT_KEY_LEKMOD_PROMOTION_KEPT_ON_UPGRADE" );
+			local strUpgrade = Locale.ConvertTextKey( thisPromotion.LostWithUpgrade and "TXT_KEY_PROMOTION_LOST_ON_UPGRADE" or "TXT_KEY_PROMOTION_KEPT_ON_UPGRADE" );
 			UpdateTextBlock( Locale.ConvertTextKey( thisPromotion.Help ) .. "[NEWLINE][NEWLINE]" .. strUpgrade, Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
 				
@@ -4353,7 +4353,7 @@ CivilopediaCategory[CategoryCivilizations].SelectArticle = function( rawCivID, s
 				local leaderTrait = GameInfo.Leader_Traits(condition)();
 				if leaderTrait then
 					local trait = leaderTrait.TraitType;
-					local traitString = Locale.ConvertTextKey( GameInfo.Traits[trait].ShortDescription ).."[NEWLINE][NEWLINE]"..Locale.ConvertTextKey( GameInfo.Traits[trait].Description ) .. LekmodStartBiasText( thisCiv.Type );
+					local traitString = Locale.ConvertTextKey( GameInfo.Traits[trait].ShortDescription ).."[NEWLINE][NEWLINE]"..Locale.ConvertTextKey( GameInfo.Traits[trait].Description ) .. StartBiasText( thisCiv.Type );
 					UpdateTextBlock( traitString, Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 				end
 										
@@ -4456,7 +4456,7 @@ CivilopediaCategory[CategoryCityStates].SelectArticle = function( cityStateID, s
 		local trait = GameInfo.MinorCivTraits[thisCityState.MinorCivTrait];
 		local traitTextKey = lekmodTraitTexts[thisCityState.MinorCivTrait];
 		if (trait ~= nil and traitTextKey ~= nil) then
-			local gameInfo = Locale.ConvertTextKey("TXT_KEY_LEKMOD_PEDIA_CSTATE_TYPE", trait.Description) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(traitTextKey) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PEDIA_CSTATE_COMMON");
+			local gameInfo = Locale.ConvertTextKey("TXT_KEY_PEDIA_CSTATE_TYPE", trait.Description) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey(traitTextKey) .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey("TXT_KEY_PEDIA_CSTATE_COMMON");
 			UpdateTextBlock( gameInfo, Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
 				
@@ -4915,7 +4915,7 @@ CivilopediaCategory[CategoryResources].SelectArticle = function( resourceID, sho
 			UpdateButtonFrame( buttonAdded, Controls.ImprovementsInnerFrame, Controls.ImprovementsFrame );	 	  
 			
 			-- game info (LEKMOD: generated from the data: improved yields, build time, settle-on effects; no history text)
-			local strGameInfo = LekmodResourcePediaInfo(thisResource);
+			local strGameInfo = ResourcePediaInfo(thisResource);
 			if (thisResource.Help) then
 				strGameInfo = Locale.ConvertTextKey( thisResource.Help ) .. "[NEWLINE][NEWLINE]" .. strGameInfo;
 			end
@@ -4936,7 +4936,7 @@ end
 
 
 -- LEKMOD: gameplay text for a resource page, built from the data
-function LekmodResourcePediaInfo(thisResource)
+function ResourcePediaInfo(thisResource)
 	local lines = {};
 	local condition = "ResourceType = '" .. thisResource.Type .. "'";
 	for row in GameInfo.Improvement_ResourceTypes( condition ) do
@@ -4961,7 +4961,7 @@ function LekmodResourcePediaInfo(thisResource)
 			if (strYields == "") then
 				strYields = " " .. Locale.ConvertTextKey("TXT_KEY_PEDIA_NO_YIELD");
 			end
-			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_PEDIA_RESOURCE_IMPROVED", thisImprovement.Description) .. strYields);
+			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_PEDIA_RESOURCE_IMPROVED", thisImprovement.Description) .. strYields);
 		end
 	end
 	-- extra build time, in turns for one Worker at the current game speed
@@ -4969,53 +4969,53 @@ function LekmodResourcePediaInfo(thisResource)
 		local pSpeed = GameInfo.GameSpeeds[PreGame.GetGameSpeed()];
 		local iPercent = pSpeed and pSpeed.BuildPercent or 100;
 		local iTurns = math.floor(thisResource.ImprovementBuildTimeChange * iPercent / 10000 + 0.5);
-		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_PEDIA_RESOURCE_BUILD_TIME", iTurns));
+		table.insert(lines, Locale.ConvertTextKey("TXT_KEY_PEDIA_RESOURCE_BUILD_TIME", iTurns));
 	end
 	if (thisResource.LocalProductionMod ~= nil and thisResource.LocalProductionMod ~= 0) then
 		if (thisResource.ProductionModUnitCombat ~= nil and GameInfo.UnitCombatInfos[thisResource.ProductionModUnitCombat] ~= nil) then
-			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_LOCAL_PRODUCTION_UNITCOMBAT", thisResource.LocalProductionMod, GameInfo.UnitCombatInfos[thisResource.ProductionModUnitCombat].Description));
+			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_PLOTROLL_LOCAL_PRODUCTION_UNITCOMBAT", thisResource.LocalProductionMod, GameInfo.UnitCombatInfos[thisResource.ProductionModUnitCombat].Description));
 		else
-			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_LOCAL_PRODUCTION", thisResource.LocalProductionMod));
+			table.insert(lines, Locale.ConvertTextKey("TXT_KEY_PLOTROLL_LOCAL_PRODUCTION", thisResource.LocalProductionMod));
 		end
 	end
 	local strInfo = table.concat(lines, "[NEWLINE]");
-	local strSettle = LekmodResourcePediaSettleInfo(thisResource);
+	local strSettle = ResourcePediaSettleInfo(thisResource);
 	if (strSettle ~= "") then
 		strInfo = strInfo .. ((strInfo ~= "") and "[NEWLINE][NEWLINE]" or "") .. strSettle;
 	end
 	return strInfo;
 end
 
-function LekmodResourcePediaSettleInfo(pResource)
+function ResourcePediaSettleInfo(pResource)
 	local str = "";
 	local strTech = "";
 	if (pResource.FoundCityTech ~= nil and GameInfo.Technologies[pResource.FoundCityTech] ~= nil) then
-		strTech = " " .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_WITH_TECH", GameInfo.Technologies[pResource.FoundCityTech].Description);
+		strTech = " " .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_WITH_TECH", GameInfo.Technologies[pResource.FoundCityTech].Description);
 	end
 	if (pResource.FoundCityPopulation ~= nil and pResource.FoundCityPopulation ~= 0) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_POPULATION", pResource.FoundCityPopulation) .. strTech;
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_POPULATION", pResource.FoundCityPopulation) .. strTech;
 	end
 	if (pResource.FoundCityFood ~= nil and pResource.FoundCityFood ~= 0) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_FOOD", pResource.FoundCityFood) .. strTech;
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_FOOD", pResource.FoundCityFood) .. strTech;
 	end
 	if (pResource.FoundCityBuildingClass ~= nil and GameInfo.BuildingClasses[pResource.FoundCityBuildingClass] ~= nil) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_BUILDING", GameInfo.BuildingClasses[pResource.FoundCityBuildingClass].Description) .. strTech;
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_BUILDING", GameInfo.BuildingClasses[pResource.FoundCityBuildingClass].Description) .. strTech;
 	end
 	if (pResource.CityCenterUnitCombat ~= nil and GameInfo.UnitCombatInfos[pResource.CityCenterUnitCombat] ~= nil) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterUnitCombatProductionMod, GameInfo.UnitCombatInfos[pResource.CityCenterUnitCombat].Description);
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterUnitCombatProductionMod, GameInfo.UnitCombatInfos[pResource.CityCenterUnitCombat].Description);
 	end
 	if (pResource.CityCenterWonderProductionMod ~= nil and pResource.CityCenterWonderProductionMod ~= 0) then
-		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_WONDERS", pResource.CityCenterWonderProductionMod);
+		str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_WONDERS", pResource.CityCenterWonderProductionMod);
 	end
 	if (pResource.CityCenterProductionMod ~= nil and pResource.CityCenterProductionMod ~= 0) then
 		if (pResource.ProductionModUnitCombat ~= nil and GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat] ~= nil) then
-			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterProductionMod, GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat].Description);
+			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_UNITCOMBAT", pResource.CityCenterProductionMod, GameInfo.UnitCombatInfos[pResource.ProductionModUnitCombat].Description);
 		else
-			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_PRODUCTION", pResource.CityCenterProductionMod);
+			str = str .. "[NEWLINE][ICON_BULLET]" .. Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_PRODUCTION", pResource.CityCenterProductionMod);
 		end
 	end
 	if (str ~= "") then
-		str = Locale.ConvertTextKey("TXT_KEY_LEKMOD_PLOTROLL_SETTLE_EFFECTS") .. str;
+		str = Locale.ConvertTextKey("TXT_KEY_PLOTROLL_SETTLE_EFFECTS") .. str;
 	end
 	return str;
 end
@@ -5941,7 +5941,7 @@ CivilopediaCategory[CategoryPolicies].SelectHeading = function( selectedBranchID
 				local thisListInstance = g_ListItemManager:GetInstance();
 				if thisListInstance and v.lekmodTierHeader then
 					sortOrder = sortOrder + 1;
-					LekmodShowPolicyTierHeader( thisListInstance, v );
+					ShowPolicyTierHeader( thisListInstance, v );
 					otherSortedList[tostring( thisListInstance.ListItemButton )] = sortOrder;
 				elseif thisListInstance then
 					sortOrder = sortOrder + 1;
@@ -6849,7 +6849,7 @@ CivilopediaCategory[CategoryPolicies].DisplayList = function()
 			local thisListInstance = g_ListItemManager:GetInstance();
 			if thisListInstance and v.lekmodTierHeader then
 				sortOrder = sortOrder + 1;
-				LekmodShowPolicyTierHeader( thisListInstance, v );
+				ShowPolicyTierHeader( thisListInstance, v );
 				otherSortedList[tostring( thisListInstance.ListItemButton )] = sortOrder;
 			elseif thisListInstance then
 				sortOrder = sortOrder + 1;
@@ -7285,21 +7285,21 @@ end
 function ClearArticle()
 	Controls.ScrollPanel:SetScrollValue( 0 );
 	-- LEKMOD: the belief search of the Religion tab's first page
-	if Controls.LekmodBeliefSearchFrame ~= nil then
-		Controls.LekmodBeliefSearchFrame:SetHide( true );
+	if Controls.BeliefSearchFrame ~= nil then
+		Controls.BeliefSearchFrame:SetHide( true );
 	end
-	if Controls.LekmodNQLinks ~= nil then
-		Controls.LekmodNQLinks:SetHide( true );
+	if Controls.NQLinks ~= nil then
+		Controls.NQLinks:SetHide( true );
 	end
-	if g_LekmodBeliefResultManager ~= nil then
-		g_LekmodBeliefResultManager:ResetInstances();
+	if g_BeliefResultManager ~= nil then
+		g_BeliefResultManager:ResetInstances();
 	end
 	-- articles keep the usual layout (the belief search page moves the wide stack up)
 	if selectedCategory ~= nil then
-		LekmodSetFullWidth( selectedCategory == CategoryLekmodNQ or selectedCategory == CategoryHomePage, selectedCategory == CategoryHomePage );
+		SetFullWidth( selectedCategory == CategoryNQ or selectedCategory == CategoryHomePage, selectedCategory == CategoryHomePage );
 	end
-	g_LekmodFullTextManager:ResetInstances();
-	g_LekmodEssentialsManager:ResetInstances();
+	g_FullTextManager:ResetInstances();
+	g_EssentialsManager:ResetInstances();
 	Controls.PortraitFrame:SetHide( true );
 	Controls.CostFrame:SetHide( true );
 	Controls.MaintenanceFrame:SetHide( true );
@@ -7621,7 +7621,7 @@ function ShowHideHandler( isHide )
         Events.SystemUpdateUI.CallImmediate( SystemUpdateUIType.BulkShowUI );
 	else
         Events.SystemUpdateUI.CallImmediate( SystemUpdateUIType.BulkHideUI );
-		LekmodReadPediaTextColor();	-- LEKMOD: Lek Options may have changed it
+		ReadPediaTextColor();	-- LEKMOD: Lek Options may have changed it
         
 		if currentTopic then
 			local article = listOfTopicsViewed[currentTopic];

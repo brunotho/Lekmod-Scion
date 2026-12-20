@@ -503,7 +503,7 @@ function AddRivers()
 	local seaWaterRangeDefault = 0.75;
 	local plotsPerRiverEdge =  9;
 	local riverRnd = 210;
-	local rivers_level = LekMapGetCustomOption(9)
+	local rivers_level = MapGetCustomOption(9)
 
 	if rivers_level == 1 then
 		riverSourceRangeDefault = 3;
@@ -806,13 +806,13 @@ function StartPlotSystem()
 		if type(maxL) ~= "number" or maxL < 1 then
 			maxL = 4;
 		end
-		local msg = "### LekMapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
+		local msg = "### MapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
 			.. " layout=" .. tostring(att) .. "/" .. tostring(maxL)
 			.. " skip=BalanceAndAssign_NW_resources mapScript=HB_default";
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, msg);
-		elseif LekMapgenPrint then
-			LekMapgenPrint(msg);
+		if PlacementProbeAt then
+			PlacementProbeAt(1, msg);
+		elseif MapgenPrint then
+			MapgenPrint(msg);
 		end
 		return;
 	end
@@ -826,13 +826,13 @@ function StartPlotSystem()
 		if type(maxL) ~= "number" or maxL < 1 then
 			maxL = 4;
 		end
-		local msg = "### LekMapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
+		local msg = "### MapGen StartPlotSystem short_circuit runId=" .. tostring(_lek_run_id or "na")
 			.. " layout=" .. tostring(att) .. "/" .. tostring(maxL)
 			.. " skip=after_BalanceAndAssign_NW_resources mapScript=HB_default";
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, msg);
-		elseif LekMapgenPrint then
-			LekMapgenPrint(msg);
+		if PlacementProbeAt then
+			PlacementProbeAt(1, msg);
+		elseif MapgenPrint then
+			MapgenPrint(msg);
 		end
 		return;
 	end
@@ -846,12 +846,12 @@ end
 
 ------------------------------------------------------------------------------
 -- Lekmap (user, 2026-11-26): a layout retry starts from a clean map.
--- When start placement rejects a layout, LekHB_GenerateMap_Core runs again in the same map. SetPlotTypes and
+-- When start placement rejects a layout, HB_GenerateMap_Core runs again in the same map. SetPlotTypes and
 -- GenerateTerrain overwrite plot and terrain types, but rivers, features and resources of the rejected layout
 -- stayed: DoRiver stops at an existing river and AddFeatures only fills plots without a feature. The old rivers
 -- then ran along the new coasts (river edges next to water) and old Oases sat on hills or plains.
 ------------------------------------------------------------------------------
-function LekClearMapForLayoutRetry()
+function ClearMapForLayoutRetry()
 	local F = FlowDirectionTypes;
 	local nRivers, nFeatures, nResources = 0, 0, 0;
 	for k = 0, Map.GetNumPlots() - 1 do
@@ -868,33 +868,33 @@ function LekClearMapForLayoutRetry()
 			nResources = nResources + 1;
 		end
 	end
-	print("### LekMapGen layout_retry_reset rivers=" .. nRivers .. " features=" .. nFeatures .. " resources=" .. nResources);
+	print("### MapGen layout_retry_reset rivers=" .. nRivers .. " features=" .. nFeatures .. " resources=" .. nResources);
 end
 
-function LekHB_GenerateMap_Core()
+function HB_GenerateMap_Core()
 	local tCore0 = (os and os.clock) and os.clock() or 0;
 	do
 		local la0 = _lek_map_layout_attempt or 0;
-		local coreBoot = "### LekMapGen LekHB_GenerateMap_Core_begin layoutAttempt="
+		local coreBoot = "### MapGen HB_GenerateMap_Core_begin layoutAttempt="
 			.. tostring(la0) .. " t=" .. tostring((os and os.clock) and os.clock() or 0);
 		print(coreBoot);
 		pcall(function()
-			if LekMapgenDiagLogAppend then
-				LekMapgenDiagLogAppend({ coreBoot });
+			if MapgenDiagLogAppend then
+				MapgenDiagLogAppend({ coreBoot });
 			end
 		end);
 	end
 	local function stage(s)
-		if LekMapgenLogAtLeast and not LekMapgenLogAtLeast(2) then
+		if MapgenLogAtLeast and not MapgenLogAtLeast(2) then
 			return;
 		end
 		local la = _lek_map_layout_attempt or 0;
 		local t = (os and os.clock) and os.clock() or 0;
-		local m = "### LekMapGen stage=" .. tostring(s) .. " layoutAttempt=" .. tostring(la) .. " t=" .. tostring(t);
+		local m = "### MapGen stage=" .. tostring(s) .. " layoutAttempt=" .. tostring(la) .. " t=" .. tostring(t);
 		print(m);
 		pcall(function()
-			if LekMapgenDiagLogAppend then
-				LekMapgenDiagLogAppend({ m });
+			if MapgenDiagLogAppend then
+				MapgenDiagLogAppend({ m });
 			end
 		end);
 	end
@@ -911,15 +911,15 @@ function LekHB_GenerateMap_Core()
 	GeneratePlotTypes();
 	local dtPlotTypes = ((os and os.clock) and os.clock() or 0) - tPlotTypes0;
 	local laPt = _lek_map_layout_attempt or 0;
-	local ptLine = "### LekMapGen GeneratePlotTypes_returned layoutAttempt=" .. tostring(laPt)
+	local ptLine = "### MapGen GeneratePlotTypes_returned layoutAttempt=" .. tostring(laPt)
 		.. " dt_os_clock=" .. tostring(dtPlotTypes);
-	if LekPlacementProbeAt then
-		LekPlacementProbeAt(1, ptLine);
-	elseif LekMapgenPrint then
-		LekMapgenPrint(ptLine);
+	if PlacementProbeAt then
+		PlacementProbeAt(1, ptLine);
+	elseif MapgenPrint then
+		MapgenPrint(ptLine);
 		pcall(function()
-			if LekMapgenDiagLogAppend then
-				LekMapgenDiagLogAppend({ ptLine });
+			if MapgenDiagLogAppend then
+				MapgenDiagLogAppend({ ptLine });
 			end
 		end);
 	end
@@ -963,22 +963,22 @@ function LekHB_GenerateMap_Core()
 
 	if _lek_global_six_request_map_regen == true then
 		stage("core_skip_goodies_continents_regen_pending");
-		local sk = "### LekGlobalSix mapRegen core_skip_goodies_continents runId=" .. tostring(_lek_run_id or "na")
+		local sk = "### GlobalSix mapRegen core_skip_goodies_continents runId=" .. tostring(_lek_run_id or "na")
 			.. " layoutAttempt=" .. tostring(_lek_map_layout_attempt or 0);
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, sk);
-		elseif LekMapgenPrint then
-			LekMapgenPrint(sk);
+		if PlacementProbeAt then
+			PlacementProbeAt(1, sk);
+		elseif MapgenPrint then
+			MapgenPrint(sk);
 			pcall(function()
-				if LekMapgenDiagLogAppend then
-					LekMapgenDiagLogAppend({ sk });
+				if MapgenDiagLogAppend then
+					MapgenDiagLogAppend({ sk });
 				end
 			end);
 		end
 	else
 		-- Lekmap: inland seas must stay clear of capitals (fills whole seas; recalculates areas itself).
-		if LekFillInlandSeasNearCapitals then
-			LekFillInlandSeasNearCapitals();
+		if FillInlandSeasNearCapitals then
+			FillInlandSeasNearCapitals();
 			stage("after_LekFillInlandSeasNearCapitals");
 		end
 		-- Lekmap: rivers that now end on land (water filled in after rivers were made) find their way to water.
@@ -987,11 +987,11 @@ function LekHB_GenerateMap_Core()
 			if not okRiv then print("### LekRivers repair failed: " .. tostring(errRiv)); end
 			stage("after_LekRepairDeadEndRivers");
 		end
-		if LekLogFinalLandStats then
-			LekLogFinalLandStats();
+		if LogFinalLandStats then
+			LogFinalLandStats();
 		end
-		if LekDumpIslandMap then
-			LekDumpIslandMap();
+		if DumpIslandMap then
+			DumpIslandMap();
 		end
 
 		-- Goodies depend on not colliding with resources or Natural Wonders, or being placed too near to start plots.
@@ -1002,35 +1002,35 @@ function LekHB_GenerateMap_Core()
 		DetermineContinents();
 		stage("after_DetermineContinents");
 	end
-	if LekMapgenDiagAt then
-		LekMapgenDiagAt(1, {
-			"### LekBuildPing end_LekHB_GenerateMap_Core runId=" .. tostring(_lek_run_id or "na"),
+	if MapgenDiagAt then
+		MapgenDiagAt(1, {
+			"### BuildPing end_LekHB_GenerateMap_Core runId=" .. tostring(_lek_run_id or "na"),
 		});
-	elseif LekMapgenDiagLogAppend then
-		LekMapgenDiagLogAppend({
-			"### LekBuildPing end_LekHB_GenerateMap_Core runId=" .. tostring(_lek_run_id or "na"),
+	elseif MapgenDiagLogAppend then
+		MapgenDiagLogAppend({
+			"### BuildPing end_LekHB_GenerateMap_Core runId=" .. tostring(_lek_run_id or "na"),
 		});
 	end
-	if LekPlacementProbeAt then
-		LekPlacementProbeAt(2, "### LekGlobalSix mapRegen MARKER core_full_return runId=" .. tostring(_lek_run_id or "na")
+	if PlacementProbeAt then
+		PlacementProbeAt(2, "### GlobalSix mapRegen MARKER core_full_return runId=" .. tostring(_lek_run_id or "na")
 			.. " requestRegen=" .. ((_lek_global_six_request_map_regen == true) and "1" or "0"));
-	elseif LekMapgenPrint then
-		LekMapgenPrint("### LekGlobalSix mapRegen MARKER core_full_return runId=" .. tostring(_lek_run_id or "na")
+	elseif MapgenPrint then
+		MapgenPrint("### GlobalSix mapRegen MARKER core_full_return runId=" .. tostring(_lek_run_id or "na")
 			.. " requestRegen=" .. ((_lek_global_six_request_map_regen == true) and "1" or "0"));
 	end
 	do
 		local la1 = _lek_map_layout_attempt or 0;
 		local tCore1 = (os and os.clock) and os.clock() or 0;
-		local coreEnd = "### LekMapGen LekHB_GenerateMap_Core_end layoutAttempt="
+		local coreEnd = "### MapGen HB_GenerateMap_Core_end layoutAttempt="
 			.. tostring(la1) .. " t=" .. tostring(tCore1)
 			.. " dt_os_clock=" .. tostring(tCore1 - tCore0);
-		if LekMapgenPrintAndDiagFile then
-			LekMapgenPrintAndDiagFile(coreEnd);
-		elseif LekMapgenLogsEnabled and LekMapgenLogsEnabled() then
+		if MapgenPrintAndDiagFile then
+			MapgenPrintAndDiagFile(coreEnd);
+		elseif MapgenLogsEnabled and MapgenLogsEnabled() then
 			print(coreEnd);
 			pcall(function()
-				if LekMapgenDiagLogAppend then
-					LekMapgenDiagLogAppend({ coreEnd });
+				if MapgenDiagLogAppend then
+					MapgenDiagLogAppend({ coreEnd });
 				end
 			end);
 		end
@@ -1040,7 +1040,7 @@ end
 
 function GenerateMap()
 	local tGen0 = (os and os.clock) and os.clock() or 0;
-	local genEntry = "### LekMapGen GenerateMap_lua_entry t=" .. tostring(tGen0);
+	local genEntry = "### MapGen GenerateMap_lua_entry t=" .. tostring(tGen0);
 	local function benchRegenNoiseProbeLevel(msg)
 		if not _lek_mapgen_tuple_benchmark_mode then
 			return 1;
@@ -1057,21 +1057,21 @@ function GenerateMap()
 		end
 		return 1;
 	end
-	if LekPlacementProbeAt then
-		LekPlacementProbeAt(benchRegenNoiseProbeLevel(genEntry), genEntry);
-	elseif LekMapgenPrint then
-		LekMapgenPrint(genEntry);
+	if PlacementProbeAt then
+		PlacementProbeAt(benchRegenNoiseProbeLevel(genEntry), genEntry);
+	elseif MapgenPrint then
+		MapgenPrint(genEntry);
 	end
 
 	local function logPostCore(layoutAttempt, maxL, req, regenLoopActive)
-		local pc = "### LekGlobalSix mapRegen postCoreGenerateMap layout=" .. tostring(layoutAttempt) .. "/" .. tostring(maxL) ..
+		local pc = "### GlobalSix mapRegen postCoreGenerateMap layout=" .. tostring(layoutAttempt) .. "/" .. tostring(maxL) ..
 			" requestRegen=" .. (req and "1" or "0") .. " runId=" .. tostring(_lek_run_id or "na") ..
 			" regenLoopActive=" .. (regenLoopActive and "1" or "0");
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(benchRegenNoiseProbeLevel(pc), pc);
+		if PlacementProbeAt then
+			PlacementProbeAt(benchRegenNoiseProbeLevel(pc), pc);
 		else
-			if LekMapgenDiagLogAppend then
-				LekMapgenDiagLogAppend({ pc });
+			if MapgenDiagLogAppend then
+				MapgenDiagLogAppend({ pc });
 			end
 			print(pc);
 		end
@@ -1079,34 +1079,34 @@ function GenerateMap()
 
 	local function markGenerateMap(msg)
 		local lvl = benchRegenNoiseProbeLevel(msg);
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(lvl, msg);
-		elseif LekPlacementProbeLog then
-			LekPlacementProbeLog(msg);
-		elseif LekMapgenPrint then
-			LekMapgenPrint(msg);
-			if LekMapgenDiagLogAppend then
-				LekMapgenDiagLogAppend({ msg });
+		if PlacementProbeAt then
+			PlacementProbeAt(lvl, msg);
+		elseif PlacementProbeLog then
+			PlacementProbeLog(msg);
+		elseif MapgenPrint then
+			MapgenPrint(msg);
+			if MapgenDiagLogAppend then
+				MapgenDiagLogAppend({ msg });
 			end
 		end
 	end
 	local function markGenerateMapEnd(outcome, layouts)
 		local tEnd = (os and os.clock) and os.clock() or 0;
-		markGenerateMap("### LekMapGen GenerateMap_lua_exit t=" .. tostring(tEnd)
+		markGenerateMap("### MapGen GenerateMap_lua_exit t=" .. tostring(tEnd)
 			.. " dt_os_clock=" .. tostring(tEnd - tGen0)
 			.. " outcome=" .. tostring(outcome or "na")
 			.. " layouts=" .. tostring(layouts or 0));
 	end
-	markGenerateMap("### LekGlobalSix mapRegen MARKER GenerateMap_entry regenLoop="
+	markGenerateMap("### GlobalSix mapRegen MARKER GenerateMap_entry regenLoop="
 		.. tostring(_lek_enable_hb_generatemap_regen_loop == true));
 
 	if not _lek_enable_hb_generatemap_regen_loop then
-		LekHB_GenerateMap_Core();
+		HB_GenerateMap_Core();
 		local rq0 = (_lek_global_six_request_map_regen == true);
-		markGenerateMap("### LekGlobalSix mapRegen MARKER before_postCore layout=1 requestRegen=" .. (rq0 and "1" or "0"));
+		markGenerateMap("### GlobalSix mapRegen MARKER before_postCore layout=1 requestRegen=" .. (rq0 and "1" or "0"));
 		logPostCore(1, 1, rq0, false);
 		local oc0 = rq0 and "need_regen_but_loop_off" or "accepted";
-		markGenerateMap("### LekGlobalSix mapRegen layout_result layout=1/1 runId=" .. tostring(_lek_run_id or "na")
+		markGenerateMap("### GlobalSix mapRegen layout_result layout=1/1 runId=" .. tostring(_lek_run_id or "na")
 			.. " outcome=" .. oc0 .. " requestRegen=" .. (rq0 and "1" or "0") .. " regenLoop=0");
 		markGenerateMapEnd(oc0, 1);
 		return;
@@ -1118,20 +1118,20 @@ function GenerateMap()
 		_lek_map_layout_attempt = layoutAttempt;
 		_lek_global_six_request_map_regen = false;
 		if layoutAttempt > 1 then
-			LekClearMapForLayoutRetry();
+			ClearMapForLayoutRetry();
 		end
 		local maxL = _lek_global_six_regen_max_layouts;
 		if type(maxL) ~= "number" or maxL < 1 then
 			maxL = 4;
 		end
-		markGenerateMap("### LekGlobalSix mapRegen attempt_begin layout=" .. tostring(layoutAttempt) .. "/" .. tostring(maxL));
-		LekHB_GenerateMap_Core();
+		markGenerateMap("### GlobalSix mapRegen attempt_begin layout=" .. tostring(layoutAttempt) .. "/" .. tostring(maxL));
+		HB_GenerateMap_Core();
 		maxL = _lek_global_six_regen_max_layouts;
 		if type(maxL) ~= "number" or maxL < 1 then
 			maxL = 4;
 		end
 		local req = (_lek_global_six_request_map_regen == true);
-		markGenerateMap("### LekGlobalSix mapRegen MARKER before_postCore layout=" .. tostring(layoutAttempt)
+		markGenerateMap("### GlobalSix mapRegen MARKER before_postCore layout=" .. tostring(layoutAttempt)
 			.. " requestRegen=" .. (req and "1" or "0"));
 		logPostCore(layoutAttempt, maxL, req, true);
 		local outcome;
@@ -1143,7 +1143,7 @@ function GenerateMap()
 			outcome = "retry";
 		end
 		lastOutcome = outcome;
-		markGenerateMap("### LekGlobalSix mapRegen layout_result layout=" .. tostring(layoutAttempt) .. "/" .. tostring(maxL)
+		markGenerateMap("### GlobalSix mapRegen layout_result layout=" .. tostring(layoutAttempt) .. "/" .. tostring(maxL)
 			.. " runId=" .. tostring(_lek_run_id or "na")
 			.. " outcome=" .. outcome
 			.. " requestRegen=" .. (req and "1" or "0")
@@ -1152,29 +1152,29 @@ function GenerateMap()
 			break;
 		end
 		if layoutAttempt >= maxL then
-			local msg = "### LekGlobalSix mapRegen exhausted layouts=" .. tostring(maxL) .. " runId=" .. tostring(_lek_run_id or "na");
-			if LekPlacementProbeAt then
-				LekPlacementProbeAt(1, msg);
-			elseif LekPlacementProbeLog then
-				LekPlacementProbeLog(msg);
-			elseif LekMapgenPrintAndDiagFile then
-				LekMapgenPrintAndDiagFile(msg);
+			local msg = "### GlobalSix mapRegen exhausted layouts=" .. tostring(maxL) .. " runId=" .. tostring(_lek_run_id or "na");
+			if PlacementProbeAt then
+				PlacementProbeAt(1, msg);
+			elseif PlacementProbeLog then
+				PlacementProbeLog(msg);
+			elseif MapgenPrintAndDiagFile then
+				MapgenPrintAndDiagFile(msg);
 			end
 			break;
 		end
-		local msg = "### LekGlobalSix mapRegen retry nextLayout=" .. tostring(layoutAttempt + 1) .. "/" .. tostring(maxL) .. " runId=" .. tostring(_lek_run_id or "na");
-		if LekPlacementProbeAt then
-			LekPlacementProbeAt(1, msg);
-		elseif LekPlacementProbeLog then
-			LekPlacementProbeLog(msg);
-		elseif LekMapgenPrint then
-			LekMapgenPrint(msg);
-			if LekMapgenDiagLogAppend then
-				LekMapgenDiagLogAppend({ msg });
+		local msg = "### GlobalSix mapRegen retry nextLayout=" .. tostring(layoutAttempt + 1) .. "/" .. tostring(maxL) .. " runId=" .. tostring(_lek_run_id or "na");
+		if PlacementProbeAt then
+			PlacementProbeAt(1, msg);
+		elseif PlacementProbeLog then
+			PlacementProbeLog(msg);
+		elseif MapgenPrint then
+			MapgenPrint(msg);
+			if MapgenDiagLogAppend then
+				MapgenDiagLogAppend({ msg });
 			end
 		end
 	end
-	markGenerateMap("### LekGlobalSix mapRegen summary total_layouts_tried=" .. tostring(layoutAttempt)
+	markGenerateMap("### GlobalSix mapRegen summary total_layouts_tried=" .. tostring(layoutAttempt)
 		.. " final_outcome=" .. tostring(lastOutcome)
 		.. " last_runId=" .. tostring(_lek_run_id or "na"));
 	markGenerateMapEnd(lastOutcome, layoutAttempt);

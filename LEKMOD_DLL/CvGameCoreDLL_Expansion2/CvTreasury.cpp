@@ -102,9 +102,9 @@ void CvTreasury::DoGold()
 
 	iGoldChange = m_pPlayer->calculateGoldRateTimes100();
 #endif
-#ifdef LEKMOD_POLICY_PICK_FREEZE
+#ifdef POLICY_PICK_FREEZE
 	// pending policy pick: no income, upkeep is still paid
-	if (m_pPlayer->IsLekmodYieldsFrozen())
+	if (m_pPlayer->IsYieldsFrozen())
 		iGoldChange = std::min(0, iGoldChange - CalculateGrossGoldTimes100());
 #endif
 
@@ -552,9 +552,9 @@ int CvTreasury::CalculateBaseNetGoldTimes100()
 /// Compute unit maintenance cost for the turn (returns component info)
 int CvTreasury::CalculateUnitCost(int& iFreeUnits, int& iPaidUnits, int& iBaseUnitCost, int& iExtraCost)
 {
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Switzerland: no unit maintenance while not at war with any civilization or City-State
-	if(m_pPlayer->GetPlayerTraits()->GetLekmodTraitInt(LTI_NO_UNIT_COST_AT_PEACE) > 0 && GET_TEAM(m_pPlayer->getTeam()).getAtWarCount(false) == 0)
+	if(m_pPlayer->GetPlayerTraits()->GetTraitInt(LTI_NO_UNIT_COST_AT_PEACE) > 0 && GET_TEAM(m_pPlayer->getTeam()).getAtWarCount(false) == 0)
 	{
 		iFreeUnits = m_pPlayer->getNumUnits();
 		iPaidUnits = 0;
@@ -735,9 +735,9 @@ int CvTreasury::CalculatePreInflatedCosts()
 	iTotalCosts += m_iExpensePerTurnUnitSupply;
 	iTotalCosts += GetBuildingGoldMaintenance();
 	iTotalCosts += GetImprovementGoldMaintenance();
-#ifdef LEKMOD_SPY_REWORK
+#ifdef SPY_REWORK
 	// spies placed in a city
-	iTotalCosts += m_pPlayer->GetEspionage()->LekmodGetSpyMaintenance();
+	iTotalCosts += m_pPlayer->GetEspionage()->GetSpyMaintenance();
 #endif
 
 	return iTotalCosts;
@@ -802,9 +802,9 @@ int CvTreasury::CalculateInflatedCosts()
 int CvTreasury::GetBuildingGoldMaintenance() const
 {
 	int iMaintenance = GetBaseBuildingGoldMaintenance();
-#ifdef LEKMOD_POLICY_REWORK
+#ifdef POLICY_REWORK
 	// Buildings that policies make free (Sacred Duty: Temples)
-	iMaintenance = MAX(0, iMaintenance - m_pPlayer->GetLekmodPolicyFreeBuildingMaintenance());
+	iMaintenance = MAX(0, iMaintenance - m_pPlayer->GetPolicyFreeBuildingMaintenance());
 #endif
 
 	// Player modifier
@@ -864,9 +864,9 @@ int CvTreasury::GetImprovementGoldMaintenance() const
 {
 	int iMaintenance = m_iBaseImprovementGoldMaintenance;
 
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
+#ifdef CIV_TRAIT_FLAGS
 	// Morocco: routes on a Kasbah cost no maintenance
-	const int eFastRouteImprovement = m_pPlayer->GetPlayerTraits()->GetLekmodTraitType(LTI_FAST_ROUTE_IMPROVEMENT);
+	const int eFastRouteImprovement = m_pPlayer->GetPlayerTraits()->GetTraitType(LTI_FAST_ROUTE_IMPROVEMENT);
 	if (eFastRouteImprovement != -1)
 	{
 		const int iNumPlots = GC.getMap().numPlots();
@@ -880,36 +880,36 @@ int CvTreasury::GetImprovementGoldMaintenance() const
 		iMaintenance = std::max(0, iMaintenance);
 	}
 #endif
-#ifdef LEKMOD_SPECS_2026_11_18
+#ifdef SPECS_2026_11_18
 	// Improvements that cost more from an era on (Forts): the plot owner pays, or the responsible player on unowned plots
 	{
-		static std::vector<int> s_aiLekmodEraMaintenance;
-		static bool s_bLekmodEraMaintenanceInit = false;
-		if (!s_bLekmodEraMaintenanceInit)
+		static std::vector<int> s_aiEraMaintenance;
+		static bool s_bEraMaintenanceInit = false;
+		if (!s_bEraMaintenanceInit)
 		{
-			s_bLekmodEraMaintenanceInit = true;
+			s_bEraMaintenanceInit = true;
 			for (int iImprovement = 0; iImprovement < GC.getNumImprovementInfos(); iImprovement++)
 			{
 				CvImprovementEntry* pkImprovement = GC.getImprovementInfo((ImprovementTypes)iImprovement);
-				if (pkImprovement != NULL && pkImprovement->GetLekmodGoldMaintenanceEraChange() != 0 && pkImprovement->GetLekmodGoldMaintenanceEra() >= 0)
-					s_aiLekmodEraMaintenance.push_back(iImprovement);
+				if (pkImprovement != NULL && pkImprovement->GetGoldMaintenanceEraChange() != 0 && pkImprovement->GetGoldMaintenanceEra() >= 0)
+					s_aiEraMaintenance.push_back(iImprovement);
 			}
 		}
 		const int iEra = (int)GET_TEAM(m_pPlayer->getTeam()).GetCurrentEra();
-		for (uint i = 0; i < s_aiLekmodEraMaintenance.size(); i++)
+		for (uint i = 0; i < s_aiEraMaintenance.size(); i++)
 		{
-			CvImprovementEntry* pkImprovement = GC.getImprovementInfo((ImprovementTypes)s_aiLekmodEraMaintenance[i]);
-			if (iEra < pkImprovement->GetLekmodGoldMaintenanceEra())
+			CvImprovementEntry* pkImprovement = GC.getImprovementInfo((ImprovementTypes)s_aiEraMaintenance[i]);
+			if (iEra < pkImprovement->GetGoldMaintenanceEra())
 				continue;
 			const int iNumPlots = GC.getMap().numPlots();
 			for (int iPlot = 0; iPlot < iNumPlots; iPlot++)
 			{
 				CvPlot* pPlot = GC.getMap().plotByIndexUnchecked(iPlot);
-				if (pPlot->getImprovementType() != (ImprovementTypes)s_aiLekmodEraMaintenance[i])
+				if (pPlot->getImprovementType() != (ImprovementTypes)s_aiEraMaintenance[i])
 					continue;
 				const PlayerTypes ePayer = (pPlot->getOwner() != NO_PLAYER) ? pPlot->getOwner() : pPlot->GetPlayerResponsibleForImprovement();
 				if (ePayer == m_pPlayer->GetID() && pPlot->MustPayMaintenanceHere(ePayer))
-					iMaintenance += pkImprovement->GetLekmodGoldMaintenanceEraChange();
+					iMaintenance += pkImprovement->GetGoldMaintenanceEraChange();
 			}
 		}
 	}

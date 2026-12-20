@@ -244,11 +244,11 @@ g_NameTable[ NotificationTypes.NOTIFICATION_MP_PROPOSAL_RESULT ] = "MPVotingSyst
 -------------------------------------------------
 -------------------------------------------------
 
--- LEKMOD (2026-10-27): Lek Options "Only important notifications" (option LEK_ImportantNotificationsOnly, unset = off).
+-- LEKMOD (2026-10-27): Lek Options "Only important notifications" (option ImportantNotificationsOnly, unset = off).
 -- With it on, every other notification is dismissed as soon as it arrives (like a right click); the notification log
 -- still lists it. The two buckets are kept on the Notion page "Notification buckets"; change both together.
-local g_LekmodNotifOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
-local g_LekmodImportant = {};
+local g_NotifOptions = Modding.OpenUserData( "Enhanced User Interface Options", 1 );
+local g_Important = {};
 for _, n in ipairs({
 	-- choices
 	"NOTIFICATION_TECH", "NOTIFICATION_PRODUCTION", "NOTIFICATION_POLICY", "NOTIFICATION_FREE_POLICY", "NOTIFICATION_FREE_TECH",
@@ -285,19 +285,19 @@ for _, n in ipairs({
 	"NOTIFICATION_HOST_MIGRATION", "NOTIFICATION_PLAYER_CONNECTING", "NOTIFICATION_PLAYER_KICKED",
 	"NOTIFICATION_MP_IRR_PROPOSAL", "NOTIFICATION_MP_CC_PROPOSAL", "NOTIFICATION_MP_SCRAP_PROPOSAL", "NOTIFICATION_MP_REMAP_PROPOSAL", "NOTIFICATION_MP_PROPOSAL_RESULT",
 }) do
-	if NotificationTypes[n] ~= nil then g_LekmodImportant[ NotificationTypes[n] ] = true; end
+	if NotificationTypes[n] ~= nil then g_Important[ NotificationTypes[n] ] = true; end
 end
 -- City-State alliance changes ("Now Ally of X!", "No longer Ally of X!", "X now Ally of Y!") are important and get their own, louder item
-function LekmodIsAllyChange( type, strSummary )
+function IsAllyChange( type, strSummary )
 	return type == NotificationTypes.NOTIFICATION_MINOR and strSummary ~= nil and string.find( strSummary, "Ally of", 1, true ) ~= nil;
 end
-function LekmodNotificationHidden( type, strSummary )
+function NotificationHidden( type, strSummary )
 	-- Lek Options "Base UI" switches it off too (user, 2026-11-29)
-	if g_LekmodNotifOptions == nil or g_LekmodNotifOptions.GetValue( "LEK_ImportantNotificationsOnly" ) ~= 1
-		or g_LekmodNotifOptions.GetValue( "LEK_UiBaseUI" ) ~= 0 then
+	if g_NotifOptions == nil or g_NotifOptions.GetValue( "ImportantNotificationsOnly" ) ~= 1
+		or g_NotifOptions.GetValue( "UiBaseUI" ) ~= 0 then
 		return false;
 	end
-	return not ( g_LekmodImportant[ type ] or LekmodIsAllyChange( type, strSummary ) );
+	return not ( g_Important[ type ] or IsAllyChange( type, strSummary ) );
 end
 
 function OnNotificationAdded( Id, type, toolTip, strSummary, iGameValue, iExtraGameData, ePlayer )
@@ -311,7 +311,7 @@ function OnNotificationAdded( Id, type, toolTip, strSummary, iGameValue, iExtraG
     end
        
     local name = g_NameTable[ type ];
-    if LekmodIsAllyChange( type, strSummary ) then
+    if IsAllyChange( type, strSummary ) then
         name = "CityStateAlly";
     end
     
@@ -511,7 +511,7 @@ function OnNotificationAdded( Id, type, toolTip, strSummary, iGameValue, iExtraG
     ProcessStackSizes();
 
     -- LEKMOD: "Only important notifications" dismisses the rest right away
-    if LekmodNotificationHidden( type, strSummary ) then
+    if NotificationHidden( type, strSummary ) then
         UI.RemoveNotification( Id );
     end
 
@@ -596,17 +596,17 @@ Events.GameplaySetActivePlayer.Add(OnNotificationPanelActivePlayerChanged);
 -------------------------------------------------
 -------------------------------------------------
 -- LEKMOD: dismiss every notification except the research and production prompts (like right-clicking each)
-function LekmodIsDismissable( type )
+function IsDismissable( type )
 	return type ~= NotificationTypes.NOTIFICATION_TECH and type ~= NotificationTypes.NOTIFICATION_PRODUCTION;
 end
 -- (user, 2026-12-13) once used (click or Shift+D), the button stays hidden for the rest of that turn: notifications
 -- that can't be dismissed (picks that are waiting) used to keep it on screen
-local g_LekmodDismissAllTurn = -1;
-function LekmodDismissAll()
-	g_LekmodDismissAllTurn = Game.GetGameTurn();
+local g_DismissAllTurn = -1;
+function DismissAll()
+	g_DismissAllTurn = Game.GetGameTurn();
 	local ids = {};
 	for id, type in pairs( g_ActiveNotifications ) do
-		if LekmodIsDismissable( type ) then
+		if IsDismissable( type ) then
 			table.insert( ids, id );
 		end
 	end
@@ -615,29 +615,29 @@ function LekmodDismissAll()
 	end
 	ProcessStackSizes();
 end
-Controls.LekmodDismissAll:RegisterCallback( Mouse.eLClick, LekmodDismissAll );
-LuaEvents.LekmodDismissAllNotifications.Add( LekmodDismissAll ); -- Shift+D (InGame.lua)
+Controls.DismissAll:RegisterCallback( Mouse.eLClick, DismissAll );
+LuaEvents.DismissAllNotifications.Add( DismissAll ); -- Shift+D (InGame.lua)
 
 function ProcessStackSizes()
 
     -- LEKMOD: the dismiss-all button only shows when there is something to dismiss
     local bAnyDismissable = false;
     for id, type in pairs( g_ActiveNotifications ) do
-        if LekmodIsDismissable( type ) then
+        if IsDismissable( type ) then
             bAnyDismissable = true;
             break;
         end
     end
-    if g_LekmodDismissAllTurn == Game.GetGameTurn() then
+    if g_DismissAllTurn == Game.GetGameTurn() then
         bAnyDismissable = false;
     end
-    Controls.LekmodDismissAll:SetHide( not bAnyDismissable );
+    Controls.DismissAll:SetHide( not bAnyDismissable );
 
     Controls.BigStack:CalculateSize();
     local bigY = Controls.BigStack:GetSizeY();
     -- LEKMOD: leave room for the dismiss-all button (between the big prompts and the small notifications)
     if bAnyDismissable then
-        bigY = bigY + Controls.LekmodDismissAll:GetSizeY();
+        bigY = bigY + Controls.DismissAll:GetSizeY();
     end
     Controls.SmallScrollPanel:SetSizeY( g_SmallScrollMax - bigY );
 
@@ -668,28 +668,28 @@ Events.GameplaySetActivePlayer.Add(OnNotificationsActivePlayerChanged);
 -- LEKMOD: special City-State auctions: a big prompt while an auction runs that you have not bid on yet.
 -- It can't be dismissed; it goes away once your bid is sent or the auction is over. Click = the auction popup (LekmodAuction.lua).
 ----------------------------------------------------------------
-local g_LekmodAuctionSent = {}; -- auctions this machine sent a bid for this turn (until the bid arrives back)
-function LekmodUpdateAuctionButton()
+local g_AuctionSent = {}; -- auctions this machine sent a bid for this turn (until the bid arrives back)
+function UpdateAuctionButton()
 	local bShow = false;
 	local iPlayer = Game.GetActivePlayer();
 	local pPlayer = Players[iPlayer];
-	if Game.LekmodGetAuctions ~= nil and pPlayer ~= nil and pPlayer:IsTurnActive() then
-		for _, a in ipairs( Game.LekmodGetAuctions( iPlayer ) ) do
-			if a.State == 1 and a.OpenTurn == Game.GetGameTurn() and a.MyBid <= 0 and not g_LekmodAuctionSent[ a.Index ] then
+	if Game.GetAuctions ~= nil and pPlayer ~= nil and pPlayer:IsTurnActive() then
+		for _, a in ipairs( Game.GetAuctions( iPlayer ) ) do
+			if a.State == 1 and a.OpenTurn == Game.GetGameTurn() and a.MyBid <= 0 and not g_AuctionSent[ a.Index ] then
 				bShow = true;
 			end
 		end
 	end
-	if Controls.LekmodAuctionButton:IsHidden() == bShow then
-		Controls.LekmodAuctionButton:SetHide( not bShow );
+	if Controls.AuctionButton:IsHidden() == bShow then
+		Controls.AuctionButton:SetHide( not bShow );
 		ProcessStackSizes();
 	end
 end
-Controls.LekmodAuctionButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.LekmodShowAuctions(); end );
-Events.ActivePlayerTurnStart.Add( function() g_LekmodAuctionSent = {}; LekmodUpdateAuctionButton(); end );
-Events.ActivePlayerTurnEnd.Add( LekmodUpdateAuctionButton );
-Events.SerialEventGameDataDirty.Add( LekmodUpdateAuctionButton );
-LuaEvents.LekmodAuctionBidSent.Add( function( iAuction ) g_LekmodAuctionSent[ iAuction ] = true; LekmodUpdateAuctionButton(); end );
+Controls.AuctionButton:RegisterCallback( Mouse.eLClick, function() LuaEvents.ShowAuctions(); end );
+Events.ActivePlayerTurnStart.Add( function() g_AuctionSent = {}; UpdateAuctionButton(); end );
+Events.ActivePlayerTurnEnd.Add( UpdateAuctionButton );
+Events.SerialEventGameDataDirty.Add( UpdateAuctionButton );
+LuaEvents.AuctionBidSent.Add( function( iAuction ) g_AuctionSent[ iAuction ] = true; UpdateAuctionButton(); end );
 
 
 UI.RebroadcastNotifications();

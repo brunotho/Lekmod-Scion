@@ -50,8 +50,8 @@ void CvLuaLeague::PushMethods(lua_State* L, int t)
 	Method(GetRepealProposals);
 	Method(GetRepealProposalsOnHold);
 	Method(GetActiveResolutions);
-#ifdef LEKMOD_CONGRESS_CYCLE
-	Method(LekmodGetLastLeaderVote);
+#ifdef CONGRESS_CYCLE
+	Method(GetLastLeaderVote);
 #endif
 
 	Method(IsMember);
@@ -443,14 +443,14 @@ int CvLuaLeague::lGetActiveResolutions(lua_State* L)
 	return 1;
 }
 //------------------------------------------------------------------------------
-// table LekmodGetLastLeaderVote(): {} before the first World Leader vote, else {Turn, Needed, Resolved, Votes = {{Player, Delegates}, ...}} (most first)
-int CvLuaLeague::lLekmodGetLastLeaderVote(lua_State* L)
+// table GetLastLeaderVote(): {} before the first World Leader vote, else {Turn, Needed, Resolved, Votes = {{Player, Delegates}, ...}} (most first)
+int CvLuaLeague::lGetLastLeaderVote(lua_State* L)
 {
 	CvLeague* pLeague = GetInstance(L);
 	lua_createtable(L, 0, 0);
 	const int t = lua_gettop(L);
-#ifdef LEKMOD_CONGRESS_CYCLE
-	const std::vector<int>& v = pLeague->LekmodGetLastLeaderVote();
+#ifdef CONGRESS_CYCLE
+	const std::vector<int>& v = pLeague->GetLastLeaderVote();
 	if (v.size() < 3)
 		return 1;
 	lua_pushinteger(L, v[0]);

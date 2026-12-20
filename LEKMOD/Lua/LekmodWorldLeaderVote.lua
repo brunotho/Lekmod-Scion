@@ -1,8 +1,8 @@
 -------------------------------------------------
 -- LEKMOD: World Leader vote screen
--- Opens on the turn of each World Leader vote (CvLeague::LekmodDoWorldLeaderVote, counts from
--- League:LekmodGetLastLeaderVote()). Nobody chooses anything: every civilization's Delegates count for itself.
--- The counts are frozen on this turn; the result applies next turn (CvLeague::LekmodResolveWorldLeaderVote),
+-- Opens on the turn of each World Leader vote (CvLeague::DoWorldLeaderVote, counts from
+-- League:GetLastLeaderVote()). Nobody chooses anything: every civilization's Delegates count for itself.
+-- The counts are frozen on this turn; the result applies next turn (CvLeague::ResolveWorldLeaderVote),
 -- so this screen announces what will happen.
 -------------------------------------------------
 local g_iShownTurn = -1;
@@ -12,7 +12,7 @@ local function GetLeague()
 		return nil;
 	end
 	local pLeague = Game.GetActiveLeague and Game.GetActiveLeague() or Game.GetLeague(0);
-	if (pLeague == nil or pLeague.LekmodGetLastLeaderVote == nil) then
+	if (pLeague == nil or pLeague.GetLastLeaderVote == nil) then
 		return nil;
 	end
 	return pLeague;
@@ -32,7 +32,7 @@ end);
 
 local function Show(last)
 	local iActivePlayer = Game.GetActivePlayer();
-	Controls.Intro:SetText(Locale.Lookup("TXT_KEY_LEKMOD_WL_INTRO", last.Turn, last.Needed));
+	Controls.Intro:SetText(Locale.Lookup("TXT_KEY_WL_INTRO", last.Turn, last.Needed));
 
 	-- who wins, or who gains a permanent Delegate (first and second place, everyone tied counts)
 	local iFirst = last.Votes[1].Delegates;
@@ -49,7 +49,7 @@ local function Show(last)
 	-- one line per civilization, most Delegates first: winner or Delegate gainers in green, yours with the capital icon
 	local strVotes = "";
 	for i, v in ipairs(last.Votes) do
-		local strLine = Locale.Lookup("TXT_KEY_LEKMOD_WORLD_LEADER_VOTE_LINE", Players[v.Player]:GetCivilizationShortDescriptionKey(), v.Delegates);
+		local strLine = Locale.Lookup("TXT_KEY_WORLD_LEADER_VOTE_LINE", Players[v.Player]:GetCivilizationShortDescriptionKey(), v.Delegates);
 		local bGreen;
 		if (bWinner) then
 			bGreen = (i == 1);
@@ -70,9 +70,9 @@ local function Show(last)
 	Controls.Votes:SetText(strVotes);
 
 	if (bWinner) then
-		Controls.Result:SetText(Locale.Lookup("TXT_KEY_LEKMOD_WL_RESULT_WIN", Players[last.Votes[1].Player]:GetCivilizationShortDescriptionKey(), iFirst));
+		Controls.Result:SetText(Locale.Lookup("TXT_KEY_WL_RESULT_WIN", Players[last.Votes[1].Player]:GetCivilizationShortDescriptionKey(), iFirst));
 	else
-		Controls.Result:SetText(Locale.Lookup("TXT_KEY_LEKMOD_WL_RESULT_NONE", last.Needed));
+		Controls.Result:SetText(Locale.Lookup("TXT_KEY_WL_RESULT_NONE", last.Needed));
 	end
 
 	Controls.Content:CalculateSize();
@@ -88,7 +88,7 @@ local function CheckForNewVote()
 	if (pLeague == nil) then
 		return;
 	end
-	local last = pLeague:LekmodGetLastLeaderVote();
+	local last = pLeague:GetLastLeaderVote();
 	if (last.Turn == nil or last.Resolved or last.Turn ~= Game.GetGameTurn() or last.Turn == g_iShownTurn) then
 		return;
 	end

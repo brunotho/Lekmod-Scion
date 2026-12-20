@@ -195,21 +195,21 @@ public:
 #endif
 
 	MinorCivTraitTypes GetTrait() const;
-#ifdef LEKMOD_POST_CHANGES
-	void LekmodDoBuildImprovements();
-	int LekmodGetGreatWorkPrice(PlayerTypes eMajor) const;
-	int LekmodGetGreatWorkBuyState(PlayerTypes eMajor) const;
-	void LekmodDoBuyGreatWork(PlayerTypes eMajor);
-	bool LekmodIsGreatWorkSold() const;
-	void LekmodSetGreatWorkSold();
+#ifdef POST_CHANGES
+	void DoBuildImprovements();
+	int GetGreatWorkPrice(PlayerTypes eMajor) const;
+	int GetGreatWorkBuyState(PlayerTypes eMajor) const;
+	void DoBuyGreatWork(PlayerTypes eMajor);
+	bool IsGreatWorkSold() const;
+	void SetGreatWorkSold();
 #endif
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
+#ifdef CS_QUESTS_OVER_TIME
 	// slot 0 = trade route quest, 1 = resource quest
-	void LekmodStartQuestOverTime(PlayerTypes eMajor, int iSlot, int iResource);
-	int LekmodGetQuestOverTimeTurns(PlayerTypes eMajor, int iSlot) const;
-	bool LekmodIsQuestOverTimePaying(PlayerTypes eMajor, int iSlot);
-	int LekmodGetQuestOverTimeTimes100(PlayerTypes eMajor);
-	void LekmodDoQuestsOverTime();
+	void StartQuestOverTime(PlayerTypes eMajor, int iSlot, int iResource);
+	int GetQuestOverTimeTurns(PlayerTypes eMajor, int iSlot) const;
+	bool IsQuestOverTimePaying(PlayerTypes eMajor, int iSlot);
+	int GetQuestOverTimeTimes100(PlayerTypes eMajor);
+	void DoQuestsOverTime();
 #endif
 
 	bool IsHasUniqueUnit() const;
@@ -279,7 +279,7 @@ public:
 	void DoTestStartGlobalQuest();
 	void DoTestStartPersonalQuest(PlayerTypes ePlayer);
 	bool DoStartRandomPersonalQuest(PlayerTypes ePlayer);
-#ifdef LEKMOD_PERSONAL_QUEST_RECYCLE
+#ifdef PERSONAL_QUEST_RECYCLE
 	void DoRecyclePersonalQuestsForPlayer(PlayerTypes ePlayer);
 #endif
 	void AddQuestForPlayer(PlayerTypes ePlayer, MinorCivQuestTypes eType, int iStartTurn);
@@ -358,9 +358,9 @@ public:
 
 	void DoFriendship();
 
-#ifdef LEKMOD_CS_INFLUENCE_BREAKDOWN
+#ifdef CS_INFLUENCE_BREAKDOWN
 	// parts of the per-turn rate, as (kind, value, extra) triples in pParts; Lua formats them (CityStateStatusHelper)
-	enum LekmodInfluencePart
+	enum InfluencePart
 	{
 		LIP_BASE,            // value x100 before modifiers and game speed (negative = decay above the resting point)
 		LIP_MOD_POLICIES,    // value = % change of the base (decay or recovery)
@@ -405,8 +405,8 @@ public:
 	int GetMostFriendshipWithAnyMajor(PlayerTypes& eBestPlayer);
 	PlayerTypes GetAlly() const;
 	void SetAlly(PlayerTypes eNewAlly);
-#ifdef LEKMOD_POLICY_REWORK
-	void LekmodUpdateAllyVision();
+#ifdef POLICY_REWORK
+	void UpdateAllyVision();
 #endif
 	int GetAlliedTurns() const;
 
@@ -443,7 +443,7 @@ public:
 	bool IsPlayerHasOpenBorders(PlayerTypes ePlayer);
 	bool IsPlayerHasOpenBordersAutomatically(PlayerTypes ePlayer);
 
-	void DoLiberationByMajor(PlayerTypes eLiberator, TeamTypes eConquerorTeam, bool bLekmodNoInfluence = false);
+	void DoLiberationByMajor(PlayerTypes eLiberator, TeamTypes eConquerorTeam, bool bNoInfluence = false);
 
 	// Protection
 	void DoChangeProtectionFromMajor(PlayerTypes eMajor, bool bProtect, bool bPledgeNowBroken = false);
@@ -452,7 +452,7 @@ public:
 	bool CanMajorWithdrawProtection(PlayerTypes eMajor);
 	bool IsProtectedByMajor(PlayerTypes eMajor) const;
 	bool IsProtectedByAnyMajor() const;
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 	void DoPledgeTributeConsequences(PlayerTypes eBully);
 	void DoPledgerInfluenceTicks(PlayerTypes ePledger);
 #endif
@@ -553,8 +553,8 @@ public:
 	CvString GetMajorBullyUnitDetails(PlayerTypes ePlayer);
 
 	void DoMajorBullyGold(PlayerTypes eBully, int iGold);
-#ifdef LEKMOD_CIV_TRAIT_FLAGS
-	void LekmodDoMajorTributeInfluence(PlayerTypes eBully);
+#ifdef CIV_TRAIT_FLAGS
+	void DoMajorTributeInfluence(PlayerTypes eBully);
 #endif
 	void DoMajorBullyUnit(PlayerTypes eBully, UnitTypes eUnitType);
 	
@@ -618,7 +618,7 @@ public:
 
 	bool IsWaryOfTeam(TeamTypes eTeam) const;
 	void SetWaryOfTeam(TeamTypes eTeam, bool bValue);
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	int GetWaryLevel(PlayerTypes eMajor) const;
 	int GetAlienatedLevel(PlayerTypes eMajor) const;
 	int GetWarDeclarationsByMajor(PlayerTypes eMajor) const;
@@ -679,10 +679,10 @@ private:
 	UnitTypes m_eUniqueUnit;
 
 	int m_iTurnsSinceThreatenedByBarbarians;
-#ifdef LEKMOD_POST_CHANGES
-	int m_iLekmodImprovementRow;      // row of Lekmod_MinorCivImprovements this City-State builds; -2 not rolled yet, -1 none
-	int m_iLekmodImprovementNextTurn; // unused since 2026-10-16 (5% per turn instead), kept for saves
-	int m_iLekmodGreatWorkSold;       // Cultured City-State: its great work was bought (1) or not (0)
+#ifdef POST_CHANGES
+	int m_iImprovementRow;      // row of _MinorCivImprovements this City-State builds; -2 not rolled yet, -1 none
+	int m_iImprovementNextTurn; // unused since 2026-10-16 (5% per turn instead), kept for saves
+	int m_iGreatWorkSold;       // Cultured City-State: its great work was bought (1) or not (0)
 #endif
 	int m_iGlobalQuestCountdown;
 
@@ -693,10 +693,10 @@ private:
 
 	PlayerTypes m_eAlly;
 	int m_iTurnAllied;
-#ifdef LEKMOD_POLICY_REWORK
-	int m_iLekmodVisionTeam; // team that sees around our capital from the ally's policy (-1 = none)
-	int m_iLekmodVisionPlot;
-	int m_iLekmodVisionRange;
+#ifdef POLICY_REWORK
+	int m_iVisionTeam; // team that sees around our capital from the ally's policy (-1 = none)
+	int m_iVisionPlot;
+	int m_iVisionRange;
 #endif
 	PlayerTypes m_eMajorBoughtOutBy;
 
@@ -737,15 +737,15 @@ private:
 #ifdef CS_ALLYING_WAR_RESCTRICTION
 	int m_aiMajorPriority[MAX_MAJOR_CIVS];
 #endif
-#ifdef LEKMOD_PLEDGE_REWORK
+#ifdef PLEDGE_REWORK
 	int m_aiTurnTributedWhilePledged[MAX_MAJOR_CIVS]; // last turn this major tributed us while another major had pledged to protect us; -1 = never
 #endif
-#ifdef LEKMOD_CS_QUESTS_OVER_TIME
-	int m_aiLekmodRouteQuestTurns[MAX_MAJOR_CIVS];    // turns of per-turn Influence left from a completed trade route quest
-	int m_aiLekmodResourceQuestTurns[MAX_MAJOR_CIVS]; // same for a completed resource quest
-	int m_aiLekmodResourceQuestType[MAX_MAJOR_CIVS];  // the resource of that quest
+#ifdef CS_QUESTS_OVER_TIME
+	int m_aiRouteQuestTurns[MAX_MAJOR_CIVS];    // turns of per-turn Influence left from a completed trade route quest
+	int m_aiResourceQuestTurns[MAX_MAJOR_CIVS]; // same for a completed resource quest
+	int m_aiResourceQuestType[MAX_MAJOR_CIVS];  // the resource of that quest
 #endif
-#ifdef LEKMOD_CS_WAR_DECLARATION_PENALTIES
+#ifdef CS_WAR_DECLARATION_PENALTIES
 	int m_aiWaryLevel[MAX_MAJOR_CIVS]; // 0-3, each level lowers the resting influence
 	int m_aiAlienatedLevel[MAX_MAJOR_CIVS]; // 0-2, each level speeds up influence decay
 	int m_aiWarDeclarationsByMajor[MAX_MAJOR_CIVS]; // how often this major declared war on us
@@ -888,8 +888,8 @@ public:
 	void setArtStyleSuffix(const char* szVal);
 
 	int GetMinorCivTrait() const;
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	bool IsLekmodSpecial() const { return m_bLekmodSpecial; }
+#ifdef SPECIAL_CITY_STATES
+	bool IsSpecial() const { return m_bSpecial; }
 #endif
 
 	// Deprecated Members
@@ -907,8 +907,8 @@ protected:
 	int m_iArtStyleType;
 	int m_iNumLeaders;				 // the number of leaders the Civ has, this is needed so that random leaders can be generated easily
 	int m_iMinorCivTrait;
-#ifdef LEKMOD_SPECIAL_CITY_STATES
-	bool m_bLekmodSpecial;
+#ifdef SPECIAL_CITY_STATES
+	bool m_bSpecial;
 #endif
 
 	bool m_bAIPlayable;

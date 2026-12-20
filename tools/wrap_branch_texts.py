@@ -1,5 +1,5 @@
 """Pre-wrap the [ICON_BULLET] lines of the policy branch help texts (their tooltip on the branch picture comes straight from XML,
-so the Lua hanging indent can't reach it). Same width estimate as LekmodHangingIndent in SocialPolicyPopup.lua."""
+so the Lua hanging indent can't reach it). Same width estimate as HangingIndent in SocialPolicyPopup.lua."""
 import re
 import os
 T = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'LEKMOD', 'Override', 'CIV5Units_Mongol.xml')

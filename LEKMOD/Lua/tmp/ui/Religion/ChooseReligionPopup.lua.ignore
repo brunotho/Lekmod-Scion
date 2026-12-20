@@ -462,7 +462,7 @@ function RefreshExistingBeliefs()
 
 	-- LEKMOD: the Bonus belief row only shows for civs that can pick one (Byzantium); the base game showed it locked to everyone
 	Controls.BonusBeliefButton:SetHide(not pPlayer:IsTraitBonusReligiousBelief());
-	Controls.LekmodBonusBar:SetHide(not pPlayer:IsTraitBonusReligiousBelief());
+	Controls.BonusBar:SetHide(not pPlayer:IsTraitBonusReligiousBelief());
 	if (pPlayer:IsTraitBonusReligiousBelief()) then
 		if (not pPlayer:HasCreatedReligion()) then
 			Controls.BonusBeliefButton:RegisterCallback(Mouse.eLClick, OnBonusBeliefClick);
@@ -535,7 +535,7 @@ end
 
 
 -- LEKMOD: search box above the belief list; filters by name and effect text while typing
-function LekmodBeliefMatches(belief, text)
+function BeliefMatches(belief, text)
 	if (text == nil or text == "") then
 		return true;
 	end
@@ -543,27 +543,27 @@ function LekmodBeliefMatches(belief, text)
 	return string.find(hay, string.lower(text), 1, true) ~= nil;
 end
 local g_LekmodBeliefs = nil;
-local g_LekmodSelectFn = nil;
+local g_SelectFn = nil;
 function SelectFromBeliefs(beliefs, selectFn)
 	g_LekmodBeliefs = beliefs;
-	g_LekmodSelectFn = selectFn;
-	Controls.LekmodBeliefSearch:SetText("");
-	LekmodBuildBeliefList();
+	g_SelectFn = selectFn;
+	Controls.BeliefSearch:SetText("");
+	BuildBeliefList();
 end
-Controls.LekmodBeliefSearch:RegisterCallback(function()
+Controls.BeliefSearch:RegisterCallback(function()
 	if (g_LekmodBeliefs ~= nil) then
-		LekmodBuildBeliefList();
+		BuildBeliefList();
 	end
 end);
 
-function LekmodBuildBeliefList()
+function BuildBeliefList()
 	local beliefs = g_LekmodBeliefs;
-	local selectFn = g_LekmodSelectFn;
-	local text = Controls.LekmodBeliefSearch:GetText();
+	local selectFn = g_SelectFn;
+	local text = Controls.BeliefSearch:GetText();
 	g_BeliefItemManager:ResetInstances();
 
 	for i,v in ipairs(beliefs) do
-		if (LekmodBeliefMatches(v, text)) then
+		if (BeliefMatches(v, text)) then
 		local itemInstance = g_BeliefItemManager:GetInstance();
 		itemInstance.Name:SetText(v.Name);
 		itemInstance.Description:SetText(v.Description);
@@ -592,7 +592,7 @@ function LekmodBuildBeliefList()
 end
 
 -- LEKMOD: the chosen-belief rows grow with their (wrapped) description
-local g_LekmodChosenRows = {
+local g_ChosenRows = {
 	{ "PantheonBeliefButton", "AlphaAnimPantheon", "PantheonBeliefDescription" },
 	{ "FounderBeliefButton", "AlphaAnimFounder", "FounderBeliefDescription" },
 	{ "FollowerBeliefButton", "AlphaAnimFollower", "FollowerBeliefDescription" },
@@ -600,8 +600,8 @@ local g_LekmodChosenRows = {
 	{ "EnhancerBeliefButton", "AlphaAnimEnhancer", "EnhancerBeliefDescription" },
 	{ "BonusBeliefButton", "AlphaAnimBonus", "BonusBeliefDescription" },
 };
-function LekmodFitChosenRows()
-	for _, row in ipairs(g_LekmodChosenRows) do
+function FitChosenRows()
+	for _, row in ipairs(g_ChosenRows) do
 		local button, anim, desc = Controls[row[1]], Controls[row[2]], Controls[row[3]];
 		if (button ~= nil and desc ~= nil) then
 			local _, dh = desc:GetSizeVal();
@@ -613,12 +613,12 @@ function LekmodFitChosenRows()
 			end
 		end
 	end
-	Controls.LekmodChosenStack:CalculateSize();
-	Controls.LekmodChosenStack:ReprocessAnchoring();
+	Controls.ChosenStack:CalculateSize();
+	Controls.ChosenStack:ReprocessAnchoring();
 end
 
 function CheckifCanCommit()
-	LekmodFitChosenRows();
+	FitChosenRows();
     local pPlayer = Players[Game.GetActivePlayer()];
 
     if(g_bFoundingReligion and g_Beliefs[1] ~= nil and g_Beliefs[2] ~= nil and g_Beliefs[3] ~= nil) then

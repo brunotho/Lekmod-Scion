@@ -543,28 +543,28 @@ end
 -------------------------------------------------
 -------------------------------------------------
 -- LEKMOD: human players default to Immortal (the Lekmod standard; city-state yields scale with difficulty)
-function LekmodDefaultHumanHandicap()
+function DefaultHumanHandicap()
 	local immortal = GameInfo.HandicapInfos["HANDICAP_IMMORTAL"];
 	return immortal and immortal.ID or 6;
 end
 
 -- Host only, new games only: preselect Immortal once for every human player who takes a slot
 -- (the host's own slot included). Players can still change it afterwards.
-local g_LekmodHandicapPreselected = {};
-function LekmodPreselectHandicaps()
+local g_HandicapPreselected = {};
+function PreselectHandicaps()
 	if( not Matchmaking.IsHost() or PreGame.GetLoadFileName() ~= "" ) then
 		return;
 	end
 	local bChanged = false;
 	for playerID = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
 		if( PreGame.GetSlotStatus( playerID ) == SlotStatus.SS_TAKEN ) then
-			if( not g_LekmodHandicapPreselected[playerID] ) then
-				g_LekmodHandicapPreselected[playerID] = true;
-				PreGame.SetHandicap( playerID, LekmodDefaultHumanHandicap() );
+			if( not g_HandicapPreselected[playerID] ) then
+				g_HandicapPreselected[playerID] = true;
+				PreGame.SetHandicap( playerID, DefaultHumanHandicap() );
 				bChanged = true;
 			end
 		else
-			g_LekmodHandicapPreselected[playerID] = nil;
+			g_HandicapPreselected[playerID] = nil;
 		end
 	end
 	if( bChanged ) then
@@ -575,7 +575,7 @@ end
 function SetSlotToHuman(playerID)
 	-- Sets the given playerID slot to be human. Assumes that slot hasn't already been done so.
 	PreGame.SetSlotStatus( playerID, SlotStatus.SS_TAKEN );
-	PreGame.SetHandicap( playerID, LekmodDefaultHumanHandicap() );
+	PreGame.SetHandicap( playerID, DefaultHumanHandicap() );
 	if (PreGame.GetNickName(playerID) == "") then
 		PreGame.SetNickName( playerID, Locale.ConvertTextKey( "TXT_KEY_MULTIPLAYER_DEFAULT_PLAYER_NAME", playerID + 1 ) );
 	end
@@ -1327,7 +1327,7 @@ function HandleExitRequest()
 	if Draft_ResetState ~= nil then
 		Draft_ResetState(true);
 	end
-	g_LekmodHandicapPreselected = {}; -- the next lobby preselects Immortal again
+	g_HandicapPreselected = {}; -- the next lobby preselects Immortal again
 
 	Matchmaking.LeaveMultiplayerGame();
 	if ( not PreGame.IsHotSeatGame() ) then
@@ -1419,7 +1419,7 @@ Events.MultiplayerGameHostMigration.Add( OnHostMigration );
 ----------------------------------------------------------------
 function UpdateDisplay()
 	if( ContextPtr:IsHidden() == false ) then
-		LekmodPreselectHandicaps();
+		PreselectHandicaps();
 		UpdateOptions();
 		RefreshPlayerList();
 		DoCheckTeams();
@@ -1966,28 +1966,28 @@ function Draft_FlushPendingCivPulldowns()
 end
 
 -- LEKMOD: start biases of a civilization (the data the map script uses), as text for UA tooltips
-function LekmodStartBiasText( civType )
+function StartBiasText( civType )
 	if civType == nil then return ""; end
 	local prefer = {};
 	local avoid = {};
 	for row in GameInfo.Civilization_Start_Along_Ocean{ CivilizationType = civType } do
-		if row.StartAlongOcean then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS_COAST" ) ); end
+		if row.StartAlongOcean then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_BIAS_COAST" ) ); end
 	end
 	for row in GameInfo.Civilization_Start_Along_River{ CivilizationType = civType } do
-		if row.StartAlongRiver then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS_RIVER" ) ); end
+		if row.StartAlongRiver then table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_BIAS_RIVER" ) ); end
 	end
 	for row in GameInfo.Civilization_Start_Region_Priority{ CivilizationType = civType } do
-		table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_" .. row.RegionType ) );
+		table.insert( prefer, Locale.ConvertTextKey( "TXT_KEY_START_" .. row.RegionType ) );
 	end
 	for row in GameInfo.Civilization_Start_Region_Avoid{ CivilizationType = civType } do
-		table.insert( avoid, Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_" .. row.RegionType ) );
+		table.insert( avoid, Locale.ConvertTextKey( "TXT_KEY_START_" .. row.RegionType ) );
 	end
 	local text = "";
 	if #prefer > 0 then
-		text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_BIAS", table.concat( prefer, ", " ) );
+		text = text .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_START_BIAS", table.concat( prefer, ", " ) );
 	end
 	if #avoid > 0 then
-		text = text .. ( #prefer > 0 and "[NEWLINE]" or "[NEWLINE][NEWLINE]" ) .. Locale.ConvertTextKey( "TXT_KEY_LEKMOD_START_AVOID", table.concat( avoid, ", " ) );
+		text = text .. ( #prefer > 0 and "[NEWLINE]" or "[NEWLINE][NEWLINE]" ) .. Locale.ConvertTextKey( "TXT_KEY_START_AVOID", table.concat( avoid, ", " ) );
 	end
 	return text;
 end
