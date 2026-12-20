@@ -10518,6 +10518,9 @@ bool CvGame::LekmodIsVictoryBlocked(TeamTypes eTeam) const
 {
 	if (eTeam == NO_TEAM || !isGameMultiPlayer())
 		return false;
+	// Lobby setting (Custom mode only; Tournament and Casual keep it off)
+	if (isOption("GAMEOPTION_AI_CAN_WIN"))
+		return false;
 	return !GET_TEAM(eTeam).isHuman();
 }
 

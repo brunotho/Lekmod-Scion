@@ -3217,6 +3217,7 @@ Tags: game mechanics
 Weight: minor
 Patch: 1
 - Added: in multiplayer games AI players can't win: no victory of any type goes to them, a World Leader vote they would win counts as undecided, and their score doesn't count for the Time Victory
+- Added: the Custom lobby mode has a setting "AI Players Can Win" to allow it (off in Tournament and Casual)
 - DLL: CvGame::LekmodIsVictoryBlocked (isGameMultiPlayer and not a human team): testVictory, the score and Victory Point tallies, the conquest check and LekmodResolveWorldLeaderVote (LEKMOD_SPECS_2026_11_18)
 
 VICTORY: CAPITALS AND INFLUENCE (VICTORY_DOMINATION, VICTORY_CULTURAL)

@@ -101783,6 +101783,12 @@ The ship has weather'd every rack; the prize we sought is won."
 		<Row Tag="TXT_KEY_LEKMOD_WONDER_TIE_NEITHER">
 			<Text>{1_City:textkey}: {2_Wonder:textkey} was finished by more than one civilization this turn, so nobody gets it and nobody can build it anymore.[NEWLINE]The production stored in it was converted into {3_Gold} [ICON_GOLD] Gold; this turn's production goes to the next item.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_AI_CAN_WIN">
+			<Text>AI Players Can Win</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_AI_CAN_WIN_HELP">
+			<Text>In multiplayer, AI players can win any victory, win the World Leader vote and count for the Time Victory.[NEWLINE]Off: only human players can win.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_GAME_OPTION_LEKMOD_WAR_START">
 			<Text>Start at War</Text>
 		</Row>

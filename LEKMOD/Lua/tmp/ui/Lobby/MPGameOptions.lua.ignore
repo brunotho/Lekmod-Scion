@@ -263,6 +263,8 @@ function LekmodApplyModePreset( bCasual )
 		"GAMEOPTION_ONE_CITY_CHALLENGE",
 		"GAMEOPTION_RAGING_BARBARIANS",
 		"GAMEOPTION_RANDOM_PERSONALITIES",
+		-- only humans can win (Custom can allow AI winners)
+		"GAMEOPTION_AI_CAN_WIN",
 	};
 	for _, optionType in ipairs( sharedOff ) do
 		PreGame.SetGameOption( optionType, false );
