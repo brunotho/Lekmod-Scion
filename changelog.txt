@@ -453,9 +453,17 @@ Tags: promotions, movement
 Patch: 2
 - Reworked: PROMOTION_ALTITUDE_TRAINING
   | 10% movement discount in Hills.[NEWLINE]Civilian units can have it too.
-  - civilians get it too where military units do: all Inca land civilians, civilians trained in a Swiss city with a Reislaeufer Post, Tibetan civilians trained next to a mountain, and civilians passing Mount Kilimanjaro
+  - land civilians passing Mount Kilimanjaro get it too
 - Dev: new promotion column HillsMovementDiscountPercent
-- DLL: UnitPromotions.CiviliansToo (CvUnit::IsCivilianFor); hooks in CvUnit init (Inca, Kilimanjaro), CvCity trained promotions (Swiss), CvPlayerTraits::ApplyTrainedUnitEffects (Tibet)
+- DLL: UnitPromotions.CiviliansToo (CvUnit::IsCivilianFor); Kilimanjaro: the natural wonder promotion in CvUnit::setXY
+- Dev: the Inca, Swiss and Tibetan civilian grants come with patch 3 (their civ data); that line moved to the card ALTITUDE TRAINING FOR CIVILIANS (user, 2026-12-21)
+
+ALTITUDE TRAINING FOR CIVILIANS
+-------------------------------
+Tags: promotions, movement, civs
+Patch: 3
+- Changed: civilians get Altitude Training too where military units do: all Inca land civilians, civilians trained in a Swiss city with a Reislaeufer Post, and Tibetan civilians trained in a city next to a mountain
+- DLL: hooks in CvUnit init (Inca: the trait's free promotion for melee units), CvCity trained promotions (Swiss), CvPlayerTraits::ApplyTrainedUnitEffects (Tibet); checked in the patch 3 build 2026-12-21: TRAIT_GREAT_ANDEAN_ROAD, BUILDING_SWISS_REISLAUFER.TrainedFreePromotion and the TRAIT_TIBET Trait_TrainedPromotions row exist only from patch 3
 
 FAST SWIMMER (PROMOTION_PHIL_MARINE)
 ------------------------------------
@@ -4823,7 +4831,7 @@ Tags: civs, buildings
 Patch: 3
 - Reworked: UA
   | Other players can't see how much [ICON_GOLD] Gold you have stored: it shows as "?" in the trade screen.[NEWLINE]They can still ask you for any amount; a deal you can't pay fails when it is accepted.[NEWLINE][NEWLINE]Each of your World Congress proposals that passed gives you 2 Delegates instead of 1.[NEWLINE][NEWLINE]No unit maintenance while you are not at war with any civilization or City-State.[NEWLINE][NEWLINE]Mints, Markets, Banks and Stock Exchanges yield +1 [ICON_CULTURE] Culture and +1 [ICON_RESEARCH] Science.
-- Changed: Reislaeufer Post: trained units start with Altitude Training instead of the mountain combat promotion
+- Changed: Reislaeufer Post: trained units, civilians included, start with Altitude Training instead of the mountain combat promotion
 - Reworked: BUILDING_SWISS_SKI_RESORT
   | costs 165[NEWLINE]Replaces the Stadium. Costs less, needs no [ICON_GOLD] Gold maintenance and no Zoo; available with Electricity (instead of Refrigeration).[NEWLINE][NEWLINE]In addition:[NEWLINE]+3 [ICON_HAPPINESS_1] Happiness (instead of +2).[NEWLINE]Mountain tiles worked by the city yield +5 [ICON_CULTURE] Culture, +5 [ICON_GOLD] Gold and +5 [ICON_TOURISM] Tourism.
 - DLL: Traits.PassedProposalExtraVotes, NoUnitCostAtPeace; HiddenGold (read by Lua: Demographics.lua, TradeLogic.lua; and LTI_HIDDEN_GOLD / HIDDEN_GOLD_ASK_ANY in CvDeal::IsPossibleToTradeItem)
