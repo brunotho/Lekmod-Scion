@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SRC = os.path.join(ROOT, 'art_sources', 'ui_frames', 'grid9black8_base.dds')
 OUT_DIR = os.path.join(ROOT, 'LEKMOD', 'Art', 'Lekmod (v 1)', 'Art', 'UI')
 NAME = 'ScionGrid9Red8'
-TEXCONV = r'C:\Users\bbruno\civ-tools\texconv.exe'
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 
 im = Image.open(SRC).convert('RGBA')
 px = im.load()

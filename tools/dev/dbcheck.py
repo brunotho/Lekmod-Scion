@@ -1,10 +1,10 @@
 """Checks that every <Row>/<Update> added to CIV5Units.xml by the given commits is in the loaded DB.
 Usage: python verify_commits.py <commit> [...]"""
 import os, re, sqlite3, subprocess, sys
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 import xml.etree.ElementTree as ET
-REPO = "C:/Users/bbruno/civ-tools/lek"
 F = "LEKMOD/Override/CIV5Units.xml"
-c = sqlite3.connect(os.path.expanduser("~/Documents/My Games/Sid Meier's Civilization 5/cache/Civ5DebugDatabase.db"))
+c = sqlite3.connect(cache_db("Civ5DebugDatabase.db"))
 SKIP = {"GameData", "Row", "Update", "Where", "Set", "Delete", "Replace", "Table", "Column"}
 
 

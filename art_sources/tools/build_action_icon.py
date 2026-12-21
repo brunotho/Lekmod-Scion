@@ -9,7 +9,7 @@ import os, subprocess, sys, tempfile
 from PIL import Image, ImageFilter
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEXCONV = r"C:/Users/bbruno/civ-tools/texconv.exe"
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 OUT = os.path.join(REPO, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "UnitActions")
 FIT, WHITE = 0.72, 235
 

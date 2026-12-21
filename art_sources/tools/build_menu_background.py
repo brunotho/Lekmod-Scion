@@ -10,7 +10,7 @@ import os, shutil, subprocess, sys, tempfile
 from PIL import Image
 
 W, H = 1920, 1200
-TEXCONV = r"C:\Users\bbruno\civ-tools\texconv.exe"
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 
 
 def cover(im):

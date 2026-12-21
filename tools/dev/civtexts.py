@@ -7,8 +7,9 @@ Civilization_UnitClassOverrides / Civilization_BuildingClassOverrides (Help text
 Rows inside XML comments are ignored. <Delete> rows are not applied (rare for these tables; check by hand if odd).
 """
 import re, sys
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 
-REPO = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/"
+REPO = repo("LEKMOD", "Override") + "/"
 
 
 def nocomments(s):

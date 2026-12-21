@@ -9,8 +9,8 @@ import glob, os, struct, subprocess
 from PIL import Image
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RES = r"C:/Program Files (x86)/Steam/steamapps/common/Sid Meier's Civilization V/Resource"
-TEXCONV = r"C:/Users/bbruno/civ-tools/texconv.exe"
+RES = os.path.join(os.path.dirname(os.environ.get("CIV5_ASSETS", r"C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V\Assets")), "Resource")
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 SRC = os.path.join(REPO, "art_sources", "topbar")
 OUT = os.path.join(REPO, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "TopBar")
 ICONS = {"maintechbutton.dds": "Tech", "mainunitbutton.dds": "Units", "maingreatpersonbutton.dds": "GP",

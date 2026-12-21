@@ -1,6 +1,9 @@
 # Developer helpers (not shipped)
 
-Scripts used for the Phase 6 civ batches (2026-10-13/14). Paths inside are absolute to this repo and the game's cache.
+Scripts used for the Phase 6 civ batches (2026-10-13/14). Paths come from `repo_paths.py` (2026-12-22), so they work on any machine:
+the repo root from the script's location; the game's cache DB from `CIV5_CACHE`, else the Windows `Documents/My Games/.../cache`, else `<repo>/../civ5_cache`;
+the game's Assets (base texts, which `patch_layers.py` needs, base UI) from `CIV5_ASSETS`, else the Steam install, else `<repo>/../civ5_assets`;
+`texconv.exe` from `TEXCONV`, else `<repo>/../texconv.exe`. On a machine without the game, `civ5_cache` / `civ5_assets` hold copies taken from the Windows PC.
 Run them from this folder (`python tools/dev/q.py ...` also works for the standalone ones).
 
 | Script | What |

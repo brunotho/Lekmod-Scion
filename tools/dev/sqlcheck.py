@@ -3,11 +3,12 @@ CIV5Units.xml, so errors like "ambiguous column name" (crash before the main men
 Schema: every <Table> in CIV5Units.xml; tables defined elsewhere come from the cached Civ5DebugDatabase.db.
 Usage: python tools/dev/sqlcheck.py   (prints only queries that fail)"""
 import os, re, sqlite3, glob
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 import xml.etree.ElementTree as ET
 
-REPO = r"C:/Users/bbruno/civ-tools/lek"
 SRC = REPO + "/LEKMOD_DLL/CvGameCoreDLL_Expansion2/"
-CACHE = os.path.expanduser("~/Documents/My Games/Sid Meier's Civilization 5/cache/Civ5DebugDatabase.db")
+from repo_paths import CACHE as _CACHE_DIR
+CACHE = os.path.join(_CACHE_DIR, "Civ5DebugDatabase.db")
 
 db = sqlite3.connect(":memory:")
 defined = set()

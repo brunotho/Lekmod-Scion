@@ -10,9 +10,10 @@ the last definition wins in game, so every edit is applied to all definitions. K
 python tools/dev/textedit.py TXT_KEY_X       prints all definitions with line numbers
 """
 import re
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 import sys
 
-PATH = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/CIV5Units_Mongol.xml"
+PATH = repo("LEKMOD", "Override", "CIV5Units_Mongol.xml")
 
 
 class Texts:

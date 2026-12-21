@@ -4,8 +4,9 @@ Usage: changelog_cards.py "game mechanics"       dump the player text of every c
        changelog_cards.py "FEAR AURA" --title      dump the cards whose title starts with that
 """
 import re, sys
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 
-PATH = r"C:\Users\bbruno\civ-tools\lek\changelog.txt"
+PATH = repo("changelog.txt")
 
 
 def load():

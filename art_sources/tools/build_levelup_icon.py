@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFilter
 S = 8                      # supersampling
 N = 45
 OUT = os.path.join('LEKMOD', 'Art', 'Lekmod (v 1)', 'UI', 'scion_esp_levelup45.dds')
-TEXCONV = os.environ.get('TEXCONV', r'C:\Users\bbruno\civ-tools\texconv.exe')
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 
 
 def lerp(a, b, t):

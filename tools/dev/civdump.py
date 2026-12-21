@@ -1,7 +1,8 @@
 """Dump a civ's trait, unique units/buildings/improvements from the loaded DB.
 usage: python civdump.py CIVILIZATION_X [...]"""
 import sqlite3, sys, os
-DB = os.path.expanduser(r"~\Documents\My Games\Sid Meier's Civilization 5\cache\Civ5DebugDatabase.db")
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
+DB = cache_db("Civ5DebugDatabase.db")
 c = sqlite3.connect(DB); c.row_factory = sqlite3.Row
 
 def nz(row):

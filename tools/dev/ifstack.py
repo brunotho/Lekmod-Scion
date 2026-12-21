@@ -1,5 +1,6 @@
 import sys,re
-SRC="C:/Users/bbruno/civ-tools/lek/LEKMOD_DLL/CvGameCoreDLL_Expansion2/"
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
+SRC = repo("LEKMOD_DLL", "CvGameCoreDLL_Expansion2") + "/"
 # block and line comments removed first: _Defines.h has #defines inside /* */ (AUI_CONSTIFY is one, so it is OFF; 2026-10-15)
 _dtext=re.sub(r'/\*.*?\*/', '', open(SRC+'_Defines.h',encoding='latin-1').read(), flags=re.S)
 _dtext=re.sub(r'//.*', '', _dtext)

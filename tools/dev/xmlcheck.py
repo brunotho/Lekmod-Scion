@@ -1,5 +1,6 @@
 import xml.etree.ElementTree as ET, collections
-base = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/"
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
+base = repo("LEKMOD", "Override") + "/"
 for f in ("CIV5Units.xml", "CIV5Units_Mongol.xml"):
     root = ET.parse(base + f).getroot()
     bad = 0

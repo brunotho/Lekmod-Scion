@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT_DIR = os.path.join(ROOT, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "CityStates")
-TEXCONV = r"C:/Users/bbruno/civ-tools/texconv.exe"
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 SIZE = 32
 SS = 16
 SHIFT = (0.5, -1.0)  # px at 32: up and right a bit

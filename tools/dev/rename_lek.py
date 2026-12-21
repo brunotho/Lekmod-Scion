@@ -14,12 +14,12 @@ Files: every tracked text file except LICENSE, docs/claude_session_log.md, the o
 and the non-Lua files under LEKMOD/Art (not loaded by the game).
 """
 import os, re, subprocess, sys, sqlite3, glob, collections
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 
-REPO = "C:/Users/bbruno/civ-tools/lek"
 V354 = "201df6c5"
-GAME = "C:/Program Files (x86)/Steam/steamapps/common/Sid Meier's Civilization V/Assets"
+GAME = ASSETS
 HEADERS = ["C:/Program Files (x86)/Microsoft Visual Studio 9.0/VC/include"] + glob.glob("C:/Program Files*/Microsoft SDKs/Windows/*/Include")
-CACHE = os.path.expanduser("~/Documents/My Games/Sid Meier's Civilization 5/cache")
+from repo_paths import CACHE
 TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 LEKISH = re.compile(r"lek", re.I)
 

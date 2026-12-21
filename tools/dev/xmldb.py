@@ -11,15 +11,15 @@ CLI: python tools/dev/xmldb.py TYPE [TYPE ...]   rows mentioning TYPE in v35.4 v
 Rows only hold the columns the XML sets (no Table defaults). Values are strings as written (whitespace
 stripped). Base-game data not repeated in the Override files is not included.
 """
-import re, subprocess, sys
+import os, re, subprocess, sys
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 import xml.etree.ElementTree as ET
 
-REPO = r"C:\Users\bbruno\civ-tools\lek"
 V354 = "201df6c5"
 
 
 def read_file(rel):
-    return open(REPO + "\\" + rel.replace("/", "\\"), "rb").read()
+    return open(os.path.join(REPO, *rel.split("/")), "rb").read()
 
 
 def read_rev(rev, rel):

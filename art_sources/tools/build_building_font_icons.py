@@ -11,7 +11,7 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ART = os.path.join(ROOT, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "Buildings")
 ATLAS = os.path.join(ART, "buildings_icons_64.dds")
-TEXCONV = r"C:/Users/bbruno/civ-tools/texconv.exe"
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 ICONS = [(23, "Slave Market"), (7, "Feitoria")]  # LEKMOD_BUILDING_ATLAS PortraitIndex, 8 per row
 SIZE, TEX = 22, 64
 

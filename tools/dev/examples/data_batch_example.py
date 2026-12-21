@@ -83,7 +83,8 @@ b = b[:i] + "".join(B) + b[i:]
 open(P, "wb").write(b.encode("utf-8"))
 print("xml ok")
 
-T = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/CIV5Units_Mongol.xml"
+from repo_paths import repo
+T = repo("LEKMOD", "Override", "CIV5Units_Mongol.xml")
 t = open(T, "rb").read().decode("utf-8")
 NEW = {
     "TXT_KEY_BUILDING_TIMURID_SECOND_COURT": "Second Court",

@@ -3,7 +3,8 @@ usage from python: from cpp_edit import edit; edit(path, anchor, text, mode='aft
 Anchors and texts are written with \n; they are converted to the file's line ending.
 """
 import os
-SRC = r"C:/Users/bbruno/civ-tools/lek/LEKMOD_DLL/CvGameCoreDLL_Expansion2/"
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
+SRC = repo("LEKMOD_DLL", "CvGameCoreDLL_Expansion2") + "/"
 
 def edit(name, anchor, text, mode="after", count=1):
     p = name if os.path.isabs(name) else SRC + name

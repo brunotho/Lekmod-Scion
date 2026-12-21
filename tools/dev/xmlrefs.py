@@ -5,8 +5,9 @@ Prints: line, table, and the row's fields on one line. <Update>/<Delete> entries
 Useful before reworking an item: shows all data that touches it, wherever it sits in the 300k-line file.
 """
 import re, sys
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 
-P = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/CIV5Units.xml"
+P = repo("LEKMOD", "Override", "CIV5Units.xml")
 
 
 def main(names):

@@ -18,6 +18,7 @@ Usage:
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import xmldb
+from repo_paths import ASSETS  # machine-independent paths
 
 UNITS = "LEKMOD/Override/CIV5Units.xml"
 TEXTS = "LEKMOD/Override/CIV5Units_Mongol.xml"
@@ -167,7 +168,7 @@ def revert_units(types, old, new):
     return "".join(out), notes
 
 
-GAME = r"C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V\Assets"
+GAME = ASSETS
 _base = None
 
 
@@ -177,8 +178,10 @@ def base_texts():
     if _base is None:
         _base = {}
         blanked = {f.lower() for f in os.listdir(os.path.join(xmldb.REPO, "LEKMOD", "Override"))}
-        for d in (r"Gameplay\XML\NewText\EN_US", r"DLC\Expansion\Gameplay\XML\Text\en_US",
-                  r"DLC\Expansion2\Gameplay\XML\Text\en_US"):
+        if not os.path.isdir(GAME):
+            sys.stderr.write("WARNING: base game Assets not found at %s: base-game texts are missing, so reverted texts may come out wrong (set CIV5_ASSETS)\n" % GAME)
+        for d in ("Gameplay/XML/NewText/EN_US", "DLC/Expansion/Gameplay/XML/Text/en_US",
+                  "DLC/Expansion2/Gameplay/XML/Text/en_US"):
             root = os.path.join(GAME, d)
             if not os.path.isdir(root):
                 continue

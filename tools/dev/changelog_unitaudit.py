@@ -1,10 +1,11 @@
 """Check unit '(was X)' stats in changelog.txt against upstream v35.4 data (Units table, standard costs x0.67 for quick)."""
 import math, os, re, subprocess, sys
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from changelog_cards import load, items
 
 def show(path):
-    s = subprocess.run(["git", "-C", r"C:\Users\bbruno\civ-tools\lek", "show", "201df6c5:" + path], capture_output=True).stdout.decode("utf-8", "replace")
+    s = subprocess.run(["git", "-C", REPO, "show", "201df6c5:" + path], capture_output=True).stdout.decode("utf-8", "replace")
     return re.sub(r"<!--.*?-->", "", s, flags=re.S)
 
 data, txt = show("LEKMOD/Override/CIV5Units.xml"), show("LEKMOD/Override/CIV5Units_Mongol.xml")

@@ -4,11 +4,12 @@ Written from tools/dev/ubdiff.py against the loaded DB. Rerunnable: it sets the 
 usage: python tools/dev/ub_texts_2026_10_17.py
 """
 import re
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 import sqlite3
 import os
 
-T = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/CIV5Units_Mongol.xml"
-DB = os.path.expanduser("~/Documents/My Games/Sid Meier's Civilization 5/cache/Civ5DebugDatabase.db")
+T = repo("LEKMOD", "Override", "CIV5Units_Mongol.xml")
+DB = cache_db("Civ5DebugDatabase.db")
 
 N = "[NEWLINE]"
 P, F, G, C, S, R, H, TO, GP = ("[ICON_PRODUCTION] Production", "[ICON_FOOD] Food", "[ICON_GOLD] Gold", "[ICON_CULTURE] Culture",

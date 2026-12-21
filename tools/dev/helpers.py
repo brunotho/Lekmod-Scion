@@ -1,5 +1,6 @@
 import re
-P = r"C:/Users/bbruno/civ-tools/lek/LEKMOD/Override/CIV5Units.xml"
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
+P = repo("LEKMOD", "Override", "CIV5Units.xml")
 
 def atlas(name, file):
     rows = []

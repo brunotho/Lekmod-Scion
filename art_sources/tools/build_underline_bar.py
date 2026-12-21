@@ -17,7 +17,7 @@ from PIL import Image
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_DIR = os.path.join(REPO, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "UI")
 NAME = "ScionBar116x2"
-TEXCONV = r"C:\Users\bbruno\civ-tools\texconv.exe"
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 WIDTH, TEX_W = 116, 128
 COLOR = (223, 223, 176)
 FADE = 0.15  # share of the width over which the bar fades in (and out), as in bar300x2

@@ -41,7 +41,7 @@ KINDS = {
 # tool runs without the game. Buildings use them as their alpha (2026-10-24, user: our crisp circle still looked a
 # hair smaller than the Monument in the city banner; the base edge has a faint partial pixel on each side).
 MASK_DIR = os.path.join(HERE, 'base_masks')
-GAME_ICONS = r"C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V\Assets\UI\Art\Icons"
+GAME_ICONS = os.path.join(os.environ.get("CIV5_ASSETS", r"C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization V\Assets"), "UI", "Art", "Icons")
 
 
 def base_mask(kind, size):

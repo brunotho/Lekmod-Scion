@@ -6,7 +6,8 @@ Defines are read from _Defines.h without its /* */ and // comments (AUI_CONSTIFY
 mentioned inside comments there, so they are OFF; 2026-10-15). Conditions it can't evaluate (#if X && Y, numbers) count as live.
 """
 import sys, re, glob, os
-SRC = "C:/Users/bbruno/civ-tools/lek/LEKMOD_DLL/CvGameCoreDLL_Expansion2/"
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
+SRC = repo("LEKMOD_DLL", "CvGameCoreDLL_Expansion2") + "/"
 _t = re.sub(r'/\*.*?\*/', '', open(SRC + '_Defines.h', encoding='latin-1').read(), flags=re.S)
 _t = re.sub(r'//.*', '', _t)
 DEFS = set(re.findall(r'^\s*#define\s+(\w+)', _t, re.M)) | {"FINAL_RELEASE", "WIN32", "NDEBUG", "_WINDOWS", "CVGAMECOREDLL_EXPORTS"}

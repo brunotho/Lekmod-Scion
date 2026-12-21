@@ -16,7 +16,7 @@ import os, subprocess, sys, tempfile
 from PIL import Image, ImageEnhance
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEXCONV = os.environ.get("TEXCONV", r"C:/Users/bbruno/civ-tools/texconv.exe")
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 OUT = os.path.join(REPO, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "Civilopedia")
 REF = os.path.join(REPO, "art_sources", "civilopedia", "reference_tab_row_2026-10-22.png")
 W, H = 46, 50                              # frame size

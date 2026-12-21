@@ -16,7 +16,7 @@ from round_icon import gold_rim  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(HERE))
 SRC = os.path.join(ROOT, "art_sources", "citystates", "clausewitz_portrait_v1.jpg")
 OUT_DIR = os.path.join(ROOT, "LEKMOD", "Art", "Lekmod (v 1)", "Art", "CityStates")
-TEXCONV = r"C:/Users/bbruno/civ-tools/texconv.exe"
+TEXCONV = os.environ.get("TEXCONV", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))), "texconv.exe"))
 SIZE = 45
 CENTRE, RADIUS = (238, 250), 175  # source px: face, hair and the red collar
 

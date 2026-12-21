@@ -1,5 +1,6 @@
 """EXAMPLE ONLY (Phase 6 batch H, already applied): copy the pattern, do not rerun."""
-P = r"C:/Users/bbruno/civ-tools/lek/changelog.txt"
+from repo_paths import repo
+P = repo("changelog.txt")
 s = open(P, "rb").read().decode("utf-8")
 
 def in_section(head, old, new):

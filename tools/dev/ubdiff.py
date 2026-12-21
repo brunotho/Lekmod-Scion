@@ -4,11 +4,12 @@ Per unique building: Buildings columns that differ (base -> unique), rows of eve
 the unique building has, and the current Help text. Used for the UB tooltip audit (2026-10-17).
 """
 import os
+from repo_paths import REPO, ASSETS, cache_db, repo  # machine-independent paths
 import sqlite3
 import sys
 
-DB = os.path.expanduser("~/Documents/My Games/Sid Meier's Civilization 5/cache/Civ5DebugDatabase.db")
-LOC = os.path.expanduser("~/Documents/My Games/Sid Meier's Civilization 5/cache/Localization-Merged.db")
+DB = cache_db("Civ5DebugDatabase.db")
+LOC = cache_db("Localization-Merged.db")
 COSMETIC = {"ID", "Type", "Description", "Civilopedia", "Help", "Strategy", "ArtDefineTag", "IconAtlas", "PortraitIndex",
             "ArtInfoCulturalVariation", "ArtInfoEraVariation", "ArtInfoRandomVariation", "WonderSplashImage", "WonderSplashAnchor",
             "WonderSplashAudio", "ThemingBonusHelp", "Quote", "DisplayPosition", "MinAreaSize", "ConquestProb", "HurryCostModifier",
