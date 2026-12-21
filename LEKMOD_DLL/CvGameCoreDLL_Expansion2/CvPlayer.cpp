@@ -3795,6 +3795,26 @@ void CvPlayer::acquireCity(CvCity* pOldCity, bool bConquest, bool bGift, bool bP
 		theMap.updateDeferredFog();
 	}
 
+#ifdef SPECIAL_CITY_STATES
+	// Scion (user, 2026-12-21): units of other players that stood in the city (Cambridge's winner) leave it when it
+	// changes hands, like at the end of their 10 turns: to the nearest tile they may stand on, or they are lost
+	if (pNewCity != NULL && pNewCity->plot() != NULL)
+	{
+		IDInfoVector guestUnits;
+		if (pNewCity->plot()->getUnits(&guestUnits) > 0)
+		{
+			for (IDInfoVector::const_iterator itr = guestUnits.begin(); itr != guestUnits.end(); ++itr)
+			{
+				CvUnit* pGuest = ::getUnit(*itr);
+				if (pGuest == NULL || pGuest->getTeam() == getTeam())
+					continue;
+				if (!pGuest->jumpToNearestValidPlot())
+					pGuest->kill(false);
+			}
+		}
+	}
+#endif
+
 	ICvEngineScriptSystem1* pkScriptSystem = gDLL->GetScriptSystem();
 	if(pkScriptSystem && pNewCity != NULL)
 	{

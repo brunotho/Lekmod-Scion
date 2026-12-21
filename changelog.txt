@@ -299,7 +299,7 @@ Patch: 1
 - Now: in the Industrial or Modern Era, each turn has a 3% chance (once per game) that Cambridge announces an auction for a research endowment (see City-State Auctions)
 - Now: offers are Gold and/or Great Works; the winner pays everything it offered, everyone else gets their Great Works back in full
 - Now: for 10 turns the winner is Cambridge's ally whatever the Influence; then it gets the Science a Great Scientist would give it (Discover Technology), unless Cambridge was captured in the meantime
-- Now: during those 10 turns the winner may also move units into Cambridge and keep them there (they don't defend the city); they are moved out when the 10 turns end or if it goes to war with Cambridge
+- Now: during those 10 turns the winner may also move units into Cambridge and keep them there (they don't defend the city); they are moved out when the 10 turns end, if it goes to war with Cambridge, or if Cambridge is captured
 - DLL: offered works leave their slots (network code -28, before the Gold message -26 closes the offer; saved in m_aiCambridgeWorks); the ally lock raises the winner's effective Influence above everyone else's in CvMinorCivAI::GetEffectiveFriendshipWithMajorTimes100 until the payout; units on the city tile: CvGame::MayStandInCity in CvUnit::canMoveInto and PathDestValid, CvGame::EjectCambridgeGuests every turn and at the end
 
 BAIKONUR (NEW) (MINOR_CIV_LEKMOD_BAIKONUR)
