@@ -10,7 +10,10 @@ Rules (user's patch plan, 2026-11-30):
   v35.4 Cost +3% (Modern) / +5% (Atomic, Information), snapped like the New Specs 19 block. Those costs go to
   patches/units_patch<P>.xml, which patch_layers.py appends to the patch build.
 - Unique units (civ items) are patch 3, except values they share with their base unit's change (same column
-  changed on the base unit): those follow the base unit.
+  changed on the base unit): those follow the base unit. The base unit is the class's default unit, or the
+  v35.4 class's when the unique became a class of its own (the Ship of the Line). An upgrade path that changed
+  to the same target as the base unit's follows the base unit too (user, 2026-12-21: in patch 2 the Longship
+  went on upgrading to the Caravel and the unique Caravels to the Ironclad).
 - TOPIC overrides single units (Great People, trade units, religious units ...).
 - New or removed units are listed whole; changed units value by value. Each unit's texts revert with the
   lowest later patch that changes it (TEXT:).
@@ -23,7 +26,7 @@ import xmldb, patch_layers as pl, unit_changes as uc, civ_items as ci
 ROLLOUT_2 = {"PROMOTION_SWIFT_TRANSPORT", "PROMOTION_DOCKED", "PROMOTION_BLIND_SPOT", "PROMOTION_MINIMUM_RANGE",
              "PROMOTION_MARAUDER", "PROMOTION_AMPHIBIOUS", "PROMOTION_AMPHIBIOUS_1", "PROMOTION_AMPHIBIOUS_2",
              "PROMOTION_SITTING_DUCKS", "PROMOTION_PARTIAL_HEAL_IF_DESTROY_ENEMY", "PROMOTION_EXTRA_SIGHT_I",
-             "PROMOTION_COASTAL_RAIDER_1", "PROMOTION_DEFENSIVE_EMBARKATION", "PROMOTION_LONG_RANGE",
+             "PROMOTION_COASTAL_RAIDER_1", "PROMOTION_DEFENSIVE_EMBARKATION",
              "PROMOTION_SMALL_CITY_PENALTY", "PROMOTION_BOARDING_PARTY_1", "PROMOTION_OCEAN_IMPASSABLE"}
 OWN_COST = {"UNIT_BATTLESHIP", "UNIT_MISSILE_CRUISER", "UNIT_MODERN_ARMOR", "UNIT_STEALTH_BOMBER",
             "UNIT_NUCLEAR_MISSILE", "UNIT_MECH", "UNIT_SS_BOOSTER", "UNIT_SS_COCKPIT", "UNIT_SS_ENGINE",
@@ -76,9 +79,16 @@ def main():
             return 3
         return 2 if d["domain"] == "DOMAIN_SEA" else 3
 
+    old_class = {r["Type"]: r.get("Class") for r in o["Units"]}
+
     def base_of(ty, d):
         b = class_default.get(d["class"])
+        if not b or b == ty:
+            b = class_default.get(old_class.get(ty))
         return b if b and b != ty and b in ch else None
+
+    def upgrades(db, ty):
+        return sorted(r["UnitClassType"] for r in db["Unit_ClassUpgrades"] if r.get("UnitType") == ty)
 
     def col_layer(ty, d, c):
         if c in ("Cost", "FaithCost"):
@@ -124,6 +134,10 @@ def main():
                         out[L].append("%s@%s=%s" % (ty, t, p))
             else:
                 L = main_layer(ty, d)
+                b = base_of(ty, d) if ty in uniques and ty not in TOPIC else None
+                if t == "Unit_ClassUpgrades" and b and "Unit_ClassUpgrades" in ch[b]["tables"] \
+                        and upgrades(n, ty) == upgrades(n, b):
+                    L = main_layer(b, ch[b])
                 lays.append(L)
                 if L > 1:
                     out[L].append("%s@%s" % (ty, t))

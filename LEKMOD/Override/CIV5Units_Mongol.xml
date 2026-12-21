@@ -148308,7 +148308,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>Expanded ZOC</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_EXPANDED_ZOC_HELP">
-			<Text>Enemy units next to this unit lose all their remaining [ICON_MOVES] Movement when they move.[NEWLINE]Attacking is not a move.</Text>
+			<Text>Enemy units next to this unit lose all their remaining [ICON_MOVES] Movement when they move.[NEWLINE]Attacking doesn't count as moving here.</Text>
 		</Row>
 		<!-- POST: Altitude Training for civilians (2026-10-15) -->
 		<Replace Tag="TXT_KEY_PROMOTION_ALTITUDE_TRAINING_HELP">

@@ -42,6 +42,8 @@ POLICY_BRANCH_EXPLORATION
 
 # ---- religion: coastal and tile-yield pantheons
 BELIEF_GOD_SEA
+# Starlight Guidance (Lighthouses) is removed with the naval patch (user, 2026-12-21; was patch 4)
+BELIEF_STARLIGHT
 BELIEF_MANGROVE
 BELIEF_OCEANS_BOUNTY
 BELIEF_SALT_STARS

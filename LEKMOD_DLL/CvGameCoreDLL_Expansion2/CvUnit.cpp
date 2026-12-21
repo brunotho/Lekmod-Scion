@@ -15805,6 +15805,10 @@ int CvUnit::GetBaseRangedCombatStrength(bool bRangedSupportFire) const
 	if (bRangedSupportFire)
 	{
 #ifdef SUPPORT_FIRE_PERCENT
+#ifdef PATCH_LEVEL_SWITCH
+		if (PatchLevel() < 3) // Spear Throw's 40% is a patch 3 rule (unit changes); before it v35.4's half
+			return m_iBaseCombat / 2;
+#endif
 		return m_iBaseCombat * SUPPORT_FIRE_PERCENT / 100;
 #else
 		return m_iBaseCombat / 2;

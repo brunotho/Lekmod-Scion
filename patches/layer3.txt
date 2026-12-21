@@ -28,6 +28,18 @@ BUILDING_BOMB_SHELTER
 PROJECT_APOLLO_PROGRAM
 # Anti-Mounted (Spearman, Pikeman): its new values come with the unit changes (user, 2026-11-30)
 PROMOTION_ANTI_MOUNTED_SPEAR
+# land unit and civ promotions come with the land unit and civ changes (user, 2026-12-21): Spear Throw (the strength
+# share is PatchLevel() in CvUnit::GetBaseRangedCombatStrength), Long Range (Cannon), War Altar (Carroccio),
+# Iaijutsu and Hatamoto (Samurai), Stargazing (Chile), Fear Aura (Giant Death Robot, Berserker, Noble Swordsman),
+# Zealot (Pictish Warrior, Gibborim)
+PROMOTION_ANTI_GUNPOWDER
+PROMOTION_LONG_RANGE
+PROMOTION_WAR_ALTAR
+PROMOTION_IAIJUTSU
+PROMOTION_HATAMOTO
+PROMOTION_STARGAZING
+PROMOTION_FEAR_AURA
+PROMOTION_ZEALOT
 # Hubble: +15 XP for Spaceship Parts only once they are military units (XP on civilian parts might break things)
 BUILDING_HUBBLE@Building_GlobalUnitCombatFreeExperiences
 BUILDING_APOLLO
