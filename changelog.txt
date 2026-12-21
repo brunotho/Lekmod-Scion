@@ -86,13 +86,6 @@ Patch: 1
 - Added: the Gold for meeting a City-State floats over the City-State
 - DLL: CvMinorCivAI::DoFirstContactWithMajor, AddPopupText for the active player
 
-TRADE ROUTE RIVER BONUS
------------------------
-Tags: diplomacy and trade
-Patch: 2
-- Changed: coastal cities no longer get the +25% Gold for being on a river from international caravan routes, so it doesn't add to the coastal bonus any more
-- DLL: CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100 (the city whose share it is: isCoastal)
-
 FLOATING NUMBERS AFTER A KILL
 -----------------------------
 Tags: ui, combat
@@ -137,7 +130,7 @@ Tags: units
 LONG RANGE (NEW) (PROMOTION_LONG_RANGE)
 ----------------------------------------------
 Tags: promotions, units, combat
-Patch: 2
+Patch: 3
 - New: PROMOTION_LONG_RANGE
   | Ranged attacks on targets 3 tiles away deal 50% less damage.
   - the Cannon and its unique replacement start with it; lost on upgrade
@@ -203,7 +196,7 @@ Patch: 1
 WAR ALTAR (NEW) (PROMOTION_WAR_ALTAR)
 --------------------------------------------
 Tags: promotions, units, combat
-Patch: 2
+Patch: 3
 - New: PROMOTION_WAR_ALTAR
   | Your units on this tile and next to it get +10% [ICON_STRENGTH] Combat Strength.[NEWLINE]When one of your units within 2 tiles is killed by an enemy, your units on this tile and next to it heal 5 HP.
   - the Carroccio starts with it
@@ -435,10 +428,11 @@ Patch: 4
 SPEAR THROW (PROMOTION_ANTI_GUNPOWDER)
 --------------------------------------
 Tags: promotions, combat
-Patch: 2
+Patch: 3
 - Changed: Spear Throw (the Zulu Impi, the Vietnamese Infantry, Bulgaria's Konnitsa):
   - the ranged attack before each melee attack uses 40% of the unit's Strength (was 50%)
   - no longer: +25% against gunpowder units and paratroopers
+- DLL: patches 1-2 keep v35.4's 50% (PatchLevel() in CvUnit::GetBaseRangedCombatStrength); moved to patch 3 with the land unit changes (user, 2026-12-21)
 - DLL: SUPPORT_FIRE_PERCENT (40; 60 until 2026-10-23, user: weaker than v34.11's 50%)
 - Dev: in Lekmod the first strike is PROMOTION_ANTI_GUNPOWDER (RangedSupportFire); the Impi and the Vietnamese Infantry lost it during development (Phase 6 Deletes) and have it again; its UnitPromotions_UnitCombatMods rows deleted (spec, Zulu: 60% "on promotion level", "remove bonus vs gunpowder"); Konnitsa and Vietnamese Infantry texts say 40%
 
@@ -519,18 +513,6 @@ Patch: 1
 - Dev: (user, 2026-11-30) patches 1-3 only (patches/data_upto3_discipline.xml, tooltip in tools/dev/split_texts.py); with Honor's rework (patch 4) the policy becomes Hero Cult and the Honor finisher grants the promotion
 - Dev: two promotions with the same icon; text keys TXT_KEY_PROMOTION_LEKMOD_DISCIPLINE(_HELP), because the old keys belong to another promotion
 
-TROOPSHIP (NEW) (PROMOTION_SWIFT_TRANSPORT)
--------------------------------------------
-Tags: promotions, naval, movement
-Patch: 2
-- New: PROMOTION_SWIFT_TRANSPORT
-  | Your embarked units on this ship's tile move with it (onto water tiles they can enter, not into cities) and spend the same movement as the ship; a unit without movement left stays behind.[NEWLINE]Embarked units sharing this ship's tile at the start of a turn gain this ship's movement for that turn.
-- Dev: EmbarkedUnitReceivesMovement=true
-- DLL: SWIFT_TRANSPORT_CARRY (end of CvUnit::move): own embarked land units on the ship's tile follow it
-- Dev: (development step, covered by the line or tooltip above) units the ship carries along spend the same Movement as the ship; a unit without Movement left stays behind (they rode along for free)
-- DLL: SPECS_2026_10_27 in CvUnit::move (SWIFT_TRANSPORT_CARRY)
-- Dev: renamed from Swift Transport (user, 2026-11-18)
-
 MOBILITY (PROMOTION_MOBILITY)
 -----------------------------
 Tags: promotions, movement
@@ -542,7 +524,7 @@ Patch: 2
 FEAR AURA (NEW) (PROMOTION_FEAR_AURA)
 -------------------------------------
 Tags: promotions, combat
-Patch: 2
+Patch: 3
 - New: PROMOTION_FEAR_AURA
   | Enemies within 1 tile suffer -10% [ICON_STRENGTH] Combat Strength.
   - the Giant Death Robot, Denmark's Berserker and the Gauls' Noble Swordsman start with it
@@ -551,7 +533,7 @@ Patch: 2
 ZEALOT (NEW) (PROMOTION_ZEALOT)
 -------------------------------
 Tags: promotions, religion, civs
-Patch: 2
+Patch: 3
 - New: PROMOTION_ZEALOT
   | Killing a unit yields [ICON_PEACE] Faith equal to its [ICON_STRENGTH] Combat Strength (max. 40).[NEWLINE]Barbarian kills stop counting from the Renaissance Era.
   - the Pictish Warrior and the Gibborim get it instead of their own Faith from kills (which had no cap)
@@ -1613,7 +1595,7 @@ Tags: promotions
 Patch: 2
 - New: PROMOTION_MARAUDER
   | +50% [ICON_GOLD] Gold from pillaging tiles.
-- Note: not granted to any unit yet (planned: Privateer, Tunisia)
+  - the Privateer and its unique replacements start with it
 - Dev: uses the PillageChange column that v35.4 added for Buganda
 
 ENVELOPMENT (NEW) (PROMOTION_ENVELOPMENT)
@@ -1657,7 +1639,6 @@ Patch: 2
 - New: PROMOTION_CARPET_BOMBING
   | Each bombing run also hits every land and sea unit on the 6 tiles around the target with 20% of the damage it dealt (at least 1).[NEWLINE]This includes civilians and embarked units, but not air units.[NEWLINE][NEWLINE]Bombing a unit: the target takes the full damage, units next to it take 20%.[NEWLINE]Bombing a city: the city takes the full damage, units inside it take none.[NEWLINE]Units on the tiles around the city take 20%.[NEWLINE]An intercepted bomber deals less damage, so its splash is smaller too.[NEWLINE][NEWLINE]Units of your own team are never hit.[NEWLINE]Hitting units of a City-State you are not at war with declares war on it.[NEWLINE]Units of other civilizations are hit even when you are at peace with them, without a declaration of war.
   - for bombers after Bombardment II (Air)
-  - hitting a City-State's unit declares war on it; hitting a major civilization you are not at war with does not
 - Dev: new column CarpetBombing; splash in ResolveAirUnitVsCombat uses the interception-reduced damage. Air units' MISSION_RANGE_ATTACK now goes through CvUnitCombat::AttackAir (the "declare war?" popup skipped all air logic before).
 - Note: the spec includes friendly units; no friendly fire is kept for now (user, 2026-10-07)
 - Dev: tooltip/Civilopedia rewritten to cover every case (unit target, city target, neighbouring cities, interception, City-States, civilizations at peace)
@@ -1675,7 +1656,7 @@ MEDIC (PROMOTION_MEDIC)
 -----------------------
 Tags: promotions
 Patch: 2
-- Removed: Recon units (Scouts and their upgrades) can no longer pick Medic I and II
+- Dev: Recon units (Scouts and their upgrades) were allowed Medic I and II in the data, which players never saw (found with the promotion templates); not a player line (user, 2026-12-21)
 - Dev: removed the UnitPromotions_UnitCombats rows MEDIC/MEDIC_II + RECON and the dead PrereqOrs rows MEDIC <- SCOUTING_2 / SURVIVALISM_2 (user, 2026-11-05)
 
 WOODSMAN (PROMOTION_WOODSMAN)
@@ -1794,31 +1775,38 @@ Patch: 1
 IAIJUTSU (NEW) (PROMOTION_IAIJUTSU)
 -----------------------------------
 Tags: promotions, combat
-Patch: 2
+Patch: 3
 - New: PROMOTION_IAIJUTSU
   | Attacking a unit that is at full health allows this unit to attack a second time this turn.[NEWLINE]Lost on upgrade.
-- Note: not granted to any unit yet (planned: Japanese Samurai)
+  - the Samurai starts with it
 - Dev: new column ExtraAttackVsFullHP; ResolveMeleeCombat refunds one attack (CvUnit::RefundAttack); the flag resets in CvPlayer::DoUnitReset
 
 HATAMOTO (NEW) (PROMOTION_HATAMOTO)
 -----------------------------------
 Tags: promotions, movement
-Patch: 2
+Patch: 3
 - New: PROMOTION_HATAMOTO
   | +1 [ICON_MOVES] Movement when starting the turn within 1 tile of a Great General.[NEWLINE]Lost on upgrade.
-- Note: not granted to any unit yet (planned: Japanese Samurai)
+  - the Samurai starts with it
 - Dev: new column MovesNearGeneralChange, applied in CvPlayer::DoUnitReset (CvUnit::IsGreatGeneralWithinOne)
 
-ONE GOOD EYE / STARGAZING (NEW) (PROMOTION_ONE_GOOD_EYE / PROMOTION_STARGAZING)
--------------------------------------------------------------------------------
+ONE GOOD EYE (NEW) (PROMOTION_ONE_GOOD_EYE)
+------------------------------------------
 Tags: promotions
 Patch: 2
 - New: PROMOTION_ONE_GOOD_EYE
   | +1 Visibility Range.
+  - land and naval units get it from the Expansionism opener
+- Dev: VisibilityChange=1
+
+STARGAZING (NEW) (PROMOTION_STARGAZING)
+---------------------------------------
+Tags: promotions, civs
+Patch: 3
 - New: PROMOTION_STARGAZING
   | +1 Visibility Range.
-- Note: not granted to any unit yet (planned: Expansionism opener, Chile)
-- Dev: VisibilityChange=1
+  - Chile's units trained in a city next to a mountain start with it
+- Dev: VisibilityChange=1 (Trait_TrainedPromotions)
 
 AIR AND NAVAL PROMOTION NAMES
 -----------------------------
@@ -2084,6 +2072,8 @@ Caravans and Cargo Ships are now equal; only where they travel differs.
 - Changed: Cargo Ship costs 50 Production like the Caravan (was 67)
 - Changed: every trade route that starts in a coastal city yields more Gold, Food or Production: +50% by Cargo Ship, +40% by Caravan (sea routes used to yield 100% more, land routes nothing)
 - Dev: 2026-11-28 (user): Caravans from the coast +40% (were +50% like Cargo Ships since the first version); TRADE_COASTAL_ORIGIN_BONUS_LAND; the Caravan and Cargo Ship tooltips each name their own bonus and the other's
+- Changed: a coastal city at either end of an international Caravan route no longer gets the +25% Gold for being on a river
+- DLL: CvPlayerTrade::GetTradeConnectionRiverValueModifierTimes100 (the city whose share it is: isCoastal)
 - Changed: plundering a Cargo Ship gives 100 Gold like a Caravan (was 200)
 - Dev: the trade route tooltip shows this bonus as "Coastal city"
 - Note: they still unlock at different technologies (Animal Husbandry / Sailing), and buildings or traits that boost only land or only sea routes keep doing so
@@ -2234,41 +2224,9 @@ NAVAL REWORK
 ------------
 Tags: units, naval
 Patch: 2
-New upgrade paths, a buildable Quinquereme, the Ship of the Line for everyone, the new Dreadnought and attack limits for warships of every era (Blind Spot, Minimum Range, Docked).
-- Changed: Triremes (and unique replacements) upgrade to the Quinquereme
+New upgrade paths: Trireme -> Quinquereme -> Privateer, Caravel -> Privateer, Frigate -> Dreadnought -> Battleship. Ranged warships of every era get attack limits, and most warships carry embarked units along (see Ship Promotions).
 - Changed: a naval melee unit attacking a city spends 1 extra Movement (was 2)
-- Changed: Quinquereme:
-  - buildable by all civs at Compass (cost 53, was only from the Great Lighthouse), 13 Strength, 5 movement, cannot enter Ocean, can pillage and plunder trade routes, starts with Boarding Party I
-  - upgrades to Privateer
-  - obsolete at Navigation
-- Changed: Caravel: 16 Strength (was 20), 6 movement (was 5), cost 80 -> 68, sight 4 (was 3; no longer kept on upgrade); Caravels (and unique replacements) upgrade to the Privateer
-- Changed: Privateer and its unique replacements:
-  - 3 less Strength
-  - 15% cheaper (Privateer 27 -> 24, cost 100 -> 85)
-  - no longer heal when they destroy a unit
-  - start with Marauder
-- Removed: the Privateer no longer starts with Coastal Raider I
-- Added: Quinquereme, Caravel, Privateer (and their unique replacements): -25% when attacking cities
-- Changed: Galley: 6 Strength, 8 Ranged Strength (was 8 / 10), cost 40 -> 32
-- Changed: Frigate: obsolete at Steam Power (was Electronics), upgrades to Dreadnought
-- Changed: Ship of the Line is no longer English: all civs can build it at Navigation alongside the Frigate. 25 Strength, 33 Ranged Strength, 5 movement, cost 167, 4 Iron, +33% vs cities (Broadside, lost on upgrade); obsolete at Steam Power, upgrades to Dreadnought
-- Added: Dreadnought (Steam Power): ranged ship, 33 Strength, 43 Ranged Strength, range 2, 2 movement (double movement on Coast), cost 184, 4 Iron and 1 Coal; upgrades to Battleship
-- Changed: Battleship:
-  - 40 Strength (was 55)
-  - 85 Ranged Strength (was 65)
-  - 5 movement (was 6)
-  - cost 300 -> 420
-- Changed: Missile Cruiser: 115 Ranged Strength (was 100), cost 350 -> 480
-- Changed: Submarine and Nuclear Submarine can no longer move after attacking
-- Dev: the Battleship's and Missile Cruiser's old costs are patch 1's era-rule values (v35.4: 281 and 341); these lines came from Unit Stat and Cost Changes (patch 3), whose data part ships here
-- Added: Blind Spot (-20% when attacking an adjacent target): Galley, Galleass, Frigate, Ship of the Line, Dreadnought
-- Added: Minimum Range (cannot attack adjacent targets): Battleship, Missile Cruiser
-- Added: Docked (cannot attack from inside a city): Galley, Galleass, Frigate, Ship of the Line, Dreadnought, Battleship, Missile Cruiser
-- Added: Troopship for Quinquereme, Caravel, Privateer, Frigate, Ship of the Line, Ironclad, Dreadnought, Destroyer, Battleship, Heavy Cruiser, Missile Cruiser
-- Removed: England no longer has the Ship of the Line as a unique unit
 - Note: unique replacements of the named classes get the same promotions; the Quinquereme's and Dreadnought's obsolete techs (Navigation, Electronics) were not in the spec
-- DLL: UnitPromotions.AdjacentRangedAttackMod / NoAdjacentRangedAttack / NoAttackFromCity (NAVAL_PENALTY_PROMOTIONS); promotion IDs 368-371
-- Dev: the Ship of the Line had Blind Spot, Docked and Swift Transport twice (duplicate rows); the doubles were removed
 
 DEFENSE BUILDINGS (BUILDING_WALLS, BUILDING_CASTLE, BUILDING_ARSENAL, BUILDING_MILITARY_BASE)
 ---------------------------------------------------------------------------------------------
@@ -2393,6 +2351,135 @@ Patch: 1
 - Added: natural wonders worked by the city give +10 Culture
 - Removed: +1 Culture from Lakes and Oases
 
+GALLEY (UNIT_GALLEY)
+--------------------
+Tags: units, naval
+Patch: 2
+- Changed: Galley:
+  - 6 Strength (was 8)
+  - 8 Ranged Strength (was 10)
+  - costs 32 Production (was 40)
+- Changed: Oman's Baghlah changes with it: 7 Strength (was 8), 9 Ranged Strength (was 12), 32 Production (was 40)
+
+QUINQUEREME (NEW) (UNIT_QUINQ)
+------------------------------
+Tags: units, naval
+Patch: 2
+Was only a reward of the Great Lighthouse; now every civ builds it between the Trireme and the Privateer.
+- Added: Quinquereme:
+  - available at Compass, obsolete at Navigation
+  - 53 Production
+  - 13 Combat Strength
+  - 5 movement
+  - cannot enter Ocean
+  - can pillage and plunder trade routes
+  - starts with Boarding Party I
+- Added: Triremes and their unique replacements upgrade to it; it upgrades to the Privateer
+- Note: its obsolete tech (Navigation) was not in the spec
+
+CARAVEL (UNIT_CARAVEL)
+----------------------
+Tags: units, naval
+Patch: 2
+- Changed: Caravel:
+  - 16 Strength (was 20)
+  - 6 movement (was 5)
+  - 4 sight (was 3; no longer kept on upgrade)
+  - costs 68 Production (was 80)
+  - upgrades to the Privateer (was the Ironclad), and so do its unique replacements
+- Changed: Portugal's Nau and Korea's Turtle Ship change with it:
+  - Nau: 19 Strength (was 20), 85 Production (was 80)
+  - Turtle Ship: 25 Strength (was 36), 5 movement (was 4), 96 Production (was 80)
+
+PRIVATEER (UNIT_PRIVATEER)
+--------------------------
+Tags: units, naval
+Patch: 2
+- Changed: Privateer:
+  - 24 Strength (was 27)
+  - costs 85 Production (was 100)
+  - starts with Marauder (no longer with Coastal Raider I)
+  - no longer heals when it destroys a unit
+- Changed: its unique replacements change with it:
+  - Sea Beggar and Qasimi Raider: 3 less Strength, 15% cheaper, start with Marauder, no longer heal when they destroy a unit
+  - Tunisia's Privateer: 24 Strength (was 29), 85 Production (was 120), starts with Marauder, no longer heals when it destroys a unit
+
+FRIGATE (UNIT_FRIGATE)
+----------------------
+Tags: units, naval
+Patch: 2
+- Changed: Frigate:
+  - obsolete at Steam Power (was Electronics)
+  - upgrades to the Dreadnought (was the Battleship), and so does England's Ship of the Line
+
+DREADNOUGHT (NEW) (UNIT_DREADNOUGHT)
+------------------------------------
+Tags: units, naval
+Patch: 2
+A ranged warship between the Frigate and the Battleship.
+- Added: Dreadnought:
+  - available at Steam Power, obsolete at Electronics
+  - 184 Production
+  - 33 Combat Strength
+  - 43 Ranged Strength
+  - range 2
+  - 2 movement, double movement on Coast
+  - needs 4 Iron and 1 Coal
+- Added: Frigates and Ships of the Line upgrade to it; it upgrades to the Battleship
+- Note: its obsolete tech (Electronics) was not in the spec
+
+BATTLESHIP (UNIT_BATTLESHIP)
+----------------------------
+Tags: units, naval
+Patch: 2
+- Changed: Battleship:
+  - 40 Strength (was 55)
+  - 85 Ranged Strength (was 65)
+  - 5 movement (was 6)
+  - costs 420 Production (was 300)
+- Dev: the old cost is patch 1's era-rule value (v35.4: 281); the line came from Unit Stat and Cost Changes (patch 3), whose data part ships here
+
+MISSILE CRUISER (UNIT_MISSILE_CRUISER)
+--------------------------------------
+Tags: units, naval
+Patch: 2
+- Changed: Missile Cruiser:
+  - 115 Ranged Strength (was 100)
+  - costs 480 Production (was 350)
+- Dev: the old cost is patch 1's era-rule value (v35.4: 341)
+
+SUBMARINE AND NUCLEAR SUBMARINE (UNIT_SUBMARINE, UNIT_NUCLEAR_SUBMARINE)
+------------------------------------------------------------------------
+Tags: units, naval
+Patch: 2
+- Changed: Submarines and Nuclear Submarines can no longer move after attacking
+
+SHIP PROMOTIONS (NEW) (PROMOTION_BLIND_SPOT, PROMOTION_MINIMUM_RANGE, PROMOTION_DOCKED, PROMOTION_SWIFT_TRANSPORT)
+-------------------------------------------------------------------------------------------------------------------
+Tags: promotions, naval, combat
+Patch: 2
+Ships start with these promotions; they can't be picked.
+- New: PROMOTION_BLIND_SPOT
+  | -20% [ICON_RANGE_STRENGTH] Ranged Combat Strength when attacking an adjacent target.
+  - Galley, Galleass, Frigate, Ship of the Line, Dreadnought and their unique replacements
+- New: PROMOTION_MINIMUM_RANGE
+  | Cannot attack adjacent targets.
+  - Battleship, Missile Cruiser
+- New: PROMOTION_DOCKED
+  | Cannot attack while inside a city.
+  - Galley, Galleass, Frigate, Ship of the Line, Dreadnought, Battleship, Missile Cruiser and their unique replacements
+- New: PROMOTION_SWIFT_TRANSPORT
+  | Your embarked units on this ship's tile move with it (onto water tiles they can enter, not into cities) and spend the same movement as the ship; a unit without movement left stays behind.[NEWLINE]Embarked units sharing this ship's tile at the start of a turn gain this ship's movement for that turn.
+  - Quinquereme, Caravel, Privateer, Frigate, Ship of the Line, Ironclad, Dreadnought, Destroyer, Battleship, Heavy Cruiser, Missile Cruiser and their unique replacements, and Denmark's Longship and Oman's Baghlah
+- Changed: Quinquereme, Caravel, Privateer and their unique replacements have -25% Combat Strength when attacking cities
+- Note: unique replacements of the named classes get the same promotions
+- DLL: UnitPromotions.AdjacentRangedAttackMod / NoAdjacentRangedAttack / NoAttackFromCity (NAVAL_PENALTY_PROMOTIONS); promotion IDs 368-371
+- Dev: EmbarkedUnitReceivesMovement=true
+- DLL: SWIFT_TRANSPORT_CARRY (end of CvUnit::move): own embarked land units on the ship's tile follow it
+- Dev: (development step, covered by the line or tooltip above) units the ship carries along spend the same Movement as the ship; a unit without Movement left stays behind (they rode along for free)
+- DLL: SPECS_2026_10_27 in CvUnit::move (SWIFT_TRANSPORT_CARRY)
+- Dev: renamed from Swift Transport (user, 2026-11-18)
+
 LIGHTHOUSE (BUILDING_LIGHTHOUSE)
 --------------------------------
 Tags: buildings, naval
@@ -2470,12 +2557,12 @@ Patch: 3
 - DLL: BUILDING_OBSOLETE_NO_CONSTRUCT (Buildings.ObsoleteTech blocks construction)
 - Dev: icon sources in art_sources/buildings/uranium_mapping_project (user art via the Notion page "ART FOR CLAUDE")
 
-REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART, BELIEF_STARLIGHT, BELIEF_CITY_OF_GOD)
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+REMOVED BELIEFS (BELIEF_SACRED_PATHS, BELIEF_WALLS, BELIEF_PROMISED_LAND, BELIEF_GOD_FESTIVALS, BELIEF_DEVOUT_PERFORMERS, BELIEF_RELIGIOUS_FART, BELIEF_CITY_OF_GOD)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------
 Tags: religion
 Patch: 4
 - Removed: beliefs Devout Performers and Religious Art
-- Removed: pantheons Goddess of Festivals, Goddess of Protection, Spirit Trees and Starlight Guidance (+1 Happiness, +1 Culture and +1 Faith from Lighthouses)
+- Removed: pantheons Goddess of Festivals, Goddess of Protection, and Spirit Trees
 - Removed: founder belief Promised Land
 - Removed: Reformation belief City of God (a free Settler; +2 Food and +1 Science from Holy Sites)
 - Note: Initiation Rites was already gone in v35.4 (only its text was left)
@@ -2543,6 +2630,14 @@ Subsection: Pantheons
 Patch: 4
 Clearing a barbarian encampment gives +1 Population in the capital and 30 Faith; your military units get Zealot when you found it, new ones while the pantheon is in your capital.
 - Dev: 2026-11-26: units you already had (the starting Scout) didn't get Zealot; PANTHEON_PROMOTION_EXISTING_UNITS grants it in CvGameReligions::FoundPantheon
+
+STARLIGHT GUIDANCE (BELIEF_STARLIGHT)
+-------------------------------------
+Tags: religion, naval
+Subsection: Pantheons
+Patch: 2
+- Removed: the pantheon Starlight Guidance (+1 Happiness, +1 Culture and +1 Faith from Lighthouses)
+- Dev: moved from patch 4 (removed beliefs) to the naval patch (user, 2026-12-21)
 
 MANGROVE MYSTERIES (NEW) (BELIEF_MANGROVE)
 -------------------------------------------------
@@ -4351,6 +4446,22 @@ Patch: 3
   | 72 Strength · 2 Movement · costs 300[NEWLINE]Replaces the Infantry. Can move after attacking.[NEWLINE]+30% [ICON_STRENGTH] Combat Strength outside friendly territory.
 - DLL: Traits.GoldenAgeHappinessYields, GoldenAgeGreatPeople, GoldenAgeWLTKD
 
+SHIP OF THE LINE (NEW) (UNIT_ENGLISH_SHIPOFTHELINE)
+----------------------------------------------------
+Tags: units, naval
+Patch: 3
+Was England's unique Frigate; now a ship of its own that every civ builds next to the Frigate.
+- Added: Ship of the Line:
+  - available at Navigation, obsolete at Steam Power
+  - 167 Production
+  - 25 Combat Strength
+  - 33 Ranged Strength
+  - 5 movement
+  - needs 4 Iron
+  - starts with Broadside (+33% Combat Strength when attacking cities; lost on upgrade)
+  - upgrades to the Dreadnought
+- Dev: its upgrade to the Dreadnought and obsolescence at Steam Power already come with patch 2 (like the Frigate's); the Ship of the Line had Blind Spot, Docked and Swift Transport twice (duplicate rows), the doubles were removed
+
 ENGLAND (CIVILIZATION_ENGLAND)
 ------------------------------
 Tags: civs, units
@@ -4364,6 +4475,7 @@ Patch: 3
   | costs 85[NEWLINE]Replaces the National Intelligence Agency.[NEWLINE][NEWLINE]Like the National Intelligence Agency:[NEWLINE]Provides 1 more spy and levels up all your existing spies.[NEWLINE]Enemy spies are 15% less effective.[NEWLINE]Must have a Constabulary in all cities.[NEWLINE][NEWLINE]In addition:[NEWLINE]A dead [ICON_SPY] Spy is replaced 1 turn sooner.[NEWLINE][ICON_RESEARCH] Science stolen by your spies also gives the same amount of [ICON_GOLD] Gold.[NEWLINE]The first successful coup in each [ICON_CITY_STATE] City-State gives 150 [ICON_GOLD] Gold per era (600 in the Renaissance Era, 750 in the Industrial Era, ...).
 - Reworked: UNIT_ENGLISH_LONGBOWMAN
   | 8 Strength · 20 Ranged Strength (range 3) · 2 Movement · costs 88[NEWLINE]Replaces the Crossbowman. Stronger [ICON_RANGE_STRENGTH] Ranged attack and +1 Range, but weaker in melee and more expensive.[NEWLINE]-20% [ICON_STRENGTH] Combat Strength when attacking cities.
+- Removed: Ship of the Line (unique Frigate); every civ builds it now (see Ship of the Line)
 - Dev: writing a Political Treatise shows the Culture gained over the Great Writer; England's first one is marked "(doubled)"
 - DLL: Buildings.SpyReviveTurnsChange, StolenScienceGold, CoupGoldPerEra; saved player fields m_iCoupGoldUsed0/1 (building 299)
 - DLL: Traits.LekmodFirstWriterDouble; saved player flags m_iCivFlags
@@ -4929,7 +5041,7 @@ EXPANDED ZOC (NEW) (PROMOTION_EXPANDED_ZOC)
 Tags: promotions, movement, combat
 Patch: 2
 - New: PROMOTION_EXPANDED_ZOC
-  | Enemy units next to this unit lose all their remaining [ICON_MOVES] Movement when they move.[NEWLINE]Attacking is not a move.
+  | Enemy units next to this unit lose all their remaining [ICON_MOVES] Movement when they move.[NEWLINE]Attacking doesn't count as moving here.
   - for melee, gunpowder and naval melee units that have the second level of a promotion line (Shock, Drill, Amphibious, Boarding Party, Coastal Raider or Armor Plating II)
 - DLL: UnitPromotions.ExpandedZOC (CvUnitMovement::IsSlowedByZOC); promotion ID 393
 - Dev: icon from the user's art (art_sources/promotions/user_art/expanded_zoc_shield_waves_v1.png)
@@ -4981,7 +5093,7 @@ RANGED DEFENSE OF SHIPS
 -----------------------
 Tags: game mechanics, combat, naval
 Patch: 2
-- Changed: a ranged ship hit by a ranged attack defends with its Ranged Strength instead of its melee Strength; against melee attacks it still uses its Strength
+- Changed: a ranged ship hit by a ranged attack defends with its Ranged Strength instead of its melee Strength; against melee attacks it still uses its Strength. Ranged land units already defended this way
 - DLL: CvUnit::GetMaxDefenseStrength (CombatInfo path; POST_CHANGES)
 
 UA CITY YIELDS ON THE CITY TILE (Buildings.YieldsOnCityTile)
