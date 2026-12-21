@@ -3220,7 +3220,7 @@ TOWER OF BELEM (BUILDING_TOWER_OF_BELEM)
 ----------------------------------------
 Tags: world wonders, naval, wonders
 Patch: 2
-- Changed: costs 400 (was 300); must be built on the coast; 1 Merchant point; +5 City Strength
+- Changed: costs 268 Production (was 201); must be built on the coast; 1 Merchant point; +5 City Strength
 - Added: a Great Admiral, 2 Conquistadors, 2 Galleasses and 4 Rowboats appear when it is built
 - Removed: its Culture, Golden Age points and the yields for cities on the same or other landmasses
 
