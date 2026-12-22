@@ -446,6 +446,7 @@ Tags: ui
 - Dev: Multiplayer > New Game picks the Lekmap Scion Fractal Pangaea map; older Lekmap versions are not picked
 - Dev: Scion_version.lua LOCAL_VERSION v1.0.0; version list LekmodInstaller/github_setup/scion_versions.json on branch dev of brunotho/Lekmod-Scion (upstream's versions.json untouched); GitHub repos renamed to Lekmod-Scion and lekmap-rosebranch
 - Dev: the name was Lekmod/Lekmap Rosebranch from 2026-10-17 and became Scion on 2026-10-18 (repos renamed to Lekmod-Scion and lekmap-scion; release v1.0.0 re-published as Scion). LekmodInstaller/github_setup/rosebranch_versions.json stays in sync with scion_versions.json for copies downloaded as Rosebranch
+- Dev: repo renamed to brunotho/Scion on 2026-12-22 (website brunotho.github.io/Scion; the old addresses forward through the repo brunotho/brunotho.github.io)
 
 ALTITUDE TRAINING (PROMOTION_ALTITUDE_TRAINING)
 -----------------------------------------------

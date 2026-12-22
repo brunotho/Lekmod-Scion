@@ -35,7 +35,7 @@ OptionParser.new do |o|
 end.parse!
 
 module Helpers
-  MOD_RELEASES = "https://github.com/brunotho/Lekmod-Scion/releases/latest".freeze
+  MOD_RELEASES = "https://github.com/brunotho/Scion/releases/latest".freeze
   # header: the main pages in the middle, the rest behind the arrow menu on the right (user, 2026-11-30)
   PAGES = [
     ["index.html", "Changelog"],

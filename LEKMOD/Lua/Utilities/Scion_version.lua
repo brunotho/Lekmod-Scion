@@ -19,12 +19,12 @@ LekmodVersion.LOBBY_CHAT_REQ = "#LCHREQ#"
 LekmodVersion.LOBBY_CHAT_CLEAR = "#LCHCLEAR#"
 LekmodVersion.LOBBY_CHAT_PREFIX = "#LCH#"
 LekmodVersion.DRAFT_PREFIX = "#LDRAFT#"
-LekmodVersion.DOWNLOAD_PAGE_URL = "http://brunotho.github.io/Lekmod-Scion/install.html"
-LekmodVersion.VERSIONS_PAGE_URL = "https://github.com/brunotho/Lekmod-Scion/blob/dev/LekmodInstaller/github_setup/scion_versions.json"
+LekmodVersion.DOWNLOAD_PAGE_URL = "http://brunotho.github.io/Scion/install.html"
+LekmodVersion.VERSIONS_PAGE_URL = "https://github.com/brunotho/Scion/blob/dev/LekmodInstaller/github_setup/scion_versions.json"
 -- FrontEnd fetches these via undocumented vanilla Network.HttpRequest (Civ5-Patch pattern).
 LekmodVersion.VERSIONS_RAW_URLS = {
-	"https://raw.githubusercontent.com/brunotho/Lekmod-Scion/dev/LekmodInstaller/github_setup/scion_versions.json",
-	"https://cdn.jsdelivr.net/gh/brunotho/Lekmod-Scion@dev/LekmodInstaller/github_setup/scion_versions.json",
+	"https://raw.githubusercontent.com/brunotho/Scion/dev/LekmodInstaller/github_setup/scion_versions.json",
+	"https://cdn.jsdelivr.net/gh/brunotho/Scion@dev/LekmodInstaller/github_setup/scion_versions.json",
 }
 LekmodVersion.HTTP_TIMEOUT = 10 -- seconds
 

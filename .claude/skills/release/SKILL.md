@@ -44,7 +44,7 @@ Drop every changelog line starting with `  | `, run `ruby website/freeze_refs.rb
 - `git push origin dev dev:main` (never to `upstream`).
 - The `gh release create ...` line that `package` printed, plus `--latest` (target = the release commit's sha, never `main`).
 - Older GitHub releases stay as an archive (user, 2026-12-18): never delete them; the new one is marked `--latest`, which the website's download button uses.
-- The release starts the Website workflow: `gh run list -R brunotho/Lekmod-Scion -w website.yml -L 1`, `gh run watch <id> --exit-status`. Then `curl` the live `index.html` (shows `<new>`).
+- The release starts the Website workflow: `gh run list -R brunotho/Scion -w website.yml -L 1`, `gh run watch <id> --exit-status`. Then `curl` the live `index.html` (shows `<new>`).
 
 ## 6. After
 - CLAUDE.md §9 "Current state": released version, tag target, DLL md5; commit and push it (`git push origin dev dev:main`).

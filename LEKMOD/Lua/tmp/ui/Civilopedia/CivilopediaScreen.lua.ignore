@@ -271,8 +271,8 @@ end
 -- refuses https ("This schema is not permitted", Lua.log 2026-12-18); Google forwards to https itself.)
 g_NQLinks = {
 	{ "NQRulesCard", "TXT_KEY_PEDIA_NQ_RULES", "http://docs.google.com/document/d/1re6vdlTrHlaFxzIt4QlJsqsd60_4d-4ivUPhQxHYebg/edit?tab=t.0#heading=h.xkgr27fik826" },
-	{ "NQChangelogCard", "TXT_KEY_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Lekmod-Scion/index.html" },
-	{ "NQBugCard", "TXT_KEY_PEDIA_NQ_BUG", "http://brunotho.github.io/Lekmod-Scion/report.html" },
+	{ "NQChangelogCard", "TXT_KEY_PEDIA_NQ_CHANGELOG", "http://brunotho.github.io/Scion/index.html" },
+	{ "NQBugCard", "TXT_KEY_PEDIA_NQ_BUG", "http://brunotho.github.io/Scion/report.html" },
 };
 for _, link in ipairs( g_NQLinks ) do
 	local id, key, url = link[1], link[2], link[3];
@@ -291,7 +291,7 @@ end
 -- LEKMOD (New Specs 28, 2026-12-12): the last tab opens the website's bug report form
 if Controls.ReportBugTab ~= nil then
 	Controls.ReportBugTab:RegisterCallback( Mouse.eLClick, function()
-		pcall( function() Steam.ActivateGameOverlayToWebPage( "http://brunotho.github.io/Lekmod-Scion/report.html" ); end );
+		pcall( function() Steam.ActivateGameOverlayToWebPage( "http://brunotho.github.io/Scion/report.html" ); end );
 	end );
 end
 

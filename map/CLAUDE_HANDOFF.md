@@ -2,7 +2,7 @@
 
 ## Renamed 2026-10-18: Lekmap Scion (was Lekmap Rosebranch from 2026-10-17)
 - User decision: the mod is now **Lekmod Scion**, the map **Lekmap Scion**, both numbered from **1.0.0**
-  (repos `brunotho/Lekmod-Scion`, `brunotho/lekmap-scion`; the Rosebranch v1.0.0 releases were re-published as Scion)
+  (repos `brunotho/Scion`, `brunotho/lekmap-scion`; the Rosebranch v1.0.0 releases were re-published as Scion)
   (map 1.0.0 = 6.0.6 + the dev changes since). Lobby leaves: `ScionPangaea.lua`,
   `LekmapScion_EquatorRing.lua` (were `LekmapPangaeaFractal.lua`, `Lekmap_EquatorRing.lua`).
 - The mod's Multiplayer > New Game picks the map by the file name `ScionPangaea.lua` only:

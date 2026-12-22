@@ -4,9 +4,9 @@ Scion is a Civilization V (Brave New World) multiplayer mod, with its own balanc
 
 Scion is a separate project, built on top of Lekmod v35.4. Thanks to EnormousApplePie and everyone who made [Lekmod](https://github.com/EnormousApplePie/Lekmod); Scion wouldn't exist without their work.
 
-- Website (changelog, installation, Civilopedia): https://brunotho.github.io/Lekmod-Scion/
+- Website (changelog, installation, Civilopedia): https://brunotho.github.io/Scion/
 - Download: the latest release on this repository's Releases page
-- Report a bug: https://brunotho.github.io/Lekmod-Scion/report.html
+- Report a bug: https://brunotho.github.io/Scion/report.html
 
 All changes compared to LEKMOD v35.4 are in `changelog.txt` (the website shows them per patch); the map's changes compared to Lekmap 5.2 are in `map/CHANGELOG.txt`.
 
@@ -14,7 +14,7 @@ All changes compared to LEKMOD v35.4 are in `changelog.txt` (the website shows t
 
 Scion is a separate project, built on top of [Lekmod](https://github.com/EnormousApplePie/Lekmod) v35.4. Thanks to EnormousApplePie and everyone who made Lekmod; Scion wouldn't exist without their work.
 
-The full list, also on the website's [Credits page](https://brunotho.github.io/Lekmod-Scion/credits.html):
+The full list, also on the website's [Credits page](https://brunotho.github.io/Scion/credits.html):
 
 - **3D model:** Self-Propelled Artillery from ["Ha-to artillery"](https://skfb.ly/6TKwT) by Herdyn, licensed under [Creative Commons Attribution 4.0](http://creativecommons.org/licenses/by/4.0/). Changed for the game: fewer polygons, the textures combined into one, the number markings removed, and set on the Modern Armor's skeleton and animations.
 - **Pictures on the website:** Thomas Cole, *The Course of Empire* (Destruction, The Savage State, The Consummation of Empire, Desolation), *The Architect's Dream* and *The Voyage of Life: Childhood*, public domain, from Wikimedia Commons.

@@ -143,7 +143,7 @@ def package(version, patch=4):
     print("%s  %.1f MB" % (mod_zip, os.path.getsize(mod_zip) / 1e6))
     mod_sha = git(["rev-parse", "HEAD"]).strip()
     print("\nTo publish (check the zip first; the commit must be pushed; this makes it public):")
-    print('  gh release create v%s "%s" -R brunotho/Lekmod-Scion --target %s --title "%s" --notes "See the website changelog."'
+    print('  gh release create v%s "%s" -R brunotho/Scion --target %s --title "%s" --notes "See the website changelog."'
           % (version, mod_zip, mod_sha, mod_name))
     print("The Website workflow then rebuilds the site with this release.")
 

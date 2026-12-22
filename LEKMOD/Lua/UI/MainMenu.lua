@@ -31,7 +31,7 @@ local function LookupOrFallback(key, fallback)
 end
 
 -- LEKMOD (2026-11-28): the version button fits its text, so the Changelog link sits right next to it
-local CHANGELOG_URL = "http://brunotho.github.io/Lekmod-Scion/index.html";
+local CHANGELOG_URL = "http://brunotho.github.io/Scion/index.html";
 function FitVersionRow()
 	if Controls.VersionRow == nil then
 		return;
